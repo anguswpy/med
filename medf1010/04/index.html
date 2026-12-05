@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carbohydrates & Glycoconjugates — Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SYSTEM-AWARE LIGHT/DARK THEME
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.38);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    html.dark .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); filter: none; }
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.16rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-track {
+      width: 115px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Interactive Carb Labs */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .lab-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .panel-inner {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .canvas-box {
+      width: 100%;
+      height: 270px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .canvas-box.tall { height: 290px; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .eq-bar {
+      display: flex;
+      height: 24px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 8px;
+    }
+    .eq-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.3s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ctrl-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+    }
+    .ctrl-card label.title {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .bar-wrap { margin: 8px 0; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 16px;
+      background: var(--surface);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+    .bar-fg {
+      height: 100%;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      padding-left: 6px;
+    }
+
+    /* Sequencer */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 3: Classifiers */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <!-- Hexagon Pyranose Ring Icon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"></polygon>
+              <circle cx="12" cy="12" r="2.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <h1>Carbohydrates & Glycoconjugates — Mastery Studio</h1>
+            <p>MEDF1010 Chapter 4 • 45 Typing Drills • Stereochem & Glycemic Labs • 5 Classifiers • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak" id="streak-pill" title="Best Streak: 0">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset Progress</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill (45)</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Interactive Carb Labs</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Rapid Classifiers (5)</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical MCQs (22)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (45 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 45</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="typing-badge" class="badge">Topic</span>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div>
+            <span>Match signal:</span>
+            <span class="signal-track"><span id="signal-fill" class="signal-fill" style="display:block;"></span></span>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Submit / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (Count → 1st Letters → Half)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: INTERACTIVE CARB LABS (LAB A, LAB B, LAB C)
+         ========================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="sub-tabs">
+        <button id="lab-tab-stereo" class="btn btn-primary" onclick="switchLabSub('stereo')">🧪 Lab A: Anomers, Mutarotation & Redox Bench</button>
+        <button id="lab-tab-clin" class="btn" onclick="switchLabSub('clin')">📈 Lab B: Digestion, Glycemic Curve & HbA1c</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 Lab C: 4 Pathway Sequencers</button>
+      </div>
+
+      <!-- LAB A: STEREOCHEMISTRY, ANOMERS, MUTAROTATION & REDUCING SUGAR BENCH -->
+      <div id="lab-sub-stereo" class="card">
+        <div class="lab-grid-2">
+          <!-- Sub-panel 1: Haworth / Mutarotation -->
+          <div class="panel-inner">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h2 style="margin:0; font-size:1rem;">Haworth Anomers & Mutarotation</h2>
+              <span id="muta-badge" class="badge">α-D-Glucose</span>
+            </div>
+            <div class="pill-group" style="margin-top:10px;">
+              <button class="pill active" id="muta-btn-alpha" onclick="setMutaMode('alpha')">α-D-Glucose</button>
+              <button class="pill" id="muta-btn-beta" onclick="setMutaMode('beta')">β-D-Glucose</button>
+              <button class="pill" id="muta-btn-open" onclick="setMutaMode('open')">Open-Chain</button>
+              <button class="pill" id="muta-btn-auto" onclick="setMutaMode('auto')">Auto Equilibrium</button>
+            </div>
+
+            <div class="canvas-box">
+              <canvas id="haworth-canvas"></canvas>
+            </div>
+
+            <div style="font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-bottom:2px;">D-Glucose Equilibrium in Aqueous Solution:</div>
+            <div class="eq-bar">
+              <div id="eq-alpha" class="eq-seg" style="width:37%; background:#4f46e5;">~37% α</div>
+              <div id="eq-open" class="eq-seg" style="width:5%; background:#d97706;">&lt;0.1%</div>
+              <div id="eq-beta" class="eq-seg" style="width:58%; background:#059669;">~63% β</div>
+            </div>
+            <div id="muta-note" style="margin-top:10px; font-size:0.82rem; color:var(--text-muted);"></div>
+          </div>
+
+          <!-- Sub-panel 2: Virtual Reducing Sugar Assay Bench -->
+          <div class="panel-inner">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h2 style="margin:0; font-size:1rem;">Virtual Reducing Sugar Assay Bench</h2>
+              <span id="assay-badge" class="badge ok">POSITIVE</span>
+            </div>
+
+            <div class="pill-group" style="margin-top:10px;">
+              <button class="pill active" id="sug-glucose" onclick="setAssaySugar('glucose')">D-Glucose</button>
+              <button class="pill" id="sug-fructose" onclick="setAssaySugar('fructose')">D-Fructose</button>
+              <button class="pill" id="sug-maltose" onclick="setAssaySugar('maltose')">Maltose</button>
+              <button class="pill" id="sug-lactose" onclick="setAssaySugar('lactose')">Lactose</button>
+              <button class="pill" id="sug-sucrose" onclick="setAssaySugar('sucrose')">Sucrose</button>
+            </div>
+
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <button id="test-benedict" class="btn btn-primary" style="flex:1; font-size:0.75rem;" onclick="setAssayTest('benedict')">Benedict's (Cu²⁺ / OH⁻)</button>
+              <button id="test-tollens" class="btn" style="flex:1; font-size:0.75rem;" onclick="setAssayTest('tollens')">Tollens' (Ag⁺ / NH₃)</button>
+            </div>
+
+            <div class="canvas-box">
+              <canvas id="assay-canvas"></canvas>
+            </div>
+
+            <div id="assay-explain" class="feedback-box ok" style="margin-top:8px; padding:12px 14px; font-size:0.82rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB B: DIGESTION, GLYCEMIC CURVE & HBA1C / UGT SIMULATOR -->
+      <div id="lab-sub-clin" class="card hidden">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Postprandial Glycemic Curve, Digestion & HbA1c Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Compare carbohydrate digestion presets on blood glucose (0–180 min) and explore HbA1c diagnostic cutoffs & glycation reactivity.</p>
+          </div>
+          <span id="glyc-badge" class="badge">Normal Carb Meal</span>
+        </div>
+
+        <div class="pill-group" style="margin-bottom:10px;">
+          <button class="pill active" id="gpre-normal" onclick="setGlycPreset('normal')">Normal Carb Meal</button>
+          <button class="pill" id="gpre-acarbose" onclick="setGlycPreset('acarbose')">+ Acarbose (α-Glucosidase Inhibitor)</button>
+          <button class="pill" id="gpre-lactose" onclick="setGlycPreset('lactose')">Lactose Intolerance (Milk Meal)</button>
+          <button class="pill" id="gpre-fiber" onclick="setGlycPreset('fiber')">+ High Dietary Fiber</button>
+        </div>
+
+        <div class="canvas-box tall">
+          <canvas id="glyc-canvas"></canvas>
+        </div>
+
+        <div id="glyc-explain" class="feedback-box" style="margin-top:8px; margin-bottom:16px; background:var(--surface-2); font-size:0.85rem;"></div>
+
+        <!-- HbA1c Diagnostic Slider & Reactivity Panel -->
+        <div class="lab-grid-2">
+          <div class="ctrl-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label class="title" style="margin:0;">HbA1c Diagnostic Slider (<span id="hba1c-val">5.4%</span>)</label>
+              <span id="hba1c-badge" class="badge ok">Normal (&lt;5.7%)</span>
+            </div>
+            <input id="hba1c-slider" type="range" min="4.5" max="10.0" step="0.1" value="5.4" oninput="updateHbA1c()" />
+            <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted); font-family:var(--font-mono); margin-bottom:8px;">
+              <span>4.5%</span><span>5.7%</span><span>6.5%</span><span>10.0%</span>
+            </div>
+            <div id="hba1c-readout" style="font-size:0.82rem; line-height:1.45;"></div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">Relative Non-Enzymatic Glycation Rate (vs. Fructose)</label>
+            <div class="bar-wrap">
+              <div class="bar-head"><span>Fructose (Fastest)</span><span>100%</span></div>
+              <div class="bar-bg"><div class="bar-fg" style="width:100%; background:#e11d48;">100%</div></div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-head"><span>Galactose</span><span>~62%</span></div>
+              <div class="bar-bg"><div class="bar-fg" style="width:62%; background:#d97706;">~62% (Glucose = 21% of Gal)</div></div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-head"><span>Glucose (Most Stable Blood Sugar)</span><span>13%</span></div>
+              <div class="bar-bg"><div class="bar-fg" style="width:13%; background:#059669;">13%</div></div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Low glycation reactivity makes glucose the safest circulating fuel; HbA1c reflects 2–3 months average glucose (~120-day RBC lifespan).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB C: 4 INTERACTIVE PATHWAY SEQUENCERS -->
+      <div id="lab-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-dig" onclick="loadSequence('dig')">1. Carb Digestion & Absorption (5)</button>
+            <button class="pill" id="seq-pill-taut" onclick="loadSequence('taut')">2. Ketose Tautomerization (4)</button>
+            <button class="pill" id="seq-pill-bili" onclick="loadSequence('bili')">3. Bilirubin & Glucuronidation (5)</button>
+            <button class="pill" id="seq-pill-flu" onclick="loadSequence('flu')">4. Influenza Entry & Release (4)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+         ========================================================== -->
+    <section id="mode-class" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="cdeck-sug" onclick="loadClassifier('sug')">1. Sugar Classes (10)</button>
+            <button class="pill" id="cdeck-poly" onclick="loadClassifier('poly')">2. Polysaccharides (8)</button>
+            <button class="pill" id="cdeck-enz" onclick="loadClassifier('enz')">3. Digestion Enzymes (8)</button>
+            <button class="pill" id="cdeck-glyco" onclick="loadClassifier('glyco')">4. Glycoconjugates (8)</button>
+            <button class="pill" id="cdeck-clin" onclick="loadClassifier('clin')">5. Clinical & Lab (8)</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0/0 (0%)</span>
+            <button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="loadClassifier(state.classKey)">↺ Replay</button>
+          </div>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–5</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          </div>
+          <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
+          <div id="class-buckets" class="bucket-grid"></div>
+          <div id="class-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0 (0%)</span>
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No browser alert/confirm) -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This clears your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 45 TYPING CARDS, 4 SEQUENCERS, 5 CLASSIFIERS, 22 CLINICAL MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Structure & Chirality',
+      'Cyclic & Reactions',
+      'Di- & Polysaccharides',
+      'Digestion & Clinical',
+      'Glycoconjugates & Recognition',
+      'HbA1c & Glucuronidation'
+    ];
+
+    const TYPING_CARDS = [
+      // 1. Structure & Chirality (13 cards)
+      { id:'c1', topic:'Structure & Chirality', prompt:'The basic empirical chemical formula for a monosaccharide (where n ≥ 3) is [___].', answer:'(CH2O)n', aliases:['ch2on','ch2o n','(ch2o) n'], exp:'Monosaccharides follow a 1:2:1 ratio of C:H:O with at least 3 carbons.' },
+      { id:'c2', topic:'Structure & Chirality', prompt:'A monosaccharide with a terminal aldehyde carbonyl (like glucose) is an aldose, whereas one with an internal ketone carbonyl (like fructose) is a [___].', answer:'ketose', aliases:['ketoses'], exp:'Aldose = aldehyde group at C1; Ketose = internal ketone group (e.g., C2 in fructose).' },
+      { id:'c3', topic:'Structure & Chirality', prompt:'Classified by functional group and carbon count, 6-carbon glucose is an [___], while 6-carbon fructose is a ketohexose.', answer:'aldohexose', aliases:[], exp:'Hexose (6C) + Aldose = Aldohexose; Hexose (6C) + Ketose = Ketohexose.' },
+      { id:'c4', topic:'Structure & Chirality', prompt:'The two smallest 3-carbon monosaccharides are glyceraldehyde (an aldose) and [___] (a ketose).', answer:'dihydroxyacetone', aliases:[], exp:'Trioses (3C) are the smallest monosaccharides.' },
+      { id:'c5', topic:'Structure & Chirality', prompt:'The 5-carbon aldopentose [___] forms the sugar backbone of RNA, ATP, NAD+, and Coenzyme A.', answer:'ribose', aliases:['d-ribose'], exp:'Ribose has vital non-energy roles in nucleic acids and coenzymes.' },
+      { id:'c6', topic:'Structure & Chirality', prompt:'In cellular carbohydrate energy production (C6H12O6 + 6O2 → 6CO2 + 6H2O), oxidation of glucose is the [___] of hydrogen atoms, while reduction of O2 is the gain of hydrogen atoms.', answer:'loss', aliases:['removal'], exp:'Oxidation = loss of H/electrons; Reduction = gain of H/electrons.' },
+      { id:'c7', topic:'Structure & Chirality', prompt:'A stereocenter (chiral center) is a carbon atom attached to [___] different chemical groups.', answer:'4', aliases:['four'], exp:'Asymmetric carbons attached to 4 distinct groups confer chirality.' },
+      { id:'c8', topic:'Structure & Chirality', prompt:'Because glucose has 4 stereocenters (C2, C3, C4, C5), the total number of possible stereoisomers (2^4) is [___] (8 D-forms and 8 L-forms).', answer:'16', aliases:['sixteen'], exp:'Number of stereoisomers = 2^n; for glucose, 2^4 = 16.' },
+      { id:'c9', topic:'Structure & Chirality', prompt:'Pairs of chiral molecules that are non-superimposable mirror images of each other (e.g., D-glucose and L-glucose) are called [___].', answer:'enantiomers', aliases:['enantiomer'], exp:'Enantiomers are exact mirror-image isomers, like left and right hands.' },
+      { id:'c10', topic:'Structure & Chirality', prompt:'Stereoisomers that are NOT mirror images of each other (e.g., D-mannose and D-galactose) are called [___].', answer:'diastereomers', aliases:['diastereomer'], exp:'Diastereomers differ at some, but not all, chiral centers.' },
+      { id:'c11', topic:'Structure & Chirality', prompt:'D-glyceraldehyde rotates plane-polarized light to the right ([___]), whereas L-glyceraldehyde rotates it to the left (levorotatory).', answer:'dextrorotatory', aliases:['dextro'], exp:'Optical activity distinguishes chiral enantiomers.' },
+      { id:'c12', topic:'Structure & Chirality', prompt:'An equimolar 1:1 mixture of D- and L-enantiomers cancels out optical rotation (0° net) and is called a [___] mixture.', answer:'racemic', aliases:['racemic mixture','racemic product'], exp:'Equal right- and left-hand rotations cancel each other out.' },
+      { id:'c13', topic:'Structure & Chirality', prompt:'In a Fischer projection with the most oxidized carbon at the top, if the -OH on the highest-numbered chiral carbon (C5) points to the [___], it is the D-form.', answer:'right', aliases:['right side'], exp:'Right = D-configuration (natural sugars); Left = L-configuration.' },
+
+      // 2. Cyclic & Reactions (9 cards)
+      { id:'c14', topic:'Cyclic & Reactions', prompt:'In a Haworth cyclic projection of a D-sugar, C6 (-CH2OH) points UP; if the anomeric -OH is on the opposite side (DOWN) from C6, it is the [___] anomer.', answer:'alpha', aliases:['a','α','alpha anomer'], exp:'Opposite side of C6 = α (alpha); Same side as C6 = β (beta).' },
+      { id:'c15', topic:'Cyclic & Reactions', prompt:'The spontaneous interconversion between α and β anomers in aqueous solution (~37% α, ~63% β, <0.1% open-chain) is called [___].', answer:'mutarotation', aliases:[], exp:'Mutarotation continuously equilibrates cyclic anomers through the open-chain form.' },
+      { id:'c16', topic:'Cyclic & Reactions', prompt:'Cyclic D-glucose acts as a reducing sugar because mutarotation transiently opens the ring to expose its free [___] group.', answer:'aldehyde', aliases:['cho','free aldehyde'], exp:'Even though <0.1% is open-chain at equilibrium, reacting it pulls more rings open.' },
+      { id:'c17', topic:'Cyclic & Reactions', prompt:'Oxidation of an aldose converts its aldehyde group (CHO) into a carboxylic acid (COOH); for example, glucose is oxidized to [___].', answer:'gluconic acid', aliases:['gluconate'], exp:'Aldoses donate electrons to reduce metal ions while oxidizing to aldonic acids.' },
+      { id:'c18', topic:'Cyclic & Reactions', prompt:'In Tollens\' reaction (Ag+ in aqueous NH3), oxidation of a reducing sugar reduces Ag+ to metallic [___], coating the glass like a mirror.', answer:'silver', aliases:['ag','ag(s)','silver mirror'], exp:'Tollens\' test produces a characteristic Ag(s) silver mirror.' },
+      { id:'c19', topic:'Cyclic & Reactions', prompt:'In Benedict\'s test, a reducing sugar reduces blue Cu2+ in alkaline solution to form a brick-red precipitate of [___] (copper(I) oxide).', answer:'Cu2O', aliases:['cu2o','copper(i) oxide','copper i oxide','cuprous oxide'], exp:'Color shifts from blue (none) → green/yellow → orange → brick-red Cu2O (high).' },
+      { id:'c20', topic:'Cyclic & Reactions', prompt:'Ketoses like fructose act as reducing sugars under alkaline conditions by undergoing [___] through an enediol intermediate to form aldoses.', answer:'tautomerization', aliases:['tautomerisation'], exp:'Base-catalyzed proton transfer converts ketose ⇌ enediol ⇌ aldose.' },
+      { id:'c21', topic:'Cyclic & Reactions', prompt:'[___] (table sugar) is a non-reducing disaccharide because both of its anomeric carbons are locked in its glycosidic bond.', answer:'sucrose', aliases:[], exp:'Without a free hemiacetal/hemiketal, sucrose cannot open to expose a reducing carbonyl.' },
+      { id:'c22', topic:'Cyclic & Reactions', prompt:'Reducing a sugar\'s carbonyl group (C=O) to a hydroxyl group (-OH) produces sugar alcohols called [___] (e.g., sorbitol, xylitol, mannitol).', answer:'alditols', aliases:['alditol'], exp:'Alditols are heat/acid-stable, non-cariogenic, and insulin-independent.' },
+
+      // 3. Di- & Polysaccharides (8 cards)
+      { id:'c23', topic:'Di- & Polysaccharides', prompt:'Disaccharides form by removing a water molecule ([___]) to create a glycosidic bond, and are split by adding water (hydrolysis).', answer:'condensation', aliases:['dehydration','condensation reaction'], exp:'Condensation joins two monosaccharides via an α- or β-glycosidic bond.' },
+      { id:'c24', topic:'Di- & Polysaccharides', prompt:'[___] is the milk disaccharide composed of β-D-galactose + β-D-glucose linked by a β-glycosidic bond.', answer:'lactose', aliases:[], exp:'Maltose = α-Glc + α-Glc; Sucrose = α-Glc + β-Fru; Lactose = β-Gal + β-Glc.' },
+      { id:'c25', topic:'Di- & Polysaccharides', prompt:'A polysaccharide made of a single type of monosaccharide is a [___], whereas one with multiple monomer types is a heteropolysaccharide.', answer:'homopolysaccharide', aliases:['homopolysaccharides'], exp:'Starch, glycogen, and cellulose are all glucose homopolysaccharides.' },
+      { id:'c26', topic:'Di- & Polysaccharides', prompt:'The unbranched, linear/helical component of plant starch linked solely by α(1→4) glycosidic bonds is [___].', answer:'amylose', aliases:[], exp:'Amylopectin is the branched component of starch with α(1→6) branch points.' },
+      { id:'c27', topic:'Di- & Polysaccharides', prompt:'[___] is the animal energy-storage polysaccharide, structurally similar to amylopectin (α(1→4) and α(1→6)) but much more heavily branched.', answer:'glycogen', aliases:[], exp:'High branching allows rapid glucose mobilization in liver and muscle.' },
+      { id:'c28', topic:'Di- & Polysaccharides', prompt:'Cellulose is an unbranched structural plant cell wall polymer of β-D-glucose subunits linked by [___] glycosidic bonds.', answer:'beta(1->4)', aliases:['b(1->4)','β(1->4)','beta 1 4','beta 1-4','b 1 4','β 1 4','beta(1-4)'], exp:'Alternating up-down-up orientation creates straight, rigid fibers.' },
+      { id:'c29', topic:'Di- & Polysaccharides', prompt:'Mammals lack the enzyme [___] needed to hydrolyze cellulose\'s β(1→4) bonds, though ruminant gut bacteria and fungi possess it.', answer:'cellulase', aliases:['cellulases'], exp:'Indigestible cellulose serves as essential dietary fiber ("roughage") in humans.' },
+      { id:'c30', topic:'Di- & Polysaccharides', prompt:'Soluble dietary fiber forms viscous gels in the stomach to slow [___] and binds bile acids/cholesterol, while insoluble fiber speeds intestinal transit.', answer:'gastric emptying', aliases:['nutrient absorption','gastric transit'], exp:'Dietary fiber lowers blood cholesterol and dilutes colonic carcinogens.' },
+
+      // 4. Digestion & Clinical (5 cards)
+      { id:'c31', topic:'Digestion & Clinical', prompt:'Because salivary and pancreatic α-amylase cleave only internal α(1→4) bonds and NOT α(1→6) branch points, starch digestion leaves branched oligosaccharides called [___].', answer:'dextrins', aliases:['alpha-dextrins','alpha-limit dextrins','dextrin','limit dextrins'], exp:'Brush border isomaltase is required to cleave the α(1→6) branch points of dextrins.' },
+      { id:'c32', topic:'Digestion & Clinical', prompt:'On the small intestinal brush border, [___] cleaves isomaltose and α-dextrins into free D-glucose.', answer:'isomaltase', aliases:[], exp:'Brush border α-glucosidases include maltase, sucrase, glucoamylase, and isomaltase.' },
+      { id:'c33', topic:'Digestion & Clinical', prompt:'Unlike other brush border enzymes (which are α-glucosidases), lactase is a [___] that cleaves the β(1→4) bond of lactose.', answer:'beta-galactosidase', aliases:['b-galactosidase','β-galactosidase','beta galactosidase'], exp:'Lactase hydrolyzes lactose into glucose and galactose.' },
+      { id:'c34', topic:'Digestion & Clinical', prompt:'The oral Type 2 diabetes drug [___] inhibits brush border α-glucosidases to delay carbohydrate absorption and control postprandial hyperglycemia.', answer:'acarbose', aliases:[], exp:'Acarbose blunts post-meal blood glucose spikes.' },
+      { id:'c35', topic:'Digestion & Clinical', prompt:'In [___], age-related lactase deficiency sends undigested lactose to colonic bacteria, generating CO2, H2, and organic acids that cause bloating, cramps, and diarrhea.', answer:'lactose intolerance', aliases:['lactase deficiency'], exp:'Common in Asian, African, and Hispanic adult populations.' },
+
+      // 5. Glycoconjugates & Recognition (6 cards)
+      { id:'c36', topic:'Glycoconjugates & Recognition', prompt:'Major components of extracellular matrices made of a core protein covalently joined to glycosaminoglycan (GAG) chains are [___].', answer:'proteoglycans', aliases:['proteoglycan'], exp:'Examples of GAG chains include heparan sulfate, chondroitin sulfate, and hyaluronate.' },
+      { id:'c37', topic:'Glycoconjugates & Recognition', prompt:'Dense negatively charged [___] (and carboxyl) groups on GAGs act like magnets to retain water for cartilage cushioning and synovial fluid lubrication.', answer:'sulfate', aliases:['sulphate','sulfate groups','sulphate groups','so4'], exp:'High negative charge density traps water for shock absorption and tissue turgor.' },
+      { id:'c38', topic:'Glycoconjugates & Recognition', prompt:'[___] consist of oligosaccharides covalently linked to sphingolipids and are abundant in neurons for nerve conduction and myelin formation.', answer:'glycosphingolipids', aliases:['glycosphingolipid','glycolipids'], exp:'Glycoproteins have oligosaccharides on proteins; glycosphingolipids have them on sphingolipids.' },
+      { id:'c39', topic:'Glycoconjugates & Recognition', prompt:'In the ABO blood group system, Type A RBC glycoproteins end with [___] (GalNAc), whereas Type B ends with α-D-galactose.', answer:'N-acetylgalactosamine', aliases:['galnac','n acetylgalactosamine'], exp:'Type AB has both terminal sugars; Type O lacks both (bare H-antigen).' },
+      { id:'c40', topic:'Glycoconjugates & Recognition', prompt:'Influenza virus uses surface [___] (HA) to bind host sialic acid for viral entry, and neuraminidase (NA) to cleave sialic acid for viral release.', answer:'hemagglutinin', aliases:['ha','hemagglutinin a'], exp:'HA = entry key; NA = release scissors.' },
+      { id:'c41', topic:'Glycoconjugates & Recognition', prompt:'Cholera toxin produced by Vibrio cholerae enters intestinal epithelial cells by binding the glycosphingolipid monosialoganglioside [___].', answer:'GM1', aliases:['gm1 ganglioside','monosialoganglioside gm1'], exp:'Pathogens and toxins exploit specific host cell-surface glycoconjugates.' },
+
+      // 6. HbA1c & Glucuronidation (4 cards)
+      { id:'c42', topic:'HbA1c & Glucuronidation', prompt:'Glycated hemoglobin ([___]) forms spontaneously (non-enzymatically) via a Schiff base; glucose reacts at only 13% the rate of fructose and 21% of galactose.', answer:'HbA1c', aliases:['hba1c','glycohemoglobin','glycosylated hemoglobin'], exp:'Elevated HbA1c generates free radicals (ROS) causing RBC aggregation and high blood viscosity.' },
+      { id:'c43', topic:'HbA1c & Glucuronidation', prompt:'Because red blood cells live ~120 days, an HbA1c test reflects average plasma glucose over the past 2–3 months; a level of [___] or higher diagnoses diabetes.', answer:'6.5%', aliases:['6.5','>=6.5%','>=6.5'], exp:'Normal: <5.7%; Prediabetes: 5.7%–6.4%; Diabetes: ≥6.5%.' },
+      { id:'c44', topic:'HbA1c & Glucuronidation', prompt:'[___] is catalyzed by UGT enzymes using UDP-glucuronic acid to render lipophilic drugs and toxins water-soluble and inactive for bile/urine excretion.', answer:'glucuronidation', aliases:['glucuronide formation'], exp:'Humans have 22 UGT enzymes that conjugate -OH, -COOH, and -NH2 groups.' },
+      { id:'c45', topic:'HbA1c & Glucuronidation', prompt:'Because hepatic UGT1A1 takes days to weeks after birth to mature and conjugate heme-derived [___], newborns often develop physiological jaundice.', answer:'bilirubin', aliases:['unconjugated bilirubin'], exp:'Heme → biliverdin → unconjugated bilirubin → (UGT1A1) → water-soluble conjugated bilirubin.' }
+    ];
+
+    // MODE 2C: 4 INTERACTIVE PATHWAY SEQUENCERS
+    const SEQUENCES = {
+      dig: {
+        desc: 'Click the 5 stages of Carbohydrate Digestion & Absorption in exact anatomical order:',
+        steps: [
+          'Mouth: Salivary α-amylase initiates breakdown of starch α(1→4) bonds',
+          'Stomach: Acidic environment pauses carbohydrate digestion',
+          'Small Intestine Lumen: Pancreatic α-amylase hydrolyzes starch into maltose, maltotriose, and α-dextrins',
+          'Brush Border: α-Glucosidases (maltase, sucrase, glucoamylase, isomaltase) & lactase yield monosaccharides',
+          'Intestinal Lining: Monosaccharides (glucose, galactose, fructose) enter bloodstream via active transport'
+        ]
+      },
+      taut: {
+        desc: 'Click the 4 steps of the Ketose Reducing Mechanism (Tautomerization) in exact order:',
+        steps: [
+          'Ketose (D-fructose) is placed in alkaline OH- solution (Benedict\'s or Tollens\' reagent)',
+          'Base-catalyzed proton transfer forms a temporary Enediol intermediate',
+          'Enediol rearranges into Aldose forms (D-glucose and D-mannose) with free aldehyde groups',
+          'Free aldehyde reduces Cu2+ to brick-red Cu2O precipitate (or Ag+ to metallic Ag mirror)'
+        ]
+      },
+      bili: {
+        desc: 'Click the 5 steps of Bilirubin Metabolism & Glucuronidation in exact physiological order:',
+        steps: [
+          'Senescent red blood cells break down and release hemoglobin (heme)',
+          'Heme oxygenase converts heme into biliverdin (releasing Fe2+ and CO)',
+          'Biliverdin reductase (using NADPH) reduces biliverdin into unconjugated bilirubin',
+          'Hepatic UGT1A1 conjugates bilirubin with UDP-glucuronate into water-soluble conjugated bilirubin',
+          'Water-soluble conjugated bilirubin is safely excreted via bile'
+        ]
+      },
+      flu: {
+        desc: 'Click the 4 steps of Influenza Viral Entry & Release via Sialic Acid in exact order:',
+        steps: [
+          'Influenza surface Hemagglutinin (HA) recognizes and binds host cell sialic acid (neuraminic acid)',
+          'HA binding facilitates viral attachment and entry into the host cell',
+          'The virus replicates and assembles newly formed viral particles inside the host cell',
+          'Viral surface Neuraminidase (NA) cleaves sialic acid glycosidic bonds to release new virions'
+        ]
+      }
+    };
+
+    // MODE 3: 5 RAPID-FIRE CLASSIFIERS
+    const CLASSIFIERS = {
+      sug: {
+        buckets: ['Aldose Monosaccharide', 'Ketose Monosaccharide', 'Disaccharide', 'Polysaccharide'],
+        items: [
+          { p:'Glucose (primary blood sugar; aldohexose)', a:'Aldose Monosaccharide', e:'6-carbon aldose monomer.' },
+          { p:'Fructose (fruit sugar; ketohexose)', a:'Ketose Monosaccharide', e:'6-carbon ketose monomer.' },
+          { p:'Galactose (milk sugar building block)', a:'Aldose Monosaccharide', e:'6-carbon aldose monomer.' },
+          { p:'Ribose (RNA, ATP, NAD+, CoA sugar)', a:'Aldose Monosaccharide', e:'5-carbon aldopentose.' },
+          { p:'Dihydroxyacetone (smallest 3C ketose)', a:'Ketose Monosaccharide', e:'3-carbon ketotriose.' },
+          { p:'Glyceraldehyde (smallest 3C chiral aldose)', a:'Aldose Monosaccharide', e:'3-carbon aldotriose.' },
+          { p:'Sucrose (α-D-glucose + β-D-fructose; table sugar)', a:'Disaccharide', e:'Non-reducing double sugar.' },
+          { p:'Lactose (β-D-galactose + β-D-glucose; milk sugar)', a:'Disaccharide', e:'Reducing double sugar.' },
+          { p:'Glycogen (highly branched animal glucose store)', a:'Polysaccharide', e:'Complex storage homopolysaccharide.' },
+          { p:'Cellulose (rigid plant cell wall fiber)', a:'Polysaccharide', e:'Complex structural homopolysaccharide.' }
+        ]
+      },
+      poly: {
+        buckets: ['Amylose', 'Amylopectin', 'Glycogen', 'Cellulose'],
+        items: [
+          { p:'Unbranched, linear/helical plant starch with only α(1→4) bonds', a:'Amylose', e:'Coils into a helix.' },
+          { p:'Branched plant starch with α(1→4) chains and α(1→6) branch points', a:'Amylopectin', e:'Branched plant energy store.' },
+          { p:'Animal energy storage in liver & muscle; more heavily branched than amylopectin', a:'Glycogen', e:'Rapidly mobilized animal glucose store.' },
+          { p:'Unbranched plant cell wall polymer with β(1→4) bonds', a:'Cellulose', e:'Alternating up-down-up rigid straight chains.' },
+          { p:'Indigestible by mammals (dietary fiber); degraded by bacterial/fungal cellulase', a:'Cellulose', e:'Humans lack cellulase.' },
+          { p:'Directly hydrolyzed to glucose by brush border glucoamylase', a:'Amylose', e:'Linear α(1→4) glucose polymer.' },
+          { p:'Degraded by α-amylase into α-limit dextrins in plant-derived foods', a:'Amylopectin', e:'α-amylase cannot cleave α(1→6) branches.' },
+          { p:'Primary animal tissue polysaccharide found in liver and meats', a:'Glycogen', e:'Animal counterpart to plant starch.' }
+        ]
+      },
+      enz: {
+        buckets: ['α-Amylase', 'Brush Border α-Glucosidase', 'β-Galactosidase (Lactase)'],
+        items: [
+          { p:'Salivary amylase (initiates starch cleavage in the mouth)', a:'α-Amylase', e:'Cleaves internal α(1→4) bonds.' },
+          { p:'Pancreatic amylase (cleaves starch to maltose, maltotriose & dextrins)', a:'α-Amylase', e:'Cannot cleave α(1→6) branch points.' },
+          { p:'Maltase (cleaves maltose and maltotriose into glucose)', a:'Brush Border α-Glucosidase', e:'Terminal α(1→4) hydrolysis.' },
+          { p:'Sucrase (cleaves sucrose into glucose + fructose)', a:'Brush Border α-Glucosidase', e:'Brush border α-glucosidase.' },
+          { p:'Glucoamylase (cleaves glucose units from amylose)', a:'Brush Border α-Glucosidase', e:'Brush border α-glucosidase.' },
+          { p:'Isomaltase (cleaves isomaltose and α-dextrin branch points)', a:'Brush Border α-Glucosidase', e:'Handles α(1→6) dextrin branches.' },
+          { p:'Lactase (cleaves β(1→4) bond in lactose → glucose + galactose)', a:'β-Galactosidase (Lactase)', e:'The ONLY brush border carb enzyme that is a β-galactosidase.' },
+          { p:'Enzyme class inhibited by Acarbose in Type 2 diabetes', a:'Brush Border α-Glucosidase', e:'Acarbose does NOT inhibit lactase.' }
+        ]
+      },
+      glyco: {
+        buckets: ['Proteoglycan / GAG', 'Glycoprotein', 'Glycosphingolipid'],
+        items: [
+          { p:'Heparan sulfate chains on core protein in Extracellular Matrix (ECM)', a:'Proteoglycan / GAG', e:'Major structural ECM scaffold.' },
+          { p:'Hyaluronate & synovial fluid retaining water to lubricate joints', a:'Proteoglycan / GAG', e:'Dense negative charges act as water magnets.' },
+          { p:'Chondroitin sulfate in cartilage, bone, tendons, cornea, and skin', a:'Proteoglycan / GAG', e:'Repeating negatively charged disaccharides.' },
+          { p:'ABO blood group oligosaccharide tags on RBC surfaces', a:'Glycoprotein', e:'GalNAc (A) and α-D-galactose (B) on glycoproteins.' },
+          { p:'Highly heterogeneous oligosaccharides for cell recognition & lectin binding', a:'Glycoprotein', e:'Rich in biological recognition information.' },
+          { p:'Influenza Hemagglutinin (HA) binding host sialic acid for entry', a:'Glycoprotein', e:'Viral recognition of host surface glycoproteins.' },
+          { p:'Abundant in neurons; supports nerve conduction and myelin formation', a:'Glycosphingolipid', e:'Oligosaccharides linked to sphingolipids.' },
+          { p:'Monosialoganglioside GM1 receptor bound by Cholera toxin', a:'Glycosphingolipid', e:'Vibrio cholerae toxin binds intestinal GM1.' }
+        ]
+      },
+      clin: {
+        buckets: ['Reducing Sugar / Redox', 'Alditols', 'Diabetes / HbA1c', 'Detoxification / UGT'],
+        items: [
+          { p:'Brick-red Cu2O precipitate in Benedict\'s test or silver mirror in Tollens\' test', a:'Reducing Sugar / Redox', e:'Classic redox tests for free/exposed aldehydes.' },
+          { p:'Alkaline enediol tautomerization allowing fructose to reduce Cu2+', a:'Reducing Sugar / Redox', e:'Converts ketose to aldose in base.' },
+          { p:'Xylitol and sorbitol in sugar-free gum (non-cariogenic, insulin-independent)', a:'Alditols', e:'Reduced sugar alcohols.' },
+          { p:'HbA1c ≥ 6.5% reflecting 2–3 months average blood glucose (~120-day RBCs)', a:'Diabetes / HbA1c', e:'Diagnostic threshold for diabetes.' },
+          { p:'Acarbose blunting postprandial hyperglycemia by inhibiting α-glucosidases', a:'Diabetes / HbA1c', e:'Oral Type 2 diabetes medication.' },
+          { p:'Increased intracellular ROS, RBC aggregation, and high blood viscosity', a:'Diabetes / HbA1c', e:'Pathophysiological consequence of elevated HbA1c.' },
+          { p:'UDP-glucuronic acid conjugation increasing water solubility for bile/urine excretion', a:'Detoxification / UGT', e:'Catalyzed by 22 human UGT enzymes.' },
+          { p:'Neonatal physiological jaundice from immature hepatic UGT1A1', a:'Detoxification / UGT', e:'Delayed bilirubin conjugation after birth.' }
+        ]
+      }
+    };
+
+    // MODE 4: 22 HIGH-YIELD APPLICATION & CLINICAL MCQS
+    const MCQ_BANK = [
+      { id:'q1', topic:'Cyclic & Reactions', q:'Cyclic D-glucose has no visible aldehyde group in its Haworth ring, yet it gives a strong brick-red Cu2O precipitate in Benedict\'s test. Why?', opts:['In aqueous solution, cyclic D-glucose spontaneously undergoes mutarotation to its open-chain form, exposing a free aldehyde group that reduces Cu2+.','The C6 -CH2OH group directly reduces Cu2+ without the ring opening.','Benedict\'s reagent hydrolyzes glucose into two 3-carbon trioses.','Only the α-anomer can reduce Cu2+, while the β-anomer cannot.'], ans:0, rat:'Mutarotation keeps cyclic glucose in equilibrium with its open-chain aldehyde form; as the aldehyde is oxidized, equilibrium shifts to open more rings.' },
+      { id:'q2', topic:'Cyclic & Reactions', q:'D-Fructose is a ketose (ketone at C2) with no aldehyde group. Why does it still produce a metallic silver mirror in Tollens\' test (basic Ag+/NH3)?', opts:['Under alkaline conditions, fructose undergoes tautomerization via an enediol intermediate to form aldoses (glucose & mannose), which are oxidized.','Ketones are oxidized directly by Ag+ without any structural change.','Tollens\' reagent converts fructose into sucrose.','Ammonia attaches to C2 to create a glucuronide.'], ans:0, rat:'Ketoses must first tautomerize to aldoses via an enediol intermediate in basic solution before acting as reducing sugars.' },
+      { id:'q3', topic:'Cyclic & Reactions', q:'Why does sucrose test NEGATIVE (remains blue) in Benedict\'s test, whereas maltose and lactose test POSITIVE?', opts:['Both anomeric carbons of sucrose (C1 of glucose and C2 of fructose) are locked in the glycosidic bond, preventing ring opening and free carbonyl formation.','Sucrose is insoluble in water and cannot mix with Cu2+.','Maltose and lactose contain sulfate groups that reduce Cu2+.','Sucrose is made of two ketoses that cannot tautomerize.'], ans:0, rat:'Maltose and lactose each retain one free hemiacetal anomeric carbon that can mutarotate open; sucrose has none.' },
+      { id:'q4', topic:'Structure & Chirality', q:'An aldohexose has 4 chiral centers (C2–C5). Which set of stereochemical statements is completely accurate?', opts:['2^4 = 16 stereoisomers; D-glucose & L-glucose are enantiomers; D-mannose & D-galactose are diastereomers; a 1:1 D/L mix is racemic (0° rotation).','2^6 = 64 stereoisomers; D-mannose & D-galactose are enantiomers; a 1:1 D/L mix rotates light +90°.','2^4 = 16 stereoisomers; D-glucose & L-glucose are diastereomers.','Glucose has only 1 chiral center (C5), yielding 2 stereoisomers.'], ans:0, rat:'4 chiral centers = 16 stereoisomers (8 D, 8 L); mirror images = enantiomers; non-mirror stereoisomers = diastereomers; 1:1 D/L = racemic (cancels rotation).' },
+      { id:'q5', topic:'Cyclic & Reactions', q:'Looking at a Haworth projection of a cyclic hexose, the C6 (-CH2OH) group points UP and the C1 anomeric -OH group also points UP. How is this sugar classified?', opts:['β-D-hexose (C6 UP = D-form; anomeric -OH on the SAME side as C6 = β-anomer).','α-D-hexose (anomeric -OH on same side as C6 = α).','β-L-hexose (C6 UP = L-form).','α-L-hexose.'], ans:0, rat:'In Haworth projections, C6 UP = D-form (DOWN = L-form); anomeric -OH opposite C6 = α, same side as C6 = β.' },
+      { id:'q6', topic:'Cyclic & Reactions', q:'Why are alditols such as xylitol and sorbitol widely used in sugar-free chewing gum and diabetic snacks?', opts:['They are sugar alcohols (carbonyl reduced to -OH) that are heat/acid-stable, non-cariogenic (not used by oral bacteria), and metabolized independently of insulin.','They are oxidized aldonic acids that stimulate insulin secretion.','They inhibit pancreatic α-amylase in the mouth.','They contain β(1→4) cellulose bonds that block tooth enamel loss.'], ans:0, rat:'Reducing C=O to -OH creates alditols, which oral bacteria cannot ferment into cavity-causing acids and which do not require insulin.' },
+      { id:'q7', topic:'Di- & Polysaccharides', q:'Starch (amylose) and cellulose are both unbranched polymers of D-glucose. Why can humans digest starch for energy but NOT cellulose?', opts:['Amylose has α(1→4) bonds forming digestible helices, whereas cellulose has β(1→4) bonds with alternating up-down-up subunits forming straight rigid fibers that mammalian enzymes cannot cleave.','Cellulose is composed of L-glucose, which is toxic to human enzymes.','Amylose contains β(1→4) bonds while cellulose contains α(1→6) bonds.','Starch is water-insoluble while cellulose dissolves instantly in saliva.'], ans:0, rat:'Human α-amylases only hydrolyze α(1→4) linkages; β(1→4) bonds require bacterial or fungal cellulase.' },
+      { id:'q8', topic:'Digestion & Clinical', q:'After salivary and pancreatic α-amylase digest dietary amylopectin, branched oligosaccharides called α-limit dextrins remain. Why, and which enzyme finishes them?', opts:['α-Amylases cannot cleave α(1→6) branch points; brush border isomaltase cleaves α-dextrins and isomaltose into glucose.','α-Amylases only work in the stomach; lactase finishes dextrins.','α-Amylases cannot cleave α(1→4) bonds; sucrase finishes dextrins.','Dextrins are indigestible fiber excreted unchanged in stool.'], ans:0, rat:'α-Amylases cut internal α(1→4) bonds only; brush border isomaltase handles α(1→6) branches.' },
+      { id:'q9', topic:'Digestion & Clinical', q:'A patient with Type 2 diabetes starts oral Acarbose before meals. How does Acarbose work, and which brush border enzyme is NOT its target?', opts:['It inhibits proximal small intestinal α-glucosidases (maltase, sucrase, glucoamylase, isomaltase) to blunt postprandial hyperglycemia; lactase (a β-galactosidase) is NOT an α-glucosidase.','It inhibits lactase to prevent milk sugar absorption; sucrase is unaffected.','It stimulates pancreatic β-cells to double insulin release.','It binds directly to HbA1c to lower blood viscosity.'], ans:0, rat:'Acarbose delays terminal α-glucosidase digestion/absorption of starch and sucrose to control post-meal glucose spikes.' },
+      { id:'q10', topic:'Digestion & Clinical', q:'An adult patient experiences abdominal bloating, cramps, flatulence, and diarrhea 1 hour after drinking milk. What is the exact biochemical mechanism?', opts:['Age-related lactase (β-galactosidase) deficiency allows undigested lactose to reach the colon, where enteric bacteria ferment it into gases (CO2, H2) and organic acids.','Excessive salivary α-amylase rapidly ferments lactose in the stomach.','Lactose triggers an IgE-mediated mast cell release in the duodenum.','Lactose blocks UGT1A1 conjugation in the liver.'], ans:0, rat:'Without small-intestinal lactase, colonic bacterial fermentation generates gas (CO2/H2) and osmotically active organic acids.' },
+      { id:'q11', topic:'Di- & Polysaccharides', q:'Which comparison accurately distinguishes the gastrointestinal actions of Soluble vs. Insoluble dietary fiber?', opts:['Soluble fiber (oats, citrus, legumes) forms viscous gels that slow gastric emptying and bind cholesterol/bile acids; Insoluble fiber (cellulose, wheat bran) adds stool bulk, accelerates transit, and dilutes carcinogens.','Soluble fiber accelerates transit; Insoluble fiber dissolves completely into glucose.','Insoluble fiber is digested by pancreatic amylase; Soluble fiber is digested by lactase.','Both types increase postprandial blood glucose spikes.'], ans:0, rat:'Soluble = viscous gel (delays emptying/absorption, lowers cholesterol); Insoluble = bulk & faster transit (lowers colon cancer risk).' },
+      { id:'q12', topic:'Glycoconjugates & Recognition', q:'Why are glycosaminoglycans (GAGs) such as hyaluronate and chondroitin sulfate uniquely effective at cushioning joint cartilage and hydrating skin?', opts:['Their repeating disaccharide units carry dense negative charges (e.g., sulfate and carboxyl groups) that attract and retain large amounts of water.','They are completely hydrophobic lipids that repel water out of joints.','They form rigid β(1→4) cellulose microfibrils inside synovial fluid.','They are positively charged proteins that bind hemoglobin.'], ans:0, rat:'High negative charge density turns GAGs/proteoglycans into biological "water magnets" for lubrication and shock absorption.' },
+      { id:'q13', topic:'Glycoconjugates & Recognition', q:'What is the exact carbohydrate difference on RBC surface glycoproteins that distinguishes Blood Group A, B, AB, and O?', opts:['Type A adds terminal N-acetylgalactosamine (GalNAc); Type B adds terminal α-D-galactose; Type AB has both; Type O lacks both terminal sugars (bare H antigen).','Type A has glucose; Type B has fructose; Type O has cellulose.','Type A has sialic acid; Type B has GM1 ganglioside.','ABO groups are determined strictly by amino acid mutations with no sugars involved.'], ans:0, rat:'Specific glycosyltransferases add GalNAc (A gene) or α-D-galactose (B gene) onto the core H-antigen oligosaccharide.' },
+      { id:'q14', topic:'Glycoconjugates & Recognition', q:'A new antiviral drug inhibits Influenza Neuraminidase (NA) while leaving Hemagglutinin (HA) intact. Which step of the viral lifecycle is blocked?', opts:['Viral release from host cells (NA normally cleaves host sialic acid glycosidic bonds to free new virions), whereas HA-mediated viral entry can still occur.','Viral entry into host cells via sialic acid binding.','Cholera toxin binding to GM1 ganglioside.','Glycogenolysis inside infected lung cells.'], ans:0, rat:'HA binds sialic acid for entry; NA cleaves sialic acid to release progeny virions.' },
+      { id:'q15', topic:'Glycoconjugates & Recognition', q:'How does Cholera toxin secreted by Vibrio cholerae recognize and enter human intestinal epithelial cells?', opts:['It binds specifically to monosialoganglioside GM1, a cell-surface glycosphingolipid.','It binds to α-glucosidase brush border enzymes.','It binds to N-acetylgalactosamine on RBCs.','It enters via passive diffusion without any surface receptor.'], ans:0, rat:'Cholera toxin targets the oligosaccharide headgroup of the glycosphingolipid GM1.' },
+      { id:'q16', topic:'HbA1c & Glucuronidation', q:'Patient X has an HbA1c of 6.1%, and Patient Y has an HbA1c of 6.8%. How are they classified, and what timeframe does HbA1c reflect?', opts:['Patient X: Prediabetes (5.7–6.4%); Patient Y: Diabetes (≥6.5%); reflects 2–3 months average plasma glucose (~120-day RBC lifespan).','Patient X: Normal; Patient Y: Prediabetes; reflects the past 24 hours.','Both have Diabetes; reflects the past 7 days.','Patient X: Diabetes; Patient Y: Normal; reflects 12 months.'], ans:0, rat:'HbA1c cutoffs: <5.7% Normal, 5.7–6.4% Prediabetes, ≥6.5% Diabetes; tied to the ~120-day RBC lifespan.' },
+      { id:'q17', topic:'HbA1c & Glucuronidation', q:'Which statement accurately explains both the chemical formation and microvascular harm of elevated HbA1c in uncontrolled diabetes?', opts:['Glucose binds hemoglobin non-enzymatically (at 13% the rate of fructose & 21% of galactose); elevated HbA1c increases intracellular free radicals (ROS), altering RBC membranes to cause aggregation, high blood viscosity, and impaired flow.','UGT enzymes actively attach glucose to hemoglobin, making RBCs burst immediately.','Glucose reacts 10× faster with hemoglobin than fructose does.','HbA1c decreases blood viscosity and prevents clotting.'], ans:0, rat:'Non-enzymatic glycation generates ROS inside RBCs, impairing membrane deformability and microvascular rheology.' },
+      { id:'q18', topic:'HbA1c & Glucuronidation', q:'What is the biochemical mechanism and physiological purpose of hepatic glucuronidation?', opts:['UGT enzymes covalently transfer glucuronic acid from UDP-glucuronic acid onto -OH, -COOH, or -NH2 groups, increasing water solubility, abolishing biological activity, and facilitating bile/urine excretion.','UGT enzymes remove sugar groups from drugs to make them more lipid-soluble.','Glucuronidation converts glucose into glycogen for muscle storage.','Glucuronidation activates lipophilic carcinogens to boost immune defense.'], ans:0, rat:'22 human UGT enzymes detoxify drugs, steroids, and bilirubin by tagging them with water-soluble glucuronic acid.' },
+      { id:'q19', topic:'HbA1c & Glucuronidation', q:'A healthy 3-day-old newborn develops mild yellowing of the skin ("physiological jaundice") that resolves within two weeks. What is the underlying cause?', opts:['Hepatic UGT1A1 takes several days to weeks after birth to fully mature, temporarily delaying conjugation and excretion of heme-derived bilirubin.','Newborns lack pancreatic α-amylase to digest breast milk lactose.','Newborns have abnormally high HbA1c from maternal fructose.','Newborn red blood cells live for 365 days instead of 120 days.'], ans:0, rat:'Immature neonatal UGT causes transient accumulation of unconjugated bilirubin until enzyme expression ramps up.' },
+      { id:'q20', topic:'Di- & Polysaccharides', q:'How does animal glycogen structurally compare to plant amylopectin?', opts:['Both are branched α-D-glucose polymers with α(1→4) chains and α(1→6) branch points, but glycogen is much more heavily branched.','Glycogen contains β(1→4) bonds while amylopectin contains α(1→4) bonds.','Amylopectin is unbranched while glycogen is branched.','Glycogen is a heteropolysaccharide containing galactose and glucose.'], ans:0, rat:'Extensive branching in glycogen provides many non-reducing ends for rapid enzymatic breakdown.' },
+      { id:'q21', topic:'Structure & Chirality', q:'Which set of essential biomolecules all incorporate the 5-carbon aldopentose Ribose (or deoxyribose) as a non-energy structural component?', opts:['RNA, DNA (deoxyribose), ATP, NAD+, and Coenzyme A.','Glycogen, starch, cellulose, and lactose.','Cholesterol, triglycerides, and palmitic acid.','Albumin, fibrinogen, and bilirubin.'], ans:0, rat:'Ribose is a core structural unit of nucleic acids (via phosphodiester bonds), ATP, NAD+, and CoA.' },
+      { id:'q22', topic:'Structure & Chirality', q:'Which option accurately matches dietary micronutrients and water with their primary physiological functions?', opts:['Vitamins = coenzymes for enzymes; Minerals = enzyme cofactors & osmotic pressure; Water = solvent, vascular transport & body fluids.','Vitamins = primary energy fuel; Minerals = cell membrane lipids; Water = enzyme coenzyme.','Minerals = hormones; Vitamins = structural muscle fibers; Water = genetic code.','Carbohydrates = enzyme cofactors; Proteins = solvent; Fats = osmotic pressure only.'], ans:0, rat:'Macronutrients supply energy/structure; vitamins act as coenzymes; minerals act as cofactors & osmotic regulators; water is the biological solvent.' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (medf1010_l04_carbohydrates_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'medf1010_l04_carbohydrates_v1';
+
+    const state = {
+      mode: 'typing',
+      theme: null,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      mcqCorrect: 0,
+      mcqTotal: 0,
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Lab
+      labSub: 'stereo',
+      mutaMode: 'alpha',
+      assaySugar: 'glucose',
+      assayTest: 'benedict',
+      assayProgress: 0,
+      glycPreset: 'normal',
+      seqKey: 'dig',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // Classifiers
+      classKey: 'sug',
+      classIdx: 0,
+      classScore: 0,
+      classAttempted: 0,
+      classAnswered: false,
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 0;
+          state.bestStreak = d.bestStreak || 0;
+          state.mastered = new Set(d.masteredIds || []);
+          state.missed = new Set(d.missedIds || []);
+          state.mcqCorrect = d.mcqCorrect || 0;
+          state.mcqTotal = d.mcqTotal || 0;
+          state.theme = d.theme || null;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          masteredIds: [...state.mastered],
+          missedIds: [...state.missed],
+          mcqCorrect: state.mcqCorrect,
+          mcqTotal: state.mcqTotal,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const dark = state.theme
+        ? state.theme === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      state.theme = dark ? 'dark' : 'light';
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      saveProgress();
+    }
+
+    function updateStatsUI() {
+      const total = TYPING_CARDS.length + MCQ_BANK.length;
+      const pct = Math.min(100, Math.round((state.mastered.size / total) * 100));
+      const mcqAcc = state.mcqTotal === 0 ? 0 : Math.round((state.mcqCorrect / state.mcqTotal) * 100);
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('streak-pill').title = `Best Streak: ${state.bestStreak}`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal} (${mcqAcc}%)`;
+      document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, ok, xpBase = 10, isMcq = false) {
+      if (isMcq) {
+        state.mcqTotal++;
+        if (ok) state.mcqCorrect++;
+      }
+      if (ok) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.xp += xpBase + Math.min(state.streak * 2, 20);
+        if (id) { state.mastered.add(id); state.missed.delete(id); }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0; state.streak = 0; state.bestStreak = 0;
+      state.mcqCorrect = 0; state.mcqTotal = 0;
+      state.mastered.clear(); state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress(); updateStatsUI();
+      filterTyping(); filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       NAVIGATION & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'lab', 'class', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'lab') resizeAllLabCanvases();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: ACTIVE RECALL TYPING DRILL (45 CARDS)
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim()
+        .replace(/α/g, 'alpha')
+        .replace(/β/g, 'beta')
+        .replace(/→/g, ' ')
+        .replace(/≥/g, '>=')
+        .replace(/['’\-–—_.,()/]/g, ' ')
+        .replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0, prefix = false, exact = false;
+      targets.forEach(t => {
+        if (t === typed) exact = true;
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (exact) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = 'Exact match!';
+      } else if (prefix) {
+        fill.style.width = Math.min(95, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--primary)';
+        txt.textContent = 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const words = c.answer.split(' ');
+        const counts = words.map(w => `${w.length} chars`).join(' + ');
+        box.textContent = `Hint 1/3 (${words.length} word${words.length > 1 ? 's' : ''}): ${counts}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split(' ').map(w => w[0] + w.slice(1).replace(/./g, '_')).join('   ');
+        box.textContent = `Hint 2/3 (First Letters): ${mask}`;
+      } else {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 3/3 (Half Reveal): ${mask}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8, false);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: INTERACTIVE CARB LABS
+       ========================================================================= */
+    function switchLabSub(sub) {
+      state.labSub = sub;
+      ['stereo', 'clin', 'seq'].forEach(s => {
+        document.getElementById('lab-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lab-tab-' + s).className = s === sub ? 'btn btn-primary' : 'btn';
+      });
+      resizeAllLabCanvases();
+    }
+
+    let hawCtx = null, hawW = 460, hawH = 270;
+    let assCtx = null, assW = 460, assH = 270;
+    let glyCtx = null, glyW = 680, glyH = 290;
+    let labTick = 0;
+
+    function sizeCanvas(id) {
+      const c = document.getElementById(id);
+      if (!c) return null;
+      const rect = c.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return null;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = rect.width * dpr;
+      c.height = rect.height * dpr;
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function resizeAllLabCanvases() {
+      const r1 = sizeCanvas('haworth-canvas');
+      if (r1) { hawCtx = r1.ctx; hawW = r1.w; hawH = r1.h; }
+      const r2 = sizeCanvas('assay-canvas');
+      if (r2) { assCtx = r2.ctx; assW = r2.w; assH = r2.h; }
+      const r3 = sizeCanvas('glyc-canvas');
+      if (r3) { glyCtx = r3.ctx; glyW = r3.w; glyH = r3.h; }
+    }
+
+    // --- LAB A1: HAWORTH & MUTAROTATION ---
+    function setMutaMode(m) {
+      state.mutaMode = m;
+      ['alpha', 'beta', 'open', 'auto'].forEach(k => {
+        document.getElementById('muta-btn-' + k).classList.toggle('active', k === m);
+      });
+      const note = document.getElementById('muta-note');
+      const badge = document.getElementById('muta-badge');
+      if (m === 'alpha') {
+        badge.textContent = 'α-D-Glucose (C1 -OH DOWN)';
+        note.innerHTML = '<strong>α-Anomer:</strong> C6 (-CH₂OH) points <strong>UP</strong> (D-form), while C1 anomeric -OH points <strong>DOWN</strong> (opposite side of ring plane).';
+      } else if (m === 'beta') {
+        badge.textContent = 'β-D-Glucose (C1 -OH UP)';
+        note.innerHTML = '<strong>β-Anomer:</strong> C6 (-CH₂OH) points <strong>UP</strong> (D-form) and C1 anomeric -OH also points <strong>UP</strong> (same side). More stable (~63% at equilibrium).';
+      } else if (m === 'open') {
+        badge.textContent = 'Open-Chain D-Glucose (Free -CHO)';
+        note.innerHTML = '<strong>Open-Chain Form (&lt;0.1%):</strong> Transient intermediate during mutarotation that exposes the reactive <strong>free aldehyde (C1=O)</strong>, making glucose a reducing sugar.';
+      } else {
+        badge.textContent = 'Auto Mutarotation Equilibrium';
+        note.innerHTML = '<strong>Dynamic Equilibrium:</strong> In water, α-D-glucose (~37%) ⇌ Open-chain (&lt;0.1%) ⇌ β-D-glucose (~63%) interconvert spontaneously.';
+      }
+    }
+
+    function drawHaworth(ctx, isDark) {
+      ctx.clearRect(0, 0, hawW, hawH);
+      let activeForm = state.mutaMode;
+      if (activeForm === 'auto') {
+        const cycle = labTick % 9;
+        activeForm = cycle < 3.5 ? 'alpha' : (cycle < 4.8 ? 'open' : 'beta');
+      }
+
+      const cx = hawW * 0.5, cy = hawH * 0.54;
+      const strokeCol = isDark ? '#e2e8f0' : '#0f172a';
+      const mutedCol = isDark ? '#94a3b8' : '#64748b';
+
+      if (activeForm === 'open') {
+        // Draw vertical Fischer Open-Chain D-Glucose
+        const topY = 36, step = 36;
+        ctx.strokeStyle = strokeCol; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx, topY + step * 5); ctx.stroke();
+
+        // Highlight C1 Aldehyde
+        ctx.fillStyle = isDark ? 'rgba(245,158,11,0.25)' : '#fef3c7';
+        ctx.beginPath(); ctx.roundRect(cx - 48, topY - 18, 96, 28, 8); ctx.fill();
+        ctx.fillStyle = '#d97706'; ctx.font = '800 13px monospace';
+        ctx.fillText('C1: -CHO', cx - 34, topY);
+
+        const rows = [
+          { c:'C2', l:'H', r:'OH' },
+          { c:'C3', l:'HO', r:'H' },
+          { c:'C4', l:'H', r:'OH' },
+          { c:'C5', l:'H', r:'OH (D-form)' }
+        ];
+        rows.forEach((row, i) => {
+          const y = topY + (i + 1) * step;
+          ctx.strokeStyle = strokeCol; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(cx - 24, y); ctx.lineTo(cx + 24, y); ctx.stroke();
+          ctx.fillStyle = row.c === 'C5' ? '#059669' : strokeCol;
+          ctx.font = '700 12px monospace';
+          ctx.fillText(row.l, cx - 44, y + 4);
+          ctx.fillText(row.r, cx + 30, y + 4);
+        });
+        ctx.fillStyle = mutedCol; ctx.font = '700 12px monospace';
+        ctx.fillText('C6: CH₂OH', cx - 32, topY + step * 5 + 16);
+        return;
+      }
+
+      // Draw 6-membered Pyranose Ring (Haworth)
+      // Vertices: O(top-right), C1(right), C2(bottom-right), C3(bottom-left), C4(left), C5(top-left)
+      const pts = {
+        C5: { x: cx - 54, y: cy - 34 },
+        O:  { x: cx + 32, y: cy - 34 },
+        C1: { x: cx + 74, y: cy + 4 },
+        C2: { x: cx + 38, y: cy + 44 },
+        C3: { x: cx - 46, y: cy + 44 },
+        C4: { x: cx - 84, y: cy + 4 }
+      };
+
+      ctx.strokeStyle = strokeCol; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(pts.C5.x, pts.C5.y);
+      ctx.lineTo(pts.O.x, pts.O.y);
+      ctx.lineTo(pts.C1.x, pts.C1.y);
+      ctx.lineTo(pts.C2.x, pts.C2.y);
+      ctx.lineTo(pts.C3.x, pts.C3.y);
+      ctx.lineTo(pts.C4.x, pts.C4.y);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Thick front bond (C2-C3)
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(pts.C2.x, pts.C2.y); ctx.lineTo(pts.C3.x, pts.C3.y); ctx.stroke();
+
+      // Ring Oxygen badge
+      ctx.beginPath(); ctx.arc(pts.O.x, pts.O.y, 13, 0, Math.PI * 2);
+      ctx.fillStyle = '#e11d48'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace';
+      ctx.fillText('O', pts.O.x - 4, pts.O.y + 4);
+
+      // C6 (-CH2OH) UP on C5 (D-form)
+      ctx.strokeStyle = '#059669'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(pts.C5.x, pts.C5.y); ctx.lineTo(pts.C5.x, pts.C5.y - 36); ctx.stroke();
+      ctx.fillStyle = '#059669'; ctx.font = '800 12px monospace';
+      ctx.fillText('C6: CH₂OH (UP = D)', pts.C5.x - 58, pts.C5.y - 44);
+
+      // Anomeric C1 (-OH)
+      const isAlpha = activeForm === 'alpha';
+      const ohY = isAlpha ? pts.C1.y + 40 : pts.C1.y - 40;
+      const hY = isAlpha ? pts.C1.y - 30 : pts.C1.y + 30;
+      const anomerCol = isAlpha ? '#4f46e5' : '#059669';
+
+      ctx.strokeStyle = anomerCol; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(pts.C1.x, pts.C1.y); ctx.lineTo(pts.C1.x, ohY); ctx.stroke();
+      ctx.fillStyle = anomerCol; ctx.font = '800 13px monospace';
+      ctx.fillText(isAlpha ? 'OH (DOWN = α)' : 'OH (UP = β)', pts.C1.x - 16, isAlpha ? ohY + 16 : ohY - 8);
+
+      ctx.strokeStyle = mutedCol; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(pts.C1.x, pts.C1.y); ctx.lineTo(pts.C1.x, hY); ctx.stroke();
+      ctx.fillStyle = mutedCol; ctx.font = '700 11px monospace';
+      ctx.fillText('H', pts.C1.x - 3, isAlpha ? hY - 6 : hY + 14);
+
+      // Carbon labels
+      ctx.fillStyle = mutedCol; ctx.font = '700 10px monospace';
+      ctx.fillText('C1*', pts.C1.x - 24, pts.C1.y + 4);
+      ctx.fillText('C2', pts.C2.x - 6, pts.C2.y - 8);
+      ctx.fillText('C3', pts.C3.x - 6, pts.C3.y - 8);
+      ctx.fillText('C4', pts.C4.x + 8, pts.C4.y + 4);
+      ctx.fillText('C5', pts.C5.x + 6, pts.C5.y + 14);
+    }
+
+    // --- LAB A2: VIRTUAL REDUCING SUGAR ASSAY BENCH ---
+    const ASSAY_INFO = {
+      glucose:  { pos:true,  mech:'<strong>Positive (Reducing Aldose):</strong> Cyclic D-glucose undergoes mutarotation to expose its free C1 aldehyde (-CHO), oxidizing to gluconic acid.' },
+      fructose: { pos:true,  mech:'<strong>Positive (Ketose Tautomerization):</strong> Under alkaline (OH⁻) test conditions, fructose tautomerizes via an <strong>enediol intermediate</strong> into aldoses (glucose/mannose).' },
+      maltose:  { pos:true,  mech:'<strong>Positive (Reducing Disaccharide):</strong> Linked α(1→4), leaving the second glucose unit with a <strong>free hemiacetal anomeric carbon</strong> that can open.' },
+      lactose:  { pos:true,  mech:'<strong>Positive (Reducing Disaccharide):</strong> Linked β(1→4), leaving the glucose unit with a <strong>free hemiacetal anomeric carbon</strong> capable of mutarotation.' },
+      sucrose:  { pos:false, mech:'<strong>Negative (Non-Reducing Disaccharide):</strong> Both anomeric carbons (C1 of α-glucose & C2 of β-fructose) are locked in the glycosidic bond — no free aldehyde can form!' }
+    };
+
+    function setAssaySugar(s) {
+      state.assaySugar = s;
+      state.assayProgress = 0;
+      ['glucose', 'fructose', 'maltose', 'lactose', 'sucrose'].forEach(k => {
+        document.getElementById('sug-' + k).classList.toggle('active', k === s);
+      });
+      updateAssayUI();
+    }
+
+    function setAssayTest(t) {
+      state.assayTest = t;
+      state.assayProgress = 0;
+      document.getElementById('test-benedict').className = t === 'benedict' ? 'btn btn-primary' : 'btn';
+      document.getElementById('test-tollens').className = t === 'tollens' ? 'btn btn-primary' : 'btn';
+      updateAssayUI();
+    }
+
+    function updateAssayUI() {
+      const info = ASSAY_INFO[state.assaySugar];
+      const badge = document.getElementById('assay-badge');
+      const exp = document.getElementById('assay-explain');
+      badge.className = 'badge ' + (info.pos ? 'ok' : 'err');
+      badge.textContent = info.pos
+        ? (state.assayTest === 'benedict' ? 'POSITIVE: Brick-Red Cu₂O' : 'POSITIVE: Silver Mirror Ag(s)')
+        : 'NEGATIVE: No Reaction';
+      exp.className = 'feedback-box ' + (info.pos ? 'ok' : 'err');
+      exp.innerHTML = info.mech;
+    }
+
+    function drawAssay(ctx, isDark) {
+      ctx.clearRect(0, 0, assW, assH);
+      state.assayProgress = Math.min(1, state.assayProgress + 0.015);
+      const p = state.assayProgress;
+      const info = ASSAY_INFO[state.assaySugar];
+
+      const tx = assW * 0.5, ty = 32, tw = 74, th = 190;
+      const strokeCol = isDark ? '#94a3b8' : '#334155';
+
+      // Liquid fill color
+      let liqCol = state.assayTest === 'benedict' ? '#0ea5e9' : 'rgba(148,163,184,0.22)';
+      if (info.pos && state.assayTest === 'benedict') {
+        // Interpolate blue -> orange -> brick red
+        const r = Math.round(14 + p * 195);
+        const g = Math.round(165 - p * 115);
+        const b = Math.round(233 - p * 200);
+        liqCol = `rgb(${r},${g},${b})`;
+      }
+
+      // Draw liquid inside test tube
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(tx - tw / 2 + 3, ty + 55, tw - 6, th - 58, [0, 0, 34, 34]);
+      ctx.fillStyle = liqCol;
+      ctx.fill();
+
+      // Tollens silver mirror coating
+      if (info.pos && state.assayTest === 'tollens') {
+        const grad = ctx.createLinearGradient(tx - tw / 2, ty, tx + tw / 2, ty);
+        grad.addColorStop(0, `rgba(226,232,240,${p * 0.92})`);
+        grad.addColorStop(0.5, `rgba(255,255,255,${p * 0.98})`);
+        grad.addColorStop(1, `rgba(148,163,184,${p * 0.9})`);
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Brick-red Cu2O precipitate particles at bottom
+      if (info.pos && state.assayTest === 'benedict' && p > 0.3) {
+        ctx.fillStyle = '#991b1b';
+        for (let i = 0; i < 16; i++) {
+          const px = tx - 22 + (i * 17) % 44;
+          const py = ty + th - 14 - (i % 4) * 5;
+          ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Test tube glass outline
+      ctx.strokeStyle = strokeCol; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(tx - tw / 2 - 4, ty);
+      ctx.lineTo(tx + tw / 2 + 4, ty);
+      ctx.moveTo(tx - tw / 2, ty);
+      ctx.lineTo(tx - tw / 2, ty + th - 36);
+      ctx.arc(tx, ty + th - 36, tw / 2, Math.PI, 0, true);
+      ctx.lineTo(tx + tw / 2, ty);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+      ctx.font = '800 12px monospace';
+      const title = state.assayTest === 'benedict'
+        ? (info.pos ? 'Cu²⁺ → Cu₂O ↓ (Brick-Red)' : 'Cu²⁺ Remains Blue')
+        : (info.pos ? 'Ag⁺ → Ag(s) Mirror' : 'Clear Solution (No Ag)');
+      ctx.fillText(title, tx - title.length * 3.6, ty + th + 26);
+    }
+
+    // --- LAB B: GLYCEMIC CURVE & HBA1C SIMULATOR ---
+    const GLYC_PRESETS = {
+      normal:   { badge:'Normal Carb Meal', cls:'badge', peak:155, peakT:45, gi:'Small Intestine: α-Amylase & Brush Border α-Glucosidases active → rapid glucose absorption.', exp:'<strong>Normal Meal:</strong> Salivary & pancreatic α-amylase + brush border α-glucosidases rapidly hydrolyze starch/sucrose, producing a classic postprandial glucose peak around 45–60 min.' },
+      acarbose: { badge:'Acarbose (Blunted Peak)', cls:'badge ok', peak:116, peakT:95, gi:'Proximal Small Intestine: Brush border α-glucosidases INHIBITED → slow, delayed glucose entry.', exp:'<strong>+ Acarbose:</strong> Competitively inhibits brush border α-glucosidases (maltase, sucrase, glucoamylase, isomaltase), flattening postprandial hyperglycemia in Type 2 diabetes.' },
+      lactose:  { badge:'Lactose Intolerance', cls:'badge err', peak:96, peakT:60, gi:'Small Intestine: LACTASE DEFICIENT → Colon: Bacteria ferment lactose → CO₂ + H₂ + Organic Acids!', exp:'<strong>Lactose Intolerance:</strong> Without β-galactosidase (lactase), milk lactose bypasses absorption and is fermented by colonic bacteria into gases (<strong>CO₂, H₂</strong>) and organic acids (bloating, cramps, diarrhea).' },
+      fiber:    { badge:'High Dietary Fiber', cls:'badge ok', peak:122, peakT:85, gi:'Stomach: Viscous soluble fiber gel slows gastric emptying & binds cholesterol/bile acids.', exp:'<strong>+ High Dietary Fiber:</strong> Soluble fiber forms a viscous gel slowing gastric emptying and glucose absorption while binding bile acids/cholesterol; insoluble fiber speeds colonic transit.' }
+    };
+
+    function setGlycPreset(p) {
+      state.glycPreset = p;
+      ['normal', 'acarbose', 'lactose', 'fiber'].forEach(k => {
+        document.getElementById('gpre-' + k).classList.toggle('active', k === p);
+      });
+      const info = GLYC_PRESETS[p];
+      const b = document.getElementById('glyc-badge');
+      b.className = info.cls;
+      b.textContent = info.badge;
+      document.getElementById('glyc-explain').innerHTML = info.exp;
+    }
+
+    function drawGlycCanvas(ctx, isDark) {
+      ctx.clearRect(0, 0, glyW, glyH);
+      const padL = 52, padR = 24, padT = 30, padB = 64;
+      const gw = glyW - padL - padR, gh = glyH - padT - padB;
+      const textCol = isDark ? '#94a3b8' : '#475569';
+      const gridCol = isDark ? '#1e293b' : '#e2e8f0';
+
+      // Axes
+      ctx.strokeStyle = gridCol; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(padL + gw, padT + gh);
+      ctx.stroke();
+
+      // Baseline reference (90 mg/dL)
+      const yForMg = (mg) => padT + gh - ((mg - 70) / 110) * gh;
+      const xForT = (t) => padL + (t / 180) * gw;
+
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = isDark ? '#334155' : '#cbd5e1';
+      ctx.beginPath(); ctx.moveTo(padL, yForMg(90)); ctx.lineTo(padL + gw, yForMg(90)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw Normal Reference curve (faint)
+      const drawCurve = (peak, peakT, color, width, dash) => {
+        ctx.strokeStyle = color; ctx.lineWidth = width;
+        ctx.setLineDash(dash ? [5, 5] : []);
+        ctx.beginPath();
+        for (let t = 0; t <= 180; t += 4) {
+          const rise = (peak - 90) * Math.exp(-Math.pow((t - peakT) / (peakT * 0.72), 2));
+          const mg = 90 + rise;
+          const x = xForT(t), y = yForMg(mg);
+          if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+
+      if (state.glycPreset !== 'normal') {
+        drawCurve(155, 45, isDark ? 'rgba(244,63,94,0.45)' : 'rgba(225,29,72,0.35)', 2, true);
+      }
+
+      const info = GLYC_PRESETS[state.glycPreset];
+      const activeCol = state.glycPreset === 'normal' ? '#e11d48' : (state.glycPreset === 'lactose' ? '#d97706' : '#059669');
+      drawCurve(info.peak, info.peakT, activeCol, 3.5, false);
+
+      // Axis labels
+      ctx.fillStyle = textCol; ctx.font = '700 11px -apple-system, sans-serif';
+      ctx.fillText('Postprandial Blood Glucose (mg/dL) vs. Time After Meal', padL, 18);
+      ctx.font = '600 10px monospace';
+      [0, 30, 60, 90, 120, 150, 180].forEach(t => {
+        ctx.fillText(t + 'm', xForT(t) - 10, padT + gh + 16);
+      });
+      [80, 120, 160].forEach(mg => {
+        ctx.fillText(mg, 16, yForMg(mg) + 4);
+      });
+
+      // GI Tract Status Banner at bottom of canvas
+      ctx.fillStyle = isDark ? 'rgba(30,41,59,0.85)' : '#f1f5f9';
+      ctx.beginPath(); ctx.roundRect(padL, glyH - 36, gw, 28, 8); ctx.fill();
+      ctx.fillStyle = state.glycPreset === 'lactose' ? '#e11d48' : (isDark ? '#e2e8f0' : '#0f172a');
+      ctx.font = '700 11px -apple-system, sans-serif';
+      ctx.fillText('GI Status: ' + info.gi, padL + 10, glyH - 18);
+    }
+
+    function updateHbA1c() {
+      const val = parseFloat(document.getElementById('hba1c-slider').value);
+      document.getElementById('hba1c-val').textContent = val.toFixed(1) + '%';
+      const badge = document.getElementById('hba1c-badge');
+      const ro = document.getElementById('hba1c-readout');
+
+      badge.className = 'badge';
+      if (val < 5.7) {
+        badge.classList.add('ok'); badge.textContent = 'Normal (<5.7%)';
+        ro.innerHTML = '<strong>Healthy Glycemic Control:</strong> Minimal non-enzymatic glycation of hemoglobin. Low intracellular ROS, normal RBC membrane flexibility, and normal microvascular blood flow.';
+      } else if (val < 6.5) {
+        badge.classList.add('warn'); badge.textContent = 'Prediabetes (5.7–6.4%)';
+        ro.innerHTML = '<strong>Elevated Glycation Risk:</strong> Rising average glucose over the past 2–3 months (~120-day RBC lifespan). Early oxidative stress inside RBCs; lifestyle/dietary fiber intervention advised.';
+      } else {
+        badge.classList.add('err'); badge.textContent = 'Diabetes (≥6.5%)';
+        ro.innerHTML = '<strong>High HbA1c Pathophysiology:</strong> Heavy non-enzymatic glycation generates <strong>reactive oxygen species (free radicals)</strong> inside RBCs → alters membrane properties → <strong>RBC aggregation, ↑ blood viscosity, and impaired microvascular flow</strong>.';
+      }
+    }
+
+    function animateLabs() {
+      requestAnimationFrame(animateLabs);
+      labTick += 0.03;
+      const isDark = document.documentElement.classList.contains('dark');
+      if (state.mode === 'lab' && state.labSub === 'stereo') {
+        if (hawCtx) drawHaworth(hawCtx, isDark);
+        if (assCtx) drawAssay(assCtx, isDark);
+      } else if (state.mode === 'lab' && state.labSub === 'clin') {
+        if (glyCtx) drawGlycCanvas(glyCtx, isDark);
+      }
+    }
+
+    // --- LAB C: 4 PATHWAY SEQUENCERS ---
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['dig', 'taut', 'bili', 'flu'].forEach(k => {
+        document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('seq-feedback').classList.add('hidden');
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-desc').textContent = seq.desc;
+
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequence();
+    }
+
+    function renderSequence() {
+      document.getElementById('seq-container').innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const pos = state.seqSelected.indexOf(i);
+        const sel = pos !== -1;
+        return `
+          <button class="seq-item ${sel ? 'selected' : ''}" onclick="toggleSeq(${i})">
+            <span class="seq-num">${sel ? pos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeq(i) {
+      const pos = state.seqSelected.indexOf(i);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(i);
+      renderSequence();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 Spot on! You sequenced every step in the exact biological order.'
+        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      recordResult(null, ok, 25, false);
+    }
+
+    /* =========================================================================
+       MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+       ========================================================================= */
+    function loadClassifier(key) {
+      state.classKey = key;
+      state.classIdx = 0;
+      state.classScore = 0;
+      state.classAttempted = 0;
+      state.classAnswered = false;
+      ['sug', 'poly', 'enz', 'glyco', 'clin'].forEach(k => {
+        document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const deck = CLASSIFIERS[state.classKey];
+      const acc = state.classAttempted === 0 ? 0 : Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+      document.getElementById('class-feedback').classList.add('hidden');
+      state.classAnswered = false;
+
+      if (state.classIdx >= deck.items.length) {
+        document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length} (${acc}%)`;
+        document.getElementById('class-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.classIdx];
+      document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-prompt').textContent = item.p;
+      document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
+        <button class="bucket-btn" onclick="chooseClassifier(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseClassifier(idx) {
+      const deck = CLASSIFIERS[state.classKey];
+      if (state.classAnswered || state.classIdx >= deck.items.length || idx >= deck.buckets.length) return;
+      state.classAnswered = true;
+      state.classAttempted++;
+      const item = deck.items[state.classIdx];
+      const choice = deck.buckets[idx];
+      const ok = choice === item.a;
+      if (ok) state.classScore++;
+      recordResult(null, ok, 10, false);
+
+      const acc = Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+
+      const fb = document.getElementById('class-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15, true);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      initTheme();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+
+      setMutaMode('alpha');
+      updateAssayUI();
+      setGlycPreset('normal');
+      updateHbA1c();
+      resizeAllLabCanvases();
+      animateLabs();
+      loadSequence('dig');
+      loadClassifier('sug');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+      window.addEventListener('resize', () => {
+        if (state.mode === 'lab') resizeAllLabCanvases();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'class') {
+          if (['1', '2', '3', '4', '5'].includes(e.key) && !state.classAnswered) {
+            e.preventDefault();
+            chooseClassifier(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.classAnswered) {
+            e.preventDefault();
+            state.classIdx++;
+            renderClassifier();
+          }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) {
+            e.preventDefault();
+            selectMCQ(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.mcqAnswered) {
+            e.preventDefault();
+            nextMCQ();
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
