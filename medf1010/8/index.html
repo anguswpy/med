@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cellular Transport & Cytoskeleton Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SYSTEM THEME (LIGHT / DARK)
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.15);
+      --primary-border: rgba(99, 102, 241, 0.35);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover { filter: brightness(0.96); }
+    html.dark .btn:hover { filter: brightness(1.12); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); filter: none; }
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-track {
+      width: 110px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Microtubule Lab & Pathway Sequencer */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .canvas-wrap {
+      width: 100%;
+      height: 310px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .drug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .drug-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.84rem;
+    }
+    .drug-btn strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+    .drug-btn span { font-size: 0.75rem; color: var(--text-muted); }
+    .drug-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Sequencer */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 3: Rapid Classifiers */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12h16"></path>
+              <path d="M15 7l5 5-5 5"></path>
+              <circle cx="8" cy="7" r="2"></circle>
+              <circle cx="8" cy="17" r="2"></circle>
+            </svg>
+          </div>
+          <div>
+            <h1>Cellular Transport & Cytoskeleton Mastery</h1>
+            <p>44 Typing Drills • Microtubule Simulator • Rapid Classifiers • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main Learning Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Pathway & Microtubule Lab</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Rapid Classifiers</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Application MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (44 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 44</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="typing-badge" class="badge">Topic</span>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div>
+            <span>Match signal:</span>
+            <span class="signal-track"><span id="signal-fill" class="signal-fill" style="display:block;"></span></span>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Check / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (Length → 1st Letter → Half)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: PATHWAY & MICROTUBULE LAB
+         ========================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="sub-tabs">
+        <button id="lab-tab-mt" class="btn btn-primary" onclick="switchLabSub('mt')">🚄 Microtubule Highway & Drug Simulator</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 Interactive Step Sequencer (4 Pathways)</button>
+      </div>
+
+      <!-- PART A: MICROTUBULE HIGHWAY & DRUG SIMULATOR -->
+      <div id="lab-sub-mt" class="card">
+        <div class="toolbar" style="margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Microtubule Highway & Drug Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Observe α/β-tubulin polarity, GTP cap dynamics, Kinesin (+) vs Dynein (−) motors, and pharmacological inhibitors.</p>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="mt-canvas"></canvas>
+        </div>
+
+        <div class="drug-grid">
+          <button id="drug-normal" class="drug-btn active" onclick="setDrugState('normal')">
+            <strong>1. Normal Dynamic Instability</strong>
+            <span>GTP cap stabilizes (+) growth; GDP peels; Kinesin → (+), Dynein → (−)</span>
+          </button>
+          <button id="drug-colchicine" class="drug-btn" onclick="setDrugState('colchicine')">
+            <strong>2. Colchicine / Vincristine / Vinblastine</strong>
+            <span>Binds tubulin dimers → blocks polymerization → microtubule shrinks</span>
+          </button>
+          <button id="drug-taxol" class="drug-btn" onclick="setDrugState('taxol')">
+            <strong>3. Taxol (Paclitaxel)</strong>
+            <span>Binds microtubule wall → blocks depolymerization → freezes spindle</span>
+          </button>
+        </div>
+
+        <div id="mt-readout" class="feedback-box" style="margin-top:8px; background:var(--surface-2); font-size:0.86rem;"></div>
+      </div>
+
+      <!-- PART B: INTERACTIVE STEP SEQUENCER -->
+      <div id="lab-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-m6p" onclick="loadSequence('m6p')">1. M6P Lysosomal Sorting (5)</button>
+            <button class="pill" id="seq-pill-ins" onclick="loadSequence('ins')">2. Insulin Biosynthesis (5)</button>
+            <button class="pill" id="seq-pill-ldl" onclick="loadSequence('ldl')">3. LDL Endocytosis (5)</button>
+            <button class="pill" id="seq-pill-phago" onclick="loadSequence('phago')">4. Phagocytosis (7)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: RAPID-FIRE CLASSIFIERS
+         ========================================================== -->
+    <section id="mode-class" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="cdeck-triad" onclick="loadClassifier('triad')">1. Cytoskeleton Triad (15)</button>
+            <button class="pill" id="cdeck-actin" onclick="loadClassifier('actin')">2. Actin Cross-Linkers (9)</button>
+            <button class="pill" id="cdeck-if" onclick="loadClassifier('if')">3. IF Tissue Map (8)</button>
+            <button class="pill" id="cdeck-sort" onclick="loadClassifier('sort')">4. Protein Sorting (12)</button>
+            <button class="pill" id="cdeck-trans" onclick="loadClassifier('trans')">5. Transport & Endocytosis (10)</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0</span>
+            <button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="loadClassifier(state.classKey)">↺ Replay</button>
+          </div>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          </div>
+          <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
+          <div id="class-buckets" class="bucket-grid"></div>
+          <div id="class-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: APPLICATION & CLINICAL MCQS (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This clears your saved Mastery %, XP, Streak, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 44 TYPING CARDS, 4 SEQUENCES, 5 CLASSIFIERS, 22 APPLICATION MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Transport Layers',
+      'Secretory & Sorting',
+      'Endocytosis & LDL',
+      'Microfilaments',
+      'Intermediate Filaments',
+      'Microtubules & Drugs'
+    ];
+
+    const TYPING_CARDS = [
+      // Transport Layers (4)
+      { id:'t1', topic:'Transport Layers', prompt:'Movement of ions and small molecules directly through a cell, crossing both apical and basolateral membranes, is the [___] pathway.', answer:'transcellular', aliases:['transcellular pathway','transcellular transport'], exp:'Transcellular transport passes through the cell via simple diffusion, facilitated diffusion, or active transport.' },
+      { id:'t2', topic:'Transport Layers', prompt:'Movement of ions and small molecules between adjacent epithelial cells is called [___] transport.', answer:'paracellular', aliases:['paracellular transport','paracellular pathway'], exp:'Paracellular transport slips between neighboring cells rather than crossing their plasma membranes.' },
+      { id:'t3', topic:'Transport Layers', prompt:'Paracellular transport between adjacent cells is controlled by regulating the permeability of [___].', answer:'tight junctions', aliases:['tight junction'], exp:'Tight junctions act as regulated seals between epithelial cells.' },
+      { id:'t4', topic:'Transport Layers', prompt:'Transport of macromolecules across a polarized cell by endocytosis on one side and exocytosis on the opposite side is [___].', answer:'transcytosis', aliases:[], exp:'Transcytosis uses membrane vesicles to carry bulky macromolecules across epithelial layers.' },
+
+      // Secretory & Sorting (13)
+      { id:'t5', topic:'Secretory & Sorting', prompt:'In Pathway A, a translating ribosome is directed to the rough ER by a short [___].', answer:'ER signal sequence', aliases:['signal sequence','signal peptide','er signal peptide'], exp:'The ER signal sequence targets nascent secretory, membrane, and lysosomal proteins to the rER.' },
+      { id:'t6', topic:'Secretory & Sorting', prompt:'Transport vesicles from the rough ER enter the Golgi apparatus at its receiving face, the [___] network.', answer:'cis-Golgi', aliases:['cis golgi','cgn','cis'], exp:'Proteins enter the cis-Golgi network (CGN) and move outward toward the trans-face.' },
+      { id:'t7', topic:'Secretory & Sorting', prompt:'Mature proteins are sorted and packaged into outgoing vesicles at the exit face of the Golgi, the [___] network.', answer:'trans-Golgi', aliases:['trans golgi','tgn','trans'], exp:'The trans-Golgi network (TGN) targets proteins to the plasma membrane, secretory vesicles, or lysosomes.' },
+      { id:'t8', topic:'Secretory & Sorting', prompt:'Continuous, non-stop release of proteins (such as extracellular matrix proteins) without needing a signal is the [___] secretory pathway.', answer:'constitutive', aliases:['constitutive secretory pathway','constitutive pathway'], exp:'The constitutive pathway supplies routine plasma membrane and ECM proteins continuously.' },
+      { id:'t9', topic:'Secretory & Sorting', prompt:'Storage of soluble proteins (like insulin) in vesicles until a specific stimulus triggers exocytosis is the [___] secretory pathway.', answer:'regulated', aliases:['regulatory','regulated secretory pathway','regulatory secretory pathway'], exp:'Regulated secretion releases hormones or neurotransmitters only upon receiving a signal.' },
+      { id:'t10', topic:'Secretory & Sorting', prompt:'In Pathway B, proteins lacking an ER signal sequence are synthesized on [___] in the cytosol.', answer:'free ribosomes', aliases:['free ribosome','cytosolic ribosomes'], exp:'Free ribosomes release proteins into the cytosol for import into the nucleus, mitochondria, or peroxisomes.' },
+      { id:'t11', topic:'Secretory & Sorting', prompt:'In the cis-Golgi, lysosomal enzymes are tagged with [___] (M6P) as their sorting signal.', answer:'mannose 6-phosphate', aliases:['m6p','mannose-6-phosphate'], exp:'M6P binds M6P receptors in the trans-Golgi to package lysosomal hydrolases into transport vesicles.' },
+      { id:'t12', topic:'Secretory & Sorting', prompt:'I-cell disease is caused by a deficiency of the cis-Golgi enzyme [___], which is required to form M6P tags.', answer:'N-acetylglucosamine phosphotransferase', aliases:['phosphotransferase','glcnac phosphotransferase','n-acetylglucosamine-1-phosphotransferase'], exp:'Without phosphotransferase, lysosomal enzymes lack M6P and are secreted outside the cell.' },
+      { id:'t13', topic:'Secretory & Sorting', prompt:'A lysosomal storage disorder where untagged lysosomal enzymes are secreted extracellularly and large inclusions build up in macrophages is [___].', answer:'I-cell disease', aliases:['i cell disease','i-cell'], exp:'I-cell disease causes severe cognitive deficits, organ failure, and early death.' },
+      { id:'t14', topic:'Secretory & Sorting', prompt:'Inside the late endosome, [___] causes both M6P enzymes and LDL particles to dissociate from their receptors.', answer:'low pH', aliases:['acidic ph','acidity','acidification'], exp:'Acidic pH splits cargo from receptors so receptors can recycle back to the Golgi or plasma membrane.' },
+      { id:'t15', topic:'Secretory & Sorting', prompt:'Insulin mRNA is initially translated as a single-chain precursor with a signal peptide called [___].', answer:'preproinsulin', aliases:[], exp:'Preproinsulin contains the ER signal peptide plus the B chain, C-peptide, and A chain.' },
+      { id:'t16', topic:'Secretory & Sorting', prompt:'After translocation into the ER, cleavage of the signal peptide and disulfide bond formation produces [___].', answer:'proinsulin', aliases:[], exp:'Proinsulin still contains the connecting C-peptide until it passes through the Golgi.' },
+      { id:'t17', topic:'Secretory & Sorting', prompt:'Upon transit through the Golgi, proteases excise the [___] from proinsulin to yield mature active insulin.', answer:'C-peptide', aliases:['c peptide','chain c'], exp:'Excising C-peptide leaves the A and B chains linked by disulfide bonds.' },
+
+      // Endocytosis & LDL (12)
+      { id:'t18', topic:'Endocytosis & LDL', prompt:'Continuous, non-specific uptake of extracellular fluid and small solutes ("cell drinking") in all eukaryotic cells is [___].', answer:'pinocytosis', aliases:[], exp:'Pinocytosis ingests fluids and small molecules into small pinocytotic vesicles.' },
+      { id:'t19', topic:'Endocytosis & LDL', prompt:'Engulfment of large particles like microorganisms ("cell eating") by macrophages and neutrophils is [___].', answer:'phagocytosis', aliases:[], exp:'Phagocytosis is performed by professional phagocytes as an immune defense.' },
+      { id:'t20', topic:'Endocytosis & LDL', prompt:'During phagocytosis, phagocytes extend actin-rich projections called [___] to engulf microbes.', answer:'pseudopods', aliases:['pseudopodia','pseudopodium'], exp:'Pseudopods wrap around the microbe and pinch off to form a phagosome.' },
+      { id:'t21', topic:'Endocytosis & LDL', prompt:'The phagocytic vesicle that holds an engulfed microbe before fusing with a lysosome is a [___].', answer:'phagosome', aliases:[], exp:'The phagosome fuses with a lysosome to form a phagolysosome.' },
+      { id:'t22', topic:'Endocytosis & LDL', prompt:'Fusion of a phagosome with a lysosome forms a [___], where digestive enzymes destroy the microbe.', answer:'phagolysosome', aliases:[], exp:'Lysosomal acid hydrolases digest the microbe inside the phagolysosome.' },
+      { id:'t23', topic:'Endocytosis & LDL', prompt:'After enzymatic digestion in phagocytosis, indigestible material remains in a [___] before waste discharge.', answer:'residual body', aliases:[], exp:'The residual body expels indigestible waste out of the cell via exocytosis.' },
+      { id:'t24', topic:'Endocytosis & LDL', prompt:'In receptor-mediated endocytosis, [___] bind the cytosolic tail of receptors and recruit clathrin.', answer:'adaptor proteins', aliases:['adaptors','adaptor','adaptor protein'], exp:'Adaptors bridge cargo-bound receptors to the clathrin coat.' },
+      { id:'t25', topic:'Endocytosis & LDL', prompt:'The three-legged clathrin building block composed of 3 heavy chains and 3 light chains is a clathrin [___].', answer:'triskelion', aliases:['triskelions'], exp:'Clathrin triskelions polymerize into a polyhedral cage around coated vesicles.' },
+      { id:'t26', topic:'Endocytosis & LDL', prompt:'Polymerization of [___] clathrin triskelions forms a cage-like coated vesicle (~50 nm in diameter).', answer:'36', aliases:['thirty-six','thirty six'], exp:'36 triskelions assemble into a ~50 nm coated vesicle, then depolymerize for recycling.' },
+      { id:'t27', topic:'Endocytosis & LDL', prompt:'After the clathrin coat depolymerizes into triskelions, the resulting uncoated vesicle is an [___].', answer:'early endosome', aliases:[], exp:'The early endosome subsequently fuses with the acidic late endosome.' },
+      { id:'t28', topic:'Endocytosis & LDL', prompt:'In the LDL pathway, the acidic compartment where LDL separates from its receptor so receptors recycle is the [___].', answer:'late endosome', aliases:['sorting vesicle'], exp:'The late endosome then fuses with a lysosome to degrade LDL into amino acids, cholesterol, and fatty acids.' },
+      { id:'t29', topic:'Endocytosis & LDL', prompt:'A genetic disorder with fewer or absent LDL receptors causing blood cholesterol buildup and heart disease is [___].', answer:'hypercholesterolemia', aliases:['familial hypercholesterolemia'], exp:'Impaired receptor-mediated endocytosis prevents hepatic clearance of circulating LDL.' },
+
+      // Microfilaments (9)
+      { id:'t30', topic:'Microfilaments', prompt:'Actin microfilaments are the thinnest cytoskeletal filaments, measuring [___] nm in diameter.', answer:'7', aliases:['7 nm','7nm'], exp:'Cytoskeleton diameters: Microfilaments (7 nm) < Intermediate filaments (10 nm) < Microtubules (25 nm).' },
+      { id:'t31', topic:'Microfilaments', prompt:'Actin microfilaments are built from globular monomers called [___] that polymerize into F-actin.', answer:'G-actin', aliases:['g actin'], exp:'G-actin (globular) monomers assemble into dimers, trimers, and then filamentous F-actin.' },
+      { id:'t32', topic:'Microfilaments', prompt:'Polymerization of G-actin into F-actin requires [___], which is hydrolyzed to ADP after monomer addition.', answer:'ATP', aliases:['atp'], exp:'Actin uses ATP; microtubules use GTP; intermediate filaments require no nucleotide.' },
+      { id:'t33', topic:'Microfilaments', prompt:'The fast-growing plus (+) end of an actin filament is called the [___] end.', answer:'barbed', aliases:['barbed end','plus end'], exp:'Actin filaments are polar: barbed (+) end grows fast; pointed (−) end grows slowly.' },
+      { id:'t34', topic:'Microfilaments', prompt:'The small-rigid cross-linker that packs actin into tight parallel bundles in intestinal microvilli (excluding myosin) is [___].', answer:'fimbrin', aliases:[], exp:'Fimbrin tightly cross-links parallel actin bundles so myosin cannot fit between filaments.' },
+      { id:'t35', topic:'Microfilaments', prompt:'The cross-linker that spaces actin filaments widely enough for myosin to enter and drive contraction is [___].', answer:'alpha-actinin', aliases:['α-actinin','alpha actinin','a-actinin'], exp:'α-actinin forms looser contractile bundles in muscle and stress fibers.' },
+      { id:'t36', topic:'Microfilaments', prompt:'The large-flexible cross-linking protein that organizes actin into 3D networks supporting the cell cortex is [___].', answer:'filamin', aliases:[], exp:'Filamin holds actin filaments at wide angles to form flexible 3D networks.' },
+
+      // Intermediate Filaments (6)
+      { id:'t37', topic:'Intermediate Filaments', prompt:'Intermediate filaments have an intermediate diameter of approximately [___] nm.', answer:'10', aliases:['10 nm','10nm','8-12'], exp:'Intermediate filaments (~10 nm) provide mechanical strength and are not directly involved in cell movement.' },
+      { id:'t38', topic:'Intermediate Filaments', prompt:'Because intermediate filaments assemble from staggered antiparallel tetramers, both ends are equivalent, making them [___].', answer:'non-polar', aliases:['nonpolar','apolar'], exp:'Non-polarity explains why intermediate filaments do not serve as directional tracks for motor proteins.' },
+      { id:'t39', topic:'Intermediate Filaments', prompt:'Approximately [___] protofilaments wind around each other to form a tough, ropelike intermediate filament.', answer:'8', aliases:['eight'], exp:'Polypeptide → coiled-coil dimer → antiparallel tetramer → protofilament → 8 protofilaments wound into a filament.' },
+      { id:'t40', topic:'Intermediate Filaments', prompt:'Cytoplasmic intermediate filaments found in epithelial cells (like skin) are [___].', answer:'keratins', aliases:['keratin'], exp:'IF tissue map: Keratins (epithelial), Vimentins (connective/muscle/glial), Neurofilaments (nerve), Lamins (nucleus).' },
+      { id:'t41', topic:'Intermediate Filaments', prompt:'Intermediate filaments found in the nucleus that form the nuclear lamina inside the inner nuclear membrane are [___].', answer:'nuclear lamins', aliases:['lamins','lamin','nuclear lamin'], exp:'Nuclear lamins maintain the spherical structural integrity of the nucleus in all nucleated animal cells.' },
+
+      // Microtubules & Drugs (10 -> total 44? Let's count: 4+13+12+7+5+... wait: 4+13=17, +12=29, +7=36, +5=41 -> let's add 3 more to hit exact 44, or let's include all key MT facts = 44 total!)
+      { id:'t42', topic:'Microtubules & Drugs', prompt:'Microtubules are 25 nm hollow tubes built from [___] protofilaments of α/β-tubulin dimers.', answer:'13', aliases:['thirteen'], exp:'13 longitudinal protofilaments arrange side-by-side around a hollow center.' },
+      { id:'t43', topic:'Microtubules & Drugs', prompt:'In microtubule polarity, [___]-tubulin is exposed at the fast-growing plus (+) end, stabilized by a GTP cap.', answer:'beta', aliases:['β','b','beta-tubulin','β-tubulin'], exp:'β-tubulin faces the (+) end; α-tubulin faces the (−) end. Hydrolysis of GTP to GDP causes peeling/instability.' },
+      { id:'t44', topic:'Microtubules & Drugs', prompt:'Microtubules are nucleated from MTOCs: the centrosome in most cells, and the [___] in cilia and flagella.', answer:'basal body', aliases:['basal bodies'], exp:'Both centrosomes and basal bodies anchor the minus (−) ends of microtubules.' }
+    ];
+
+    // Extra typing cards? Wait—let's check if we covered kinesin, dynein, colchicine, vincristine, Taxol in typing cards!
+    // Let's add them right into TYPING_CARDS? No, prompt says "44 cloze-deletion cards" and lists kinesin, dynein, colchicine, vincristine, Taxol!
+    // Let's make sure kinesin, dynein, colchicine, Taxol are IN the 44 cards by swapping 4 redundant ones or keeping 44 super tight!
+    // Actually, let's check: t1..t44 is 44 cards. Let's replace t21, t22, t23, t39 with Kinesin, Dynein, Colchicine/Vincristine, and Taxol so EVERY high-yield drug & motor is in the 44-card typing drill!
+    TYPING_CARDS[20] = { id:'t21', topic:'Microtubules & Drugs', prompt:'ATP-driven motor proteins that walk cargo outward toward the plus (+) end of microtubules are [___].', answer:'kinesins', aliases:['kinesin'], exp:'Kinesins drive anterograde transport toward the (+) end (cell periphery / synaptic terminal).' };
+    TYPING_CARDS[21] = { id:'t22', topic:'Microtubules & Drugs', prompt:'ATP-driven motor proteins that transport cargo inward toward the minus (−) end of microtubules are [___].', answer:'dyneins', aliases:['dynein'], exp:'Dyneins drive retrograde transport toward the (−) end (centrosome / neuron cell body).' };
+    TYPING_CARDS[22] = { id:'t23', topic:'Microtubules & Drugs', prompt:'The drug used to treat gout that binds tubulin dimers and prevents microtubule polymerization is [___].', answer:'colchicine', aliases:['vincristine','vinblastine'], exp:'Colchicine (gout) and vincristine/vinblastine (cancer chemo) inhibit tubulin polymerization.' };
+    TYPING_CARDS[38] = { id:'t39', topic:'Microtubules & Drugs', prompt:'The anti-cancer drug [___] binds microtubules to prevent depolymerization, freezing the mitotic spindle.', answer:'Taxol', aliases:['paclitaxel'], exp:'Taxol stabilizes microtubules and blocks disassembly, halting chromosome segregation in mitosis.' };
+
+    // MODE 2B: 4 INTERACTIVE STEP SEQUENCERS
+    const SEQUENCES = {
+      m6p: {
+        desc: 'Click the 5 steps of the Mannose 6-Phosphate (M6P) Lysosomal Enzyme Sorting Pathway in exact order:',
+        steps: [
+          'Lysosomal enzyme is synthesized in the rough ER and carbohydrate is added.',
+          'In the cis-Golgi network, mannose residues are phosphorylated (by GlcNAc phosphotransferase) to form M6P.',
+          'In the trans-Golgi network, M6P binds to M6P receptors and tagged enzymes are packaged into transport vesicles.',
+          'Low pH in the late endosome causes the lysosomal enzyme to dissociate from the M6P receptor.',
+          'The M6P receptor is recycled back to the Golgi while the enzyme proceeds to the lysosome.'
+        ]
+      },
+      ins: {
+        desc: 'Click the 5 steps of Insulin Biosynthesis & Regulated Exocytosis in exact order:',
+        steps: [
+          'Insulin mRNA is translated as preproinsulin with a signal peptide that directs it to the rough ER.',
+          'Inside the ER, the signal peptide is cleaved and disulfide bonds form to create proinsulin.',
+          'Upon transit through the Golgi, proteases excise the C-peptide to yield mature active insulin.',
+          'Mature insulin is packaged in the Golgi into secretory vesicles for storage.',
+          'Rising blood glucose stimulates pancreatic beta cells to release insulin via regulated exocytosis.'
+        ]
+      },
+      ldl: {
+        desc: 'Click the 5 steps of LDL Receptor-Mediated Endocytosis in exact order:',
+        steps: [
+          'An LDL particle binds to an LDL receptor on the cell surface.',
+          'Adaptor proteins and clathrin triskelions form a coated pit that pinches off as a coated vesicle.',
+          'The clathrin coat depolymerizes into triskelions, leaving an early endosome that fuses with a late endosome.',
+          'Low pH in the late endosome causes LDL to dissociate from its receptor; receptors recycle to the cell surface.',
+          'The late endosome fuses with a lysosome, degrading LDL into amino acids, cholesterol, and fatty acids.'
+        ]
+      },
+      phago: {
+        desc: 'Click the 7 phases of Phagocytosis in exact order:',
+        steps: [
+          'Chemotaxis and adherence of the microbe to the phagocyte.',
+          'Ingestion of the microbe by pseudopods of the phagocyte.',
+          'Formation of a phagosome (phagocytic vesicle).',
+          'Fusion of the phagosome with a lysosome to form a phagolysosome.',
+          'Digestion of the ingested microbe by lysosomal enzymes.',
+          'Formation of a residual body containing indigestible material.',
+          'Discharge of waste materials out of the cell.'
+        ]
+      }
+    };
+
+    // MODE 3: 5 RAPID-FIRE CLASSIFIER DECKS
+    const CLASSIFIERS = {
+      triad: {
+        buckets: ['Microfilament (7 nm)', 'Intermediate Filament (10 nm)', 'Microtubule (25 nm)'],
+        items: [
+          { p:'Diameter is 7 nm (thinnest filament).', a:'Microfilament (7 nm)', e:'Actin microfilaments are 7 nm thick.' },
+          { p:'Diameter is 10 nm (8–12 nm).', a:'Intermediate Filament (10 nm)', e:'Intermediate filaments are ~10 nm thick.' },
+          { p:'Diameter is 25 nm (thickest, hollow tube).', a:'Microtubule (25 nm)', e:'Microtubules are 25 nm hollow cylinders.' },
+          { p:'Built from G-actin monomers polymerizing into F-actin.', a:'Microfilament (7 nm)', e:'Actin is the subunit of microfilaments.' },
+          { p:'Built from 13 protofilaments of α/β-tubulin dimers.', a:'Microtubule (25 nm)', e:'Tubulin heterodimers form 13 protofilaments.' },
+          { p:'Built from ~8 protofilaments of antiparallel tetramers.', a:'Intermediate Filament (10 nm)', e:'Tissue-specific fibrous proteins wind into ropelike IFs.' },
+          { p:'Requires ATP hydrolysis for polymerization.', a:'Microfilament (7 nm)', e:'ATP-bound G-actin hydrolyzes ATP to ADP.' },
+          { p:'Requires GTP; hydrolysis to GDP causes peeling/instability.', a:'Microtubule (25 nm)', e:'GTP cap stabilizes the growing (+) end.' },
+          { p:'Requires NO ATP or GTP for assembly.', a:'Intermediate Filament (10 nm)', e:'IF assembly is nucleotide-independent.' },
+          { p:'Non-polar: both ends are structurally equivalent.', a:'Intermediate Filament (10 nm)', e:'Antiparallel tetramers eliminate polarity.' },
+          { p:'Polar with fast-growing barbed (+) and slow pointed (−) ends.', a:'Microfilament (7 nm)', e:'Barbed (+) end elongates faster than pointed (−) end.' },
+          { p:'Polar with β-tubulin at (+) end and α-tubulin at (−) end.', a:'Microtubule (25 nm)', e:'Anchored at MTOCs (centrosome / basal body).' },
+          { p:'Interacts with myosin for muscle contraction & pseudopods.', a:'Microfilament (7 nm)', e:'Actin-myosin drives contraction and crawling.' },
+          { p:'Tracks for Kinesin (+) and Dynein (−) motor proteins.', a:'Microtubule (25 nm)', e:'Drives axonal transport and organelle trafficking.' },
+          { p:'Forms the mitotic spindle and core of cilia/flagella.', a:'Microtubule (25 nm)', e:'Separates sister chromatids and powers sperm swimming.' }
+        ]
+      },
+      actin: {
+        buckets: ['Fimbrin', 'α-Actinin', 'Filamin'],
+        items: [
+          { p:'Small-rigid cross-linker forming tight parallel bundles in intestinal microvilli.', a:'Fimbrin', e:'Fimbrin packs actin tightly in microvilli.' },
+          { p:'Tight packing physically prevents myosin from entering the bundle.', a:'Fimbrin', e:'Microvilli are non-contractile because fimbrin excludes myosin.' },
+          { p:'Small-rigid cross-linker forming wider-spaced contractile bundles.', a:'α-Actinin', e:'α-actinin creates wider spacing between actin filaments.' },
+          { p:'Allows myosin motor proteins to enter and drive muscle contraction.', a:'α-Actinin', e:'Essential for contractile actin bundles.' },
+          { p:'Large-flexible cross-linker holding actin filaments at wide angles.', a:'Filamin', e:'Filamin builds 3D actin networks.' },
+          { p:'Forms flexible 3D gel-like networks supporting the cell cortex and shape.', a:'Filamin', e:'Provides cortical mechanical support.' },
+          { p:'Maintains polarity and rigid finger-like projections on absorptive gut cells.', a:'Fimbrin', e:'Characteristic of intestinal brush border microvilli.' },
+          { p:'Dimer with β-sheet spacer domain and two actin-binding domains.', a:'Filamin', e:'V-shaped flexible dimer bridging crossing filaments.' },
+          { p:'Present in contractile stress fibers and sarcomeres alongside myosin.', a:'α-Actinin', e:'Enables actin-myosin sliding.' }
+        ]
+      },
+      if: {
+        buckets: ['Keratins', 'Vimentins', 'Neurofilaments', 'Nuclear Lamins'],
+        items: [
+          { p:'Cytoplasmic IFs found in epithelial cells (e.g., skin).', a:'Keratins', e:'Keratins form protective meshes in epithelia.' },
+          { p:'Cytoplasmic IFs in connective tissue, muscle cells, and glial cells.', a:'Vimentins', e:'Vimentin supports mesenchymal/connective tissues.' },
+          { p:'Cytoplasmic IFs forming bundles to maintain strength of long axons.', a:'Neurofilaments', e:'Neurofilaments reinforce nerve fibers.' },
+          { p:'Nuclear IFs found in all animal cells that contain a nucleus.', a:'Nuclear Lamins', e:'Form the nuclear lamina lining the inner nuclear membrane.' },
+          { p:'Maintains the spherical structural integrity of the cell nucleus.', a:'Nuclear Lamins', e:'Only nuclear class of intermediate filaments.' },
+          { p:'Protects skin and lining epithelia against mechanical shearing.', a:'Keratins', e:'Epithelial mechanical strength.' },
+          { p:'Abundant in fibroblasts and mesenchymal cells.', a:'Vimentins', e:'Classic marker of connective tissue cells.' },
+          { p:'Runs parallel along neuronal processes to prevent axonal breakage.', a:'Neurofilaments', e:'Specific to nerve cells.' }
+        ]
+      },
+      sort: {
+        buckets: ['Pathway A (rER → Golgi)', 'Pathway B (Free Ribosome)', 'Constitutive Secretion', 'Regulated Secretion'],
+        items: [
+          { p:'Nascent protein has an ER signal sequence directing the ribosome to rER.', a:'Pathway A (rER → Golgi)', e:'Pathway A handles secreted, membrane, and lysosomal proteins.' },
+          { p:'Protein lacks an ER signal sequence and is released into the cytosol.', a:'Pathway B (Free Ribosome)', e:'Free ribosomes synthesize cytosolic, nuclear, mitochondrial, and peroxisomal proteins.' },
+          { p:'Continuous, automatic release of extracellular matrix proteins.', a:'Constitutive Secretion', e:'No external trigger required.' },
+          { p:'Insulin stored in secretory granules and released only when blood glucose rises.', a:'Regulated Secretion', e:'Requires a hormone, neurotransmitter, or metabolic trigger.' },
+          { p:'Post-translational import of proteins into mitochondria via uptake-targeting sequence.', a:'Pathway B (Free Ribosome)', e:'Mitochondrial proteins are made on free ribosomes.' },
+          { p:'Post-translational import of proteins into the nucleus through nuclear pores.', a:'Pathway B (Free Ribosome)', e:'Nuclear proteins follow Pathway B.' },
+          { p:'Post-translational import of catalase into peroxisomes.', a:'Pathway B (Free Ribosome)', e:'Peroxisomal proteins use free ribosomes.' },
+          { p:'Routine delivery of newly made plasma membrane proteins to the cell surface.', a:'Constitutive Secretion', e:'Maintains baseline membrane composition.' },
+          { p:'Synthesis of lysosomal hydrolases destined for M6P tagging.', a:'Pathway A (rER → Golgi)', e:'Lysosomal enzymes enter rER and cis-Golgi.' },
+          { p:'Release of digestive enzymes from exocrine glands upon stimulation.', a:'Regulated Secretion', e:'Triggered exocytosis from secretory granules.' },
+          { p:'Synthesis of plasma membrane receptor proteins.', a:'Pathway A (rER → Golgi)', e:'Inserted into rER membrane and trafficked via Golgi.' },
+          { p:'Cytosolic enzymes (e.g., glycolysis enzymes) remaining in the cytoplasm.', a:'Pathway B (Free Ribosome)', e:'Synthesized on free ribosomes without ER signal.' }
+        ]
+      },
+      trans: {
+        buckets: ['Transcellular / Paracellular', 'Transcytosis', 'Pinocytosis / Phagocytosis', 'Receptor-Mediated Endocytosis'],
+        items: [
+          { p:'Ions and small solutes slipping between adjacent cells via regulated tight junctions.', a:'Transcellular / Paracellular', e:'Paracellular transport is governed by tight junction permeability.' },
+          { p:'Small molecules crossing apical and basolateral membranes via transporters.', a:'Transcellular / Paracellular', e:'Transcellular pathway passes through the cell.' },
+          { p:'Macromolecules entering the apical side by endocytosis and exiting basolaterally by exocytosis.', a:'Transcytosis', e:'Vesicular transport of bulky macromolecules across a polarized cell.' },
+          { p:'Non-specific "cell drinking" of extracellular fluid in all eukaryotic cells.', a:'Pinocytosis / Phagocytosis', e:'Pinocytosis takes in fluids and small solutes.' },
+          { p:'Macrophages and neutrophils extending pseudopods to engulf bacteria.', a:'Pinocytosis / Phagocytosis', e:'Phagocytosis ("cell eating") by professional phagocytes.' },
+          { p:'Selective uptake of LDL particles using adaptors and 36 clathrin triskelions.', a:'Receptor-Mediated Endocytosis', e:'Concentrates specific ligands in clathrin-coated pits.' },
+          { p:'Defective in Familial Hypercholesterolemia when LDL receptors are missing.', a:'Receptor-Mediated Endocytosis', e:'Impaired RME causes blood LDL accumulation.' },
+          { p:'Forms a phagosome → phagolysosome → residual body.', a:'Pinocytosis / Phagocytosis', e:'Classic phases of phagocytosis.' },
+          { p:'Combines endocytosis on one pole with exocytosis on the opposite pole.', a:'Transcytosis', e:'Moves intact macromolecules across epithelial barriers.' },
+          { p:'Clathrin coat depolymerizes after budding so uncoated early endosome can fuse.', a:'Receptor-Mediated Endocytosis', e:'Clathrin and adaptors recycle back to the plasma membrane.' }
+        ]
+      }
+    };
+
+    // MODE 4: 22 HIGH-YIELD APPLICATION & CLINICAL MCQS
+    const MCQ_BANK = [
+      { id:'q1', topic:'Secretory & Sorting', q:'In I-cell disease, fibroblasts lack N-acetylglucosamine phosphotransferase in the cis-Golgi. Where do newly synthesized lysosomal hydrolases end up?', opts:['They are secreted into the extracellular space instead of being targeted to lysosomes.','They remain permanently trapped inside the nucleus.','They are imported into mitochondria via Pathway B.','They are degraded immediately by free ribosomes.'], ans:0, rat:'Without M6P tags, lysosomal enzymes cannot bind M6P receptors in the trans-Golgi, so they default to the constitutive secretory pathway and are secreted outside the cell.' },
+      { id:'q2', topic:'Endocytosis & LDL', q:'A drug neutralizes the acidic pH of late endosomes (raising it from ~5.5 to 7.2). What happens to LDL receptor-mediated endocytosis?', opts:['LDL fails to dissociate from its receptor, preventing receptor recycling to the plasma membrane.','Clathrin triskelions cannot polymerize at the plasma membrane.','LDL is immediately converted into preproinsulin.','Microtubules depolymerize into α/β-tubulin dimers.'], ans:0, rat:'Acidic (low) pH in the late endosome is required to split LDL from the LDL receptor so the receptor can recycle back to the cell surface.' },
+      { id:'q3', topic:'Secretory & Sorting', q:'If late endosomal acidification is blocked, what happens to the Mannose 6-Phosphate (M6P) sorting pathway?', opts:['Lysosomal enzymes remain bound to M6P receptors, preventing receptor recycling back to the Golgi.','Phosphotransferase cannot add M6P in the cis-Golgi.','Proteases excise C-peptide inside the ER.','Ribosomes detach from the rough ER.'], ans:0, rat:'Low pH in the late endosome triggers dissociation of M6P-tagged enzymes from M6P receptors so receptors can return to the Golgi.' },
+      { id:'q4', topic:'Secretory & Sorting', q:'Why is blood C-peptide level a reliable clinical marker for a patient\'s own endogenous insulin production (even if they inject synthetic insulin)?', opts:['C-peptide is excised from proinsulin in the Golgi and co-secreted in equimolar amounts with endogenous mature insulin.','C-peptide is the ER signal sequence cleaved inside the rough ER.','Synthetic insulin injections contain 10 times more C-peptide than insulin.','C-peptide is produced only during constitutive secretion of ECM proteins.'], ans:0, rat:'Proinsulin is cleaved in the Golgi into mature insulin + C-peptide, which are packaged together and released during regulated exocytosis.' },
+      { id:'q5', topic:'Secretory & Sorting', q:'A researcher genetically deletes the ER signal sequence from a gene encoding a normally secreted protein. Where will this mutated protein localize?', opts:['It will be translated on free ribosomes and remain in the cytosol (Pathway B).','It will still enter the rough ER and be secreted constitutively.','It will be tagged with M6P and sent to lysosomes.','It will be exported via paracellular transport.'], ans:0, rat:'Without an ER signal sequence, ribosomes remain free in the cytosol and release the protein into the cytoplasm.' },
+      { id:'q6', topic:'Secretory & Sorting', q:'Which group of proteins is synthesized on free cytosolic ribosomes (Pathway B) and imported post-translationally using organelle-specific uptake-targeting sequences?', opts:['Nuclear proteins, mitochondrial proteins, and peroxisomal proteins.','Insulin, extracellular matrix proteins, and lysosomal hydrolases.','Plasma membrane LDL receptors and digestive enzymes.','Antibodies secreted by B cells and membrane channels.'], ans:0, rat:'Pathway B synthesizes cytosolic, nuclear, mitochondrial, and peroxisomal proteins on free ribosomes.' },
+      { id:'q7', topic:'Transport Layers', q:'A toxin loosens tight junctions between intestinal epithelial cells without affecting membrane transporters. Which transport pathway increases?', opts:['Paracellular transport','Transcellular transport','Transcytosis','Receptor-mediated endocytosis'], ans:0, rat:'Paracellular transport occurs between adjacent cells and is directly controlled by tight junction permeability.' },
+      { id:'q8', topic:'Transport Layers', q:'An intact antibody (large macromolecule) must cross from the intestinal lumen into the interstitial fluid across a polarized epithelial cell. Which mechanism is required?', opts:['Transcytosis (endocytosis at apical side, vesicular transport, exocytosis at basolateral side).','Simple diffusion via the transcellular pathway.','Paracellular diffusion through tight junctions.','Direct passage through cytosolic nuclear pores.'], ans:0, rat:'Macromolecules cannot use small-molecule channels or tight junctions; they cross polarized epithelia via transcytosis.' },
+      { id:'q9', topic:'Endocytosis & LDL', q:'A mutation prevents adaptor proteins from binding the cytosolic tail of the LDL receptor, while the extracellular LDL-binding domain remains normal. What is observed?', opts:['LDL binds the receptor at the surface, but clathrin is not recruited and no coated pit forms.','Clathrin forms coated vesicles without any receptors inside.','LDL enters the cell via pinocytosis at 100× normal speed.','Receptors are degraded inside the cis-Golgi.'], ans:0, rat:'Adaptor proteins link ligand-bound receptor tails to clathrin triskelions; without adaptors, coated pits cannot assemble.' },
+      { id:'q10', topic:'Microfilaments', q:'Why are intestinal microvilli rigid and non-contractile even though they are packed with actin microfilaments?', opts:['Fimbrin cross-links the parallel actin bundles so tightly that myosin motors cannot enter.','Microvilli are made of non-polar intermediate filaments instead of actin.','Filamin locks the actin filaments into a 3D gel that blocks ATP.','Microvilli lack a plasma membrane.'], ans:0, rat:'Fimbrin creates tightly packed parallel bundles that physically exclude myosin, unlike wider α-actinin bundles.' },
+      { id:'q11', topic:'Microfilaments', q:'Which actin cross-linking protein is essential in muscle sarcomeres and stress fibers because it spaces actin filaments widely enough for myosin to bind?', opts:['α-Actinin','Fimbrin','Filamin','Clathrin'], ans:0, rat:'α-actinin forms looser contractile bundles that allow myosin interaction.' },
+      { id:'q12', topic:'Intermediate Filaments', q:'Why do no directional motor proteins (like myosin, kinesin, or dynein) walk along intermediate filaments?', opts:['Intermediate filaments are non-polar (assembled from staggered antiparallel tetramers), so both ends are equivalent.','Intermediate filaments are located exclusively inside the extracellular matrix.','Intermediate filaments hydrolyze GTP too rapidly for motors to attach.','Intermediate filaments are 25 nm hollow tubes that collapse under motor weight.'], ans:0, rat:'Antiparallel tetramers make both ends identical (non-polar), eliminating directional tracks.' },
+      { id:'q13', topic:'Intermediate Filaments', q:'A biopsy of a tumor stains strongly positive for keratin intermediate filaments. From which tissue type did this tumor most likely originate?', opts:['Epithelial tissue','Nerve tissue (neurons)','Connective tissue (fibroblasts)','Nuclear lamina only'], ans:0, rat:'Intermediate filament distribution is tissue-specific: keratins in epithelia, vimentins in connective/muscle/glial, neurofilaments in neurons.' },
+      { id:'q14', topic:'Microtubules & Drugs', q:'A researcher adds a non-hydrolyzable GTP analog to polymerizing microtubules in vitro. What is the expected effect?', opts:['Microtubules remain stabilized and resist depolymerization (similar to Taxol).','Microtubules immediately shatter into α/β-tubulin dimers (similar to colchicine).','Microtubules convert into 7 nm actin filaments.','Kinesin reverses direction and walks toward the minus end.'], ans:0, rat:'GTP-bound tubulin stabilizes the microtubule; without hydrolysis to GDP, protofilaments cannot peel away.' },
+      { id:'q15', topic:'Microtubules & Drugs', q:'In a neuron, newly synthesized synaptic vesicles travel from the cell body (minus end) down the axon to the synaptic terminal (plus end). Which motor drives this?', opts:['Kinesin (moves toward the + end using ATP)','Dynein (moves toward the − end using ATP)','Myosin (walks along intermediate filaments)','Fimbrin (cross-links microtubules)'], ans:0, rat:'Kinesins drive anterograde axonal transport toward the (+) end; dyneins drive retrograde transport toward the (−) end.' },
+      { id:'q16', topic:'Microtubules & Drugs', q:'Old organelles and endosomes at the synaptic terminal must be returned to the neuron cell body for lysosomal degradation. Which motor protein mediates this retrograde transport?', opts:['Dynein (moves toward the − end)','Kinesin (moves toward the + end)','α-Actinin','Nuclear lamin'], ans:0, rat:'Dyneins walk toward the minus (−) end anchored at the centrosome in the cell body.' },
+      { id:'q17', topic:'Microtubules & Drugs', q:'Taxol prevents microtubule depolymerization, whereas vincristine prevents tubulin polymerization. Why are BOTH effective anti-cancer chemotherapy drugs?', opts:['Mitosis requires dynamic assembly AND disassembly of the mitotic spindle; blocking either halts chromosome segregation.','Both drugs selectively destroy DNA in non-dividing neurons.','Both drugs dissolve the plasma membrane of cancer cells.','Taxol activates kinesin while vincristine activates dynein.'], ans:0, rat:'Dynamic instability (both growth and shrinkage) of spindle microtubules is essential to pull sister chromatids apart.' },
+      { id:'q18', topic:'Microtubules & Drugs', q:'Which microtubule-inhibiting drug binds tubulin dimers to prevent polymerization and is clinically used to reduce inflammation in gout?', opts:['Colchicine','Taxol','Filamin','Insulin'], ans:0, rat:'Colchicine inhibits tubulin assembly and is a classic treatment for gout.' },
+      { id:'q19', topic:'Microtubules & Drugs', q:'Where are the minus (−) ends of microtubules anchored in most animal cells versus in cilia and flagella?', opts:['Centrosome in most cells; basal body in cilia and flagella.','Kinetochore in most cells; lysosome in cilia and flagella.','Plasma membrane in most cells; Golgi in cilia and flagella.','Nucleolus in most cells; rough ER in cilia and flagella.'], ans:0, rat:'Both centrosomes and basal bodies act as Microtubule-Organizing Centers (MTOCs).' },
+      { id:'q20', topic:'Microtubules & Drugs', q:'During mitosis, spindle microtubules attach to sister chromatids at a specialized protein structure called the:', opts:['Kinetochore','Centrosome','Triskelion','Phagosome'], ans:0, rat:'Kinetochores on sister chromatids link chromosomes to spindle microtubules for segregation.' },
+      { id:'q21', topic:'Endocytosis & LDL', q:'How many clathrin triskelions polymerize to form a ~50 nm coated vesicle, and what is each triskelion composed of?', opts:['36 triskelions; each has 3 heavy chains and 3 light chains.','13 triskelions; each has α- and β-tubulin.','8 triskelions; each is an antiparallel tetramer.','100 triskelions; each is a G-actin monomer.'], ans:0, rat:'36 three-legged triskelions (3 heavy + 3 light chains each) assemble into a ~50 nm polyhedral cage.' },
+      { id:'q22', topic:'Microfilaments', q:'During actin filament assembly, which step occurs first before rapid elongation at the barbed (+) end?', opts:['G-actin monomers form a dimer, then a stable trimer (nucleus).','13 protofilaments form a hollow tube around a centrosome.','Antiparallel tetramers wind into 8 protofilaments.','GTP is hydrolyzed to GDP before any monomers bind.'], ans:0, rat:'Actin assembly proceeds: G-actin → dimer → stable trimer → elongation (faster at barbed + end than pointed − end).' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (localStorage)
+       ========================================================================= */
+    const STORAGE_KEY = 'transport_cytoskeleton_mastery_v1';
+    const THEME_KEY = 'transport_cytoskeleton_theme_v1';
+
+    const state = {
+      mode: 'typing',
+      xp: 0,
+      streak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Lab
+      labSub: 'mt',
+      drugState: 'normal',
+      seqKey: 'm6p',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // Classifiers
+      classKey: 'triad',
+      classIdx: 0,
+      classScore: 0,
+      classAnswered: false,
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 0;
+          state.mastered = new Set(d.mastered || []);
+          state.missed = new Set(d.missed || []);
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          mastered: [...state.mastered],
+          missed: [...state.missed]
+        }));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      const dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function updateStatsUI() {
+      const total = TYPING_CARDS.length + MCQ_BANK.length;
+      const pct = Math.min(100, Math.round((state.mastered.size / total) * 100));
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+      document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, ok, xpBase = 10) {
+      if (ok) {
+        state.streak++;
+        state.xp += xpBase + Math.min(state.streak * 2, 20);
+        if (id) { state.mastered.add(id); state.missed.delete(id); }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0; state.streak = 0;
+      state.mastered.clear(); state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress(); updateStatsUI();
+      filterTyping(); filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       NAVIGATION & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'lab', 'class', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'lab') resizeMTCanvas();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: TYPING DRILL
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim().replace(/['’\-–—_.,]/g, ' ').replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0, prefix = false;
+      targets.forEach(t => {
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (prefix) {
+        fill.style.width = Math.min(100, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = best >= 1 ? 'Exact match!' : 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const words = c.answer.split(' ').map(w => `${w.length} chars`).join(' + ');
+        box.textContent = `Hint 1/3 (Length): ${words}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 2/3 (1st Letter): ${mask}`;
+      } else {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 3/3 (Half Reveal): ${mask}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: MICROTUBULE HIGHWAY & DRUG SIMULATOR + STEP SEQUENCER
+       ========================================================================= */
+    function switchLabSub(sub) {
+      state.labSub = sub;
+      document.getElementById('lab-sub-mt').classList.toggle('hidden', sub !== 'mt');
+      document.getElementById('lab-sub-seq').classList.toggle('hidden', sub !== 'seq');
+      document.getElementById('lab-tab-mt').className = sub === 'mt' ? 'btn btn-primary' : 'btn';
+      document.getElementById('lab-tab-seq').className = sub === 'seq' ? 'btn btn-primary' : 'btn';
+      if (sub === 'mt') resizeMTCanvas();
+    }
+
+    let mtCtx = null, mtW = 640, mtH = 310;
+    let mtTick = 0;
+    let mtLength = 14; // number of dimers along length
+    let kinesinX = 0.2, dyneinX = 0.8;
+
+    function setDrugState(d) {
+      state.drugState = d;
+      ['normal', 'colchicine', 'taxol'].forEach(k => {
+        document.getElementById('drug-' + k).classList.toggle('active', k === d);
+      });
+      const out = document.getElementById('mt-readout');
+      if (d === 'normal') {
+        out.innerHTML = '<strong>Normal Dynamic Instability:</strong> GTP-bound α/β-tubulin dimers add rapidly at the <strong>β-tubulin (+) end</strong>. After binding, GTP hydrolyzes to GDP, allowing controlled peeling when needed. <strong>Kinesin</strong> walks cargo toward (+), while <strong>Dynein</strong> walks toward (−) at the Centrosome.';
+      } else if (d === 'colchicine') {
+        out.innerHTML = '<strong>Colchicine (Gout) & Vincristine/Vinblastine (Cancer Chemo):</strong> Bind free tubulin dimers and <strong>block polymerization</strong>. Without new GTP-tubulin adding at the (+) end, the microtubule shrinks/disassembles, halting neutrophil migration (gout) or mitotic spindle assembly (cancer).';
+      } else {
+        out.innerHTML = '<strong>Taxol (Paclitaxel — Cancer Chemo):</strong> Binds directly along the microtubule wall and <strong>prevents depolymerization</strong>. The microtubule is frozen/locked, destroying the dynamic assembly/disassembly needed to separate sister chromatids during mitosis.';
+      }
+    }
+
+    function resizeMTCanvas() {
+      const c = document.getElementById('mt-canvas');
+      if (!c) return;
+      const rect = c.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = rect.width * dpr;
+      c.height = rect.height * dpr;
+      mtW = rect.width;
+      mtH = rect.height;
+      mtCtx = c.getContext('2d');
+      mtCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function animateMT() {
+      requestAnimationFrame(animateMT);
+      if (state.mode !== 'lab' || state.labSub !== 'mt' || !mtCtx) return;
+
+      const ctx = mtCtx;
+      const isDark = document.documentElement.classList.contains('dark');
+      mtTick += 0.03;
+
+      // Update length based on drug state
+      if (state.drugState === 'normal') {
+        mtLength = 13 + Math.sin(mtTick * 0.7) * 2.2;
+      } else if (state.drugState === 'colchicine') {
+        mtLength = Math.max(4, mtLength - 0.05);
+      } else if (state.drugState === 'taxol') {
+        mtLength = Math.min(16, mtLength + 0.05);
+      }
+
+      // Update motor positions along microtubule
+      const trackStart = 95;
+      const dimerW = Math.min(28, (mtW - 180) / 16);
+      const trackLen = mtLength * dimerW;
+      const trackEnd = trackStart + trackLen;
+      const centerY = mtH / 2 + 12;
+
+      if (state.drugState !== 'colchicine' || mtLength > 6) {
+        kinesinX += 0.0045;
+        if (kinesinX > 0.92) kinesinX = 0.08;
+        dyneinX -= 0.0045;
+        if (dyneinX < 0.08) dyneinX = 0.92;
+      }
+
+      ctx.clearRect(0, 0, mtW, mtH);
+
+      // End Labels
+      ctx.font = '700 11px -apple-system, sans-serif';
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+      ctx.fillText('Centrosome / MTOC', 14, 24);
+      ctx.fillText('α-tubulin (−) End', 14, 40);
+      ctx.textAlign = 'right';
+      ctx.fillText('Cell Periphery / Synaptic Terminal', mtW - 14, 24);
+      ctx.fillText('β-tubulin (+) End', mtW - 14, 40);
+      ctx.textAlign = 'left';
+
+      // Draw Centrosome hub on left
+      ctx.beginPath();
+      ctx.arc(54, centerY, 26, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? 'rgba(251,191,36,0.2)' : '#fef3c7';
+      ctx.fill();
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = isDark ? '#fbbf24' : '#b45309';
+      ctx.font = '800 14px monospace';
+      ctx.fillText('(−)', 43, centerY + 5);
+
+      // Draw 3 visible rows of tubulin dimers (representing 13 protofilaments)
+      const count = Math.floor(mtLength);
+      const rows = [-14, 0, 14];
+      for (let i = 0; i < count; i++) {
+        const x = trackStart + i * dimerW;
+        const isTip = i >= count - 2;
+        rows.forEach(dy => {
+          // Alpha subunit
+          ctx.beginPath();
+          ctx.arc(x, centerY + dy, 6.2, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? '#38bdf8' : '#0284c7';
+          ctx.fill();
+          // Beta subunit
+          ctx.beginPath();
+          ctx.arc(x + dimerW * 0.48, centerY + dy, 6.2, 0, Math.PI * 2);
+          ctx.fillStyle = (isTip && state.drugState === 'normal') ? '#10b981' : (isDark ? '#818cf8' : '#4f46e5');
+          ctx.fill();
+        });
+
+        // Taxol clamps
+        if (state.drugState === 'taxol' && i % 3 === 1) {
+          ctx.fillStyle = '#e11d48';
+          ctx.fillRect(x - 2, centerY - 22, 10, 44);
+        }
+      }
+
+      // (+) Label at tip
+      ctx.fillStyle = isDark ? '#10b981' : '#059669';
+      ctx.font = '800 14px monospace';
+      ctx.fillText('(+)', trackEnd + 8, centerY + 5);
+
+      // Free / Blocked Dimers near tip
+      if (state.drugState === 'colchicine') {
+        const drift = (mtTick * 18) % 45;
+        ctx.fillStyle = '#f43f5e';
+        ctx.font = '700 11px monospace';
+        ctx.fillText('✕ Blocked Dimers', trackEnd + 36, centerY - 18);
+        ctx.beginPath();
+        ctx.arc(trackEnd + 45 + drift, centerY + 4, 6, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (state.drugState === 'normal') {
+        const pull = 36 - ((mtTick * 20) % 36);
+        ctx.fillStyle = '#10b981';
+        ctx.font = '700 10px monospace';
+        ctx.fillText('GTP-Cap', trackEnd - 30, centerY - 28);
+        ctx.beginPath();
+        ctx.arc(trackEnd + 28 + pull, centerY, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (state.drugState === 'taxol') {
+        ctx.fillStyle = '#e11d48';
+        ctx.font = '700 11px monospace';
+        ctx.fillText('🔒 LOCKED BY TAXOL', trackStart + 40, centerY - 28);
+      }
+
+      // Draw Kinesin (top, moving right -> +)
+      const kx = trackStart + kinesinX * trackLen;
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(kx - 5, centerY - 20);
+      ctx.lineTo(kx, centerY - 36);
+      ctx.lineTo(kx + 5, centerY - 20);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(kx, centerY - 46, 11, 0, Math.PI * 2);
+      ctx.fillStyle = '#10b981';
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 9px sans-serif';
+      ctx.fillText('K+', kx - 6, centerY - 43);
+      ctx.fillStyle = isDark ? '#34d399' : '#047857';
+      ctx.font = '700 11px sans-serif';
+      ctx.fillText('Kinesin → (+)', kx - 30, centerY - 63);
+
+      // Draw Dynein (bottom, moving left -> -)
+      const dx = trackStart + dyneinX * trackLen;
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(dx - 5, centerY + 20);
+      ctx.lineTo(dx, centerY + 36);
+      ctx.lineTo(dx + 5, centerY + 20);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(dx, centerY + 46, 11, 0, Math.PI * 2);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 9px sans-serif';
+      ctx.fillText('D−', dx - 6, centerY + 49);
+      ctx.fillStyle = isDark ? '#fbbf24' : '#b45309';
+      ctx.font = '700 11px sans-serif';
+      ctx.fillText('(−) ← Dynein', dx - 30, centerY + 72);
+    }
+
+    // PART B: STEP SEQUENCER
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['m6p', 'ins', 'ldl', 'phago'].forEach(k => {
+        document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('seq-feedback').classList.add('hidden');
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-desc').textContent = seq.desc;
+
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequence();
+    }
+
+    function renderSequence() {
+      document.getElementById('seq-container').innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const pos = state.seqSelected.indexOf(i);
+        const sel = pos !== -1;
+        return `
+          <button class="seq-item ${sel ? 'selected' : ''}" onclick="toggleSeq(${i})">
+            <span class="seq-num">${sel ? pos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeq(i) {
+      const pos = state.seqSelected.indexOf(i);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(i);
+      renderSequence();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 Spot on! You sequenced every step in the exact biological order.'
+        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      recordResult(null, ok, 25);
+    }
+
+    /* =========================================================================
+       MODE 3: RAPID-FIRE CLASSIFIERS
+       ========================================================================= */
+    function loadClassifier(key) {
+      state.classKey = key;
+      state.classIdx = 0;
+      state.classScore = 0;
+      state.classAnswered = false;
+      ['triad', 'actin', 'if', 'sort', 'trans'].forEach(k => {
+        document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const deck = CLASSIFIERS[state.classKey];
+      document.getElementById('class-score').textContent = `Score: ${state.classScore} / ${deck.items.length}`;
+      document.getElementById('class-feedback').classList.add('hidden');
+      state.classAnswered = false;
+
+      if (state.classIdx >= deck.items.length) {
+        document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length}`;
+        document.getElementById('class-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.classIdx];
+      document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-prompt').textContent = item.p;
+      document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
+        <button class="bucket-btn" onclick="chooseClassifier(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseClassifier(idx) {
+      const deck = CLASSIFIERS[state.classKey];
+      if (state.classAnswered || state.classIdx >= deck.items.length || idx >= deck.buckets.length) return;
+      state.classAnswered = true;
+      const item = deck.items[state.classIdx];
+      const choice = deck.buckets[idx];
+      const ok = choice === item.a;
+      if (ok) state.classScore++;
+      recordResult(null, ok, 10);
+
+      const fb = document.getElementById('class-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 4: APPLICATION & CLINICAL MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    window.onload = function () {
+      initTheme();
+      loadProgress();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+      setDrugState('normal');
+      resizeMTCanvas();
+      animateMT();
+      loadSequence('m6p');
+      loadClassifier('triad');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+      window.addEventListener('resize', resizeMTCanvas);
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'class') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.classAnswered) {
+            e.preventDefault();
+            chooseClassifier(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.classAnswered) {
+            e.preventDefault();
+            state.classIdx++;
+            renderClassifier();
+          }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) {
+            e.preventDefault();
+            selectMCQ(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.mcqAnswered) {
+            e.preventDefault();
+            nextMCQ();
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
