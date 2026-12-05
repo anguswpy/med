@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createGlowSprite } from '../engine/GeometryHelpers.js';
+import { createGlowSprite, tagInfo } from '../engine/GeometryHelpers.js';
 import { getOrganicBumpTexture } from '../engine/ProceduralTextures.js';
 
 export function createMitochondriaSim() {
@@ -11,6 +11,7 @@ export function createMitochondriaSim() {
     new THREE.BoxGeometry(9.6, 0.42, 3.2),
     new THREE.MeshPhysicalMaterial({ color: 0x0f172a, bumpMap: bump, bumpScale: 0.04, roughness: 0.3, transparent: true, opacity: 0.78 })
   );
+  tagInfo(imm, 'Inner Mitochondrial Membrane', 'Impermeable to H⁺ ions, maintaining the electrochemical proton-motive force.', '#38bdf8');
   group.add(imm);
 
   // Complexes I, II, III, IV
@@ -26,6 +27,7 @@ export function createMitochondriaSim() {
       new THREE.MeshPhysicalMaterial({ color: c.color, bumpMap: bump, bumpScale: 0.03, roughness: 0.25, clearcoat: 0.6 })
     );
     m.position.set(c.x, 0, 0);
+    tagInfo(m, 'ETC Complex', 'Transfers electrons from NADH/FADH₂ to O₂ while pumping H⁺ into the intermembrane space.', '#38bdf8');
     group.add(m);
   });
 
@@ -44,6 +46,7 @@ export function createMitochondriaSim() {
     f1.add(lobe);
   }
   atpSynthase.add(f0, stalk, f1);
+  tagInfo(atpSynthase, 'F₀/F₁ ATP Synthase', 'H⁺ flow through F₀ spins the rotor, driving conformational ATP synthesis at F₁.', '#f59e0b');
   group.add(atpSynthase);
 
   // 80 Instanced H+ Protons

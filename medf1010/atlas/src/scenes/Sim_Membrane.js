@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createGlowSprite, createPhospholipid } from '../engine/GeometryHelpers.js';
+import { createGlowSprite, createPhospholipid, tagInfo } from '../engine/GeometryHelpers.js';
 
 export function createMembraneSim() {
   const group = new THREE.Group();
@@ -12,6 +12,8 @@ export function createMembraneSim() {
       const bot = createPhospholipid(0x38bdf8, 0xfbbf24);
       bot.position.set(x, -0.55, z);
       bot.rotation.x = Math.PI;
+      tagInfo(top, 'Phospholipid Bilayer', 'Amphipathic heads face water; hydrophobic tails block polar ions.', '#38bdf8');
+      tagInfo(bot, 'Phospholipid Bilayer', 'Amphipathic heads face water; hydrophobic tails block polar ions.', '#38bdf8');
       group.add(top, bot);
       lipids.push({ top, bot, idx: lipids.length });
     }
@@ -21,6 +23,7 @@ export function createMembraneSim() {
     new THREE.CylinderGeometry(0.55, 0.55, 1.9, 24, 1, true),
     new THREE.MeshPhysicalMaterial({ color: 0xa78bfa, roughness: 0.25, clearcoat: 0.6, side: THREE.DoubleSide })
   );
+  tagInfo(channel, 'Integral Channel Protein', 'Transmembrane pore allowing selective passage of ions (Na⁺/K⁺) or water.', '#a78bfa');
   group.add(channel);
 
   const o2 = createGlowSprite('#34d399', 0.7);

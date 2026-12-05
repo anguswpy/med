@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tagInfo } from '../engine/GeometryHelpers.js';
 import { getOrganicBumpTexture } from '../engine/ProceduralTextures.js';
 
 export function createKinesinSim() {
@@ -21,6 +22,7 @@ export function createKinesinSim() {
     }
   }
   mtInst.instanceMatrix.needsUpdate = true;
+  tagInfo(mtInst, '13-Protofilament Microtubule', '25 nm hollow α/β-tubulin polymer track; disassembled by Colchicine.', '#38bdf8');
   group.add(mtInst);
 
   // Kinesin Dimer + Secretory Vesicle
@@ -35,6 +37,9 @@ export function createKinesinSim() {
   const footL = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 12), new THREE.MeshStandardMaterial({ color: 0x2dd4bf }));
   const footR = footL.clone();
   kinesin.add(cargo, stalk, footL, footR);
+  tagInfo(cargo, 'Secretory Cargo Vesicle', 'Carries newly synthesized proteins (e.g. insulin) toward the (+) cell periphery.', '#fbbf24');
+  tagInfo(footL, 'Kinesin Motor Head', 'Hydrolyzes 1 ATP per 8 nm step walking hand-over-hand toward the (+) end.', '#2dd4bf');
+  tagInfo(footR, 'Kinesin Motor Head', 'Hydrolyzes 1 ATP per 8 nm step walking hand-over-hand toward the (+) end.', '#2dd4bf');
   group.add(kinesin);
 
   const defaultState = { scenario: 'normal', time: 0, running: true };

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createGlowSprite } from '../engine/GeometryHelpers.js';
+import { createGlowSprite, tagInfo } from '../engine/GeometryHelpers.js';
 
 export function createSignalingSim() {
   const group = new THREE.Group();
@@ -30,6 +30,7 @@ export function createSignalingSim() {
     new THREE.TubeGeometry(gpcrCurve, 120, 0.085, 12, false),
     new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.24, clearcoat: 0.65 })
   );
+  tagInfo(gpcrMesh, 'β-Adrenergic Receptor (GPCR)', '7-transmembrane serpentine receptor activating Gαs → Adenylyl Cyclase → cAMP → PKA (rapid).', '#38bdf8');
   gpcrGroup.add(gpcrMesh);
   const gAlpha = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 14), new THREE.MeshPhysicalMaterial({ color: 0x2dd4bf, emissive: 0x14b8a6, emissiveIntensity: 0.35 }));
   gAlpha.position.set(0, -1.05, 0);
@@ -46,6 +47,7 @@ export function createSignalingSim() {
   const rtk2 = rtk1.clone();
   rtk1.position.set(-0.45, 0, 0);
   rtk2.position.set(0.45, 0, 0);
+  tagInfo(rtkGroup, 'Insulin Receptor (RTK)', 'Single-TM receptor; insulin induces dimerization & Tyr autophosphorylation → Ras/MAPK & PI3K.', '#f43f5e');
   const p1 = createGlowSprite('#fbbf24', 0.9); p1.position.set(-0.32, -1.0, 0);
   const p2 = createGlowSprite('#fbbf24', 0.9); p2.position.set(0.32, -1.0, 0);
   rtkGroup.add(rtk1, rtk2, p1, p2);

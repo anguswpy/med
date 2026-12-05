@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createAtom, createBond, createGlowSprite } from '../engine/GeometryHelpers.js';
+import { createAtom, createBond, createGlowSprite, tagInfo } from '../engine/GeometryHelpers.js';
 
 export function createVisualCycleSim() {
   const group = new THREE.Group();
@@ -16,6 +16,7 @@ export function createVisualCycleSim() {
 
   const rA = createAtom('C', 0.2, 0.4); rA.position.set(-0.5, 0, 0);
   const rB = createAtom('C', 0.2, 0.4); rB.position.set(0, 0, 0);
+  tagInfo(rB, 'Retinal Chromophore', 'Vitamin A derivative; photon isomerizes 11-cis retinal to all-trans retinal.', '#fbbf24');
   const rC = createAtom('O', 0.22, 0.5); rC.position.set(0.55, 0.4, 0);
   const b1 = createBond(rA.position, rB.position, 0.06, 0xfbbf24);
   const b2 = createBond(rB.position, rC.position, 0.06, 0xfbbf24);

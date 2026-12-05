@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createAtom, createBond, createGlowSprite } from '../engine/GeometryHelpers.js';
+import { createAtom, createBond, createGlowSprite, tagInfo } from '../engine/GeometryHelpers.js';
 
 export function createCarbohydratesSim() {
   const group = new THREE.Group();
@@ -20,6 +20,7 @@ export function createCarbohydratesSim() {
   });
   const c1OH = createAtom('O', 0.26, 0.55);
   c1OH.add(createGlowSprite('#fbbf24', 1.0));
+  tagInfo(c1OH, 'C1 Anomeric -OH', 'Down = α-D-Glucose; Up = β-D-Glucose. Free C1-OH makes it a reducing sugar.', '#fbbf24');
   ringGroup.add(c1OH);
 
   const gMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.25, clearcoat: 0.5 });

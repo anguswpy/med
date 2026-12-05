@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createAlphaHelix, createBiconcaveRBC, createGlowSprite } from '../engine/GeometryHelpers.js';
+import { createAlphaHelix, createBiconcaveRBC, createGlowSprite, tagInfo } from '../engine/GeometryHelpers.js';
 import { getOrganicBumpTexture } from '../engine/ProceduralTextures.js';
 
 export function createHemoglobinSim() {
@@ -16,6 +16,7 @@ export function createHemoglobinSim() {
     side: THREE.DoubleSide,
   });
   rbcShell.scale.setScalar(4.2);
+  tagInfo(rbcShell, 'RBC Membrane', 'Biconcave erythrocyte membrane; deforms into a sickle crescent when HbS polymerizes.', '#dc2626');
   group.add(rbcShell);
 
   // α2β2 Hemoglobin Tetramer
@@ -50,6 +51,8 @@ export function createHemoglobinSim() {
     heme.rotation.x = Math.PI / 2;
     heme.position.z = 0.35;
     sub.add(glob, helix, heme);
+    tagInfo(glob, idx < 2 ? 'α-Globin Subunit' : 'β-Globin Subunit (Glu6/Val6)', idx < 2 ? '141-aa α-globin chain cradling a Heme group.' : '146-aa β-globin chain; Glu6→Val6 mutation causes Sickle-Cell HbS polymerization.', idx < 2 ? '#38bdf8' : '#f43f5e');
+    tagInfo(heme, 'Heme-Fe²⁺ Prosthetic Group', 'Porphyrin ring with central Fe²⁺ that reversibly binds O₂.', '#fbbf24');
     tetramer.add(sub);
     if (idx >= 2) betaSubunits.push(glob);
   });
