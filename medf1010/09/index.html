@@ -285,6 +285,25 @@
       color: var(--primary);
       border: 1px solid var(--primary-border);
     }
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .kbd {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -645,7 +664,10 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span id="typing-badge" class="badge">Topic</span>
+          <div class="badge-row">
+            <span id="typing-badge" class="badge">Topic</span>
+            <span id="typing-slide" class="slide-badge">📄 Slide 1</span>
+          </div>
           <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
         </div>
 
@@ -699,7 +721,10 @@
       <div id="lab-sub-facs" class="card">
         <div class="toolbar" style="margin-bottom:10px;">
           <div>
-            <h2 style="margin:0; font-size:1.1rem;">FACS DNA Content & Cyclin/Cdk Dynamics Simulator</h2>
+            <div class="badge-row" style="margin-bottom:4px;">
+              <h2 style="margin:0; font-size:1.1rem;">FACS DNA Content & Cyclin/Cdk Dynamics Simulator</h2>
+              <span class="slide-badge">📄 Slides 33–38</span>
+            </div>
             <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Select a biological condition or scrub through the cell cycle (G1 → S → G2 → M) to compare FACS fluorescence with Cyclin/Cdk levels.</p>
           </div>
         </div>
@@ -751,7 +776,10 @@
           </div>
         </div>
 
-        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div class="badge-row" style="margin-bottom:10px;">
+          <span id="seq-slide" class="slide-badge">📄 Slides 15, 18–21</span>
+          <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin:0;"></p>
+        </div>
         <div id="seq-container"></div>
         <div id="seq-feedback" class="feedback-box hidden"></div>
       </div>
@@ -777,8 +805,11 @@
         </div>
 
         <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
-            <span id="class-progress">Item 1</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <div class="badge-row">
+              <span id="class-progress">Item 1</span>
+              <span id="class-slide" class="slide-badge">📄 Slide 15</span>
+            </div>
             <span>Keys <kbd class="kbd">1–6</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
           </div>
           <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
@@ -805,7 +836,10 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <span id="mcq-badge" class="badge">Topic</span>
+          <div class="badge-row">
+            <span id="mcq-badge" class="badge">Topic</span>
+            <span id="mcq-slide" class="slide-badge">📄 Slide 6</span>
+          </div>
           <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
         </div>
 
@@ -854,68 +888,69 @@
 
     const TYPING_CARDS = [
       // DNA & Code (10)
-      { id:'c1', topic:'DNA & Code', prompt:'Nitrogenous bases are packed inside the DNA double helix so that reactive nitrogen species are not easily exposed, while the negatively charged [___] backbone stays on the outside to protect them.', answer:'sugar-phosphate', aliases:['sugar phosphate','phosphate-deoxyribose','deoxyribose-phosphate'], exp:'The negatively charged outer sugar-phosphate backbone shields the internal bases.' },
-      { id:'c2', topic:'DNA & Code', prompt:'DNA-binding proteins primarily interact with the [___] groove because its larger size provides space to regulate gene expression.', answer:'major', aliases:['major groove'], exp:'The wider major groove exposes unique chemical codes for sequence-specific protein binding.' },
-      { id:'c3', topic:'DNA & Code', prompt:'In the major groove of a G-C base pair, DNA-binding proteins read the distinct directional chemical code [___] (using A=acceptor, D=donor, H=non-polar hydrogen).', answer:'AADH', aliases:['a-a-d-h','hdaa','h-d-a-a'], exp:'G-C presents AADH (and C-G presents HDAA) in the major groove, enabling directional recognition.' },
-      { id:'c4', topic:'DNA & Code', prompt:'In the minor groove, both G-C and C-G pairs display the same symmetric chemical pattern [___], making orientation hard to distinguish.', answer:'ADA', aliases:['a-d-a'], exp:'Because ADA is symmetric, proteins cannot easily tell G-C from C-G in the minor groove.' },
-      { id:'c5', topic:'DNA & Code', prompt:'The process of rewriting mRNA back into DNA is called [___].', answer:'reverse transcription', aliases:[], exp:'Central dogma pathways: Replication, Transcription, Translation, and Reverse Transcription.' },
-      { id:'c6', topic:'DNA & Code', prompt:'Out of 64 possible three-letter mRNA triplets, [___] codons specify the 20 standard amino acids.', answer:'61', aliases:['sixty-one','sixty one'], exp:'61 sense codons code for 20 amino acids; the remaining 3 are stop codons (UAA, UAG, UGA).' },
-      { id:'c7', topic:'DNA & Code', prompt:'Translation initiates at the single start codon [___] (which codes for methionine) and terminates at one of three stop codons.', answer:'AUG', aliases:['aug'], exp:'AUG is the universal start codon encoding Methionine.' },
-      { id:'c8', topic:'DNA & Code', prompt:'Unlike leucine, which is encoded by multiple codons (degeneracy), methionine and [___] are each encoded by only one codon.', answer:'tryptophan', aliases:['trp'], exp:'Met (AUG) and Trp (UGG) are each encoded by a single codon.' },
-      { id:'c9', topic:'DNA & Code', prompt:'Because humans and E. coli share the same codon table, recombinant DNA technology allows bacteria to produce human [___].', answer:'insulin', aliases:[], exp:'Near-universality of the genetic code enables rapid bacterial synthesis of human insulin for Type 1 diabetes.' },
-      { id:'c10', topic:'DNA & Code', prompt:'The genetic code is nearly, but not absolutely, universal; variations exist in ciliated protozoa and [___].', answer:'mitochondria', aliases:['mitochondrial dna','mtdna','mitochondrion'], exp:'Mitochondria have their own slightly different codon table.' },
+      { id:'c1', topic:'DNA & Code', slide:'Slide 4', prompt:'Nitrogenous bases are packed inside the DNA double helix so that reactive nitrogen species are not easily exposed, while the negatively charged [___] backbone stays on the outside to protect them.', answer:'sugar-phosphate', aliases:['sugar phosphate','phosphate-deoxyribose','deoxyribose-phosphate'], exp:'The negatively charged outer sugar-phosphate backbone shields the internal bases.' },
+      { id:'c2', topic:'DNA & Code', slide:'Slide 5', prompt:'DNA-binding proteins primarily interact with the [___] groove because its larger size provides space to regulate gene expression.', answer:'major', aliases:['major groove'], exp:'The wider major groove exposes unique chemical codes for sequence-specific protein binding.' },
+      { id:'c3', topic:'DNA & Code', slide:'Slide 6', prompt:'In the major groove of a G-C base pair, DNA-binding proteins read the distinct directional chemical code [___] (using A=acceptor, D=donor, H=non-polar hydrogen).', answer:'AADH', aliases:['a-a-d-h','hdaa','h-d-a-a'], exp:'G-C presents AADH (and C-G presents HDAA) in the major groove, enabling directional recognition.' },
+      { id:'c4', topic:'DNA & Code', slide:'Slide 6', prompt:'In the minor groove, both G-C and C-G pairs display the same symmetric chemical pattern [___], making orientation hard to distinguish.', answer:'ADA', aliases:['a-d-a'], exp:'Because ADA is symmetric, proteins cannot easily tell G-C from C-G in the minor groove.' },
+      { id:'c5', topic:'DNA & Code', slide:'Slide 9', prompt:'The process of rewriting mRNA back into DNA is called [___].', answer:'reverse transcription', aliases:[], exp:'Central dogma pathways: Replication, Transcription, Translation, and Reverse Transcription.' },
+      { id:'c6', topic:'DNA & Code', slide:'Slide 10', prompt:'Out of 64 possible three-letter mRNA triplets, [___] codons specify the 20 standard amino acids.', answer:'61', aliases:['sixty-one','sixty one'], exp:'61 sense codons code for 20 amino acids; the remaining 3 are stop codons (UAA, UAG, UGA).' },
+      { id:'c7', topic:'DNA & Code', slide:'Slide 10', prompt:'Translation initiates at the single start codon [___] (which codes for methionine) and terminates at one of three stop codons.', answer:'AUG', aliases:['aug'], exp:'AUG is the universal start codon encoding Methionine.' },
+      { id:'c8', topic:'DNA & Code', slide:'Slide 10', prompt:'Unlike leucine, which is encoded by multiple codons (degeneracy), methionine and [___] are each encoded by only one codon.', answer:'tryptophan', aliases:['trp'], exp:'Met (AUG) and Trp (UGG) are each encoded by a single codon.' },
+      { id:'c9', topic:'DNA & Code', slide:'Slide 11', prompt:'Because humans and E. coli share the same codon table, recombinant DNA technology allows bacteria to produce human [___].', answer:'insulin', aliases:[], exp:'Near-universality of the genetic code enables rapid bacterial synthesis of human insulin for Type 1 diabetes.' },
+      { id:'c10', topic:'DNA & Code', slide:'Slide 11', prompt:'The genetic code is nearly, but not absolutely, universal; variations exist in ciliated protozoa and [___].', answer:'mitochondria', aliases:['mitochondrial dna','mtdna','mitochondrion'], exp:'Mitochondria have their own slightly different codon table.' },
 
       // Replication (13)
-      { id:'c11', topic:'Replication', prompt:'DNA replication follows the [___] model, where each daughter duplex contains one parental strand and one newly synthesized strand.', answer:'semi-conservative', aliases:['semiconservative'], exp:'Each parental strand serves as a template for one new daughter strand.' },
-      { id:'c12', topic:'Replication', prompt:'The E. coli genome (~5 million base pairs) initiates bi-directional replication at a specific sequence called [___].', answer:'oriC', aliases:['origin','origin of replication'], exp:'Replication forks move in both directions away from oriC.' },
-      { id:'c13', topic:'Replication', prompt:'Ahead of the replication fork, [___] relieves supercoiling by cutting and resealing phosphodiester linkages.', answer:'topoisomerase', aliases:['dna topoisomerase','gyrase','dna gyrase'], exp:'Topoisomerase prevents DNA tangling ahead of the unwinding fork.' },
-      { id:'c14', topic:'Replication', prompt:'[___] unwinds the parental DNA double helix by breaking the hydrogen bonds between complementary strands.', answer:'helicase', aliases:['dna helicase'], exp:'Helicase unzips the double helix to create the Y-shaped replication fork.' },
-      { id:'c15', topic:'Replication', prompt:'[___] proteins stabilize separated single strands to prevent re-association and protect them from cleaving nucleases.', answer:'single-strand binding', aliases:['ssb','single strand binding','ssb proteins'], exp:'SSB proteins guard exposed single-stranded DNA templates.' },
-      { id:'c16', topic:'Replication', prompt:'The 5\' end of a DNA strand carries a terminal [___] group attached to the 5th carbon of deoxyribose, while the 3\' end carries a hydroxyl (-OH) group.', answer:'phosphate', aliases:['phosphate group'], exp:'5\' = phosphate on C5; 3\' = -OH on C3 of the pentose sugar.' },
-      { id:'c17', topic:'Replication', prompt:'DNA polymerase synthesizes new daughter strands strictly in the [___] direction (never the reverse).', answer:"5' to 3'", aliases:['5 to 3','5-3','5->3','5 prime to 3 prime','5\' to 3\'','5\'-3\''], exp:'DNA polymerase always adds nucleotides to the 3\' -OH end (5\' → 3\').' },
-      { id:'c18', topic:'Replication', prompt:'The strand synthesized continuously toward the head of the replication fork is the [___] strand.', answer:'leading', aliases:['leading strand'], exp:'The leading strand grows smoothly in the same direction as fork unwinding.' },
-      { id:'c19', topic:'Replication', prompt:'On the lagging strand, [___] (an RNA polymerase) synthesizes a short RNA oligonucleotide primer once the 5\' head of the fork is exposed.', answer:'DNA primase', aliases:['primase'], exp:'DNA primase lays down the RNA primer needed for DNA polymerase to begin.' },
-      { id:'c20', topic:'Replication', prompt:'Short discontinuous segments of RNA primer plus newly synthesized DNA on the lagging strand are called [___] fragments.', answer:'Okazaki', aliases:['okazaki fragments','okazaki fragment'], exp:'Okazaki fragments are synthesized discontinuously away from the fork.' },
-      { id:'c21', topic:'Replication', prompt:'After RNA primers are replaced by DNA, [___] seals the gaps between adjacent Okazaki fragments.', answer:'DNA ligase', aliases:['ligase'], exp:'DNA ligase joins the sugar-phosphate backbone to form a continuous lagging strand.' },
-      { id:'c22', topic:'Replication', prompt:'The antibiotic [___] inhibits bacterial topoisomerase and is used to treat bacterial gastroenteritis.', answer:'ciprofloxacin', aliases:['cipro'], exp:'Ciprofloxacin targets bacterial topoisomerase, blocking DNA unwinding.' },
-      { id:'c23', topic:'Replication', prompt:'Inhibitors of bacterial [___] are antimicrobial targets against E. coli O157:H7 and Mycobacterium tuberculosis.', answer:'DNA polymerase III', aliases:['dna pol iii','polymerase iii','pol iii'], exp:'Blocking bacterial DNA Pol III halts bacterial genome replication.' },
+      { id:'c11', topic:'Replication', slide:'Slides 13–14', prompt:'DNA replication follows the [___] model, where each daughter duplex contains one parental strand and one newly synthesized strand.', answer:'semi-conservative', aliases:['semiconservative'], exp:'Each parental strand serves as a template for one new daughter strand.' },
+      { id:'c12', topic:'Replication', slide:'Slide 15', prompt:'The E. coli genome (~5 million base pairs) initiates bi-directional replication at a specific sequence called [___].', answer:'oriC', aliases:['origin','origin of replication'], exp:'Replication forks move in both directions away from oriC.' },
+      { id:'c13', topic:'Replication', slide:'Slide 15', prompt:'Ahead of the replication fork, [___] relieves supercoiling by cutting and resealing phosphodiester linkages.', answer:'topoisomerase', aliases:['dna topoisomerase','gyrase','dna gyrase'], exp:'Topoisomerase prevents DNA tangling ahead of the unwinding fork.' },
+      { id:'c14', topic:'Replication', slide:'Slide 18', prompt:'[___] unwinds the parental DNA double helix by breaking the hydrogen bonds between complementary strands.', answer:'helicase', aliases:['dna helicase'], exp:'Helicase unzips the double helix to create the Y-shaped replication fork.' },
+      { id:'c15', topic:'Replication', slide:'Slide 18', prompt:'[___] proteins stabilize separated single strands to prevent re-association and protect them from cleaving nucleases.', answer:'single-strand binding', aliases:['ssb','single strand binding','ssb proteins'], exp:'SSB proteins guard exposed single-stranded DNA templates.' },
+      { id:'c16', topic:'Replication', slide:'Slide 17', prompt:'The 5\' end of a DNA strand carries a terminal [___] group attached to the 5th carbon of deoxyribose, while the 3\' end carries a hydroxyl (-OH) group.', answer:'phosphate', aliases:['phosphate group'], exp:'5\' = phosphate on C5; 3\' = -OH on C3 of the pentose sugar.' },
+      { id:'c17', topic:'Replication', slide:'Slides 18–19', prompt:'DNA polymerase synthesizes new daughter strands strictly in the [___] direction (never the reverse).', answer:"5' to 3'", aliases:['5 to 3','5-3','5->3','5 prime to 3 prime','5\' to 3\'','5\'-3\''], exp:'DNA polymerase always adds nucleotides to the 3\' -OH end (5\' → 3\').' },
+      { id:'c18', topic:'Replication', slide:'Slides 16, 19', prompt:'The strand synthesized continuously toward the head of the replication fork is the [___] strand.', answer:'leading', aliases:['leading strand'], exp:'The leading strand grows smoothly in the same direction as fork unwinding.' },
+      { id:'c19', topic:'Replication', slide:'Slide 20', prompt:'On the lagging strand, [___] (an RNA polymerase) synthesizes a short RNA oligonucleotide primer once the 5\' head of the fork is exposed.', answer:'DNA primase', aliases:['primase'], exp:'DNA primase lays down the RNA primer needed for DNA polymerase to begin.' },
+      { id:'c20', topic:'Replication', slide:'Slide 20', prompt:'Short discontinuous segments of RNA primer plus newly synthesized DNA on the lagging strand are called [___] fragments.', answer:'Okazaki', aliases:['okazaki fragments','okazaki fragment'], exp:'Okazaki fragments are synthesized discontinuously away from the fork.' },
+      { id:'c21', topic:'Replication', slide:'Slide 21', prompt:'After RNA primers are replaced by DNA, [___] seals the gaps between adjacent Okazaki fragments.', answer:'DNA ligase', aliases:['ligase'], exp:'DNA ligase joins the sugar-phosphate backbone to form a continuous lagging strand.' },
+      { id:'c22', topic:'Replication', slide:'Slide 22', prompt:'The antibiotic [___] inhibits bacterial topoisomerase and is used to treat bacterial gastroenteritis.', answer:'ciprofloxacin', aliases:['cipro'], exp:'Ciprofloxacin targets bacterial topoisomerase, blocking DNA unwinding.' },
+      { id:'c23', topic:'Replication', slide:'Slide 22', prompt:'Inhibitors of bacterial [___] are antimicrobial targets against E. coli O157:H7 and Mycobacterium tuberculosis.', answer:'DNA polymerase III', aliases:['dna pol iii','polymerase iii','pol iii'], exp:'Blocking bacterial DNA Pol III halts bacterial genome replication.' },
 
       // Proofreading (4)
-      { id:'c24', topic:'Proofreading', prompt:'DNA polymerase proofreads newly added nucleotides using its [___] exonuclease activity.', answer:"3' to 5'", aliases:['3 to 5','3-5','3->5','3 prime to 5 prime','3\' to 5\'','3\'-5\''], exp:'DNA polymerase walks backward (3\' → 5\') to excise mismatched bases.' },
-      { id:'c25', topic:'Proofreading', prompt:'In the term "exonuclease", the prefix "exo-" means removing nucleotides [___].', answer:'from the end', aliases:['at the end','from end'], exp:'Exo = from the end; Nuclease = removes nucleotides.' },
-      { id:'c26', topic:'Proofreading', prompt:'A base mismatch (such as G paired with T) disrupts normal hydrogen bonding and causes a [___] in the DNA double helix.', answer:'structural distortion', aliases:['distortion','bulge'], exp:'The uneven hydrogen bonding of a mismatch distorts the helix, alerting repair enzymes.' },
-      { id:'c27', topic:'Proofreading', prompt:'To distinguish the parental template from the newly synthesized daughter strand during repair, the parental strand is [___] at adenine residues by methylase.', answer:'methylated', aliases:['tagged with methyl groups'], exp:'Newly made daughter strands are temporarily unmethylated, marking them for error removal.' },
+      { id:'c24', topic:'Proofreading', slide:'Slide 23', prompt:'DNA polymerase proofreads newly added nucleotides using its [___] exonuclease activity.', answer:"3' to 5'", aliases:['3 to 5','3-5','3->5','3 prime to 5 prime','3\' to 5\'','3\'-5\''], exp:'DNA polymerase walks backward (3\' → 5\') to excise mismatched bases.' },
+      { id:'c25', topic:'Proofreading', slide:'Slide 23', prompt:'In the term "exonuclease", the prefix "exo-" means removing nucleotides [___].', answer:'from the end', aliases:['at the end','from end'], exp:'Exo = from the end; Nuclease = removes nucleotides.' },
+      { id:'c26', topic:'Proofreading', slide:'Slides 24–25', prompt:'A base mismatch (such as G paired with T) disrupts normal hydrogen bonding and causes a [___] in the DNA double helix.', answer:'structural distortion', aliases:['distortion','bulge'], exp:'The uneven hydrogen bonding of a mismatch distorts the helix, alerting repair enzymes.' },
+      { id:'c27', topic:'Proofreading', slide:'Slide 25', prompt:'To distinguish the parental template from the newly synthesized daughter strand during repair, the parental strand is [___] at adenine residues by methylase.', answer:'methylated', aliases:['tagged with methyl groups'], exp:'Newly made daughter strands are temporarily unmethylated, marking them for error removal.' },
 
       // Cell Cycle & Mitosis (11)
-      { id:'c28', topic:'Cell Cycle & Mitosis', prompt:'In mitosis, chromosomes condense, the nuclear envelope breaks down, and microtubules emerge from centrosomes during [___].', answer:'prophase', aliases:[], exp:'Prophase initiates chromosome condensation and nuclear envelope breakdown.' },
-      { id:'c29', topic:'Cell Cycle & Mitosis', prompt:'Centrosomes move to opposite poles and spindle microtubules attach to condensed chromosomes during [___].', answer:'prometaphase', aliases:['pro-metaphase','pro metaphase'], exp:'During prometaphase, spindle fibers lock onto chromosomes as centrosomes separate.' },
-      { id:'c30', topic:'Cell Cycle & Mitosis', prompt:'Sister chromatids align at the center of the cell attached to microtubules during [___].', answer:'metaphase', aliases:[], exp:'Chromosomes align at the metaphase plate ready for separation.' },
-      { id:'c31', topic:'Cell Cycle & Mitosis', prompt:'Sister chromatids are pulled toward opposite poles and the cell elongates during [___].', answer:'anaphase', aliases:[], exp:'Anaphase separates sister chromatids to opposite poles.' },
-      { id:'c32', topic:'Cell Cycle & Mitosis', prompt:'New nuclear envelopes reform around separated chromatids and spindle microtubules break down during [___].', answer:'telophase', aliases:[], exp:'Telophase reverses prophase, reforming two nuclei.' },
-      { id:'c33', topic:'Cell Cycle & Mitosis', prompt:'Cytoplasmic division separating the cell into two individual daughter cells is called [___].', answer:'cytokinesis', aliases:[], exp:'Cytokinesis pinches the cytoplasm into two daughter cells.' },
-      { id:'c34', topic:'Cell Cycle & Mitosis', prompt:'The longest phase of the eukaryotic cell cycle, where the cell grows and monitors its size and environment, is [___] phase.', answer:'G1', aliases:['g1 phase','gap 1'], exp:'G1 ("gap 1") can last from hours to years.' },
-      { id:'c35', topic:'Cell Cycle & Mitosis', prompt:'During [___] phase, the cell prepares for division by synthesizing tubulin for microtubule construction.', answer:'G2', aliases:['g2 phase','gap 2'], exp:'G2 builds the tubulin needed for the mitotic spindle.' },
-      { id:'c36', topic:'Cell Cycle & Mitosis', prompt:'Permanently non-dividing cells (like heart and nerve cells) exit the cycle into the resting [___] phase; liver cells in this phase can re-enter when stimulated by growth factors.', answer:'G0', aliases:['g0 phase','resting phase'], exp:'G0 is permanent for neurons/heart cells, but reversible for liver cells.' },
-      { id:'c37', topic:'Cell Cycle & Mitosis', prompt:'In FACS cell cycle analysis, if G0/G1 cells show a fluorescence peak at 100,000, cells in [___] phase show a doubled peak at 200,000.', answer:'G2/M', aliases:['g2 and m','g2 or m','g2m'], exp:'G2/M cells have fully replicated (2×) DNA content.' },
-      { id:'c38', topic:'Cell Cycle & Mitosis', prompt:'Once normal cells reach their finite doubling limit, division stops permanently and they enter an irreversible G0 state called [___].', answer:'cell senescence', aliases:['senescence'], exp:'Cell senescence is permanent proliferative arrest associated with aging.' },
+      { id:'c28', topic:'Cell Cycle & Mitosis', slide:'Slide 28', prompt:'In mitosis, chromosomes condense, the nuclear envelope breaks down, and microtubules emerge from centrosomes during [___].', answer:'prophase', aliases:[], exp:'Prophase initiates chromosome condensation and nuclear envelope breakdown.' },
+      { id:'c29', topic:'Cell Cycle & Mitosis', slide:'Slide 28', prompt:'Centrosomes move to opposite poles and spindle microtubules attach to condensed chromosomes during [___].', answer:'prometaphase', aliases:['pro-metaphase','pro metaphase'], exp:'During prometaphase, spindle fibers lock onto chromosomes as centrosomes separate.' },
+      { id:'c30', topic:'Cell Cycle & Mitosis', slide:'Slide 29', prompt:'Sister chromatids align at the center of the cell attached to microtubules during [___].', answer:'metaphase', aliases:[], exp:'Chromosomes align at the metaphase plate ready for separation.' },
+      { id:'c31', topic:'Cell Cycle & Mitosis', slide:'Slide 29', prompt:'Sister chromatids are pulled toward opposite poles and the cell elongates during [___].', answer:'anaphase', aliases:[], exp:'Anaphase separates sister chromatids to opposite poles.' },
+      { id:'c32', topic:'Cell Cycle & Mitosis', slide:'Slide 30', prompt:'New nuclear envelopes reform around separated chromatids and spindle microtubules break down during [___].', answer:'telophase', aliases:[], exp:'Telophase reverses prophase, reforming two nuclei.' },
+      { id:'c33', topic:'Cell Cycle & Mitosis', slide:'Slide 30', prompt:'Cytoplasmic division separating the cell into two individual daughter cells is called [___].', answer:'cytokinesis', aliases:[], exp:'Cytokinesis pinches the cytoplasm into two daughter cells.' },
+      { id:'c34', topic:'Cell Cycle & Mitosis', slide:'Slide 31', prompt:'The longest phase of the eukaryotic cell cycle, where the cell grows and monitors its size and environment, is [___] phase.', answer:'G1', aliases:['g1 phase','gap 1'], exp:'G1 ("gap 1") can last from hours to years.' },
+      { id:'c35', topic:'Cell Cycle & Mitosis', slide:'Slide 32', prompt:'During [___] phase, the cell prepares for division by synthesizing tubulin for microtubule construction.', answer:'G2', aliases:['g2 phase','gap 2'], exp:'G2 builds the tubulin needed for the mitotic spindle.' },
+      { id:'c36', topic:'Cell Cycle & Mitosis', slide:'Slide 33', prompt:'Permanently non-dividing cells (like heart and nerve cells) exit the cycle into the resting [___] phase; liver cells in this phase can re-enter when stimulated by growth factors.', answer:'G0', aliases:['g0 phase','resting phase'], exp:'G0 is permanent for neurons/heart cells, but reversible for liver cells.' },
+      { id:'c37', topic:'Cell Cycle & Mitosis', slide:'Slide 34', prompt:'In FACS cell cycle analysis, if G0/G1 cells show a fluorescence peak at 100,000, cells in [___] phase show a doubled peak at 200,000.', answer:'G2/M', aliases:['g2 and m','g2 or m','g2m'], exp:'G2/M cells have fully replicated (2×) DNA content.' },
+      { id:'c38', topic:'Cell Cycle & Mitosis', slide:'Slide 38', prompt:'Once normal cells reach their finite doubling limit, division stops permanently and they enter an irreversible G0 state called [___].', answer:'cell senescence', aliases:['senescence'], exp:'Cell senescence is permanent proliferative arrest associated with aging.' },
 
       // Checkpoints & Cyclins (4)
-      { id:'c39', topic:'Checkpoints & Cyclins', prompt:'The [___] checkpoint decides whether to initiate S phase by checking if cellular ATP is available.', answer:'G1', aliases:['g1 checkpoint'], exp:'The G1 checkpoint verifies sufficient ATP and readiness for DNA replication.' },
-      { id:'c40', topic:'Checkpoints & Cyclins', prompt:'The [___] checkpoint decides whether to initiate M phase by verifying that all DNA contents are replicated.', answer:'G2', aliases:['g2 checkpoint'], exp:'The G2 checkpoint ensures complete DNA replication before mitosis.' },
-      { id:'c41', topic:'Checkpoints & Cyclins', prompt:'Cyclin-dependent protein kinases (Cdks) drive cell cycle transitions by phosphorylating target proteins on serine and [___] residues.', answer:'threonine', aliases:[], exp:'Cdks are serine/threonine protein kinases activated by cyclins.' },
-      { id:'c42', topic:'Checkpoints & Cyclins', prompt:'Throughout the cell cycle, the concentration of Cdk stays roughly constant, whereas [___] levels fluctuate through cycles of synthesis and degradation.', answer:'cyclin', aliases:['cyclins'], exp:'Cyclin synthesis and degradation drive phase transitions.' },
+      { id:'c39', topic:'Checkpoints & Cyclins', slide:'Slide 35', prompt:'The [___] checkpoint decides whether to initiate S phase by checking if cellular ATP is available.', answer:'G1', aliases:['g1 checkpoint'], exp:'The G1 checkpoint verifies sufficient ATP and readiness for DNA replication.' },
+      { id:'c40', topic:'Checkpoints & Cyclins', slide:'Slide 35', prompt:'The [___] checkpoint decides whether to initiate M phase by verifying that all DNA contents are replicated.', answer:'G2', aliases:['g2 checkpoint'], exp:'The G2 checkpoint ensures complete DNA replication before mitosis.' },
+      { id:'c41', topic:'Checkpoints & Cyclins', slide:'Slide 36', prompt:'Cyclin-dependent protein kinases (Cdks) drive cell cycle transitions by phosphorylating target proteins on serine and [___] residues.', answer:'threonine', aliases:[], exp:'Cdks are serine/threonine protein kinases activated by cyclins.' },
+      { id:'c42', topic:'Checkpoints & Cyclins', slide:'Slide 37', prompt:'Throughout the cell cycle, the concentration of Cdk stays roughly constant, whereas [___] levels fluctuate through cycles of synthesis and degradation.', answer:'cyclin', aliases:['cyclins'], exp:'Cyclin synthesis and degradation drive phase transitions.' },
 
       // Apoptosis & Necrosis (5: 43, 44, 45, 46a, 46b)
-      { id:'c43', topic:'Apoptosis & Necrosis', prompt:'Accidental, passive cell death from acute injury in which cells swell, burst, and trigger inflammation is called [___].', answer:'necrosis', aliases:[], exp:'Necrosis spills intracellular contents, damaging neighboring tissue and causing inflammation.' },
-      { id:'c44', topic:'Apoptosis & Necrosis', prompt:'Apoptotic proteases called [___] have a cysteine at their active site and cleave target proteins at specific aspartic acid residues.', answer:'caspases', aliases:['caspase'], exp:'Caspase = Cysteine-dependent Aspartate-specific protease.' },
-      { id:'c45', topic:'Apoptosis & Necrosis', prompt:'Caspases are synthesized as inactive precursors called [___] and trigger an irreversible amplifying cascade that cleaves nuclear lamin and frees DNase.', answer:'procaspases', aliases:['procaspase'], exp:'Cleavage of procaspases initiates an irreversible demolition cascade.' },
-      { id:'c46a', topic:'Apoptosis & Necrosis', prompt:'In the extrinsic apoptosis pathway, [___] produced by lymphocytes binds to a death receptor on the target cell to activate procaspase-8.', answer:'Fas ligand', aliases:['fasl','fas'], exp:'Fas ligand → Death receptor (DISC) → Procaspase-8 → Executioner caspases.' },
-      { id:'c46b', topic:'Apoptosis & Necrosis', prompt:'In the intrinsic apoptosis pathway, mitochondrial cytochrome c released into the cytosol binds the adaptor protein [___] to activate procaspase-9.', answer:'Apaf-1', aliases:['apaf1','apaf 1'], exp:'Cytochrome c + Apaf-1 complex activates procaspase-9, triggering the caspase cascade.' }
+      { id:'c43', topic:'Apoptosis & Necrosis', slide:'Slide 41', prompt:'Accidental, passive cell death from acute injury in which cells swell, burst, and trigger inflammation is called [___].', answer:'necrosis', aliases:[], exp:'Necrosis spills intracellular contents, damaging neighboring tissue and causing inflammation.' },
+      { id:'c44', topic:'Apoptosis & Necrosis', slide:'Slide 42', prompt:'Apoptotic proteases called [___] have a cysteine at their active site and cleave target proteins at specific aspartic acid residues.', answer:'caspases', aliases:['caspase'], exp:'Caspase = Cysteine-dependent Aspartate-specific protease.' },
+      { id:'c45', topic:'Apoptosis & Necrosis', slide:'Slides 42–43', prompt:'Caspases are synthesized as inactive precursors called [___] and trigger an irreversible amplifying cascade that cleaves nuclear lamin and frees DNase.', answer:'procaspases', aliases:['procaspase'], exp:'Cleavage of procaspases initiates an irreversible demolition cascade.' },
+      { id:'c46a', topic:'Apoptosis & Necrosis', slide:'Slide 44', prompt:'In the extrinsic apoptosis pathway, [___] produced by lymphocytes binds to a death receptor on the target cell to activate procaspase-8.', answer:'Fas ligand', aliases:['fasl','fas'], exp:'Fas ligand → Death receptor (DISC) → Procaspase-8 → Executioner caspases.' },
+      { id:'c46b', topic:'Apoptosis & Necrosis', slide:'Slide 45', prompt:'In the intrinsic apoptosis pathway, mitochondrial cytochrome c released into the cytosol binds the adaptor protein [___] to activate procaspase-9.', answer:'Apaf-1', aliases:['apaf1','apaf 1'], exp:'Cytochrome c + Apaf-1 complex activates procaspase-9, triggering the caspase cascade.' }
     ];
 
     // MODE 2B: INTERACTIVE PATHWAY SEQUENCERS
     const SEQUENCES = {
       okazaki: {
+        slide: 'Slides 15, 18–21',
         desc: 'Click the 6 steps of Lagging Strand (Okazaki Fragment) Synthesis in exact chronological order:',
         steps: [
           'Topoisomerase relieves supercoiling ahead of the fork and Helicase unwinds the DNA strands.',
@@ -927,6 +962,7 @@
         ]
       },
       mitosis: {
+        slide: 'Slides 28–30',
         desc: 'Click the 6 stages of Mitosis & Cytokinesis in exact chronological order:',
         steps: [
           'Prophase: Chromosomes condense, nuclear envelope breaks down, and microtubules emerge from centrosomes.',
@@ -938,6 +974,7 @@
         ]
       },
       ext: {
+        slide: 'Slides 43–44',
         desc: 'Click the 4 steps of the Extrinsic (Extracellular) Apoptosis Pathway in exact order:',
         steps: [
           'Fas ligand produced by lymphocytes binds to the death receptor on the target cell.',
@@ -947,6 +984,7 @@
         ]
       },
       int: {
+        slide: 'Slide 45',
         desc: 'Click the 4 steps of the Intrinsic (Intracellular / Mitochondrial) Apoptosis Pathway in exact order:',
         steps: [
           'Internal cellular stress causes injured mitochondria to release cytochrome c into the cytosol.',
@@ -962,88 +1000,88 @@
       rep: {
         buckets: ['Unwinding / Tension', 'Synthesis / Priming', 'Joining / Repair'],
         items: [
-          { p:'Topoisomerase (relieves supercoiling by cutting phosphodiester bonds)', a:'Unwinding / Tension', e:'Relieves torsional stress ahead of the fork.' },
-          { p:'Helicase (breaks hydrogen bonds between complementary strands)', a:'Unwinding / Tension', e:'Unzips the parental DNA duplex.' },
-          { p:'SSB Proteins (prevent strand re-association & nuclease cleavage)', a:'Unwinding / Tension', e:'Stabilize single-stranded templates.' },
-          { p:'Ciprofloxacin (antibiotic targeting bacterial topoisomerase)', a:'Unwinding / Tension', e:'Used for bacterial gastroenteritis.' },
-          { p:'DNA Polymerase (synthesizes new DNA strictly 5\' → 3\')', a:'Synthesis / Priming', e:'Extends leading and lagging strands.' },
-          { p:'DNA Primase (synthesizes short RNA oligonucleotide primer)', a:'Synthesis / Priming', e:'Required to initiate Okazaki fragments.' },
-          { p:'Bacterial Pol III Inhibitor (targets E. coli O157:H7 & M. tuberculosis)', a:'Synthesis / Priming', e:'Halts bacterial DNA synthesis.' },
-          { p:'DNA Ligase (seals gaps between adjacent Okazaki fragments)', a:'Joining / Repair', e:'Molecular glue for the lagging strand.' },
-          { p:'3\' → 5\' Exonuclease (proofreading activity of DNA polymerase)', a:'Joining / Repair', e:'Excises mismatched nucleotides from the end.' },
-          { p:'Methylase (methylates adenines on the parental DNA strand)', a:'Joining / Repair', e:'Enables strand discrimination during mismatch repair.' }
+          { slide:'Slide 15', p:'Topoisomerase (relieves supercoiling by cutting phosphodiester bonds)', a:'Unwinding / Tension', e:'Relieves torsional stress ahead of the fork.' },
+          { slide:'Slide 18', p:'Helicase (breaks hydrogen bonds between complementary strands)', a:'Unwinding / Tension', e:'Unzips the parental DNA duplex.' },
+          { slide:'Slide 18', p:'SSB Proteins (prevent strand re-association & nuclease cleavage)', a:'Unwinding / Tension', e:'Stabilize single-stranded templates.' },
+          { slide:'Slide 22', p:'Ciprofloxacin (antibiotic targeting bacterial topoisomerase)', a:'Unwinding / Tension', e:'Used for bacterial gastroenteritis.' },
+          { slide:'Slide 18', p:'DNA Polymerase (synthesizes new DNA strictly 5\' → 3\')', a:'Synthesis / Priming', e:'Extends leading and lagging strands.' },
+          { slide:'Slide 20', p:'DNA Primase (synthesizes short RNA oligonucleotide primer)', a:'Synthesis / Priming', e:'Required to initiate Okazaki fragments.' },
+          { slide:'Slide 22', p:'Bacterial Pol III Inhibitor (targets E. coli O157:H7 & M. tuberculosis)', a:'Synthesis / Priming', e:'Halts bacterial DNA synthesis.' },
+          { slide:'Slide 21', p:'DNA Ligase (seals gaps between adjacent Okazaki fragments)', a:'Joining / Repair', e:'Molecular glue for the lagging strand.' },
+          { slide:'Slide 23', p:'3\' → 5\' Exonuclease (proofreading activity of DNA polymerase)', a:'Joining / Repair', e:'Excises mismatched nucleotides from the end.' },
+          { slide:'Slide 25', p:'Methylase (methylates adenines on the parental DNA strand)', a:'Joining / Repair', e:'Enables strand discrimination during mismatch repair.' }
         ]
       },
       mito: {
         buckets: ['Prophase', 'Prometaphase', 'Metaphase', 'Anaphase', 'Telophase', 'Cytokinesis'],
         items: [
-          { p:'Chromosomes condense, nuclear envelope breaks down, microtubules emerge from centrosomes.', a:'Prophase', e:'Opening stage of mitosis.' },
-          { p:'Centrosomes move to opposite poles and microtubules attach to condensed chromosomes.', a:'Prometaphase', e:'Spindle attachment stage.' },
-          { p:'Sister chromatids align perfectly at the cell equator (metaphase plate).', a:'Metaphase', e:'Monitored by the M checkpoint.' },
-          { p:'Sister chromatids are pulled to opposite poles and the cell elongates.', a:'Anaphase', e:'Chromatid separation stage.' },
-          { p:'New nuclear envelopes surround separated chromatids; spindle microtubules break down.', a:'Telophase', e:'Reforms two daughter nuclei.' },
-          { p:'Cytoplasmic division pinches the cell into two individual daughter cells.', a:'Cytokinesis', e:'Final physical cell division.' }
+          { slide:'Slide 28', p:'Chromosomes condense, nuclear envelope breaks down, microtubules emerge from centrosomes.', a:'Prophase', e:'Opening stage of mitosis.' },
+          { slide:'Slide 28', p:'Centrosomes move to opposite poles and microtubules attach to condensed chromosomes.', a:'Prometaphase', e:'Spindle attachment stage.' },
+          { slide:'Slide 29', p:'Sister chromatids align perfectly at the cell equator (metaphase plate).', a:'Metaphase', e:'Monitored by the M checkpoint.' },
+          { slide:'Slide 29', p:'Sister chromatids are pulled to opposite poles and the cell elongates.', a:'Anaphase', e:'Chromatid separation stage.' },
+          { slide:'Slide 30', p:'New nuclear envelopes surround separated chromatids; spindle microtubules break down.', a:'Telophase', e:'Reforms two daughter nuclei.' },
+          { slide:'Slide 30', p:'Cytoplasmic division pinches the cell into two individual daughter cells.', a:'Cytokinesis', e:'Final physical cell division.' }
         ]
       },
       cycle: {
         buckets: ['G0', 'G1', 'S', 'G2', 'M'],
         items: [
-          { p:'Resting phase: permanent for neurons/heart cells; reversible by growth factors in liver cells.', a:'G0', e:'Non-dividing or quiescent state.' },
-          { p:'Longest phase; cell grows, monitors size/environment; checkpoint checks cellular ATP.', a:'G1', e:'Gap 1 phase before S.' },
-          { p:'Nuclear DNA is replicated; FACS fluorescence is intermediate (110,000–180,000).', a:'S', e:'DNA synthesis phase.' },
-          { p:'Cell synthesizes tubulin for microtubules; checkpoint verifies all DNA is replicated.', a:'G2', e:'Gap 2 preparation for mitosis.' },
-          { p:'Mitosis & cytokinesis; checkpoint checks chromosome alignment & even number.', a:'M', e:'Nuclear and cytoplasmic division.' },
-          { p:'Irreversible arrest state entered during cell senescence after reaching doubling limit.', a:'G0', e:'Senescent cells lock into G0.' }
+          { slide:'Slide 33', p:'Resting phase: permanent for neurons/heart cells; reversible by growth factors in liver cells.', a:'G0', e:'Non-dividing or quiescent state.' },
+          { slide:'Slides 31, 35', p:'Longest phase; cell grows, monitors size/environment; checkpoint checks cellular ATP.', a:'G1', e:'Gap 1 phase before S.' },
+          { slide:'Slides 31, 34', p:'Nuclear DNA is replicated; FACS fluorescence is intermediate (110,000–180,000).', a:'S', e:'DNA synthesis phase.' },
+          { slide:'Slides 32, 35', p:'Cell synthesizes tubulin for microtubules; checkpoint verifies all DNA is replicated.', a:'G2', e:'Gap 2 preparation for mitosis.' },
+          { slide:'Slides 32, 35', p:'Mitosis & cytokinesis; checkpoint checks chromosome alignment & even number.', a:'M', e:'Nuclear and cytoplasmic division.' },
+          { slide:'Slide 38', p:'Irreversible arrest state entered during cell senescence after reaching doubling limit.', a:'G0', e:'Senescent cells lock into G0.' }
         ]
       },
       death: {
         buckets: ['Necrosis', 'Apoptosis (General)', 'Extrinsic Pathway', 'Intrinsic Pathway'],
         items: [
-          { p:'Passive, accidental cell death from acute injury; cells swell, burst, and cause inflammation.', a:'Necrosis', e:'Uncontrolled and inflammatory.' },
-          { p:'Active, programmed suicide that does not damage neighboring cells.', a:'Apoptosis (General)', e:'Clean, contained deletion.' },
-          { p:'Caspases (cysteine active site, cleave at aspartic acid) cleave nuclear lamin & free DNase.', a:'Apoptosis (General)', e:'Irreversible proteolytic cascade.' },
-          { p:'Lymphocyte Fas ligand binds target cell death receptor to activate procaspase-8.', a:'Extrinsic Pathway', e:'Extracellular activation.' },
-          { p:'Injured mitochondria release cytochrome c into the cytosol to bind Apaf-1.', a:'Intrinsic Pathway', e:'Intracellular / mitochondrial activation.' },
-          { p:'Cytochrome c + Apaf-1 complex activates procaspase-9.', a:'Intrinsic Pathway', e:'Initiator caspase-9 drives intrinsic apoptosis.' }
+          { slide:'Slide 41', p:'Passive, accidental cell death from acute injury; cells swell, burst, and cause inflammation.', a:'Necrosis', e:'Uncontrolled and inflammatory.' },
+          { slide:'Slide 41', p:'Active, programmed suicide that does not damage neighboring cells.', a:'Apoptosis (General)', e:'Clean, contained deletion.' },
+          { slide:'Slides 42–43', p:'Caspases (cysteine active site, cleave at aspartic acid) cleave nuclear lamin & free DNase.', a:'Apoptosis (General)', e:'Irreversible proteolytic cascade.' },
+          { slide:'Slide 44', p:'Lymphocyte Fas ligand binds target cell death receptor to activate procaspase-8.', a:'Extrinsic Pathway', e:'Extracellular activation.' },
+          { slide:'Slide 45', p:'Injured mitochondria release cytochrome c into the cytosol to bind Apaf-1.', a:'Intrinsic Pathway', e:'Intracellular / mitochondrial activation.' },
+          { slide:'Slide 45', p:'Cytochrome c + Apaf-1 complex activates procaspase-9.', a:'Intrinsic Pathway', e:'Initiator caspase-9 drives intrinsic apoptosis.' }
         ]
       },
       dna: {
         buckets: ['Major vs. Minor Groove', 'Codon Rules & Exceptions', 'Replication Models'],
         items: [
-          { p:'G-C presents directional AADH/HDAA in the major groove, but symmetric ADA in the minor groove.', a:'Major vs. Minor Groove', e:'Explains why proteins read the major groove.' },
-          { p:'61 codons encode 20 amino acids; 1 start codon (AUG); 3 stop codons.', a:'Codon Rules & Exceptions', e:'Standard genetic code structure.' },
-          { p:'E. coli can make human insulin, but mitochondria and ciliated protozoa have codon variations.', a:'Codon Rules & Exceptions', e:'Nearly, but not absolutely, universal.' },
-          { p:'Semi-conservative: 1 parental strand + 1 new daughter strand per duplex.', a:'Replication Models', e:'The actual biological mechanism.' },
-          { p:'Conservative keeps both parental strands together; Dispersive mixes old and new fragments.', a:'Replication Models', e:'Alternative theoretical models.' },
-          { p:'Larger groove allows DNA-binding proteins to interact and regulate gene expression.', a:'Major vs. Minor Groove', e:'Primary regulatory protein binding site.' }
+          { slide:'Slide 6', p:'G-C presents directional AADH/HDAA in the major groove, but symmetric ADA in the minor groove.', a:'Major vs. Minor Groove', e:'Explains why proteins read the major groove.' },
+          { slide:'Slide 10', p:'61 codons encode 20 amino acids; 1 start codon (AUG); 3 stop codons.', a:'Codon Rules & Exceptions', e:'Standard genetic code structure.' },
+          { slide:'Slide 11', p:'E. coli can make human insulin, but mitochondria and ciliated protozoa have codon variations.', a:'Codon Rules & Exceptions', e:'Nearly, but not absolutely, universal.' },
+          { slide:'Slides 13–14', p:'Semi-conservative: 1 parental strand + 1 new daughter strand per duplex.', a:'Replication Models', e:'The actual biological mechanism.' },
+          { slide:'Slide 13', p:'Conservative keeps both parental strands together; Dispersive mixes old and new fragments.', a:'Replication Models', e:'Alternative theoretical models.' },
+          { slide:'Slide 5', p:'Larger groove allows DNA-binding proteins to interact and regulate gene expression.', a:'Major vs. Minor Groove', e:'Primary regulatory protein binding site.' }
         ]
       }
     };
 
     // MODE 4: 22 HIGH-YIELD APPLICATION & CLINICAL MCQS
     const MCQ_BANK = [
-      { id:'q1', topic:'DNA & Code', q:'Why can a DNA-binding protein easily distinguish a G-C pair from a C-G pair in the major groove, but NOT in the minor groove?', opts:['The major groove displays directional codes (AADH vs HDAA), whereas the minor groove displays the same symmetric ADA code for both.','The minor groove contains no hydrogen bond acceptors or donors.','DNA-binding proteins only recognize deoxyribose sugars in the minor groove.','G-C pairs are only exposed in the minor groove during mitosis.'], ans:0, rat:'In the major groove, G-C reads AADH while C-G reads HDAA; in the minor groove, both read ADA.' },
-      { id:'q2', topic:'DNA & Code', q:'How does the three-dimensional arrangement of DNA components confer chemical stability to the genetic code?', opts:['Reactive nitrogenous bases are tucked inside the helix, shielded by the negatively charged outer sugar-phosphate backbone.','Positively charged bases sit on the outside to repel reactive species.','The minor groove seals off all phosphate groups inside the core.','Methyl groups coat the entire sugar-phosphate backbone.'], ans:0, rat:'Internal packing hides reactive nitrogen species, while the outer sugar-phosphate backbone protects the bases.' },
-      { id:'q3', topic:'DNA & Code', q:'Recombinant DNA technology allows E. coli to synthesize human insulin, yet the genetic code is described as "nearly, not absolutely" universal. Why?', opts:['E. coli and humans share the standard codon table, but evolutionary variations exist in mitochondria and ciliated protozoa.','Bacteria use 25 amino acids while humans use 20.','Humans lack the AUG start codon in pancreatic beta cells.','E. coli translates insulin using reverse transcription.'], ans:0, rat:'Shared codon tables enable recombinant human insulin production in E. coli, while mitochondria and ciliated protozoa have minor codon variations.' },
-      { id:'q4', topic:'Replication', q:'A parental DNA duplex with two red-labeled strands undergoes ONE round of replication using blue-labeled nucleotides. Under the semi-conservative model, what will the two 1st-generation duplexes look like?', opts:['Each duplex will have one completely red (parental) strand and one completely blue (new) strand.','One duplex will be all-red and the other will be all-blue.','Both duplexes will have random alternating red and blue segments along every strand.','Both duplexes will remain completely red.'], ans:0, rat:'Semi-conservative = 1 parental + 1 newly synthesized strand; Conservative = 1 old + 1 all-new duplex; Dispersive = patchy mix.' },
-      { id:'q5', topic:'Replication', q:'Ciprofloxacin treats bacterial gastroenteritis by inhibiting bacterial topoisomerase. What immediate mechanical problem stops bacterial DNA replication?', opts:['Supercoiling ahead of the unwinding replication fork cannot be relieved.','RNA primers cannot be synthesized by DNA primase.','Okazaki fragments cannot be joined by DNA ligase.','Parental adenines cannot be methylated.'], ans:0, rat:'Topoisomerase relieves supercoiling ahead of the fork by cutting and resealing phosphodiester linkages.' },
-      { id:'q6', topic:'Replication', q:'Why must the lagging strand be synthesized discontinuously as Okazaki fragments?', opts:['DNA polymerase can only synthesize 5\'→3\', so it must wait for helicase to unwind more DNA to expose a new 5\' fork head.','DNA polymerase synthesizes the lagging strand in the 3\'→5\' direction.','SSB proteins block continuous synthesis on the lagging strand.','DNA ligase cuts the lagging strand into short fragments.'], ans:0, rat:'Because DNA polymerase strictly builds 5\'→3\', synthesis on the lagging strand moves away from the fork and must restart as helicase opens new template.' },
-      { id:'q7', topic:'Replication', q:'A temperature-sensitive bacterial mutant has a completely inactive DNA ligase. What accumulates during DNA replication?', opts:['Unjoined Okazaki fragments with nicks (gaps) along the lagging strand.','Long stretches of RNA primers on the leading strand only.','Over-methylated daughter DNA strands.','Tangled supercoils ahead of oriC.'], ans:0, rat:'DNA ligase is responsible for sealing the gaps between adjacent Okazaki fragments after RNA primers are replaced by DNA.' },
-      { id:'q8', topic:'Proofreading', q:'A mutation knocks out the 3\'→5\' exonuclease domain of DNA polymerase while leaving its 5\'→3\' polymerase activity intact. What is the consequence?', opts:['The polymerase cannot proofread or excise mismatched nucleotides, causing a sharply elevated mutation rate.','DNA synthesis reverses to the 3\'→5\' direction.','Helicase can no longer break hydrogen bonds.','RNA primers cannot be synthesized.'], ans:0, rat:'The 3\'→5\' exonuclease activity is the proofreading eraser that removes mismatched bases from the 3\' end.' },
-      { id:'q9', topic:'Proofreading', q:'During bacterial mismatch repair, a G-T mismatch distorts the helix. How does the repair machinery know to remove the wrong "T" on the daughter strand instead of the "G" on the parental strand?', opts:['The parental strand is methylated at adenine residues by methylase, whereas the newly synthesized daughter strand is not yet methylated.','The daughter strand contains uracil instead of thymine.','The parental strand is coated with SSB proteins.','DNA ligase tags the daughter strand with phosphate groups.'], ans:0, rat:'Parental adenine methylation marks the original template strand for strand discrimination.' },
-      { id:'q10', topic:'Replication', q:'Which pairing correctly matches a bacterial replication inhibitor with its clinical application?', opts:['DNA Pol III inhibitor → E. coli O157:H7 & M. tuberculosis; Ciprofloxacin (topoisomerase) → gastroenteritis; Helicase inhibitor → pneumonia/UTI/sepsis.','Ciprofloxacin → DNA ligase; Helicase inhibitor → Type 1 diabetes.','DNA Pol III inhibitor → gout; Topoisomerase inhibitor → Tay-Sachs.','Helicase inhibitor → E. coli O157:H7 only; Ciprofloxacin → viral reverse transcription.'], ans:0, rat:'Lecture clinical targets: Pol III (E. coli O157:H7, M. tuberculosis), Topoisomerase/Ciprofloxacin (gastroenteritis), Helicase (pneumonia, UTI, sepsis).' },
-      { id:'q11', topic:'Cell Cycle & Mitosis', q:'A cell population is analyzed by FACS and shows a massive pile-up at 200,000 fluorescence (double the baseline), with cells failing to enter mitosis due to incomplete DNA replication. Which checkpoint arrested these cells?', opts:['G2 checkpoint','G1 checkpoint','M checkpoint','G0 resting exit'], ans:0, rat:'The G2 checkpoint verifies that all DNA is replicated before initiating M phase; cells there have ~2× DNA (200,000).' },
-      { id:'q12', topic:'Cell Cycle & Mitosis', q:'In a FACS cell cycle histogram (where G0/G1 = 100,000 and G2/M = 200,000), a large shift of cells into the 110,000–180,000 fluorescence range indicates:', opts:['Active DNA replication in S phase.','Permanent cell senescence in G0.','Completion of cytokinesis.','Apoptotic DNA fragmentation.'], ans:0, rat:'Intermediate fluorescence (110,000–180,000) reflects cells actively duplicating their DNA during S phase.' },
-      { id:'q13', topic:'Cell Cycle & Mitosis', q:'What FACS histogram pattern would you expect from a pure sample of mature adult neurons or cardiac muscle cells?', opts:['A single sharp peak at 100,000 (1× DNA, permanent G0).','A single sharp peak at 200,000 (2× DNA).','Equal peaks at 100,000 and 200,000 with a high S-phase plateau.','No fluorescence because neurons lack nuclear DNA.'], ans:0, rat:'Neurons and heart cells permanently exit the cell cycle into G0 with unreplicated (1×) DNA.' },
-      { id:'q14', topic:'Cell Cycle & Mitosis', q:'How do quiescent liver cells in G0 differ from senescent cells in G0?', opts:['Liver cells can be stimulated by growth factors to re-enter the cell cycle and divide, whereas senescent cells are permanently locked in G0 after reaching their doubling limit.','Liver cells are permanently unable to divide, whereas senescent cells divide rapidly with nutrients.','Senescent cells have 2× DNA in G2, whereas liver cells have 1× DNA.','There is no difference; both are irreversible.'], ans:0, rat:'Liver cells in G0 are reversibly quiescent; senescent cells have hit their proliferative limit and cannot recover.' },
-      { id:'q15', topic:'Cell Cycle & Mitosis', q:'Which key biosynthetic preparation occurs during G2 phase specifically to support upcoming mitosis?', opts:['Synthesis of tubulin for the construction of spindle microtubules.','Replication of nuclear DNA from 1× to 2×.','Cleavage of nuclear lamin by caspases.','Methylation of parental adenine residues.'], ans:0, rat:'During G2, cells prepare to divide by synthesizing tubulin for mitotic spindle microtubules.' },
-      { id:'q16', topic:'Checkpoints & Cyclins', q:'A cell experiences severe nutrient deprivation causing cellular ATP levels to plummet. At which checkpoint will the cell cycle arrest?', opts:['G1 checkpoint (before initiating S phase).','G2 checkpoint (after DNA replication).','M checkpoint (during metaphase).','Telophase.'], ans:0, rat:'The G1 checkpoint checks whether cellular ATP is available before committing to S phase.' },
-      { id:'q17', topic:'Checkpoints & Cyclins', q:'How do the intracellular concentrations of Cdk and Cyclins behave across G1, S, G2, and M phases?', opts:['Cdk levels stay roughly constant, while G1-cyclin is degraded after S entry and mitotic cyclin is degraded during mitosis.','Cyclin levels stay constant, while Cdk is synthesized and degraded each phase.','Both Cdk and cyclins stay completely constant.','Both Cdk and cyclins drop to zero during S phase.'], ans:0, rat:'Cdk concentration is stable; oscillating cyclin synthesis and degradation drives the cycle.' },
-      { id:'q18', topic:'Checkpoints & Cyclins', q:'By what biochemical mechanism does an activated Cyclin-Cdk complex trigger cell cycle transitions?', opts:['Phosphorylating selected target proteins on serine and threonine residues.','Cleaving target proteins at aspartic acid residues.','Methylating adenine bases on chromosomal DNA.','Hydrolyzing GTP on tubulin dimers.'], ans:0, rat:'Cdks are serine/threonine protein kinases.' },
-      { id:'q19', topic:'Apoptosis & Necrosis', q:'Tissue histology after an acute ischemic injury shows swollen, ruptured cells surrounded by intense immune cell infiltration and inflammation. Which mode of cell death occurred?', opts:['Necrosis (passive, uncontrolled bursting that spills intracellular contents).','Apoptosis (active, clean programmed suicide).','Cell senescence (irreversible G0).','Cytokinesis.'], ans:0, rat:'Necrosis causes swelling, bursting, and inflammation; apoptosis is clean and does not harm neighboring cells.' },
-      { id:'q20', topic:'Apoptosis & Necrosis', q:'Why is the apoptotic caspase cascade considered irreversible, and how does it directly lead to nuclear DNA fragmentation?', opts:['Active initiator caspases amplify by cleaving many executioner procaspases, which cleave nuclear lamin and free DNase to cut up nuclear DNA.','Caspases phosphorylate Cdk to lock the cell in G1.','Caspases reverse-transcribe nuclear DNA into mRNA.','Caspases cause the cell to swell and burst osmotically.'], ans:0, rat:'Proteolytic cleavage of procaspases cannot be undone; executioner caspases cleave nuclear lamin and unleash DNase.' },
-      { id:'q21', topic:'Apoptosis & Necrosis', q:'Which molecular sequence accurately distinguishes the Extrinsic from the Intrinsic pathway of apoptosis?', opts:['Extrinsic: Lymphocyte Fas ligand → death receptor → procaspase-8; Intrinsic: Mitochondrial cytochrome c → Apaf-1 → procaspase-9.','Extrinsic: Cytochrome c → Apaf-1 → procaspase-9; Intrinsic: Fas ligand → procaspase-8.','Extrinsic: Procaspase-9 → G1 cyclin; Intrinsic: Procaspase-8 → DNA ligase.','Both pathways exclusively activate procaspase-8 via death receptors.'], ans:0, rat:'Extrinsic = Fas ligand / death receptor / procaspase-8; Intrinsic = cytochrome c / Apaf-1 / procaspase-9.' },
-      { id:'q22', topic:'Apoptosis & Necrosis', q:'A tumor cell acquires a loss-of-function mutation in Apaf-1. How does this affect its apoptotic pathways?', opts:['Intrinsic (mitochondrial) apoptosis via procaspase-9 is blocked, but extrinsic Fas-ligand-mediated apoptosis via procaspase-8 remains intact.','Extrinsic Fas-ligand apoptosis is blocked, while intrinsic cytochrome c apoptosis is hyperactive.','Both extrinsic and intrinsic pathways are completely unaffected.','The cell immediately undergoes necrosis.'], ans:0, rat:'Apaf-1 is the cytosolic adaptor required for cytochrome c to activate procaspase-9 in the intrinsic pathway; extrinsic Fas → procaspase-8 bypasses Apaf-1.' }
+      { id:'q1', topic:'DNA & Code', slide:'Slide 6', q:'Why can a DNA-binding protein easily distinguish a G-C pair from a C-G pair in the major groove, but NOT in the minor groove?', opts:['The major groove displays directional codes (AADH vs HDAA), whereas the minor groove displays the same symmetric ADA code for both.','The minor groove contains no hydrogen bond acceptors or donors.','DNA-binding proteins only recognize deoxyribose sugars in the minor groove.','G-C pairs are only exposed in the minor groove during mitosis.'], ans:0, rat:'In the major groove, G-C reads AADH while C-G reads HDAA; in the minor groove, both read ADA.' },
+      { id:'q2', topic:'DNA & Code', slide:'Slide 4', q:'How does the three-dimensional arrangement of DNA components confer chemical stability to the genetic code?', opts:['Reactive nitrogenous bases are tucked inside the helix, shielded by the negatively charged outer sugar-phosphate backbone.','Positively charged bases sit on the outside to repel reactive species.','The minor groove seals off all phosphate groups inside the core.','Methyl groups coat the entire sugar-phosphate backbone.'], ans:0, rat:'Internal packing hides reactive nitrogen species, while the outer sugar-phosphate backbone protects the bases.' },
+      { id:'q3', topic:'DNA & Code', slide:'Slide 11', q:'Recombinant DNA technology allows E. coli to synthesize human insulin, yet the genetic code is described as "nearly, not absolutely" universal. Why?', opts:['E. coli and humans share the standard codon table, but evolutionary variations exist in mitochondria and ciliated protozoa.','Bacteria use 25 amino acids while humans use 20.','Humans lack the AUG start codon in pancreatic beta cells.','E. coli translates insulin using reverse transcription.'], ans:0, rat:'Shared codon tables enable recombinant human insulin production in E. coli, while mitochondria and ciliated protozoa have minor codon variations.' },
+      { id:'q4', topic:'Replication', slide:'Slides 13–14', q:'A parental DNA duplex with two red-labeled strands undergoes ONE round of replication using blue-labeled nucleotides. Under the semi-conservative model, what will the two 1st-generation duplexes look like?', opts:['Each duplex will have one completely red (parental) strand and one completely blue (new) strand.','One duplex will be all-red and the other will be all-blue.','Both duplexes will have random alternating red and blue segments along every strand.','Both duplexes will remain completely red.'], ans:0, rat:'Semi-conservative = 1 parental + 1 newly synthesized strand; Conservative = 1 old + 1 all-new duplex; Dispersive = patchy mix.' },
+      { id:'q5', topic:'Replication', slide:'Slides 15, 22', q:'Ciprofloxacin treats bacterial gastroenteritis by inhibiting bacterial topoisomerase. What immediate mechanical problem stops bacterial DNA replication?', opts:['Supercoiling ahead of the unwinding replication fork cannot be relieved.','RNA primers cannot be synthesized by DNA primase.','Okazaki fragments cannot be joined by DNA ligase.','Parental adenines cannot be methylated.'], ans:0, rat:'Topoisomerase relieves supercoiling ahead of the fork by cutting and resealing phosphodiester linkages.' },
+      { id:'q6', topic:'Replication', slide:'Slides 19–21', q:'Why must the lagging strand be synthesized discontinuously as Okazaki fragments?', opts:['DNA polymerase can only synthesize 5\'→3\', so it must wait for helicase to unwind more DNA to expose a new 5\' fork head.','DNA polymerase synthesizes the lagging strand in the 3\'→5\' direction.','SSB proteins block continuous synthesis on the lagging strand.','DNA ligase cuts the lagging strand into short fragments.'], ans:0, rat:'Because DNA polymerase strictly builds 5\'→3\', synthesis on the lagging strand moves away from the fork and must restart as helicase opens new template.' },
+      { id:'q7', topic:'Replication', slide:'Slide 21', q:'A temperature-sensitive bacterial mutant has a completely inactive DNA ligase. What accumulates during DNA replication?', opts:['Unjoined Okazaki fragments with nicks (gaps) along the lagging strand.','Long stretches of RNA primers on the leading strand only.','Over-methylated daughter DNA strands.','Tangled supercoils ahead of oriC.'], ans:0, rat:'DNA ligase is responsible for sealing the gaps between adjacent Okazaki fragments after RNA primers are replaced by DNA.' },
+      { id:'q8', topic:'Proofreading', slide:'Slides 23–24', q:'A mutation knocks out the 3\'→5\' exonuclease domain of DNA polymerase while leaving its 5\'→3\' polymerase activity intact. What is the consequence?', opts:['The polymerase cannot proofread or excise mismatched nucleotides, causing a sharply elevated mutation rate.','DNA synthesis reverses to the 3\'→5\' direction.','Helicase can no longer break hydrogen bonds.','RNA primers cannot be synthesized.'], ans:0, rat:'The 3\'→5\' exonuclease activity is the proofreading eraser that removes mismatched bases from the 3\' end.' },
+      { id:'q9', topic:'Proofreading', slide:'Slide 25', q:'During bacterial mismatch repair, a G-T mismatch distorts the helix. How does the repair machinery know to remove the wrong "T" on the daughter strand instead of the "G" on the parental strand?', opts:['The parental strand is methylated at adenine residues by methylase, whereas the newly synthesized daughter strand is not yet methylated.','The daughter strand contains uracil instead of thymine.','The parental strand is coated with SSB proteins.','DNA ligase tags the daughter strand with phosphate groups.'], ans:0, rat:'Parental adenine methylation marks the original template strand for strand discrimination.' },
+      { id:'q10', topic:'Replication', slide:'Slide 22', q:'Which pairing correctly matches a bacterial replication inhibitor with its clinical application?', opts:['DNA Pol III inhibitor → E. coli O157:H7 & M. tuberculosis; Ciprofloxacin (topoisomerase) → gastroenteritis; Helicase inhibitor → pneumonia/UTI/sepsis.','Ciprofloxacin → DNA ligase; Helicase inhibitor → Type 1 diabetes.','DNA Pol III inhibitor → gout; Topoisomerase inhibitor → Tay-Sachs.','Helicase inhibitor → E. coli O157:H7 only; Ciprofloxacin → viral reverse transcription.'], ans:0, rat:'Lecture clinical targets: Pol III (E. coli O157:H7, M. tuberculosis), Topoisomerase/Ciprofloxacin (gastroenteritis), Helicase (pneumonia, UTI, sepsis).' },
+      { id:'q11', topic:'Cell Cycle & Mitosis', slide:'Slides 34–35', q:'A cell population is analyzed by FACS and shows a massive pile-up at 200,000 fluorescence (double the baseline), with cells failing to enter mitosis due to incomplete DNA replication. Which checkpoint arrested these cells?', opts:['G2 checkpoint','G1 checkpoint','M checkpoint','G0 resting exit'], ans:0, rat:'The G2 checkpoint verifies that all DNA is replicated before initiating M phase; cells there have ~2× DNA (200,000).' },
+      { id:'q12', topic:'Cell Cycle & Mitosis', slide:'Slide 34', q:'In a FACS cell cycle histogram (where G0/G1 = 100,000 and G2/M = 200,000), a large shift of cells into the 110,000–180,000 fluorescence range indicates:', opts:['Active DNA replication in S phase.','Permanent cell senescence in G0.','Completion of cytokinesis.','Apoptotic DNA fragmentation.'], ans:0, rat:'Intermediate fluorescence (110,000–180,000) reflects cells actively duplicating their DNA during S phase.' },
+      { id:'q13', topic:'Cell Cycle & Mitosis', slide:'Slides 33–34', q:'What FACS histogram pattern would you expect from a pure sample of mature adult neurons or cardiac muscle cells?', opts:['A single sharp peak at 100,000 (1× DNA, permanent G0).','A single sharp peak at 200,000 (2× DNA).','Equal peaks at 100,000 and 200,000 with a high S-phase plateau.','No fluorescence because neurons lack nuclear DNA.'], ans:0, rat:'Neurons and heart cells permanently exit the cell cycle into G0 with unreplicated (1×) DNA.' },
+      { id:'q14', topic:'Cell Cycle & Mitosis', slide:'Slides 33, 38', q:'How do quiescent liver cells in G0 differ from senescent cells in G0?', opts:['Liver cells can be stimulated by growth factors to re-enter the cell cycle and divide, whereas senescent cells are permanently locked in G0 after reaching their doubling limit.','Liver cells are permanently unable to divide, whereas senescent cells divide rapidly with nutrients.','Senescent cells have 2× DNA in G2, whereas liver cells have 1× DNA.','There is no difference; both are irreversible.'], ans:0, rat:'Liver cells in G0 are reversibly quiescent; senescent cells have hit their proliferative limit and cannot recover.' },
+      { id:'q15', topic:'Cell Cycle & Mitosis', slide:'Slide 32', q:'Which key biosynthetic preparation occurs during G2 phase specifically to support upcoming mitosis?', opts:['Synthesis of tubulin for the construction of spindle microtubules.','Replication of nuclear DNA from 1× to 2×.','Cleavage of nuclear lamin by caspases.','Methylation of parental adenine residues.'], ans:0, rat:'During G2, cells prepare to divide by synthesizing tubulin for mitotic spindle microtubules.' },
+      { id:'q16', topic:'Checkpoints & Cyclins', slide:'Slide 35', q:'A cell experiences severe nutrient deprivation causing cellular ATP levels to plummet. At which checkpoint will the cell cycle arrest?', opts:['G1 checkpoint (before initiating S phase).','G2 checkpoint (after DNA replication).','M checkpoint (during metaphase).','Telophase.'], ans:0, rat:'The G1 checkpoint checks whether cellular ATP is available before committing to S phase.' },
+      { id:'q17', topic:'Checkpoints & Cyclins', slide:'Slides 36–37', q:'How do the intracellular concentrations of Cdk and Cyclins behave across G1, S, G2, and M phases?', opts:['Cdk levels stay roughly constant, while G1-cyclin is degraded after S entry and mitotic cyclin is degraded during mitosis.','Cyclin levels stay constant, while Cdk is synthesized and degraded each phase.','Both Cdk and cyclins stay completely constant.','Both Cdk and cyclins drop to zero during S phase.'], ans:0, rat:'Cdk concentration is stable; oscillating cyclin synthesis and degradation drives the cycle.' },
+      { id:'q18', topic:'Checkpoints & Cyclins', slide:'Slide 36', q:'By what biochemical mechanism does an activated Cyclin-Cdk complex trigger cell cycle transitions?', opts:['Phosphorylating selected target proteins on serine and threonine residues.','Cleaving target proteins at aspartic acid residues.','Methylating adenine bases on chromosomal DNA.','Hydrolyzing GTP on tubulin dimers.'], ans:0, rat:'Cdks are serine/threonine protein kinases.' },
+      { id:'q19', topic:'Apoptosis & Necrosis', slide:'Slide 41', q:'Tissue histology after an acute ischemic injury shows swollen, ruptured cells surrounded by intense immune cell infiltration and inflammation. Which mode of cell death occurred?', opts:['Necrosis (passive, uncontrolled bursting that spills intracellular contents).','Apoptosis (active, clean programmed suicide).','Cell senescence (irreversible G0).','Cytokinesis.'], ans:0, rat:'Necrosis causes swelling, bursting, and inflammation; apoptosis is clean and does not harm neighboring cells.' },
+      { id:'q20', topic:'Apoptosis & Necrosis', slide:'Slides 42–43', q:'Why is the apoptotic caspase cascade considered irreversible, and how does it directly lead to nuclear DNA fragmentation?', opts:['Active initiator caspases amplify by cleaving many executioner procaspases, which cleave nuclear lamin and free DNase to cut up nuclear DNA.','Caspases phosphorylate Cdk to lock the cell in G1.','Caspases reverse-transcribe nuclear DNA into mRNA.','Caspases cause the cell to swell and burst osmotically.'], ans:0, rat:'Proteolytic cleavage of procaspases cannot be undone; executioner caspases cleave nuclear lamin and unleash DNase.' },
+      { id:'q21', topic:'Apoptosis & Necrosis', slide:'Slides 44–45', q:'Which molecular sequence accurately distinguishes the Extrinsic from the Intrinsic pathway of apoptosis?', opts:['Extrinsic: Lymphocyte Fas ligand → death receptor → procaspase-8; Intrinsic: Mitochondrial cytochrome c → Apaf-1 → procaspase-9.','Extrinsic: Cytochrome c → Apaf-1 → procaspase-9; Intrinsic: Fas ligand → procaspase-8.','Extrinsic: Procaspase-9 → G1 cyclin; Intrinsic: Procaspase-8 → DNA ligase.','Both pathways exclusively activate procaspase-8 via death receptors.'], ans:0, rat:'Extrinsic = Fas ligand / death receptor / procaspase-8; Intrinsic = cytochrome c / Apaf-1 / procaspase-9.' },
+      { id:'q22', topic:'Apoptosis & Necrosis', slide:'Slides 44–45', q:'A tumor cell acquires a loss-of-function mutation in Apaf-1. How does this affect its apoptotic pathways?', opts:['Intrinsic (mitochondrial) apoptosis via procaspase-9 is blocked, but extrinsic Fas-ligand-mediated apoptosis via procaspase-8 remains intact.','Extrinsic Fas-ligand apoptosis is blocked, while intrinsic cytochrome c apoptosis is hyperactive.','Both extrinsic and intrinsic pathways are completely unaffected.','The cell immediately undergoes necrosis.'], ans:0, rat:'Apaf-1 is the cytosolic adaptor required for cytochrome c to activate procaspase-9 in the intrinsic pathway; extrinsic Fas → procaspase-8 bypasses Apaf-1.' }
     ];
 
     /* =========================================================================
@@ -1259,6 +1297,7 @@
       document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
       document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
       document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-slide').textContent = `📄 ${c.slide}`;
       document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
 
       document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
@@ -1356,7 +1395,7 @@
       const fb = document.getElementById('typing-feedback');
       fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
       document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
-      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer} (${c.slide})`;
       document.getElementById('typing-fb-exp').textContent = c.exp;
       document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
     }
@@ -1444,7 +1483,6 @@
       const padL = 46, padR = 20, padT = 26, padB = 34;
       const gw = cw - padL - padR, gh = ch - padT - padB;
 
-      // Preset peak heights
       const presets = {
         normal: { g1: 0.92, s: 0.22, g2: 0.45 },
         g1:     { g1: 0.98, s: 0.05, g2: 0.08 },
@@ -1454,14 +1492,12 @@
       };
       const pr = presets[state.facsPreset];
 
-      // Axes
       f.strokeStyle = gridCol; f.lineWidth = 1;
       f.beginPath();
       f.moveTo(padL, padT); f.lineTo(padL, ch - padB); f.lineTo(cw - padR, ch - padB);
       f.stroke();
 
-      // Highlight current region
-      const xForFlu = (val) => padL + ((val - 50) / 200) * gw; // 50k to 250k
+      const xForFlu = (val) => padL + ((val - 50) / 200) * gw;
       let hlStart = xForFlu(85), hlEnd = xForFlu(115);
       if (state.facsPreset !== 'g0') {
         if (pct >= 35 && pct < 65) { hlStart = xForFlu(110); hlEnd = xForFlu(180); }
@@ -1470,11 +1506,10 @@
       f.fillStyle = isDark ? 'rgba(99,102,241,0.18)' : 'rgba(79,70,229,0.12)';
       f.fillRect(hlStart, padT, hlEnd - hlStart, gh);
 
-      // Draw Histogram Curve
       f.beginPath();
       f.moveTo(padL, ch - padB);
       for (let i = 0; i <= 200; i++) {
-        const flu = 50 + i; // 50k to 250k
+        const flu = 50 + i;
         const g1Val = pr.g1 * Math.exp(-Math.pow((flu - 100) / 7, 2));
         const g2Val = pr.g2 * Math.exp(-Math.pow((flu - 200) / 8, 2));
         const sVal = (flu > 105 && flu < 195) ? pr.s * Math.sin(((flu - 105) / 90) * Math.PI) : 0;
@@ -1491,7 +1526,6 @@
       f.lineWidth = 2;
       f.stroke();
 
-      // Labels
       f.fillStyle = textCol; f.font = '700 11px -apple-system, sans-serif';
       f.fillText('FACS Histogram: Cell Count vs. DNA Fluorescence', padL, 16);
       f.font = '600 10px monospace';
@@ -1512,7 +1546,6 @@
       c.moveTo(padL, padT); c.lineTo(padL, ch - padB); c.lineTo(cw - padR, ch - padB);
       c.stroke();
 
-      // Phase dividers
       [35, 65, 85].forEach(p => {
         const x = padL + (p / 100) * gw;
         c.setLineDash([4, 4]);
@@ -1520,13 +1553,11 @@
         c.setLineDash([]);
       });
 
-      // Constant Cdk line
       const cdkY = (ch - padB) - 0.58 * gh;
       c.strokeStyle = '#3b82f6'; c.lineWidth = 2.5;
       c.beginPath(); c.moveTo(padL, cdkY); c.lineTo(cw - padR, cdkY); c.stroke();
 
       if (state.facsPreset !== 'g0') {
-        // G1-Cyclin curve (peaks around 32%, drops in S)
         c.strokeStyle = '#f59e0b'; c.lineWidth = 2.5;
         c.beginPath();
         for (let i = 0; i <= 100; i++) {
@@ -1537,7 +1568,6 @@
         }
         c.stroke();
 
-        // Mitotic-Cyclin curve (peaks around 86%, drops in late M)
         c.strokeStyle = '#10b981'; c.lineWidth = 2.5;
         c.beginPath();
         for (let i = 0; i <= 100; i++) {
@@ -1549,12 +1579,10 @@
         c.stroke();
       }
 
-      // Playhead
       const px = padL + (pct / 100) * gw;
       c.strokeStyle = '#e11d48'; c.lineWidth = 2;
       c.beginPath(); c.moveTo(px, padT); c.lineTo(px, ch - padB); c.stroke();
 
-      // Legend & Phase Labels
       c.font = '700 11px -apple-system, sans-serif';
       c.fillStyle = textCol;
       c.fillText('Cyclin & Cdk Concentration', padL, 16);
@@ -1577,6 +1605,7 @@
       });
       document.getElementById('seq-feedback').classList.add('hidden');
       const seq = SEQUENCES[key];
+      document.getElementById('seq-slide').textContent = `📄 ${seq.slide}`;
       document.getElementById('seq-desc').textContent = seq.desc;
 
       state.seqSelected = [];
@@ -1645,6 +1674,7 @@
 
       if (state.classIdx >= deck.items.length) {
         document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-slide').classList.add('hidden');
         document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length}`;
         document.getElementById('class-buckets').innerHTML = '';
         return;
@@ -1652,6 +1682,9 @@
 
       const item = deck.items[state.classIdx];
       document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      const slideBadge = document.getElementById('class-slide');
+      slideBadge.classList.remove('hidden');
+      slideBadge.textContent = `📄 ${item.slide}`;
       document.getElementById('class-prompt').textContent = item.p;
       document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
         <button class="bucket-btn" onclick="chooseClassifier(${i})">
@@ -1675,7 +1708,7 @@
       fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
       fb.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a} (${item.slide})</strong>
           <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
         </div>
         <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
@@ -1714,6 +1747,7 @@
       document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
       document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
       document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-slide').textContent = `📄 ${q.slide}`;
       document.getElementById('mcq-question').textContent = q.q;
       document.getElementById('mcq-rationale').classList.add('hidden');
 
@@ -1749,7 +1783,7 @@
 
       const rat = document.getElementById('mcq-rationale');
       rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
-      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-title').textContent = (ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed') + ` (${q.slide})`;
       document.getElementById('mcq-rat-text').textContent = q.rat;
     }
 
