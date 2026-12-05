@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ingredients of Life — Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SYSTEM-AWARE LIGHT/DARK THEME
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.38);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    html.dark .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); filter: none; }
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-track {
+      width: 115px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Interactive Life Labs */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .canvas-box {
+      width: 100%;
+      height: 310px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ctrl-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+    }
+    .ctrl-card label.title {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ro-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+    .ro-card .ro-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .ro-card .ro-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Sequencer */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 3: Classifiers */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <!-- Molecule / Water-Life SVG Icon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <circle cx="5" cy="7" r="2"></circle>
+              <circle cx="19" cy="7" r="2"></circle>
+              <circle cx="12" cy="20" r="2"></circle>
+              <line x1="9.6" y1="10.2" x2="6.6" y2="8.1"></line>
+              <line x1="14.4" y1="10.2" x2="17.4" y2="8.1"></line>
+              <line x1="12" y1="15" x2="12" y2="18"></line>
+            </svg>
+          </div>
+          <div>
+            <h1>The Ingredients of Life — Mastery Studio</h1>
+            <p>MEDF1010 Chapter 01 • 45 Typing Drills • Buffer, Lipid & DNA Labs • 5 Classifiers • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak" id="streak-pill" title="Best Streak: 0">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset Progress</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill (45)</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Interactive Life Labs</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Rapid Classifiers (5)</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical MCQs (22)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (45 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 45</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="typing-badge" class="badge">Topic</span>
+            <span id="typing-ref" style="font-size:0.74rem; font-family:var(--font-mono); color:var(--text-muted);">Slide Ref</span>
+          </div>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div>
+            <span>Match signal:</span>
+            <span class="signal-track"><span id="signal-fill" class="signal-fill" style="display:block;"></span></span>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Submit / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (Length → 1st Letters → Half)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: INTERACTIVE LIFE LABS (3 SUB-LABS)
+         ========================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="sub-tabs">
+        <button id="lab-tab-water" class="btn btn-primary" onclick="switchLabSub('water')">💧 Lab A: Buffer & Proton Hopping</button>
+        <button id="lab-tab-lipid" class="btn" onclick="switchLabSub('lipid')">🧬 Lab B: Fatty Acids & DNA/RNA</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 Lab C: 4 Pathway Sequencers</button>
+      </div>
+
+      <!-- LAB A: BICARBONATE BUFFER & PROTON HOPPING SIMULATOR -->
+      <div id="lab-sub-water" class="card">
+        <div class="pill-group" style="margin-bottom:12px;">
+          <button class="pill active" id="wsub-buf" onclick="switchWaterSub('buf')">1. Blood Bicarbonate Buffer (H⁺ : HCO₃⁻)</button>
+          <button class="pill" id="wsub-hop" onclick="switchWaterSub('hop')">2. Proton Hopping Relay Race (H⁺ vs Na⁺ / K⁺)</button>
+        </div>
+
+        <!-- Water Sub 1: Bicarbonate Buffer -->
+        <div id="water-sub-buf">
+          <div class="toolbar" style="margin-bottom:8px;">
+            <div>
+              <h2 style="margin:0; font-size:1.08rem;">Blood Bicarbonate Buffer & Asthma Acidosis Simulator</h2>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Adjust CO₂ retention (e.g., Asthma attack) to see how CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻ shifts the 1:20 blood ratio.</p>
+            </div>
+            <span id="buf-badge" class="badge ok">Normal Blood (1 : 20)</span>
+          </div>
+
+          <div class="canvas-box">
+            <canvas id="buf-canvas"></canvas>
+          </div>
+
+          <div class="ctrl-grid">
+            <div class="ctrl-card">
+              <label class="title"><span>CO₂ Retention Level (Asthma Severity)</span><span id="lbl-co2" style="color:var(--primary);">Normal (0)</span></label>
+              <input id="sl-co2" type="range" min="0" max="4" step="1" value="0" oninput="updateBufferUI()" />
+              <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted); font-family:var(--font-mono);">
+                <span>1:20</span><span>1:10</span><span>1:7</span><span>1:6</span><span>1:5</span>
+              </div>
+            </div>
+
+            <div class="ctrl-card">
+              <label class="title"><span>Organ Compensation</span></label>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button class="btn btn-primary" style="padding:5px 9px; font-size:0.74rem;" onclick="applyCompensation('lungs')">🫁 Lungs: ↑ Breathing Rate</button>
+                <button class="btn" style="padding:5px 9px; font-size:0.74rem;" onclick="applyCompensation('kidneys')">🫘 Kidneys: Reabsorb HCO₃⁻</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="readout-grid">
+            <div class="ro-card"><div class="ro-lbl">H⁺ : HCO₃⁻ Ratio</div><div id="ro-ratio" class="ro-val">1 : 20</div></div>
+            <div class="ro-card"><div class="ro-lbl">Exact Counts</div><div id="ro-counts" class="ro-val">1 H⁺ : 20 HCO₃⁻</div></div>
+            <div class="ro-card"><div class="ro-lbl">Estimated Blood pH</div><div id="ro-bph" class="ro-val">7.40 (Normal)</div></div>
+            <div class="ro-card"><div class="ro-lbl">Clinical Status</div><div id="ro-clin" class="ro-val">Balanced</div></div>
+          </div>
+
+          <div id="buf-explain" class="feedback-box ok" style="margin-top:12px; font-size:0.85rem;"></div>
+        </div>
+
+        <!-- Water Sub 2: Proton Hopping -->
+        <div id="water-sub-hop" class="hidden">
+          <div class="toolbar" style="margin-bottom:8px;">
+            <div>
+              <h2 style="margin:0; font-size:1.08rem;">Proton Hopping Relay vs. Standard Ion Diffusion</h2>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Watch how H⁺ ions hop rapidly across H-bonded water molecules (H₃O⁺ → H₂O), far outpacing dissolved Na⁺ and K⁺ in cytosol & mitochondria.</p>
+            </div>
+            <span class="badge ok">H⁺ Relay Active</span>
+          </div>
+          <div class="canvas-box"><canvas id="hop-canvas"></canvas></div>
+          <div class="feedback-box ok" style="margin-top:10px; font-size:0.85rem;">
+            <strong>Why is H⁺ migration so fast?</strong> Water self-ionizes into hydronium (<strong>H₃O⁺</strong>) and hydroxide (<strong>OH⁻</strong>). Instead of one proton swimming through water, H₃O⁺ hands off a proton to an adjacent H₂O molecule like a relay baton, creating a new H₃O⁺ almost instantaneously—essential for proton transfer in the <strong>cytosol and mitochondria</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB B: FATTY ACID PACKING & DNA/RNA STABILITY EXPLORER -->
+      <div id="lab-sub-lipid" class="card hidden">
+        <div class="pill-group" style="margin-bottom:14px;">
+          <button class="pill active" id="lsub-fa" onclick="switchLipidSub('fa')">1. Fatty Acid Packing, Melting Point & ATP</button>
+          <button class="pill" id="lsub-dna" onclick="switchLipidSub('dna')">2. DNA vs. RNA & GC-Content Stability</button>
+        </div>
+
+        <!-- Lipid Sub 1: Fatty Acids -->
+        <div id="lipid-sub-fa">
+          <div class="toolbar" style="margin-bottom:6px;">
+            <div>
+              <h2 style="margin:0; font-size:1.05rem;">Fatty Acid Chain Packing & Melting Point Visualizer</h2>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Compare chain length and double bonds (-C=C-) from Slide 41 to see how kinks disrupt stacking and drop melting point.</p>
+            </div>
+            <span id="fa-state-badge" class="badge ok">Solid at Room Temp (25°C)</span>
+          </div>
+          <div id="fa-pills" class="pill-group" style="margin-bottom:10px;"></div>
+          <div class="canvas-box"><canvas id="fa-canvas"></canvas></div>
+
+          <div class="readout-grid">
+            <div class="ro-card"><div class="ro-lbl">Carbon Skeleton</div><div id="ro-faskel" class="ro-val">18:0</div></div>
+            <div class="ro-card"><div class="ro-lbl">Chain Length</div><div id="ro-falen" class="ro-val">Long (≥C12)</div></div>
+            <div class="ro-card"><div class="ro-lbl">Melting Point</div><div id="ro-famp" class="ro-val">69.3 °C</div></div>
+            <div class="ro-card"><div class="ro-lbl">ATP Yield Note</div><div class="ro-val">C16 = 129 ATP vs Glc 36–38</div></div>
+          </div>
+          <div id="fa-explain" class="feedback-box ok" style="margin-top:10px; font-size:0.85rem;"></div>
+        </div>
+
+        <!-- Lipid Sub 2: DNA vs RNA & GC Stability -->
+        <div id="lipid-sub-dna" class="hidden">
+          <div class="toolbar" style="margin-bottom:6px;">
+            <div>
+              <h2 style="margin:0; font-size:1.05rem;">DNA Double Helix Stability & RNA Comparison Lab</h2>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Adjust G≡C pair percentage (3 H-bonds vs A=T 2 H-bonds) or toggle between dsDNA and ssRNA.</p>
+            </div>
+            <span id="dna-badge" class="badge ok">dsDNA • 50% GC</span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; align-items:center;">
+            <button id="btn-na-dna" class="btn btn-primary" onclick="setNaMode('dna')">DNA (Double-Stranded, Deoxyribose, A-T/G-C)</button>
+            <button id="btn-na-rna" class="btn" onclick="setNaMode('rna')">RNA (Single-Stranded, Ribose, A-U/G-C)</button>
+          </div>
+
+          <div class="canvas-box"><canvas id="dna-canvas"></canvas></div>
+
+          <div id="dna-gc-ctrl" class="ctrl-card" style="margin-top:10px;">
+            <label class="title"><span>G≡C Base-Pair Content (%)</span><span id="lbl-gc" style="color:var(--primary);">50% GC</span></label>
+            <input id="sl-gc" type="range" min="0" max="100" step="10" value="50" oninput="drawDnaCanvas()" />
+          </div>
+
+          <div id="dna-explain" class="feedback-box ok" style="margin-top:10px; font-size:0.85rem;"></div>
+        </div>
+      </div>
+
+      <!-- LAB C: 4 INTERACTIVE PATHWAY SEQUENCERS -->
+      <div id="lab-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-buf" onclick="loadSequence('buf')">1. Bicarbonate & Asthma (5)</button>
+            <button class="pill" id="seq-pill-energy" onclick="loadSequence('energy')">2. Carb & Lipid Energy (5)</button>
+            <button class="pill" id="seq-pill-misfold" onclick="loadSequence('misfold')">3. Protein Misfolding (5)</button>
+            <button class="pill" id="seq-pill-dogma" onclick="loadSequence('dogma')">4. DNA → M-T-R → Protein (5)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+         ========================================================== -->
+    <section id="mode-class" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="cdeck-chem" onclick="loadClassifier('chem')">1. Elements & Bonds (12)</button>
+            <button class="pill" id="cdeck-carb" onclick="loadClassifier('carb')">2. Carbs & Enzymes (10)</button>
+            <button class="pill" id="cdeck-lip" onclick="loadClassifier('lip')">3. Lipids & Fatty Acids (12)</button>
+            <button class="pill" id="cdeck-prot" onclick="loadClassifier('prot')">4. Amino Acids & Proteins (10)</button>
+            <button class="pill" id="cdeck-nuc" onclick="loadClassifier('nuc')">5. DNA, RNA & M-T-R (12)</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0/0 (0%)</span>
+            <button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="loadClassifier(state.classKey)">↺ Replay</button>
+          </div>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–5</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          </div>
+          <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
+          <div id="class-buckets" class="bucket-grid"></div>
+          <div id="class-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0 (0%)</span>
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This clears your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 45 TYPING CARDS, FATTY ACIDS, 4 SEQUENCERS, 5 CLASSIFIERS, 22 MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Atoms & Bonding',
+      'Water & Buffer',
+      'Carbohydrates',
+      'Proteins & Lipids',
+      'Nucleic Acids'
+    ];
+
+    const TYPING_CARDS = [
+      // Atoms & Bonding (8 cards)
+      { id:'c1', topic:'Atoms & Bonding', ref:'Slide 15', prompt:'Hydrocarbons contain H and C; carbohydrates and lipids add O; proteins add N and S; nucleic acids (DNA/RNA) add N and [___].', answer:'phosphorus', aliases:['p'], exp:'The 6 core elements of biomolecules are H, C, O, N, S, and P.' },
+      { id:'c2', topic:'Atoms & Bonding', ref:'Slide 16', prompt:'Biochemistry aims to explain biological form and [___] in chemical terms by studying functional groups, 3D structures, and reactivity.', answer:'function', aliases:[], exp:'Understanding chemical structure and 3D folding explains the diverse forms of life.' },
+      { id:'c3', topic:'Atoms & Bonding', ref:'Slide 17', prompt:'An [___] is the smallest unit of matter that retains all the chemical properties of an element.', answer:'atom', aliases:[], exp:'Matter is made up of repeating units of atoms, molecules, or ions.' },
+      { id:'c4', topic:'Atoms & Bonding', ref:'Slide 17', prompt:'Helium, sodium, and copper are monoatomic elements, whereas H2, O2, P4, and S8 are [___] elements.', answer:'polyatomic', aliases:['polyatomic elements'], exp:'Polyatomic elements have multiple identical atoms bonded together as their repeating unit.' },
+      { id:'c5', topic:'Atoms & Bonding', ref:'Slide 18', prompt:'A [___] compound is formed by sharing one or more pairs of outer-shell valence electrons between atoms (e.g., H2O, glucose, cholesterol).', answer:'covalent', aliases:['covalent molecule'], exp:'Covalent bonds share outer-shell electron pairs.' },
+      { id:'c6', topic:'Atoms & Bonding', ref:'Slide 18', prompt:'Cholesterol is a [___]-carbon covalent molecule with 4 fused rings that serves as a precursor for bile acids and steroid hormones.', answer:'27', aliases:['27-carbon','twenty-seven'], exp:'Cholesterol (27C, 4 fused rings) is essential for membranes, bile acids, and steroid hormones.' },
+      { id:'c7', topic:'Atoms & Bonding', ref:'Slide 19', prompt:'An [___] compound (e.g., NaCl) forms when atoms lose or accept outer-shell electrons, creating oppositely charged ions in a 3D crystal lattice.', answer:'ionic', aliases:[], exp:'Na loses an electron (Na+ cation); Cl accepts it (Cl- anion).' },
+      { id:'c8', topic:'Atoms & Bonding', ref:'Slide 20', prompt:'A [___] bond is a dipole-dipole attraction between a hydrogen bonded to an electronegative atom and a lone electron pair on another electronegative atom.', answer:'hydrogen', aliases:['h','h-bond'], exp:'Hydrogen bonds stabilize the 3D structures of proteins and the DNA double helix.' },
+
+      // Water & Buffer (7 cards)
+      { id:'c9', topic:'Water & Buffer', ref:'Slide 22', prompt:'Water slightly self-ionizes into a hydroxide ion (OH-) and a positively charged [___] ion (H3O+).', answer:'hydronium', aliases:['h3o+'], exp:'2 H2O ⇌ H3O+ + OH-.' },
+      { id:'c10', topic:'Water & Buffer', ref:'Slide 22–23', prompt:'[___] is the rapid diffusion of H+ ions through a network of hydrogen-bonded water molecules, outpacing dissolved Na+ and K+ ions.', answer:'proton hopping', aliases:[], exp:'When H3O+ releases H+, a neighboring water molecule instantly accepts it.' },
+      { id:'c11', topic:'Water & Buffer', ref:'Slide 23', prompt:'Rapid proton hopping is vital for biological proton transfer reactions in the cytosol and [___].', answer:'mitochondria', aliases:['mitochondrion'], exp:'Mitochondrial ATP production relies heavily on rapid proton transfer.' },
+      { id:'c12', topic:'Water & Buffer', ref:'Slide 24', prompt:'A [___] is an aqueous solution that resists sharp changes in pH when acids or bases are added to it.', answer:'buffer', aliases:[], exp:'The bicarbonate buffer system maintains human blood near pH 7.4.' },
+      { id:'c13', topic:'Water & Buffer', ref:'Slide 24', prompt:'Blood plasma H2CO3 is an effective buffer near pH 7.4 because it is in equilibrium with a large reserve capacity of [___] gas in the lungs.', answer:'CO2', aliases:['carbon dioxide','co2'], exp:'Lungs adjust respiratory rate to clear or retain CO2.' },
+      { id:'c14', topic:'Water & Buffer', ref:'Slide 24', prompt:'Alongside the lungs, the [___] regulate the bicarbonate buffer system by either reabsorbing or excreting filtered bicarbonate (HCO3-).', answer:'kidneys', aliases:['kidney'], exp:'Renal compensation balances plasma bicarbonate reserves.' },
+      { id:'c15', topic:'Water & Buffer', ref:'Slide 25', prompt:'In healthy blood, the normal ratio of H+ to HCO3- is [___]; in asthma, CO2 buildup shifts this ratio toward 1:10 or 1:5 (respiratory acidosis).', answer:'1:20', aliases:['1 : 20','1 to 20'], exp:'Our body is extremely sensitive to changes in blood H+ concentration.' },
+
+      // Carbohydrates (8 cards)
+      { id:'c16', topic:'Carbohydrates', ref:'Slide 27', prompt:'Carbohydrates follow the general empirical formula Cn(H2O)n with a C:H:O elemental ratio of [___].', answer:'1:2:1', aliases:['1 : 2 : 1'], exp:'Carbohydrates are literally "hydrated carbons".' },
+      { id:'c17', topic:'Carbohydrates', ref:'Slide 27', prompt:'The three key dietary hexose monosaccharides are glucose, fructose, and [___].', answer:'galactose', aliases:[], exp:'Monosaccharides are single-unit sugar building blocks.' },
+      { id:'c18', topic:'Carbohydrates', ref:'Slide 28', prompt:'Disaccharides are formed by linking two monosaccharides via a [___] process (removing a water molecule).', answer:'dehydration', aliases:['condensation','dehydration synthesis'], exp:'Sucrose, maltose, and lactose are structural isomers formed by dehydration.' },
+      { id:'c19', topic:'Carbohydrates', ref:'Slide 28', prompt:'The enzyme [___] breaks down sucrose into glucose + fructose.', answer:'sucrase', aliases:[], exp:'Sucrase splits table sugar (sucrose) into glucose and fructose.' },
+      { id:'c20', topic:'Carbohydrates', ref:'Slide 28', prompt:'The enzyme [___] breaks down lactose (milk sugar) into galactose + glucose.', answer:'lactase', aliases:[], exp:'Lactase hydrolyzes lactose into galactose and glucose.' },
+      { id:'c21', topic:'Carbohydrates', ref:'Slide 28', prompt:'The enzyme [___] breaks down maltose into two glucose molecules.', answer:'maltase', aliases:[], exp:'Maltase yields two identical glucose molecules.' },
+      { id:'c22', topic:'Carbohydrates', ref:'Slide 29', prompt:'[___] is an elongated, tough polysaccharide fiber that provides structural strength and support to plant cell walls.', answer:'cellulose', aliases:[], exp:'Cellulose is a structural plant polysaccharide.' },
+      { id:'c23', topic:'Carbohydrates', ref:'Slide 29', prompt:'[___] is a highly branched glucose polymer (α-1,4 and α-1,6 linkages) that stores glucose in the liver and muscles.', answer:'glycogen', aliases:[], exp:'Glycogen provides quick-access energy storage in liver and skeletal muscle.' },
+
+      // Proteins & Lipids (12 cards)
+      { id:'c24', topic:'Proteins & Lipids', ref:'Slide 32', prompt:'The human genetic code directly encodes [___] common amino acids joined by peptide bonds during condensation.', answer:'20', aliases:['twenty'], exp:'Over 500 amino acids exist in nature, but humans encode 20 (essential from diet vs non-essential synthesized).' },
+      { id:'c25', topic:'Proteins & Lipids', ref:'Slide 33', prompt:'Among highlighted amino acids, [___] is abundant in muscles, while phenylalanine is used in artificial sweeteners (aspartame).', answer:'alanine', aliases:['ala'], exp:'Also highlighted: Aspartic acid & Arginine (urea cycle), Histidine (allergic response).' },
+      { id:'c26', topic:'Proteins & Lipids', ref:'Slide 33', prompt:'The two highlighted amino acids involved in the urea cycle are aspartic acid and [___], while histidine is involved in allergic responses.', answer:'arginine', aliases:['arg'], exp:'Aspartate donates nitrogen and arginine releases urea in the urea cycle.' },
+      { id:'c27', topic:'Proteins & Lipids', ref:'Slide 36', prompt:'Aggregation of misfolded proteins leads to improper localization and triggers an [___] response, underlying Alzheimer\'s, Huntington\'s, and Parkinson\'s.', answer:'inflammatory', aliases:['inflammation'], exp:'Genetic mutations or environmental factors alter 3D protein folding.' },
+      { id:'c28', topic:'Proteins & Lipids', ref:'Slide 39', prompt:'Neutral storage lipids composed of one glycerol backbone and three fatty acids are called [___] (TAGs).', answer:'triacylglycerols', aliases:['triglycerides','triacylglycerol','triglyceride','tag'], exp:'TAGs are neutral, water-insoluble energy storage lipids.' },
+      { id:'c29', topic:'Proteins & Lipids', ref:'Slide 39', prompt:'Polar membrane lipids consist of phospholipids (glycerophospholipids & sphingolipids) and [___], which have a sphingosine backbone and sugar head with NO phosphate.', answer:'glycolipids', aliases:['glycolipid'], exp:'Glycolipids attach a mono- or oligosaccharide directly to sphingosine.' },
+      { id:'c30', topic:'Proteins & Lipids', ref:'Slide 40', prompt:'Complete oxidation of 1 mole of glucose yields 36–38 moles of ATP, whereas 1 mole of palmitic acid (C16) yields [___] moles of ATP.', answer:'129', aliases:['129 atp'], exp:'Fatty acids yield more than 2× the energy of glucose per gram.' },
+      { id:'c31', topic:'Proteins & Lipids', ref:'Slide 41', prompt:'Fatty acid hydrocarbon chains are classified as short (C2–C4), medium (C6–C10), or [___] (C12 or above).', answer:'long', aliases:['long chain','long-chain'], exp:'Example: Butyric (4:0, short), Capric (10:0, medium), Stearic (18:0, long).' },
+      { id:'c32', topic:'Proteins & Lipids', ref:'Slide 41', prompt:'Stearic acid (18:0) melts at 69.3°C, whereas linoleic acid (18:2) melts at -5.0°C because -C=C- double bonds prevent tight [___].', answer:'stacking', aliases:['packing'], exp:'More -C=C- kinks disrupt molecular packing and dramatically lower melting points.' },
+      { id:'c33', topic:'Proteins & Lipids', ref:'Slide 43', prompt:'Coconut oil is rich in the saturated fatty acid [___] acid (C12), whereas oleic acid (C18, Omega-9) is monounsaturated.', answer:'lauric', aliases:['lauric acid'], exp:'Omega-3 polyunsaturated examples: α-linolenic acid (C18), EPA (20:5), and DHA (22:6).' },
+      { id:'c34', topic:'Proteins & Lipids', ref:'Slide 44', prompt:'[___] (a 2-carbon molecule) is the key metabolic convergence precursor for the TCA cycle, fatty acid synthesis, and cholesterol synthesis.', answer:'Acetyl-CoA', aliases:['acetyl coa','acetyl-co a'], exp:'Glycolysis, β-oxidation, and amino acid degradation all converge on Acetyl-CoA.' },
+      { id:'c35', topic:'Proteins & Lipids', ref:'Slide 44', prompt:'For fatty acid synthesis, Acetyl-CoA (2C) is converted to [___] (3C), whereas for cholesterol synthesis it forms HMG-CoA (6C).', answer:'Malonyl-CoA', aliases:['malonyl coa'], exp:'Malonyl-CoA (3C) drives fatty acid elongation; HMG-CoA (6C) leads to 27C cholesterol.' },
+
+      // Nucleic Acids (10 cards)
+      { id:'c36', topic:'Nucleic Acids', ref:'Slide 48', prompt:'Each nucleotide consists of three components: a 5-carbon sugar, a nitrogenous base, and a [___] group.', answer:'phosphate', aliases:['phosphate group'], exp:'Ribose in RNA; Deoxyribose (lacking 2\'-O) in DNA.' },
+      { id:'c37', topic:'Nucleic Acids', ref:'Slide 48', prompt:'Double-ring nitrogenous bases (Adenine and Guanine) are called [___], whereas single-ring bases (C, U, T) are pyrimidines.', answer:'purines', aliases:['purine'], exp:'Purines = 2 rings (A, G); Pyrimidines = 1 ring (C, T, U).' },
+      { id:'c38', topic:'Nucleic Acids', ref:'Slide 49', prompt:'Ribose plus a nitrogenous base (WITHOUT a phosphate group) forms a [___].', answer:'nucleoside', aliases:[], exp:'Nucleoside + phosphate(s) = Nucleotide; Deoxynucleoside + phosphate(s) = Deoxynucleotide.' },
+      { id:'c39', topic:'Nucleic Acids', ref:'Slide 50', prompt:'DNA consists of deoxynucleotides arranged in an [___], double-stranded helix (5\'→3\' paired opposite 3\'→5\').', answer:'anti-parallel', aliases:['antiparallel','anti parallel'], exp:'Two complementary strands run in opposite directions.' },
+      { id:'c40', topic:'Nucleic Acids', ref:'Slide 51', prompt:'Adjacent nucleotides along the side of a single DNA strand are linked covalently by [___] bonds.', answer:'phosphodiester', aliases:['phosphodiester bond'], exp:'Phosphodiester bonds form the sugar-phosphate spine; H-bonds zip the two strands together.' },
+      { id:'c41', topic:'Nucleic Acids', ref:'Slide 51', prompt:'In DNA, A pairs with T via 2 hydrogen bonds, whereas G pairs with C via [___] hydrogen bonds, making GC-rich DNA more stable.', answer:'3', aliases:['three'], exp:'More G≡C pairs confer higher duplex stability.' },
+      { id:'c42', topic:'Nucleic Acids', ref:'Slide 52', prompt:'RNA is a single-stranded chain in which Adenine pairs with [___] (U) instead of Thymine.', answer:'uracil', aliases:['u'], exp:'RNA bases: G, C, A, U.' },
+      { id:'c43', topic:'Nucleic Acids', ref:'Slide 53', prompt:'In human cells, DNA is located primarily in the nucleus (>20,000 genes) and secondarily in the [___] (carrying 37 genes).', answer:'mitochondria', aliases:['mitochondrion'], exp:'Mitochondrial DNA encodes 37 genes for mitochondrial proteins.' },
+      { id:'c44', topic:'Nucleic Acids', ref:'Slide 53–54', prompt:'Under the "M-T-R" RNA paradigm, [___] transfers specific amino acids to build a polypeptide chain during translation.', answer:'tRNA', aliases:['transfer rna'], exp:'mRNA = messenger; tRNA = transfers amino acids; rRNA = works with ribosome.' },
+      { id:'c45', topic:'Nucleic Acids', ref:'Slide 54', prompt:'Genetic information flows from DNA to RNA via [___], then from mRNA/tRNA/ribosomes to polypeptides via translation, followed by assembly.', answer:'transcription', aliases:[], exp:'Transcription → Translation → Protein Assembly.' }
+    ];
+
+    // MODE 2B: FATTY ACID TABLE DATA (Slide 41)
+    const FATTY_ACIDS = [
+      { id:'butyric', name:'Butyric Acid', skel:'4:0', carbons:4, db:0, mp:-5.1, len:'Short (C2–C4)', cat:'Saturated', note:'Short 4-carbon chain has weak van der Waals attraction → liquid at room temperature (-5.1°C) despite having 0 double bonds.' },
+      { id:'capric', name:'Capric Acid', skel:'10:0', carbons:10, db:0, mp:31.6, len:'Medium (C6–C10)', cat:'Saturated', note:'Medium 10-carbon saturated chain stacks well → solid at room temperature (31.6°C).' },
+      { id:'stearic', name:'Stearic Acid', skel:'18:0', carbons:18, db:0, mp:69.3, len:'Long (≥C12)', cat:'Saturated', note:'Long straight 18-carbon saturated chains pack tightly together → high melting point (69.3°C, solid fat).' },
+      { id:'oleic', name:'Oleic Acid (ω-9)', skel:'18:1', carbons:18, db:1, mp:13.4, len:'Long (≥C12)', cat:'Monounsaturated', note:'One -C=C- double bond introduces a kink that disrupts packing → melting point plunges from 69.3°C down to 13.4°C (liquid oil).' },
+      { id:'linoleic', name:'Linoleic Acid', skel:'18:2', carbons:18, db:2, mp:-5.0, len:'Long (≥C12)', cat:'Polyunsaturated', note:'Two -C=C- double bonds create multiple kinks, severely preventing tight stacking → melting point drops to -5.0°C (liquid oil).' }
+    ];
+
+    // MODE 2C: 4 INTERACTIVE PATHWAY SEQUENCERS
+    const SEQUENCES = {
+      buf: {
+        desc: 'Click the 5 steps of Bicarbonate Buffer Disturbance & Compensation (e.g., Asthma) in exact order:',
+        steps: [
+          'Healthy blood maintains CO2 + H2O ⇌ H2CO3 ⇌ H+ + HCO3- at a 1:20 ratio (pH ~7.4)',
+          'Impaired breathing (e.g., Asthma) causes CO2 gas to accumulate in the blood',
+          'Excess CO2 drives equilibrium right, increasing H2CO3 and blood H+ ions',
+          'The H+ : HCO3- ratio drops from 1:20 toward 1:10 or 1:5 (respiratory acidosis)',
+          'Lungs (increasing respiratory rate) and kidneys (reabsorbing HCO3-) compensate to restore pH 7.4'
+        ]
+      },
+      energy: {
+        desc: 'Click the 5 steps of Dietary Carbohydrate & Lipid Energy Extraction in exact order:',
+        steps: [
+          'Dietary polysaccharides (via enzymes) and fats (TAGs) are digested into simple sugars, glycerol, and fatty acids',
+          'Glucose and glycerol (via G3P) undergo cytosolic glycolysis to produce pyruvate and ATP',
+          'Fatty acids (via β-oxidation) and pyruvate converge into the universal 2-carbon node Acetyl-CoA',
+          'Acetyl-CoA enters the mitochondrial Citric Acid Cycle to harvest high-energy electrons (NADH, FADH2)',
+          'Oxidative phosphorylation in the inner mitochondrial membrane generates abundant cellular ATP (36–38/Glc; 129/C16)'
+        ]
+      },
+      misfold: {
+        desc: 'Click the 5 steps of Protein Misfolding Pathology in exact order:',
+        steps: [
+          'A genetic mutation or environmental stress alters the amino acid sequence or folding environment',
+          'The newly synthesized polypeptide fails to achieve its normal native 3D folded structure',
+          'Misfolded proteins stick together to form insoluble protein aggregates',
+          'Aggregated misfolded proteins undergo improper cellular localization',
+          'Improperly localized aggregates trigger an inflammatory response, contributing to Alzheimer\'s, Huntington\'s, or Parkinson\'s'
+        ]
+      },
+      dogma: {
+        desc: 'Click the 5 steps of Genetic Information Flow (DNA → M-T-R → Protein) in exact order:',
+        steps: [
+          'Nuclear DNA (>20,000 genes) undergoes transcription to produce mRNA, tRNA, and rRNA ("M-T-R")',
+          'Messenger RNA (mRNA) carries the genetic blueprint from the nucleus into the cytoplasm',
+          'Ribosomal RNA (rRNA) combines with ribosomal proteins to form functional ribosomes',
+          'Transfer RNA (tRNA) delivers specific amino acids to the ribosome during translation to build a polypeptide',
+          'Polypeptide chains fold and assemble (1° → 2° → 3° → 4°) into functional proteins'
+        ]
+      }
+    };
+
+    // MODE 3: 5 RAPID-FIRE CLASSIFIERS
+    const CLASSIFIERS = {
+      chem: {
+        buckets: ['Monoatomic / Polyatomic Element', 'Covalent Compound', 'Ionic Compound', 'Hydrogen Bond'],
+        items: [
+          { p:'Copper (Cu), Sodium (Na), Helium (He)', a:'Monoatomic / Polyatomic Element', e:'Monoatomic elements (single-atom repeating unit).' },
+          { p:'Hydrogen gas (H2), Oxygen (O2), Phosphorus (P4), Sulfur (S8)', a:'Monoatomic / Polyatomic Element', e:'Polyatomic elements (identical atoms bonded).' },
+          { p:'Water (H2O) and Carbon Dioxide (CO2)', a:'Covalent Compound', e:'Formed by sharing outer-shell electron pairs.' },
+          { p:'Glucose (C6H12O6)', a:'Covalent Compound', e:'Covalent carbohydrate molecule.' },
+          { p:'Cholesterol (27-carbon, 4-fused rings)', a:'Covalent Compound', e:'Covalent precursor for bile acids & steroid hormones.' },
+          { p:'Sodium Chloride (NaCl — Na+ cation + Cl- anion)', a:'Ionic Compound', e:'Electron transfer creating 3D electrostatic crystal.' },
+          { p:'Special dipole-dipole attraction between H and a lone pair on O/N', a:'Hydrogen Bond', e:'Weak non-covalent molecular fastener.' },
+          { p:'Holds complementary DNA base pairs (A=T, G≡C) together in the middle', a:'Hydrogen Bond', e:'Stabilizes the DNA double helix.' },
+          { p:'Enables rapid proton hopping across water molecules', a:'Hydrogen Bond', e:'H-bonded water network conducts H+ rapidly.' },
+          { p:'Sharing of outer-shell valence electrons between non-identical atoms', a:'Covalent Compound', e:'Definition of a covalent compound.' },
+          { p:'Formed by losing or accepting outer-shell electrons', a:'Ionic Compound', e:'Definition of an ionic compound.' },
+          { p:'Substance containing only ONE type of atom as its repeating unit', a:'Monoatomic / Polyatomic Element', e:'Definition of an element.' }
+        ]
+      },
+      carb: {
+        buckets: ['Monosaccharide', 'Disaccharide & Enzyme', 'Polysaccharide'],
+        items: [
+          { p:'Glucose, Fructose, Galactose (single sugar units)', a:'Monosaccharide', e:'Basic carbohydrate building blocks.' },
+          { p:'Sucrose split by Sucrase → Glucose + Fructose', a:'Disaccharide & Enzyme', e:'Dehydration dimer cleaved by sucrase.' },
+          { p:'Lactose split by Lactase → Galactose + Glucose', a:'Disaccharide & Enzyme', e:'Milk sugar cleaved by lactase.' },
+          { p:'Maltose split by Maltase → 2 Glucose molecules', a:'Disaccharide & Enzyme', e:'Malt sugar cleaved by maltase.' },
+          { p:'Cellulose (tough structural fiber supporting plant cell walls)', a:'Polysaccharide', e:'Elongated structural polymer.' },
+          { p:'Glycogen (branched α-1,4 & α-1,6 glucose storage in liver/muscle)', a:'Polysaccharide', e:'Quick-access animal glucose reserve.' },
+          { p:'Sucrose, maltose, and lactose are structural isomers of each other', a:'Disaccharide & Enzyme', e:'All share C12H22O11.' },
+          { p:'Thousands of monosaccharides linked in chains or branches', a:'Polysaccharide', e:'Definition of a polysaccharide.' },
+          { p:'Simple sugar directly entering cytosolic glycolysis', a:'Monosaccharide', e:'Glucose enters glycolysis directly.' },
+          { p:'Formed by combining two simple sugars via dehydration', a:'Disaccharide & Enzyme', e:'Releases H2O during synthesis.' }
+        ]
+      },
+      lip: {
+        buckets: ['Storage Lipid (Neutral)', 'Membrane Lipid (Polar)', 'Saturated Fatty Acid', 'Unsaturated Fatty Acid'],
+        items: [
+          { p:'Triacylglycerols (glycerol + 3 fatty acids)', a:'Storage Lipid (Neutral)', e:'Neutral energy storage lipid.' },
+          { p:'Glycerophospholipids (glycerol + 2 FA + PO4 + alcohol)', a:'Membrane Lipid (Polar)', e:'Major membrane phospholipid.' },
+          { p:'Sphingolipid phospholipid (sphingosine + FA + PO4 + choline)', a:'Membrane Lipid (Polar)', e:'Polar membrane sphingolipid.' },
+          { p:'Glycolipid (sphingosine + FA + mono-/oligosaccharide, NO PO4)', a:'Membrane Lipid (Polar)', e:'Sugar-capped membrane lipid.' },
+          { p:'Coconut oil — mainly Lauric acid (C12, no -C=C-)', a:'Saturated Fatty Acid', e:'Straight chain without double bonds.' },
+          { p:'Stearic acid (18:0, mp 69.3°C) & Butyric acid (4:0)', a:'Saturated Fatty Acid', e:'0 double bonds.' },
+          { p:'Omega-9 Oleic acid (C18, 18:1, monounsaturated)', a:'Unsaturated Fatty Acid', e:'1 double bond (mp 13.4°C).' },
+          { p:'Linoleic acid (18:2, mp -5.0°C)', a:'Unsaturated Fatty Acid', e:'2 double bonds disrupt packing.' },
+          { p:'Omega-3 α-linolenic acid (C18, polyunsaturated)', a:'Unsaturated Fatty Acid', e:'Multiple -C=C- double bonds.' },
+          { p:'EPA (20:5 n-3) & DHA (22:6 n-3) in fish oils', a:'Unsaturated Fatty Acid', e:'Omega-3 polyunsaturated fatty acids.' },
+          { p:'Capric acid (10:0, medium chain, mp 31.6°C)', a:'Saturated Fatty Acid', e:'Medium-chain saturated fatty acid.' },
+          { p:'Amphipathic bilayer-forming molecules', a:'Membrane Lipid (Polar)', e:'Polar heads + non-polar tails.' }
+        ]
+      },
+      prot: {
+        buckets: ['Highlighted Amino Acids', 'Protein Levels (1°–4°)', 'Protein Misfolding'],
+        items: [
+          { p:'Alanine (abundant in muscles)', a:'Highlighted Amino Acids', e:'Slide 33 highlighted role.' },
+          { p:'Phenylalanine (artificial sweetener / aspartame)', a:'Highlighted Amino Acids', e:'Slide 33 highlighted role.' },
+          { p:'Aspartic acid & Arginine (Urea cycle)', a:'Highlighted Amino Acids', e:'Slide 33 highlighted role.' },
+          { p:'Histidine (allergic response / histamine)', a:'Highlighted Amino Acids', e:'Slide 33 highlighted role.' },
+          { p:'Primary (1°): linear amino acid sequence held by peptide bonds', a:'Protein Levels (1°–4°)', e:'First structural level.' },
+          { p:'Secondary (2°): α-helix or β-sheet', a:'Protein Levels (1°–4°)', e:'Coiled/pleated local folding.' },
+          { p:'Tertiary (3°): globular 3D folding of a single polypeptide', a:'Protein Levels (1°–4°)', e:'Complete 3D fold.' },
+          { p:'Quaternary (4°): ≥2 polypeptide chains forming a multi-subunit protein', a:'Protein Levels (1°–4°)', e:'Multimeric assembly.' },
+          { p:'Aggregation → improper localization → triggers inflammatory response', a:'Protein Misfolding', e:'Mechanism of misfolding toxicity.' },
+          { p:'Alzheimer\'s, Huntington\'s, and Parkinson\'s disease', a:'Protein Misfolding', e:'Neurodegenerative misfolding disorders.' }
+        ]
+      },
+      nuc: {
+        buckets: ['DNA Feature', 'RNA Feature', 'Purine vs. Pyrimidine', 'M-T-R Function'],
+        items: [
+          { p:'Anti-parallel double-stranded helix with Deoxyribose (no 2\'-O)', a:'DNA Feature', e:'Core DNA architecture.' },
+          { p:'Primary location: Nucleus (>20,000 genes); Secondary: Mitochondria (37 genes)', a:'DNA Feature', e:'Cellular compartmentalization of DNA.' },
+          { p:'A=T (2 H-bonds) and G≡C (3 H-bonds, more stable)', a:'DNA Feature', e:'DNA complementary base pairing.' },
+          { p:'Single-stranded chain with Ribose (2\'-OH) and Uracil (U)', a:'RNA Feature', e:'Core RNA architecture.' },
+          { p:'Located across nucleus, cytoplasm, mitochondria, and ribosomes', a:'RNA Feature', e:'Broad RNA distribution.' },
+          { p:'Adenine (A) and Guanine (G) — 2 rings', a:'Purine vs. Pyrimidine', e:'Double-ring purines.' },
+          { p:'Cytosine (C), Thymine (T), and Uracil (U) — 1 ring', a:'Purine vs. Pyrimidine', e:'Single-ring pyrimidines.' },
+          { p:'mRNA: acts as messenger between nucleus and cytoplasm', a:'M-T-R Function', e:'M in M-T-R.' },
+          { p:'tRNA: transfers specific amino acid to build a polypeptide chain', a:'M-T-R Function', e:'T in M-T-R.' },
+          { p:'rRNA: works with ribosomal proteins to form ribosomes', a:'M-T-R Function', e:'R in M-T-R.' },
+          { p:'Phosphodiester bonds link nucleotides along the vertical backbone', a:'DNA Feature', e:'Covalent sugar-phosphate spine.' },
+          { p:'Complementary pairing: G-C and U-A', a:'RNA Feature', e:'Uracil replaces thymine in RNA.' }
+        ]
+      }
+    };
+
+    // MODE 4: 22 CLINICAL & APPLICATION MCQS
+    const MCQ_BANK = [
+      { id:'q1', topic:'Atoms & Bonding', q:'Which elemental combination accurately distinguishes Proteins from Nucleic Acids (DNA/RNA)?', opts:['Both contain H, C, O, and N, but Proteins may additionally contain Sulfur (S) whereas Nucleic Acids contain Phosphorus (P).','Proteins contain only C, H, and O; Nucleic Acids contain C, H, O, and S.','Proteins contain Phosphorus (P); Nucleic Acids contain Sulfur (S).','Hydrocarbons contain C, H, and O; Lipids contain C, H, O, and N.'], ans:0, rat:'Elemental progression: Hydrocarbons (H,C) → Carbs/Lipids (H,C,O) → Proteins (+N, S) → Nucleic Acids (+N, P).' },
+      { id:'q2', topic:'Atoms & Bonding', q:'How do Covalent compounds (like Cholesterol) differ fundamentally from Ionic compounds (like NaCl)?', opts:['Covalent compounds share pairs of outer-shell valence electrons, whereas ionic compounds transfer electrons to form oppositely charged ions held in a 3D crystal lattice.','Covalent compounds transfer electrons; ionic compounds share electrons.','Cholesterol is an ionic compound; NaCl is a polyatomic element.','Both covalent and ionic compounds contain only one type of atom.'], ans:0, rat:'Covalent = electron sharing (H2O, CO2, glucose, 27C cholesterol); Ionic = electron transfer (Na+ and Cl-).' },
+      { id:'q3', topic:'Atoms & Bonding', q:'Which of the following is correctly classified as a POLYATOMIC ELEMENT (not a compound)?', opts:['Sulfur (S8) and Hydrogen gas (H2) — multiple identical atoms bonded together.','Sodium chloride (NaCl) and Water (H2O).','Helium (He) and Copper (Cu).','Glucose (C6H12O6) and Carbon dioxide (CO2).'], ans:0, rat:'Elements have only ONE type of atom: Cu/Na/He are monoatomic; H2/O2/P4/S8 are polyatomic elements.' },
+      { id:'q4', topic:'Water & Buffer', q:'Why do H+ ions migrate significantly faster through water than dissolved Na+ or K+ ions?', opts:['Through proton hopping: H3O+ releases a proton that a neighboring H-bonded H2O molecule instantly accepts, relaying charge without a single ion swimming the whole distance.','H+ ions are covalently bonded to Na+ ions that carry them.','Water molecules repel H+ ions out of the cytosol.','Na+ and K+ ions cannot dissolve in water.'], ans:0, rat:'Proton hopping across the H-bonded water network enables ultra-fast proton transfer in cytosol and mitochondria.' },
+      { id:'q5', topic:'Water & Buffer', q:'Why is the Bicarbonate Buffer System (CO2 + H2O ⇌ H2CO3 ⇌ H+ + HCO3-) uniquely effective at stabilizing human blood near pH 7.4?', opts:['Plasma H2CO3 is in equilibrium with a large CO2 gas reserve in the lungs (regulated by breathing rate) and kidneys actively reabsorb or excrete filtered HCO3-.','Blood maintains a 1:1 ratio of H+ to HCO3- that never changes.','Bicarbonate is stored exclusively inside red blood cell nuclei.','The system does not involve CO2 or the kidneys.'], ans:0, rat:'Dual organ control (lungs regulating CO2 gas + kidneys regulating HCO3-) keeps blood at the 1:20 H+:HCO3- ratio.' },
+      { id:'q6', topic:'Water & Buffer', q:'During a severe asthma attack, impaired exhalation causes CO2 to build up in the blood. How does this alter the blood H+ : HCO3- ratio?', opts:['Excess CO2 shifts equilibrium right, raising H+ and dropping the ratio from normal 1:20 toward 1:10 or 1:5 (respiratory acidosis).','The ratio rises from 1:20 to 1:100 (alkalosis).','CO2 removes H+ from the blood without affecting HCO3-.','The ratio remains fixed at 1:20 regardless of CO2 levels.'], ans:0, rat:'Because the body is highly sensitive to H+, even small H+ increases (2:21 → 1:10; 5:24 → 1:5) cause respiratory acidosis.' },
+      { id:'q7', topic:'Carbohydrates', q:'Which pairing correctly matches each dietary disaccharide with its digestive enzyme and monosaccharide products?', opts:['Sucrase: Sucrose → Glucose + Fructose; Lactase: Lactose → Galactose + Glucose; Maltase: Maltose → 2 Glucose.','Sucrase: Sucrose → 2 Glucose; Maltase: Maltose → Galactose + Glucose.','Lactase: Lactose → Glucose + Fructose; Sucrase: Sucrose → Galactose + Glucose.','All three disaccharides are broken down by a single enzyme into cellulose.'], ans:0, rat:'Sucrose, maltose, and lactose are disaccharide isomers cleaved by sucrase, maltase, and lactase respectively.' },
+      { id:'q8', topic:'Carbohydrates', q:'How do the polysaccharides Cellulose and Glycogen differ in structure and biological role?', opts:['Cellulose is an elongated, tough structural fiber supporting plant cell walls, whereas Glycogen is a highly branched glucose polymer (α-1,4 & α-1,6) for energy storage in liver and muscles.','Glycogen supports plant cell walls; Cellulose stores energy in human muscles.','Both are unbranched disaccharides.','Cellulose is composed of fructose while glycogen is composed of galactose.'], ans:0, rat:'Cellulose = plant structural fiber; Glycogen = branched animal glucose storage in liver & muscle.' },
+      { id:'q9', topic:'Proteins & Lipids', q:'Which set correctly matches the highlighted amino acids from the lecture chart with their physiological or practical roles?', opts:['Alanine = abundant in muscles; Phenylalanine = artificial sweetener; Aspartic acid & Arginine = Urea cycle; Histidine = allergic response.','Alanine = allergic response; Histidine = artificial sweetener; Phenylalanine = Urea cycle.','Glycine = Urea cycle; Proline = muscle energy only.','All 500 natural amino acids are encoded directly by human DNA.'], ans:0, rat:'These 5 specific amino acid roles are highlighted directly on Slide 33 / Flashcard 16.' },
+      { id:'q10', topic:'Proteins & Lipids', q:'How does protein misfolding contribute to neurodegenerative diseases like Alzheimer\'s, Huntington\'s, and Parkinson\'s?', opts:['Genetic mutations or environmental factors alter 3D folding → misfolded proteins aggregate → improper localization triggers an inflammatory response.','Misfolded proteins dissolve too rapidly in water, lowering blood pH.','Misfolding converts proteins into triglycerides.','Misfolded proteins only affect primary structure without changing 3D shape.'], ans:0, rat:'Aggregation → improper localization → chronic inflammatory response drives neurodegeneration.' },
+      { id:'q11', topic:'Proteins & Lipids', q:'What is the key structural difference between a Glycerophospholipid, a Sphingolipid (phospholipid), and a Glycolipid?', opts:['Glycerophospholipids use glycerol + 2 FA + PO4; Sphingolipids use sphingosine + 1 FA + PO4 + choline; Glycolipids use sphingosine + 1 FA + mono-/oligosaccharide with NO phosphate.','Glycolipids contain 3 fatty acids on glycerol with a phosphate group.','Only Triacylglycerols contain phosphate groups.','Glycerophospholipids use sphingosine while glycolipids use cholesterol.'], ans:0, rat:'Membrane lipids (polar) split into Phospholipids (with PO4) and Glycolipids (sugar head, no PO4).' },
+      { id:'q12', topic:'Proteins & Lipids', q:'Two fatty acid samples of EQUAL chain length (C18) are stored at room temperature (25°C): Sample X is a firm solid, while Sample Y is a flowing liquid oil. Which has a higher saturated fat content and why?', opts:['Sample X (solid) has more saturated fatty acids (like Stearic 18:0, mp 69.3°C) because straight chains pack tightly, whereas Sample Y has -C=C- double bonds (like Oleic 18:1 / Linoleic 18:2) that disrupt stacking and lower melting point.','Sample Y (liquid) has more saturated fat because single bonds prevent packing.','Both have identical saturation; melting point depends only on water content.','Sample X must be a short-chain C4 fatty acid.'], ans:0, rat:'Saturated chains stack neatly (higher mp, solid at room temp); cis -C=C- kinks disrupt packing (lower mp, liquid oil).' },
+      { id:'q13', topic:'Proteins & Lipids', q:'How does the complete oxidation ATP yield of Palmitic Acid (C16) compare to Glucose, and why?', opts:['1 mole of Palmitic Acid yields 129 moles of ATP vs. 36–38 moles for Glucose — fatty acids yield more than twice the energy of glucose.','1 mole of Glucose yields 129 ATP vs. 36–38 ATP for Palmitic Acid.','Both yield exactly 38 ATP per mole.','Fatty acids cannot enter the Citric Acid Cycle.'], ans:0, rat:'Lipids are ultra-dense energy reserves: C16 palmitate yields 129 ATP vs 36–38 ATP for glucose.' },
+      { id:'q14', topic:'Proteins & Lipids', q:'Which classification correctly groups Lauric acid (coconut oil), Oleic acid (Omega-9), and EPA/DHA (Omega-3)?', opts:['Lauric acid (C12) = Saturated; Oleic acid (C18) = Monounsaturated; α-linolenic acid, EPA (20:5), & DHA (22:6) = Polyunsaturated.','Lauric acid = Polyunsaturated; Oleic acid = Saturated; EPA/DHA = Monounsaturated.','All three are short-chain (C2–C4) fatty acids.','EPA and DHA are saturated fats found mainly in coconut oil.'], ans:0, rat:'Saturated (no -C=C-) = Lauric C12; Monounsaturated (1 -C=C-) = Oleic C18; Polyunsaturated (multiple) = α-linolenic, EPA, DHA.' },
+      { id:'q15', topic:'Proteins & Lipids', q:'Why is Acetyl-CoA (2C) considered a central metabolic convergence node in the cell?', opts:['Carbohydrates (glycolysis), fats (β-oxidation), and amino acid carbon skeletons all generate Acetyl-CoA, which feeds the TCA cycle (ATP), Malonyl-CoA (3C → fatty acids), and HMG-CoA (6C → 27C cholesterol).','Acetyl-CoA is only produced from nucleic acids.','Acetyl-CoA directly forms peptide bonds on ribosomes.','Acetyl-CoA cannot be used for cholesterol synthesis.'], ans:0, rat:'Acetyl-CoA links energy production (TCA) with lipid biosynthesis (Malonyl-CoA → FA; HMG-CoA → Cholesterol).' },
+      { id:'q16', topic:'Nucleic Acids', q:'Which structural combination correctly distinguishes a Deoxynucleoside from a Nucleotide?', opts:['Deoxynucleoside = Deoxyribose + nitrogenous base (no phosphate); Nucleotide = Ribose + nitrogenous base + phosphate group(s).','Deoxynucleoside includes 3 phosphate groups; Nucleotide has no sugar.','Both lack nitrogenous bases.','Nucleotides only exist in DNA, while nucleosides only exist in RNA.'], ans:0, rat:'NucleoSide = Sugar + Base (no phosphate); NucleoTide = Sugar + Base + phosphaTe(s).' },
+      { id:'q17', topic:'Nucleic Acids', q:'A researcher compares two DNA segments of identical length: Segment 1 is 75% G-C pairs, while Segment 2 is 75% A-T pairs. Which segment is more stable and why?', opts:['Segment 1 (75% G-C) is more stable because G-C pairs are linked by 3 hydrogen bonds, whereas A-T pairs have only 2 hydrogen bonds.','Segment 2 (75% A-T) is more stable because A-T pairs use phosphodiester bonds between strands.','Both have identical stability because all base pairs have 2 hydrogen bonds.','Segment 1 is less stable because guanine is a single-ring pyrimidine.'], ans:0, rat:'3 H-bonds (G≡C) > 2 H-bonds (A=T), making GC-rich DNA significantly more stable.' },
+      { id:'q18', topic:'Nucleic Acids', q:'In double-stranded DNA, what bond links adjacent nucleotides along the vertical backbone versus what bond holds the two anti-parallel strands together in the middle?', opts:['Phosphodiester bonds link nucleotides along the backbone; Hydrogen bonds link complementary bases between the two strands.','Hydrogen bonds form the backbone; Phosphodiester bonds link bases in the middle.','Peptide bonds form the backbone; Ionic bonds link bases.','Disulfide bonds link both the backbone and the bases.'], ans:0, rat:'Vertical spine = covalent phosphodiester bonds; Middle zipper = hydrogen bonds.' },
+      { id:'q19', topic:'Nucleic Acids', q:'Which comparison accurately contrasts DNA with RNA?', opts:['DNA: double-stranded anti-parallel helix, Deoxyribose (no 2\'-O), bases A/G/C/T; RNA: single-stranded chain, Ribose (2\'-OH), bases A/G/C/U.','DNA: single-stranded with Uracil; RNA: double-stranded with Thymine.','Both DNA and RNA use Deoxyribose and Thymine.','RNA has 2-ring pyrimidines while DNA has 1-ring purines.'], ans:0, rat:'Purines (A,G = 2 rings) and Pyrimidines (C,T,U = 1 ring); DNA uses Deoxyribose + T, RNA uses Ribose + U.' },
+      { id:'q20', topic:'Nucleic Acids', q:'Where is human DNA located inside the cell, and approximately how many genes reside in each compartment?', opts:['Primary location: Nucleus (>20,000 genes); Secondary location: Mitochondria (37 genes encoding mitochondrial proteins).','Primary location: Ribosomes (37 genes); Secondary location: Cytoplasm (>20,000 genes).','Exclusively inside the nucleus with zero genes in mitochondria.','Equally split with 10,000 genes in the nucleus and 10,000 in mitochondria.'], ans:0, rat:'Nuclear genome = >20,000 genes; Mitochondrial genome = 37 genes.' },
+      { id:'q21', topic:'Nucleic Acids', q:'In the "M-T-R" RNA functional paradigm, what are the distinct roles of mRNA, tRNA, and rRNA?', opts:['mRNA carries the message between nucleus & cytoplasm; tRNA transfers specific amino acids to build a polypeptide; rRNA works with ribosomes.','mRNA transfers amino acids; tRNA builds ribosomes; rRNA stores permanent DNA genes.','rRNA carries messages to the nucleus; mRNA is only in mitochondria.','All three types are double-stranded DNA molecules.'], ans:0, rat:'M = Messenger, T = Transfer (amino acids), R = Ribosomal (ribosome factory).' },
+      { id:'q22', topic:'Proteins & Lipids', q:'How do the four levels of protein structure build sequentially to form a functional complex like Hemoglobin?', opts:['1° linear aa sequence (peptide bonds) → 2° local α-helix/β-sheet → 3° 3D globular folding of one polypeptide → 4° assembly of ≥2 polypeptide chains into a multi-subunit complex.','4° forms first, then unfolds into 3°, 2°, and 1°.','1° is stabilized by H-bonds; 2° is stabilized by peptide bonds.','Every single-chain protein exhibits quaternary (4°) structure.'], ans:0, rat:'1° → 2° → 3° → 4° (multimeric proteins like hemoglobin).' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (medf1010_l01_ingredients_of_life_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'medf1010_l01_ingredients_of_life_v1';
+
+    const state = {
+      mode: 'typing',
+      theme: null,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      mcqCorrect: 0,
+      mcqTotal: 0,
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Lab
+      labSub: 'water',
+      waterSub: 'buf',
+      lipidSub: 'fa',
+      faId: 'stearic',
+      naMode: 'dna',
+      seqKey: 'buf',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // Classifiers
+      classKey: 'chem',
+      classIdx: 0,
+      classScore: 0,
+      classAttempted: 0,
+      classAnswered: false,
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 0;
+          state.bestStreak = d.bestStreak || 0;
+          state.mastered = new Set(d.masteredIds || []);
+          state.missed = new Set(d.missedIds || []);
+          state.mcqCorrect = d.mcqCorrect || 0;
+          state.mcqTotal = d.mcqTotal || 0;
+          state.theme = d.theme || null;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          masteredIds: [...state.mastered],
+          missedIds: [...state.missed],
+          mcqCorrect: state.mcqCorrect,
+          mcqTotal: state.mcqTotal,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const dark = state.theme
+        ? state.theme === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      state.theme = dark ? 'dark' : 'light';
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      saveProgress();
+      redrawActiveLab();
+    }
+
+    function updateStatsUI() {
+      const typingMastered = TYPING_CARDS.filter(c => state.mastered.has(c.id)).length;
+      const pct = Math.min(100, Math.round((typingMastered / TYPING_CARDS.length) * 100));
+      const mcqAcc = state.mcqTotal === 0 ? 0 : Math.round((state.mcqCorrect / state.mcqTotal) * 100);
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('streak-pill').title = `Best Streak: ${state.bestStreak}`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal} (${mcqAcc}%)`;
+      document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, ok, xpBase = 10, isMcq = false) {
+      if (isMcq) {
+        state.mcqTotal++;
+        if (ok) state.mcqCorrect++;
+      }
+      if (ok) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.xp += xpBase + Math.min(state.streak * 2, 20);
+        if (id) { state.mastered.add(id); state.missed.delete(id); }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0; state.streak = 0; state.bestStreak = 0;
+      state.mcqCorrect = 0; state.mcqTotal = 0;
+      state.mastered.clear(); state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress(); updateStatsUI();
+      filterTyping(); filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       NAVIGATION & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'lab', 'class', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'lab') redrawActiveLab();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t === 'All' ? `All (${elId === 'typing-pills' ? TYPING_CARDS.length : MCQ_BANK.length})` : t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: ACTIVE RECALL TYPING DRILL (45 CARDS)
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim()
+        .replace(/α/g, 'alpha')
+        .replace(/β/g, 'beta')
+        .replace(/['’\-–—_.,()]/g, ' ')
+        .replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-ref').textContent = c.ref || '';
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">________</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0, prefix = false, exact = false;
+      targets.forEach(t => {
+        if (t === typed) exact = true;
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (exact) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = 'Exact match!';
+      } else if (prefix) {
+        fill.style.width = Math.min(95, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--primary)';
+        txt.textContent = 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const words = c.answer.split(' ');
+        box.textContent = `Hint 1/3 (${words.length} word${words.length > 1 ? 's' : ''}): ${words.map(w => w.length + ' chars').join(' + ')}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split(' ').map(w => w[0] + w.slice(1).replace(/./g, '_')).join('   ');
+        box.textContent = `Hint 2/3 (First Letters): ${mask}`;
+      } else {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 3/3 (Half Reveal): ${mask}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8, false);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: INTERACTIVE LIFE LABS
+       ========================================================================= */
+    let labTick = 0;
+
+    function switchLabSub(sub) {
+      state.labSub = sub;
+      ['water', 'lipid', 'seq'].forEach(s => {
+        document.getElementById('lab-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lab-tab-' + s).className = s === sub ? 'btn btn-primary' : 'btn';
+      });
+      redrawActiveLab();
+    }
+
+    function switchWaterSub(sub) {
+      state.waterSub = sub;
+      ['buf', 'hop'].forEach(s => {
+        document.getElementById('water-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('wsub-' + s).classList.toggle('active', s === sub);
+      });
+      redrawActiveLab();
+    }
+
+    function switchLipidSub(sub) {
+      state.lipidSub = sub;
+      ['fa', 'dna'].forEach(s => {
+        document.getElementById('lipid-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lsub-' + s).classList.toggle('active', s === sub);
+      });
+      redrawActiveLab();
+    }
+
+    function prepCanvas(id) {
+      const c = document.getElementById(id);
+      if (!c) return null;
+      const rect = c.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return null;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = rect.width * dpr;
+      c.height = rect.height * dpr;
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height, isDark: document.documentElement.classList.contains('dark') };
+    }
+
+    function redrawActiveLab() {
+      if (state.mode !== 'lab') return;
+      if (state.labSub === 'water') {
+        if (state.waterSub === 'buf') updateBufferUI();
+        else drawHopCanvas();
+      } else if (state.labSub === 'lipid') {
+        if (state.lipidSub === 'fa') drawFaCanvas();
+        else drawDnaCanvas();
+      }
+    }
+
+    // --- LAB A1: BICARBONATE BUFFER SIMULATOR ---
+    const BUF_LEVELS = [
+      { lbl:'Normal (0)', h:1, hco3:20, ratio:'1 : 20', ph:'7.40 (Normal)', clin:'Balanced', cls:'ok', msg:'<strong>Healthy Homeostasis (1 : 20):</strong> Blood plasma H₂CO₃ is in dynamic equilibrium with the large CO₂ reserve in the lungs, holding pH tightly at 7.40.' },
+      { lbl:'Mild CO₂ ↑ (1)', h:2, hco3:21, ratio:'1 : 10', ph:'7.22 (Acidosis)', clin:'Mild Respiratory Acidosis', cls:'warn', msg:'<strong>CO₂ Rising (2 H⁺ : 21 HCO₃⁻ ≈ 1 : 10):</strong> Adding just +1 H⁺ and +1 HCO₃⁻ cuts the ratio in HALF, proving how sensitive blood is to H⁺ changes!' },
+      { lbl:'Moderate CO₂ ↑ (2)', h:3, hco3:22, ratio:'1 : 7', ph:'7.10 (Acidosis)', clin:'Moderate Acidosis', cls:'err', msg:'<strong>Asthma CO₂ Buildup (3 H⁺ : 22 HCO₃⁻ ≈ 1 : 7):</strong> Impaired gas exchange forces CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻ strongly to the right.' },
+      { lbl:'Severe CO₂ ↑ (3)', h:4, hco3:23, ratio:'1 : 6', ph:'7.00 (Severe)', clin:'Severe Acidosis', cls:'err', msg:'<strong>Severe CO₂ Retention (4 H⁺ : 23 HCO₃⁻ ≈ 1 : 6):</strong> Lungs must increase respiratory rate and kidneys must reabsorb HCO₃⁻ to restore balance.' },
+      { lbl:'Critical CO₂ ↑ (4)', h:5, hco3:24, ratio:'1 : 5', ph:'6.92 (Critical)', clin:'Critical Respiratory Acidosis', cls:'err', msg:'<strong>Critical Acidosis (5 H⁺ : 24 HCO₃⁻ ≈ 1 : 5):</strong> Severe shift in the H⁺ : HCO₃⁻ ratio directly compromises cellular enzyme function.' }
+    ];
+
+    function updateBufferUI() {
+      const lvl = parseInt(document.getElementById('sl-co2').value, 10);
+      const d = BUF_LEVELS[lvl];
+      document.getElementById('lbl-co2').textContent = d.lbl;
+      const badge = document.getElementById('buf-badge');
+      badge.className = 'badge ' + d.cls;
+      badge.textContent = `${d.clin} (${d.ratio})`;
+      document.getElementById('ro-ratio').textContent = d.ratio;
+      document.getElementById('ro-counts').textContent = `${d.h} H⁺ : ${d.hco3} HCO₃⁻`;
+      document.getElementById('ro-bph').textContent = d.ph;
+      document.getElementById('ro-clin').textContent = d.clin;
+
+      const exp = document.getElementById('buf-explain');
+      exp.className = 'feedback-box ' + d.cls;
+      exp.innerHTML = d.msg;
+      drawBufferCanvas();
+    }
+
+    function applyCompensation(organ) {
+      const sl = document.getElementById('sl-co2');
+      const cur = parseInt(sl.value, 10);
+      if (cur > 0) {
+        sl.value = Math.max(0, cur - (organ === 'lungs' ? 2 : 1));
+        updateBufferUI();
+        showToast(organ === 'lungs'
+          ? '🫁 Lungs increased respiratory rate — blowing off CO₂!'
+          : '🫘 Kidneys reabsorbed filtered HCO₃⁻ — buffering blood pH!');
+      } else {
+        showToast('Blood pH is already balanced at 1 : 20 (pH 7.40)!');
+      }
+    }
+
+    function drawBufferCanvas() {
+      const p = prepCanvas('buf-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const lvl = parseInt(document.getElementById('sl-co2').value, 10);
+      const d = BUF_LEVELS[lvl];
+      const textCol = isDark ? '#e2e8f0' : '#0f172a';
+      const mutedCol = isDark ? '#94a3b8' : '#475569';
+
+      // Top Equation Banner
+      ctx.fillStyle = isDark ? '#1e293b' : '#f1f5f9';
+      ctx.beginPath(); ctx.roundRect(w * 0.14, 14, w * 0.72, 34, 10); ctx.fill();
+      ctx.fillStyle = textCol; ctx.font = '800 13px monospace';
+      const eq = 'CO₂ + H₂O  ⇌  H₂CO₃  ⇌  H⁺ + HCO₃⁻';
+      ctx.fillText(eq, w * 0.5 - eq.length * 3.9, 36);
+
+      // Seesaw Balance Fulcrum
+      const fx = w * 0.5, fy = h * 0.78;
+      ctx.fillStyle = '#d97706';
+      ctx.beginPath();
+      ctx.moveTo(fx, fy - 28); ctx.lineTo(fx - 22, fy + 10); ctx.lineTo(fx + 22, fy + 10);
+      ctx.closePath(); ctx.fill();
+
+      // Tilt angle based on acidosis level (0 = balanced, 4 = heavy left tilt)
+      const tilt = -lvl * 0.065;
+      ctx.save();
+      ctx.translate(fx, fy - 28);
+      ctx.rotate(tilt);
+
+      // Beam
+      const beamHalf = Math.min(200, w * 0.34);
+      ctx.strokeStyle = isDark ? '#94a3b8' : '#334155'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-beamHalf, 0); ctx.lineTo(beamHalf, 0); ctx.stroke();
+
+      // Left Pan: H+ Acid Ions
+      const lx = -beamHalf + 20;
+      ctx.fillStyle = isDark ? 'rgba(244,63,94,0.22)' : '#ffe4e6';
+      ctx.beginPath(); ctx.roundRect(lx - 48, -68, 96, 62, 10); ctx.fill();
+      ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 2; ctx.stroke();
+      for (let i = 0; i < d.h; i++) {
+        ctx.beginPath(); ctx.arc(lx - 30 + i * 15, -38 + (i % 2) * 14, 8.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#e11d48'; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 8px monospace'; ctx.fillText('H⁺', lx - 34 + i * 15, -35 + (i % 2) * 14);
+      }
+      ctx.fillStyle = '#e11d48'; ctx.font = '800 11px monospace';
+      ctx.fillText(`${d.h} H⁺ (Acid)`, lx - 36, -76);
+
+      // Right Pan: HCO3- Base Ions (represented proportionally)
+      const rx = beamHalf - 20;
+      ctx.fillStyle = isDark ? 'rgba(59,130,246,0.22)' : '#dbeafe';
+      ctx.beginPath(); ctx.roundRect(rx - 54, -68, 108, 62, 10); ctx.fill();
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; ctx.stroke();
+      const dots = Math.min(20, d.hco3);
+      for (let i = 0; i < dots; i++) {
+        const col = i % 5, row = Math.floor(i / 5);
+        ctx.beginPath(); ctx.arc(rx - 34 + col * 17, -18 - row * 13, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#2563eb'; ctx.fill();
+      }
+      ctx.fillStyle = '#2563eb'; ctx.font = '800 11px monospace';
+      ctx.fillText(`${d.hco3} HCO₃⁻ (Base)`, rx - 46, -76);
+      ctx.restore();
+
+      // Organ labels at bottom corners
+      ctx.fillStyle = mutedCol; ctx.font = '700 11px sans-serif';
+      ctx.fillText('🫁 Lungs: CO₂ Gas Reserve', 18, h - 14);
+      ctx.fillText('🫘 Kidneys: HCO₃⁻ Reabsorption/Excretion', w - 250, h - 14);
+    }
+
+    // --- LAB A2: PROTON HOPPING RELAY RACE ---
+    function drawHopCanvas() {
+      const p = prepCanvas('hop-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const textCol = isDark ? '#e2e8f0' : '#0f172a';
+      const numWater = 7;
+      const startX = 64, endX = w - 64;
+      const stepX = (endX - startX) / (numWater - 1);
+      const lane1Y = h * 0.34, lane2Y = h * 0.72;
+
+      // Lane titles
+      ctx.fillStyle = '#f59e0b'; ctx.font = '800 12px monospace';
+      ctx.fillText('LANE 1: H⁺ Proton Hopping Relay (FASTEST — H-Bonded Water Chain)', 18, 26);
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+      ctx.fillText('LANE 2: Standard Dissolved Ions (Na⁺ / K⁺ — Slow Physical Diffusion)', 18, lane2Y - 36);
+
+      // Draw H-bonded water chain
+      const activeIdx = Math.floor((labTick * 2.2) % numWater);
+      for (let i = 0; i < numWater; i++) {
+        const wx = startX + i * stepX;
+        if (i < numWater - 1) {
+          ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(wx + 20, lane1Y); ctx.lineTo(wx + stepX - 20, lane1Y); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        const isHydronium = i === activeIdx;
+        ctx.beginPath(); ctx.arc(wx, lane1Y, isHydronium ? 22 : 17, 0, Math.PI * 2);
+        ctx.fillStyle = isHydronium ? '#f59e0b' : '#3b82f6'; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 10px monospace';
+        ctx.fillText(isHydronium ? 'H₃O⁺' : 'H₂O', wx - (isHydronium ? 13 : 10), lane1Y + 4);
+      }
+
+      // Hopping arc indicator
+      if (activeIdx < numWater - 1) {
+        const hx = startX + activeIdx * stepX;
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(hx + stepX / 2, lane1Y - 12, stepX / 2, Math.PI, 0, false);
+        ctx.stroke();
+        ctx.fillStyle = '#f59e0b'; ctx.font = '800 11px monospace';
+        ctx.fillText('H⁺ hop!', hx + stepX / 2 - 22, lane1Y - stepX / 2 - 16);
+      }
+
+      // Lane 2: Slow Na+ and K+ swimming
+      const naX = startX + ((labTick * 18) % (endX - startX));
+      const kX = startX + ((labTick * 14 + 90) % (endX - startX));
+      ctx.beginPath(); ctx.arc(naX, lane2Y, 16, 0, Math.PI * 2);
+      ctx.fillStyle = '#8b5cf6'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 11px monospace'; ctx.fillText('Na⁺', naX - 10, lane2Y + 4);
+
+      ctx.beginPath(); ctx.arc(kX, lane2Y + 26, 16, 0, Math.PI * 2);
+      ctx.fillStyle = '#10b981'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText('K⁺', kX - 7, lane2Y + 30);
+
+      ctx.fillStyle = textCol; ctx.font = '700 10px monospace';
+      ctx.fillText('Vital for Cytosol & Mitochondrial Proton Transfer', 18, h - 12);
+    }
+
+    // --- LAB B1: FATTY ACID PACKING & MELTING POINT ---
+    function renderFaPills() {
+      document.getElementById('fa-pills').innerHTML = FATTY_ACIDS.map(f => `
+        <button class="pill ${state.faId === f.id ? 'active' : ''}" onclick="selectFa('${f.id}')">${f.name} (${f.skel})</button>
+      `).join('');
+    }
+
+    function selectFa(id) {
+      state.faId = id;
+      renderFaPills();
+      drawFaCanvas();
+    }
+
+    function drawFaCanvas() {
+      const f = FATTY_ACIDS.find(x => x.id === state.faId);
+      const isSolid = f.mp > 25;
+      const badge = document.getElementById('fa-state-badge');
+      badge.className = 'badge ' + (isSolid ? 'warn' : 'ok');
+      badge.textContent = isSolid ? `Solid at Room Temp (mp ${f.mp}°C)` : `Liquid Oil at Room Temp (mp ${f.mp}°C)`;
+
+      document.getElementById('ro-faskel').textContent = `${f.skel} (${f.cat})`;
+      document.getElementById('ro-falen').textContent = f.len;
+      document.getElementById('ro-famp').textContent = `${f.mp} °C`;
+      const exp = document.getElementById('fa-explain');
+      exp.className = 'feedback-box ' + (isSolid ? 'warn' : 'ok');
+      exp.innerHTML = `<strong>${f.name} (${f.skel}):</strong> ${f.note}`;
+
+      const p = prepCanvas('fa-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const numChains = 4;
+      const spacing = f.db === 0 ? 40 : (f.db === 1 ? 56 : 68);
+      const startY = (h - (numChains - 1) * spacing) / 2;
+      const segLen = Math.min(20, (w - 140) / 18);
+
+      for (let c = 0; c < numChains; c++) {
+        let x = 64, y = startY + c * spacing;
+        // COOH head
+        ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2);
+        ctx.fillStyle = '#e11d48'; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 8px monospace'; ctx.fillText('COOH', x - 11, y + 3);
+
+        // Zig-zag carbon chain
+        ctx.strokeStyle = f.db === 0 ? '#10b981' : (f.db === 1 ? '#f59e0b' : '#8b5cf6');
+        ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x + 11, y);
+        let angle = 0;
+        for (let s = 1; s < f.carbons; s++) {
+          const isDb1 = f.db >= 1 && s === 9;
+          const isDb2 = f.db >= 2 && s === 12;
+          if (isDb1 || isDb2) angle += 0.55;
+          const dx = Math.cos(angle) * segLen;
+          const dy = Math.sin(angle) * segLen + (s % 2 === 0 ? -5 : 5);
+          x += dx; y += dy;
+          ctx.lineTo(x, y);
+          if (isDb1 || isDb2) {
+            ctx.stroke();
+            ctx.fillStyle = '#e11d48'; ctx.font = '800 9px monospace';
+            ctx.fillText('C=C', x - 8, y - 8);
+            ctx.beginPath(); ctx.moveTo(x, y);
+          }
+        }
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569'; ctx.font = '700 11px monospace';
+      ctx.fillText(f.db === 0 ? 'Tight Linear Stacking → Higher Melting Point' : 'Cis -C=C- Kinks Prevent Tight Stacking → Lower Melting Point', 16, 22);
+    }
+
+    // --- LAB B2: DNA VS RNA & GC STABILITY ---
+    function setNaMode(m) {
+      state.naMode = m;
+      document.getElementById('btn-na-dna').className = m === 'dna' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-na-rna').className = m === 'rna' ? 'btn btn-primary' : 'btn';
+      document.getElementById('dna-gc-ctrl').classList.toggle('hidden', m === 'rna');
+      drawDnaCanvas();
+    }
+
+    function drawDnaCanvas() {
+      const p = prepCanvas('dna-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const gc = parseInt(document.getElementById('sl-gc').value, 10);
+      document.getElementById('lbl-gc').textContent = gc + '% GC';
+      const badge = document.getElementById('dna-badge');
+      const exp = document.getElementById('dna-explain');
+
+      if (state.naMode === 'rna') {
+        badge.className = 'badge warn'; badge.textContent = 'ssRNA • Ribose • Uracil (U)';
+        exp.className = 'feedback-box warn';
+        exp.innerHTML = '<strong>RNA (Ribonucleic Acid):</strong> Single-stranded chain with <strong>Ribose</strong> (2\'-OH) and bases <strong>G, C, A, U</strong> (Uracil pairs with Adenine). Operates via the <strong>M-T-R</strong> paradigm (mRNA, tRNA, rRNA) across nucleus, cytoplasm, mitochondria, and ribosomes.';
+
+        // Draw single undulating RNA backbone with hanging bases
+        const bases = ['G', 'C', 'A', 'U', 'G', 'A', 'U', 'C', 'G', 'U'];
+        const bCols = { G:'#10b981', C:'#3b82f6', A:'#f59e0b', U:'#e11d48' };
+        ctx.strokeStyle = '#6366f1'; ctx.lineWidth = 6;
+        ctx.beginPath();
+        for (let i = 0; i < bases.length; i++) {
+          const x = 50 + i * ((w - 100) / (bases.length - 1));
+          const y = h * 0.42 + Math.sin(i * 0.8 + labTick) * 28;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        for (let i = 0; i < bases.length; i++) {
+          const x = 50 + i * ((w - 100) / (bases.length - 1));
+          const y = h * 0.42 + Math.sin(i * 0.8 + labTick) * 28;
+          ctx.strokeStyle = bCols[bases[i]]; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 48); ctx.stroke();
+          ctx.fillStyle = bCols[bases[i]]; ctx.beginPath(); ctx.arc(x, y + 54, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '800 11px monospace'; ctx.fillText(bases[i], x - 4, y + 58);
+        }
+        ctx.fillStyle = isDark ? '#94a3b8' : '#475569'; ctx.font = '700 11px monospace';
+        ctx.fillText('Single-Stranded RNA (Sugar-Phosphate Backbone + G, C, A, U)', 16, 22);
+        return;
+      }
+
+      // DNA Mode: 10 base pairs proportional to GC%
+      const numGC = Math.round(gc / 10);
+      const totalHBonds = numGC * 3 + (10 - numGC) * 2;
+      badge.className = 'badge ' + (gc >= 60 ? 'ok' : (gc <= 30 ? 'warn' : ''));
+      badge.textContent = `dsDNA • ${gc}% GC (${totalHBonds} H-Bonds / 10 bp)`;
+      exp.className = 'feedback-box ok';
+      exp.innerHTML = `<strong>Anti-Parallel dsDNA (${gc}% G≡C):</strong> Backbone nucleotides are joined by covalent <strong>phosphodiester bonds</strong>, while strands are zipped by <strong>hydrogen bonds</strong> (G≡C = 3 H-bonds, A=T = 2 H-bonds). Higher GC% = <strong>${totalHBonds} H-bonds</strong> → significantly higher duplex stability!`;
+
+      const topY = h * 0.28, botY = h * 0.72;
+      // Top strand (5' -> 3') & Bottom strand (3' -> 5')
+      ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(46, topY); ctx.lineTo(w - 46, topY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(46, botY); ctx.lineTo(w - 46, botY); ctx.stroke();
+
+      ctx.fillStyle = '#4f46e5'; ctx.font = '800 12px monospace';
+      ctx.fillText("5'", 20, topY + 4); ctx.fillText("3'", w - 34, topY + 4);
+      ctx.fillText("3'", 20, botY + 4); ctx.fillText("5'", w - 34, botY + 4);
+
+      const step = (w - 130) / 9;
+      for (let i = 0; i < 10; i++) {
+        const x = 65 + i * step;
+        const isGC = i < numGC;
+        const b1 = isGC ? 'G' : 'A', b2 = isGC ? 'C' : 'T';
+        const c1 = isGC ? '#10b981' : '#f59e0b', c2 = isGC ? '#3b82f6' : '#e11d48';
+
+        // Bases
+        ctx.fillStyle = c1; ctx.fillRect(x - 10, topY + 4, 20, 30);
+        ctx.fillStyle = c2; ctx.fillRect(x - 10, botY - 34, 20, 30);
+        ctx.fillStyle = '#fff'; ctx.font = '800 11px monospace';
+        ctx.fillText(b1, x - 4, topY + 23);
+        ctx.fillText(b2, x - 4, botY - 15);
+
+        // 2 or 3 Hydrogen Bond dashed lines
+        ctx.strokeStyle = isDark ? '#cbd5e1' : '#475569'; ctx.lineWidth = 2; ctx.setLineDash([3, 3]);
+        const offsets = isGC ? [-6, 0, 6] : [-4, 4];
+        offsets.forEach(dx => {
+          ctx.beginPath(); ctx.moveTo(x + dx, topY + 36); ctx.lineTo(x + dx, botY - 36); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+      }
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569'; ctx.font = '700 11px monospace';
+      ctx.fillText('Phosphodiester Backbone (Sides) • H-Bonds in Middle (G≡C = 3, A=T = 2)', 16, 22);
+    }
+
+    function animateLabs() {
+      requestAnimationFrame(animateLabs);
+      labTick += 0.03;
+      if (state.mode === 'lab') {
+        if (state.labSub === 'water' && state.waterSub === 'hop') drawHopCanvas();
+        else if (state.labSub === 'lipid' && state.lipidSub === 'dna' && state.naMode === 'rna') drawDnaCanvas();
+      }
+    }
+
+    // --- LAB C: 4 PATHWAY SEQUENCERS ---
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['buf', 'energy', 'misfold', 'dogma'].forEach(k => {
+        document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('seq-feedback').classList.add('hidden');
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-desc').textContent = seq.desc;
+
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequence();
+    }
+
+    function renderSequence() {
+      document.getElementById('seq-container').innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const pos = state.seqSelected.indexOf(i);
+        const sel = pos !== -1;
+        return `
+          <button class="seq-item ${sel ? 'selected' : ''}" onclick="toggleSeq(${i})">
+            <span class="seq-num">${sel ? pos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeq(i) {
+      const pos = state.seqSelected.indexOf(i);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(i);
+      renderSequence();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 Spot on! You sequenced every step in the exact biological order.'
+        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      recordResult(null, ok, 25, false);
+    }
+
+    /* =========================================================================
+       MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+       ========================================================================= */
+    function loadClassifier(key) {
+      state.classKey = key;
+      state.classIdx = 0;
+      state.classScore = 0;
+      state.classAttempted = 0;
+      state.classAnswered = false;
+      ['chem', 'carb', 'lip', 'prot', 'nuc'].forEach(k => {
+        document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const deck = CLASSIFIERS[state.classKey];
+      const acc = state.classAttempted === 0 ? 0 : Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+      document.getElementById('class-feedback').classList.add('hidden');
+      state.classAnswered = false;
+
+      if (state.classIdx >= deck.items.length) {
+        document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length} (${acc}%)`;
+        document.getElementById('class-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.classIdx];
+      document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-prompt').textContent = item.p;
+      document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
+        <button class="bucket-btn" onclick="chooseClassifier(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseClassifier(idx) {
+      const deck = CLASSIFIERS[state.classKey];
+      if (state.classAnswered || state.classIdx >= deck.items.length || idx >= deck.buckets.length) return;
+      state.classAnswered = true;
+      state.classAttempted++;
+      const item = deck.items[state.classIdx];
+      const choice = deck.buckets[idx];
+      const ok = choice === item.a;
+      if (ok) state.classScore++;
+      recordResult(null, ok, 10, false);
+
+      const acc = Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+
+      const fb = document.getElementById('class-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15, true);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      initTheme();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+
+      updateBufferUI();
+      renderFaPills();
+      animateLabs();
+      loadSequence('buf');
+      loadClassifier('chem');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+      window.addEventListener('resize', () => redrawActiveLab());
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'class') {
+          if (['1', '2', '3', '4', '5'].includes(e.key) && !state.classAnswered) {
+            e.preventDefault();
+            chooseClassifier(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.classAnswered) {
+            e.preventDefault();
+            state.classIdx++;
+            renderClassifier();
+          }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) {
+            e.preventDefault();
+            selectMCQ(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.mcqAnswered) {
+            e.preventDefault();
+            nextMCQ();
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
