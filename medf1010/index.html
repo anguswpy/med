@@ -1767,7 +1767,2469 @@
     {"id": "L1_an_03", "topicId": "L1", "mode": "apply", "bloom": "L4", "type": "free_recall", "title": "Analysis: Why Hyperkalemia & Acidemia Track Together Across Cell Membranes", "source": "L1 Acid-Base & Ions · Bloom L4 Analysis", "highYield": true, "isSaq": false, "prompt": "A patient in severe DKA (pH 7.12) arrives with serum K⁺ = 6.2 mM (hyperkalemia) despite total body K⁺ depletion from osmotic diuresis. Analyze the transmembrane ion-exchange mechanism causing hyperkalemia in mineral/metabolic acidemia and what happens to serum K⁺ once IV insulin is given.", "rubric": [{"label": "High extracellular H⁺ enters cells to be buffered by intracellular proteins; to preserve electroneutrality, K⁺ shifts OUT of cells into plasma (hyperkalemia)", "groups": [["h+ enter", "buffer", "k+ shift out", "electroneutrality", "extracellular"]]}, {"label": "Giving IV insulin stimulates Na⁺/K⁺-ATPase AND corrects acidosis → drives K⁺ rapidly BACK INTO cells → risk of lethal HYPOKALEMIA unless K⁺ is supplemented", "groups": [["insulin", "na+/k+", "into cell", "hypokalemia", "drop"]]}], "misconceptions": [], "model": {"core": "In acidemia, excess ECF H⁺ enters cells for intracellular buffering while K⁺ exits to maintain electroneutrality (and absent insulin reduces Na⁺/K⁺-ATPase uptake), raising serum K⁺ despite depleted total body stores. Giving insulin drives K⁺ abruptly back into cells, risking fatal hypokalemia if K⁺ isn't replaced.", "mechanism": "Rough clinical rule: every 0.1 drop in arterial pH raises serum K⁺ by ~0.5–0.6 mM.", "clinical": "Critical life-saving DKA management principle linking L01, L06, and L08!"}},
     {"id": "L7_an_03", "topicId": "L7", "mode": "apply", "bloom": "L4", "type": "free_recall", "title": "Analysis: Why Phosphatidylserine Externalization Occurs in BOTH Apoptosis & Activated Platelets", "source": "L7/L9/L12 Cross-Topic · Bloom L4 Analysis", "highYield": true, "isSaq": false, "prompt": "In healthy cells, phosphatidylserine (PS) stays strictly on the inner membrane leaflet. Analyze how scramblase-mediated flipping of PS to the outer leaflet serves TWO completely different physiological purposes in (1) an apoptotic cell vs. (2) an activated platelet.", "rubric": [{"label": "Apoptotic cell: outer-leaflet PS acts as an 'eat-me' recognition signal for macrophage phagocytosis without triggering inflammation", "groups": [["apoptosis", "macrophage", "phagocyt", "eat-me", "eat me", "no inflammation"]]}, {"label": "Activated platelet: negatively charged outer-leaflet PS binds Ca²⁺ bridges that anchor Gla-domains of clotting factors (II, VII, IX, X) to assemble tenase/prothrombinase complexes", "groups": [["platelet", "ca2+", "gla", "clotting", "coagulation", "thrombin", "prothrombinase"]]}], "misconceptions": [], "model": {"core": "Externalized negatively charged PS serves two high-yield roles: on apoptotic cells it signals quiet macrophage clearance ('eat-me'), while on activated platelets it provides the negatively charged phospholipid docking platform that anchors Ca²⁺-bound Vitamin K-dependent clotting factors (II, VII, IX, X).", "mechanism": "Unifies L07 membrane asymmetry, L09 apoptosis, L11 Vitamin K Gla-residues, and L12 coagulation!", "clinical": "Scott syndrome (defective platelet scramblase TMEM16F) causes severe bleeding despite normal platelet count and normal clotting factor levels!"}},
     {"id": "L8_an_03", "topicId": "L8", "mode": "apply", "bloom": "L4", "type": "free_recall", "title": "Analysis: Why Tetanus Toxin Causes Spastic Paralysis While Botulinum Toxin Causes Flaccid Paralysis", "source": "L8/L10 Exocytosis · Bloom L4 Analysis", "highYield": true, "isSaq": false, "prompt": "Both botulinum toxin and tetanus toxin cleave SNARE proteins (synaptobrevin) to block regulated synaptic vesicle exocytosis. Analyze how the SAME molecular mechanism produces opposite clinical syndromes (flaccid vs. spastic paralysis).", "rubric": [{"label": "Botulinum toxin acts peripherally at the neuromuscular junction → blocks excitatory ACETYLCHOLINE release → muscles cannot contract (FLACCID paralysis)", "groups": [["botulinum", "nmj", "acetylcholine", "ach", "flaccid"]]}, {"label": "Tetanus toxin travels RETROGRADELY along axonal microtubules (via DYNEIN) to spinal cord inhibitory interneurons (Renshaw cells) → blocks inhibitory GABA/glycine release → unopposed motor firing (SPASTIC paralysis)", "groups": [["tetanus", "retrograde", "dynein", "gaba", "glycine", "inhibitory", "spastic"]]}], "misconceptions": [], "model": {"core": "Both toxins cleave SNAREs to block Ca²⁺-regulated exocytosis, but at different synapses: botulinum blocks excitatory ACh release at the NMJ (flaccid paralysis), whereas tetanus uses retrograde dynein microtubule transport to reach spinal inhibitory interneurons, blocking GABA/glycine release (spastic paralysis/lockjaw).", "mechanism": "Integrates L08 dynein retrograde transport + SNARE exocytosis with L10 ionotropic Cl⁻ hyperpolarization (GABA/glycine)!", "clinical": "One of the most elegant mechanistic contrasts in preclinical medicine."}},
-    {"id": "L10_an_06", "topicId": "L10", "mode": "apply", "bloom": "L4", "type": "free_recall", "title": "Analysis: Why Epinephrine Dilates Skeletal Muscle Arterioles (β2) Yet Constricts Skin/Gut Arterioles (α1)", "source": "L10 GPCR Signaling · Bloom L4 Analysis", "highYield": true, "isSaq": false, "prompt": "During a fight-or-flight surge, circulating epinephrine simultaneously constricts splanchnic/cutaneous arterioles and dilates skeletal muscle arterioles. Analyze how ONE identical hormone triggers opposite smooth-muscle responses via receptor subtype and intracellular second messengers.", "rubric": [{"label": "Skin/gut arterioles express α₁-adrenergic receptors (Gq → PLC → IP₃ → ↑ Ca²⁺ → activates MLCK → smooth muscle CONTRACTION / vasoconstriction)", "groups": [["alpha", "α1", "gq", "ip3", "ca2+", "mlck", "constrict"]]}, {"label": "Skeletal muscle arterioles express β₂-adrenergic receptors (Gs → AC → ↑ cAMP → PKA phosphorylates & INHIBITS MLCK → smooth muscle RELAXATION / vasodilation)", "groups": [["beta", "β2", "gs", "camp", "pka", "inhibit mlck", "relax", "dilat"]]}], "misconceptions": [], "model": {"core": "Cellular response is dictated by the RECEPTOR and downstream effector, not the ligand alone: α₁ (Gq → ↑ Ca²⁺ → MLCK activation) constricts gut/skin vessels, while β₂ (Gs → ↑ cAMP/PKA → MLCK inhibition) dilates skeletal muscle vessels to shunt blood to running muscles.", "mechanism": "Same β₂ Gs/cAMP/PKA relaxation mechanism dilates bronchial smooth muscle with salbutamol (albuterol) in acute asthma!", "clinical": "Demonstrates why 'non-selective β-blockers' (propranolol) can trigger bronchospasm in asthmatic patients by blocking β₂ receptors."}}
+    {"id": "L10_an_06", "topicId": "L10", "mode": "apply", "bloom": "L4", "type": "free_recall", "title": "Analysis: Why Epinephrine Dilates Skeletal Muscle Arterioles (β2) Yet Constricts Skin/Gut Arterioles (α1)", "source": "L10 GPCR Signaling · Bloom L4 Analysis", "highYield": true, "isSaq": false, "prompt": "During a fight-or-flight surge, circulating epinephrine simultaneously constricts splanchnic/cutaneous arterioles and dilates skeletal muscle arterioles. Analyze how ONE identical hormone triggers opposite smooth-muscle responses via receptor subtype and intracellular second messengers.", "rubric": [{"label": "Skin/gut arterioles express α₁-adrenergic receptors (Gq → PLC → IP₃ → ↑ Ca²⁺ → activates MLCK → smooth muscle CONTRACTION / vasoconstriction)", "groups": [["alpha", "α1", "gq", "ip3", "ca2+", "mlck", "constrict"]]}, {"label": "Skeletal muscle arterioles express β₂-adrenergic receptors (Gs → AC → ↑ cAMP → PKA phosphorylates & INHIBITS MLCK → smooth muscle RELAXATION / vasodilation)", "groups": [["beta", "β2", "gs", "camp", "pka", "inhibit mlck", "relax", "dilat"]]}], "misconceptions": [], "model": {"core": "Cellular response is dictated by the RECEPTOR and downstream effector, not the ligand alone: α₁ (Gq → ↑ Ca²⁺ → MLCK activation) constricts gut/skin vessels, while β₂ (Gs → ↑ cAMP/PKA → MLCK inhibition) dilates skeletal muscle vessels to shunt blood to running muscles.", "mechanism": "Same β₂ Gs/cAMP/PKA relaxation mechanism dilates bronchial smooth muscle with salbutamol (albuterol) in acute asthma!", "clinical": "Demonstrates why 'non-selective β-blockers' (propranolol) can trigger bronchospasm in asthmatic patients by blocking β₂ receptors."}},
+    // --- EXPANDED VARIETY BANK (L1-L12 · ALL 5 FORMATS · BLOOM L1-L4 · SAQ) ---
+    {
+          "id": "q_l1_var_buffer_seq",
+          "topicId": "L1",
+          "mode": "apply",
+          "type": "sequence",
+          "bloom": "L3",
+          "highYield": false,
+          "prereqId": "c_l1_buffer",
+          "source": "MEDF1010 L01 · Water, Acids & Physiological Buffers",
+          "prompt": "Order the physiological sequence by which the open bicarbonate buffer system compensates for an acute lactic acid load during intense sprinting, AND explain why an open system outperforms a closed buffer at pH 7.4.",
+          "steps": [
+                "Excess H+ from lactic acid combines with plasma HCO3- to form carbonic acid (H2CO3).",
+                "Carbonic anhydrase rapidly dehydrates H2CO3 into dissolved CO2 and H2O.",
+                "Central and peripheral chemoreceptors detect elevated H+/CO2 and stimulate hyperventilation.",
+                "Lungs exhale excess CO2, pulling the equilibrium toward H2O + CO2 and preventing severe pH collapse."
+          ],
+          "whyPlaceholder": "Explain why the bicarbonate pKa (~6.1) still buffers blood effectively at pH 7.4...",
+          "conceptUnits": [
+                {
+                      "id": "pka",
+                      "label": "Notes bicarbonate pKa (~6.1) is >1 unit below blood pH 7.4",
+                      "groups": [
+                            [
+                                  "6.1",
+                                  "pka",
+                                  "far from 7.4",
+                                  "below 7.4"
+                            ]
+                      ]
+                },
+                {
+                      "id": "open",
+                      "label": "Explains open system: lungs blow off CO2 and kidneys regulate HCO3-",
+                      "groups": [
+                            [
+                                  "open",
+                                  "lungs",
+                                  "ventilation",
+                                  "exhale",
+                                  "co2"
+                            ],
+                            [
+                                  "kidney",
+                                  "renal",
+                                  "hco3",
+                                  "bicarbonate",
+                                  "equilibrium"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [
+                {
+                      "regex": /pka\s*(is|of|=|~)?\s*7\.4/i,
+                      "warning": "Incorrect pKa for bicarbonate",
+                      "whyWrong": "The effective pKa of the CO2/HCO3- buffer is 6.1, not 7.4; it works at pH 7.4 because CO2 is continuously ventilated as an open system."
+                }
+          ],
+          "model": {
+                "core": "1. H+ + HCO3- → H2CO3. 2. Carbonic anhydrase converts H2CO3 → CO2 + H2O. 3. Chemoreceptors trigger increased ventilation. 4. Lungs blow off CO2, shifting equilibrium right.",
+                "mechanism": "Although pKa (6.1) is far from pH 7.4, maintaining a ~20:1 [HCO3-]:[CO2] ratio via lung CO2 elimination and renal HCO3- reabsorption makes it the dominant extracellular buffer.",
+                "clinical": "Kussmaul breathing in diabetic ketoacidosis is this exact respiratory compensation mechanism."
+          }
+    },
+    {
+          "id": "q_l1_var_bonds_cmp",
+          "topicId": "L1",
+          "mode": "drill",
+          "type": "compare",
+          "bloom": "L2",
+          "highYield": false,
+          "source": "MEDF1010 L01 · Non-Covalent Interactions in Biomolecules",
+          "prompt": "Compare Hydrogen Bonds vs. Hydrophobic Interactions in aqueous biological environments.",
+          "pairA": "Hydrogen Bonds",
+          "pairB": "Hydrophobic Interactions",
+          "fields": [
+                {
+                      "key": "driving",
+                      "label": "Physical / Thermodynamic Driving Force",
+                      "placeholderA": "Electrostatic attraction between...",
+                      "placeholderB": "Entropy of surrounding water..."
+                },
+                {
+                      "key": "direction",
+                      "label": "Directionality & Specificity",
+                      "placeholderA": "Linear / directional?",
+                      "placeholderB": "Directional or non-directional?"
+                },
+                {
+                      "key": "bio_role",
+                      "label": "Key Biomolecular Role",
+                      "placeholderA": "Examples in DNA / proteins",
+                      "placeholderB": "Examples in membranes / protein cores"
+                }
+          ],
+          "conceptUnits": [
+                {
+                      "id": "hbond_electro",
+                      "label": "H-bonds are directional electrostatic attractions between H (bound to N/O/F) and an electronegative acceptor",
+                      "groups": [
+                            [
+                                  "directional",
+                                  "linear",
+                                  "electrostatic",
+                                  "partial charge"
+                            ],
+                            [
+                                  "oxygen",
+                                  "nitrogen",
+                                  "electronegative",
+                                  "donor",
+                                  "acceptor"
+                            ]
+                      ]
+                },
+                {
+                      "id": "hydro_entropy",
+                      "label": "Hydrophobic effect is entropy-driven: clustering nonpolar groups releases ordered clathrate water cages",
+                      "groups": [
+                            [
+                                  "entropy",
+                                  "disorder",
+                                  "water",
+                                  "clathrate",
+                                  "cage"
+                            ],
+                            [
+                                  "nonpolar",
+                                  "hydrophobic",
+                                  "cluster",
+                                  "bury",
+                                  "core"
+                            ]
+                      ]
+                },
+                {
+                      "id": "roles",
+                      "label": "Links H-bonds to α-helix/β-sheet/DNA base pairing and hydrophobic effect to lipid bilayers & protein folding cores",
+                      "groups": [
+                            [
+                                  "helix",
+                                  "sheet",
+                                  "base pair",
+                                  "dna"
+                            ],
+                            [
+                                  "bilayer",
+                                  "membrane",
+                                  "protein core",
+                                  "folding"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Hydrogen bonds are directional electrostatic attractions (strongest when donor–H–acceptor are collinear) stabilizing α-helices, β-sheets, and DNA base pairs. Hydrophobic interactions are non-directional, entropy-driven clustering of nonpolar molecules that minimizes ordered water shells, driving lipid bilayer assembly and globular protein core folding.",
+                "mechanism": "Minimizing nonpolar surface area exposed to water increases solvent entropy (ΔS_water > 0), making ΔG = ΔH − TΔS favorable.",
+                "clinical": "Mutations substituting a polar residue into a protein's hydrophobic core (or nonpolar valine onto hemoglobin's surface in HbS) disrupt folding or trigger pathological aggregation."
+          }
+    },
+    {
+          "id": "q_l1_var_pka_fb",
+          "topicId": "L1",
+          "mode": "drill",
+          "type": "fill_blank",
+          "bloom": "L1",
+          "highYield": false,
+          "source": "MEDF1010 L01 · Henderson–Hasselbalch & Ionization",
+          "prompt": "Targeted Blank: Complete the fundamental Henderson–Hasselbalch relationships governing weak acid ionization and drug absorption.",
+          "blanks": [
+                {
+                      "id": "b1",
+                      "before": "According to the Henderson–Hasselbalch equation, when [A-] equals [HA], the solution pH equals the",
+                      "after": "of the weak acid.",
+                      "answers": [
+                            "pka",
+                            "pk_a"
+                      ]
+                },
+                {
+                      "id": "b2",
+                      "before": "A weak acid buffer has its maximum buffering capacity within plus or minus",
+                      "after": "pH unit(s) of its pKa.",
+                      "answers": [
+                            "1",
+                            "one",
+                            "1.0"
+                      ]
+                },
+                {
+                      "id": "b3",
+                      "before": "In the acidic stomach (pH ~2), aspirin (a weak acid, pKa ~3.5) exists predominantly in its",
+                      "after": "(protonated/unprotonated) uncharged form, favoring membrane diffusion.",
+                      "answers": [
+                            "protonated",
+                            "neutral",
+                            "ha",
+                            "non-ionized",
+                            "unionized"
+                      ]
+                }
+          ],
+          "conceptUnits": [],
+          "misconceptions": [],
+          "model": {
+                "core": "When [A-] = [HA], log(1) = 0 so pH = pKa. Buffering capacity peaks within pKa ± 1. At pH < pKa (stomach pH 2 vs aspirin pKa 3.5), weak acids are predominantly protonated (HA, uncharged) and cross lipid membranes readily.",
+                "mechanism": "pH = pKa + log([A-]/[HA]). Each 1-unit drop below pKa shifts the ratio 10-fold toward the protonated HA species.",
+                "clinical": "Urinary alkalinization with NaHCO3 treats aspirin overdose by trapping deprotonated (charged) salicylate in renal tubular fluid."
+          }
+    },
+    {
+          "id": "q_l2_var_fold_seq",
+          "topicId": "L2",
+          "mode": "drill",
+          "type": "sequence",
+          "bloom": "L2",
+          "highYield": false,
+          "source": "MEDF1010 L02 · Protein Structural Hierarchy",
+          "prompt": "Order the hierarchy of protein structure from covalent linear sequence to multi-subunit assembly, AND explain which bonds stabilize secondary vs. tertiary structure.",
+          "steps": [
+                "Primary structure: linear amino acid sequence linked by rigid, planar covalent peptide bonds.",
+                "Secondary structure: local α-helices and β-pleated sheets stabilized by backbone C=O···H-N hydrogen bonds.",
+                "Tertiary structure: overall 3D fold of a single polypeptide stabilized by R-group hydrophobic packing, ionic, H-bond, and disulfide interactions.",
+                "Quaternary structure: non-covalent (and occasional inter-chain disulfide) assembly of multiple polypeptide subunits (e.g., α2β2 hemoglobin)."
+          ],
+          "whyPlaceholder": "Distinguish what stabilizes secondary structure vs. tertiary structure...",
+          "conceptUnits": [
+                {
+                      "id": "sec_backbone",
+                      "label": "Secondary structure is stabilized by polypeptide BACKBONE hydrogen bonds (independent of R-groups)",
+                      "groups": [
+                            [
+                                  "backbone",
+                                  "main chain",
+                                  "carbonyl",
+                                  "amide"
+                            ],
+                            [
+                                  "hydrogen bond",
+                                  "h-bond",
+                                  "h bond"
+                            ]
+                      ]
+                },
+                {
+                      "id": "tert_rgroup",
+                      "label": "Tertiary structure is stabilized by R-GROUP (side-chain) interactions including hydrophobic core & disulfide bridges",
+                      "groups": [
+                            [
+                                  "side chain",
+                                  "r-group",
+                                  "r group"
+                            ],
+                            [
+                                  "hydrophobic",
+                                  "disulfide",
+                                  "ionic",
+                                  "salt bridge"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Primary (peptide bonds) → Secondary (backbone H-bonds: α-helix/β-sheet) → Tertiary (R-group hydrophobic, ionic, H-bond, disulfide) → Quaternary (multi-subunit complex).",
+                "mechanism": "The partial double-bond character of the peptide bond restricts rotation around C–N, while φ and ψ angles allow folding into regular secondary motifs.",
+                "clinical": "Prion diseases (CJD) and Alzheimer's amyloid plaques involve misfolding from soluble α-helical conformations into insoluble β-sheet-rich fibrils."
+          }
+    },
+    {
+          "id": "q_l2_var_fibglob_cmp",
+          "topicId": "L2",
+          "mode": "drill",
+          "type": "compare",
+          "bloom": "L2",
+          "highYield": false,
+          "source": "MEDF1010 L02 · Fibrous vs. Globular Proteins",
+          "prompt": "Compare Fibrous Proteins (e.g., Collagen) vs. Globular Proteins (e.g., Hemoglobin/Myoglobin).",
+          "pairA": "Fibrous Proteins (e.g., Collagen)",
+          "pairB": "Globular Proteins (e.g., Hemoglobin)",
+          "fields": [
+                {
+                      "key": "shape",
+                      "label": "3D Shape & Water Solubility",
+                      "placeholderA": "Elongated/rod-like; soluble or insoluble?",
+                      "placeholderB": "Compact/spherical; soluble or insoluble?"
+                },
+                {
+                      "key": "seq",
+                      "label": "Sequence Pattern & Secondary Motif",
+                      "placeholderA": "Repetitive Gly-X-Y triple helix...",
+                      "placeholderB": "Diverse sequence; mixed α-helices/β-sheets..."
+                },
+                {
+                      "key": "function",
+                      "label": "Primary Biological Role",
+                      "placeholderA": "Structural/mechanical support",
+                      "placeholderB": "Catalysis, transport, signaling"
+                }
+          ],
+          "conceptUnits": [
+                {
+                      "id": "solubility",
+                      "label": "Fibrous are elongated and water-insoluble; globular are compact with hydrophilic surfaces and water-soluble",
+                      "groups": [
+                            [
+                                  "insoluble",
+                                  "elongated",
+                                  "rod",
+                                  "fiber"
+                            ],
+                            [
+                                  "soluble",
+                                  "compact",
+                                  "spherical",
+                                  "hydrophilic surface"
+                            ]
+                      ]
+                },
+                {
+                      "id": "collagen_gly",
+                      "label": "Collagen uses repetitive Gly-X-Y (Pro/Hyp) triple helix requiring glycine every 3rd residue",
+                      "groups": [
+                            [
+                                  "gly",
+                                  "glycine",
+                                  "triple helix",
+                                  "proline",
+                                  "hydroxyproline"
+                            ]
+                      ]
+                },
+                {
+                      "id": "func",
+                      "label": "Fibrous = structural tensile strength; globular = dynamic functions (enzymes, O2 transport, antibodies)",
+                      "groups": [
+                            [
+                                  "structural",
+                                  "tensile",
+                                  "support"
+                            ],
+                            [
+                                  "enzyme",
+                                  "transport",
+                                  "oxygen",
+                                  "dynamic",
+                                  "catalysis"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Fibrous proteins (collagen, keratin) have repetitive sequences (e.g., Gly-X-Y triple helix), elongated water-insoluble shapes, and structural/mechanical roles. Globular proteins (hemoglobin, enzymes) have diverse sequences folding into compact, water-soluble spheres (hydrophobic core, hydrophilic exterior) for catalysis, transport, and signaling.",
+                "mechanism": "Glycine's tiny H side chain fits inside the crowded center of the collagen triple helix; vitamin C-dependent prolyl hydroxylation stabilizes interchain H-bonds.",
+                "clinical": "Glycine substitution mutations in COL1A1/COL1A2 cause Osteogenesis Imperfecta (brittle bone disease), while vitamin C deficiency impairs collagen hydroxylation (scurvy)."
+          }
+    },
+    {
+          "id": "q_l2_var_aa_fb",
+          "topicId": "L2",
+          "mode": "drill",
+          "type": "fill_blank",
+          "bloom": "L1",
+          "highYield": false,
+          "source": "MEDF1010 L02 · Special Amino Acid Side Chains",
+          "prompt": "Targeted Blank: Identify the specific amino acids responsible for disulfide bonds, α-helix disruption, and physiological buffering.",
+          "blanks": [
+                {
+                      "id": "b1",
+                      "before": "Covalent disulfide (-S-S-) crosslinks form by oxidation of two",
+                      "after": "side chains.",
+                      "answers": [
+                            "cysteine",
+                            "cys",
+                            "cysteines"
+                      ]
+                },
+                {
+                      "id": "b2",
+                      "before": "The cyclic imino acid",
+                      "after": "introduces a rigid kink that acts as an α-helix breaker.",
+                      "answers": [
+                            "proline",
+                            "pro"
+                      ]
+                },
+                {
+                      "id": "b3",
+                      "before": "With an imidazole side chain pKa near 6.0, ",
+                      "after": "is the primary amino acid residue capable of buffering at physiological pH.",
+                      "answers": [
+                            "histidine",
+                            "his"
+                      ]
+                }
+          ],
+          "conceptUnits": [],
+          "misconceptions": [],
+          "model": {
+                "core": "Cysteine forms covalent disulfide bridges (cystine); Proline's rigid ring lacks an amide H and kinks α-helices; Histidine's imidazole ring (pKa ~6.0) readily accepts/donates protons near pH 7.4.",
+                "mechanism": "Histidine residues in hemoglobin contribute substantially to intracellular blood buffering and the Bohr effect.",
+                "clinical": "Disulfide bonds stabilize secreted proteins such as insulin and immunoglobulins in the oxidizing extracellular environment."
+          }
+    },
+    {
+          "id": "q_l3_var_cat_seq",
+          "topicId": "L3",
+          "mode": "drill",
+          "type": "sequence",
+          "bloom": "L2",
+          "highYield": false,
+          "source": "MEDF1010 L03 · Enzyme Catalysis & Transition State Theory",
+          "prompt": "Order the mechanistic stages of Michaelis–Menten enzyme catalysis, AND explain whether enzymes alter the overall free-energy change (ΔG) of a reaction.",
+          "steps": [
+                "Substrate binds non-covalently to the enzyme active site via induced fit to form the ES complex.",
+                "Active-site residues stabilize the high-energy transition state (ES‡), lowering activation energy (ΔG‡).",
+                "Chemical bond rearrangement converts bound substrate into bound product (EP complex).",
+                "Product dissociates from the active site, regenerating free enzyme unchanged for the next turnover."
+          ],
+          "whyPlaceholder": "Explain the effect of enzymes on ΔG‡ (kinetics) vs. ΔG / Keq (thermodynamics)...",
+          "conceptUnits": [
+                {
+                      "id": "ea",
+                      "label": "Enzymes accelerate rate by lowering activation energy (ΔG‡ / transition state stabilization)",
+                      "groups": [
+                            [
+                                  "activation energy",
+                                  "transition state",
+                                  "lower",
+                                  "barrier"
+                            ]
+                      ]
+                },
+                {
+                      "id": "dg",
+                      "label": "Enzymes do NOT change overall ΔG or equilibrium constant (Keq)",
+                      "groups": [
+                            [
+                                  "not change",
+                                  "unchanged",
+                                  "does not alter",
+                                  "no effect"
+                            ],
+                            [
+                                  "equilibrium",
+                                  "dg",
+                                  "free energy",
+                                  "keq",
+                                  "thermodynamic"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [
+                {
+                      "regex": /enzymes?\s+(make|shift|change|alter).*(equilibrium|dg|thermodynam)/i,
+                      "warning": "Thermodynamics misconception",
+                      "whyWrong": "Enzymes speed up the rate of reaching equilibrium by lowering activation energy (ΔG‡), but they NEVER change overall ΔG or the equilibrium constant Keq."
+                }
+          ],
+          "model": {
+                "core": "1. E + S ⇌ ES (induced fit). 2. Transition-state stabilization lowers ΔG‡. 3. ES → EP conversion. 4. EP → E + P release.",
+                "mechanism": "Enzymes bind the transition state even more tightly than the ground-state substrate, lowering the kinetic energy barrier without altering reactant/product free energies (ΔG unchanged).",
+                "clinical": "Many potent drugs (e.g., oseltamivir/Tamiflu, HIV protease inhibitors) are transition-state analogs that bind active sites orders of magnitude tighter than natural substrates."
+          }
+    },
+    {
+          "id": "q_l3_var_inhib_cmp",
+          "topicId": "L3",
+          "mode": "apply",
+          "type": "compare",
+          "bloom": "L4",
+          "highYield": false,
+          "source": "MEDF1010 L03 · Reversible Enzyme Inhibition Kinetics",
+          "prompt": "ANALYSIS DRILL: Compare Competitive vs. Uncompetitive Inhibitors on binding site, Km, Vmax, and Lineweaver–Burk plot geometry.",
+          "pairA": "Competitive Inhibitor",
+          "pairB": "Uncompetitive Inhibitor",
+          "fields": [
+                {
+                      "key": "bind",
+                      "label": "Target Species Bound (E vs. ES)",
+                      "placeholderA": "Binds free E, ES, or both?",
+                      "placeholderB": "Binds free E, ES, or both?"
+                },
+                {
+                      "key": "params",
+                      "label": "Effect on Apparent Km & Vmax",
+                      "placeholderA": "Km ↑/↓/unchanged? Vmax?",
+                      "placeholderB": "Km ↑/↓/unchanged? Vmax?"
+                },
+                {
+                      "key": "lb",
+                      "label": "Lineweaver–Burk (1/v vs 1/[S]) Signature",
+                      "placeholderA": "Where do lines intersect?",
+                      "placeholderB": "Parallel or intersecting?"
+                }
+          ],
+          "conceptUnits": [
+                {
+                      "id": "comp_kinetics",
+                      "label": "Competitive binds free E at active site → apparent Km increases, Vmax unchanged (overcome by high [S]); intersects on y-axis",
+                      "groups": [
+                            [
+                                  "active site",
+                                  "free enzyme",
+                                  "free e"
+                            ],
+                            [
+                                  "km increase",
+                                  "higher km",
+                                  "vmax unchanged",
+                                  "same vmax",
+                                  "y-axis",
+                                  "y axis"
+                            ]
+                      ]
+                },
+                {
+                      "id": "uncomp_kinetics",
+                      "label": "Uncompetitive binds ONLY ES complex → BOTH apparent Km and Vmax decrease proportionally; parallel lines on Lineweaver–Burk",
+                      "groups": [
+                            [
+                                  "es complex",
+                                  "only es"
+                            ],
+                            [
+                                  "both decrease",
+                                  "km decrease",
+                                  "vmax decrease",
+                                  "parallel"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Competitive inhibitors bind free E at the active site: apparent Km increases, Vmax is unchanged (surmountable by excess [S]), and Lineweaver–Burk lines intersect on the y-axis (1/Vmax). Uncompetitive inhibitors bind ONLY the ES complex: BOTH apparent Km and Vmax decrease by the same factor (1 + [I]/Ki'), yielding parallel lines on a Lineweaver–Burk plot.",
+                "mechanism": "By sequestering ES into ESI, uncompetitive inhibitors pull E + S → ES forward (increasing apparent affinity → lower Km) while reducing catalytically active enzyme (lower Vmax).",
+                "clinical": "Ethanol treats methanol poisoning via competitive inhibition of alcohol dehydrogenase; lithium acts as an uncompetitive inhibitor of inositol monophosphatase."
+          }
+    },
+    {
+          "id": "q_l3_var_mm_fb",
+          "topicId": "L3",
+          "mode": "drill",
+          "type": "fill_blank",
+          "bloom": "L1",
+          "highYield": false,
+          "source": "MEDF1010 L03 · Michaelis–Menten & Allosteric Kinetics",
+          "prompt": "Targeted Blank: Recall the definitions of Km, kcat/Km, and allosteric kinetic curves.",
+          "blanks": [
+                {
+                      "id": "b1",
+                      "before": "The Michaelis constant (Km) is defined as the substrate concentration at which reaction velocity equals",
+                      "after": "of Vmax.",
+                      "answers": [
+                            "half",
+                            "50%",
+                            "1/2",
+                            "0.5"
+                      ]
+                },
+                {
+                      "id": "b2",
+                      "before": "A lower Km value indicates a",
+                      "after": "(higher/lower) apparent affinity of the enzyme for its substrate.",
+                      "answers": [
+                            "higher",
+                            "greater",
+                            "stronger"
+                      ]
+                },
+                {
+                      "id": "b3",
+                      "before": "Allosteric enzymes displaying cooperative substrate binding produce a",
+                      "after": "(hyperbolic/sigmoidal) velocity vs. [S] curve.",
+                      "answers": [
+                            "sigmoidal",
+                            "s-shaped",
+                            "s shaped",
+                            "sigmoid"
+                      ]
+                }
+          ],
+          "conceptUnits": [],
+          "misconceptions": [],
+          "model": {
+                "core": "Km is the [S] giving 1/2 Vmax; lower Km = higher substrate affinity (e.g., hexokinase vs glucokinase); cooperative allosteric enzymes show sigmoidal (S-shaped) kinetics rather than Michaelis–Menten hyperbolas.",
+                "mechanism": "Positive cooperativity shifts subunits from the low-affinity T (tense) state to the high-affinity R (relaxed) state as substrate binds.",
+                "clinical": "Liver glucokinase has a high Km (~10 mM) so it phosphorylates glucose mainly after meals, whereas brain hexokinase has a low Km (<0.1 mM) to ensure constant neuronal glucose capture even during fasting."
+          }
+    },
+    {
+          "id": "q_l4_var_glyc_seq",
+          "topicId": "L4",
+          "mode": "drill",
+          "type": "sequence",
+          "bloom": "L2",
+          "highYield": false,
+          "source": "MEDF1010 L04 · Carbohydrate Digestion & Absorption",
+          "prompt": "Sequence the enzymatic digestion and intestinal absorption of dietary starch into portal blood, AND explain why humans cannot digest cellulose.",
+          "steps": [
+                "Salivary and pancreatic α-amylase cleave internal α(1→4) glycosidic bonds in starch into maltose, maltotriose, and α-limit dextrins.",
+                "Intestinal brush-border disaccharidases (maltase, isomaltase/α-dextrinase) hydrolyze oligosaccharides and α(1→6) branch points into free D-glucose.",
+                "SGLT1 on the apical enterocyte membrane co-transports glucose with Na+ via secondary active transport.",
+                "GLUT2 on the basolateral membrane exports glucose by facilitated diffusion into the hepatic portal circulation."
+          ],
+          "whyPlaceholder": "Explain structurally why humans cannot digest cellulose...",
+          "conceptUnits": [
+                {
+                      "id": "beta14",
+                      "label": "Cellulose has β(1→4) glycosidic linkages",
+                      "groups": [
+                            [
+                                  "beta 1-4",
+                                  "beta(1->4)",
+                                  "β(1→4)",
+                                  "beta-1,4",
+                                  "beta 1,4",
+                                  "β1,4",
+                                  "beta"
+                            ]
+                      ]
+                },
+                {
+                      "id": "no_enz",
+                      "label": "Humans lack cellulase / β(1→4)-glucosidase enzymes to hydrolyze β-linkages",
+                      "groups": [
+                            [
+                                  "lack",
+                                  "no enzyme",
+                                  "cellulase",
+                                  "cannot cleave",
+                                  "cannot hydrolyze",
+                                  "alpha-amylase"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "1. α-Amylase cleaves α(1→4) bonds → maltose/dextrins. 2. Brush-border enzymes cleave remaining α(1→4) & α(1→6) → glucose. 3. Apical SGLT1 (Na+-coupled) absorbs glucose. 4. Basolateral GLUT2 delivers glucose to portal blood.",
+                "mechanism": "Human amylases are stereospecific for α(1→4) bonds; cellulose consists of linear β(1→4)-linked D-glucose chains that humans lack cellulase to cleave, so it acts as insoluble dietary fiber.",
+                "clinical": "Oral rehydration therapy (ORS) exploits SGLT1 Na+/glucose co-transport to drive osmotic water reabsorption even during cholera toxin-induced secretory diarrhea."
+          }
+    },
+    {
+          "id": "q_l4_var_poly_cmp",
+          "topicId": "L4",
+          "mode": "drill",
+          "type": "compare",
+          "bloom": "L2",
+          "highYield": false,
+          "source": "MEDF1010 L04 · Polysaccharide Structure & Function",
+          "prompt": "Compare Glycogen vs. Cellulose in linkage chemistry, branching, and biological role.",
+          "pairA": "Glycogen",
+          "pairB": "Cellulose",
+          "fields": [
+                {
+                      "key": "bonds",
+                      "label": "Glycosidic Linkage(s)",
+                      "placeholderA": "Main chain & branch bonds",
+                      "placeholderB": "Main chain bonds"
+                },
+                {
+                      "key": "branch",
+                      "label": "Branching & 3D Packing",
+                      "placeholderA": "Highly branched compact granules...",
+                      "placeholderB": "Unbranched flat ribbons with H-bonds..."
+                },
+                {
+                      "key": "role",
+                      "label": "Physiological / Dietary Significance",
+                      "placeholderA": "Rapid glucose mobilization...",
+                      "placeholderB": "Insoluble fiber / structural wall..."
+                }
+          ],
+          "conceptUnits": [
+                {
+                      "id": "glyc_struct",
+                      "label": "Glycogen has α(1→4) chains with frequent α(1→6) branches (~every 8–12 residues) creating many non-reducing ends for rapid mobilization",
+                      "groups": [
+                            [
+                                  "alpha",
+                                  "1-4",
+                                  "1,4",
+                                  "1→4"
+                            ],
+                            [
+                                  "1-6",
+                                  "1,6",
+                                  "1→6",
+                                  "branch",
+                                  "non-reducing"
+                            ]
+                      ]
+                },
+                {
+                      "id": "cell_struct",
+                      "label": "Cellulose has unbranched β(1→4) chains packed via interchain H-bonds into rigid insoluble fibers",
+                      "groups": [
+                            [
+                                  "beta",
+                                  "unbranched",
+                                  "linear"
+                            ],
+                            [
+                                  "fiber",
+                                  "hydrogen bond",
+                                  "rigid",
+                                  "insoluble",
+                                  "structural"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Glycogen is a highly branched animal storage polymer of α(1→4) chains with α(1→6) branches every 8–12 residues, creating abundant non-reducing ends for rapid glycogen phosphorylase mobilization. Cellulose is an unbranched plant structural polymer of β(1→4)-linked glucose forming flat, H-bonded microfibrils indigestible by human enzymes.",
+                "mechanism": "Storing glucose as high-MW glycogen rather than free monomers prevents massive intracellular osmotic swelling.",
+                "clinical": "Defects in glycogen branching/debranching or breakdown enzymes cause Glycogen Storage Diseases (e.g., von Gierke disease: glucose-6-phosphatase deficiency → severe fasting hypoglycemia and hepatomegaly)."
+          }
+    },
+    {
+          "id": "q_l4_var_sugars_fb",
+          "topicId": "L4",
+          "mode": "drill",
+          "type": "fill_blank",
+          "bloom": "L1",
+          "highYield": false,
+          "source": "MEDF1010 L04 · Disaccharides & Glycoproteins",
+          "prompt": "Targeted Blank: Complete key clinical facts on disaccharides, reducing sugars, and HbA1c.",
+          "blanks": [
+                {
+                      "id": "b1",
+                      "before": "Lactose is composed of",
+                      "after": "linked β(1→4) to D-glucose.",
+                      "answers": [
+                            "galactose",
+                            "d-galactose",
+                            "β-d-galactose"
+                      ]
+                },
+                {
+                      "id": "b2",
+                      "before": "Unlike maltose and lactose,",
+                      "after": "is a non-reducing disaccharide because both anomeric carbons participate in its α1↔β2 glycosidic bond.",
+                      "answers": [
+                            "sucrose"
+                      ]
+                },
+                {
+                      "id": "b3",
+                      "before": "Clinical long-term glycemic control (2–3 months) is assessed by measuring",
+                      "after": ", formed by non-enzymatic glycation of hemoglobin.",
+                      "answers": [
+                            "hba1c",
+                            "hb a1c",
+                            "glycated hemoglobin",
+                            "a1c"
+                      ]
+                }
+          ],
+          "conceptUnits": [],
+          "misconceptions": [],
+          "model": {
+                "core": "Lactose = Galactose β(1→4) Glucose. Sucrose (Glucose α1↔β2 Fructose) has no free anomeric carbon, making it non-reducing. HbA1c reflects average blood glucose over the ~120-day RBC lifespan via non-enzymatic glycation.",
+                "mechanism": "Free anomeric hemiacetal carbons open to reveal an aldehyde capable of reducing Cu2+ (Benedict's test) or reacting with protein amino groups (glycation).",
+                "clinical": "Adult-onset lactase deficiency leaves undigested lactose in the colonic lumen, causing osmotic diarrhea and bacterial fermentation (bloating, H2 gas)."
+          }
+    },
+    {
+          "id": "q_l5_var_oxphos_seq",
+          "topicId": "L5",
+          "mode": "apply",
+          "type": "sequence",
+          "bloom": "L3",
+          "highYield": false,
+          "prereqId": "c_l5_metab",
+          "source": "MEDF1010 L05 · Electron Transport Chain & Chemiosmosis",
+          "prompt": "Reconstruct oxidative phosphorylation from NADH oxidation to ATP release, AND predict the immediate metabolic consequence of a protonophore uncoupler (e.g., DNP or UCP1 thermogenin).",
+          "steps": [
+                "NADH donates high-energy electrons to Complex I (and FADH2 to Complex II), passing electrons through CoQ → Complex III → Cyt c → Complex IV.",
+                "Complex IV reduces terminal electron acceptor O2 to H2O.",
+                "Complexes I, III, and IV pump H+ from the mitochondrial matrix into the intermembrane space, generating the proton-motive force.",
+                "Protons flow back down their electrochemical gradient through ATP synthase (Complex V), driving conformational ATP synthesis from ADP + Pi."
+          ],
+          "whyPlaceholder": "Explain what happens to O2 consumption, ATP synthesis, and heat when an uncoupler dissipates the H+ gradient...",
+          "conceptUnits": [
+                {
+                      "id": "atp_drop",
+                      "label": "Uncouplers collapse the H+ gradient → ATP synthesis drops",
+                      "groups": [
+                            [
+                                  "gradient",
+                                  "proton",
+                                  "leak",
+                                  "dissipate"
+                            ],
+                            [
+                                  "atp drop",
+                                  "less atp",
+                                  "decrease atp",
+                                  "no atp",
+                                  "halted"
+                            ]
+                      ]
+                },
+                {
+                      "id": "heat_o2",
+                      "label": "ETC runs faster (O2 consumption increases) and energy is released as HEAT",
+                      "groups": [
+                            [
+                                  "heat",
+                                  "thermogenesis",
+                                  "hyperthermia"
+                            ],
+                            [
+                                  "o2",
+                                  "oxygen",
+                                  "etc",
+                                  "faster",
+                                  "increase"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [
+                {
+                      "regex": /uncoupler.*(stop|block|decrease).*(oxygen|o2)/i,
+                      "warning": "Confusing uncouplers with ETC inhibitors",
+                      "whyWrong": "ETC inhibitors (cyanide, CO) block O2 consumption; uncouplers (DNP, UCP1) actually INCREASE O2 consumption because removing back-pressure lets electrons flow freely while releasing energy as heat."
+                }
+          ],
+          "model": {
+                "core": "1. NADH/FADH2 feed electrons through Complexes I/II → CoQ → III → Cyt c → IV. 2. Complex IV reduces O2 → H2O. 3. Complexes I, III, IV pump H+ to intermembrane space. 4. H+ returns via ATP synthase to make ATP.",
+                "mechanism": "Uncouplers (DNP, brown-fat UCP1) allow H+ to bypass ATP synthase, collapsing proton-motive force: ATP synthesis falls, ETC rate & O2 consumption rise, and free energy dissipates as heat.",
+                "clinical": "Newborns rely on UCP1 (thermogenin) in brown adipose tissue for non-shivering thermogenesis; illegal DNP weight-loss pills cause fatal hyperthermia."
+          }
+    },
+    {
+          "id": "q_l5_var_mito_spatial",
+          "topicId": "L5",
+          "mode": "drill",
+          "type": "spatial",
+          "bloom": "L1",
+          "highYield": false,
+          "diagramId": "cell",
+          "source": "MEDF1010 L05 · Compartmentalization of Cellular Bioenergetics",
+          "prompt": "Spatial Localization: Click the organelle where the TCA cycle, pyruvate dehydrogenase, β-oxidation, and oxidative phosphorylation occur, then state where glycolysis takes place.",
+          "targetIds": [
+                "mito"
+          ],
+          "whyPlaceholder": "Contrast mitochondrial pathways with where glycolysis occurs and why compartmentalization matters...",
+          "conceptUnits": [
+                {
+                      "id": "cytosol",
+                      "label": "Glycolysis occurs in the cytosol (enabling anaerobic ATP production in RBCs without mitochondria)",
+                      "groups": [
+                            [
+                                  "cytosol",
+                                  "cytoplasm"
+                            ],
+                            [
+                                  "glycolysis",
+                                  "anaerobic",
+                                  "rbc",
+                                  "red blood"
+                            ]
+                      ]
+                },
+                {
+                      "id": "matrix_imm",
+                      "label": "TCA/β-oxidation occur in mitochondrial matrix; ETC/ATP synthase sit on inner mitochondrial membrane",
+                      "groups": [
+                            [
+                                  "matrix",
+                                  "inner membrane",
+                                  "cristae"
+                            ],
+                            [
+                                  "tca",
+                                  "krebs",
+                                  "etc",
+                                  "atp synthase",
+                                  "beta-oxidation"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Target: Mitochondrion. Glycolysis occurs in the cytosol, whereas pyruvate dehydrogenase, TCA cycle, and β-oxidation occur in the mitochondrial matrix, and the ETC/ATP synthase reside on the inner mitochondrial membrane.",
+                "mechanism": "Separating cytosolic glycolysis/fatty acid synthesis from mitochondrial β-oxidation/TCA allows independent redox ratios (NADPH vs NADH) and prevents futile cycling.",
+                "clinical": "Mature erythrocytes lack mitochondria and rely 100% on cytosolic glycolysis (yielding lactate) for ATP."
+          }
+    },
+    {
+          "id": "q_l5_var_reg_fb",
+          "topicId": "L5",
+          "mode": "drill",
+          "type": "fill_blank",
+          "bloom": "L2",
+          "highYield": false,
+          "source": "MEDF1010 L05 · Rate-Limiting Steps of Glycolysis & TCA",
+          "prompt": "Targeted Blank: Identify the key committed/rate-limiting enzymes and allosteric regulators of central carbon metabolism.",
+          "blanks": [
+                {
+                      "id": "b1",
+                      "before": "The major committed, rate-limiting enzyme of glycolysis is",
+                      "after": ", which is allosterically activated by AMP and fructose-2,6-bisphosphate.",
+                      "answers": [
+                            "pfk-1",
+                            "pfk1",
+                            "phosphofructokinase-1",
+                            "phosphofructokinase 1",
+                            "pfk"
+                      ]
+                },
+                {
+                      "id": "b2",
+                      "before": "Under anaerobic conditions, lactate dehydrogenase regenerates",
+                      "after": "from NADH so glycolysis can continue.",
+                      "answers": [
+                            "nad+",
+                            "nad",
+                            "nad plus"
+                      ]
+                },
+                {
+                      "id": "b3",
+                      "before": "Each turn of the TCA cycle (per Acetyl-CoA) yields 3 NADH, 1 FADH2, 2 CO2, and 1",
+                      "after": "(or ATP) via substrate-level phosphorylation.",
+                      "answers": [
+                            "gtp",
+                            "gtp/atp",
+                            "atp"
+                      ]
+                }
+          ],
+          "conceptUnits": [],
+          "misconceptions": [],
+          "model": {
+                "core": "PFK-1 is the primary committed rate-limiting step of glycolysis (inhibited by ATP/citrate, activated by AMP/F-2,6-BP). Lactate dehydrogenase regenerates NAD+ for GAPDH under hypoxia. One TCA turn yields 3 NADH, 1 FADH2, 1 GTP, and 2 CO2.",
+                "mechanism": "Without NAD+ regeneration via fermentation, GAPDH stalls and cytosolic ATP generation halts immediately.",
+                "clinical": "Tumor cells often upregulate aerobic glycolysis (Warburg effect) to supply biosynthetic intermediates alongside ATP."
+          }
+    },
+    {
+          "id": "q_l6_var_dka_saq",
+          "topicId": "L6",
+          "mode": "apply",
+          "type": "free_recall",
+          "bloom": "L4",
+          "isSaq": true,
+          "highYield": true,
+          "prereqId": "c_l5_metab",
+          "source": "MEDF1010 L06 · Ketogenesis & Diabetic Ketoacidosis (SAQ Style)",
+          "prompt": "CLINICAL SAQ (Analysis): An untreated Type 1 diabetes patient presents with blood glucose 26 mmol/L, fruity breath, rapid deep breathing, and pH 7.18. (1) Explain why low insulin / high glucagon drives massive hepatic ketogenesis despite hyperglycemia. (2) Name the three ketone bodies and state which causes fruity breath. (3) Explain why the liver cannot oxidize the ketone bodies it produces.",
+          "placeholder": "Link insulin deficiency → lipolysis → β-oxidation → Acetyl-CoA overload / OAA depletion → ketone bodies → lack of thiophorase...",
+          "conceptUnits": [
+                {
+                      "id": "lipolysis",
+                      "label": "Insulin deficiency unleashes adipose lipolysis → massive free fatty acid delivery & hepatic β-oxidation → excess Acetyl-CoA",
+                      "groups": [
+                            [
+                                  "lipolysis",
+                                  "free fatty acid",
+                                  "ffa",
+                                  "beta-oxidation",
+                                  "β-oxidation"
+                            ],
+                            [
+                                  "acetyl-coa",
+                                  "acetyl coa",
+                                  "excess",
+                                  "overload"
+                            ]
+                      ]
+                },
+                {
+                      "id": "oaa",
+                      "label": "Oxaloacetate (OAA) is diverted to gluconeogenesis, limiting TCA cycle entry and shunting Acetyl-CoA to ketogenesis",
+                      "groups": [
+                            [
+                                  "oxaloacetate",
+                                  "oaa",
+                                  "gluconeogenesis",
+                                  "tca"
+                            ]
+                      ]
+                },
+                {
+                      "id": "three_kb",
+                      "label": "Names acetoacetate, β-hydroxybutyrate, and acetone (volatile acetone causes fruity breath)",
+                      "groups": [
+                            [
+                                  "acetoacetate"
+                            ],
+                            [
+                                  "hydroxybutyrate",
+                                  "beta-hydroxybutyrate",
+                                  "β-hydroxybutyrate"
+                            ],
+                            [
+                                  "acetone",
+                                  "fruity"
+                            ]
+                      ]
+                },
+                {
+                      "id": "thiophorase",
+                      "label": "Liver lacks succinyl-CoA:acetoacetate CoA transferase (thiophorase / SCOT), reserving ketones for brain/heart/muscle",
+                      "groups": [
+                            [
+                                  "thiophorase",
+                                  "scot",
+                                  "coa transferase",
+                                  "lacks",
+                                  "cannot use"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [
+                {
+                      "regex": /acetone.*(energy|atp|oxidiz)/i,
+                      "warning": "Acetone is not a fuel",
+                      "whyWrong": "Acetoacetate and β-hydroxybutyrate are oxidized by extrahepatic tissues for energy; acetone is a non-metabolizable spontaneous decarboxylation byproduct exhaled in breath."
+                }
+          ],
+          "model": {
+                "core": "(1) Absent insulin + high glucagon activates hormone-sensitive lipase in adipose tissue, flooding the liver with FFAs for β-oxidation. High NADH and diversion of OAA into gluconeogenesis stall the TCA cycle, shunting excess Acetyl-CoA into ketogenesis. (2) Acetoacetate, β-hydroxybutyrate, and acetone (volatile acetone causes fruity breath). (3) Hepatocytes lack succinyl-CoA:acetoacetate CoA transferase (thiophorase/SCOT), ensuring ketones are exported to brain, heart, and skeletal muscle.",
+                "mechanism": "Acetoacetate and β-hydroxybutyrate are moderately strong organic acids that dissociate at blood pH, consuming HCO3- and producing high-anion-gap metabolic acidosis with compensatory Kussmaul hyperventilation.",
+                "clinical": "Treatment requires IV fluids, insulin (to halt lipolysis/ketogenesis), and careful K+ monitoring."
+          },
+          "followUp": "Why does insulin administration rapidly lower serum potassium (K+) during DKA treatment?"
+    },
+    {
+          "id": "q_l6_var_chylo_spatial",
+          "topicId": "L6",
+          "mode": "drill",
+          "type": "spatial",
+          "bloom": "L2",
+          "highYield": true,
+          "diagramId": "lipoproteins",
+          "source": "MEDF1010 L06 · Exogenous vs. Endogenous Lipoprotein Transport",
+          "prompt": "Spatial Selection: Click the TWO largest, most triglyceride-rich lipoproteins responsible for transporting (a) dietary triglycerides from the intestine and (b) endogenous hepatic triglycerides from the liver, then explain how capillary lipoprotein lipase (LPL) acts on both.",
+          "targetIds": [
+                "chylomicron",
+                "vldl"
+          ],
+          "whyPlaceholder": "Explain dietary (intestine) vs. endogenous (liver) TG transport and the role of LPL & ApoC-II...",
+          "conceptUnits": [
+                {
+                      "id": "origin",
+                      "label": "Chylomicrons carry dietary TG from intestine (via lymph); VLDL carries endogenous TG from liver",
+                      "groups": [
+                            [
+                                  "chylomicron",
+                                  "intestine",
+                                  "dietary",
+                                  "lymph"
+                            ],
+                            [
+                                  "vldl",
+                                  "liver",
+                                  "hepatic",
+                                  "endogenous"
+                            ]
+                      ]
+                },
+                {
+                      "id": "lpl",
+                      "label": "Capillary lipoprotein lipase (LPL, activated by ApoC-II) hydrolyzes core TG into FFAs for adipose/muscle uptake",
+                      "groups": [
+                            [
+                                  "lpl",
+                                  "lipoprotein lipase",
+                                  "apoc",
+                                  "apo c"
+                            ],
+                            [
+                                  "hydrolyze",
+                                  "triglyceride",
+                                  "fatty acid",
+                                  "adipose",
+                                  "muscle"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Targets: Chylomicron (largest, dietary TG from enterocytes via lacteals/lymph) and VLDL (second largest, endogenous TG synthesized by liver). Capillary endothelium-bound LPL (activated by ApoC-II) hydrolyzes their core triglycerides to free fatty acids for storage in adipose or oxidation in muscle.",
+                "mechanism": "As TG is stripped away, VLDL shrinks into IDL and then cholesterol-rich LDL.",
+                "clinical": "Congenital LPL or ApoC-II deficiency causes severe hypertriglyceridemia (>1000 mg/dL), milky lipemic plasma, eruptive xanthomas, and acute pancreatitis."
+          }
+    },
+    {
+          "id": "q_l6_var_eicos_fb",
+          "topicId": "L6",
+          "mode": "apply",
+          "type": "fill_blank",
+          "bloom": "L3",
+          "highYield": true,
+          "source": "MEDF1010 L06 · Membrane Lipids & Eicosanoid Pharmacology",
+          "prompt": "Targeted Blank: Complete the arachidonic acid cascade and NSAID pharmacology targets.",
+          "blanks": [
+                {
+                      "id": "b1",
+                      "before": "Membrane phospholipids release arachidonic acid (C20:4 ω-6) via the enzyme",
+                      "after": ", which is indirectly inhibited by corticosteroids.",
+                      "answers": [
+                            "phospholipase a2",
+                            "pla2",
+                            "phospholipase a-2"
+                      ]
+                },
+                {
+                      "id": "b2",
+                      "before": "Aspirin irreversibly acetylates",
+                      "after": "(COX-1/COX-2), blocking prostaglandin and thromboxane A2 synthesis.",
+                      "answers": [
+                            "cyclooxygenase",
+                            "cox",
+                            "cox-1",
+                            "cox-1 and cox-2"
+                      ]
+                },
+                {
+                      "id": "b3",
+                      "before": "Low-dose aspirin produces a lasting antiplatelet effect because anucleate platelets cannot synthesize new enzyme to produce prothrombotic",
+                      "after": ".",
+                      "answers": [
+                            "thromboxane a2",
+                            "txa2",
+                            "thromboxane"
+                      ]
+                }
+          ],
+          "conceptUnits": [],
+          "misconceptions": [],
+          "model": {
+                "core": "Phospholipase A2 (PLA2) releases arachidonic acid (blocked by steroids via lipocortin/annexin-1); aspirin irreversibly inhibits cyclooxygenase (COX); anucleate platelets cannot resynthesize COX-1 to make Thromboxane A2 (TXA2) for their 7–10 day lifespan.",
+                "mechanism": "Endothelial cells retain nuclei and resynthesize COX to maintain antithrombotic prostacyclin (PGI2), tilting vascular balance away from clotting.",
+                "clinical": "Low-dose aspirin (75–100 mg/day) is cornerstone secondary prevention for myocardial infarction and ischemic stroke."
+          }
+    },
+    {
+          "id": "q_l7_var_fluid_saq",
+          "topicId": "L7",
+          "mode": "apply",
+          "type": "free_recall",
+          "bloom": "L4",
+          "isSaq": true,
+          "highYield": true,
+          "source": "MEDF1010 L07 · Membrane Fluidity & Cholesterol Buffering (SAQ Style)",
+          "prompt": "MECHANISTIC SAQ (Analysis): Explain how (1) fatty acyl chain length and cis-unsaturation, and (2) cholesterol's dual temperature-dependent buffering effect regulate plasma membrane fluidity. Predict what happens to membrane fluidity if an organism shifts from 37°C to 15°C and how cells adapt.",
+          "placeholder": "Cover chain length/van der Waals, cis double-bond kinks, cholesterol at high vs. low temp, and homeoviscous adaptation...",
+          "conceptUnits": [
+                {
+                      "id": "chains",
+                      "label": "Shorter chains and cis-unsaturated double bonds (kinks) reduce tight van der Waals packing → increase fluidity",
+                      "groups": [
+                            [
+                                  "short",
+                                  "cis",
+                                  "unsaturated",
+                                  "kink",
+                                  "double bond"
+                            ],
+                            [
+                                  "packing",
+                                  "van der waals",
+                                  "fluid",
+                                  "fluidity"
+                            ]
+                      ]
+                },
+                {
+                      "id": "chol_high",
+                      "label": "At HIGH temperatures, rigid steroid ring of cholesterol restrains phospholipid movement (reduces excessive fluidity)",
+                      "groups": [
+                            [
+                                  "high temp",
+                                  "warm",
+                                  "37",
+                                  "restrain",
+                                  "restrict",
+                                  "decrease fluidity",
+                                  "rigid"
+                            ]
+                      ]
+                },
+                {
+                      "id": "chol_low",
+                      "label": "At LOW temperatures, cholesterol intercalates between acyl tails to prevent tight crystallization/solidification (increases fluidity)",
+                      "groups": [
+                            [
+                                  "low temp",
+                                  "cold",
+                                  "crystal",
+                                  "solid",
+                                  "pack",
+                                  "prevent",
+                                  "increase fluidity"
+                            ]
+                      ]
+                },
+                {
+                      "id": "adapt",
+                      "label": "Cold shift decreases fluidity → cells adapt by incorporating more unsaturated / shorter-chain fatty acids",
+                      "groups": [
+                            [
+                                  "cold",
+                                  "15",
+                                  "decrease fluidity"
+                            ],
+                            [
+                                  "desaturase",
+                                  "unsaturated",
+                                  "shorter",
+                                  "adapt"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [
+                {
+                      "regex": /cholesterol\s+always\s+(increases|decreases)\s+fluidity/i,
+                      "warning": "One-sided view of cholesterol",
+                      "whyWrong": "Cholesterol is a bidirectional fluidity BUFFER: it decreases fluidity at high temperatures and prevents solidification (increases fluidity) at low temperatures."
+                }
+          ],
+          "model": {
+                "core": "(1) Shorter acyl chains and cis double bonds introduce permanent kinks that disrupt tight van der Waals packing, increasing fluidity; long saturated tails pack tightly and decrease fluidity. (2) Cholesterol acts as a fluidity buffer: at high temperatures its rigid planar steroid ring restricts phospholipid lateral motion, whereas at low temperatures it wedges between tails to prevent tight crystalline gel packing. (3) Shifting from 37°C to 15°C reduces thermal motion (less fluid); cells adapt by upregulating fatty acid desaturases and incorporating shorter, cis-unsaturated chains.",
+                "mechanism": "Maintaining optimal liquid-crystalline fluidity is essential for membrane protein diffusion, receptor clustering, endocytosis, and ion transporter conformational changes.",
+                "clinical": "Membrane lipid rafts enriched in cholesterol and sphingolipids serve as signaling platforms for immune receptors and viral entry/budding."
+          }
+    },
+    {
+          "id": "q_l7_var_ers_cmp",
+          "topicId": "L7",
+          "mode": "drill",
+          "type": "compare",
+          "bloom": "L2",
+          "highYield": true,
+          "source": "MEDF1010 L07 · Endomembrane Organelle Specialization",
+          "prompt": "Compare Rough Endoplasmic Reticulum (RER) vs. Smooth Endoplasmic Reticulum (SER) in ultrastructure, biochemical functions, and signature cell types.",
+          "pairA": "Rough ER (RER)",
+          "pairB": "Smooth ER (SER)",
+          "fields": [
+                {
+                      "key": "morph",
+                      "label": "Ultrastructure & Ribosomes",
+                      "placeholderA": "Flattened cisternae studded with...",
+                      "placeholderB": "Interconnected tubules lacking..."
+                },
+                {
+                      "key": "func",
+                      "label": "Core Biochemical Functions",
+                      "placeholderA": "Secretory/membrane protein synthesis & N-glycosylation...",
+                      "placeholderB": "Lipid/steroid synthesis, Ca2+ storage, CYP450 detox..."
+                },
+                {
+                      "key": "cells",
+                      "label": "Prominent Cell Types",
+                      "placeholderA": "Plasma cells, pancreatic acinar cells...",
+                      "placeholderB": "Hepatocytes, Leydig/adrenal cortex, myocytes (SR)..."
+                }
+          ],
+          "conceptUnits": [
+                {
+                      "id": "rer_fn",
+                      "label": "RER has membrane-bound ribosomes for secretory/transmembrane/lysosomal protein synthesis, folding, and N-linked glycosylation",
+                      "groups": [
+                            [
+                                  "ribosome",
+                                  "cisternae"
+                            ],
+                            [
+                                  "secretory",
+                                  "membrane protein",
+                                  "lysosom",
+                                  "glycosylation",
+                                  "folding"
+                            ]
+                      ]
+                },
+                {
+                      "id": "ser_fn",
+                      "label": "SER lacks ribosomes; performs lipid/steroid synthesis, CYP450 drug detoxification, glucose-6-phosphatase, and Ca2+ storage",
+                      "groups": [
+                            [
+                                  "tubule",
+                                  "no ribosome",
+                                  "lack"
+                            ],
+                            [
+                                  "lipid",
+                                  "steroid",
+                                  "detox",
+                                  "cyp450",
+                                  "calcium",
+                                  "ca2+"
+                            ]
+                      ]
+                },
+                {
+                      "id": "cell_types",
+                      "label": "Gives matching specialized cells (plasma/pancreatic acinar for RER; hepatocytes/steroidogenic/muscle SR for SER)",
+                      "groups": [
+                            [
+                                  "plasma cell",
+                                  "pancrea",
+                                  "goblet",
+                                  "b cell"
+                            ],
+                            [
+                                  "hepatocyte",
+                                  "liver",
+                                  "adrenal",
+                                  "leydig",
+                                  "muscle",
+                                  "sarcoplasmic"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "RER consists of ribosome-studded flattened cisternae synthesizing secretory, integral membrane, and lysosomal proteins (with disulfide formation and N-linked glycosylation); abundant in plasma cells and pancreatic acinar cells. SER consists of ribosome-free tubular networks synthesizing phospholipids/steroids, detoxifying xenobiotics via CYP450, and sequestering Ca2+; abundant in hepatocytes, adrenal cortex/gonadal steroidogenic cells, and striated muscle (sarcoplasmic reticulum).",
+                "mechanism": "Signal recognition particle (SRP) halts translation of proteins bearing an N-terminal signal peptide and docks the ribosome onto the RER translocon (Sec61).",
+                "clinical": "Chronic phenobarbital or alcohol exposure induces hepatocyte SER proliferation and CYP450 enzymes, accelerating drug clearance (metabolic tolerance)."
+          }
+    },
+    {
+          "id": "q_l7_var_sec_spatial",
+          "topicId": "L7",
+          "mode": "apply",
+          "type": "spatial",
+          "bloom": "L3",
+          "highYield": true,
+          "diagramId": "cell",
+          "source": "MEDF1010 L07 · Lysosomal Sorting & I-Cell Disease",
+          "prompt": "Clinical Spatial Drill: In I-cell disease (mucolipidosis II), lysosomal hydrolases lack the mannose-6-phosphate (M6P) tag and are mistakenly secreted outside the cell. Click the TWO organelles where (1) M6P tagging normally occurs and (2) the enzymes fail to arrive, then explain the consequence.",
+          "targetIds": [
+                "golgi",
+                "lyso"
+          ],
+          "whyPlaceholder": "Explain the role of cis-Golgi GlcNAc phosphotransferase, M6P receptors, and why substrates accumulate...",
+          "conceptUnits": [
+                {
+                      "id": "m6p_golgi",
+                      "label": "cis-Golgi adds Mannose-6-Phosphate (M6P) tag; trans-Golgi M6P receptors sort hydrolases into clathrin-coated vesicles to lysosomes",
+                      "groups": [
+                            [
+                                  "golgi",
+                                  "m6p",
+                                  "mannose-6-phosphate",
+                                  "mannose 6 phosphate"
+                            ],
+                            [
+                                  "tag",
+                                  "receptor",
+                                  "sort",
+                                  "vesicle"
+                            ]
+                      ]
+                },
+                {
+                      "id": "icell_effect",
+                      "label": "Without M6P, hydrolases enter default constitutive secretion → lysosomes lack enzymes and accumulate undigested inclusions",
+                      "groups": [
+                            [
+                                  "secrete",
+                                  "default",
+                                  "extracellular"
+                            ],
+                            [
+                                  "accumulat",
+                                  "inclusion",
+                                  "undigested",
+                                  "lysosom"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Targets: Golgi (site of M6P tagging and sorting) and Lysosome (destination deprived of acid hydrolases). Without GlcNAc phosphotransferase in the cis-Golgi, hydrolases cannot receive the M6P tag, fail to bind trans-Golgi M6P receptors, and are secreted extracellularly by default.",
+                "mechanism": "Lysosomes remain filled with undigested glycosaminoglycans and glycolipids, forming characteristic coarse cytoplasmic inclusion bodies ('I-cells').",
+                "clinical": "Presents in infancy with coarse facial features, skeletal abnormalities (dysostosis multiplex), restricted joint mobility, and markedly elevated serum lysosomal enzymes."
+          }
+    },
+    {
+          "id": "q_l8_var_endo_seq",
+          "topicId": "L8",
+          "mode": "drill",
+          "type": "sequence",
+          "bloom": "L2",
+          "highYield": true,
+          "source": "MEDF1010 L08 · Receptor-Mediated Endocytosis (LDL Uptake)",
+          "prompt": "Sequence receptor-mediated endocytosis of LDL particles into a hepatocyte, AND explain how acidic endosomal pH enables receptor recycling.",
+          "steps": [
+                "LDL particle binds via ApoB-100 to cell-surface LDL receptors clustered in clathrin-coated pits.",
+                "Adaptor proteins recruit clathrin triskelions to invaginate the pit, and dynamin GTPase pinches off the coated vesicle.",
+                "The vesicle sheds its clathrin coat and fuses with an early endosome acidified (pH ~5.5–6.0) by V-type H+-ATPase.",
+                "Acidic pH triggers LDL dissociation from its receptor: receptors recycle to the plasma membrane while LDL proceeds to lysosomes for cholesterol ester hydrolysis."
+          ],
+          "whyPlaceholder": "Explain the role of V-type H+-ATPase acidification in separating LDL from its receptor...",
+          "conceptUnits": [
+                {
+                      "id": "acid_pH",
+                      "label": "V-type H+-ATPase acidifies early endosome (pH ~5.5), inducing conformational change in LDL receptor to release LDL",
+                      "groups": [
+                            [
+                                  "acid",
+                                  "low ph",
+                                  "h+-atpase",
+                                  "proton pump",
+                                  "5.5"
+                            ],
+                            [
+                                  "release",
+                                  "dissociat",
+                                  "conformational",
+                                  "unbind"
+                            ]
+                      ]
+                },
+                {
+                      "id": "recycle",
+                      "label": "Empty LDL receptors bud off and recycle to plasma membrane, while LDL is degraded in lysosomes",
+                      "groups": [
+                            [
+                                  "recycle",
+                                  "plasma membrane",
+                                  "surface"
+                            ],
+                            [
+                                  "lysosom",
+                                  "degrad",
+                                  "cholesterol"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "1. ApoB-100 binds LDL receptor in clathrin-coated pits. 2. Clathrin invaginates; dynamin pinches off vesicle. 3. Uncoating + fusion with acidified early endosome. 4. Low pH dissociates LDL (→ lysosome) while receptor recycles to surface.",
+                "mechanism": "Endosomal acidification protonates histidine residues on the LDL receptor, causing its β-propeller domain to displace bound LDL so the receptor can be reused ~150 times.",
+                "clinical": "PCSK9 inhibitors (evolocumab, alirocumab) prevent PCSK9 from targeting LDL receptors for lysosomal destruction, boosting surface receptor recycling and dramatically lowering plasma LDL."
+          }
+    },
+    {
+          "id": "q_l8_var_trans_cmp",
+          "topicId": "L8",
+          "mode": "drill",
+          "type": "compare",
+          "bloom": "L2",
+          "highYield": true,
+          "source": "MEDF1010 L08 · Membrane Transport Energetics & Kinetics",
+          "prompt": "Compare Facilitated Diffusion (e.g., GLUT4) vs. Primary Active Transport (e.g., Na+/K+-ATPase).",
+          "pairA": "Facilitated Diffusion (e.g., GLUT4)",
+          "pairB": "Primary Active Transport (e.g., Na+/K+-ATPase)",
+          "fields": [
+                {
+                      "key": "grad",
+                      "label": "Direction Relative to Gradient & ATP Need",
+                      "placeholderA": "Down or up gradient? Direct ATP?",
+                      "placeholderB": "Down or up gradient? Direct ATP?"
+                },
+                {
+                      "key": "kinetics",
+                      "label": "Saturation Kinetics (Vmax)",
+                      "placeholderA": "Linear or saturable?",
+                      "placeholderB": "Linear or saturable?"
+                },
+                {
+                      "key": "stoich",
+                      "label": "Mechanism & Clinical Example",
+                      "placeholderA": "Insulin-stimulated translocation...",
+                      "placeholderB": "3 Na+ out / 2 K+ in (electrogenic)..."
+                }
+          ],
+          "conceptUnits": [
+                {
+                      "id": "grad_atp",
+                      "label": "Facilitated diffusion moves DOWN gradient with NO ATP; primary active moves AGAINST gradient using direct ATP hydrolysis",
+                      "groups": [
+                            [
+                                  "down",
+                                  "passive",
+                                  "no atp"
+                            ],
+                            [
+                                  "against",
+                                  "uphill",
+                                  "atp hydrolysis",
+                                  "direct atp"
+                            ]
+                      ]
+                },
+                {
+                      "id": "sat",
+                      "label": "Both are carrier-mediated and show saturable (Michaelis–Menten-like) Vmax kinetics, unlike simple diffusion",
+                      "groups": [
+                            [
+                                  "saturable",
+                                  "vmax",
+                                  "carrier",
+                                  "both"
+                            ]
+                      ]
+                },
+                {
+                      "id": "nak_ratio",
+                      "label": "Na+/K+-ATPase pumps 3 Na+ out and 2 K+ in per ATP (electrogenic); GLUT4 translocates to membrane via insulin",
+                      "groups": [
+                            [
+                                  "3 na",
+                                  "2 k",
+                                  "electrogenic",
+                                  "ouabain",
+                                  "digoxin"
+                            ],
+                            [
+                                  "glut4",
+                                  "insulin",
+                                  "glucose"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Facilitated diffusion (e.g., GLUT1–4) moves solutes passively DOWN their electrochemical gradient without ATP via saturable carrier proteins. Primary active transport (e.g., Na+/K+-ATPase) directly hydrolyzes ATP to pump solutes AGAINST gradients (3 Na+ out, 2 K+ in → electrogenic), also with saturable kinetics.",
+                "mechanism": "The Na+ gradient built by Na+/K+-ATPase powers secondary active co-transporters like SGLT1 and Na+/Ca2+ exchanger (NCX).",
+                "clinical": "Cardiac glycosides (digoxin) inhibit Na+/K+-ATPase → higher intracellular Na+ → reduced NCX Ca2+ extrusion → stronger cardiac contractility (positive inotropy)."
+          }
+    },
+    {
+          "id": "q_l8_var_cyto_saq",
+          "topicId": "L8",
+          "mode": "apply",
+          "type": "free_recall",
+          "bloom": "L4",
+          "isSaq": true,
+          "highYield": true,
+          "source": "MEDF1010 L08 · Cytoskeletal Polymers, Motors & Clinical Pathologies (SAQ Style)",
+          "prompt": "INTEGRATIVE SAQ (Analysis): A patient with Kartagener syndrome (Primary Ciliary Dyskinesia) has chronic sinusitis, bronchiectasis, male infertility, and situs inversus. (1) Identify the defective cytoskeletal motor protein and its polymer track. (2) Explain the 9+2 axonemal architecture of motile cilia. (3) Contrast this motor's transport direction with kinesin in neuronal axons, and predict the effect of paclitaxel (Taxol) on mitotic spindles.",
+          "placeholder": "Name dynein & microtubules, 9+2 doublet sliding, retrograde vs. anterograde axonal transport, paclitaxel microtubule stabilization...",
+          "conceptUnits": [
+                {
+                      "id": "dynein_mt",
+                      "label": "Identifies axonemal DYNEIN arm defect on MICROTUBULES (α/β-tubulin)",
+                      "groups": [
+                            [
+                                  "dynein"
+                            ],
+                            [
+                                  "microtubule",
+                                  "tubulin"
+                            ]
+                      ]
+                },
+                {
+                      "id": "axoneme",
+                      "label": "Explains 9 peripheral microtubule doublets + 2 central singlets; dynein walking causes sliding/bending",
+                      "groups": [
+                            [
+                                  "9+2",
+                                  "9 + 2",
+                                  "doublet",
+                                  "axoneme"
+                            ],
+                            [
+                                  "sliding",
+                                  "bend",
+                                  "beat",
+                                  "cilia",
+                                  "flagella"
+                            ]
+                      ]
+                },
+                {
+                      "id": "axonal_dir",
+                      "label": "Dynein moves retrograde (minus-end directed, toward cell body/MTOC); kinesin moves anterograde (plus-end directed, toward synapse)",
+                      "groups": [
+                            [
+                                  "retrograde",
+                                  "minus",
+                                  "negative",
+                                  "cell body"
+                            ],
+                            [
+                                  "kinesin",
+                                  "anterograde",
+                                  "plus",
+                                  "positive"
+                            ]
+                      ]
+                },
+                {
+                      "id": "taxol",
+                      "label": "Paclitaxel hyper-stabilizes microtubules (prevents depolymerization), arresting cells in M-phase (metaphase/anaphase)",
+                      "groups": [
+                            [
+                                  "paclitaxel",
+                                  "taxol",
+                                  "stabiliz",
+                                  "depolymer"
+                            ],
+                            [
+                                  "mitos",
+                                  "m phase",
+                                  "metaphase",
+                                  "anaphase",
+                                  "arrest"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [
+                {
+                      "regex": /(taxol|paclitaxel).*(depolymeriz|break|prevent\s+polymer)/i,
+                      "warning": "Paclitaxel vs. Vincristine/Colchicine",
+                      "whyWrong": "Vinca alkaloids (vincristine) and colchicine inhibit microtubule polymerization, whereas paclitaxel (Taxol) HYPER-STABILIZES microtubules and blocks depolymerization needed for anaphase."
+                }
+          ],
+          "model": {
+                "core": "(1) Defective axonemal dynein arms on microtubules (α/β-tubulin). (2) Motile cilia and sperm flagella have a 9+2 microtubule axoneme (9 outer doublets + 2 central singlets); ATP-driven dynein arms walk along adjacent doublets, producing ciliary beating. (3) Cytoplasmic dynein drives retrograde (minus-end) transport toward the MTOC/soma, while kinesin drives anterograde (plus-end) transport toward the axon terminal. (4) Paclitaxel hyper-stabilizes microtubules and blocks depolymerization, halting mitotic spindle shortening in M-phase.",
+                "mechanism": "Immotile cilia impair mucociliary clearance (bronchiectasis/sinusitis), sperm motility (infertility), and embryonic nodal cilia leftward fluid flow (situs inversus).",
+                "clinical": "Herpes simplex and rabies viruses hijack retrograde dynein transport to travel from peripheral nerve endings up to the CNS."
+          }
+    },
+    {
+          "id": "q_l9_var_apop_saq",
+          "topicId": "L9",
+          "mode": "apply",
+          "type": "free_recall",
+          "bloom": "L4",
+          "isSaq": true,
+          "highYield": true,
+          "source": "MEDF1010 L09 · Intrinsic vs. Extrinsic Apoptosis & Cancer Evasion (SAQ Style)",
+          "prompt": "CLINICAL SAQ (Analysis): Follicular lymphoma frequently carries a t(14;18) translocation that overexpresses Bcl-2. (1) Trace the intrinsic (mitochondrial) apoptosis pathway from Bax/Bak activation to executioner caspases. (2) Explain how Bcl-2 overexpression causes B-cell accumulation. (3) Contrast two morphological/inflammatory differences between apoptosis and necrosis.",
+          "placeholder": "Trace Bax/Bak → Cyt c release → Apaf-1 apoptosome → Caspase-9 → Caspase-3; explain Bcl-2 anti-apoptotic block; contrast apoptosis vs necrosis...",
+          "conceptUnits": [
+                {
+                      "id": "intrinsic",
+                      "label": "Pro-apoptotic Bax/Bak permeabilize outer mitochondrial membrane → Cytochrome c release → Apaf-1 apoptosome → Caspase-9 → Caspase-3/7",
+                      "groups": [
+                            [
+                                  "bax",
+                                  "bak",
+                                  "cytochrome c",
+                                  "cyt c"
+                            ],
+                            [
+                                  "apaf",
+                                  "apoptosome",
+                                  "caspase-9",
+                                  "caspase 9",
+                                  "caspase-3",
+                                  "caspase 3"
+                            ]
+                      ]
+                },
+                {
+                      "id": "bcl2",
+                      "label": "Bcl-2 is anti-apoptotic: binds/inhibits Bax/Bak, blocking cytochrome c release and allowing damaged B cells to survive",
+                      "groups": [
+                            [
+                                  "anti-apoptotic",
+                                  "antiapoptotic",
+                                  "inhibit",
+                                  "block"
+                            ],
+                            [
+                                  "bax",
+                                  "cytochrome c",
+                                  "survive",
+                                  "accumulat"
+                            ]
+                      ]
+                },
+                {
+                      "id": "vs_necrosis",
+                      "label": "Apoptosis: ATP-dependent, cell shrinkage, intact membrane/apoptotic bodies, NO inflammation; Necrosis: cell swelling, membrane rupture, inflammation",
+                      "groups": [
+                            [
+                                  "shrink",
+                                  "intact",
+                                  "apoptotic bod",
+                                  "no inflam"
+                            ],
+                            [
+                                  "swell",
+                                  "rupture",
+                                  "lyse",
+                                  "lysis",
+                                  "inflam"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "(1) DNA damage/stress activates pro-apoptotic Bax/Bak → outer mitochondrial membrane permeabilization (MOMP) → Cytochrome c release into cytosol → binds Apaf-1 + dATP to form the apoptosome → activates initiator Caspase-9 → cleaves executioner Caspase-3/7 → DNA laddering and cytoskeleton cleavage. (2) Overexpressed anti-apoptotic Bcl-2 sequesters Bax/Bak, preventing MOMP and apoptosis so abnormal B cells accumulate. (3) Apoptosis is ATP-dependent with cell shrinkage, intact plasma membrane blebbing into apoptotic bodies, and NO inflammation; necrosis involves ATP depletion, cell swelling, membrane rupture, and local inflammation.",
+                "mechanism": "Phosphatidylserine flips to the outer membrane leaflet in apoptosis as an 'eat-me' signal for macrophages before lysis can occur.",
+                "clinical": "Venetoclax is a targeted BH3-mimetic drug that inhibits Bcl-2 to restore intrinsic apoptosis in CLL and lymphoma."
+          }
+    },
+    {
+          "id": "q_l9_var_chk_spatial",
+          "topicId": "L9",
+          "mode": "apply",
+          "type": "spatial",
+          "bloom": "L3",
+          "highYield": true,
+          "diagramId": "cellcycle",
+          "source": "MEDF1010 L09 · Cell Cycle Checkpoints, p53/Rb & Quiescence",
+          "prompt": "Spatial Checkpoint Drill: Click the TWO phases where (1) p53/p21 and Rb arrest cells with damaged DNA BEFORE genome duplication and (2) permanent non-dividing cells (adult neurons, cardiac myocytes) reside, then explain how Rb phosphorylation triggers entry into S phase.",
+          "targetIds": [
+                "g1_phase",
+                "g0_phase"
+          ],
+          "whyPlaceholder": "Explain how G1-Cdk phosphorylation of Rb releases E2F transcription factors, and how p53/p21 blocks this...",
+          "conceptUnits": [
+                {
+                      "id": "rb_e2f",
+                      "label": "Hypophosphorylated Rb binds/inhibits E2F; Cyclin D/E-Cdk4/6/2 phosphorylates Rb → releases E2F → S-phase gene transcription",
+                      "groups": [
+                            [
+                                  "rb",
+                                  "retinoblastoma"
+                            ],
+                            [
+                                  "e2f",
+                                  "phosphorylat",
+                                  "cdk"
+                            ]
+                      ]
+                },
+                {
+                      "id": "p53_p21",
+                      "label": "DNA damage activates p53 → induces p21 (Cdk inhibitor) → keeps Rb hypophosphorylated → G1 arrest",
+                      "groups": [
+                            [
+                                  "p53",
+                                  "p21"
+                            ],
+                            [
+                                  "inhibit",
+                                  "arrest",
+                                  "dna damage"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Targets: G1 (restriction point / DNA-damage arrest before S phase) and G0 (quiescent/post-mitotic state for neurons and cardiomyocytes). In late G1, Cyclin-Cdk complexes hyperphosphorylate Rb, releasing E2F transcription factors to turn on S-phase DNA synthesis genes.",
+                "mechanism": "If DNA damage is detected, p53 induces p21 (a Cdk inhibitor) to halt G1→S progression for DNA repair—or triggers Bax/Puma-mediated apoptosis if damage is irreparable.",
+                "clinical": "HPV E6 degrades p53 and E7 inactivates Rb, abolishing the G1/S checkpoint and driving cervical carcinogenesis."
+          }
+    },
+    {
+          "id": "q_l9_var_rep_cmp",
+          "topicId": "L9",
+          "mode": "drill",
+          "type": "compare",
+          "bloom": "L2",
+          "highYield": true,
+          "source": "MEDF1010 L09 · Leading vs. Lagging Strand DNA Synthesis",
+          "prompt": "Compare Leading Strand vs. Lagging Strand synthesis at a eukaryotic replication fork.",
+          "pairA": "Leading Strand",
+          "pairB": "Lagging Strand",
+          "fields": [
+                {
+                      "key": "dir",
+                      "label": "Synthesis Direction & Continuity",
+                      "placeholderA": "5'→3' continuous toward fork...",
+                      "placeholderB": "5'→3' discontinuous away from fork..."
+                },
+                {
+                      "key": "primer",
+                      "label": "RNA Primer & Okazaki Requirement",
+                      "placeholderA": "Single primer at origin...",
+                      "placeholderB": "Multiple RNA primers + Okazaki fragments..."
+                },
+                {
+                      "key": "ligase",
+                      "label": "Processing Enzymes Required",
+                      "placeholderA": "Helicase, Pol ε...",
+                      "placeholderB": "Primase, Pol δ, RNase H/FEN1, DNA ligase..."
+                }
+          ],
+          "conceptUnits": [
+                {
+                      "id": "both53",
+                      "label": "BOTH strands are synthesized strictly 5'→3' by DNA polymerase (adding to free 3'-OH)",
+                      "groups": [
+                            [
+                                  "5' to 3'",
+                                  "5'->3'",
+                                  "5'→3'",
+                                  "5 to 3",
+                                  "3'-oh",
+                                  "3' oh"
+                            ]
+                      ]
+                },
+                {
+                      "id": "okazaki",
+                      "label": "Leading is continuous (one primer); lagging is discontinuous in Okazaki fragments requiring repeated RNA primers and DNA ligase sealing",
+                      "groups": [
+                            [
+                                  "continuous",
+                                  "single primer",
+                                  "one primer"
+                            ],
+                            [
+                                  "okazaki",
+                                  "discontinuous",
+                                  "multiple primer",
+                                  "ligase"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [
+                {
+                      "regex": /lagging\s+strand.*3'\s*(to|->|→)\s*5'/i,
+                      "warning": "Lagging strand direction error",
+                      "whyWrong": "NO DNA polymerase synthesizes 3'→5'. The lagging strand is STILL synthesized 5'→3', just in short discontinuous Okazaki fragments moving away from the fork."
+                }
+          ],
+          "model": {
+                "core": "Both strands are synthesized strictly 5'→3' (nucleophilic attack by free 3'-OH). The leading strand grows continuously toward the advancing fork from a single RNA primer. The lagging strand grows discontinuously away from the fork as Okazaki fragments, each requiring a new primase-made RNA primer, primer removal, gap filling, and phosphodiester sealing by DNA ligase.",
+                "mechanism": "Telomerase (an RNA-dependent DNA polymerase / reverse transcriptase) solves the end-replication problem on lagging-strand 3' ends in stem/germ/cancer cells.",
+                "clinical": "Topoisomerase II inhibitors (etoposide, doxorubicin) trap DNA cleavage complexes ahead of the fork, inducing lethal double-strand breaks in rapidly dividing tumor cells."
+          }
+    },
+    {
+          "id": "q_l10_var_gpcr_seq",
+          "topicId": "L10",
+          "mode": "apply",
+          "type": "sequence",
+          "bloom": "L3",
+          "highYield": true,
+          "source": "MEDF1010 L10 · GPCR Gs–cAMP–PKA Signaling & Cholera Toxin",
+          "prompt": "Sequence the β-adrenergic GPCR → Gs → cAMP → PKA signaling cascade, AND explain how Cholera toxin hijacks this pathway to cause massive secretory diarrhea.",
+          "steps": [
+                "Epinephrine binds the 7-transmembrane β-adrenergic GPCR, inducing a conformational change that acts as a GEF for the heterotrimeric Gs protein.",
+                "Gαs exchanges bound GDP for GTP and dissociates from the Gβγ dimer.",
+                "GTP-bound Gαs activates membrane-bound adenylyl cyclase, converting ATP into the second messenger cAMP.",
+                "cAMP binds regulatory subunits of Protein Kinase A (PKA), releasing active catalytic subunits to phosphorylate target enzymes (e.g., CFTR or glycogen phosphorylase kinase)."
+          ],
+          "whyPlaceholder": "Explain the exact molecular lesion caused by Cholera toxin on Gαs and why cAMP stays locked high...",
+          "conceptUnits": [
+                {
+                      "id": "cholera_gtpase",
+                      "label": "Cholera toxin ADP-ribosylates Gαs, inhibiting its intrinsic GTPase activity (locking Gαs permanently GTP-bound/ON)",
+                      "groups": [
+                            [
+                                  "adp-ribosyl",
+                                  "gtpase",
+                                  "permanently active",
+                                  "locked on",
+                                  "cannot hydrolyze gtp"
+                            ]
+                      ]
+                },
+                {
+                      "id": "cftr_diarrhea",
+                      "label": "Persistent cAMP/PKA hyper-activates intestinal CFTR Cl- channels → Cl-, Na+, and osmotic H2O efflux (rice-water diarrhea)",
+                      "groups": [
+                            [
+                                  "camp",
+                                  "cftr",
+                                  "chloride",
+                                  "cl-"
+                            ],
+                            [
+                                  "water",
+                                  "osmotic",
+                                  "diarrhea",
+                                  "secretion"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "1. Ligand binds GPCR (acts as GEF). 2. Gαs swaps GDP→GTP and dissociates from Gβγ. 3. Gαs-GTP activates adenylyl cyclase → ↑cAMP. 4. cAMP activates PKA catalytic subunits to phosphorylate downstream targets.",
+                "mechanism": "Cholera toxin ADP-ribosylates Gαs, abolishing its intrinsic GTPase off-switch. Constitutive adenylyl cyclase keeps cAMP/PKA high, locking apical CFTR Cl- channels open and driving massive osmotic water loss.",
+                "clinical": "By contrast, Pertussis toxin locks Gi OFF (preventing inhibition of adenylyl cyclase), also elevating cAMP in respiratory epithelium."
+          }
+    },
+    {
+          "id": "q_l10_var_rec_cmp",
+          "topicId": "L10",
+          "mode": "drill",
+          "type": "compare",
+          "bloom": "L2",
+          "highYield": true,
+          "source": "MEDF1010 L10 · Receptor Tyrosine Kinases (RTKs) vs. Intracellular Nuclear Receptors",
+          "prompt": "Compare Receptor Tyrosine Kinases (RTKs, e.g., Insulin/EGF receptor) vs. Intracellular Nuclear Receptors (e.g., Cortisol/Estrogen receptor).",
+          "pairA": "Receptor Tyrosine Kinases (RTKs)",
+          "pairB": "Intracellular Nuclear Receptors",
+          "fields": [
+                {
+                      "key": "ligand",
+                      "label": "Ligand Polarity & Receptor Location",
+                      "placeholderA": "Hydrophilic peptide; plasma membrane...",
+                      "placeholderB": "Lipophilic steroid/thyroid; cytosol/nucleus..."
+                },
+                {
+                      "key": "mech",
+                      "label": "Activation & Signal Transduction",
+                      "placeholderA": "Dimerization, trans-autophosphorylation, Ras-MAPK...",
+                      "placeholderB": "HSP dissociation, dimerization, HRE DNA binding..."
+                },
+                {
+                      "key": "speed",
+                      "label": "Speed & Duration of Cellular Response",
+                      "placeholderA": "Seconds–minutes (enzyme phosphorylation)...",
+                      "placeholderB": "Hours–days (gene transcription/translation)..."
+                }
+          ],
+          "conceptUnits": [
+                {
+                      "id": "rtk_mech",
+                      "label": "RTKs bind hydrophilic ligands at cell surface → dimerize & trans-autophosphorylate tyrosines → recruit SH2 adaptors (Grb2/Sos → Ras → MAPK or PI3K/Akt)",
+                      "groups": [
+                            [
+                                  "hydrophilic",
+                                  "membrane",
+                                  "surface"
+                            ],
+                            [
+                                  "dimer",
+                                  "autophosphoryl",
+                                  "tyrosine",
+                                  "sh2",
+                                  "ras",
+                                  "mapk",
+                                  "pi3k"
+                            ]
+                      ]
+                },
+                {
+                      "id": "nuc_mech",
+                      "label": "Lipophilic steroids diffuse across membrane → bind cytosolic/nuclear receptor → release HSP → bind Hormone Response Elements (HRE) on DNA to alter transcription",
+                      "groups": [
+                            [
+                                  "lipophilic",
+                                  "hydrophobic",
+                                  "steroid",
+                                  "diffuse"
+                            ],
+                            [
+                                  "dna",
+                                  "transcription",
+                                  "hre",
+                                  "response element",
+                                  "gene"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "RTKs bind hydrophilic peptide ligands (insulin, EGF) at the plasma membrane, triggering dimerization, cross-autophosphorylation on tyrosine residues, SH2-domain docking (Grb2-Sos → Ras → MAPK; PI3K → Akt), and rapid responses (seconds–minutes). Nuclear receptors bind lipophilic ligands (cortisol, estrogen, T3) inside the cell, shed chaperones (HSP90), dimerize, and bind DNA Hormone Response Elements (HREs) to regulate gene transcription (hours–days).",
+                "mechanism": "Signal amplification through kinase cascades allows picomolar hormone concentrations to produce huge intracellular responses.",
+                "clinical": "Gain-of-function RTK mutations (HER2 in breast cancer, EGFR in lung adenocarcinoma) are treated with monoclonal antibodies (trastuzumab) or tyrosine kinase inhibitors (osimertinib)."
+          }
+    },
+    {
+          "id": "q_l10_var_gq_saq",
+          "topicId": "L10",
+          "mode": "apply",
+          "type": "free_recall",
+          "bloom": "L4",
+          "isSaq": true,
+          "highYield": true,
+          "source": "MEDF1010 L10 · Gq–PLCβ–IP3/DAG Pathway & Signal Termination (SAQ Style)",
+          "prompt": "MECHANISTIC SAQ (Analysis): Smooth muscle contraction in arterioles is triggered by α1-adrenergic Gq-coupled receptors. (1) Trace the pathway from Gq activation to increased cytosolic Ca2+ and PKC activation, naming the membrane lipid substrate and both second messengers. (2) Describe TWO distinct mechanisms cells use to terminate GPCR signaling so cells do not remain perpetually stimulated.",
+          "placeholder": "Trace Gq → PLCβ → PIP2 → IP3 (ER Ca2+ release) + DAG (PKC activation); give 2 termination mechanisms (GTPase, GRK/β-arrestin, PDE, phosphatases)...",
+          "conceptUnits": [
+                {
+                      "id": "plc_pip2",
+                      "label": "Gαq-GTP activates Phospholipase C-β (PLCβ), which cleaves membrane PIP2 into IP3 and DAG",
+                      "groups": [
+                            [
+                                  "plc",
+                                  "phospholipase c"
+                            ],
+                            [
+                                  "pip2"
+                            ],
+                            [
+                                  "ip3"
+                            ],
+                            [
+                                  "dag",
+                                  "diacylglycerol"
+                            ]
+                      ]
+                },
+                {
+                      "id": "ip3_dag",
+                      "label": "Water-soluble IP3 opens ER Ca2+ channels (raising cytosolic Ca2+); membrane-bound DAG + Ca2+ activate Protein Kinase C (PKC)",
+                      "groups": [
+                            [
+                                  "ip3",
+                                  "er",
+                                  "endoplasmic",
+                                  "ca2+",
+                                  "calcium"
+                            ],
+                            [
+                                  "dag",
+                                  "pkc",
+                                  "protein kinase c"
+                            ]
+                      ]
+                },
+                {
+                      "id": "term",
+                      "label": "Gives 2+ valid termination mechanisms: intrinsic Gα GTPase (RGS-accelerated), GRK phosphorylation + β-arrestin desensitization/internalization, Ca2+ SERCA reuptake, or phosphatases",
+                      "groups": [
+                            [
+                                  "gtpase",
+                                  "rgs",
+                                  "arrestin",
+                                  "grk",
+                                  "internaliz",
+                                  "phosphatase",
+                                  "serca",
+                                  "desensitiz"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "(1) α1-GPCR activates Gαq-GTP → activates Phospholipase C-β (PLCβ) → hydrolyzes membrane PIP2 into water-soluble IP3 and membrane-resident DAG. IP3 diffuses to the ER/SR and opens IP3-gated Ca2+ channels, flooding cytosol with Ca2+ (driving Ca2+-calmodulin → MLCK contraction); DAG + Ca2+ co-activate Protein Kinase C (PKC). (2) Termination mechanisms include: (a) intrinsic Gα GTPase hydrolysis of GTP→GDP (accelerated by RGS proteins); (b) GPCR kinase (GRK) phosphorylation and β-arrestin binding, causing receptor desensitization and clathrin-mediated internalization; (c) SERCA/PMCA Ca2+ pumps and protein phosphatases.",
+                "mechanism": "Dual second messengers (IP3 + DAG) bifurcate a single receptor event into both rapid Ca2+ mobilization and sustained PKC phosphorylation.",
+                "clinical": "α1-antagonists (prazosin, tamsulosin) block this Gq pathway to relax vascular or prostatic smooth muscle."
+          }
+    },
+    {
+          "id": "q_l11_var_vit_cmp",
+          "topicId": "L11",
+          "mode": "drill",
+          "type": "compare",
+          "bloom": "L2",
+          "highYield": true,
+          "source": "MEDF1010 L11 · Fat-Soluble vs. Water-Soluble Vitamins",
+          "prompt": "Compare Fat-Soluble Vitamins (A, D, E, K) vs. Water-Soluble Vitamins (B-complex, C) in absorption, storage, toxicity risk, and deficiency speed.",
+          "pairA": "Fat-Soluble (A, D, E, K)",
+          "pairB": "Water-Soluble (B-complex, C)",
+          "fields": [
+                {
+                      "key": "abs",
+                      "label": "Intestinal Absorption & Transport",
+                      "placeholderA": "Requires bile salts/micelles & chylomicrons...",
+                      "placeholderB": "Direct portal blood absorption..."
+                },
+                {
+                      "key": "store",
+                      "label": "Body Storage & Toxicity Risk",
+                      "placeholderA": "Stored in liver/adipose; high hypervitaminosis risk...",
+                      "placeholderB": "Minimal storage (except B12); excreted in urine..."
+                },
+                {
+                      "key": "def",
+                      "label": "Clinical Context of Deficiency",
+                      "placeholderA": "Fat malabsorption (celiac, biliary obstruction, CF)...",
+                      "placeholderB": "Poor dietary intake, alcoholism, rapid depletion..."
+                }
+          ],
+          "conceptUnits": [
+                {
+                      "id": "fat_abs",
+                      "label": "Fat-soluble require bile salts, micelles, and chylomicron lymph transport; stored in liver/adipose → higher toxicity risk (esp. A & D)",
+                      "groups": [
+                            [
+                                  "bile",
+                                  "micelle",
+                                  "chylomicron",
+                                  "malabsorption"
+                            ],
+                            [
+                                  "liver",
+                                  "adipose",
+                                  "toxic",
+                                  "hypervitaminosis"
+                            ]
+                      ]
+                },
+                {
+                      "id": "water_abs",
+                      "label": "Water-soluble absorb directly into portal blood, excrete excess in urine (low toxicity), deplete quickly EXCEPT Vitamin B12 (years of hepatic stores)",
+                      "groups": [
+                            [
+                                  "urine",
+                                  "excret",
+                                  "portal",
+                                  "rapid",
+                                  "quick"
+                            ],
+                            [
+                                  "b12",
+                                  "cobalamin",
+                                  "exception",
+                                  "liver"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Fat-soluble vitamins (A, D, E, K) require bile salts/pancreatic lipase/micelles for absorption into chylomicrons, are stored in liver and adipose tissue (so hypervitaminosis A/D toxicity is a real hazard), and become deficient in fat malabsorption (cystic fibrosis, celiac disease, cholestasis). Water-soluble vitamins (B1–B12, C) enter portal blood directly, are renally excreted in excess (minimal toxicity), and deplete rapidly—with the major exception of Vitamin B12 (3–5 years of liver stores).",
+                "mechanism": "Most B vitamins serve as precursors for enzymatic cofactors (e.g., B1→TPP, B2→FAD, B3→NAD+, B6→PLP), while fat-soluble vitamins act as hormones (D), visual pigments (A), antioxidants (E), or γ-carboxylation cofactors (K).",
+                "clinical": "Patients with obstructive jaundice or chronic pancreatitis require monitoring for vitamin K deficiency (prolonged PT/INR) and vitamin D deficiency (osteomalacia)."
+          }
+    },
+    {
+          "id": "q_l11_var_b12fol_saq",
+          "topicId": "L11",
+          "mode": "apply",
+          "type": "free_recall",
+          "bloom": "L4",
+          "isSaq": true,
+          "highYield": true,
+          "source": "MEDF1010 L11 · Folate Trap, Vitamin B12 vs. Folate Deficiency (SAQ Style)",
+          "prompt": "CLINICAL SAQ (Analysis): A 64-year-old strict vegan presents with macrocytic megaloblastic anemia (MCV 114 fL), hypersegmented neutrophils, and symmetric loss of vibration/proprioception in both feet. (1) Explain biochemically why BOTH Vitamin B12 and Folate deficiency cause megaloblastic anemia. (2) Explain why ONLY B12 deficiency causes subacute combined degeneration of the spinal cord (naming the unique B12-dependent enzyme and accumulated metabolite). (3) Explain the clinical danger of treating this patient with high-dose folic acid alone.",
+          "placeholder": "Explain impaired DNA/thymidylate synthesis, methyl-folate trap, methylmalonyl-CoA mutase & MMA neurotoxicity, and masking anemia...",
+          "conceptUnits": [
+                {
+                      "id": "dna_impair",
+                      "label": "Both impair THF regeneration / thymidylate (dTMP) & purine synthesis → impaired DNA replication with normal RNA/cytoplasmic growth (megaloblasts)",
+                      "groups": [
+                            [
+                                  "dna",
+                                  "thymidylate",
+                                  "dtmp",
+                                  "thf",
+                                  "tetrahydrofolate"
+                            ],
+                            [
+                                  "megaloblast",
+                                  "macrocyt",
+                                  "nuclear"
+                            ]
+                      ]
+                },
+                {
+                      "id": "mma",
+                      "label": "B12 is uniquely required for methylmalonyl-CoA mutase (→ succinyl-CoA); deficiency accumulates methylmalonic acid (MMA), disrupting myelin → neuropathy",
+                      "groups": [
+                            [
+                                  "methylmalonyl",
+                                  "mma",
+                                  "methylmalonic"
+                            ],
+                            [
+                                  "myelin",
+                                  "neuro",
+                                  "spinal",
+                                  "demyelin"
+                            ]
+                      ]
+                },
+                {
+                      "id": "mask",
+                      "label": "Folic acid alone bypasses the folate trap and corrects the anemia, MASKING B12 deficiency while irreversible neurological degeneration worsens",
+                      "groups": [
+                            [
+                                  "mask",
+                                  "correct anemia",
+                                  "hide"
+                            ],
+                            [
+                                  "neuro",
+                                  "irreversible",
+                                  "worsen",
+                                  "progress"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "(1) Methionine synthase requires B12 to transfer a methyl group from N5-methyl-THF to homocysteine, regenerating THF needed for dTMP (DNA) synthesis. Without B12 ('methyl-folate trap') or folate, DNA synthesis lags behind cytoplasmic maturation → megaloblastic macrocytic anemia. (2) B12 is also the sole cofactor for mitochondrial methylmalonyl-CoA mutase (odd-chain FA/branched AA catabolism); B12 deficiency elevates methylmalonic acid (MMA), which incorporates into abnormal neuronal myelin causing subacute combined degeneration (dorsal columns + lateral corticospinal tracts). (3) Giving folate alone restores hematopoiesis and corrects anemia, masking the underlying B12 deficiency while neurological damage progresses irreversibly.",
+                "mechanism": "Both deficiencies elevate homocysteine, but ONLY B12 deficiency elevates methylmalonic acid (MMA)—the definitive diagnostic lab discriminator.",
+                "clinical": "Intrinsic factor (secreted by gastric parietal cells) is required for terminal ileal B12 absorption; autoimmune destruction causes pernicious anemia."
+          }
+    },
+    {
+          "id": "q_l11_var_min_fb",
+          "topicId": "L11",
+          "mode": "drill",
+          "type": "fill_blank",
+          "bloom": "L1",
+          "highYield": true,
+          "source": "MEDF1010 L11 · Essential Minerals & Trace Elements",
+          "prompt": "Targeted Blank: Recall the iron-regulatory hormone, vitamin K clotting factors, and classic trace-element deficiency syndromes.",
+          "blanks": [
+                {
+                      "id": "b1",
+                      "before": "The hepatic peptide hormone",
+                      "after": "degrades ferroportin on enterocytes and macrophages to decrease plasma iron during inflammation or iron overload.",
+                      "answers": [
+                            "hepcidin"
+                      ]
+                },
+                {
+                      "id": "b2",
+                      "before": "Vitamin K is an essential cofactor for γ-carboxylation of glutamate residues on clotting factors II, VII, IX, and",
+                      "after": "(plus Proteins C and S).",
+                      "answers": [
+                            "x",
+                            "10",
+                            "factor x",
+                            "factor 10"
+                      ]
+                },
+                {
+                      "id": "b3",
+                      "before": "Severe thiamine (Vitamin B1) deficiency in chronic alcoholism causes",
+                      "after": "encephalopathy (triad: confusion, ophthalmoplegia, ataxia), which can be precipitated by giving IV glucose before thiamine.",
+                      "answers": [
+                            "wernicke",
+                            "wernicke's",
+                            "wernicke-korsakoff"
+                      ]
+                }
+          ],
+          "conceptUnits": [],
+          "misconceptions": [],
+          "model": {
+                "core": "Hepcidin internalizes/degrades ferroportin (explaining anemia of chronic disease); Vitamin K γ-carboxylates Factors II, VII, IX, X (and Proteins C & S) for Ca2+ binding on platelet phospholipids; Thiamine (B1) deficiency causes Wernicke encephalopathy (and wet/dry beriberi).",
+                "mechanism": "Giving IV dextrose before thiamine depletes residual TPP via pyruvate dehydrogenase, acutely worsening neuronal ATP starvation in mammillary bodies.",
+                "clinical": "Always administer IV thiamine BEFORE glucose in malnourished or alcoholic patients presenting with altered mental status."
+          }
+    },
+    {
+          "id": "q_l12_var_neut_seq",
+          "topicId": "L12",
+          "mode": "drill",
+          "type": "sequence",
+          "bloom": "L2",
+          "highYield": true,
+          "source": "MEDF1010 L12 · Acute Inflammation & Leukocyte Extravasation",
+          "prompt": "Sequence the four steps of neutrophil extravasation from blood vessel to infected tissue, AND explain the genetic defect in Leukocyte Adhesion Deficiency (LAD-1).",
+          "steps": [
+                "Margination & Rolling: Endothelial P- and E-selectins transiently bind sialyl-Lewis X glycoproteins on neutrophils.",
+                "Activation: Tissue chemokines activate neutrophil surface integrins (e.g., LFA-1 / CD18) from low- to high-affinity state.",
+                "Firm Adhesion: Activated neutrophil integrins bind tightly to endothelial ICAM-1 / VCAM-1, arresting rolling.",
+                "Diapedesis (Transmigration) & Chemotaxis: Neutrophils squeeze between endothelial junctions (via PECAM-1) and migrate along chemokine/C5a gradients to phagocytose pathogens."
+          ],
+          "whyPlaceholder": "Explain what fails in Leukocyte Adhesion Deficiency (CD18 integrin defect) and its hallmark clinical sign...",
+          "conceptUnits": [
+                {
+                      "id": "lad_defect",
+                      "label": "LAD-1 is a defect in CD18 (β2-integrin subunit) → neutrophils cannot firmly adhere/extravasate into tissues",
+                      "groups": [
+                            [
+                                  "integrin",
+                                  "cd18",
+                                  "lfa-1",
+                                  "adhesion"
+                            ],
+                            [
+                                  "cannot",
+                                  "fail",
+                                  "defect",
+                                  "extravasat"
+                            ]
+                      ]
+                },
+                {
+                      "id": "lad_clin",
+                      "label": "Presents with recurrent bacterial infections WITHOUT pus formation, delayed umbilical cord separation, and marked blood neutrophilia",
+                      "groups": [
+                            [
+                                  "no pus",
+                                  "absent pus",
+                                  "without pus",
+                                  "umbilical",
+                                  "neutrophilia"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "1. Rolling (Selectins ↔ Sialyl-Lewis X). 2. Integrin activation (chemokines). 3. Firm adhesion (Integrins/LFA-1 ↔ ICAM-1). 4. Diapedesis (PECAM-1) & chemotaxis (IL-8, C5a, LTB4).",
+                "mechanism": "In LAD-1, defective CD18 β2-integrins abolish firm adhesion, trapping neutrophils in the bloodstream (high WBC count) while leaving infected tissues devoid of neutrophils (no pus).",
+                "clinical": "Compare with Chronic Granulomatous Disease (NADPH oxidase defect), where neutrophils DO reach tissues and form pus/granulomas but fail to generate reactive oxygen species (respiratory burst) against catalase-positive organisms."
+          }
+    },
+    {
+          "id": "q_l12_var_buffy_spatial",
+          "topicId": "L12",
+          "mode": "apply",
+          "type": "spatial",
+          "bloom": "L3",
+          "highYield": true,
+          "diagramId": "blood",
+          "source": "MEDF1010 L12 · Centrifuged Whole Blood & Hematocrit Interpretation",
+          "prompt": "Clinical Spatial Drill: A patient with acute myeloid leukemia (WBC 180 × 10^9/L) and severe anemia (Hb 6.8 g/dL) has whole blood centrifuged. Click the layer that will be ABNORMALLY THICKENED and the layer that will be MARKEDLY REDUCED, then explain the difference between plasma and serum.",
+          "targetIds": [
+                "buffy",
+                "rbc"
+          ],
+          "whyPlaceholder": "Identify what occupies Layer B vs. Layer C and distinguish plasma from serum...",
+          "conceptUnits": [
+                {
+                      "id": "layers",
+                      "label": "Layer B (buffy coat = WBCs + platelets) thickens in leukemia; Layer C (packed RBCs / hematocrit) shrinks in anemia",
+                      "groups": [
+                            [
+                                  "buffy",
+                                  "wbc",
+                                  "leukocyte",
+                                  "platelet"
+                            ],
+                            [
+                                  "rbc",
+                                  "hematocrit",
+                                  "erythrocyte",
+                                  "anemia"
+                            ]
+                      ]
+                },
+                {
+                      "id": "plasma_serum",
+                      "label": "Plasma contains clotting factors (including fibrinogen); serum is plasma MINUS clotting factors after coagulation",
+                      "groups": [
+                            [
+                                  "plasma",
+                                  "fibrinogen",
+                                  "clotting factor"
+                            ],
+                            [
+                                  "serum",
+                                  "without",
+                                  "lacks",
+                                  "minus",
+                                  "clot"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [],
+          "model": {
+                "core": "Targets: Layer B (buffy coat — WBCs & platelets, markedly expanded in hyperleukocytosis) and Layer C (packed RBCs / hematocrit — markedly reduced in anemia). Plasma is the liquid supernatant of anticoagulated blood retaining fibrinogen and clotting factors; serum is the fluid remaining after blood clots (lacks fibrinogen/clotting factors).",
+                "mechanism": "Normal hematocrit is ~40–50% in adult males and ~36–44% in adult females; the buffy coat is normally <1%.",
+                "clinical": "Polycythemia vera expands Layer C (>55%), increasing blood viscosity and thrombosis risk."
+          }
+    },
+    {
+          "id": "q_l12_var_imm_saq",
+          "topicId": "L12",
+          "mode": "apply",
+          "type": "free_recall",
+          "bloom": "L4",
+          "isSaq": true,
+          "highYield": true,
+          "source": "MEDF1010 L12 · Innate vs. Adaptive Immunity, MHC I/II & Antibody Isotypes (SAQ Style)",
+          "prompt": "CLINICAL SAQ (Analysis): A viral respiratory infection triggers both innate and adaptive responses. (1) Contrast MHC Class I vs. MHC Class II in terms of which cells express them, origin of presented peptides, and which T-cell subset (CD8+ vs. CD4+) recognizes each. (2) Explain why IgM appears first in primary infection while IgG dominates secondary responses, and name the isotype protecting respiratory mucosa.",
+          "placeholder": "Contrast MHC I (all nucleated, endogenous, CD8+ CTL) vs MHC II (APCs, exogenous, CD4+ Th); explain primary IgM vs memory class-switched IgG & mucosal sIgA...",
+          "conceptUnits": [
+                {
+                      "id": "mhc1",
+                      "label": "MHC I: all nucleated cells + platelets; presents endogenous/intracellular (viral) peptides to CD8+ cytotoxic T cells",
+                      "groups": [
+                            [
+                                  "mhc i",
+                                  "mhc 1",
+                                  "class i",
+                                  "class 1"
+                            ],
+                            [
+                                  "nucleated",
+                                  "endogenous",
+                                  "intracellular",
+                                  "viral"
+                            ],
+                            [
+                                  "cd8",
+                                  "cytotoxic"
+                            ]
+                      ]
+                },
+                {
+                      "id": "mhc2",
+                      "label": "MHC II: professional APCs (dendritic cells, macrophages, B cells); presents exogenous/phagocytosed peptides to CD4+ helper T cells",
+                      "groups": [
+                            [
+                                  "mhc ii",
+                                  "mhc 2",
+                                  "class ii",
+                                  "class 2"
+                            ],
+                            [
+                                  "apc",
+                                  "dendritic",
+                                  "macrophage",
+                                  "b cell",
+                                  "exogenous"
+                            ],
+                            [
+                                  "cd4",
+                                  "helper"
+                            ]
+                      ]
+                },
+                {
+                      "id": "ig_kinetics",
+                      "label": "Primary response produces pentameric IgM first (fast, complement fixation); secondary response leverages memory B cells + class-switched high-affinity IgG; secretory IgA protects mucosa",
+                      "groups": [
+                            [
+                                  "igm",
+                                  "primary"
+                            ],
+                            [
+                                  "igg",
+                                  "secondary",
+                                  "memory",
+                                  "class switch"
+                            ],
+                            [
+                                  "iga",
+                                  "mucos"
+                            ]
+                      ]
+                }
+          ],
+          "misconceptions": [
+                {
+                      "regex": /mhc\s*(i|1|class\s*i).*cd4|mhc\s*(ii|2|class\s*ii).*cd8/i,
+                      "warning": "Swapped MHC–CD pairing",
+                      "whyWrong": "Use the Rule of 8: MHC I × CD8 = 8 (cytotoxic killing of virally infected nucleated cells); MHC II × CD4 = 8 (helper T activation by APCs)."
+                }
+          ],
+          "model": {
+                "core": "(1) MHC Class I is expressed on all nucleated cells (and platelets), presents endogenous/intracellular peptides (e.g., viral proteins) processed via the proteasome, and activates CD8+ cytotoxic T lymphocytes. MHC Class II is restricted to professional APCs (dendritic cells, macrophages, B cells), presents exogenous phagocytosed peptides, and activates CD4+ helper T cells. (2) Naive B cells express IgM first in primary infection (pentameric, potent complement activator). Helper T-cell cytokines drive somatic hypermutation and class switching, so secondary exposure rapidly produces abundant high-affinity IgG from memory B cells. Dimeric secretory IgA (sIgA) neutralizes pathogens at respiratory and GI mucosal surfaces.",
+                "mechanism": "CD8+ CTLs kill virus-infected cells via perforin/granzyme-induced apoptosis, while CD4+ Th cells orchestrate macrophage activation and B-cell affinity maturation.",
+                "clinical": "IgG is the ONLY antibody isotype that crosses the placenta (via FcRn) to confer passive immunity to the newborn."
+          }
+    }
   ];
 
   // =========================================================================
@@ -2534,6 +4996,70 @@
               <div class="text-xl font-extrabold mt-0.5 ${dueItems.length ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${dueItems.length}</div>
               <div class="text-[11px] text-slate-500 mt-0.5">Error-driven spacing</div>
             </div>
+          </div>
+        </section>
+
+        <!-- MEDF1010 Interactive Learning Site Quick Links -->
+        <section aria-label="MEDF1010 Interactive Learning Quick Links" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/80">Quick Links</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">cumed.vercel.app/medf1010</span>
+              </div>
+              <h2 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">MEDF1010 Health Sciences I · Interactive Learning Site</h2>
+            </div>
+            <a href="https://cumed.vercel.app/medf1010" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white hover:bg-teal-700 shadow-xs transition shrink-0">
+              <span>Open Main Site</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.25 5.5a.75.75 0 0 0-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 1 1.5 0v4A2.25 2.25 0 0 1 12.75 17h-8.5A2.25 2.25 0 0 1 2 14.75v-8.5A2.25 2.25 0 0 1 4.25 4h5a.75.75 0 0 1 0 1.5h-5Zm7.25-.75a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0V6.56l-5.22 5.22a.75.75 0 1 1-1.06-1.06l5.22-5.22h-1.69a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/></svg>
+            </a>
+          </div>
+
+          <!-- Visual Atlas Highlight -->
+          <a href="https://cumed.vercel.app/medf1010/atlas" target="_blank" rel="noopener noreferrer" class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 mb-3.5 rounded-xl bg-gradient-to-r from-indigo-50/90 via-teal-50/50 to-slate-50 dark:from-indigo-950/40 dark:via-teal-950/30 dark:to-slate-800/60 border border-indigo-200/80 dark:border-indigo-800/60 hover:border-indigo-400 dark:hover:border-indigo-500 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition">Visual Atlas · Diagrams, Animations &amp; Graphics</span>
+                  <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">/atlas</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 truncate">Interactive biochemical pathways, organelle schematics &amp; cellular animations</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-indigo-700 dark:text-indigo-300 shrink-0 self-start sm:self-center">
+              <span>Explore Atlas</span>
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg>
+            </span>
+          </a>
+
+          <!-- Chapter Modules (/01 - /12) -->
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chapter Modules (01 – 12)</span>
+            <span class="text-[11px] text-slate-400 dark:text-slate-500">Opens in new tab</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
+            ${TOPICS.map((t, idx) => {
+              const slug = String(idx + 1).padStart(2, '0');
+              const url = `https://cumed.vercel.app/medf1010/${slug}`;
+              return `
+                <a href="${url}" target="_blank" rel="noopener noreferrer" title="${t.code}: ${escapeHtml(t.title)} — cumed.vercel.app/medf1010/${slug}" class="group flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-teal-400 dark:hover:border-teal-600 hover:bg-teal-50/40 dark:hover:bg-teal-950/30 transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-[11px] font-mono font-extrabold px-1.5 py-1 rounded-lg shrink-0 ${t.saqPool ? 'bg-teal-100/90 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300' : 'bg-slate-200/80 text-slate-700 dark:bg-slate-700/70 dark:text-slate-200'}">${slug}</span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate group-hover:text-teal-700 dark:group-hover:text-teal-300 transition">${escapeHtml(t.title)}</div>
+                      <div class="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                        <span>${t.code}</span>
+                        ${t.saqPool ? '<span class="text-amber-700 dark:text-amber-400 font-semibold">· High-Yield SAQ</span>' : '<span>· Core</span>'}
+                      </div>
+                    </div>
+                  </div>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-teal-600 dark:group-hover:text-teal-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg>
+                </a>
+              `;
+            }).join('')}
           </div>
         </section>
 
