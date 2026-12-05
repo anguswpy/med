@@ -4,30 +4,60 @@ import { createAntibodyY, createGlowSprite, tagInfo } from '../engine/GeometryHe
 export function createImmuneHuntSim() {
   const group = new THREE.Group();
 
-  // Translucent Macrophage / Neutrophil body
+  // Translucent Macrophage / Neutrophil body + 6 animated pseudopods + internal lysosomes
   const wbc = new THREE.Group();
-  const wbcBody = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.35, 3),
-    new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, roughness: 0.25, clearcoat: 0.6, transparent: true, opacity: 0.42 })
-  );
+  const wbcMat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, roughness: 0.25, clearcoat: 0.6, transparent: true, opacity: 0.42 });
+  const wbcBody = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 3), wbcMat);
   const wbcNuc = new THREE.Mesh(
     new THREE.TorusKnotGeometry(0.45, 0.16, 48, 12),
     new THREE.MeshPhysicalMaterial({ color: 0x6366f1, roughness: 0.3, emissive: 0x4338ca, emissiveIntensity: 0.35 })
   );
   wbc.add(wbcBody, wbcNuc);
-  tagInfo(wbc, 'Macrophage / Neutrophil', 'Phagocytic white blood cell that engulfs bacteria into a phagolysosome.', '#6366f1');
+
+  const pseudopods = [];
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const pod = new THREE.Mesh(new THREE.SphereGeometry(0.42, 14, 12), wbcMat);
+    pod.userData = { angle: a, phase: i * 1.1 };
+    pod.position.set(Math.cos(a) * 1.15, Math.sin(i * 1.7) * 0.28, Math.sin(a) * 1.15);
+    wbc.add(pod);
+    pseudopods.push(pod);
+  }
+
+  const lysoMat = new THREE.MeshPhysicalMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.6 });
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const lyso = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), lysoMat);
+    lyso.position.set(Math.cos(a) * 0.72, Math.sin(a * 2) * 0.35, Math.sin(a) * 0.72);
+    wbc.add(lyso);
+  }
+
+  tagInfo(wbc, 'Macrophage / Neutrophil', 'Phagocytic white blood cell with extending pseudopods and internal lysosomes that digest engulfed bacteria.', '#6366f1');
   group.add(wbc);
 
-  // 10 Rod-shaped Bacteria
+  // 10 Rod-shaped Bacteria with animated flagella + evasion polysaccharide capsule
   const bactMat = new THREE.MeshPhysicalMaterial({ color: 0x34d399, roughness: 0.25, emissive: 0x059669, emissiveIntensity: 0.4 });
+  const flagMat = new THREE.MeshPhysicalMaterial({ color: 0x6ee7b7, roughness: 0.3 });
+  const capMat = new THREE.MeshPhysicalMaterial({ color: 0xfbbf24, roughness: 0.15, clearcoat: 0.8, transparent: true, opacity: 0.35 });
   const bacteria = [];
   for (let i = 0; i < 10; i++) {
-    const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.38, 8, 12), bactMat);
+    const b = new THREE.Group();
+    const rod = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.38, 8, 12), bactMat);
+    const flagCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -0.3, 0),
+      new THREE.Vector3(0.08, -0.48, 0.05),
+      new THREE.Vector3(-0.08, -0.66, -0.05),
+      new THREE.Vector3(0.05, -0.82, 0.04),
+    ]);
+    const flagellum = new THREE.Mesh(new THREE.TubeGeometry(flagCurve, 12, 0.02, 6, false), flagMat);
+    const capsule = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.44, 8, 12), capMat);
+    capsule.visible = false;
+
     const a = (i / 10) * Math.PI * 2;
-    const r = 2.4 + (i % 3) * 0.7;
-    b.userData = { basePos: new THREE.Vector3(Math.cos(a) * r, Math.sin(i * 1.3) * 0.8, Math.sin(a) * r), idx: i };
+    const r = 2.5 + (i % 3) * 0.65;
+    b.userData = { basePos: new THREE.Vector3(Math.cos(a) * r, Math.sin(i * 1.3) * 0.8, Math.sin(a) * r), idx: i, capsule };
     b.position.copy(b.userData.basePos);
-    b.add(createGlowSprite('#34d399', 0.65));
+    b.add(rod, flagellum, capsule, createGlowSprite('#34d399', 0.65));
     group.add(b);
     bacteria.push(b);
   }
@@ -46,6 +76,7 @@ export function createImmuneHuntSim() {
 
   function applyState(state) {
     antibodies.forEach((ab) => { ab.visible = state.scenario === 'opsonization'; });
+    bacteria.forEach((b) => { b.userData.capsule.visible = state.scenario === 'evasion'; });
   }
 
   function update(dt, elapsed, state) {
@@ -57,13 +88,19 @@ export function createImmuneHuntSim() {
       1 + Math.cos(elapsed * 1.9) * 0.06,
       1 + Math.sin(elapsed * 2.5) * 0.06
     );
+    pseudopods.forEach((pod) => {
+      const { angle, phase } = pod.userData;
+      const ext = 1.12 + Math.sin(elapsed * 2.4 + phase) * 0.22;
+      pod.position.x = Math.cos(angle) * ext;
+      pod.position.z = Math.sin(angle) * ext;
+    });
     wbc.rotation.y += dt * 0.2;
 
     const engulfed = Math.floor((state.time / 1000) * bacteria.length);
     bacteria.forEach((b, i) => {
       if (state.scenario !== 'evasion' && i < engulfed) {
-        b.position.lerp(new THREE.Vector3(Math.sin(i) * 0.4, Math.cos(i) * 0.4, 0), 0.08);
-        b.scale.setScalar(0.65);
+        b.position.lerp(new THREE.Vector3(Math.sin(i) * 0.45, Math.cos(i) * 0.45, 0), 0.08);
+        b.scale.setScalar(0.62);
       } else {
         const bp = b.userData.basePos;
         b.position.set(bp.x + Math.sin(elapsed * 1.5 + i) * 0.3, bp.y + Math.cos(elapsed * 1.2 + i) * 0.2, bp.z);
@@ -76,6 +113,7 @@ export function createImmuneHuntSim() {
       antibodies.forEach((ab, i) => {
         const target = bacteria[i % bacteria.length].position;
         ab.position.lerp(target, 0.04);
+        ab.lookAt(target);
       });
     }
   }
