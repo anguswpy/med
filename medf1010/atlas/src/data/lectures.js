@@ -117,19 +117,58 @@ export const LECTURES = [
   },
   {
     id: 'L06', mode: '3d', labs3d: [{ key: 'L06_lipo', label: 'Lipoprotein Cutaway' }], title: 'Lipids & Derivatives', subtitle: 'Lipoproteins, β-oxidation & Familial Hypercholesterolemia',
-    diagramTitle: 'Ultracentrifugation Density Gradient & Composition (%TG / %Chol / %Protein)',
+    diagramTitle: 'Lipoprotein Relative Size & Composition (Chylomicron → HDL)',
     diagramSvg: `
-      <svg viewBox="0 0 680 155" width="100%" style="background:#080d18;border-radius:12px;">
-        <text x="15" y="24" fill="#94a3b8" font-size="11" font-weight="700">LOWEST DENSITY (TOP)</text>
-        <text x="15" y="142" fill="#94a3b8" font-size="11" font-weight="700">HIGHEST DENSITY (BOTTOM)</text>
-        <text x="200" y="34" fill="#fbbf24" font-size="12" font-weight="700">Chylomicron</text>
-        <rect x="300" y="22" width="260" height="16" rx="4" fill="#fbbf24"/><rect x="562" y="22" width="18" height="16" rx="2" fill="#fb7185"/><rect x="582" y="22" width="8" height="16" rx="2" fill="#a78bfa"/>
-        <text x="200" y="66" fill="#38bdf8" font-size="12" font-weight="700">VLDL</text>
-        <rect x="300" y="54" width="170" height="16" rx="4" fill="#fbbf24"/><rect x="472" y="54" width="60" height="16" rx="2" fill="#fb7185"/><rect x="534" y="54" width="26" height="16" rx="2" fill="#a78bfa"/>
-        <text x="200" y="98" fill="#fb7185" font-size="12" font-weight="700">LDL</text>
-        <rect x="300" y="86" width="26" height="16" rx="2" fill="#fbbf24"/><rect x="328" y="86" width="150" height="16" rx="4" fill="#fb7185"/><rect x="480" y="86" width="66" height="16" rx="4" fill="#a78bfa"/>
-        <text x="200" y="130" fill="#34d399" font-size="12" font-weight="700">HDL</text>
-        <rect x="300" y="118" width="14" height="16" rx="2" fill="#fbbf24"/><rect x="316" y="118" width="60" height="16" rx="2" fill="#fb7185"/><rect x="378" y="118" width="150" height="16" rx="4" fill="#a78bfa"/>
+      <svg viewBox="0 0 740 230" width="100%" style="background:#080d18;border-radius:12px;display:block;font-family:inherit;">
+        <!-- Legend -->
+        <circle cx="30" cy="22" r="5.5" fill="#fbbf24"/><text x="42" y="26" fill="#cbd5e1" font-size="11" font-weight="600">Triglyceride (TG)</text>
+        <circle cx="165" cy="22" r="5.5" fill="#fb7185"/><text x="177" y="26" fill="#cbd5e1" font-size="11" font-weight="600">Cholesterol</text>
+        <circle cx="275" cy="22" r="5.5" fill="#a78bfa"/><text x="287" y="26" fill="#cbd5e1" font-size="11" font-weight="600">Protein</text>
+        <text x="716" y="26" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">Size ↓  ·  Density ↑</text>
+
+        <!-- Chylomicron (r=46, C=289.03) -->
+        <g transform="translate(115, 108) rotate(-90)">
+          <circle r="46" fill="none" stroke="#fbbf24" stroke-width="16" stroke-dasharray="254.35 289.03"/>
+          <circle r="46" fill="none" stroke="#fb7185" stroke-width="16" stroke-dasharray="26.01 289.03" stroke-dashoffset="-254.35"/>
+          <circle r="46" fill="none" stroke="#a78bfa" stroke-width="16" stroke-dasharray="8.67 289.03" stroke-dashoffset="-280.36"/>
+        </g>
+        <text x="115" y="112" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">85% TG</text>
+        <text x="115" y="182" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Chylomicron</text>
+        <text x="115" y="198" text-anchor="middle" fill="#94a3b8" font-size="11">75–1200 nm</text>
+        <text x="115" y="213" text-anchor="middle" fill="#64748b" font-size="10">&lt; 0.95 g/mL</text>
+
+        <!-- VLDL (r=34, C=213.63) -->
+        <g transform="translate(305, 108) rotate(-90)">
+          <circle r="34" fill="none" stroke="#fbbf24" stroke-width="14" stroke-dasharray="128.18 213.63"/>
+          <circle r="34" fill="none" stroke="#fb7185" stroke-width="14" stroke-dasharray="53.41 213.63" stroke-dashoffset="-128.18"/>
+          <circle r="34" fill="none" stroke="#a78bfa" stroke-width="14" stroke-dasharray="32.04 213.63" stroke-dashoffset="-181.59"/>
+        </g>
+        <text x="305" y="112" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">55% TG</text>
+        <text x="305" y="182" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">VLDL</text>
+        <text x="305" y="198" text-anchor="middle" fill="#94a3b8" font-size="11">30–80 nm</text>
+        <text x="305" y="213" text-anchor="middle" fill="#64748b" font-size="10">0.95–1.006 g/mL</text>
+
+        <!-- LDL (r=24, C=150.80) -->
+        <g transform="translate(475, 108) rotate(-90)">
+          <circle r="24" fill="none" stroke="#fbbf24" stroke-width="12" stroke-dasharray="18.10 150.80"/>
+          <circle r="24" fill="none" stroke="#fb7185" stroke-width="12" stroke-dasharray="84.45 150.80" stroke-dashoffset="-18.10"/>
+          <circle r="24" fill="none" stroke="#a78bfa" stroke-width="12" stroke-dasharray="48.25 150.80" stroke-dashoffset="-102.55"/>
+        </g>
+        <text x="475" y="111" text-anchor="middle" fill="#fb7185" font-size="9.5" font-weight="700">45% Chol</text>
+        <text x="475" y="182" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">LDL</text>
+        <text x="475" y="198" text-anchor="middle" fill="#94a3b8" font-size="11">18–25 nm</text>
+        <text x="475" y="213" text-anchor="middle" fill="#64748b" font-size="10">1.019–1.063 g/mL</text>
+
+        <!-- HDL (r=16, C=100.53) -->
+        <g transform="translate(625, 108) rotate(-90)">
+          <circle r="16" fill="none" stroke="#fbbf24" stroke-width="10" stroke-dasharray="6.03 100.53"/>
+          <circle r="16" fill="none" stroke="#fb7185" stroke-width="10" stroke-dasharray="27.14 100.53" stroke-dashoffset="-6.03"/>
+          <circle r="16" fill="none" stroke="#a78bfa" stroke-width="10" stroke-dasharray="67.36 100.53" stroke-dashoffset="-33.17"/>
+        </g>
+        <text x="625" y="111" text-anchor="middle" fill="#34d399" font-size="9" font-weight="700">50% Prot</text>
+        <text x="625" y="182" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">HDL</text>
+        <text x="625" y="198" text-anchor="middle" fill="#94a3b8" font-size="11">5–12 nm</text>
+        <text x="625" y="213" text-anchor="middle" fill="#64748b" font-size="10">1.063–1.21 g/mL</text>
       </svg>`,
     table: {
       title: 'Human Plasma Lipoproteins',

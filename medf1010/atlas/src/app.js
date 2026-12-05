@@ -130,22 +130,15 @@ const sceneManager = new SceneManager(canvas, () => {
 function renderSyllabus() {
   const q = searchInput.value.trim().toLowerCase();
   const filtered = LECTURES.filter((l) => !q || l.id.toLowerCase().includes(q) || l.title.toLowerCase().includes(q));
-  const part1 = filtered.filter((l) => LECTURES.indexOf(l) < 6);
-  const part2 = filtered.filter((l) => LECTURES.indexOf(l) >= 6);
 
-  const renderGroup = (label, items) => {
-    if (!items.length) return '';
-    return `<div class="rail-group">${label}</div>` + items.map((l) => {
-      const num = parseInt(l.id.slice(1), 10);
-      return `
+  syllabusList.innerHTML = filtered.map((l) => {
+    const num = parseInt(l.id.slice(1), 10);
+    return `
       <button class="rail-item ${l.id === activeId ? 'active' : ''}" data-id="${l.id}">
         <span class="rail-code">${num}</span>
         <span class="rail-title">${l.title}</span>
       </button>`;
-    }).join('');
-  };
-
-  syllabusList.innerHTML = renderGroup('Biomolecules & Metabolism', part1) + renderGroup('Living Cell & Blood Biology', part2);
+  }).join('');
   syllabusList.querySelectorAll('.rail-item').forEach((b) => b.addEventListener('click', () => loadRoute(b.dataset.id)));
   overviewBtn.classList.toggle('active', activeId === 'overview');
 }
