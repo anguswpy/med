@@ -65,15 +65,15 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers, a
       </section>
     ` : ''}
 
-    ${lec.table ? `
+    ${[...(lec.table ? [lec.table] : []), ...(lec.tables || [])].map((tbl) => `
       <section class="section-card">
-        <h2>${lec.table.title}</h2>
+        <h2>${tbl.title}</h2>
         <table class="atlas-table">
-          <thead><tr>${lec.table.headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
-          <tbody>${lec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+          <thead><tr>${tbl.headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${tbl.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
       </section>
-    ` : ''}
+    `).join('')}
   `;
 
   if (is3D) {

@@ -24,6 +24,19 @@ export const LECTURES = [
         ['4° Quaternary', 'Non-covalent subunit interactions', 'Hemoglobin (α₂β₂ + 4 Heme)'],
       ],
     },
+    tables: [
+      {
+        title: '20 Amino Acids by R-Group Classification',
+        headers: ['R-Group Class', 'Amino Acids', 'Key Property & Clinical/Structural Role'],
+        rows: [
+          ['Nonpolar Aliphatic', 'Gly, Ala, Val, Leu, Ile, Met, Pro', 'Hydrophobic core; Proline (imino ring) kinks α-helices; Glycine allows tight turns'],
+          ['Aromatic', 'Phe, Tyr, Trp', 'UV absorbance at 280 nm; Tyr is a phosphorylation & catecholamine precursor'],
+          ['Polar Uncharged', 'Ser, Thr, Cys, Asn, Gln', 'H-bonding; Ser/Thr/Tyr phosphorylated; Cys forms disulfide bonds (-S-S-)'],
+          ['Positively Charged (Basic)', 'Lys, Arg, His', 'Protonated at pH 7.4; Histidine (pKₐ ≈ 6.0) buffers blood & coordinates heme Fe²⁺'],
+          ['Negatively Charged (Acidic)', 'Asp, Glu', 'Deprotonated at pH 7.4; β6 Glu→Val mutation causes HbS polymerization'],
+        ],
+      },
+    ],
   },
   {
     id: 'L03', mode: '3d', labs3d: [{ key: 'L03_enzyme', label: '3D Enzyme & Inhibition' }], lab2d: 'L03', title: 'Biocatalysis (Enzymes)', subtitle: 'Induced fit, Lineweaver-Burk kinetics & inhibition',
@@ -58,6 +71,49 @@ export const LECTURES = [
         ['DNP (Uncoupler)', 'IMM H⁺ Leak', 'Continues / Increases', 'Halts (Heat released)'],
       ],
     },
+    diagramTitle: 'Fed vs Fasting Liver Metabolism Flowchart',
+    diagramSvg: `
+      <svg viewBox="0 0 760 270" width="100%" style="max-width:760px;height:auto;display:block;margin:8px 0;font-family:inherit;">
+        <defs>
+          <marker id="arr-l05" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+          </marker>
+        </defs>
+        <!-- Fed State Column -->
+        <rect x="16" y="14" width="348" height="242" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.5"/>
+        <text x="190" y="38" text-anchor="middle" fill="#10b981" font-size="13" font-weight="700">FED STATE (High Insulin / Glucagon ↓)</text>
+        <rect x="40" y="54" width="300" height="36" rx="6" fill="#0f172a" stroke="#10b981"/>
+        <text x="190" y="76" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Blood Glucose ↑ → Hepatocyte Uptake (GLUT2)</text>
+        <line x1="190" y1="90" x2="190" y2="112" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-l05)"/>
+        <rect x="40" y="114" width="140" height="52" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+        <text x="110" y="136" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700">Glycogenesis ↑</text>
+        <text x="110" y="154" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Glycogen Synthase (+)</text>
+        <rect x="200" y="114" width="140" height="52" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+        <text x="270" y="136" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700">Glycolysis &amp; PDH ↑</text>
+        <text x="270" y="154" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Acetyl-CoA → Lipogenesis</text>
+        <line x1="270" y1="166" x2="270" y2="188" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-l05)"/>
+        <rect x="40" y="190" width="300" height="48" rx="6" fill="#0f172a" stroke="#10b981"/>
+        <text x="190" y="211" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">VLDL Export &amp; Energy Storage</text>
+        <text x="190" y="227" text-anchor="middle" fill="#94a3b8" font-size="10.5">Malonyl-CoA inhibits CPT-1 (β-oxidation OFF)</text>
+
+        <!-- Fasting State Column -->
+        <rect x="396" y="14" width="348" height="242" rx="10" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="570" y="38" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="700">FASTING STATE (High Glucagon / Insulin ↓)</text>
+        <rect x="420" y="54" width="300" height="36" rx="6" fill="#0f172a" stroke="#f59e0b"/>
+        <text x="570" y="76" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">cAMP / PKA Activation → Mobilize Fuels</text>
+        <line x1="570" y1="90" x2="570" y2="112" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-l05)"/>
+        <rect x="420" y="114" width="140" height="52" rx="6" fill="#0f172a" stroke="#fb923c"/>
+        <text x="490" y="136" text-anchor="middle" fill="#fb923c" font-size="11.5" font-weight="700">Glycogenolysis ↑</text>
+        <text x="490" y="154" text-anchor="middle" fill="#cbd5e1" font-size="10.5">First 12–24h Glucose</text>
+        <rect x="580" y="114" width="140" height="52" rx="6" fill="#0f172a" stroke="#fb923c"/>
+        <text x="650" y="136" text-anchor="middle" fill="#fb923c" font-size="11.5" font-weight="700">Gluconeogenesis ↑</text>
+        <text x="650" y="154" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Lactate, Ala, Glycerol</text>
+        <line x1="650" y1="166" x2="650" y2="188" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-l05)"/>
+        <rect x="420" y="190" width="300" height="48" rx="6" fill="#0f172a" stroke="#f59e0b"/>
+        <text x="570" y="211" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">β-Oxidation ↑ → Ketogenesis</text>
+        <text x="570" y="227" text-anchor="middle" fill="#94a3b8" font-size="10.5">Ketone bodies exported to Brain &amp; Muscle</text>
+      </svg>
+    `,
   },
   {
     id: 'L06', mode: '3d', labs3d: [{ key: 'L06_lipo', label: 'Lipoprotein Cutaway' }], title: 'Lipids & Derivatives', subtitle: 'Lipoproteins, β-oxidation & Familial Hypercholesterolemia',
@@ -96,6 +152,18 @@ export const LECTURES = [
         ['Non-Membranous', 'Ribosomes, Centrosome, Cytoskeleton', 'Translation, spindle & mechanical support'],
       ],
     },
+    tables: [
+      {
+        title: 'Selective Membrane Permeability',
+        headers: ['Molecule Class', 'Examples', 'Bilayer Permeability', 'Transport Mechanism'],
+        rows: [
+          ['Small Nonpolar Gases', 'O₂, CO₂, N₂', 'Freely permeable', 'Simple diffusion down concentration gradient'],
+          ['Small Uncharged Polar', 'H₂O, Urea, Glycerol', 'Partially permeable', 'Slow simple diffusion; rapid via Aquaporins (H₂O)'],
+          ['Large Uncharged Polar', 'Glucose, Sucrose', 'Impermeable', 'Facilitated diffusion (GLUT) or Na⁺-linked symport (SGLT)'],
+          ['Charged Ions', 'Na⁺, K⁺, Ca²⁺, Cl⁻, H⁺', 'Impermeable', 'Ion channels (passive) or ATPase pumps (active)'],
+        ],
+      },
+    ],
   },
   {
     id: 'L08', mode: '3d', labs3d: [{ key: 'L08_kinesin', label: 'Kinesin & Cytoskeleton' }, { key: 'L08_secretory', label: 'Secretory & I-Cell' }], title: 'Cellular Transport & Cytoskeleton', subtitle: 'Kinesin motor on 13-protofilament Microtubule & M6P sorting',
@@ -155,6 +223,20 @@ export const LECTURES = [
         ['Ligands', 'Epinephrine / Norepinephrine', 'Insulin / Growth Factors'],
       ],
     },
+    tables: [
+      {
+        title: 'Six Modes of Intercellular Signaling',
+        headers: ['Mode', 'Distance', 'Signal Carrier', 'Example'],
+        rows: [
+          ['Endocrine', 'Long-range (systemic)', 'Hormones via bloodstream', 'Insulin from β-cells to liver/muscle'],
+          ['Paracrine', 'Local (adjacent cells)', 'Diffusible local mediators', 'Histamine, NO, growth factors'],
+          ['Autocrine', 'Self-signaling', 'Secreted ligand binds own receptor', 'IL-2 in activated T-cells'],
+          ['Synaptic', 'Across synaptic cleft (~20 nm)', 'Neurotransmitters', 'Acetylcholine at neuromuscular junction'],
+          ['Juxtacrine (Contact)', 'Direct cell–cell contact', 'Membrane-bound ligand & receptor', 'Notch–Delta, MHC–TCR'],
+          ['Intracrine', 'Intracellular', 'Lipophilic ligand crosses membrane', 'Cortisol, Thyroid hormone (T₃)'],
+        ],
+      },
+    ],
   },
   {
     id: 'L12', mode: '3d', labs3d: [{ key: 'L12_clot', label: 'Blood Clotting & Haemostasis' }, { key: 'L12_immune', label: 'White Blood Cell Hunt' }], title: 'The Biology of Blood Cells', subtitle: 'Haemostasis clotting cascade, RBCs, platelets & immune hunt',
@@ -168,5 +250,47 @@ export const LECTURES = [
         ['Leukocytes (WBC)', 'Innate & Adaptive', 'Phagocytosis (Neutrophil/Macrophage) & Antibodies (B-cell)'],
       ],
     },
+    diagramTitle: 'Primary vs Secondary Haemostasis Cascade Flowchart',
+    diagramSvg: `
+      <svg viewBox="0 0 760 250" width="100%" style="max-width:760px;height:auto;display:block;margin:8px 0;font-family:inherit;">
+        <defs>
+          <marker id="arr-l12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+          </marker>
+        </defs>
+        <!-- Primary Haemostasis -->
+        <rect x="16" y="14" width="348" height="222" rx="10" fill="rgba(244,63,94,0.08)" stroke="#f43f5e" stroke-width="1.5"/>
+        <text x="190" y="38" text-anchor="middle" fill="#f43f5e" font-size="13" font-weight="700">PRIMARY HAEMOSTASIS (Platelet Plug)</text>
+        <rect x="40" y="54" width="300" height="36" rx="6" fill="#0f172a" stroke="#f43f5e"/>
+        <text x="190" y="76" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">Endothelial Injury → Vasoconstriction + vWF</text>
+        <line x1="190" y1="90" x2="190" y2="110" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-l12)"/>
+        <rect x="40" y="112" width="300" height="44" rx="6" fill="#0f172a" stroke="#fb7185"/>
+        <text x="190" y="131" text-anchor="middle" fill="#fb7185" font-size="11.5" font-weight="700">Adhesion &amp; Activation</text>
+        <text x="190" y="147" text-anchor="middle" fill="#cbd5e1" font-size="10.5">GpIb–vWF binding → ADP &amp; TXA₂ release</text>
+        <line x1="190" y1="156" x2="190" y2="176" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-l12)"/>
+        <rect x="40" y="178" width="300" height="44" rx="6" fill="#0f172a" stroke="#f43f5e"/>
+        <text x="190" y="197" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">Aggregation (GpIIb/IIIa + Fibrinogen)</text>
+        <text x="190" y="213" text-anchor="middle" fill="#94a3b8" font-size="10.5">Forms temporary, unstable platelet plug</text>
+
+        <!-- Secondary Haemostasis -->
+        <rect x="396" y="14" width="348" height="222" rx="10" fill="rgba(59,130,246,0.08)" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="570" y="38" text-anchor="middle" fill="#3b82f6" font-size="13" font-weight="700">SECONDARY HAEMOSTASIS (Fibrin Clot)</text>
+        <rect x="420" y="54" width="142" height="42" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+        <text x="491" y="72" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">Intrinsic (aPTT)</text>
+        <text x="491" y="88" text-anchor="middle" fill="#cbd5e1" font-size="10">XII → XI → IX → VIII</text>
+        <rect x="578" y="54" width="142" height="42" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+        <text x="649" y="72" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">Extrinsic (PT/INR)</text>
+        <text x="649" y="88" text-anchor="middle" fill="#cbd5e1" font-size="10">Tissue Factor + VII</text>
+        <line x1="491" y1="96" x2="550" y2="114" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-l12)"/>
+        <line x1="649" y1="96" x2="590" y2="114" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-l12)"/>
+        <rect x="420" y="116" width="300" height="42" rx="6" fill="#0f172a" stroke="#60a5fa"/>
+        <text x="570" y="134" text-anchor="middle" fill="#60a5fa" font-size="11.5" font-weight="700">Common Pathway: Factor X + V</text>
+        <text x="570" y="150" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Prothrombin (II) → Thrombin (IIa)</text>
+        <line x1="570" y1="158" x2="570" y2="176" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-l12)"/>
+        <rect x="420" y="178" width="300" height="44" rx="6" fill="#0f172a" stroke="#3b82f6"/>
+        <text x="570" y="197" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">Fibrinogen (I) → Fibrin Mesh (XIIIa)</text>
+        <text x="570" y="213" text-anchor="middle" fill="#94a3b8" font-size="10.5">Cross-linked stable clot</text>
+      </svg>
+    `,
   },
 ];

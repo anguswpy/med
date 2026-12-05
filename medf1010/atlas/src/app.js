@@ -235,6 +235,10 @@ window.addEventListener('resize', () => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeFullscreen();
 });
+window.addEventListener('hashchange', () => {
+  const h = window.location.hash.replace('#', '');
+  if (h && h !== activeId) loadRoute(h);
+});
 
 const hash = window.location.hash.replace('#', '');
 loadRoute(hash || 'L12');
