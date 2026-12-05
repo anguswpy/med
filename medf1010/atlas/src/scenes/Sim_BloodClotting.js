@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createBiconcaveRBC } from '../engine/GeometryHelpers.js';
+import { createBiconcaveRBC, tagInfo } from '../engine/GeometryHelpers.js';
 import { getOrganicBumpTexture } from '../engine/ProceduralTextures.js';
 
 function createThickCutawayVessel() {
@@ -67,6 +67,7 @@ export function createBloodClottingSim() {
 
   // 1. Solid Thick-Walled Curved Blood Vessel
   const vessel = createThickCutawayVessel();
+  tagInfo(vessel, 'Blood Vessel Wall', 'Three-layered artery: outer adventitia, crimson tunica media smooth muscle, and inner endothelium.', '#d48382');
   group.add(vessel);
 
   // Flush recessed dark-crimson breach on the inner back wall (z = -1.78)
@@ -83,6 +84,7 @@ export function createBloodClottingSim() {
   const rbcCount = 75;
   const rbcProto = createBiconcaveRBC(0xc81e2e);
   const rbcInst = new THREE.InstancedMesh(rbcProto.geometry, rbcProto.material, rbcCount);
+  tagInfo(rbcInst, 'Red Blood Cell (7.5 µm)', 'Anucleate biconcave erythrocyte packed with Hemoglobin for O₂/CO₂ transport.', '#c81e2e');
   group.add(rbcInst);
 
   const rbcData = Array.from({ length: rbcCount }, (_, i) => ({
@@ -106,6 +108,7 @@ export function createBloodClottingSim() {
     emissiveIntensity: 0.22,
   });
   const platInst = new THREE.InstancedMesh(platGeo, platMat, platCount);
+  tagInfo(platInst, 'Platelets (2.5 µm)', 'Turn spiky upon activation, adhering to exposed collagen to form the primary haemostatic plug.', '#e7c552');
   group.add(platInst);
 
   const platData = Array.from({ length: platCount }, (_, i) => ({
@@ -140,6 +143,7 @@ export function createBloodClottingSim() {
     fibrinGroup.add(strand);
     fibrinStrands.push(strand);
   }
+  tagInfo(fibrinGroup, 'Fibrin Mesh', 'Insoluble fibrin polymer cleaved from fibrinogen by thrombin to stabilize the clot.', '#fff1bd');
   group.add(fibrinGroup);
 
   const dummy = new THREE.Object3D();

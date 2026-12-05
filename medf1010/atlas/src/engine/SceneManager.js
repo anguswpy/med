@@ -3,9 +3,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export class SceneManager {
-  constructor(canvas, onTick) {
+  constructor(canvas, onTick, onHover = null) {
     this.canvas = canvas;
     this.onTick = onTick;
+    this.onHover = onHover;
+    this.raycaster = new THREE.Raycaster();
+    this.pointer = new THREE.Vector2();
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
@@ -51,6 +54,33 @@ export class SceneManager {
 
     this._lastTime = performance.now();
     this._raf = requestAnimationFrame((now) => this._loop(now));
+
+    this._onPointerMove = (e) => {
+      if (!this.onHover || !this.activeModule) return;
+      const rect = this.canvas.getBoundingClientRect();
+      this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      this.raycaster.setFromCamera(this.pointer, this.camera);
+      const hits = this.raycaster.intersectObjects(this.activeModule.group.children, true);
+      let info = null;
+      for (const h of hits) {
+        if (!h.object.visible) continue;
+        let cur = h.object;
+        while (cur) {
+          if (cur.userData?.info) { info = cur.userData.info; break; }
+          cur = cur.parent;
+        }
+        if (info) break;
+      }
+      this.canvas.style.cursor = info ? 'pointer' : 'grab';
+      this.onHover(info, e.clientX, e.clientY);
+    };
+    this._onPointerLeave = () => {
+      this.canvas.style.cursor = 'grab';
+      if (this.onHover) this.onHover(null, 0, 0);
+    };
+    this.canvas.addEventListener('pointermove', this._onPointerMove);
+    this.canvas.addEventListener('pointerleave', this._onPointerLeave);
   }
 
   _setupLights() {

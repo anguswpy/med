@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createAntibodyY, createGlowSprite } from '../engine/GeometryHelpers.js';
+import { createAntibodyY, createGlowSprite, tagInfo } from '../engine/GeometryHelpers.js';
 
 export function createImmuneHuntSim() {
   const group = new THREE.Group();
@@ -15,6 +15,7 @@ export function createImmuneHuntSim() {
     new THREE.MeshPhysicalMaterial({ color: 0x6366f1, roughness: 0.3, emissive: 0x4338ca, emissiveIntensity: 0.35 })
   );
   wbc.add(wbcBody, wbcNuc);
+  tagInfo(wbc, 'Macrophage / Neutrophil', 'Phagocytic white blood cell that engulfs bacteria into a phagolysosome.', '#6366f1');
   group.add(wbc);
 
   // 10 Rod-shaped Bacteria

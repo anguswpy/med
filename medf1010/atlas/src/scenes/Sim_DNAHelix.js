@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tagInfo } from '../engine/GeometryHelpers.js';
 
 export function createDNAHelixSim() {
   const group = new THREE.Group();
@@ -42,6 +43,7 @@ export function createDNAHelixSim() {
     new THREE.MeshPhysicalMaterial({ color: 0xf43f5e, roughness: 0.25, emissive: 0xe11d48, emissiveIntensity: 0.35 })
   );
   helicase.rotation.x = Math.PI / 2;
+  tagInfo(helicase, 'DNA Helicase', 'Ring enzyme that unzips the double helix by breaking H-bonds between base pairs.', '#f43f5e');
   group.add(helicase);
 
   const defaultState = { scenario: 'fork', time: 320, running: false };

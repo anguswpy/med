@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 
+export function tagInfo(obj, title, body, color = '#38bdf8') {
+  if (obj) obj.userData.info = { title, body, color };
+  return obj;
+}
+
 export const CPK = {
   C: 0x334155,
   H: 0xf1f5f9,

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createAtom, createBond, createGlowSprite } from '../engine/GeometryHelpers.js';
+import { createAtom, createBond, createGlowSprite, tagInfo } from '../engine/GeometryHelpers.js';
 
 function createWaterMolecule() {
   const mol = new THREE.Group();
@@ -15,7 +15,8 @@ function createWaterMolecule() {
   const b2 = createBond(o.position, h2.position, 0.055, 0xcbd5e1);
   const gNeg = createGlowSprite('#ef4444', 0.85);
   mol.add(o, h1, h2, b1, b2, gNeg);
-  mol.userData = { o, h1, h2 };
+  tagInfo(mol, 'Water Molecule (H₂O)', '104.5° bent polar dipole: Oxygen (δ-) attracts neighboring Hydrogens (δ+).', '#ef4444');
+  mol.userData = { ...mol.userData, o, h1, h2 };
   return mol;
 }
 
@@ -75,6 +76,7 @@ export function createWaterHBondsSim() {
   hoppingProton.material.color.setHex(0x2dd4bf);
   hoppingProton.material.emissive.setHex(0x2dd4bf);
   hoppingProton.add(createGlowSprite('#2dd4bf', 1.25));
+  tagInfo(hoppingProton, 'Hopping Proton (H⁺)', 'Cascades across H-bonds via the Grotthuss mechanism far faster than Na⁺ or K⁺.', '#2dd4bf');
   protonGroup.add(hoppingProton);
 
   // 2. Tetrahedral H-Bond Network

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tagInfo } from '../engine/GeometryHelpers.js';
 
 const LP_DATA = {
   chylomicron: { scale: 2.25, tg: 86, chol: 5, prot: 2, apo: 1, diam: '75–1200 nm', dens: '< 0.95' },
@@ -22,6 +23,7 @@ export function createLipoproteinSim() {
       side: THREE.DoubleSide,
     })
   );
+  tagInfo(shell, 'Phospholipid Monolayer', 'Amphipathic outer shell solubilizing hydrophobic lipids in plasma.', '#38bdf8');
   group.add(shell);
 
   // 2. 120 Instanced Polar Phospholipid Head Spheres on outer shell
@@ -58,6 +60,7 @@ export function createLipoproteinSim() {
     coreInst.setMatrixAt(i, dummy.matrix);
   }
   coreInst.instanceMatrix.needsUpdate = true;
+  tagInfo(coreInst, 'Hydrophobic Lipid Core', 'Packed with Triglycerides (gold) and Cholesteryl Esters (coral-rose).', '#fbbf24');
   group.add(coreInst);
 
   // 4. 6 Apolipoprotein Ribbons
@@ -70,6 +73,7 @@ export function createLipoproteinSim() {
     ribbon.rotation.set(i * 0.65, i * 1.15, i * 0.45);
     apoGroup.add(ribbon);
   }
+  tagInfo(apoGroup, 'Apolipoproteins', 'Surface proteins (e.g. ApoB-100 on LDL) that bind cellular receptors.', '#a78bfa');
   group.add(apoGroup);
 
   const defaultState = { scenario: 'ldl', time: 500, running: true };

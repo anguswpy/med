@@ -18,6 +18,7 @@ const fsStage = document.getElementById('fs-stage');
 const fsControls = document.getElementById('fs-controls');
 const fsTitle = document.getElementById('fs-title');
 const canvas = document.getElementById('three-canvas');
+const hoverTooltip = document.getElementById('hover-tooltip');
 
 let activeId = 'L12';
 let activeLabKey = 'L12_clot';
@@ -67,6 +68,23 @@ const sceneManager = new SceneManager(canvas, () => {
     }
     syncTourBanner(t);
   }
+}, (info, cx, cy) => {
+  if (!info) {
+    hoverTooltip.classList.add('hidden');
+    return;
+  }
+  hoverTooltip.classList.remove('hidden');
+  hoverTooltip.innerHTML = `
+    <div class="hover-tooltip-head">
+      <span class="swatch" style="background:${info.color || '#38bdf8'};"></span>
+      <span>${info.title}</span>
+    </div>
+    <div class="hover-tooltip-body">${info.body}</div>
+  `;
+  const left = Math.min(window.innerWidth - 285, cx + 16);
+  const top = Math.min(window.innerHeight - 120, cy + 16);
+  hoverTooltip.style.left = `${Math.max(8, left)}px`;
+  hoverTooltip.style.top = `${Math.max(8, top)}px`;
 });
 
 function renderSyllabus() {

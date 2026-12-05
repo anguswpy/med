@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tagInfo } from '../engine/GeometryHelpers.js';
 import { getOrganicBumpTexture } from '../engine/ProceduralTextures.js';
 
 export function createCellExplorerSim() {
@@ -19,6 +20,7 @@ export function createCellExplorerSim() {
     })
   );
   plasma.rotation.y = -Math.PI * 0.19;
+  tagInfo(plasma, 'Plasma Membrane', 'Selective amphipathic phospholipid bilayer separating cytosol from extracellular fluid.', '#38bdf8');
   group.add(plasma);
 
   const cytoCount = 70;
@@ -76,6 +78,7 @@ export function createCellExplorerSim() {
   }
   poreInst.instanceMatrix.needsUpdate = true;
   nucleusGroup.add(nucEnv, nucleolus, chromatin, poreInst);
+  tagInfo(nucleusGroup, 'Nucleus & Nuclear Pores', 'Double-membraned organelle housing DNA chromatin, nuclear pores, and rRNA-producing nucleolus.', '#7c3aed');
   group.add(nucleusGroup);
 
   // 3. Concentric Rough ER Sheets studded with Ribosomes + Smooth ER Tubules
@@ -103,6 +106,7 @@ export function createCellExplorerSim() {
   riboInst.instanceMatrix.needsUpdate = true;
   erGroup.add(riboInst);
   erGroup.userData.base = new THREE.Vector3(0, 0, 0);
+  tagInfo(erGroup, 'Rough ER & Ribosomes', 'Concentric cisternae studded with ribosomes for membrane and secretory protein synthesis.', '#4f46e5');
   group.add(erGroup);
 
   // 4. 5-Cisterna Golgi Apparatus + 6 Animated Budding Vesicles
@@ -127,6 +131,7 @@ export function createCellExplorerSim() {
     golgiGroup.add(v);
     vesicles.push({ mesh: v, phase: i * 0.2 });
   }
+  tagInfo(golgiGroup, 'Golgi Apparatus & Vesicles', '5-cisterna stack that modifies, sorts (M6P tag), and buds secretory vesicles.', '#14b8a6');
   group.add(golgiGroup);
 
   // 5. 4 Cutaway Mitochondria with Folded Inner Cristae
@@ -156,6 +161,7 @@ export function createCellExplorerSim() {
       new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xd97706, emissiveIntensity: 0.55 })
     );
     mGroup.add(outer, cristae);
+    tagInfo(mGroup, 'Mitochondrion & Cristae', 'Double-membraned powerhouse; folded inner cristae host ETC and ATP Synthase.', '#f59e0b');
     group.add(mGroup);
     return mGroup;
   });
@@ -173,6 +179,7 @@ export function createCellExplorerSim() {
     new THREE.MeshStandardMaterial({ color: 0xfda4af, emissive: 0xe11d48, emissiveIntensity: 0.5 })
   );
   lysoGroup.add(lysoShell, lysoCore);
+  tagInfo(lysoGroup, 'Lysosome', 'Acidic organelle (pH ~4.8) containing hydrolytic enzymes tagged with Mannose-6-Phosphate.', '#f43f5e');
   group.add(lysoGroup);
 
   const defaultState = { scenario: 'cutaway', time: 0, running: true };
