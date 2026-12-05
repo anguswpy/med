@@ -205,10 +205,7 @@ const sceneManager = new SceneManager(canvas, () => {
   hoverTooltip.style.left = `${Math.max(8, left)}px`;
   hoverTooltip.style.top = `${Math.max(8, top)}px`;
 }, (info, center) => {
-  if (!quizActive) {
-    if (center) sceneManager.setFocusPoint([center.x, center.y, center.z]);
-    return;
-  }
+  if (!quizActive) return;
   if (quizIdx >= quizTargets.length) return;
   const target = quizTargets[quizIdx];
   if (info.title === target.title) {
