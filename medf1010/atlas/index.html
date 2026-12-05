@@ -9,6 +9,9 @@
         b.href = p + '/';
         document.head.appendChild(b);
       }
+      if (localStorage.getItem('medf1010_theme') === 'dark') {
+        document.documentElement.classList.add('dark-atlas');
+      }
     })();
   </script>
   <meta charset="UTF-8" />

@@ -91,7 +91,7 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers, a
   });
 }
 
-export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false) {
+export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false, tourActive = false) {
   const s = sceneManager.state;
   const tele = sim.getTelemetry ? sim.getTelemetry(s) : [];
   const pct = `${((s.time || 0) / 1000) * 100}%`;
@@ -108,7 +108,7 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
       <button id="dock-cta" class="dock-cta">${s.running ? sim.primaryAction.labelRunning : sim.primaryAction.labelIdle}</button>
       <input id="dock-scrubber" class="dock-scrubber" type="range" min="0" max="1000" value="${Math.round(s.time || 0)}" style="--pct:${pct};" />
       <div class="dock-pills">
-        <button id="dock-tour" class="dock-pill">Guided Tour</button>
+        <button id="dock-tour" class="dock-pill ${tourActive ? 'active' : ''}">${tourActive ? 'Stop Tour' : 'Guided Tour'}</button>
         <button id="dock-reset" class="dock-pill">Reset View</button>
         ${inFullscreen ? '' : '<button id="dock-fs" class="dock-pill">Expand Fullscreen</button>'}
       </div>
@@ -118,12 +118,12 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
   dockEl.querySelectorAll('[data-sc]').forEach((b) => {
     b.addEventListener('click', () => {
       sceneManager.setState({ scenario: b.dataset.sc });
-      renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen);
+      renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive);
     });
   });
   dockEl.querySelector('#dock-cta').addEventListener('click', () => {
     sim.primaryAction.onTrigger(sceneManager.state);
-    renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen);
+    renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive);
   });
   dockEl.querySelector('#dock-scrubber').addEventListener('input', (e) => {
     const val = parseFloat(e.target.value);

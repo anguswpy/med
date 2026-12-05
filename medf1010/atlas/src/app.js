@@ -22,8 +22,33 @@ const canvas = document.getElementById('three-canvas');
 let activeId = 'L12';
 let activeLabKey = 'L12_clot';
 let activeSim = null;
-let tourIndex = -1;
+let tourActive = false;
+let lastTourStepIdx = -1;
 let isFullscreen = false;
+
+function syncTourBanner(t) {
+  const banner = document.getElementById('inline-tour-banner');
+  if (!tourActive || !activeSim?.guidedTour?.length) {
+    if (banner) banner.classList.add('hidden');
+    return;
+  }
+  const steps = activeSim.guidedTour;
+  let idx = 0;
+  for (let i = 0; i < steps.length; i++) {
+    if (t >= steps[i].time) idx = i;
+  }
+  if (idx !== lastTourStepIdx) {
+    lastTourStepIdx = idx;
+    const step = steps[idx];
+    if (banner) {
+      banner.classList.remove('hidden');
+      banner.innerHTML = `<strong>${step.title}:</strong> ${step.body}`;
+    }
+    if (step.camera) {
+      sceneManager.focusCamera(step.camera.position, step.camera.target);
+    }
+  }
+}
 
 const sceneManager = new SceneManager(canvas, () => {
   if (!activeSim) return;
@@ -40,6 +65,7 @@ const sceneManager = new SceneManager(canvas, () => {
       const tele = activeSim.getTelemetry(sceneManager.state);
       teleEl.innerHTML = tele.map((x) => `<span><strong>${x.val}</strong> ${x.lbl}</span>`).join('');
     }
+    syncTourBanner(t);
   }
 });
 
@@ -68,14 +94,15 @@ function getHandlers() {
   return {
     onStartTour: () => {
       if (!activeSim?.guidedTour?.length) return;
-      tourIndex = (tourIndex + 1) % activeSim.guidedTour.length;
-      const step = activeSim.guidedTour[tourIndex];
-      sceneManager.setState({ time: step.time, running: false });
-      const banner = document.getElementById('inline-tour-banner');
-      if (banner) {
-        banner.classList.remove('hidden');
-        banner.innerHTML = `<strong>${step.title}:</strong> ${step.body}`;
+      tourActive = !tourActive;
+      lastTourStepIdx = -1;
+      if (tourActive) {
+        const curT = sceneManager.state.time || 0;
+        sceneManager.setState({ time: curT >= 980 ? 0 : curT, running: true });
       }
+      syncTourBanner(sceneManager.state.time || 0);
+      const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+      if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive);
     },
     onResetView: () => {
       const cam = activeSim?.cameraPresets?.[0];
@@ -105,7 +132,8 @@ function closeFullscreen() {
 
 function loadRoute(id, requestedLabKey = null) {
   closeFullscreen();
-  tourIndex = -1;
+  tourActive = false;
+  lastTourStepIdx = -1;
   activeId = id;
   window.location.hash = id;
   renderSyllabus();
@@ -146,16 +174,25 @@ searchInput.addEventListener('input', renderSyllabus);
 overviewBtn.addEventListener('click', () => loadRoute('overview'));
 document.getElementById('fs-close-btn').addEventListener('click', closeFullscreen);
 document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-  document.body.classList.toggle('dark-atlas');
+  const isDark = !document.documentElement.classList.contains('dark-atlas');
+  document.documentElement.classList.toggle('dark-atlas', isDark);
+  document.body.classList.toggle('dark-atlas', isDark);
+  localStorage.setItem('medf1010_theme', isDark ? 'dark' : 'light');
 });
 document.getElementById('rail-toggle-btn').addEventListener('click', () => {
   shell.classList.add('rail-collapsed');
   document.getElementById('rail-open-btn').classList.remove('hidden');
+  localStorage.setItem('medf1010_rail', 'collapsed');
 });
 document.getElementById('rail-open-btn').addEventListener('click', () => {
   shell.classList.remove('rail-collapsed');
   document.getElementById('rail-open-btn').classList.add('hidden');
+  localStorage.setItem('medf1010_rail', 'open');
 });
+if (localStorage.getItem('medf1010_rail') === 'collapsed') {
+  shell.classList.add('rail-collapsed');
+  document.getElementById('rail-open-btn').classList.remove('hidden');
+}
 document.getElementById('prev-ch-btn').addEventListener('click', () => {
   const idx = LECTURES.findIndex((l) => l.id === activeId);
   loadRoute(LECTURES[(idx - 1 + LECTURES.length) % LECTURES.length].id);
