@@ -167,9 +167,9 @@ export function createProteinFoldingSim() {
       { color: '#a78bfa', label: '3° Fold' },
     ],
     guidedTour: [
-      { time: 0, title: '1/3 Chiral L-Amino Acid', body: 'Tetrahedral α-C bonded to -NH₃⁺, -COO⁻, -H, and variable R-group.' },
-      { time: 500, title: '2/3 α-Helix & β-Sheet', body: 'Backbone C=O···H–N hydrogen bonds form α-helices and antiparallel β-sheets.' },
-      { time: 900, title: '3/3 Tertiary Fold', body: 'Hydrophobic core collapse, salt bridges, and covalent S–S bridges lock 3D function.' },
+      { scenario: '1', camera: { position: [0, 0.8, 4.6], target: [0, 0, 0] }, focus: [0, 0, 0], title: '1/3 Chiral L-Amino Acid', body: 'Tetrahedral α-C bonded to -NH₃⁺, -COO⁻, -H, and variable R-group.' },
+      { scenario: '2', camera: { position: [0.2, 0.8, 5.2], target: [0, 0, 0] }, focus: [0.9, 0, 0], title: '2/3 α-Helix & β-Sheet', body: 'Backbone C=O···H–N hydrogen bonds form α-helices and antiparallel β-sheets.' },
+      { scenario: '3', camera: { position: [0, 1.0, 4.6], target: [0, 0.3, 0] }, focus: [0, 0.82, 0.25], title: '3/3 Tertiary Fold', body: 'Hydrophobic core collapse, salt bridges, and covalent S–S bridges lock 3D function.' },
     ],
     cameraPresets: [{ position: [0, 1.3, 6.2], target: [0, 0, 0] }],
     getTelemetry: (s) => [{ val: `${s.scenario}°`, lbl: 'Structure Level' }],

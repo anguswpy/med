@@ -41,6 +41,14 @@ export class SceneManager {
     this._setupLights();
     this._setupBokehParticles();
 
+    this.focusBeacon = new THREE.Mesh(
+      new THREE.TorusGeometry(0.45, 0.025, 10, 32),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85, depthTest: false })
+    );
+    this.focusBeacon.visible = false;
+    this.focusBeacon.renderOrder = 999;
+    this.scene.add(this.focusBeacon);
+
     this.activeModule = null;
     this.state = {};
     this.paused = false;
@@ -152,6 +160,7 @@ export class SceneManager {
       this.scene.remove(this.activeModule.group);
       this._disposeObject(this.activeModule.group);
     }
+    this.setFocusPoint(null);
     this.activeModule = mod;
     this.elapsed = 0;
     this.state = { ...(mod?.defaultState || {}) };
@@ -161,6 +170,15 @@ export class SceneManager {
       const cam = mod.cameraPresets?.[0];
       if (cam) this.setCameraImmediate(cam.position, cam.target);
     }
+  }
+
+  setFocusPoint(targetArrOrNull) {
+    if (!targetArrOrNull) {
+      this.focusBeacon.visible = false;
+      return;
+    }
+    this.focusBeacon.position.set(targetArrOrNull[0], targetArrOrNull[1], targetArrOrNull[2]);
+    this.focusBeacon.visible = true;
   }
 
   setState(patch) {
@@ -208,6 +226,11 @@ export class SceneManager {
 
     if (this.activeModule?.update) {
       this.activeModule.update(dt, this.elapsed, this.state);
+    }
+    if (this.focusBeacon.visible) {
+      const s = 1 + Math.sin(this.elapsed * 4) * 0.14;
+      this.focusBeacon.scale.setScalar(s);
+      this.focusBeacon.quaternion.copy(this.camera.quaternion);
     }
 
     this.renderer.render(this.scene, this.camera);

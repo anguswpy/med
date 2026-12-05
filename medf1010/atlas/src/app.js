@@ -24,34 +24,72 @@ let activeId = 'L12';
 let activeLabKey = 'L12_clot';
 let activeSim = null;
 let tourActive = false;
-let lastTourStepIdx = -1;
+let tourStepIdx = 0;
 let isFullscreen = false;
 
-function syncTourBanner(t) {
+function stopTour() {
+  tourActive = false;
+  tourStepIdx = 0;
+  sceneManager.setFocusPoint(null);
+  document.getElementById('inline-tour-banner')?.classList.add('hidden');
+  document.getElementById('fs-tour-banner')?.classList.add('hidden');
+  const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+  if (dockEl && activeSim) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, false);
+}
+
+function goToTourStep(idx) {
+  if (!activeSim?.guidedTour?.length) return;
+  const steps = activeSim.guidedTour;
+  tourStepIdx = Math.max(0, Math.min(steps.length - 1, idx));
+  const step = steps[tourStepIdx];
+
+  const patch = { running: step.running ?? false };
+  if (step.scenario) {
+    patch.scenario = step.scenario;
+  } else if (activeSim.scenarios?.length === steps.length && (step.time === 0 || step.time === 500 || step.time === 900)) {
+    patch.scenario = activeSim.scenarios[tourStepIdx].id;
+  }
+  if (step.time !== undefined) patch.time = step.time;
+  sceneManager.setState(patch);
+
+  if (step.camera) {
+    sceneManager.focusCamera(step.camera.position, step.camera.target);
+  } else {
+    const preset = activeSim.cameraPresets?.[tourStepIdx] || activeSim.cameraPresets?.[0];
+    if (preset) {
+      const shift = tourStepIdx === 0 ? 0 : (tourStepIdx % 2 === 1 ? 0.9 : -0.9);
+      sceneManager.focusCamera(
+        [preset.position[0] + shift, preset.position[1], preset.position[2]],
+        preset.target || [0, 0, 0]
+      );
+    }
+  }
+  sceneManager.setFocusPoint(step.focus || step.camera?.target || [0, 0, 0]);
+
   const banner = document.getElementById(isFullscreen ? 'fs-tour-banner' : 'inline-tour-banner');
   const other = document.getElementById(isFullscreen ? 'inline-tour-banner' : 'fs-tour-banner');
   if (other) other.classList.add('hidden');
-  if (!tourActive || !activeSim?.guidedTour?.length) {
-    if (banner) banner.classList.add('hidden');
-    return;
+  if (banner) {
+    banner.classList.remove('hidden');
+    const isLast = tourStepIdx === steps.length - 1;
+    banner.innerHTML = `
+      <div class="tour-banner-text">
+        <span class="tour-step-badge">${tourStepIdx + 1} / ${steps.length}</span>
+        <strong>${step.title}:</strong> ${step.body}
+      </div>
+      <div class="tour-banner-actions">
+        <button class="tour-nav-btn" id="tour-prev-btn" ${tourStepIdx === 0 ? 'disabled' : ''}>Prev</button>
+        <button class="tour-nav-btn primary" id="tour-next-btn">${isLast ? 'Finish' : 'Next'}</button>
+        <button class="tour-nav-btn" id="tour-close-btn" aria-label="Close tour">×</button>
+      </div>
+    `;
+    banner.querySelector('#tour-prev-btn').addEventListener('click', () => goToTourStep(tourStepIdx - 1));
+    banner.querySelector('#tour-next-btn').addEventListener('click', () => (isLast ? stopTour() : goToTourStep(tourStepIdx + 1)));
+    banner.querySelector('#tour-close-btn').addEventListener('click', stopTour);
   }
-  if (banner && banner.dataset.stepFor !== String(lastTourStepIdx) && lastTourStepIdx === -1) banner.classList.add('hidden');
-  const steps = activeSim.guidedTour;
-  let idx = 0;
-  for (let i = 0; i < steps.length; i++) {
-    if (t >= steps[i].time) idx = i;
-  }
-  if (idx !== lastTourStepIdx) {
-    lastTourStepIdx = idx;
-    const step = steps[idx];
-    if (banner) {
-      banner.classList.remove('hidden');
-      banner.innerHTML = `<strong>${step.title}:</strong> ${step.body}`;
-    }
-    if (step.camera) {
-      sceneManager.focusCamera(step.camera.position, step.camera.target);
-    }
-  }
+
+  const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+  if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, true);
 }
 
 const sceneManager = new SceneManager(canvas, () => {
@@ -69,7 +107,6 @@ const sceneManager = new SceneManager(canvas, () => {
       const tele = activeSim.getTelemetry(sceneManager.state);
       teleEl.innerHTML = tele.map((x) => `<span><strong>${x.val}</strong> ${x.lbl}</span>`).join('');
     }
-    syncTourBanner(t);
   }
 }, (info, cx, cy) => {
   if (!info) {
@@ -117,15 +154,12 @@ function getHandlers() {
   return {
     onStartTour: () => {
       if (!activeSim?.guidedTour?.length) return;
-      tourActive = !tourActive;
-      lastTourStepIdx = -1;
       if (tourActive) {
-        const curT = sceneManager.state.time || 0;
-        sceneManager.setState({ time: curT >= 980 ? 0 : curT, running: true });
+        stopTour();
+      } else {
+        tourActive = true;
+        goToTourStep(0);
       }
-      syncTourBanner(sceneManager.state.time || 0);
-      const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
-      if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive);
     },
     onResetView: () => {
       const cam = activeSim?.cameraPresets?.[0];
@@ -134,11 +168,11 @@ function getHandlers() {
     onOpenFullscreen: () => {
       if (!activeSim) return;
       isFullscreen = true;
-      lastTourStepIdx = -1;
       fsModal.classList.remove('hidden');
       fsTitle.textContent = `${activeId} • ${activeSim.contextPill}`;
       sceneManager.mountTo(fsStage);
-      renderFigureDock(fsControls, activeSim, sceneManager, getHandlers(), true);
+      renderFigureDock(fsControls, activeSim, sceneManager, getHandlers(), true, tourActive);
+      if (tourActive) goToTourStep(tourStepIdx);
     },
     onSwitch3DLab: (labKey) => {
       loadRoute(activeId, labKey);
@@ -149,16 +183,16 @@ function getHandlers() {
 function closeFullscreen() {
   if (!isFullscreen) return;
   isFullscreen = false;
-  lastTourStepIdx = -1;
   fsModal.classList.add('hidden');
   const inlineStage = document.getElementById('inline-3d-stage');
   if (inlineStage) sceneManager.mountTo(inlineStage);
+  if (tourActive) goToTourStep(tourStepIdx);
 }
 
 function loadRoute(id, requestedLabKey = null) {
   closeFullscreen();
   tourActive = false;
-  lastTourStepIdx = -1;
+  tourStepIdx = 0;
   activeId = id;
   window.location.hash = id;
   renderSyllabus();
@@ -234,6 +268,8 @@ window.addEventListener('resize', () => {
 });
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeFullscreen();
+  if (tourActive && e.key === 'ArrowRight') goToTourStep(tourStepIdx + 1);
+  if (tourActive && e.key === 'ArrowLeft') goToTourStep(tourStepIdx - 1);
 });
 window.addEventListener('hashchange', () => {
   const h = window.location.hash.replace('#', '');

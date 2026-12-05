@@ -220,9 +220,9 @@ export function createSecretorySim() {
       { color: '#34d399', label: 'M6P Vesicle' },
     ],
     guidedTour: [
-      { time: 100, title: '1/3 rER → Golgi', body: 'Proteins synthesized on rER ribosomes travel in COPII vesicles to cis-Golgi.' },
-      { time: 550, title: '2/3 M6P Tagging', body: 'Normal hydrolases get M6P tags in the Golgi and route to Lysosomes.' },
-      { time: 900, title: '3/3 I-Cell Disease', body: 'Missing M6P tag causes lysosomal enzymes to be secreted, leaving inclusion bodies.' },
+      { scenario: 'm6p', time: 120, camera: { position: [-2.2, 1.0, 4.8], target: [-2.5, 0, 0] }, focus: [-2.5, 0, 0], title: '1/3 rER → Golgi', body: 'Proteins synthesized on rER ribosomes travel in COPII vesicles to cis-Golgi.' },
+      { scenario: 'm6p', time: 550, camera: { position: [0.2, 0.8, 4.6], target: [-0.2, -0.3, 0] }, focus: [-0.2, 0, 0], title: '2/3 M6P Tagging', body: 'Normal hydrolases get M6P tags in the Golgi and route to Lysosomes.' },
+      { scenario: 'icell', time: 850, camera: { position: [1.6, 0.6, 5.2], target: [1.5, -0.6, 0] }, focus: [0.45, -1.65, 0], title: '3/3 I-Cell Disease', body: 'Missing M6P tag causes lysosomal enzymes to be secreted, leaving inclusion bodies.' },
     ],
     cameraPresets: [{ position: [0, 1.2, 7.2], target: [0, -0.2, 0] }],
     getTelemetry: (s) => [{ val: s.scenario === 'm6p' ? 'Lysosome' : 'Secreted', lbl: 'Destination' }],

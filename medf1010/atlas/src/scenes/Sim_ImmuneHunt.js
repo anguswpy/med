@@ -142,9 +142,9 @@ export function createImmuneHuntSim() {
       { color: '#38bdf8', label: 'IgG Antibodies' },
     ],
     guidedTour: [
-      { time: 0, title: '1/3 Pathogen Detection', body: 'Macrophages & Neutrophils detect bacterial PAMPs via pattern-recognition receptors.' },
-      { time: 500, title: '2/3 Phagocytosis', body: 'Pseudopods engulf bacteria into a phagosome that fuses with lysosomes.' },
-      { time: 920, title: '3/3 Opsonization', body: 'B-cell IgG antibodies coat bacteria, accelerating phagocytosis.' },
+      { scenario: 'phagocytosis', time: 100, camera: { position: [0, 1.4, 6.8], target: [0, 0, 0] }, focus: [0, 0, 0], title: '1/3 Pathogen Detection', body: 'Macrophages & Neutrophils detect bacterial PAMPs via pattern-recognition receptors.' },
+      { scenario: 'phagocytosis', time: 550, camera: { position: [1.2, 1.0, 5.2], target: [0, 0, 0] }, focus: [0.4, 0, 0], title: '2/3 Phagocytosis', body: 'Pseudopods engulf bacteria into a phagosome that fuses with lysosomes.' },
+      { scenario: 'opsonization', time: 850, camera: { position: [-1.2, 1.2, 5.6], target: [0, 0, 0] }, focus: [0, 0, 0], title: '3/3 Opsonization', body: 'B-cell IgG antibodies coat bacteria, accelerating phagocytosis.' },
     ],
     cameraPresets: [{ position: [0, 1.5, 7.6], target: [0, 0, 0] }],
     getTelemetry: (s) => {

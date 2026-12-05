@@ -135,9 +135,9 @@ export function createCarbohydratesSim() {
       { color: '#34d399', label: 'Cellulose β-1,4' },
     ],
     guidedTour: [
-      { time: 0, title: '1/3 α vs β Anomers', body: 'Orientation of the C1 anomeric -OH distinguishes α- from β-D-glucose.' },
-      { time: 500, title: '2/3 Branched Glycogen', body: 'α-1,4 chains with α-1,6 branches allow rapid glucose mobilization.' },
-      { time: 900, title: '3/3 Linear Cellulose', body: 'β-1,4 linkages form rigid H-bonded sheets indigestible by human α-amylase.' },
+      { scenario: 'alpha', camera: { position: [1.4, 1.0, 4.2], target: [0.5, 0, 0] }, focus: [1.5, -0.4, 0], title: '1/3 α vs β Anomers', body: 'Orientation of the C1 anomeric -OH distinguishes α- from β-D-glucose.' },
+      { scenario: 'glycogen', camera: { position: [0.4, 1.4, 5.8], target: [0, 0.3, 0] }, focus: [-0.6, 0.8, 0.2], title: '2/3 Branched Glycogen', body: 'α-1,4 chains with α-1,6 branches allow rapid glucose mobilization.' },
+      { scenario: 'cellulose', camera: { position: [0, 1.2, 5.6], target: [0, 0, 0] }, focus: [0, 0, 0], title: '3/3 Linear Cellulose', body: 'β-1,4 linkages form rigid H-bonded sheets indigestible by human α-amylase.' },
     ],
     cameraPresets: [{ position: [0, 1.6, 6.2], target: [0, 0, 0] }],
     getTelemetry: (s) => [{ val: s.scenario === 'cellulose' ? 'β-1,4' : 'α-1,4', lbl: 'Linkage' }],
