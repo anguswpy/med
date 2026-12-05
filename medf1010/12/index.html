@@ -295,6 +295,25 @@
     .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
     .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
     .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .kbd {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -649,7 +668,10 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span id="typing-badge" class="badge">Topic</span>
+          <div class="badge-row">
+            <span id="typing-badge" class="badge">Topic</span>
+            <span id="typing-ref" class="slide-badge">📄 Slide 6 • Notes p.1</span>
+          </div>
           <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
         </div>
 
@@ -704,7 +726,10 @@
       <div id="lab-sub-trans" class="card">
         <div class="toolbar" style="margin-bottom:8px;">
           <div>
-            <h2 style="margin:0; font-size:1.1rem;">Blood Transfusion & Rh Sensitization Simulator</h2>
+            <div class="badge-row" style="margin-bottom:4px;">
+              <h2 style="margin:0; font-size:1.1rem;">Blood Transfusion & Rh Sensitization Simulator</h2>
+              <span class="slide-badge">📄 Slides 11–15 • Notes pp.2–3</span>
+            </div>
             <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Select recipient and donor packed RBC types (plus Rh- sensitization status) to test ABO/Rh compatibility and hemolysis.</p>
           </div>
           <span id="trans-badge" class="badge ok">COMPATIBLE</span>
@@ -749,7 +774,10 @@
       <div id="lab-sub-hemo" class="card hidden">
         <div class="toolbar" style="margin-bottom:8px;">
           <div>
-            <h2 style="margin:0; font-size:1.1rem;">Hemostasis, Clotting & Fibrinolysis Vessel Simulator</h2>
+            <div class="badge-row" style="margin-bottom:4px;">
+              <h2 style="margin:0; font-size:1.1rem;">Hemostasis, Clotting & Fibrinolysis Vessel Simulator</h2>
+              <span class="slide-badge">📄 Slides 18–28, 30 • Notes pp.3–4</span>
+            </div>
             <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Step through the 5 vascular stages and toggle anticoagulants or catheter-directed thrombolysis.</p>
           </div>
           <span id="hemo-stage-badge" class="badge">Stage 0: Intact Vessel</span>
@@ -800,7 +828,10 @@
           </div>
         </div>
 
-        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div class="badge-row" style="margin-bottom:10px;">
+          <span id="seq-ref" class="slide-badge">📄 Slides 18–28 • Notes pp.3–4</span>
+          <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin:0;"></p>
+        </div>
         <div id="seq-container"></div>
         <div id="seq-feedback" class="feedback-box hidden"></div>
       </div>
@@ -826,8 +857,11 @@
         </div>
 
         <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
-            <span id="class-progress">Item 1</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <div class="badge-row">
+              <span id="class-progress">Item 1</span>
+              <span id="class-ref" class="slide-badge">📄 Slide 7 • Notes p.1</span>
+            </div>
             <span>Keys <kbd class="kbd">1–5</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
           </div>
           <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
@@ -854,7 +888,10 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <span id="mcq-badge" class="badge">Topic</span>
+          <div class="badge-row">
+            <span id="mcq-badge" class="badge">Topic</span>
+            <span id="mcq-ref" class="slide-badge">📄 Slide 6 • Notes p.1</span>
+          </div>
           <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
         </div>
 
@@ -905,66 +942,67 @@
 
     const TYPING_CARDS = [
       // Blood & Plasma (1-12)
-      { id:'c1', topic:'Blood & Plasma', prompt:'After centrifugation, the least dense fluid layer making up approximately [___] of whole blood is plasma.', answer:'55%', aliases:['55','55 percent'], exp:'Plasma (~55%) is the least dense top fluid layer of centrifuged blood.' },
-      { id:'c2', topic:'Blood & Plasma', prompt:'The thin middle layer (<1% of whole blood) containing leukocytes and platelets is the [___].', answer:'buffy coat', aliases:['buffy-coat'], exp:'The buffy coat sits between plasma and erythrocytes and contains WBCs and platelets.' },
-      { id:'c3', topic:'Blood & Plasma', prompt:'The densest bottom layer (~45% of whole blood) consists of [___] (red blood cells).', answer:'erythrocytes', aliases:['rbcs','red blood cells','erythrocyte'], exp:'Erythrocytes settle at the bottom after centrifugation due to their high density.' },
-      { id:'c4', topic:'Blood & Plasma', prompt:'Platelets are not complete cells; they are specialized cell fragments produced by giant bone marrow cells called [___].', answer:'megakaryocytes', aliases:['megakaryocyte'], exp:'Megakaryocytes fragment to produce platelets essential for hemostasis.' },
-      { id:'c5', topic:'Blood & Plasma', prompt:'Plasma consists of 90–92% water and approximately [___] plasma proteins.', answer:'7-8%', aliases:['7 8%','7 to 8%','7-8','7 to 8 percent'], exp:'Water maintains blood volume, while plasma proteins (7–8%) regulate osmotic pressure, transport, immunity, and clotting.' },
-      { id:'c6', topic:'Blood & Plasma', prompt:'The most abundant plasma protein, synthesized by the liver to maintain blood osmotic pressure and transport hormones/fatty acids, is [___].', answer:'albumin', aliases:[], exp:'Albumin is the primary determinant of plasma colloid osmotic pressure.' },
-      { id:'c7', topic:'Blood & Plasma', prompt:'Low serum albumin ([___]) can result from chronic liver disease (cirrhosis), kidney protein loss, inflammation, or malnutrition.', answer:'hypoalbuminemia', aliases:['hypoalbuminaemia'], exp:'Hypoalbuminemia is not specific to one single disease and requires clinical correlation.' },
-      { id:'c8', topic:'Blood & Plasma', prompt:'Unlike most plasma proteins synthesized by the liver, immunoglobulins (antibodies) are a class of globulins produced by [___].', answer:'plasma cells', aliases:['plasma cell','activated b cells'], exp:'Transport globulins come from the liver; immunoglobulins are secreted by plasma cells.' },
-      { id:'c9', topic:'Blood & Plasma', prompt:'The soluble plasma clotting factor converted into insoluble fibrin strands to stop bleeding is [___].', answer:'fibrinogen', aliases:[], exp:'Fibrinogen is synthesized by the liver and forms the fibrin mesh during coagulation.' },
-      { id:'c10', topic:'Blood & Plasma', prompt:'In plasma, nitrogenous wastes excreted by the kidneys include urea (from the liver) and [___] (from purine breakdown).', answer:'uric acid', aliases:[], exp:'Both urea and uric acid circulate in plasma to the kidneys for excretion.' },
-      { id:'c11', topic:'Blood & Plasma', prompt:'The production of new blood cells ([___]) occurs predominantly in red bone marrow of the ribs, pelvis, sternum, and vertebrae.', answer:'hematopoiesis', aliases:['haematopoiesis'], exp:'Red bone marrow is the primary adult site of blood cell production.' },
-      { id:'c12', topic:'Blood & Plasma', prompt:'[___] bone marrow, found in the shafts of long bones (femur, humerus), is comprised of adipocytes for energy storage.', answer:'yellow', aliases:['yellow bone marrow'], exp:'Yellow marrow stores fat/energy, whereas red marrow produces blood cells.' },
+      { id:'c1', ref:'Slide 6 • Notes p.1', topic:'Blood & Plasma', prompt:'After centrifugation, the least dense fluid layer making up approximately [___] of whole blood is plasma.', answer:'55%', aliases:['55','55 percent'], exp:'Plasma (~55%) is the least dense top fluid layer of centrifuged blood.' },
+      { id:'c2', ref:'Slide 6 • Notes p.1', topic:'Blood & Plasma', prompt:'The thin middle layer (<1% of whole blood) containing leukocytes and platelets is the [___].', answer:'buffy coat', aliases:['buffy-coat'], exp:'The buffy coat sits between plasma and erythrocytes and contains WBCs and platelets.' },
+      { id:'c3', ref:'Slide 6 • Notes p.1', topic:'Blood & Plasma', prompt:'The densest bottom layer (~45% of whole blood) consists of [___] (red blood cells).', answer:'erythrocytes', aliases:['rbcs','red blood cells','erythrocyte'], exp:'Erythrocytes settle at the bottom after centrifugation due to their high density.' },
+      { id:'c4', ref:'Slides 6, 44 • Notes p.1', topic:'Blood & Plasma', prompt:'Platelets are not complete cells; they are specialized cell fragments produced by giant bone marrow cells called [___].', answer:'megakaryocytes', aliases:['megakaryocyte'], exp:'Megakaryocytes fragment to produce platelets essential for hemostasis.' },
+      { id:'c5', ref:'Slide 7 • Notes p.1', topic:'Blood & Plasma', prompt:'Plasma consists of 90–92% water and approximately [___] plasma proteins.', answer:'7-8%', aliases:['7 8%','7 to 8%','7-8','7 to 8 percent'], exp:'Water maintains blood volume, while plasma proteins (7–8%) regulate osmotic pressure, transport, immunity, and clotting.' },
+      { id:'c6', ref:'Slide 7 • Notes p.1', topic:'Blood & Plasma', prompt:'The most abundant plasma protein, synthesized by the liver to maintain blood osmotic pressure and transport hormones/fatty acids, is [___].', answer:'albumin', aliases:[], exp:'Albumin is the primary determinant of plasma colloid osmotic pressure.' },
+      { id:'c7', ref:'Slide 7', topic:'Blood & Plasma', prompt:'Low serum albumin ([___]) can result from chronic liver disease (cirrhosis), kidney protein loss, inflammation, or malnutrition.', answer:'hypoalbuminemia', aliases:['hypoalbuminaemia'], exp:'Hypoalbuminemia is not specific to one single disease and requires clinical correlation.' },
+      { id:'c8', ref:'Slides 7, 48 • Notes pp.1, 5', topic:'Blood & Plasma', prompt:'Unlike most plasma proteins synthesized by the liver, immunoglobulins (antibodies) are a class of globulins produced by [___].', answer:'plasma cells', aliases:['plasma cell','activated b cells'], exp:'Transport globulins come from the liver; immunoglobulins are secreted by plasma cells.' },
+      { id:'c9', ref:'Slide 7 • Notes p.1', topic:'Blood & Plasma', prompt:'The soluble plasma clotting factor converted into insoluble fibrin strands to stop bleeding is [___].', answer:'fibrinogen', aliases:[], exp:'Fibrinogen is synthesized by the liver and forms the fibrin mesh during coagulation.' },
+      { id:'c10', ref:'Slide 8 • Notes p.1', topic:'Blood & Plasma', prompt:'In plasma, nitrogenous wastes excreted by the kidneys include urea (from the liver) and [___] (from purine breakdown).', answer:'uric acid', aliases:[], exp:'Both urea and uric acid circulate in plasma to the kidneys for excretion.' },
+      { id:'c11', ref:'Slide 9 • Notes p.1', topic:'Blood & Plasma', prompt:'The production of new blood cells ([___]) occurs predominantly in red bone marrow of the ribs, pelvis, sternum, and vertebrae.', answer:'hematopoiesis', aliases:['haematopoiesis'], exp:'Red bone marrow is the primary adult site of blood cell production.' },
+      { id:'c12', ref:'Slide 9', topic:'Blood & Plasma', prompt:'[___] bone marrow, found in the shafts of long bones (femur, humerus), is comprised of adipocytes for energy storage.', answer:'yellow', aliases:['yellow bone marrow'], exp:'Yellow marrow stores fat/energy, whereas red marrow produces blood cells.' },
 
       // ABO & Rh (13-19)
-      { id:'c13', topic:'ABO & Rh', prompt:'In the ABO system, [___] on the surface of RBCs determine blood type, while antibodies in plasma determine which RBC types cannot be received.', answer:'antigens', aliases:['antigen','a and b antigens'], exp:'Surface A/B antigens define blood type; plasma anti-A/anti-B block incompatible donor RBCs.' },
-      { id:'c14', topic:'ABO & Rh', prompt:'In the ABO system, Blood Group [___] has both A and B antigens and neither anti-A nor anti-B antibodies, so it can receive A, B, AB, or O packed RBCs.', answer:'AB', aliases:['group ab','type ab'], exp:'RhD matching and cross-matching still apply for AB recipients.' },
-      { id:'c15', topic:'ABO & Rh', prompt:'In the ABO system, Blood Group [___] has neither A nor B antigens but both anti-A and anti-B antibodies, so it can receive only O packed RBCs.', answer:'O', aliases:['group o','type o'], exp:'Group O RBCs lack A and B antigens (though they still carry other antigens like RhD).' },
-      { id:'c16', topic:'ABO & Rh', prompt:'An incompatible transfusion allows recipient antibodies to bind donor RBC antigens, triggering an acute [___] transfusion reaction (lysis of donor RBCs).', answer:'hemolytic', aliases:['haemolytic'], exp:'Prevented by pretransfusion blood typing and cross-matching.' },
-      { id:'c17', topic:'ABO & Rh', prompt:'The pretransfusion [___] test mixes recipient plasma with donor erythrocytes to verify compatibility.', answer:'cross-matching', aliases:['cross matching','crossmatch','cross-match'], exp:'Cross-matching detects unexpected antibodies before transfusion.' },
-      { id:'c18', topic:'ABO & Rh', prompt:'Out of more than 50 Rh antigens, the [___] antigen is the most clinically important and defines Rh+ vs. Rh-.', answer:'D', aliases:['d antigen','rh d','rhd'], exp:'Presence of D antigen = Rh+; absence = Rh-.' },
-      { id:'c19', topic:'ABO & Rh', prompt:'Rh- individuals do not naturally possess anti-D antibodies; exposure to Rh+ RBCs causes [___], triggering anti-D production.', answer:'sensitization', aliases:['sensitisation','alloimmunization'], exp:'Sensitization explains the 1939 Levine-Stetson transfusion reaction case.' },
+      { id:'c13', ref:'Slides 11–12 • Notes p.2', topic:'ABO & Rh', prompt:'In the ABO system, [___] on the surface of RBCs determine blood type, while antibodies in plasma determine which RBC types cannot be received.', answer:'antigens', aliases:['antigen','a and b antigens'], exp:'Surface A/B antigens define blood type; plasma anti-A/anti-B block incompatible donor RBCs.' },
+      { id:'c14', ref:'Slides 11–12 • Notes p.2', topic:'ABO & Rh', prompt:'In the ABO system, Blood Group [___] has both A and B antigens and neither anti-A nor anti-B antibodies, so it can receive A, B, AB, or O packed RBCs.', answer:'AB', aliases:['group ab','type ab'], exp:'RhD matching and cross-matching still apply for AB recipients.' },
+      { id:'c15', ref:'Slides 11–12 • Notes p.2', topic:'ABO & Rh', prompt:'In the ABO system, Blood Group [___] has neither A nor B antigens but both anti-A and anti-B antibodies, so it can receive only O packed RBCs.', answer:'O', aliases:['group o','type o'], exp:'Group O RBCs lack A and B antigens (though they still carry other antigens like RhD).' },
+      { id:'c16', ref:'Slides 11–12 • Notes p.2', topic:'ABO & Rh', prompt:'An incompatible transfusion allows recipient antibodies to bind donor RBC antigens, triggering an acute [___] transfusion reaction (lysis of donor RBCs).', answer:'hemolytic', aliases:['haemolytic'], exp:'Prevented by pretransfusion blood typing and cross-matching.' },
+      { id:'c17', ref:'Slides 12, 15 • Notes p.3', topic:'ABO & Rh', prompt:'The pretransfusion [___] test mixes recipient plasma with donor erythrocytes to verify compatibility.', answer:'cross-matching', aliases:['cross matching','crossmatch','cross-match'], exp:'Cross-matching detects unexpected antibodies before transfusion.' },
+      { id:'c18', ref:'Slide 13 • Notes p.2', topic:'ABO & Rh', prompt:'Out of more than 50 Rh antigens, the [___] antigen is the most clinically important and defines Rh+ vs. Rh-.', answer:'D', aliases:['d antigen','rh d','rhd'], exp:'Presence of D antigen = Rh+; absence = Rh-.' },
+      { id:'c19', ref:'Slides 13–14 • Notes p.2', topic:'ABO & Rh', prompt:'Rh- individuals do not naturally possess anti-D antibodies; exposure to Rh+ RBCs causes [___], triggering anti-D production.', answer:'sensitization', aliases:['sensitisation','alloimmunization'], exp:'Sensitization explains the 1939 Levine-Stetson transfusion reaction case.' },
 
       // Hemostasis & DVT (20-32)
-      { id:'c20', topic:'Hemostasis & DVT', prompt:'The three major steps of hemostasis are vascular spasm, [___], and coagulation.', answer:'platelet plug formation', aliases:['platelet plug'], exp:'Vascular spasm → Platelet plug formation → Coagulation.' },
-      { id:'c21', topic:'Hemostasis & DVT', prompt:'Immediately after vessel injury, damaged endothelial cells release the potent vasoconstrictor [___] to trigger vascular spasm.', answer:'endothelin', aliases:[], exp:'Endothelin (endothelium), serotonin/5-HT (platelets), and norepinephrine (pain reflex) drive spasm.' },
-      { id:'c22', topic:'Hemostasis & DVT', prompt:'Intact endothelial cells prevent platelet adhesion by releasing nitric oxide (NO) and [___] (prostacyclin).', answer:'PGI2', aliases:['prostacyclin','pgi 2'], exp:'Healthy vessels actively repel platelets using NO and PGI2.' },
-      { id:'c23', topic:'Hemostasis & DVT', prompt:'During platelet adhesion, the large plasma protein [___] forms a molecular bridge between platelets and exposed collagen.', answer:'von Willebrand factor', aliases:['vwf','von willebrand'], exp:'vWF anchors platelets to subendothelial collagen at injury sites.' },
-      { id:'c24', topic:'Hemostasis & DVT', prompt:'Activated platelets sprout spiked processes and release ADP, serotonin, and [___] (TXA2) to recruit more platelets.', answer:'thromboxane A2', aliases:['txa2','thromboxane a 2'], exp:'ADP, serotonin, and TXA2 drive a positive feedback loop of platelet aggregation.' },
-      { id:'c25', topic:'Hemostasis & DVT', prompt:'During platelet aggregation, activated platelets link together via [___] (integrin αIIbβ3) binding fibrinogen bridges.', answer:'GPIIb/IIIa', aliases:['gpiib iiia','gpiib/iiia','gpiib-iiia'], exp:'Spiked processes increase contact while GPIIb/IIIa–fibrinogen bridges lock platelets together.' },
-      { id:'c26', topic:'Hemostasis & DVT', prompt:'The extrinsic coagulation pathway is initiated by exposure to [___] (TF), present outside circulating blood on smooth muscle cells and fibroblasts.', answer:'tissue factor', aliases:['tf'], exp:'Intrinsic = negatively charged surface (collagen); Extrinsic = Tissue Factor (TF).' },
-      { id:'c27', topic:'Hemostasis & DVT', prompt:'In Phase 2 of coagulation, prothrombin activator converts prothrombin into [___], which then converts fibrinogen into fibrin.', answer:'thrombin', aliases:[], exp:'Thrombin also activates Factor XIII → XIIIa to cross-link the fibrin mesh.' },
-      { id:'c28', topic:'Hemostasis & DVT', prompt:'During fibrinolysis, the proteolytic enzyme [___] degrades fibrin strands to limit clot size and support tissue repair.', answer:'plasmin', aliases:[], exp:'Fibrinolysis starts within minutes and dissolves clots over days to weeks.' },
-      { id:'c29', topic:'Hemostasis & DVT', prompt:'Endothelial cells secrete [___] (tPA), which activates inactive plasminogen into active plasmin.', answer:'tissue plasminogen activator', aliases:['tpa'], exp:'tPA initiates physiological clot breakdown.' },
-      { id:'c30', topic:'Hemostasis & DVT', prompt:'The three primary causes of Deep Vein Thrombosis (DVT) are hypercoagulability, endothelial damage, and [___].', answer:'venous stasis', aliases:['stasis'], exp:'Virchow\'s triad: hypercoagulability, endothelial injury, and venous stasis (e.g., long-haul flight).' },
-      { id:'c31', topic:'Hemostasis & DVT', prompt:'A [___] blood test measures a fibrin degradation product; a negative result helps rule out DVT in low-probability patients.', answer:'D-dimer', aliases:['d dimer','ddimer'], exp:'A positive D-dimer is nonspecific and requires compression venous ultrasound.' },
-      { id:'c32', topic:'Hemostasis & DVT', prompt:'Anticoagulants such as warfarin or [___] prevent further clot growth, whereas catheter-directed thrombolysis delivers fibrinolytics directly to the clot.', answer:'rivaroxaban', aliases:['xarelto'], exp:'Anticoagulants prevent extension/recurrence; they do not directly dissolve established clots.' },
+      { id:'c20', ref:'Slide 18 • Notes p.3', topic:'Hemostasis & DVT', prompt:'The three major steps of hemostasis are vascular spasm, [___], and coagulation.', answer:'platelet plug formation', aliases:['platelet plug'], exp:'Vascular spasm → Platelet plug formation → Coagulation.' },
+      { id:'c21', ref:'Slide 19 • Notes p.3', topic:'Hemostasis & DVT', prompt:'Immediately after vessel injury, damaged endothelial cells release the potent vasoconstrictor [___] to trigger vascular spasm.', answer:'endothelin', aliases:[], exp:'Endothelin (endothelium), serotonin/5-HT (platelets), and norepinephrine (pain reflex) drive spasm.' },
+      { id:'c22', ref:'Slide 20', topic:'Hemostasis & DVT', prompt:'Intact endothelial cells prevent platelet adhesion by releasing nitric oxide (NO) and [___] (prostacyclin).', answer:'PGI2', aliases:['prostacyclin','pgi 2'], exp:'Healthy vessels actively repel platelets using NO and PGI2.' },
+      { id:'c23', ref:'Slide 20 • Notes p.3', topic:'Hemostasis & DVT', prompt:'During platelet adhesion, the large plasma protein [___] forms a molecular bridge between platelets and exposed collagen.', answer:'von Willebrand factor', aliases:['vwf','von willebrand'], exp:'vWF anchors platelets to subendothelial collagen at injury sites.' },
+      { id:'c24', ref:'Slides 22–23 • Notes p.3', topic:'Hemostasis & DVT', prompt:'Activated platelets sprout spiked processes and release ADP, serotonin, and [___] (TXA2) to recruit more platelets.', answer:'thromboxane A2', aliases:['txa2','thromboxane a 2'], exp:'ADP, serotonin, and TXA2 drive a positive feedback loop of platelet aggregation.' },
+      { id:'c25', ref:'Slide 23 • Notes p.3', topic:'Hemostasis & DVT', prompt:'During platelet aggregation, activated platelets link together via [___] (integrin αIIbβ3) binding fibrinogen bridges.', answer:'GPIIb/IIIa', aliases:['gpiib iiia','gpiib/iiia','gpiib-iiia'], exp:'Spiked processes increase contact while GPIIb/IIIa–fibrinogen bridges lock platelets together.' },
+      { id:'c26', ref:'Slides 25–26', topic:'Hemostasis & DVT', prompt:'The extrinsic coagulation pathway is initiated by exposure to [___] (TF), present outside circulating blood on smooth muscle cells and fibroblasts.', answer:'tissue factor', aliases:['tf'], exp:'Intrinsic = negatively charged surface (collagen); Extrinsic = Tissue Factor (TF).' },
+      { id:'c27', ref:'Slides 25–26', topic:'Hemostasis & DVT', prompt:'In Phase 2 of coagulation, prothrombin activator converts prothrombin into [___], which then converts fibrinogen into fibrin.', answer:'thrombin', aliases:[], exp:'Thrombin also activates Factor XIII → XIIIa to cross-link the fibrin mesh.' },
+      { id:'c28', ref:'Slides 27–28 • Notes p.4', topic:'Hemostasis & DVT', prompt:'During fibrinolysis, the proteolytic enzyme [___] degrades fibrin strands to limit clot size and support tissue repair.', answer:'plasmin', aliases:[], exp:'Fibrinolysis starts within minutes and dissolves clots over days to weeks.' },
+      { id:'c29', ref:'Slide 28', topic:'Hemostasis & DVT', prompt:'Endothelial cells secrete [___] (tPA), which activates inactive plasminogen into active plasmin.', answer:'tissue plasminogen activator', aliases:['tpa'], exp:'tPA initiates physiological clot breakdown.' },
+      { id:'c30', ref:'Slide 29 • Notes p.4', topic:'Hemostasis & DVT', prompt:'The three primary causes of Deep Vein Thrombosis (DVT) are hypercoagulability, endothelial damage, and [___].', answer:'venous stasis', aliases:['stasis'], exp:'Virchow\'s triad: hypercoagulability, endothelial injury, and venous stasis (e.g., long-haul flight).' },
+      { id:'c31', ref:'Slide 30 • Notes p.4', topic:'Hemostasis & DVT', prompt:'A [___] blood test measures a fibrin degradation product; a negative result helps rule out DVT in low-probability patients.', answer:'D-dimer', aliases:['d dimer','ddimer'], exp:'A positive D-dimer is nonspecific and requires compression venous ultrasound.' },
+      { id:'c32', ref:'Slide 30 • Notes p.4', topic:'Hemostasis & DVT', prompt:'Anticoagulants such as warfarin or [___] prevent further clot growth, whereas catheter-directed thrombolysis delivers fibrinolytics directly to the clot.', answer:'rivaroxaban', aliases:['xarelto'], exp:'Anticoagulants prevent extension/recurrence; they do not directly dissolve established clots.' },
 
       // Innate Immunity (33-40)
-      { id:'c33', topic:'Innate Immunity', prompt:'[___] immunity is present from birth, responds rapidly without prior exposure, and lacks immunological memory.', answer:'innate', aliases:['innate immunity','non-specific','nonspecific'], exp:'Adaptive immunity is slower (days), highly specific, and generates immunological memory.' },
-      { id:'c34', topic:'Innate Immunity', prompt:'First-line innate physical barriers include skin, mucous membranes, and hair-like airway [___] that sweep dust and microbes out.', answer:'cilia', aliases:['airway cilia'], exp:'Chemical 1st-line barriers include gastric acid and enzymes in tears, saliva, and sweat.' },
-      { id:'c35', topic:'Innate Immunity', prompt:'The first white blood cells to arrive at bacterial or fungal infection sites to perform phagocytosis are [___].', answer:'neutrophils', aliases:['neutrophil'], exp:'Neutrophils are rapid-response myeloid granulocytes.' },
-      { id:'c36', topic:'Innate Immunity', prompt:'[___] primarily defend against parasite infections, whereas basophils release histamine in allergic and inflammatory reactions.', answer:'eosinophils', aliases:['eosinophil'], exp:'Eosinophils = parasites; Basophils = histamine/allergy.' },
-      { id:'c37', topic:'Innate Immunity', prompt:'[___] (NK) cells are lymphoid-lineage innate cells that induce apoptosis in virus-infected and cancer cells.', answer:'natural killer', aliases:['nk','natural killer cells','nk cells'], exp:'NK cells belong to the lymphoid lineage but act in innate 2nd-line defense.' },
-      { id:'c38', topic:'Innate Immunity', prompt:'Tissue-specific macrophages include microglia in the CNS, alveolar macrophages in the lungs, and [___] in the liver.', answer:'Kupffer cells', aliases:['kupffer','kupffer cell'], exp:'Kupffer cells filter pathogens and clear old RBC debris in liver sinusoids.' },
-      { id:'c39', topic:'Innate Immunity', prompt:'The multi-step process allowing circulating leukocytes to exit the bloodstream and migrate into infected tissue is [___].', answer:'extravasation', aliases:['leukocyte extravasation'], exp:'Leukocytes must migrate into target tissues to eliminate pathogens.' },
-      { id:'c40', topic:'Innate Immunity', prompt:'Macrophages recognize conserved microbial patterns (like Gram-negative LPS) using [___] (PRRs), such as Toll-like receptors (TLRs).', answer:'pattern recognition receptors', aliases:['prrs','prr','toll-like receptors','tlrs'], exp:'PRRs/TLRs detect conserved microbial structures to trigger phagocytosis.' },
+      { id:'c33', ref:'Slide 38 • Notes p.4', topic:'Innate Immunity', prompt:'[___] immunity is present from birth, responds rapidly without prior exposure, and lacks immunological memory.', answer:'innate', aliases:['innate immunity','non-specific','nonspecific'], exp:'Adaptive immunity is slower (days), highly specific, and generates immunological memory.' },
+      { id:'c34', ref:'Slide 39 • Notes p.4', topic:'Innate Immunity', prompt:'First-line innate physical barriers include skin, mucous membranes, and hair-like airway [___] that sweep dust and microbes out.', answer:'cilia', aliases:['airway cilia'], exp:'Chemical 1st-line barriers include gastric acid and enzymes in tears, saliva, and sweat.' },
+      { id:'c35', ref:'Slides 40, 44 • Notes p.4', topic:'Innate Immunity', prompt:'The first white blood cells to arrive at bacterial or fungal infection sites to perform phagocytosis are [___].', answer:'neutrophils', aliases:['neutrophil'], exp:'Neutrophils are rapid-response myeloid granulocytes.' },
+      { id:'c36', ref:'Slide 44', topic:'Innate Immunity', prompt:'[___] primarily defend against parasite infections, whereas basophils release histamine in allergic and inflammatory reactions.', answer:'eosinophils', aliases:['eosinophil'], exp:'Eosinophils = parasites; Basophils = histamine/allergy.' },
+      { id:'c37', ref:'Slides 40, 44 • Notes p.4', topic:'Innate Immunity', prompt:'[___] (NK) cells are lymphoid-lineage innate cells that induce apoptosis in virus-infected and cancer cells.', answer:'natural killer', aliases:['nk','natural killer cells','nk cells'], exp:'NK cells belong to the lymphoid lineage but act in innate 2nd-line defense.' },
+      { id:'c38', ref:'Slide 44', topic:'Innate Immunity', prompt:'Tissue-specific macrophages include microglia in the CNS, alveolar macrophages in the lungs, and [___] in the liver.', answer:'Kupffer cells', aliases:['kupffer','kupffer cell'], exp:'Kupffer cells filter pathogens and clear old RBC debris in liver sinusoids.' },
+      { id:'c39', ref:'Slide 42', topic:'Innate Immunity', prompt:'The multi-step process allowing circulating leukocytes to exit the bloodstream and migrate into infected tissue is [___].', answer:'extravasation', aliases:['leukocyte extravasation'], exp:'Leukocytes must migrate into target tissues to eliminate pathogens.' },
+      { id:'c40', ref:'Slide 41', topic:'Innate Immunity', prompt:'Macrophages recognize conserved microbial patterns (like Gram-negative LPS) using [___] (PRRs), such as Toll-like receptors (TLRs).', answer:'pattern recognition receptors', aliases:['prrs','prr','toll-like receptors','tlrs'], exp:'PRRs/TLRs detect conserved microbial structures to trigger phagocytosis.' },
 
       // Adaptive & Ig (41-44)
-      { id:'c41', topic:'Adaptive & Ig', prompt:'Helper T cells express [___] (recognizing peptide on MHC class II to release cytokines), while Cytotoxic T cells express CD8 (MHC class I, perforin/granzymes).', answer:'CD4', aliases:['cd4+','cd4 +'], exp:'CD4+ = Helper T cells (MHC II); CD8+ = Cytotoxic/Killer T cells (MHC I).' },
-      { id:'c42', topic:'Adaptive & Ig', prompt:'[___] T cells suppress the immune system after an infection is cleared to prevent overactivation and self-damage.', answer:'regulatory', aliases:['regulatory t','treg','tregs'], exp:'Tregs act as peacekeepers post-infection.' },
-      { id:'c43', topic:'Adaptive & Ig', prompt:'On a Y-shaped antibody, the two upper [___] arms contain identical antigen-binding sites, while the Fc stem activates host defense.', answer:'Fab', aliases:['fab portion','fab region'], exp:'Fab = antigen recognition; Fc = host defense activation.' },
-      { id:'c44', topic:'Adaptive & Ig', prompt:'[___] is the most abundant circulating immunoglobulin and the only antibody class that crosses the placenta.', answer:'IgG', aliases:['ig g'], exp:'IgA is in secretions (tears, saliva, breast milk); IgE triggers mast cell degranulation in allergy.' },
+      { id:'c41', ref:'Slide 46 • Notes p.5', topic:'Adaptive & Ig', prompt:'Helper T cells express [___] (recognizing peptide on MHC class II to release cytokines), while Cytotoxic T cells express CD8 (MHC class I, perforin/granzymes).', answer:'CD4', aliases:['cd4+','cd4 +'], exp:'CD4+ = Helper T cells (MHC II); CD8+ = Cytotoxic/Killer T cells (MHC I).' },
+      { id:'c42', ref:'Slide 44 • Notes p.5', topic:'Adaptive & Ig', prompt:'[___] T cells suppress the immune system after an infection is cleared to prevent overactivation and self-damage.', answer:'regulatory', aliases:['regulatory t','treg','tregs'], exp:'Tregs act as peacekeepers post-infection.' },
+      { id:'c43', ref:'Slide 48 • Notes p.5', topic:'Adaptive & Ig', prompt:'On a Y-shaped antibody, the two upper [___] arms contain identical antigen-binding sites, while the Fc stem activates host defense.', answer:'Fab', aliases:['fab portion','fab region'], exp:'Fab = antigen recognition; Fc = host defense activation.' },
+      { id:'c44', ref:'Slide 48 • Notes p.5', topic:'Adaptive & Ig', prompt:'[___] is the most abundant circulating immunoglobulin and the only antibody class that crosses the placenta.', answer:'IgG', aliases:['ig g'], exp:'IgA is in secretions (tears, saliva, breast milk); IgE triggers mast cell degranulation in allergy.' },
 
       // Allergy & Asthma (45)
-      { id:'c45', topic:'Allergy & Asthma', prompt:'During an acute asthma attack, the short-acting β2-adrenergic receptor agonist [___] relaxes airway smooth muscle for rapid bronchodilation.', answer:'albuterol', aliases:['salbutamol'], exp:'Diagnosis uses spirometry + bronchodilator responsiveness; ongoing control requires ICS-containing therapy.' }
+      { id:'c45', ref:'Slide 51 • Notes p.5', topic:'Allergy & Asthma', prompt:'During an acute asthma attack, the short-acting β2-adrenergic receptor agonist [___] relaxes airway smooth muscle for rapid bronchodilation.', answer:'albuterol', aliases:['salbutamol'], exp:'Diagnosis uses spirometry + bronchodilator responsiveness; ongoing control requires ICS-containing therapy.' }
     ];
 
     // MODE 2C: 4 INTERACTIVE PATHWAY SEQUENCERS
     const SEQUENCES = {
       hemo: {
+        ref: 'Slides 18–28 • Notes pp.3–4',
         desc: 'Click the 6 steps of Hemostasis & Fibrinolysis in exact chronological order:',
         steps: [
           'Endothelial injury triggers immediate vascular spasm (via endothelin, 5-HT, norepinephrine)',
@@ -976,6 +1014,7 @@
         ]
       },
       phago: {
+        ref: 'Slide 41 • Notes p.5',
         desc: 'Click the 5 steps of Phagocytosis in exact chronological order:',
         steps: [
           'PRRs/TLRs on the phagocyte adhere to conserved microbial patterns on the pathogen',
@@ -986,6 +1025,7 @@
         ]
       },
       coag: {
+        ref: 'Slides 24–26 • Notes p.4',
         desc: 'Click the 5 phases of the Coagulation Cascade in exact chronological order:',
         steps: [
           'Intrinsic (negatively charged collagen/XII) or Extrinsic (Tissue Factor/VII) trigger initiates Phase 1',
@@ -996,6 +1036,7 @@
         ]
       },
       asthma: {
+        ref: 'Slides 48–51 • Notes p.5',
         desc: 'Click the 5 steps of the Allergic Asthma & IgE Cascade in exact chronological order:',
         steps: [
           'Harmless environmental allergen enters the airway of a sensitized individual',
@@ -1012,114 +1053,114 @@
       blood: {
         buckets: ['Plasma (Fluid)', 'Buffy Coat (<1%)', 'Erythrocytes (45%)', 'Bone Marrow'],
         items: [
-          { p:'Albumin (most abundant protein; osmotic pressure)', a:'Plasma (Fluid)', e:'Synthesized by the liver and dissolved in plasma.' },
-          { p:'Globulins (transport proteins & immunoglobulins)', a:'Plasma (Fluid)', e:'7–8% of plasma is plasma proteins.' },
-          { p:'Fibrinogen (soluble clotting factor)', a:'Plasma (Fluid)', e:'Plasma protein precursor to fibrin.' },
-          { p:'90–92% Water maintaining blood volume', a:'Plasma (Fluid)', e:'Primary fluid component of plasma.' },
-          { p:'Urea (liver) & Uric acid (purine breakdown)', a:'Plasma (Fluid)', e:'Nitrogenous wastes transported in plasma to kidneys.' },
-          { p:'Neutrophils, Lymphocytes, and Monocytes', a:'Buffy Coat (<1%)', e:'Leukocytes reside in the <1% buffy coat.' },
-          { p:'Platelets (cell fragments from megakaryocytes)', a:'Buffy Coat (<1%)', e:'Buffy coat = leukocytes + platelets.' },
-          { p:'Most dense layer settling at the bottom after centrifugation', a:'Erythrocytes (45%)', e:'RBCs make up ~45% and are the densest layer.' },
-          { p:'Oxygen-carrying red blood cells', a:'Erythrocytes (45%)', e:'Erythrocytes transport oxygen.' },
-          { p:'Red marrow in ribs, pelvis, sternum, vertebrae (hematopoiesis)', a:'Bone Marrow', e:'Primary site of new blood cell production.' },
-          { p:'Yellow marrow in long-bone shafts (adipocytes for energy storage)', a:'Bone Marrow', e:'Fat-cell energy reservoir in femur/humerus.' },
-          { p:'Electrolytes (Na+, Cl-, HCO3-) regulating pH', a:'Plasma (Fluid)', e:'Absorbed in intestine and carried in plasma.' }
+          { ref:'Slide 7 • Notes p.1', p:'Albumin (most abundant protein; osmotic pressure)', a:'Plasma (Fluid)', e:'Synthesized by the liver and dissolved in plasma.' },
+          { ref:'Slide 7 • Notes p.1', p:'Globulins (transport proteins & immunoglobulins)', a:'Plasma (Fluid)', e:'7–8% of plasma is plasma proteins.' },
+          { ref:'Slide 7 • Notes p.1', p:'Fibrinogen (soluble clotting factor)', a:'Plasma (Fluid)', e:'Plasma protein precursor to fibrin.' },
+          { ref:'Slide 7 • Notes p.1', p:'90–92% Water maintaining blood volume', a:'Plasma (Fluid)', e:'Primary fluid component of plasma.' },
+          { ref:'Slide 8 • Notes p.1', p:'Urea (liver) & Uric acid (purine breakdown)', a:'Plasma (Fluid)', e:'Nitrogenous wastes transported in plasma to kidneys.' },
+          { ref:'Slides 6, 36 • Notes p.1', p:'Neutrophils, Lymphocytes, and Monocytes', a:'Buffy Coat (<1%)', e:'Leukocytes reside in the <1% buffy coat.' },
+          { ref:'Slides 6, 44 • Notes p.1', p:'Platelets (cell fragments from megakaryocytes)', a:'Buffy Coat (<1%)', e:'Buffy coat = leukocytes + platelets.' },
+          { ref:'Slides 6, 36 • Notes p.1', p:'Most dense layer settling at the bottom after centrifugation', a:'Erythrocytes (45%)', e:'RBCs make up ~45% and are the densest layer.' },
+          { ref:'Slide 6 • Notes p.1', p:'Oxygen-carrying red blood cells', a:'Erythrocytes (45%)', e:'Erythrocytes transport oxygen.' },
+          { ref:'Slide 9 • Notes p.1', p:'Red marrow in ribs, pelvis, sternum, vertebrae (hematopoiesis)', a:'Bone Marrow', e:'Primary site of new blood cell production.' },
+          { ref:'Slide 9', p:'Yellow marrow in long-bone shafts (adipocytes for energy storage)', a:'Bone Marrow', e:'Fat-cell energy reservoir in femur/humerus.' },
+          { ref:'Slide 8 • Notes p.1', p:'Electrolytes (Na+, Cl-, HCO3-) regulating pH', a:'Plasma (Fluid)', e:'Absorbed in intestine and carried in plasma.' }
         ]
       },
       wbc: {
         buckets: ['Myeloid Granulocyte', 'Monocyte / Macrophage', 'Lymphoid Cell', 'Specialized Tissue Cell'],
         items: [
-          { p:'Neutrophil (first to bacterial/fungal site; phagocytosis)', a:'Myeloid Granulocyte', e:'Myeloid granulocyte.' },
-          { p:'Eosinophil (defends against parasites)', a:'Myeloid Granulocyte', e:'Myeloid granulocyte.' },
-          { p:'Basophil (releases histamine in allergy/inflammation)', a:'Myeloid Granulocyte', e:'Myeloid granulocyte.' },
-          { p:'Circulating Monocyte (bloodstream sentinel)', a:'Monocyte / Macrophage', e:'Differentiates into tissue macrophages.' },
-          { p:'Microglia (central nervous system macrophage)', a:'Monocyte / Macrophage', e:'Resident CNS macrophage.' },
-          { p:'Kupffer cell (liver sinusoid macrophage)', a:'Monocyte / Macrophage', e:'Resident liver macrophage.' },
-          { p:'Alveolar macrophage / dust cell (lung alveoli)', a:'Monocyte / Macrophage', e:'Sweeps inhaled dust and microbes.' },
-          { p:'Natural Killer (NK) cell (virus-infected & cancer cells)', a:'Lymphoid Cell', e:'Large granular lymphocyte of lymphoid lineage.' },
-          { p:'B lymphocyte (differentiates into antibody-secreting plasma cell)', a:'Lymphoid Cell', e:'Adaptive humoral immunity.' },
-          { p:'T lymphocyte (CD4+ helper, CD8+ cytotoxic, Treg)', a:'Lymphoid Cell', e:'Adaptive cell-mediated immunity.' },
-          { p:'Osteoclast (multinucleated bone-resorbing cell)', a:'Specialized Tissue Cell', e:'Specialized bone-resorbing cell.' },
-          { p:'Langerhans cell (epidermal antigen-presenting cell)', a:'Specialized Tissue Cell', e:'Specialized epidermal APC with dendritic function.' }
+          { ref:'Slides 40, 44 • Notes p.4', p:'Neutrophil (first to bacterial/fungal site; phagocytosis)', a:'Myeloid Granulocyte', e:'Myeloid granulocyte.' },
+          { ref:'Slide 44', p:'Eosinophil (defends against parasites)', a:'Myeloid Granulocyte', e:'Myeloid granulocyte.' },
+          { ref:'Slide 44', p:'Basophil (releases histamine in allergy/inflammation)', a:'Myeloid Granulocyte', e:'Myeloid granulocyte.' },
+          { ref:'Slides 43–44', p:'Circulating Monocyte (bloodstream sentinel)', a:'Monocyte / Macrophage', e:'Differentiates into tissue macrophages.' },
+          { ref:'Slide 44 • Notes p.4', p:'Microglia (central nervous system macrophage)', a:'Monocyte / Macrophage', e:'Resident CNS macrophage.' },
+          { ref:'Slide 44 • Notes p.4', p:'Kupffer cell (liver sinusoid macrophage)', a:'Monocyte / Macrophage', e:'Resident liver macrophage.' },
+          { ref:'Slide 44 • Notes p.4', p:'Alveolar macrophage / dust cell (lung alveoli)', a:'Monocyte / Macrophage', e:'Sweeps inhaled dust and microbes.' },
+          { ref:'Slides 40, 44 • Notes p.4', p:'Natural Killer (NK) cell (virus-infected & cancer cells)', a:'Lymphoid Cell', e:'Large granular lymphocyte of lymphoid lineage.' },
+          { ref:'Slides 44, 46 • Notes p.5', p:'B lymphocyte (differentiates into antibody-secreting plasma cell)', a:'Lymphoid Cell', e:'Adaptive humoral immunity.' },
+          { ref:'Slides 44, 46 • Notes p.5', p:'T lymphocyte (CD4+ helper, CD8+ cytotoxic, Treg)', a:'Lymphoid Cell', e:'Adaptive cell-mediated immunity.' },
+          { ref:'Slide 43', p:'Osteoclast (multinucleated bone-resorbing cell)', a:'Specialized Tissue Cell', e:'Specialized bone-resorbing cell.' },
+          { ref:'Slide 43', p:'Langerhans cell (epidermal antigen-presenting cell)', a:'Specialized Tissue Cell', e:'Specialized epidermal APC with dendritic function.' }
         ]
       },
       imm: {
         buckets: ['Innate 1st Line', 'Innate 2nd Line', 'Adaptive Cell-Mediated', 'Adaptive Humoral'],
         items: [
-          { p:'Intact skin physical barrier', a:'Innate 1st Line', e:'Blocks pathogen entry.' },
-          { p:'Airway cilia sweeping dust and microbes out', a:'Innate 1st Line', e:'Physical 1st-line defense.' },
-          { p:'Gastric / stomach acid eliminating dietary pathogens', a:'Innate 1st Line', e:'Chemical 1st-line barrier.' },
-          { p:'Enzymes in tears, saliva, and sweat', a:'Innate 1st Line', e:'Chemical 1st-line secretions.' },
-          { p:'Neutrophil phagocytosis of bacteria', a:'Innate 2nd Line', e:'Internal innate cellular defense.' },
-          { p:'Natural Killer (NK) cell inducing apoptosis', a:'Innate 2nd Line', e:'Innate 2nd-line elimination of infected/cancer cells.' },
-          { p:'Inflammation, cytokines, and complement proteins', a:'Innate 2nd Line', e:'Non-specific internal innate defenses.' },
-          { p:'Macrophage PRRs / TLRs binding Gram-negative LPS', a:'Innate 2nd Line', e:'Innate pattern recognition.' },
-          { p:'CD4+ Helper T cell recognizing peptide on MHC II', a:'Adaptive Cell-Mediated', e:'Coordinates immune response via cytokines.' },
-          { p:'CD8+ Cytotoxic T cell releasing perforin & granzymes', a:'Adaptive Cell-Mediated', e:'Kills infected host cells via MHC I.' },
-          { p:'Regulatory T cell suppressing post-infection immunity', a:'Adaptive Cell-Mediated', e:'T-lymphocyte regulation.' },
-          { p:'B-cell differentiation into antibody-secreting plasma cell', a:'Adaptive Humoral', e:'Antibody-mediated immunity.' },
-          { p:'Antibody neutralization and opsonization of pathogens', a:'Adaptive Humoral', e:'Humoral effector mechanisms.' },
-          { p:'Long-term antigen-specific immunological memory', a:'Adaptive Humoral', e:'Hallmark of adaptive immunity (both B and T memory).' }
+          { ref:'Slide 39 • Notes p.4', p:'Intact skin physical barrier', a:'Innate 1st Line', e:'Blocks pathogen entry.' },
+          { ref:'Slide 39 • Notes p.4', p:'Airway cilia sweeping dust and microbes out', a:'Innate 1st Line', e:'Physical 1st-line defense.' },
+          { ref:'Slide 39 • Notes p.4', p:'Gastric / stomach acid eliminating dietary pathogens', a:'Innate 1st Line', e:'Chemical 1st-line barrier.' },
+          { ref:'Slide 39 • Notes p.4', p:'Enzymes in tears, saliva, and sweat', a:'Innate 1st Line', e:'Chemical 1st-line secretions.' },
+          { ref:'Slide 40 • Notes p.4', p:'Neutrophil phagocytosis of bacteria', a:'Innate 2nd Line', e:'Internal innate cellular defense.' },
+          { ref:'Slide 40 • Notes p.4', p:'Natural Killer (NK) cell inducing apoptosis', a:'Innate 2nd Line', e:'Innate 2nd-line elimination of infected/cancer cells.' },
+          { ref:'Slides 38, 40 • Notes p.4', p:'Inflammation, cytokines, and complement proteins', a:'Innate 2nd Line', e:'Non-specific internal innate defenses.' },
+          { ref:'Slide 41', p:'Macrophage PRRs / TLRs binding Gram-negative LPS', a:'Innate 2nd Line', e:'Innate pattern recognition.' },
+          { ref:'Slide 46 • Notes p.5', p:'CD4+ Helper T cell recognizing peptide on MHC II', a:'Adaptive Cell-Mediated', e:'Coordinates immune response via cytokines.' },
+          { ref:'Slides 45–46 • Notes p.5', p:'CD8+ Cytotoxic T cell releasing perforin & granzymes', a:'Adaptive Cell-Mediated', e:'Kills infected host cells via MHC I.' },
+          { ref:'Slide 46 • Notes p.5', p:'Regulatory T cell suppressing post-infection immunity', a:'Adaptive Cell-Mediated', e:'T-lymphocyte regulation.' },
+          { ref:'Slides 45–46 • Notes p.5', p:'B-cell differentiation into antibody-secreting plasma cell', a:'Adaptive Humoral', e:'Antibody-mediated immunity.' },
+          { ref:'Slide 48 • Notes p.5', p:'Antibody neutralization and opsonization of pathogens', a:'Adaptive Humoral', e:'Humoral effector mechanisms.' },
+          { ref:'Slides 38, 45 • Notes p.5', p:'Long-term antigen-specific immunological memory', a:'Adaptive Humoral', e:'Hallmark of adaptive immunity (both B and T memory).' }
         ]
       },
       ig: {
         buckets: ['IgG', 'IgA', 'IgE', 'Fab / Fc Structure'],
         items: [
-          { p:'Most abundant immunoglobulin in circulating blood', a:'IgG', e:'Primary systemic antibody.' },
-          { p:'Only antibody class that crosses the placenta', a:'IgG', e:'Protects the developing fetus.' },
-          { p:'Opsonizes pathogens for efficient phagocytosis', a:'IgG', e:'Key IgG effector function.' },
-          { p:'Found in mucosal secretions: tears, saliva, breast milk', a:'IgA', e:'Mucosal surface defender.' },
-          { p:'Binds high-affinity FcεRI receptors on mast cells', a:'IgE', e:'Primes mast cells for allergen cross-linking.' },
-          { p:'Triggers mast cell degranulation & histamine release in allergy', a:'IgE', e:'Drives Type I allergic hypersensitivity.' },
-          { p:'Two identical upper antigen-binding arms on Y-shape', a:'Fab / Fc Structure', e:'Fab portion binds specific antigens.' },
-          { p:'Lower stem of Y-shape activating host defense', a:'Fab / Fc Structure', e:'Fc portion engages immune effectors.' },
-          { p:'Y-shaped protein composed of heavy & light chains linked by S-S bonds', a:'Fab / Fc Structure', e:'Basic immunoglobulin architecture.' },
-          { p:'Secreted by plasma cells (activated B lymphocytes)', a:'Fab / Fc Structure', e:'Origin of all 5 Ig classes (IgG, IgM, IgA, IgD, IgE).' }
+          { ref:'Slide 48 • Notes p.5', p:'Most abundant immunoglobulin in circulating blood', a:'IgG', e:'Primary systemic antibody.' },
+          { ref:'Slide 48 • Notes p.5', p:'Only antibody class that crosses the placenta', a:'IgG', e:'Protects the developing fetus.' },
+          { ref:'Slide 48', p:'Opsonizes pathogens for efficient phagocytosis', a:'IgG', e:'Key IgG effector function.' },
+          { ref:'Slide 48', p:'Found in mucosal secretions: tears, saliva, breast milk', a:'IgA', e:'Mucosal surface defender.' },
+          { ref:'Slide 48', p:'Binds high-affinity FcεRI receptors on mast cells', a:'IgE', e:'Primes mast cells for allergen cross-linking.' },
+          { ref:'Slide 48', p:'Triggers mast cell degranulation & histamine release in allergy', a:'IgE', e:'Drives Type I allergic hypersensitivity.' },
+          { ref:'Slide 48 • Notes p.5', p:'Two identical upper antigen-binding arms on Y-shape', a:'Fab / Fc Structure', e:'Fab portion binds specific antigens.' },
+          { ref:'Slide 48 • Notes p.5', p:'Lower stem of Y-shape activating host defense', a:'Fab / Fc Structure', e:'Fc portion engages immune effectors.' },
+          { ref:'Slide 48 • Notes p.5', p:'Y-shaped protein composed of heavy & light chains linked by S-S bonds', a:'Fab / Fc Structure', e:'Basic immunoglobulin architecture.' },
+          { ref:'Slide 48 • Notes p.5', p:'Secreted by plasma cells (activated B lymphocytes)', a:'Fab / Fc Structure', e:'Origin of all 5 Ig classes (IgG, IgM, IgA, IgD, IgE).' }
         ]
       },
       clin: {
         buckets: ['Primary Hemostasis', 'Coagulation & Fibrinolysis', 'DVT Diagnosis & Therapy', 'Allergy & Asthma'],
         items: [
-          { p:'Endothelin-mediated vascular smooth muscle spasm', a:'Primary Hemostasis', e:'Immediate temporary buffer.' },
-          { p:'vWF bridging platelets to exposed collagen', a:'Primary Hemostasis', e:'Step 1 of platelet plug formation.' },
-          { p:'ADP, TXA2, serotonin & GPIIb/IIIa positive feedback', a:'Primary Hemostasis', e:'Platelet activation & aggregation.' },
-          { p:'Tissue Factor (TF) initiating extrinsic clotting pathway', a:'Coagulation & Fibrinolysis', e:'Converges on prothrombin activator.' },
-          { p:'Endothelial tPA converting plasminogen into plasmin', a:'Coagulation & Fibrinolysis', e:'Degrades cross-linked fibrin.' },
-          { p:'D-dimer test (fibrin degradation product)', a:'DVT Diagnosis & Therapy', e:'Negative rules out DVT in low pretest probability.' },
-          { p:'Lower-extremity compression venous ultrasound', a:'DVT Diagnosis & Therapy', e:'Principal imaging test for suspected DVT.' },
-          { p:'Rivaroxaban / Warfarin blocking new fibrin & clot growth', a:'DVT Diagnosis & Therapy', e:'Anticoagulation therapy.' },
-          { p:'Catheter-directed thrombolysis for selected severe DVT', a:'DVT Diagnosis & Therapy', e:'Delivers fibrinolytic drug directly to clot.' },
-          { p:'End-expiratory wheezes & dry cough worse at night', a:'Allergy & Asthma', e:'Classic variable asthma symptoms.' },
-          { p:'Spirometry before and after bronchodilator', a:'Allergy & Asthma', e:'Objective diagnosis of variable airflow limitation.' },
-          { p:'Albuterol (β2-agonist) + ICS-containing ongoing therapy', a:'Allergy & Asthma', e:'Relieves bronchospasm & controls chronic inflammation.' }
+          { ref:'Slide 19 • Notes p.3', p:'Endothelin-mediated vascular smooth muscle spasm', a:'Primary Hemostasis', e:'Immediate temporary buffer.' },
+          { ref:'Slide 20 • Notes p.3', p:'vWF bridging platelets to exposed collagen', a:'Primary Hemostasis', e:'Step 1 of platelet plug formation.' },
+          { ref:'Slides 22–23 • Notes p.3', p:'ADP, TXA2, serotonin & GPIIb/IIIa positive feedback', a:'Primary Hemostasis', e:'Platelet activation & aggregation.' },
+          { ref:'Slides 25–26', p:'Tissue Factor (TF) initiating extrinsic clotting pathway', a:'Coagulation & Fibrinolysis', e:'Converges on prothrombin activator.' },
+          { ref:'Slides 27–28 • Notes p.4', p:'Endothelial tPA converting plasminogen into plasmin', a:'Coagulation & Fibrinolysis', e:'Degrades cross-linked fibrin.' },
+          { ref:'Slide 30 • Notes p.4', p:'D-dimer test (fibrin degradation product)', a:'DVT Diagnosis & Therapy', e:'Negative rules out DVT in low pretest probability.' },
+          { ref:'Slide 30 • Notes p.4', p:'Lower-extremity compression venous ultrasound', a:'DVT Diagnosis & Therapy', e:'Principal imaging test for suspected DVT.' },
+          { ref:'Slide 30 • Notes p.4', p:'Rivaroxaban / Warfarin blocking new fibrin & clot growth', a:'DVT Diagnosis & Therapy', e:'Anticoagulation therapy.' },
+          { ref:'Slide 30 • Notes p.4', p:'Catheter-directed thrombolysis for selected severe DVT', a:'DVT Diagnosis & Therapy', e:'Delivers fibrinolytic drug directly to clot.' },
+          { ref:'Slide 51', p:'End-expiratory wheezes & dry cough worse at night', a:'Allergy & Asthma', e:'Classic variable asthma symptoms.' },
+          { ref:'Slide 51 • Notes p.5', p:'Spirometry before and after bronchodilator', a:'Allergy & Asthma', e:'Objective diagnosis of variable airflow limitation.' },
+          { ref:'Slide 51 • Notes p.5', p:'Albuterol (β2-agonist) + ICS-containing ongoing therapy', a:'Allergy & Asthma', e:'Relieves bronchospasm & controls chronic inflammation.' }
         ]
       }
     };
 
     // MODE 4: 22 CLINICAL & APPLICATION MCQS
     const MCQ_BANK = [
-      { id:'q1', topic:'Blood & Plasma', q:'After whole blood is centrifuged, which option correctly lists the three layers from TOP (least dense) to BOTTOM (most dense) with their approximate percentages?', opts:['Plasma (~55%) → Buffy coat (<1%, WBCs & platelets) → Erythrocytes (~45%).','Erythrocytes (~55%) → Plasma (~45%) → Buffy coat (<1%).','Buffy coat (<1%) → Plasma (~55%) → Erythrocytes (~45%).','Plasma (~45%) → Buffy coat (~10%) → Erythrocytes (~45%).'], ans:0, rat:'Plasma (55%) is least dense on top, the buffy coat (<1%) is in the middle, and erythrocytes (45%) are densest at the bottom.' },
-      { id:'q2', topic:'Blood & Plasma', q:'A patient with liver cirrhosis develops hypoalbuminemia (low serum albumin). Which statement about plasma protein synthesis is accurate?', opts:['Albumin and fibrinogen are synthesized by the liver, whereas immunoglobulins (antibodies) are produced by plasma cells; hypoalbuminemia can also result from kidney loss, inflammation, or malnutrition.','All plasma proteins, including immunoglobulins, are synthesized exclusively by the liver.','Hypoalbuminemia is strictly diagnostic of liver cirrhosis alone.','Albumin is produced by red bone marrow megakaryocytes.'], ans:0, rat:'The liver makes albumin, fibrinogen, and transport globulins, while plasma cells make immunoglobulins. Low albumin has multiple possible causes.' },
-      { id:'q3', topic:'Blood & Plasma', q:'Which pairing accurately describes the metabolic origins and excretion route of the two major nitrogenous wastes in plasma?', opts:['Urea is made chiefly in the liver (urea cycle); uric acid comes from purine breakdown; both are excreted by the kidneys.','Both urea and uric acid are produced by the lungs and exhaled.','Urea comes from purine breakdown; uric acid is synthesized by plasma cells.','Both are stored permanently in yellow bone marrow.'], ans:0, rat:'Urea (liver urea cycle) and uric acid (purine breakdown) circulate in plasma to the kidneys for excretion.' },
-      { id:'q4', topic:'Blood & Plasma', q:'Where does hematopoiesis predominantly occur in adults, compared to where adipocytes store energy in yellow bone marrow?', opts:['Red bone marrow in ribs, pelvis, sternum, and vertebrae vs. yellow bone marrow in the shafts of long bones (femur, humerus).','Yellow bone marrow in the sternum vs. red bone marrow in the femur shaft.','Both occur exclusively in the spleen in healthy adults.','Red bone marrow is only found in fingers and toes.'], ans:0, rat:'Adult red marrow (hematopoiesis) resides in flat/irregular bones (ribs, pelvis, sternum, vertebrae); yellow marrow (fat storage) fills long-bone shafts.' },
-      { id:'q5', topic:'ABO & Rh', q:'A Blood Group A recipient is accidentally transfused with Blood Group B packed RBCs. What causes the resulting acute hemolytic transfusion reaction?', opts:['The recipient\'s plasma anti-B antibodies bind to B antigens on the donor\'s RBCs, causing donor RBC lysis.','The recipient\'s A antigens destroy the donor\'s plasma.','The donor\'s B antigens convert the recipient\'s blood into Group AB.','The recipient lacks any antibodies in plasma.'], ans:0, rat:'Group A plasma contains anti-B antibodies, which lock onto donor B antigens and trigger acute hemolysis.' },
-      { id:'q6', topic:'ABO & Rh', q:'In emergency transfusion medicine, why are Group O- packed RBCs considered the universal RBC donor, yet cross-matching is still required whenever possible?', opts:['O- RBCs lack A, B, and RhD antigens, but they still carry other minor red-cell antigens that could react with unexpected recipient antibodies.','O- RBCs have no cell membrane proteins at all.','AB+ plasma contains both anti-A and anti-B antibodies.','Cross-matching only checks for bacterial infections, not antibodies.'], ans:0, rat:'O- lacks A, B, and D antigens, but recipient plasma must still be screened/cross-matched against donor RBCs for unexpected clinically significant antibodies.' },
-      { id:'q7', topic:'ABO & Rh', q:'In the historic 1939 Levine & Stetson case, a Group O mother suffered a severe transfusion reaction after receiving Group O blood from her husband following a stillbirth. What caused this reaction?', opts:['The Rh- mother was sensitized by her Rh+ fetus\'s D antigen and produced anti-D antibodies, which then lysed her Rh+ husband\'s transfused RBCs.','Group O recipients cannot receive Group O blood.','The husband\'s blood contained anti-O antibodies.','ABO matching failed because the mother was actually Group AB.'], ans:0, rat:'ABO matching alone did not prevent RhD incompatibility once the Rh- mother became sensitized to D antigen during pregnancy.' },
-      { id:'q8', topic:'Hemostasis & DVT', q:'Why do circulating platelets NOT adhere to the walls of healthy, intact blood vessels?', opts:['Healthy endothelial cells release prostacyclin (PGI2) and nitric oxide (NO) to inhibit platelet adhesion, and subendothelial collagen is not exposed.','Platelets lack surface receptors until they reach the liver.','Healthy vessels are coated with a thick layer of fibrin.','Plasmin continuously destroys all platelets near intact vessels.'], ans:0, rat:'Intact endothelium actively secretes PGI2 and NO and hides underlying collagen.' },
-      { id:'q9', topic:'Hemostasis & DVT', q:'A patient with von Willebrand disease has deficient von Willebrand factor (vWF). Which exact step of hemostasis is directly impaired?', opts:['Platelet adhesion — vWF normally forms a molecular bridge linking platelets to exposed collagen at damaged vessels.','Vascular spasm mediated by norepinephrine.','Conversion of plasminogen to plasmin by tPA.','Cross-linking of fibrin by Factor XIIIa.'], ans:0, rat:'vWF is the essential plasma bridge anchoring platelets to exposed subendothelial collagen.' },
-      { id:'q10', topic:'Hemostasis & DVT', q:'During platelet plug formation, how does positive feedback rapidly build a temporary plug?', opts:['Activated platelets release ADP (recruiting more platelets), TXA2, and serotonin (enhancing spasm & aggregation), and link via GPIIb/IIIa–fibrinogen bridges, triggering even more chemical release.','Activated platelets release tPA to dissolve neighboring platelets.','Activated platelets release PGI2 and NO to stop further recruitment.','Platelets divide by mitosis at the wound site within seconds.'], ans:0, rat:'ADP, TXA2, and serotonin amplify recruitment and aggregation in a self-reinforcing positive feedback loop.' },
-      { id:'q11', topic:'Hemostasis & DVT', q:'How do the Intrinsic and Extrinsic coagulation pathways differ in their triggers, and where do they converge?', opts:['Intrinsic is triggered by negatively charged surfaces (collagen/activated platelets) using blood factors; Extrinsic is triggered by Tissue Factor (TF) outside blood; both converge to form Prothrombin Activator.','Extrinsic uses only blood factors; Intrinsic requires Tissue Factor from smooth muscle.','Intrinsic produces thrombin while Extrinsic produces plasmin.','They never converge and form two separate types of clots.'], ans:0, rat:'Both pathways converge at Phase 1\'s end to generate Prothrombin Activator (Xa + Va), which converts prothrombin to thrombin.' },
-      { id:'q12', topic:'Hemostasis & DVT', q:'What is the physiological role of tissue plasminogen activator (tPA) secreted by endothelial cells during fibrinolysis?', opts:['It activates inactive plasminogen into active plasmin, which proteolytically degrades fibrin strands to limit clot size and clear the vessel.','It converts fibrinogen into cross-linked fibrin.','It triggers vascular spasm immediately after injury.','It stimulates megakaryocytes to release more platelets.'], ans:0, rat:'Endothelial tPA → activates plasminogen → plasmin cleaves fibrin.' },
-      { id:'q13', topic:'Hemostasis & DVT', q:'A woman taking estrogen-containing oral contraceptives develops unilateral calf swelling, warmth, redness, and pain after a 14-hour flight. Which components of Virchow\'s triad drove this DVT?', opts:['Venous stasis (prolonged immobilization on the flight) and hypercoagulability (estrogen-related clotting tendency).','Hypoalbuminemia and leukopenia.','Excessive fibrinolysis and thrombocytopenia.','Bronchospasm and airway inflammation.'], ans:0, rat:'Long-distance travel causes venous stasis, and estrogen-related factors promote hypercoagulability.' },
-      { id:'q14', topic:'Hemostasis & DVT', q:'How should a clinician interpret a D-dimer test when evaluating suspected lower-extremity DVT?', opts:['Assess clinical pretest probability first: a negative high-sensitivity D-dimer helps rule out DVT in low-probability patients, whereas a positive D-dimer is nonspecific and warrants compression venous ultrasound.','A positive D-dimer alone is 100% diagnostic of DVT without imaging.','A negative D-dimer confirms a large DVT.','D-dimer measures intact fibrinogen before clotting begins.'], ans:0, rat:'D-dimer is a fibrin degradation product; high sensitivity makes it great for ruling out DVT in low-probability patients, while compression ultrasound confirms DVT.' },
-      { id:'q15', topic:'Hemostasis & DVT', q:'How does standard anticoagulation (e.g., rivaroxaban or warfarin) differ mechanistically from catheter-directed thrombolysis in DVT treatment?', opts:['Anticoagulants prevent new fibrin deposition, clot growth, and recurrence (without directly dissolving the clot), whereas catheter-directed thrombolysis delivers a fibrinolytic drug directly into selected clots to dissolve them.','Warfarin immediately dissolves established clots within 5 minutes.','Catheter-directed thrombolysis is routine first-line therapy for every minor DVT.','Rivaroxaban enhances platelet aggregation to seal the vein.'], ans:0, rat:'Anticoagulants halt clot extension/recurrence; thrombolytics actively lyse fibrin in selected severe cases.' },
-      { id:'q16', topic:'Innate Immunity', q:'Which combination accurately contrasts Innate Immunity with Adaptive Immunity?', opts:['Innate: inborn, rapid (immediate), non-specific, no memory; Adaptive: acquired after antigen exposure, slower initial response (days), highly specific, provides immunological memory.','Innate: slow (days) with lifelong memory; Adaptive: immediate with no memory.','Innate is mediated solely by B cells; Adaptive is mediated solely by skin and cilia.','Both have identical speed and memory capacity.'], ans:0, rat:'Innate provides rapid, non-specific frontline defense; adaptive builds slower, highly specific, memory-forming immunity.' },
-      { id:'q17', topic:'Innate Immunity', q:'During phagocytosis of Gram-negative bacteria, how does a macrophage recognize the microbe, and what occurs immediately after phagosome formation?', opts:['Surface PRRs (e.g., TLRs) recognize conserved LPS on the Gram-negative outer membrane; after engulfment into a phagosome, a lysosome fuses with it to form a phagolysosome for acid hydrolase digestion.','Macrophages use IgE to dissolve bacteria outside the cell.','The phagosome is immediately expelled by exocytosis before lysosome fusion.','Macrophages recognize bacteria only via MHC class I.'], ans:0, rat:'PRR/TLR recognition → adhesion → engulfment (phagosome) → lysosome fusion (phagolysosome) → digestion → exocytosis.' },
-      { id:'q18', topic:'Innate Immunity', q:'Which pairing correctly matches tissue-resident immune cells with their anatomical location and function?', opts:['Microglia = CNS macrophages; Kupffer cells = liver macrophages; Alveolar macrophages = lung dust cells; Langerhans cells = specialized epidermal antigen-presenting cells.','Kupffer cells = brain; Microglia = liver; Osteoclasts = lung alveoli.','Langerhans cells = circulating red blood cells; Kupffer cells = platelets.','Alveolar macrophages = bone-resorbing cells.'], ans:0, rat:'Microglia (CNS), Kupffer (liver), Alveolar (lungs), Osteoclasts (bone resorption), Langerhans (epidermal APCs).' },
-      { id:'q19', topic:'Adaptive & Ig', q:'A virus infects a host epithelial cell. Which adaptive lymphocyte directly recognizes viral peptide presented on MHC class I and triggers apoptosis of the infected cell?', opts:['CD8+ Cytotoxic (killer) T cell using perforin and granzymes.','CD4+ Helper T cell binding MHC class II.','Plasma cell secreting IgE.','Basophil releasing histamine.'], ans:0, rat:'CD8+ cytotoxic T cells recognize peptide–MHC class I on infected host cells and induce apoptosis via perforin and granzymes.' },
-      { id:'q20', topic:'Adaptive & Ig', q:'A newborn receives passive immunity across the placenta from the mother before birth, and later mucosal protection from breast milk. Which two immunoglobulin classes mediate these respectively?', opts:['IgG (only class crossing the placenta) and IgA (abundant in breast milk, tears, and saliva).','IgM (placenta) and IgE (breast milk).','IgA (placenta) and IgG (breast milk).','IgE (placenta) and IgD (breast milk).'], ans:0, rat:'IgG crosses the placenta; IgA protects mucosal surfaces in secretions including breast milk.' },
-      { id:'q21', topic:'Adaptive & Ig', q:'On a Y-shaped immunoglobulin molecule, what are the distinct functional roles of the Fab portion versus the Fc portion?', opts:['The two Fab arms provide two identical antigen-binding sites, while the Fc stem activates host defense mechanisms (e.g., opsonization/receptor binding).','The Fc stem binds antigens, while the Fab arms cross the placenta.','Both Fab and Fc are cleaved off before the antibody leaves the plasma cell.','Fab is only found on IgE, while Fc is only found on IgG.'], ans:0, rat:'Fab = Fragment antigen-binding (2 identical sites); Fc = stem activating host defense.' },
-      { id:'q22', topic:'Allergy & Asthma', q:'A patient presents with recurrent night-time dry cough, chest tightness, and end-expiratory wheezes. How is asthma objectively diagnosed and properly managed?', opts:['Diagnosed via spirometry before and after a bronchodilator; managed with albuterol (β2-agonist) for rapid bronchospasm relief alongside an inhaled corticosteroid (ICS)-containing regimen for ongoing airway inflammation.','Diagnosed via D-dimer alone; managed with albuterol alone as lifelong monotherapy.','Diagnosed via cross-matching; managed with warfarin.','Diagnosed via blood centrifugation; managed with vitamin K.'], ans:0, rat:'Spirometry + bronchodilator responsiveness confirms variable airflow limitation; albuterol relieves acute bronchospasm, while ICS-containing therapy controls ongoing inflammation.' }
+      { id:'q1', ref:'Slide 6 • Notes p.1', topic:'Blood & Plasma', q:'After whole blood is centrifuged, which option correctly lists the three layers from TOP (least dense) to BOTTOM (most dense) with their approximate percentages?', opts:['Plasma (~55%) → Buffy coat (<1%, WBCs & platelets) → Erythrocytes (~45%).','Erythrocytes (~55%) → Plasma (~45%) → Buffy coat (<1%).','Buffy coat (<1%) → Plasma (~55%) → Erythrocytes (~45%).','Plasma (~45%) → Buffy coat (~10%) → Erythrocytes (~45%).'], ans:0, rat:'Plasma (55%) is least dense on top, the buffy coat (<1%) is in the middle, and erythrocytes (45%) are densest at the bottom.' },
+      { id:'q2', ref:'Slide 7 • Notes p.1', topic:'Blood & Plasma', q:'A patient with liver cirrhosis develops hypoalbuminemia (low serum albumin). Which statement about plasma protein synthesis is accurate?', opts:['Albumin and fibrinogen are synthesized by the liver, whereas immunoglobulins (antibodies) are produced by plasma cells; hypoalbuminemia can also result from kidney loss, inflammation, or malnutrition.','All plasma proteins, including immunoglobulins, are synthesized exclusively by the liver.','Hypoalbuminemia is strictly diagnostic of liver cirrhosis alone.','Albumin is produced by red bone marrow megakaryocytes.'], ans:0, rat:'The liver makes albumin, fibrinogen, and transport globulins, while plasma cells make immunoglobulins. Low albumin has multiple possible causes.' },
+      { id:'q3', ref:'Slide 8 • Notes p.1', topic:'Blood & Plasma', q:'Which pairing accurately describes the metabolic origins and excretion route of the two major nitrogenous wastes in plasma?', opts:['Urea is made chiefly in the liver (urea cycle); uric acid comes from purine breakdown; both are excreted by the kidneys.','Both urea and uric acid are produced by the lungs and exhaled.','Urea comes from purine breakdown; uric acid is synthesized by plasma cells.','Both are stored permanently in yellow bone marrow.'], ans:0, rat:'Urea (liver urea cycle) and uric acid (purine breakdown) circulate in plasma to the kidneys for excretion.' },
+      { id:'q4', ref:'Slide 9 • Notes p.1', topic:'Blood & Plasma', q:'Where does hematopoiesis predominantly occur in adults, compared to where adipocytes store energy in yellow bone marrow?', opts:['Red bone marrow in ribs, pelvis, sternum, and vertebrae vs. yellow bone marrow in the shafts of long bones (femur, humerus).','Yellow bone marrow in the sternum vs. red bone marrow in the femur shaft.','Both occur exclusively in the spleen in healthy adults.','Red bone marrow is only found in fingers and toes.'], ans:0, rat:'Adult red marrow (hematopoiesis) resides in flat/irregular bones (ribs, pelvis, sternum, vertebrae); yellow marrow (fat storage) fills long-bone shafts.' },
+      { id:'q5', ref:'Slides 11–12 • Notes p.2', topic:'ABO & Rh', q:'A Blood Group A recipient is accidentally transfused with Blood Group B packed RBCs. What causes the resulting acute hemolytic transfusion reaction?', opts:['The recipient\'s plasma anti-B antibodies bind to B antigens on the donor\'s RBCs, causing donor RBC lysis.','The recipient\'s A antigens destroy the donor\'s plasma.','The donor\'s B antigens convert the recipient\'s blood into Group AB.','The recipient lacks any antibodies in plasma.'], ans:0, rat:'Group A plasma contains anti-B antibodies, which lock onto donor B antigens and trigger acute hemolysis.' },
+      { id:'q6', ref:'Slides 12, 14–15 • Notes pp.2–3', topic:'ABO & Rh', q:'In emergency transfusion medicine, why are Group O- packed RBCs considered the universal RBC donor, yet cross-matching is still required whenever possible?', opts:['O- RBCs lack A, B, and RhD antigens, but they still carry other minor red-cell antigens that could react with unexpected recipient antibodies.','O- RBCs have no cell membrane proteins at all.','AB+ plasma contains both anti-A and anti-B antibodies.','Cross-matching only checks for bacterial infections, not antibodies.'], ans:0, rat:'O- lacks A, B, and D antigens, but recipient plasma must still be screened/cross-matched against donor RBCs for unexpected clinically significant antibodies.' },
+      { id:'q7', ref:'Slides 13–14 • Notes p.2', topic:'ABO & Rh', q:'In the historic 1939 Levine & Stetson case, a Group O mother suffered a severe transfusion reaction after receiving Group O blood from her husband following a stillbirth. What caused this reaction?', opts:['The Rh- mother was sensitized by her Rh+ fetus\'s D antigen and produced anti-D antibodies, which then lysed her Rh+ husband\'s transfused RBCs.','Group O recipients cannot receive Group O blood.','The husband\'s blood contained anti-O antibodies.','ABO matching failed because the mother was actually Group AB.'], ans:0, rat:'ABO matching alone did not prevent RhD incompatibility once the Rh- mother became sensitized to D antigen during pregnancy.' },
+      { id:'q8', ref:'Slide 20', topic:'Hemostasis & DVT', q:'Why do circulating platelets NOT adhere to the walls of healthy, intact blood vessels?', opts:['Healthy endothelial cells release prostacyclin (PGI2) and nitric oxide (NO) to inhibit platelet adhesion, and subendothelial collagen is not exposed.','Platelets lack surface receptors until they reach the liver.','Healthy vessels are coated with a thick layer of fibrin.','Plasmin continuously destroys all platelets near intact vessels.'], ans:0, rat:'Intact endothelium actively secretes PGI2 and NO and hides underlying collagen.' },
+      { id:'q9', ref:'Slide 20 • Notes p.3', topic:'Hemostasis & DVT', q:'A patient with von Willebrand disease has deficient von Willebrand factor (vWF). Which exact step of hemostasis is directly impaired?', opts:['Platelet adhesion — vWF normally forms a molecular bridge linking platelets to exposed collagen at damaged vessels.','Vascular spasm mediated by norepinephrine.','Conversion of plasminogen to plasmin by tPA.','Cross-linking of fibrin by Factor XIIIa.'], ans:0, rat:'vWF is the essential plasma bridge anchoring platelets to exposed subendothelial collagen.' },
+      { id:'q10', ref:'Slides 22–23 • Notes p.3', topic:'Hemostasis & DVT', q:'During platelet plug formation, how does positive feedback rapidly build a temporary plug?', opts:['Activated platelets release ADP (recruiting more platelets), TXA2, and serotonin (enhancing spasm & aggregation), and link via GPIIb/IIIa–fibrinogen bridges, triggering even more chemical release.','Activated platelets release tPA to dissolve neighboring platelets.','Activated platelets release PGI2 and NO to stop further recruitment.','Platelets divide by mitosis at the wound site within seconds.'], ans:0, rat:'ADP, TXA2, and serotonin amplify recruitment and aggregation in a self-reinforcing positive feedback loop.' },
+      { id:'q11', ref:'Slides 25–26', topic:'Hemostasis & DVT', q:'How do the Intrinsic and Extrinsic coagulation pathways differ in their triggers, and where do they converge?', opts:['Intrinsic is triggered by negatively charged surfaces (collagen/activated platelets) using blood factors; Extrinsic is triggered by Tissue Factor (TF) outside blood; both converge to form Prothrombin Activator.','Extrinsic uses only blood factors; Intrinsic requires Tissue Factor from smooth muscle.','Intrinsic produces thrombin while Extrinsic produces plasmin.','They never converge and form two separate types of clots.'], ans:0, rat:'Both pathways converge at Phase 1\'s end to generate Prothrombin Activator (Xa + Va), which converts prothrombin to thrombin.' },
+      { id:'q12', ref:'Slides 27–28 • Notes p.4', topic:'Hemostasis & DVT', q:'What is the physiological role of tissue plasminogen activator (tPA) secreted by endothelial cells during fibrinolysis?', opts:['It activates inactive plasminogen into active plasmin, which proteolytically degrades fibrin strands to limit clot size and clear the vessel.','It converts fibrinogen into cross-linked fibrin.','It triggers vascular spasm immediately after injury.','It stimulates megakaryocytes to release more platelets.'], ans:0, rat:'Endothelial tPA → activates plasminogen → plasmin cleaves fibrin.' },
+      { id:'q13', ref:'Slide 29 • Notes p.4', topic:'Hemostasis & DVT', q:'A woman taking estrogen-containing oral contraceptives develops unilateral calf swelling, warmth, redness, and pain after a 14-hour flight. Which components of Virchow\'s triad drove this DVT?', opts:['Venous stasis (prolonged immobilization on the flight) and hypercoagulability (estrogen-related clotting tendency).','Hypoalbuminemia and leukopenia.','Excessive fibrinolysis and thrombocytopenia.','Bronchospasm and airway inflammation.'], ans:0, rat:'Long-distance travel causes venous stasis, and estrogen-related factors promote hypercoagulability.' },
+      { id:'q14', ref:'Slide 30 • Notes p.4', topic:'Hemostasis & DVT', q:'How should a clinician interpret a D-dimer test when evaluating suspected lower-extremity DVT?', opts:['Assess clinical pretest probability first: a negative high-sensitivity D-dimer helps rule out DVT in low-probability patients, whereas a positive D-dimer is nonspecific and warrants compression venous ultrasound.','A positive D-dimer alone is 100% diagnostic of DVT without imaging.','A negative D-dimer confirms a large DVT.','D-dimer measures intact fibrinogen before clotting begins.'], ans:0, rat:'D-dimer is a fibrin degradation product; high sensitivity makes it great for ruling out DVT in low-probability patients, while compression ultrasound confirms DVT.' },
+      { id:'q15', ref:'Slide 30 • Notes p.4', topic:'Hemostasis & DVT', q:'How does standard anticoagulation (e.g., rivaroxaban or warfarin) differ mechanistically from catheter-directed thrombolysis in DVT treatment?', opts:['Anticoagulants prevent new fibrin deposition, clot growth, and recurrence (without directly dissolving the clot), whereas catheter-directed thrombolysis delivers a fibrinolytic drug directly into selected clots to dissolve them.','Warfarin immediately dissolves established clots within 5 minutes.','Catheter-directed thrombolysis is routine first-line therapy for every minor DVT.','Rivaroxaban enhances platelet aggregation to seal the vein.'], ans:0, rat:'Anticoagulants halt clot extension/recurrence; thrombolytics actively lyse fibrin in selected severe cases.' },
+      { id:'q16', ref:'Slides 38, 45 • Notes pp.4–5', topic:'Innate Immunity', q:'Which combination accurately contrasts Innate Immunity with Adaptive Immunity?', opts:['Innate: inborn, rapid (immediate), non-specific, no memory; Adaptive: acquired after antigen exposure, slower initial response (days), highly specific, provides immunological memory.','Innate: slow (days) with lifelong memory; Adaptive: immediate with no memory.','Innate is mediated solely by B cells; Adaptive is mediated solely by skin and cilia.','Both have identical speed and memory capacity.'], ans:0, rat:'Innate provides rapid, non-specific frontline defense; adaptive builds slower, highly specific, memory-forming immunity.' },
+      { id:'q17', ref:'Slide 41 • Notes p.5', topic:'Innate Immunity', q:'During phagocytosis of Gram-negative bacteria, how does a macrophage recognize the microbe, and what occurs immediately after phagosome formation?', opts:['Surface PRRs (e.g., TLRs) recognize conserved LPS on the Gram-negative outer membrane; after engulfment into a phagosome, a lysosome fuses with it to form a phagolysosome for acid hydrolase digestion.','Macrophages use IgE to dissolve bacteria outside the cell.','The phagosome is immediately expelled by exocytosis before lysosome fusion.','Macrophages recognize bacteria only via MHC class I.'], ans:0, rat:'PRR/TLR recognition → adhesion → engulfment (phagosome) → lysosome fusion (phagolysosome) → digestion → exocytosis.' },
+      { id:'q18', ref:'Slides 43–44 • Notes p.4', topic:'Innate Immunity', q:'Which pairing correctly matches tissue-resident immune cells with their anatomical location and function?', opts:['Microglia = CNS macrophages; Kupffer cells = liver macrophages; Alveolar macrophages = lung dust cells; Langerhans cells = specialized epidermal antigen-presenting cells.','Kupffer cells = brain; Microglia = liver; Osteoclasts = lung alveoli.','Langerhans cells = circulating red blood cells; Kupffer cells = platelets.','Alveolar macrophages = bone-resorbing cells.'], ans:0, rat:'Microglia (CNS), Kupffer (liver), Alveolar (lungs), Osteoclasts (bone resorption), Langerhans (epidermal APCs).' },
+      { id:'q19', ref:'Slides 45–46 • Notes p.5', topic:'Adaptive & Ig', q:'A virus infects a host epithelial cell. Which adaptive lymphocyte directly recognizes viral peptide presented on MHC class I and triggers apoptosis of the infected cell?', opts:['CD8+ Cytotoxic (killer) T cell using perforin and granzymes.','CD4+ Helper T cell binding MHC class II.','Plasma cell secreting IgE.','Basophil releasing histamine.'], ans:0, rat:'CD8+ cytotoxic T cells recognize peptide–MHC class I on infected host cells and induce apoptosis via perforin and granzymes.' },
+      { id:'q20', ref:'Slide 48 • Notes p.5', topic:'Adaptive & Ig', q:'A newborn receives passive immunity across the placenta from the mother before birth, and later mucosal protection from breast milk. Which two immunoglobulin classes mediate these respectively?', opts:['IgG (only class crossing the placenta) and IgA (abundant in breast milk, tears, and saliva).','IgM (placenta) and IgE (breast milk).','IgA (placenta) and IgG (breast milk).','IgE (placenta) and IgD (breast milk).'], ans:0, rat:'IgG crosses the placenta; IgA protects mucosal surfaces in secretions including breast milk.' },
+      { id:'q21', ref:'Slide 48 • Notes p.5', topic:'Adaptive & Ig', q:'On a Y-shaped immunoglobulin molecule, what are the distinct functional roles of the Fab portion versus the Fc portion?', opts:['The two Fab arms provide two identical antigen-binding sites, while the Fc stem activates host defense mechanisms (e.g., opsonization/receptor binding).','The Fc stem binds antigens, while the Fab arms cross the placenta.','Both Fab and Fc are cleaved off before the antibody leaves the plasma cell.','Fab is only found on IgE, while Fc is only found on IgG.'], ans:0, rat:'Fab = Fragment antigen-binding (2 identical sites); Fc = stem activating host defense.' },
+      { id:'q22', ref:'Slide 51 • Notes p.5', topic:'Allergy & Asthma', q:'A patient presents with recurrent night-time dry cough, chest tightness, and end-expiratory wheezes. How is asthma objectively diagnosed and properly managed?', opts:['Diagnosed via spirometry before and after a bronchodilator; managed with albuterol (β2-agonist) for rapid bronchospasm relief alongside an inhaled corticosteroid (ICS)-containing regimen for ongoing airway inflammation.','Diagnosed via D-dimer alone; managed with albuterol alone as lifelong monotherapy.','Diagnosed via cross-matching; managed with warfarin.','Diagnosed via blood centrifugation; managed with vitamin K.'], ans:0, rat:'Spirometry + bronchodilator responsiveness confirms variable airflow limitation; albuterol relieves acute bronchospasm, while ICS-containing therapy controls ongoing inflammation.' }
     ];
 
     /* =========================================================================
@@ -1352,6 +1393,7 @@
       document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
       document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
       document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-ref').textContent = `📄 ${c.ref}`;
       document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
 
       document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
@@ -1840,6 +1882,7 @@
       });
       document.getElementById('seq-feedback').classList.add('hidden');
       const seq = SEQUENCES[key];
+      document.getElementById('seq-ref').textContent = `📄 ${seq.ref}`;
       document.getElementById('seq-desc').textContent = seq.desc;
 
       state.seqSelected = [];
@@ -1910,6 +1953,7 @@
 
       if (state.classIdx >= deck.items.length) {
         document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-ref').classList.add('hidden');
         document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length} (${acc}%)`;
         document.getElementById('class-buckets').innerHTML = '';
         return;
@@ -1917,6 +1961,9 @@
 
       const item = deck.items[state.classIdx];
       document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      const refBadge = document.getElementById('class-ref');
+      refBadge.classList.remove('hidden');
+      refBadge.textContent = `📄 ${item.ref}`;
       document.getElementById('class-prompt').textContent = item.p;
       document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
         <button class="bucket-btn" onclick="chooseClassifier(${i})">
@@ -1944,7 +1991,7 @@
       fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
       fb.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a} (${item.ref})</strong>
           <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
         </div>
         <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
@@ -1983,6 +2030,7 @@
       document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
       document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
       document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-ref').textContent = `📄 ${q.ref}`;
       document.getElementById('mcq-question').textContent = q.q;
       document.getElementById('mcq-rationale').classList.add('hidden');
 
@@ -2018,7 +2066,7 @@
 
       const rat = document.getElementById('mcq-rationale');
       rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
-      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-title').textContent = (ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed') + ` (${q.ref})`;
       document.getElementById('mcq-rat-text').textContent = q.rat;
     }
 
