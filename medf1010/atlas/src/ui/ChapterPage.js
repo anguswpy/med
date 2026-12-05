@@ -1,22 +1,17 @@
 export function renderCourseOverview(container, lectures, onSelect) {
   container.innerHTML = `
     <div class="ch-header">
-      <h1>MEDF1010 Foundation Course for Health Sciences I</h1>
-      <p>Interactive Medical Atlas — 3D simulators, 2D kinetics labs, animated diagrams, and reference tables.</p>
+      <h1>Foundation Course for Health Sciences I</h1>
+      <p>Twelve interactive chapters pairing 3D darkfield specimens, kinetics laboratories, and clinical reference tables.</p>
     </div>
     <div class="overview-grid">
       ${lectures
         .map(
-          (l) => `
+          (l, idx) => `
         <button class="overview-card" data-ov="${l.id}">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="rail-code">${l.id}</span>
-            <span class="rail-badge ${l.mode === '3d' ? 'b3d' : l.mode === '2d' ? 'b2d' : ''}">
-              ${l.mode === '3d' ? '3D Lab' : l.mode === '2d' ? '2D Lab' : 'Diagram'}
-            </span>
-          </div>
-          <div style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--text-primary);margin-bottom:4px;">${l.title}</div>
-          <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.45;">${l.subtitle}</div>
+          <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px;">Chapter ${idx + 1}</div>
+          <div style="font-family:var(--font-serif);font-weight:500;font-size:18px;color:var(--ink);margin-bottom:4px;">${l.title}</div>
+          <div style="font-size:13px;color:var(--ink-muted);line-height:1.45;">${l.subtitle}</div>
         </button>`
         )
         .join('')}
@@ -35,7 +30,7 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers, a
 
   container.innerHTML = `
     <header class="ch-header">
-      <h1>${lec.id} • ${lec.title}</h1>
+      <h1>${lec.title}</h1>
       <p>${lec.subtitle}</p>
     </header>
 
@@ -53,7 +48,7 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers, a
         </div>
         <div id="inline-3d-dock" class="figure-dock"></div>
         <div class="figure-caption">
-          <span><strong>Interactive 3D Figure:</strong> Drag to orbit • Scroll to zoom • Right-drag to pan</span>
+          <span>Drag to orbit, scroll to zoom, hover structures to inspect</span>
           <div class="legend-strip">
             ${sim.legend.map((l) => `<span class="legend-chip"><span class="swatch" style="background:${l.color};"></span>${l.label}</span>`).join('')}
           </div>

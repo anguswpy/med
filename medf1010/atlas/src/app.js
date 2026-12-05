@@ -98,15 +98,17 @@ function renderSyllabus() {
 
   const renderGroup = (label, items) => {
     if (!items.length) return '';
-    return `<div class="rail-group">${label}</div>` + items.map((l) => `
+    return `<div class="rail-group">${label}</div>` + items.map((l) => {
+      const num = parseInt(l.id.slice(1), 10);
+      return `
       <button class="rail-item ${l.id === activeId ? 'active' : ''}" data-id="${l.id}">
-        <span class="rail-code">${l.id}</span>
+        <span class="rail-code">${num}</span>
         <span class="rail-title">${l.title}</span>
-        ${l.mode === '3d' ? '<span class="rail-badge b3d">3D</span>' : l.mode === '2d' ? '<span class="rail-badge b2d">2D</span>' : ''}
-      </button>`).join('');
+      </button>`;
+    }).join('');
   };
 
-  syllabusList.innerHTML = renderGroup('Part I • Biomolecules & Metabolism', part1) + renderGroup('Part II • Cell & Blood Biology', part2);
+  syllabusList.innerHTML = renderGroup('Biomolecules & Metabolism', part1) + renderGroup('Living Cell & Blood Biology', part2);
   syllabusList.querySelectorAll('.rail-item').forEach((b) => b.addEventListener('click', () => loadRoute(b.dataset.id)));
   overviewBtn.classList.toggle('active', activeId === 'overview');
 }
@@ -171,7 +173,7 @@ function loadRoute(id, requestedLabKey = null) {
   }
 
   const lec = LECTURES.find((l) => l.id === id) || LECTURES[11];
-  crumbCode.textContent = lec.id;
+  crumbCode.textContent = `Chapter ${parseInt(lec.id.slice(1), 10)}`;
   crumbTitle.textContent = lec.title;
 
   if (lec.mode === '3d' && lec.labs3d?.length) {
