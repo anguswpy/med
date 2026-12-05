@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    (function () {
+      var p = location.pathname;
+      if (!p.endsWith('/') && !p.endsWith('.html')) {
+        var b = document.createElement('base');
+        b.href = p + '/';
+        document.head.appendChild(b);
+      }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MEDF1010 — Interactive Medical Atlas</title>
