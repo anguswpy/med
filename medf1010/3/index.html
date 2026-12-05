@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biocatalyst & Enzyme Kinetics — Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SYSTEM-AWARE LIGHT/DARK THEME
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.38);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    html.dark .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); filter: none; }
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-track {
+      width: 115px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Kinetics & Reaction Lab */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .lab-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .canvas-box {
+      width: 100%;
+      height: 290px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ctrl-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+    }
+    .ctrl-card label.title {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ro-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+    .ro-card .ro-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .ro-card .ro-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Sequencer */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 3: Classifiers */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <!-- Enzyme / Active Site Catalyst SVG Icon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a9 9 0 1 0 9 9h-4.5l-2.5-3-2.5 3H7a5 5 0 1 1 5-5"></path>
+              <circle cx="17.5" cy="6.5" r="2"></circle>
+            </svg>
+          </div>
+          <div>
+            <h1>Biocatalyst & Enzyme Kinetics — Mastery Studio</h1>
+            <p>MEDF1010 Chapter 03 • 45 Typing Drills • M-M & L-B Labs • 5 Classifiers • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak" id="streak-pill" title="Best Streak: 0">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset Progress</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill (45)</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Kinetics & Reaction Lab</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Rapid-Fire Classifiers (5)</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical MCQs (22)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (45 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 45</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="typing-badge" class="badge">Topic</span>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div>
+            <span>Match signal:</span>
+            <span class="signal-track"><span id="signal-fill" class="signal-fill" style="display:block;"></span></span>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Submit / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (Length → 1st Letters → Half)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: INTERACTIVE KINETICS & REACTION LAB
+         ========================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="sub-tabs">
+        <button id="lab-tab-mm" class="btn btn-primary" onclick="switchLabSub('mm')">📈 Lab A: Michaelis-Menten & Lineweaver-Burk</button>
+        <button id="lab-tab-en" class="btn" onclick="switchLabSub('en')">⚡ Lab B: Energetics & Allosteric ATCase</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 Lab C: 4 Pathway Sequencers</button>
+      </div>
+
+      <!-- LAB A: DUAL MICHAELIS-MENTEN & LINEWEAVER-BURK SIMULATOR -->
+      <div id="lab-sub-mm" class="card">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Live Michaelis-Menten & Lineweaver-Burk Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Toggle inhibition modes and adjust α, Vmax, and Km to see exact shifts in hyperbolic curves and double-reciprocal intercepts.</p>
+          </div>
+          <span id="mm-badge" class="badge ok">No Inhibitor (Baseline)</span>
+        </div>
+
+        <div class="pill-group" style="margin-bottom:10px;">
+          <button class="pill active" id="inh-none" onclick="setInhType('none')">None (Baseline)</button>
+          <button class="pill" id="inh-comp" onclick="setInhType('comp')">Competitive (Statins)</button>
+          <button class="pill" id="inh-noncomp" onclick="setInhType('noncomp')">Noncompetitive</button>
+          <button class="pill" id="inh-uncomp" onclick="setInhType('uncomp')">Uncompetitive</button>
+        </div>
+
+        <div class="lab-grid-2">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">1. Michaelis-Menten Plot (V₀ vs [S])</div>
+            <div class="canvas-box"><canvas id="mm-canvas"></canvas></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">2. Lineweaver-Burk Plot (1/V₀ vs 1/[S])</span>
+              <span id="lb-intersect-badge" class="badge" style="font-size:0.68rem;">Baseline</span>
+            </div>
+            <div class="canvas-box"><canvas id="lb-canvas"></canvas></div>
+          </div>
+        </div>
+
+        <div class="ctrl-grid">
+          <div class="ctrl-card">
+            <label class="title"><span>Inhibitor Strength (α)</span><span id="val-alpha">2.0</span></label>
+            <input id="sl-alpha" type="range" min="1.0" max="3.5" step="0.1" value="2.0" oninput="updateMM()" />
+          </div>
+          <div class="ctrl-card">
+            <label class="title"><span>Baseline Vmax (µM/min)</span><span id="val-vmax">80</span></label>
+            <input id="sl-vmax" type="range" min="40" max="120" step="5" value="80" oninput="updateMM()" />
+          </div>
+          <div class="ctrl-card">
+            <label class="title"><span>Baseline Km (mM)</span><span id="val-km">1.5</span></label>
+            <input id="sl-km" type="range" min="0.5" max="4.0" step="0.1" value="1.5" oninput="updateMM()" />
+          </div>
+        </div>
+
+        <div class="readout-grid">
+          <div class="ro-card"><div class="ro-lbl">Apparent Vmax'</div><div id="ro-vmax" class="ro-val">80.0 µM/min</div></div>
+          <div class="ro-card"><div class="ro-lbl">Apparent Km'</div><div id="ro-km" class="ro-val">1.50 mM</div></div>
+          <div class="ro-card"><div class="ro-lbl">Slope (Km'/Vmax')</div><div id="ro-slope" class="ro-val">0.0188</div></div>
+          <div class="ro-card"><div class="ro-lbl">Y-Int (1/Vmax')</div><div id="ro-yint" class="ro-val">0.0125</div></div>
+          <div class="ro-card"><div class="ro-lbl">X-Int (-1/Km')</div><div id="ro-xint" class="ro-val">-0.667</div></div>
+        </div>
+
+        <div id="mm-clinical" class="feedback-box ok" style="margin-top:12px; font-size:0.85rem;"></div>
+      </div>
+
+      <!-- LAB B: REACTION ENERGETICS & ALLOSTERIC ATCASE VISUALIZER -->
+      <div id="lab-sub-en" class="card hidden">
+        <div class="pill-group" style="margin-bottom:14px;">
+          <button class="pill active" id="en-tab-coord" onclick="switchEnSub('coord')">1. Activation Energy Coordinate (ΔG‡ & ΔG_B)</button>
+          <button class="pill" id="en-tab-atcase" onclick="switchEnSub('atcase')">2. Allosteric ATCase Sigmoidal Kinetics (ATP vs CTP)</button>
+        </div>
+
+        <!-- Sub-tab 1: Activation Energy -->
+        <div id="en-sub-coord">
+          <div class="toolbar" style="margin-bottom:6px;">
+            <div>
+              <h2 style="margin:0; font-size:1.05rem;">Activation Energy (ΔG‡) & Binding Energy (ΔG_B)</h2>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Increase Binding Energy (ΔG_B) to lower the catalyzed transition-state barrier while observing that ΔG'° (equilibrium) never changes.</p>
+            </div>
+            <span class="badge ok">Equilibrium (ΔG'°) Unchanged</span>
+          </div>
+          <div class="canvas-box"><canvas id="energy-canvas"></canvas></div>
+          <div class="ctrl-card" style="margin-top:10px;">
+            <label class="title"><span>Enzyme Binding Energy (ΔG_B)</span><span id="val-gb">45 kJ/mol</span></label>
+            <input id="sl-gb" type="range" min="0" max="65" step="1" value="45" oninput="drawEnergyCanvas()" />
+          </div>
+        </div>
+
+        <!-- Sub-tab 2: Allosteric ATCase -->
+        <div id="en-sub-atcase" class="hidden">
+          <div class="toolbar" style="margin-bottom:6px;">
+            <div>
+              <h2 style="margin:0; font-size:1.05rem;">Aspartate Transcarbamoylase (ATCase) — Allosteric Regulation</h2>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">First committed step in pyrimidine synthesis (2 catalytic trimers + 3 regulatory dimers).</p>
+            </div>
+            <span id="atcase-badge" class="badge">Balanced T ⇌ R State</span>
+          </div>
+          <div class="pill-group" style="margin-bottom:10px;">
+            <button class="pill" id="atc-atp" onclick="setAtcase('atp')">+ATP (Activator → Active R State)</button>
+            <button class="pill active" id="atc-alone" onclick="setAtcase('alone')">Substrate Alone (Sigmoidal)</button>
+            <button class="pill" id="atc-ctp" onclick="setAtcase('ctp')">+CTP (Inhibitor → Inactive T State)</button>
+          </div>
+          <div class="canvas-box"><canvas id="atcase-canvas"></canvas></div>
+          <div id="atcase-note" class="feedback-box" style="margin-top:10px; background:var(--surface-2); font-size:0.85rem;"></div>
+        </div>
+      </div>
+
+      <!-- LAB C: 4 INTERACTIVE STEP SEQUENCERS -->
+      <div id="lab-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-zym" onclick="loadSequence('zym')">1. Zymogen Cascade (5)</button>
+            <button class="pill" id="seq-pill-pen" onclick="loadSequence('pen')">2. Penicillin Action (5)</button>
+            <button class="pill" id="seq-pill-gly" onclick="loadSequence('gly')">3. Glycogen Phosphorylase (5)</button>
+            <button class="pill" id="seq-pill-tpa" onclick="loadSequence('tpa')">4. Alteplase / t-PA (5)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+         ========================================================== -->
+    <section id="mode-class" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="cdeck-ec" onclick="loadClassifier('ec')">1. 7 EC Classes (10)</button>
+            <button class="pill" id="cdeck-inh" onclick="loadClassifier('inh')">2. Inhibition Types (10)</button>
+            <button class="pill" id="cdeck-cof" onclick="loadClassifier('cof')">3. Coenzymes vs Cofactors (10)</button>
+            <button class="pill" id="cdeck-diag" onclick="loadClassifier('diag')">4. Clinical Diagnostics (10)</button>
+            <button class="pill" id="cdeck-reg" onclick="loadClassifier('reg')">5. Regulation Mechanisms (8)</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0/0 (0%)</span>
+            <button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="loadClassifier(state.classKey)">↺ Replay</button>
+          </div>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–7</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          </div>
+          <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
+          <div id="class-buckets" class="bucket-grid"></div>
+          <div id="class-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0 (0%)</span>
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This clears your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 45 TYPING CARDS, 4 SEQUENCERS, 5 CLASSIFIERS, 22 CLINICAL MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Intro & EC Classes',
+      'Coenzymes & Cofactors',
+      'Kinetics & L-B Plot',
+      'Inhibition & Drugs',
+      'Regulation & Zymogens',
+      'Clinical Diagnosis'
+    ];
+
+    const TYPING_CARDS = [
+      // Intro & EC Classes (1-12)
+      { id:'c1', topic:'Intro & EC Classes', prompt:'Carbonic anhydrase catalyzes H2O + CO2 ⇌ H2CO3 with a rate enhancement of [___].', answer:'10^7', aliases:['10 million','10000000','10 7'], exp:'Carbonic anhydrase accelerates CO2 hydration by 10 million times.' },
+      { id:'c2', topic:'Intro & EC Classes', prompt:'One [___] is the amount of enzyme catalyzing 1 µmol of substrate to product per minute.', answer:'International Unit', aliases:['iu','u','international unit (iu)'], exp:'1 IU = 1 µmol/min = 1.67 × 10^-8 katal.' },
+      { id:'c3', topic:'Intro & EC Classes', prompt:'One [___] is the SI unit for enzyme activity equal to 1 mole of substrate converted per second.', answer:'katal', aliases:['kat'], exp:'1 katal = 1 mol/s.' },
+      { id:'c4', topic:'Intro & EC Classes', prompt:'[___] measures enzyme purity as IU per mg (or mL) of protein.', answer:'specific activity', aliases:[], exp:'Higher specific activity indicates greater enzyme purity.' },
+      { id:'c5', topic:'Intro & EC Classes', prompt:'EC Class 1 enzymes that catalyze electron/hydride transfer (e.g., dehydrogenases) are [___].', answer:'oxidoreductases', aliases:['oxidoreductase'], exp:'EC 1: Oxidoreductases (dehydrogenases, peroxidases).' },
+      { id:'c6', topic:'Intro & EC Classes', prompt:'EC Class 2 enzymes that catalyze group transfer reactions (e.g., hexokinase, transaminases) are [___].', answer:'transferases', aliases:['transferase'], exp:'EC 2: Transferases (Hexokinase is EC 2.7.1.1).' },
+      { id:'c7', topic:'Intro & EC Classes', prompt:'EC Class 3 enzymes that cleave bonds using water (e.g., trypsin, alkaline phosphatase) are [___].', answer:'hydrolases', aliases:['hydrolase'], exp:'EC 3: Hydrolases catalyze hydrolysis reactions.' },
+      { id:'c8', topic:'Intro & EC Classes', prompt:'EC Class 4 enzymes that cleave bonds by elimination to form double bonds/rings without water (e.g., fumarase) are [___].', answer:'lyases', aliases:['lyase','synthases','synthase'], exp:'EC 4: Lyases (synthases) cleave or add groups to double bonds without water.' },
+      { id:'c9', topic:'Intro & EC Classes', prompt:'EC Class 5 enzymes that rearrange groups within a molecule (e.g., phosphoglucomutase) are [___].', answer:'isomerases', aliases:['isomerase'], exp:'EC 5: Isomerases yield isomeric forms.' },
+      { id:'c10', topic:'Intro & EC Classes', prompt:'EC Class 6 enzymes that form bonds coupled to ATP cleavage (e.g., DNA ligase, pyruvate carboxylase) are [___].', answer:'ligases', aliases:['ligase','synthetases','synthetase'], exp:'EC 6: Ligases (synthetases) form C-C, C-S, C-O, C-N bonds using ATP.' },
+      { id:'c11', topic:'Intro & EC Classes', prompt:'EC Class 7 enzymes (added in 2018) that move ions or molecules across membranes are [___].', answer:'translocases', aliases:['translocase'], exp:'EC 7: Translocases (e.g., NADH:ubiquinone reductase).' },
+      { id:'c12', topic:'Intro & EC Classes', prompt:'In serine proteases, trypsin\'s active site contains an [___] residue that forms a salt bridge with basic substrates like Lys.', answer:'aspartate', aliases:['asp','aspartic acid'], exp:'Chymotrypsin = hydrophobic pocket; Trypsin = Asp salt bridge; Elastase = small hydrophobic pocket.' },
+
+      // Coenzymes & Cofactors (13-21)
+      { id:'c13', topic:'Coenzymes & Cofactors', prompt:'The inactive protein portion of an enzyme without its required cofactor is called an [___].', answer:'apoenzyme', aliases:[], exp:'Apoenzyme (inactive) + Cofactor = Holoenzyme (active).' },
+      { id:'c14', topic:'Coenzymes & Cofactors', prompt:'A complete, catalytically active enzyme bound to its cofactor or coenzyme is called a [___].', answer:'holoenzyme', aliases:[], exp:'Holoenzyme is the whole, active enzyme complex.' },
+      { id:'c15', topic:'Coenzymes & Cofactors', prompt:'Coenzymes or cofactors that are tightly and permanently bound to an enzyme are called [___].', answer:'prosthetic groups', aliases:['prosthetic group'], exp:'Helpers can bind transiently or permanently as prosthetic groups.' },
+      { id:'c16', topic:'Coenzymes & Cofactors', prompt:'[___], derived from vitamin B6, serves as a transient carrier of amino groups in amino acid metabolism.', answer:'pyridoxal phosphate', aliases:['plp'], exp:'Vitamin B6 requirement increases with dietary protein intake.' },
+      { id:'c17', topic:'Coenzymes & Cofactors', prompt:'[___], derived from biotin, transfers CO2 groups during carboxylation reactions.', answer:'biocytin', aliases:[], exp:'Biocytin carries CO2.' },
+      { id:'c18', topic:'Coenzymes & Cofactors', prompt:'[___], derived from vitamin B1, transfers aldehyde groups.', answer:'thiamine pyrophosphate', aliases:['tpp'], exp:'TPP is the active coenzyme form of thiamine (B1).' },
+      { id:'c19', topic:'Coenzymes & Cofactors', prompt:'[___], derived from folate, transfers one-carbon groups.', answer:'tetrahydrofolate', aliases:['thf'], exp:'THF transfers single-carbon units.' },
+      { id:'c20', topic:'Coenzymes & Cofactors', prompt:'[___] is an essential inorganic cofactor for hexokinase, glucose 6-phosphatase, and pyruvate kinase.', answer:'Mg2+', aliases:['magnesium','mg','mg 2+'], exp:'Mg2+ stabilizes negative charges on phosphate/ATP.' },
+      { id:'c21', topic:'Coenzymes & Cofactors', prompt:'[___] is an essential inorganic cofactor for carbonic anhydrase, alcohol dehydrogenase, and carboxypeptidases A and B.', answer:'Zn2+', aliases:['zinc','zn','zn 2+'], exp:'Zn2+ is a key catalytic metal ion.' },
+
+      // Kinetics & L-B Plot (22-31)
+      { id:'c22', topic:'Kinetics & L-B Plot', prompt:'In the [___] model, the enzyme active site is complementary to the transition state rather than the ground-state substrate.', answer:'induced fit', aliases:['induced-fit'], exp:'The enzyme changes shape slightly upon substrate binding to stabilize the transition state.' },
+      { id:'c23', topic:'Kinetics & L-B Plot', prompt:'Enzymes accelerate reactions by lowering the [___] without altering the chemical equilibrium.', answer:'activation energy', aliases:['delta g','dg','ag'], exp:'Lowering ΔG‡ speeds up both forward and reverse rates equally, leaving equilibrium unchanged.' },
+      { id:'c24', topic:'Kinetics & L-B Plot', prompt:'The free energy released by weak interactions between enzyme and substrate that stabilizes the transition state is [___].', answer:'binding energy', aliases:['delta g b','dgb','agb','delta gb'], exp:'Binding energy (ΔG_B) is the primary source of free energy used to lower ΔG‡.' },
+      { id:'c25', topic:'Kinetics & L-B Plot', prompt:'In Michaelis-Menten kinetics, [___] is the substrate concentration at which initial velocity V0 equals half of Vmax.', answer:'Km', aliases:['k_m','michaelis constant'], exp:'When [S] = Km, V0 = 1/2 Vmax.' },
+      { id:'c26', topic:'Kinetics & L-B Plot', prompt:'A smaller Km value indicates a [___] affinity of the enzyme for its substrate.', answer:'higher', aliases:['stronger','greater'], exp:'Less substrate is required to reach half-maximal velocity.' },
+      { id:'c27', topic:'Kinetics & L-B Plot', prompt:'Brain hexokinase has a much lower Km for D-glucose (0.05 mM) than for D-fructose ([___]).', answer:'1.5 mM', aliases:['1.5'], exp:'Brain hexokinase has 30× higher affinity for D-glucose than D-fructose.' },
+      { id:'c28', topic:'Kinetics & L-B Plot', prompt:'On a Lineweaver-Burk double-reciprocal plot, the y-intercept equals [___].', answer:'1/Vmax', aliases:['1/v_max','1 / vmax'], exp:'1/V0 = (Km/Vmax)(1/[S]) + 1/Vmax.' },
+      { id:'c29', topic:'Kinetics & L-B Plot', prompt:'On a Lineweaver-Burk plot, the x-intercept equals [___].', answer:'-1/Km', aliases:['-1/k_m','-1 / km'], exp:'Setting 1/V0 = 0 gives 1/[S] = -1/Km.' },
+      { id:'c30', topic:'Kinetics & L-B Plot', prompt:'The turnover number [___] equals Vmax divided by total enzyme concentration [E_total] and has units of s^-1.', answer:'kcat', aliases:['k_cat','k2'], exp:'kcat is the number of substrate molecules converted per enzyme molecule per second at saturation.' },
+      { id:'c31', topic:'Kinetics & L-B Plot', prompt:'Catalytic efficiency is measured by the ratio [___], which has a diffusion-controlled upper limit of 10^8 to 10^9 M^-1 s^-1.', answer:'kcat/Km', aliases:['k_cat/k_m','kcat / km'], exp:'kcat/Km reflects both substrate affinity (Km) and turnover speed (kcat).' },
+
+      // Inhibition & Drugs (32-39)
+      { id:'c32', topic:'Inhibition & Drugs', prompt:'In [___] inhibition, the inhibitor competes for the active site, leaving Vmax unchanged while increasing apparent Km.', answer:'competitive', aliases:[], exp:'Competitive inhibition can be overcome ("diluted") by adding excess substrate.' },
+      { id:'c33', topic:'Inhibition & Drugs', prompt:'[___] are structural analogs of HMG-CoA that competitively inhibit HMG-CoA reductase.', answer:'statins', aliases:['statin','pravastatin','atorvastatin'], exp:'Statins inhibit de novo cholesterol synthesis to lower plasma cholesterol.' },
+      { id:'c34', topic:'Inhibition & Drugs', prompt:'In [___] inhibition, the inhibitor binds a distinct site on E or ES, decreasing Vmax while leaving Km unchanged.', answer:'noncompetitive', aliases:['non-competitive'], exp:'Noncompetitive lines intersect on the negative x-axis (-1/Km).' },
+      { id:'c35', topic:'Inhibition & Drugs', prompt:'In [___] inhibition, the inhibitor binds only to the ES complex, decreasing both Vmax and Km by the same factor (parallel lines on L-B plot).', answer:'uncompetitive', aliases:[], exp:'Uncompetitive inhibition maintains a constant slope (Km/Vmax).' },
+      { id:'c36', topic:'Inhibition & Drugs', prompt:'Irreversible inhibitors that undergo the first steps of catalysis and permanently covalently inactivate the enzyme are called [___].', answer:'suicide inactivators', aliases:['suicide inactivator','suicide inhibitors','suicide inhibitor'], exp:'They trick the enzyme into covalently trapping itself.' },
+      { id:'c37', topic:'Inhibition & Drugs', prompt:'DIPF and organophosphates like parathion irreversibly inhibit [___], causing toxic acetylcholine buildup.', answer:'acetylcholinesterase', aliases:['ache'], exp:'Organophosphates covalently modify the active-site serine of AChE.' },
+      { id:'c38', topic:'Inhibition & Drugs', prompt:'Penicillin contains a strained beta-lactam ring that covalently binds a serine residue in bacterial [___], blocking peptidoglycan cross-linking.', answer:'transpeptidase', aliases:[], exp:'Weakened bacterial cell walls lead to osmotic fragility and lysis.' },
+      { id:'c39', topic:'Inhibition & Drugs', prompt:'HIV protease inhibitors and [___] (for SARS-CoV-2) act by mimicking the tetrahedral transition-state intermediate.', answer:'Paxlovid', aliases:['pf-07321332','nirmatrelvir'], exp:'Transition-state mimics bind viral proteases with extremely high affinity.' },
+
+      // Regulation & Zymogens (40-44)
+      { id:'c40', topic:'Regulation & Zymogens', prompt:'In allosteric regulation of ATCase (pyrimidine synthesis), ATP is a positive activator (R state) and [___] is a negative feedback inhibitor (T state).', answer:'CTP', aliases:['cytidine triphosphate'], exp:'ATCase has 2 catalytic trimers and 3 regulatory dimers.' },
+      { id:'c41', topic:'Regulation & Zymogens', prompt:'In reversible covalent modification, kinases add phosphoryl groups from ATP while [___] remove them.', answer:'phosphatases', aliases:['phosphatase'], exp:'Phosphorylation/dephosphorylation acts as a reversible molecular switch.' },
+      { id:'c42', topic:'Regulation & Zymogens', prompt:'Glycogen phosphorylase is converted from inactive phosphorylase b to active [___] by phosphorylase kinase.', answer:'phosphorylase a', aliases:['a'], exp:'Phosphorylase phosphatase removes 2 Pi to return it to inactive phosphorylase b.' },
+      { id:'c43', topic:'Regulation & Zymogens', prompt:'Digestive enzymes are stored as inactive precursors called [___] and activated irreversibly by proteolytic cleavage; enteropeptidase activates trypsinogen to trypsin.', answer:'zymogens', aliases:['proenzymes','zymogen','proenzyme'], exp:'Active trypsin then activates chymotrypsinogen, proelastase, procarboxypeptidase, and prolipase.' },
+      { id:'c44', topic:'Regulation & Zymogens', prompt:'In acute pancreatitis, lysosomal [___] prematurely activates trypsinogen inside pancreatic ducts, causing necrosis; serum contains natural antitrypsin.', answer:'cathepsin', aliases:[], exp:'Premature intrapancreatic activation leads to autodigestion and necrosis.' },
+
+      // Clinical Diagnosis (45)
+      { id:'c45', topic:'Clinical Diagnosis', prompt:'[___] (Actilyse / t-PA) is a recombinant serine protease thrombolytic that binds fibrin and converts plasminogen to plasmin for acute ischemic stroke and MI.', answer:'Alteplase', aliases:['actilyse','t-pa','tpa'], exp:'Delivered via IV injection to dissolve emergency arterial clots.' }
+    ];
+
+    // MODE 2C: 4 INTERACTIVE PATHWAY SEQUENCERS
+    const SEQUENCES = {
+      zym: {
+        desc: 'Click the 5 steps of the Zymogen Activation Cascade in exact physiological order:',
+        steps: [
+          'Pancreatic acinar cells synthesize and safely store digestive enzymes as inactive zymogens',
+          'Inactive zymogens (trypsinogen, chymotrypsinogen, etc.) enter the lumen of the duodenum',
+          'Membrane-bound duodenal enteropeptidase cleaves trypsinogen into active trypsin',
+          'Active trypsin autocatalytically activates additional trypsinogen molecules',
+          'Active trypsin cleaves and activates chymotrypsinogen, proelastase, procarboxypeptidase, and prolipase'
+        ]
+      },
+      pen: {
+        desc: 'Click the 5 steps of Penicillin\'s Irreversible Mechanism of Action in exact order:',
+        steps: [
+          'Penicillin\'s strained 4-membered β-lactam ring mimics the transition state of the normal peptide substrate',
+          'Penicillin enters and binds the active site of bacterial transpeptidase',
+          'The β-lactam ring opens and forms a permanent covalent bond with the active-site serine residue',
+          'Inactivated transpeptidase can no longer cross-link peptidoglycans in the bacterial cell wall',
+          'The weakened bacterial cell wall becomes osmotically fragile, causing water influx and cell lysis'
+        ]
+      },
+      gly: {
+        desc: 'Click the 5 steps of Glycogen Phosphorylase Reversible Covalent Regulation in exact order:',
+        steps: [
+          'Glycogen phosphorylase rests in its dephosphorylated, inactive form (Phosphorylase b)',
+          'Phosphorylase kinase transfers 2 phosphoryl groups from 2 ATP onto Phosphorylase b',
+          'Phosphorylated active Phosphorylase a cleaves glycogen into Glucose 1-phosphate',
+          'Phosphorylase phosphatase hydrolyzes and removes the 2 inorganic phosphate (2 Pi) groups',
+          'The enzyme returns to its inactive Phosphorylase b resting state'
+        ]
+      },
+      tpa: {
+        desc: 'Click the 5 steps of Alteplase (Actilyse / t-PA) Thrombolysis in exact order:',
+        steps: [
+          'Recombinant Alteplase (t-PA) is administered via intravenous injection during acute ischemic stroke or MI',
+          't-PA (a serine protease) travels to the thrombus and binds directly to fibrin',
+          'Fibrin-bound t-PA cleaves inactive plasminogen into active plasmin',
+          'Active plasmin degrades the cross-linked fibrin mesh into soluble fibrin degradation products',
+          'The occluding blood clot dissolves and blood flow is restored to ischemic tissue'
+        ]
+      }
+    };
+
+    // MODE 3: 5 RAPID-FIRE CLASSIFIERS
+    const CLASSIFIERS = {
+      ec: {
+        buckets: ['1. Oxidoreductase', '2. Transferase', '3. Hydrolase', '4. Lyase', '5. Isomerase', '6. Ligase', '7. Translocase'],
+        items: [
+          { p:'Dehydrogenases (transfer hydride ions / electrons)', a:'1. Oxidoreductase', e:'EC 1: Electron/hydride transfer.' },
+          { p:'Peroxidases (redox breakdown of peroxides)', a:'1. Oxidoreductase', e:'EC 1: Oxidoreductase.' },
+          { p:'Hexokinase (EC 2.7.1.1; transfers phosphate from ATP to glucose)', a:'2. Transferase', e:'EC 2: Group transfer.' },
+          { p:'Transaminases (transfer amino groups)', a:'2. Transferase', e:'EC 2: Group transfer.' },
+          { p:'Trypsin (cleaves peptide bonds using water)', a:'3. Hydrolase', e:'EC 3: Hydrolysis.' },
+          { p:'Alkaline phosphatase (hydrolyzes phosphate esters)', a:'3. Hydrolase', e:'EC 3: Hydrolysis.' },
+          { p:'Fumarase (adds/removes H2O across a double bond without hydrolysis)', a:'4. Lyase', e:'EC 4: Lyase (synthase).' },
+          { p:'Triose phosphate isomerase (rearranges DHAP ⇌ G3P)', a:'5. Isomerase', e:'EC 5: Intramolecular rearrangement.' },
+          { p:'DNA ligase (joins DNA strands coupled to ATP cleavage)', a:'6. Ligase', e:'EC 6: Ligase (synthetase).' },
+          { p:'NADH:ubiquinone reductase (H+ translocating across membrane)', a:'7. Translocase', e:'EC 7: Translocase (added 2018).' }
+        ]
+      },
+      inh: {
+        buckets: ['Competitive', 'Noncompetitive', 'Uncompetitive', 'Irreversible'],
+        items: [
+          { p:'Statins (Pravastatin / Atorvastatin) mimicking HMG-CoA', a:'Competitive', e:'Competes at HMG-CoA reductase active site.' },
+          { p:'Vmax unchanged, apparent Km increased; lines meet on y-axis', a:'Competitive', e:'High [S] outcompetes the inhibitor.' },
+          { p:'Binds ONLY to the ES complex at a distinct site', a:'Uncompetitive', e:'Cannot bind free enzyme E.' },
+          { p:'Produces parallel lines on a Lineweaver-Burk plot (constant slope)', a:'Uncompetitive', e:'Both Vmax and Km decrease by the same factor.' },
+          { p:'Lines intersect on the negative x-axis (-1/Km unchanged)', a:'Noncompetitive', e:'Vmax decreases; Km unchanged.' },
+          { p:'DIPF covalently modifying active-site Ser of acetylcholinesterase', a:'Irreversible', e:'Permanent suicide inactivator.' },
+          { p:'Penicillin β-lactam ring opening to covalently bind transpeptidase', a:'Irreversible', e:'Permanent covalent inactivation.' },
+          { p:'Can be "diluted" / overcome by adding high substrate [S]', a:'Competitive', e:'Hallmark of competitive inhibition.' },
+          { p:'Vmax decreased, Km unchanged; binds both E and ES', a:'Noncompetitive', e:'Reduces active enzyme pool without blocking S.' },
+          { p:'Malathion metabolized to malaoxon (61× more toxic in insects)', a:'Irreversible', e:'Organophosphate AChE inhibitor.' }
+        ]
+      },
+      cof: {
+        buckets: ['Organic Coenzyme', 'Inorganic Cofactor'],
+        items: [
+          { p:'Biocytin (from Biotin; transfers CO2)', a:'Organic Coenzyme', e:'Vitamin-derived organic carrier.' },
+          { p:'Coenzyme A (from Pantothenic acid; transfers acyl groups)', a:'Organic Coenzyme', e:'Organic coenzyme.' },
+          { p:'Pyridoxal phosphate / PLP (from Vitamin B6; transfers amino groups)', a:'Organic Coenzyme', e:'Active form of Vitamin B6.' },
+          { p:'Thiamine pyrophosphate / TPP (from Vitamin B1; transfers aldehydes)', a:'Organic Coenzyme', e:'Active form of Vitamin B1.' },
+          { p:'Tetrahydrofolate / THF (from Folate; transfers 1-carbon groups)', a:'Organic Coenzyme', e:'Folate-derived coenzyme.' },
+          { p:'Mg2+ (required by hexokinase, G6Pase, pyruvate kinase)', a:'Inorganic Cofactor', e:'Essential mineral ion cofactor.' },
+          { p:'Zn2+ (required by carbonic anhydrase, alcohol dehydrogenase)', a:'Inorganic Cofactor', e:'Essential mineral ion cofactor.' },
+          { p:'Fe2+ / Fe3+ (required by catalase, peroxidase, cytochrome oxidase)', a:'Inorganic Cofactor', e:'Iron deficiency causes anemia.' },
+          { p:'Cu2+ (required by cytochrome oxidase)', a:'Inorganic Cofactor', e:'Copper mineral ion.' },
+          { p:'Ni2+ (required by urease)', a:'Inorganic Cofactor', e:'Nickel mineral ion.' }
+        ]
+      },
+      diag: {
+        buckets: ['Heart / MI', 'Liver / Hepatitis', 'Pancreas / Bile Duct', 'Bone / Prostate'],
+        items: [
+          { p:'ALT (SGPT) elevated with ALT > AST', a:'Liver / Hepatitis', e:'Highly specific for hepatitis / hepatoma.' },
+          { p:'LDH1 isozyme elevated in serum', a:'Heart / MI', e:'LDH1 = heart (MI); LDH5 = liver.' },
+          { p:'LDH5 isozyme elevated in serum', a:'Liver / Hepatitis', e:'LDH5 rises in hepatitis.' },
+          { p:'Serum Amylase markedly elevated', a:'Pancreas / Bile Duct', e:'Acute pancreatitis or bile duct obstruction.' },
+          { p:'Serum Lipase markedly elevated', a:'Pancreas / Bile Duct', e:'Specific pancreatic marker for pancreatitis.' },
+          { p:'CPK (Creatine Phosphokinase) elevated', a:'Heart / MI', e:'Marker for myocardial infarction & muscular dystrophy.' },
+          { p:'GGT (Gamma-Glutamyl Transferase) elevated', a:'Liver / Hepatitis', e:'Marker for hepatitis and malignant liver tumors.' },
+          { p:'Alkaline phosphatase (from osteoblasts) elevated', a:'Bone / Prostate', e:'Marker for bone diseases and bone tumors.' },
+          { p:'Acid phosphatase elevated', a:'Bone / Prostate', e:'Classic marker for prostate cancer.' },
+          { p:'AST (SGOT) elevated after chest pain', a:'Heart / MI', e:'Used alongside CPK/LDH1 for myocardial infarction.' }
+        ]
+      },
+      reg: {
+        buckets: ['Allosteric Regulation', 'Covalent Modification', 'Zymogen Cleavage'],
+        items: [
+          { p:'ATCase regulated by ATP (activator) and CTP (inhibitor)', a:'Allosteric Regulation', e:'Quaternary conformational shift.' },
+          { p:'Phosphorylase b converted to Phosphorylase a via 2 ATP', a:'Covalent Modification', e:'Reversible phosphorylation.' },
+          { p:'Enteropeptidase cleaving trypsinogen into active trypsin', a:'Zymogen Cleavage', e:'Irreversible proteolytic activation.' },
+          { p:'Lysosomal cathepsin prematurely activating trypsinogen in pancreatitis', a:'Zymogen Cleavage', e:'Pathological premature proteolysis.' },
+          { p:'Phosphorylase phosphatase removing 2 Pi groups', a:'Covalent Modification', e:'Reverses kinase activation.' },
+          { p:'Conformational shift between Inactive T state and Active R state', a:'Allosteric Regulation', e:'Classic allosteric transition.' },
+          { p:'Irreversible removal of a peptide segment to unmask the active site', a:'Zymogen Cleavage', e:'Proenzyme activation.' },
+          { p:'Protein kinase transferring a phosphoryl group from ATP', a:'Covalent Modification', e:'Reversible covalent switch.' }
+        ]
+      }
+    };
+
+    // MODE 4: 22 CLINICAL & APPLICATION MCQS
+    const MCQ_BANK = [
+      { id:'q1', topic:'Intro & EC Classes', q:'One International Unit (1 IU) catalyzes 1 µmol/min, whereas 1 katal (kat) catalyzes 1 mol/s. What is 1 IU expressed in katals?', opts:['1.67 × 10^-8 kat (10^-6 mol / 60 s).','6.0 × 10^7 kat.','1.0 × 10^-6 kat.','1.67 × 10^-3 kat.'], ans:0, rat:'1 µmol = 10^-6 mol and 1 min = 60 s → 10^-6 / 60 = 1.67 × 10^-8 mol/s (kat).' },
+      { id:'q2', topic:'Intro & EC Classes', q:'Hexokinase is assigned EC 2.7.1.1, and NADH:ubiquinone reductase (H+ translocating) belongs to EC Class 7 (added in 2018). What are their respective classes?', opts:['EC 2 = Transferases; EC 7 = Translocases.','EC 2 = Hydrolases; EC 7 = Ligases.','EC 2 = Oxidoreductases; EC 7 = Isomerases.','EC 2 = Lyases; EC 7 = Hydrolases.'], ans:0, rat:'EC 2 catalyzes group transfer (phosphate from ATP to glucose); EC 7 catalyzes movement of ions/molecules across membranes.' },
+      { id:'q3', topic:'Intro & EC Classes', q:'Why do the serine proteases chymotrypsin, trypsin, and elastase cleave different peptide bonds despite sharing the same catalytic mechanism?', opts:['Their active-site binding pockets differ: chymotrypsin has a deep hydrophobic pocket (Phe), trypsin has a negatively charged Asp forming a salt bridge (Lys), and elastase has a small hydrophobic pocket (Gly/Val).','They use different metal cofactors (Zn2+, Fe2+, Cu2+).','Only trypsin is a hydrolase; the others are lyases.','They bind substrates only via covalent disulfide bonds.'], ans:0, rat:'Active-site pocket geometry and charge determine substrate specificity in serine proteases.' },
+      { id:'q4', topic:'Coenzymes & Cofactors', q:'Why does a person\'s dietary requirement for Vitamin B6 increase with high protein intake, and what can Vitamin B6 deficiency cause?', opts:['Its active form (pyridoxal phosphate / PLP) is a transient carrier of amino groups in amino acid metabolism; deficiency causes neurologic symptoms and anemia.','Vitamin B6 is required to synthesize cellulose; deficiency causes goiter.','Vitamin B6 is a mineral cofactor for catalase; deficiency causes scurvy.','Vitamin B6 inhibits transaminases; deficiency causes hypercholesterolemia.'], ans:0, rat:'PLP is essential for >100 reactions including amino acid transamination, synthesis, and catabolism.' },
+      { id:'q5', topic:'Coenzymes & Cofactors', q:'Which pairing correctly matches an inorganic mineral cofactor with its enzyme and deficiency disorder?', opts:['Fe2+/Fe3+ (catalase, peroxidase, cytochrome oxidase) → iron deficiency causes anemia; iodine deficiency causes goiter.','Mg2+ (carbonic anhydrase) → causes goiter.','Zn2+ (hexokinase) → causes scurvy.','Ni2+ (trypsin) → causes acute pancreatitis.'], ans:0, rat:'Fe2+/Fe3+ activates catalase/peroxidase/cytochrome oxidase (anemia); Mg2+ activates hexokinase/PK; Zn2+ activates carbonic anhydrase.' },
+      { id:'q6', topic:'Kinetics & L-B Plot', q:'According to the Induced Fit model, why do enzymes accelerate reactions by up to 10^17-fold without changing chemical equilibrium?', opts:['The active site is complementary to the transition state (maximizing binding energy ΔG_B to lower activation energy ΔG‡), speeding forward and reverse rates equally without altering ΔG\'°.','Enzymes permanently consume the transition state to shift equilibrium toward products.','The active site is rigidly locked to the ground-state substrate.','Enzymes supply ATP to every reaction they catalyze.'], ans:0, rat:'Complementarity to the transition state lowers ΔG‡ via binding energy ΔG_B while leaving ΔG\'° (equilibrium) unchanged.' },
+      { id:'q7', topic:'Kinetics & L-B Plot', q:'Brain hexokinase has a Km of 0.05 mM for D-glucose, 0.4 mM for ATP, and 1.5 mM for D-fructose. Which conclusion is correct?', opts:['Brain hexokinase has a 30-fold higher affinity for D-glucose than for D-fructose because much less D-glucose is needed to reach 1/2 Vmax.','Brain hexokinase has a higher affinity for D-fructose than D-glucose.','Brain hexokinase cannot bind D-glucose at concentrations below 1.5 mM.','Km is directly proportional to Vmax and unrelated to affinity.'], ans:0, rat:'Smaller Km = higher substrate affinity (0.05 mM << 1.5 mM).' },
+      { id:'q8', topic:'Kinetics & L-B Plot', q:'On a Lineweaver-Burk plot, a line crosses the y-axis at 0.02 (min/µM) and the x-axis at -0.5 (1/mM). What are Vmax and Km?', opts:['Vmax = 50 µM/min; Km = 2.0 mM.','Vmax = 0.02 µM/min; Km = 0.5 mM.','Vmax = 2.0 µM/min; Km = 50 mM.','Vmax = 100 µM/min; Km = 0.5 mM.'], ans:0, rat:'y-intercept = 1/Vmax = 0.02 → Vmax = 50; x-intercept = -1/Km = -0.5 → Km = 2.0.' },
+      { id:'q9', topic:'Kinetics & L-B Plot', q:'Catalase has a huge kcat (4 × 10^7 s^-1) and Km (1.1 M), giving kcat/Km = 4 × 10^7 M^-1 s^-1, whereas Fumarase has kcat = 800 s^-1 and Km = 5 × 10^-6 M. Which enzyme has higher catalytic efficiency?', opts:['Fumarase (kcat/Km = 1.6 × 10^8 M^-1 s^-1, near the diffusion-controlled limit of 10^8–10^9 M^-1 s^-1) is more catalytically efficient than catalase.','Catalase is always more efficient solely because its kcat is larger.','Both have identical catalytic efficiency.','Fumarase is less efficient because its Km is too small.'], ans:0, rat:'Catalytic efficiency = kcat/Km. Fumarase\'s extremely tight binding (low Km) puts its kcat/Km at 1.6 × 10^8 M^-1 s^-1.' },
+      { id:'q10', topic:'Inhibition & Drugs', q:'Pravastatin lowers plasma cholesterol by structurally mimicking HMG-CoA at the active site of HMG-CoA reductase. How does it alter Vmax, Km, and the Lineweaver-Burk plot?', opts:['Competitive inhibition: Vmax unchanged, apparent Km increased; Lineweaver-Burk lines intersect at the y-axis (1/Vmax).','Noncompetitive inhibition: Vmax decreased, Km unchanged; lines intersect at the x-axis.','Uncompetitive inhibition: both Vmax and Km decreased; parallel lines.','Irreversible inhibition: covalent bond permanently destroys the enzyme.'], ans:0, rat:'Statins are classic reversible competitive inhibitors of HMG-CoA reductase.' },
+      { id:'q11', topic:'Inhibition & Drugs', q:'An investigator adds Inhibitor X to an enzyme assay and observes that the Lineweaver-Burk line shifts upward and remains strictly PARALLEL to the uninhibited line. What type of inhibition is occurring?', opts:['Uncompetitive inhibition (binds only to the ES complex, decreasing both Vmax and Km by the same factor so slope Km/Vmax is constant).','Competitive inhibition (lines intersect on y-axis).','Noncompetitive inhibition (lines intersect on x-axis).','Allosteric activation (Vmax increases).'], ans:0, rat:'Parallel lines on a Lineweaver-Burk plot are the unmistakable signature of uncompetitive inhibition.' },
+      { id:'q12', topic:'Inhibition & Drugs', q:'Adding Inhibitor Y causes Vmax to drop by 50% while Km stays exactly the same, and adding 100× more substrate cannot restore Vmax. What is Inhibitor Y?', opts:['A noncompetitive inhibitor (binds a distinct site on E or ES; Lineweaver-Burk lines intersect on the negative x-axis).','A competitive inhibitor.','An uncompetitive inhibitor.','A coenzyme prosthetic group.'], ans:0, rat:'Noncompetitive inhibitors reduce functional enzyme concentration (↓Vmax) without changing substrate affinity (Km unchanged).' },
+      { id:'q13', topic:'Inhibition & Drugs', q:'How does Penicillin act as a bactericidal suicide inactivator against bacteria?', opts:['Its strained β-lactam ring mimics the transition state, binds bacterial transpeptidase, opens to covalently bond an active-site Ser, blocks peptidoglycan cross-linking, and causes osmotic lysis.','It competitively inhibits bacterial hexokinase.','It chelates Mg2+ away from bacterial DNA ligase.','It activates bacterial cellulase.'], ans:0, rat:'Penicillin permanently inactivates transpeptidase via covalent acylation of its active-site serine.' },
+      { id:'q14', topic:'Inhibition & Drugs', q:'Why is the agricultural organophosphate insecticide Malathion relatively safe for humans yet highly lethal to insects?', opts:['In arthropods, Malathion is metabolized into malaoxon, which is 61× more toxic as an irreversible acetylcholinesterase inhibitor.','Humans lack acetylcholinesterase.','Malathion only inhibits bacterial transpeptidase.','Insects absorb Malathion through their lungs whereas humans cannot.'], ans:0, rat:'Selective metabolic activation of malathion → malaoxon (61× toxicity) in arthropods gives it low human toxicity (unlike banned parathion).' },
+      { id:'q15', topic:'Inhibition & Drugs', q:'How do HIV protease inhibitors (e.g., saquinavir, lopinavir) and Paxlovid (for SARS-CoV-2) block viral replication?', opts:['They mimic the tetrahedral transition-state intermediate of the normal peptide substrate, tightly blocking the viral protease active site.','They irreversibly inhibit human acetylcholinesterase.','They act as allosteric activators of ATCase.','They hydrolyze viral RNA directly.'], ans:0, rat:'Transition-state analogs bind viral proteases tightly to halt polyprotein processing.' },
+      { id:'q16', topic:'Regulation & Zymogens', q:'Which statement accurately describes the structure and allosteric regulation of Aspartate Transcarbamoylase (ATCase)?', opts:['Composed of 2 catalytic trimers and 3 regulatory dimers; ATP is a positive activator (shifts to active R state) while end-product CTP is a negative feedback inhibitor (shifts to inactive T state).','Composed of a single monomer; CTP activates it and ATP inhibits it.','Regulated exclusively by irreversible proteolytic cleavage.','Follows a simple hyperbolic Michaelis-Menten curve unaffected by modulators.'], ans:0, rat:'ATCase catalyzes the first committed step of pyrimidine synthesis and exhibits classic sigmoidal allosteric kinetics.' },
+      { id:'q17', topic:'Regulation & Zymogens', q:'How is Glycogen Phosphorylase switched between its inactive and active forms?', opts:['Phosphorylase kinase transfers 2 phosphoryl groups from 2 ATP to convert inactive Phosphorylase b into active Phosphorylase a; phosphorylase phosphatase removes 2 Pi to reverse it.','Enteropeptidase cleaves Phosphorylase b irreversibly into Phosphorylase a.','Phosphorylase a is the inactive form and Phosphorylase b is the active form.','ATP acts as a competitive inhibitor of Phosphorylase kinase.'], ans:0, rat:'Reversible covalent phosphorylation switches Phosphorylase b (inactive) ⇌ Phosphorylase a (active).' },
+      { id:'q18', topic:'Regulation & Zymogens', q:'Why are pancreatic digestive proteases synthesized as zymogens, and what triggers tissue necrosis in Acute Pancreatitis?', opts:['Zymogen storage prevents autodigestion; in acute pancreatitis, lysosomal cathepsin prematurely activates trypsinogen to trypsin inside pancreatic ducts, causing necrosis (normally buffered in serum by antitrypsin).','Zymogens are active in the pancreas and inactivated in the duodenum by enteropeptidase.','Acute pancreatitis is caused by excessive serum antitrypsin.','Cathepsin inhibits trypsinogen so food cannot be digested.'], ans:0, rat:'Premature intrapancreatic activation of trypsinogen by cathepsin triggers a destructive proteolytic cascade.' },
+      { id:'q19', topic:'Clinical Diagnosis', q:'A patient presents with crushing chest pain. Which panel of elevated serum enzymes strongly supports a diagnosis of Acute Myocardial Infarction (MI)?', opts:['AST (SGOT), CPK (Creatine Phosphokinase), and LDH1.','ALT (SGPT), GGT, and LDH5.','Serum Amylase and Lipase.','Alkaline phosphatase and Acid phosphatase.'], ans:0, rat:'Heart muscle injury releases AST, CPK, and the cardiac isozyme LDH1.' },
+      { id:'q20', topic:'Clinical Diagnosis', q:'A patient\'s liver function test shows markedly elevated ALT (SGPT) with ALT > AST, alongside elevated GGT and LDH5. Which condition is most strongly indicated?', opts:['Hepatitis or hepatoma (liver injury).','Prostate cancer.','Acute myocardial infarction.','Bone tumor.'], ans:0, rat:'ALT (SGPT) is highly liver-specific (ALT > AST in hepatitis/hepatoma), corroborated by GGT and hepatic LDH5.' },
+      { id:'q21', topic:'Clinical Diagnosis', q:'Which diagnostic enzyme pairing correctly distinguishes a bone tumor from prostate cancer, and acute pancreatitis from hepatitis?', opts:['Alkaline phosphatase (osteoblasts) = bone tumor; Acid phosphatase = prostate cancer; Amylase + Lipase = acute pancreatitis.','Acid phosphatase = bone tumor; Alkaline phosphatase = prostate cancer; CPK = acute pancreatitis.','GGT = bone tumor; LDH1 = prostate cancer; ALT = acute pancreatitis.','Amylase = prostate cancer; Lipase = bone tumor.'], ans:0, rat:'ALP (osteoblast) → bone disease/tumor; Acid phosphatase → prostate cancer; Amylase & Lipase → acute pancreatitis / bile duct obstruction.' },
+      { id:'q22', topic:'Clinical Diagnosis', q:'A patient arrives at the ER within 2 hours of an acute ischemic stroke and receives intravenous Actilyse (Alteplase / t-PA). What is its exact mechanism?', opts:['It is a recombinant serine protease identical to endothelial t-PA that binds fibrin in the thrombus and converts plasminogen to active plasmin, promoting fibrinolysis.','It is an irreversible inhibitor of platelet COX-1.','It competitively inhibits HMG-CoA reductase in the brain.','It activates trypsinogen to digest the blood clot.'], ans:0, rat:'Alteplase (t-PA) triggers localized plasmin-mediated fibrinolysis for acute ischemic stroke and acute MI.' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (medf1010_l03_biocatalyst_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'medf1010_l03_biocatalyst_v1';
+
+    const state = {
+      mode: 'typing',
+      theme: null,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      mcqCorrect: 0,
+      mcqTotal: 0,
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Lab
+      labSub: 'mm',
+      inhType: 'none',
+      enSub: 'coord',
+      atcaseMode: 'alone',
+      seqKey: 'zym',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // Classifiers
+      classKey: 'ec',
+      classIdx: 0,
+      classScore: 0,
+      classAttempted: 0,
+      classAnswered: false,
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 0;
+          state.bestStreak = d.bestStreak || 0;
+          state.mastered = new Set(d.masteredIds || []);
+          state.missed = new Set(d.missedIds || []);
+          state.mcqCorrect = d.mcqCorrect || 0;
+          state.mcqTotal = d.mcqTotal || 0;
+          state.theme = d.theme || null;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          masteredIds: [...state.mastered],
+          missedIds: [...state.missed],
+          mcqCorrect: state.mcqCorrect,
+          mcqTotal: state.mcqTotal,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const dark = state.theme
+        ? state.theme === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      state.theme = dark ? 'dark' : 'light';
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      saveProgress();
+      redrawActiveLab();
+    }
+
+    function updateStatsUI() {
+      const total = TYPING_CARDS.length + MCQ_BANK.length;
+      const pct = Math.min(100, Math.round((state.mastered.size / total) * 100));
+      const mcqAcc = state.mcqTotal === 0 ? 0 : Math.round((state.mcqCorrect / state.mcqTotal) * 100);
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('streak-pill').title = `Best Streak: ${state.bestStreak}`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal} (${mcqAcc}%)`;
+      document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, ok, xpBase = 10, isMcq = false) {
+      if (isMcq) {
+        state.mcqTotal++;
+        if (ok) state.mcqCorrect++;
+      }
+      if (ok) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.xp += xpBase + Math.min(state.streak * 2, 20);
+        if (id) { state.mastered.add(id); state.missed.delete(id); }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0; state.streak = 0; state.bestStreak = 0;
+      state.mcqCorrect = 0; state.mcqTotal = 0;
+      state.mastered.clear(); state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress(); updateStatsUI();
+      filterTyping(); filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       NAVIGATION & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'lab', 'class', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'lab') redrawActiveLab();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: ACTIVE RECALL TYPING DRILL (45 CARDS)
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim()
+        .replace(/α/g, 'alpha')
+        .replace(/β/g, 'beta')
+        .replace(/Δ/gi, 'delta')
+        .replace(/_/g, '')
+        .replace(/['’\-–—.,()]/g, ' ')
+        .replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0, prefix = false, exact = false;
+      targets.forEach(t => {
+        if (t === typed) exact = true;
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (exact) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = 'Exact match!';
+      } else if (prefix) {
+        fill.style.width = Math.min(95, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--primary)';
+        txt.textContent = 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const words = c.answer.split(' ');
+        box.textContent = `Hint 1/3 (${words.length} word${words.length > 1 ? 's' : ''}): ${words.map(w => w.length + ' chars').join(' + ')}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split(' ').map(w => w[0] + w.slice(1).replace(/./g, '_')).join('   ');
+        box.textContent = `Hint 2/3 (First Letters): ${mask}`;
+      } else {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 3/3 (Half Reveal): ${mask}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8, false);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: INTERACTIVE KINETICS & REACTION LAB (RETINA CANVAS)
+       ========================================================================= */
+    function switchLabSub(sub) {
+      state.labSub = sub;
+      ['mm', 'en', 'seq'].forEach(s => {
+        document.getElementById('lab-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lab-tab-' + s).className = s === sub ? 'btn btn-primary' : 'btn';
+      });
+      redrawActiveLab();
+    }
+
+    function switchEnSub(sub) {
+      state.enSub = sub;
+      ['coord', 'atcase'].forEach(s => {
+        document.getElementById('en-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('en-tab-' + s).classList.toggle('active', s === sub);
+      });
+      redrawActiveLab();
+    }
+
+    function prepCanvas(id) {
+      const c = document.getElementById(id);
+      if (!c) return null;
+      const rect = c.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return null;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = rect.width * dpr;
+      c.height = rect.height * dpr;
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height, isDark: document.documentElement.classList.contains('dark') };
+    }
+
+    function redrawActiveLab() {
+      if (state.mode !== 'lab') return;
+      if (state.labSub === 'mm') updateMM();
+      else if (state.labSub === 'en') {
+        if (state.enSub === 'coord') drawEnergyCanvas();
+        else drawAtcaseCanvas();
+      }
+    }
+
+    // --- LAB A: MICHAELIS-MENTEN & LINEWEAVER-BURK ---
+    function setInhType(t) {
+      state.inhType = t;
+      ['none', 'comp', 'noncomp', 'uncomp'].forEach(k => {
+        document.getElementById('inh-' + k).classList.toggle('active', k === t);
+      });
+      updateMM();
+    }
+
+    function updateMM() {
+      const alpha = parseFloat(document.getElementById('sl-alpha').value);
+      const vmax = parseFloat(document.getElementById('sl-vmax').value);
+      const km = parseFloat(document.getElementById('sl-km').value);
+
+      document.getElementById('val-alpha').textContent = alpha.toFixed(1);
+      document.getElementById('val-vmax').textContent = vmax.toFixed(0);
+      document.getElementById('val-km').textContent = km.toFixed(1);
+
+      let vmaxApp = vmax, kmApp = km;
+      const badge = document.getElementById('mm-badge');
+      const lbBadge = document.getElementById('lb-intersect-badge');
+      const clin = document.getElementById('mm-clinical');
+
+      badge.className = 'badge';
+      lbBadge.className = 'badge';
+      clin.className = 'feedback-box';
+
+      if (state.inhType === 'none') {
+        badge.classList.add('ok'); badge.textContent = 'No Inhibitor (Baseline)';
+        lbBadge.textContent = 'Baseline Line';
+        clin.classList.add('ok');
+        clin.innerHTML = '<strong>Baseline Kinetics:</strong> V₀ = Vmax[S] / (Km + [S]). At [S] = Km, velocity equals exactly ½ Vmax.';
+      } else if (state.inhType === 'comp') {
+        kmApp = km * alpha;
+        badge.classList.add('warn'); badge.textContent = 'Competitive: Vmax Same, Km ↑';
+        lbBadge.classList.add('warn'); lbBadge.textContent = 'Intersects on Y-Axis';
+        clin.classList.add('warn');
+        clin.innerHTML = '<strong>Competitive Inhibition (e.g., Statins / Pravastatin on HMG-CoA Reductase):</strong> Competes for the active site. Overcome by high [S] so Vmax is unchanged, while apparent Km increases (Km\' = α·Km).';
+      } else if (state.inhType === 'noncomp') {
+        vmaxApp = vmax / alpha;
+        badge.classList.add('err'); badge.textContent = 'Noncompetitive: Vmax ↓, Km Same';
+        lbBadge.classList.add('err'); lbBadge.textContent = 'Intersects on X-Axis';
+        clin.classList.add('err');
+        clin.innerHTML = '<strong>Noncompetitive Inhibition:</strong> Binds a distinct site on E or ES. Cannot be overcome by excess [S] so Vmax decreases (Vmax\' = Vmax/α), while substrate affinity (Km) stays identical.';
+      } else {
+        vmaxApp = vmax / alpha;
+        kmApp = km / alpha;
+        badge.classList.add('err'); badge.textContent = 'Uncompetitive: Both Vmax ↓ & Km ↓';
+        lbBadge.classList.add('err'); lbBadge.textContent = 'Parallel — No Intersection';
+        clin.classList.add('err');
+        clin.innerHTML = '<strong>Uncompetitive Inhibition:</strong> Binds exclusively to the ES complex, decreasing both Vmax and Km by the same factor α. Slope (Km\'/Vmax\') remains constant → parallel L-B lines.';
+      }
+
+      document.getElementById('ro-vmax').textContent = vmaxApp.toFixed(1) + ' µM/min';
+      document.getElementById('ro-km').textContent = kmApp.toFixed(2) + ' mM';
+      document.getElementById('ro-slope').textContent = (kmApp / vmaxApp).toFixed(4);
+      document.getElementById('ro-yint').textContent = (1 / vmaxApp).toFixed(4);
+      document.getElementById('ro-xint').textContent = (-1 / kmApp).toFixed(3);
+
+      drawMMChart(vmax, km, vmaxApp, kmApp);
+      drawLBChart(vmax, km, vmaxApp, kmApp);
+    }
+
+    function drawMMChart(vmax, km, vmaxApp, kmApp) {
+      const p = prepCanvas('mm-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 48, padR = 18, padT = 22, padB = 36;
+      const gw = w - padL - padR, gh = h - padT - padB;
+      const maxS = 14, maxV = 130;
+      const xOf = s => padL + (s / maxS) * gw;
+      const yOf = v => padT + gh - (v / maxV) * gh;
+
+      const axisCol = isDark ? '#334155' : '#cbd5e1';
+      const txtCol = isDark ? '#94a3b8' : '#475569';
+
+      // Axes
+      ctx.strokeStyle = axisCol; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(padL + gw, padT + gh); ctx.stroke();
+
+      // Vmax dashed line
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, yOf(vmax)); ctx.lineTo(padL + gw, yOf(vmax)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Baseline curve (Blue)
+      ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2.5;
+      ctx.setLineDash(state.inhType === 'none' ? [] : [6, 4]);
+      ctx.beginPath();
+      for (let s = 0; s <= maxS; s += 0.25) {
+        const v = (vmax * s) / (km + s);
+        if (s === 0) ctx.moveTo(xOf(s), yOf(v)); else ctx.lineTo(xOf(s), yOf(v));
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Mark Baseline Km at 1/2 Vmax
+      ctx.fillStyle = '#3b82f6';
+      ctx.beginPath(); ctx.arc(xOf(km), yOf(vmax / 2), 4.5, 0, Math.PI * 2); ctx.fill();
+
+      // Inhibited curve (Coral)
+      if (state.inhType !== 'none') {
+        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let s = 0; s <= maxS; s += 0.25) {
+          const v = (vmaxApp * s) / (kmApp + s);
+          if (s === 0) ctx.moveTo(xOf(s), yOf(v)); else ctx.lineTo(xOf(s), yOf(v));
+        }
+        ctx.stroke();
+
+        // Mark Apparent Km'
+        if (kmApp <= maxS) {
+          ctx.fillStyle = '#f43f5e';
+          ctx.beginPath(); ctx.arc(xOf(kmApp), yOf(vmaxApp / 2), 5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '700 10px monospace';
+          ctx.fillText("Km'", xOf(kmApp) + 6, yOf(vmaxApp / 2) + 12);
+        }
+      }
+
+      // Labels
+      ctx.fillStyle = txtCol; ctx.font = '700 10px monospace';
+      ctx.fillText('V₀', 12, padT + 8);
+      ctx.fillText('[S] (mM)', padL + gw - 52, h - 10);
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillText('Vmax', padL + 6, yOf(vmax) - 5);
+      ctx.fillText('Km', xOf(km) - 6, padT + gh + 14);
+    }
+
+    function drawLBChart(vmax, km, vmaxApp, kmApp) {
+      const p = prepCanvas('lb-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 18, padR = 18, padT = 20, padB = 28;
+      const gw = w - padL - padR, gh = h - padT - padB;
+      // x range: -2.5 to +2.5 (1/[S]), y range: -0.01 to +0.10 (1/V0)
+      const minX = -2.4, maxX = 2.4, minY = -0.01, maxY = 0.095;
+      const xOf = x => padL + ((x - minX) / (maxX - minX)) * gw;
+      const yOf = y => padT + gh - ((y - minY) / (maxY - minY)) * gh;
+
+      const axisCol = isDark ? '#475569' : '#94a3b8';
+      const txtCol = isDark ? '#94a3b8' : '#475569';
+
+      // X and Y Axes through origin (0,0)
+      ctx.strokeStyle = axisCol; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, yOf(0)); ctx.lineTo(padL + gw, yOf(0));
+      ctx.moveTo(xOf(0), padT); ctx.lineTo(xOf(0), padT + gh);
+      ctx.stroke();
+
+      const drawLine = (v, k, col, dash) => {
+        const slope = k / v, yInt = 1 / v;
+        const x1 = minX, y1 = slope * x1 + yInt;
+        const x2 = maxX, y2 = slope * x2 + yInt;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(padL, padT, gw, gh); ctx.clip();
+        ctx.strokeStyle = col; ctx.lineWidth = dash ? 2.2 : 3;
+        ctx.setLineDash(dash ? [6, 4] : []);
+        ctx.beginPath(); ctx.moveTo(xOf(x1), yOf(y1)); ctx.lineTo(xOf(x2), yOf(y2)); ctx.stroke();
+        ctx.restore();
+      };
+
+      drawLine(vmax, km, '#3b82f6', state.inhType !== 'none');
+      if (state.inhType !== 'none') {
+        drawLine(vmaxApp, kmApp, '#f43f5e', false);
+      }
+
+      // Highlight intersection point
+      if (state.inhType === 'comp') {
+        const ix = xOf(0), iy = yOf(1 / vmax);
+        ctx.beginPath(); ctx.arc(ix, iy, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#f59e0b'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      } else if (state.inhType === 'noncomp') {
+        const ix = xOf(-1 / km), iy = yOf(0);
+        if (ix >= padL) {
+          ctx.beginPath(); ctx.arc(ix, iy, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#f59e0b'; ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = txtCol; ctx.font = '700 10px monospace';
+      ctx.fillText('1/V₀', xOf(0) + 6, padT + 10);
+      ctx.fillText('1/[S]', padL + gw - 34, yOf(0) - 6);
+      ctx.fillText('-1/Km', padL + 4, yOf(0) + 14);
+    }
+
+    // --- LAB B1: ACTIVATION ENERGY COORDINATE ---
+    function drawEnergyCanvas() {
+      const p = prepCanvas('energy-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const gb = parseFloat(document.getElementById('sl-gb').value);
+      document.getElementById('val-gb').textContent = gb + ' kJ/mol';
+
+      const padL = 52, padR = 30, padT = 26, padB = 34;
+      const gw = w - padL - padR, gh = h - padT - padB;
+      const axisCol = isDark ? '#334155' : '#cbd5e1';
+      const txtCol = isDark ? '#94a3b8' : '#475569';
+
+      ctx.strokeStyle = axisCol; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(padL + gw, padT + gh); ctx.stroke();
+
+      const yS = padT + gh * 0.56;
+      const yP = padT + gh * 0.80;
+      const yUncat = padT + gh * 0.10;
+      const yCat = yUncat + (gb / 65) * (yS - yUncat - 24);
+
+      // Uncatalyzed curve (dashed slate)
+      ctx.strokeStyle = isDark ? '#94a3b8' : '#64748b'; ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padL + 10, yS);
+      ctx.bezierCurveTo(padL + gw * 0.35, yS, padL + gw * 0.35, yUncat, padL + gw * 0.5, yUncat);
+      ctx.bezierCurveTo(padL + gw * 0.65, yUncat, padL + gw * 0.65, yP, padL + gw - 10, yP);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Catalyzed curve (emerald)
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(padL + 10, yS);
+      ctx.bezierCurveTo(padL + gw * 0.35, yS, padL + gw * 0.35, yCat, padL + gw * 0.5, yCat);
+      ctx.bezierCurveTo(padL + gw * 0.65, yCat, padL + gw * 0.65, yP, padL + gw - 10, yP);
+      ctx.stroke();
+
+      // ΔG_B arrow (purple)
+      if (gb > 3) {
+        const ax = padL + gw * 0.5;
+        ctx.strokeStyle = '#6366f1'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(ax, yUncat); ctx.lineTo(ax, yCat); ctx.stroke();
+        ctx.fillStyle = '#6366f1'; ctx.font = '800 11px monospace';
+        ctx.fillText(`ΔG_B (-${gb})`, ax + 8, (yUncat + yCat) / 2 + 4);
+      }
+
+      // ΔG'° unchanged marker
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padL + gw - 24, yS); ctx.lineTo(padL + gw - 24, yP); ctx.stroke();
+      ctx.fillStyle = '#f59e0b'; ctx.font = '800 10px monospace';
+      ctx.fillText("ΔG'° (Fixed)", padL + gw - 98, (yS + yP) / 2 + 4);
+
+      ctx.fillStyle = txtCol; ctx.font = '700 11px monospace';
+      ctx.fillText('S (Ground)', padL + 12, yS - 8);
+      ctx.fillText('P (Product)', padL + gw - 74, yP + 16);
+      ctx.fillText('‡ Uncat', padL + gw * 0.5 - 24, yUncat - 6);
+      ctx.fillStyle = '#10b981';
+      ctx.fillText('‡ Catalyzed', padL + gw * 0.5 - 32, yCat + 16);
+    }
+
+    // --- LAB B2: ALLOSTERIC ATCASE SIGMOIDAL KINETICS ---
+    function setAtcase(m) {
+      state.atcaseMode = m;
+      ['atp', 'alone', 'ctp'].forEach(k => {
+        document.getElementById('atc-' + k).classList.toggle('active', k === m);
+      });
+      drawAtcaseCanvas();
+    }
+
+    function drawAtcaseCanvas() {
+      const p = prepCanvas('atcase-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 48, padR = 24, padT = 24, padB = 34;
+      const gw = w - padL - padR, gh = h - padT - padB;
+      const xOf = s => padL + (s / 40) * gw;
+      const yOf = v => padT + gh - v * gh;
+
+      ctx.strokeStyle = isDark ? '#334155' : '#cbd5e1'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(padL + gw, padT + gh); ctx.stroke();
+
+      const drawSig = (kHalf, n, col, active) => {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = active ? 3.5 : 1.8;
+        ctx.setLineDash(active ? [] : [5, 4]);
+        ctx.beginPath();
+        for (let s = 0; s <= 40; s += 0.5) {
+          const v = Math.pow(s, n) / (Math.pow(kHalf, n) + Math.pow(s, n));
+          if (s === 0) ctx.moveTo(xOf(s), yOf(v)); else ctx.lineTo(xOf(s), yOf(v));
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+
+      drawSig(7, 2.0, '#10b981', state.atcaseMode === 'atp');
+      drawSig(14, 3.0, '#3b82f6', state.atcaseMode === 'alone');
+      drawSig(25, 3.5, '#e11d48', state.atcaseMode === 'ctp');
+
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569'; ctx.font = '700 10px monospace';
+      ctx.fillText('Velocity', 4, padT + 8);
+      ctx.fillText('[Aspartate] (mM)', padL + gw - 102, h - 8);
+      ctx.fillStyle = '#10b981'; ctx.fillText('+ATP (R state)', xOf(8), yOf(0.82));
+      ctx.fillStyle = '#3b82f6'; ctx.fillText('Substrate Alone', xOf(16), yOf(0.58));
+      ctx.fillStyle = '#e11d48'; ctx.fillText('+CTP (T state)', xOf(26), yOf(0.32));
+
+      const badge = document.getElementById('atcase-badge');
+      const note = document.getElementById('atcase-note');
+      badge.className = 'badge';
+      if (state.atcaseMode === 'atp') {
+        badge.classList.add('ok'); badge.textContent = 'Active R State (+ATP)';
+        note.innerHTML = '<strong>+ATP (Positive Allosteric Activator):</strong> Binds regulatory dimers, shifting ATCase to the high-affinity <strong>Active R State</strong> (curve shifts left).';
+      } else if (state.atcaseMode === 'ctp') {
+        badge.classList.add('err'); badge.textContent = 'Inactive T State (+CTP)';
+        note.innerHTML = '<strong>+CTP (Negative Feedback Inhibitor):</strong> End product of pyrimidine synthesis locks ATCase in the low-affinity <strong>Inactive T State</strong> (curve shifts right).';
+      } else {
+        badge.textContent = 'Substrate Alone (Sigmoidal)';
+        note.innerHTML = '<strong>Cooperative Sigmoidal Kinetics:</strong> ATCase (2 catalytic trimers + 3 regulatory dimers) displays cooperative substrate binding without modulators.';
+      }
+    }
+
+    // --- LAB C: 4 PATHWAY SEQUENCERS ---
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['zym', 'pen', 'gly', 'tpa'].forEach(k => {
+        document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('seq-feedback').classList.add('hidden');
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-desc').textContent = seq.desc;
+
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequence();
+    }
+
+    function renderSequence() {
+      document.getElementById('seq-container').innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const pos = state.seqSelected.indexOf(i);
+        const sel = pos !== -1;
+        return `
+          <button class="seq-item ${sel ? 'selected' : ''}" onclick="toggleSeq(${i})">
+            <span class="seq-num">${sel ? pos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeq(i) {
+      const pos = state.seqSelected.indexOf(i);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(i);
+      renderSequence();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 Spot on! You sequenced every step in the exact biochemical order.'
+        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      recordResult(null, ok, 25, false);
+    }
+
+    /* =========================================================================
+       MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+       ========================================================================= */
+    function loadClassifier(key) {
+      state.classKey = key;
+      state.classIdx = 0;
+      state.classScore = 0;
+      state.classAttempted = 0;
+      state.classAnswered = false;
+      ['ec', 'inh', 'cof', 'diag', 'reg'].forEach(k => {
+        document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const deck = CLASSIFIERS[state.classKey];
+      const acc = state.classAttempted === 0 ? 0 : Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+      document.getElementById('class-feedback').classList.add('hidden');
+      state.classAnswered = false;
+
+      if (state.classIdx >= deck.items.length) {
+        document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length} (${acc}%)`;
+        document.getElementById('class-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.classIdx];
+      document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-prompt').textContent = item.p;
+      document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
+        <button class="bucket-btn" onclick="chooseClassifier(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseClassifier(idx) {
+      const deck = CLASSIFIERS[state.classKey];
+      if (state.classAnswered || state.classIdx >= deck.items.length || idx >= deck.buckets.length) return;
+      state.classAnswered = true;
+      state.classAttempted++;
+      const item = deck.items[state.classIdx];
+      const choice = deck.buckets[idx];
+      const ok = choice === item.a;
+      if (ok) state.classScore++;
+      recordResult(null, ok, 10, false);
+
+      const acc = Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+
+      const fb = document.getElementById('class-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15, true);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      initTheme();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+      updateMM();
+      loadSequence('zym');
+      loadClassifier('ec');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+      window.addEventListener('resize', () => redrawActiveLab());
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'class') {
+          if (['1', '2', '3', '4', '5', '6', '7'].includes(e.key) && !state.classAnswered) {
+            e.preventDefault();
+            chooseClassifier(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.classAnswered) {
+            e.preventDefault();
+            state.classIdx++;
+            renderClassifier();
+          }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) {
+            e.preventDefault();
+            selectMCQ(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.mcqAnswered) {
+            e.preventDefault();
+            nextMCQ();
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
