@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minerals & Vitamins — Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SYSTEM-AWARE LIGHT/DARK THEME
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.38);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover { filter: brightness(0.96); }
+    html.dark .btn:hover { filter: brightness(1.12); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); filter: none; }
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-track {
+      width: 115px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Iron Lab & Sequencers */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .canvas-box {
+      width: 100%;
+      height: 330px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .iron-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ctrl-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+    }
+    .ctrl-card label.title {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Sequencer */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 3: Classifiers */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.5 20.5 19 12a4.95 4.95 0 1 0-7-7L3.5 13.5a4.95 4.95 0 1 0 7 7Z"></path>
+              <line x1="8.5" y1="8.5" x2="15.5" y2="15.5"></line>
+            </svg>
+          </div>
+          <div>
+            <h1>Minerals & Vitamins — Mastery Studio</h1>
+            <p>MEDF1010 Lecture 10 • 45 Typing Drills • Iron Lab • 5 Classifiers • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak" id="streak-pill" title="Best Streak: 0">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset Progress</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Active Recall Typing Drill</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Pathway & Iron Lab</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Rapid-Fire Classifiers</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical & Application MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (45 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 45</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="typing-badge" class="badge">Topic</span>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div>
+            <span>Match signal:</span>
+            <span class="signal-track"><span id="signal-fill" class="signal-fill" style="display:block;"></span></span>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Submit / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (Length → 1st Letters → Half)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: PATHWAY & IRON HOMEOSTASIS LAB
+         ========================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="sub-tabs">
+        <button id="lab-tab-iron" class="btn btn-primary" onclick="switchLabSub('iron')">🧲 Iron Enterocyte & Hepcidin Simulator</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 4 Interactive Pathway Sequencers</button>
+      </div>
+
+      <!-- PART A: INTERACTIVE IRON ENTEROCYTE & HEPCIDIN SIMULATOR -->
+      <div id="lab-sub-iron" class="card">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Iron Enterocyte & Hepcidin Homeostasis Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Toggle dietary iron form, Vitamin C, plasma iron/hepcidin levels, and hemochromatosis mutation to watch real-time absorption & ferroportin regulation.</p>
+          </div>
+          <span id="iron-status-badge" class="badge ok">Normal Homeostasis (20–50% Transferrin Sat)</span>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="iron-canvas"></canvas>
+        </div>
+
+        <div class="iron-controls">
+          <div class="ctrl-card">
+            <label class="title">1. Dietary Iron Source</label>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-src-heme" class="btn btn-primary" style="flex:1; font-size:0.76rem;" onclick="setIronSource('heme')">Heme-Fe²⁺ (Animal)</button>
+              <button id="btn-src-nonheme" class="btn" style="flex:1; font-size:0.76rem;" onclick="setIronSource('nonheme')">Non-Heme Fe³⁺ (Plant)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">2. Vitamin C Coenzyme (Dcytb)</label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
+              <input id="chk-vitc" type="checkbox" checked onchange="updateIronReadout()" />
+              <span>Vitamin C Present (Reduces Fe³⁺ → Fe²⁺)</span>
+            </label>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">3. Plasma Iron / Hepcidin (<span id="iron-sat-val">35%</span> Sat)</label>
+            <input id="slider-iron" type="range" min="0" max="100" step="1" value="38" oninput="updateIronReadout()" />
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">4. Genetic Pathology</label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:var(--danger);">
+              <input id="chk-hemo" type="checkbox" onchange="updateIronReadout()" />
+              <span>Hepcidin/Ferroportin Mutation (Primary Hemochromatosis)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="iron-explain" class="feedback-box" style="margin-top:12px; background:var(--surface-2); font-size:0.85rem;"></div>
+      </div>
+
+      <!-- PART B: 4 INTERACTIVE STEP SEQUENCERS -->
+      <div id="lab-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-vitd" onclick="loadSequence('vitd')">1. Vitamin D Activation (5)</button>
+            <button class="pill" id="seq-pill-vita" onclick="loadSequence('vita')">2. Vitamin A Visual Cycle (5)</button>
+            <button class="pill" id="seq-pill-b12" onclick="loadSequence('b12')">3. Vitamin B12 Absorption (5)</button>
+            <button class="pill" id="seq-pill-vitk" onclick="loadSequence('vitk')">4. Vitamin K & Warfarin (5)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+         ========================================================== -->
+    <section id="mode-class" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="cdeck-bcomp" onclick="loadClassifier('bcomp')">1. Vitamin B Coenzymes (10)</button>
+            <button class="pill" id="cdeck-fatsol" onclick="loadClassifier('fatsol')">2. Fat-Soluble Def vs Tox (10)</button>
+            <button class="pill" id="cdeck-anemia" onclick="loadClassifier('anemia')">3. Anemia & MCV (10)</button>
+            <button class="pill" id="cdeck-ironp" onclick="loadClassifier('ironp')">4. Iron Proteins & Enzymes (9)</button>
+            <button class="pill" id="cdeck-solub" onclick="loadClassifier('solub')">5. Solubility & Type (10)</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0</span>
+            <button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="loadClassifier(state.classKey)">↺ Replay</button>
+          </div>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          </div>
+          <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
+          <div id="class-buckets" class="bucket-grid"></div>
+          <div id="class-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0</span>
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No window.confirm) -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This will clear your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 45 TYPING CARDS, 4 SEQUENCERS, 5 CLASSIFIERS, 22 CLINICAL MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Classifications',
+      'Vitamins A & D',
+      'Vitamin K & Warfarin',
+      'B Complex',
+      'Iron & Anemias'
+    ];
+
+    const TYPING_CARDS = [
+      // Classifications (1-5)
+      { id:'c1', topic:'Classifications', prompt:'The Latin root "vita" in vitamin means [___].', answer:'life', aliases:['life'], exp:'Vitamins are organic life-essential micronutrients.' },
+      { id:'c2', topic:'Classifications', prompt:'Vitamins A, D, E, and K are [___] vitamins stored in the liver and adipose tissue.', answer:'fat-soluble', aliases:['fat soluble','fat-soluble','lipid soluble','lipid-soluble'], exp:'Fat-soluble vitamins dissolve in non-polar matrices and can accumulate to toxic levels.' },
+      { id:'c3', topic:'Classifications', prompt:'Within the Vitamin B complex, B9 and B12 belong to the [___] functional subgroup.', answer:'hematopoietic', aliases:['hematopoietic','haematopoietic'], exp:'Folic acid (B9) and Cobalamin (B12) are essential for blood cell formation.' },
+      { id:'c4', topic:'Classifications', prompt:'Within the Vitamin B complex, Vitamin B6 (pyridoxine) is specifically classified under [___] metabolism.', answer:'amino acid', aliases:['amino acid','amino acid metabolism'], exp:'Vitamin B6 (PLP) drives transamination in amino acid metabolism.' },
+      { id:'c5', topic:'Classifications', prompt:'Vitamin C and the Vitamin B complex are [___] vitamins that are readily excreted in urine.', answer:'water-soluble', aliases:['water soluble','water-soluble'], exp:'Water-soluble vitamins generally require regular dietary intake.' },
+
+      // Vitamins A & D (6-22)
+      { id:'c6', topic:'Vitamins A & D', prompt:'Preformed Vitamin A from animal products is stored in the liver as [___] after transport via chylomicrons.', answer:'retinyl esters', aliases:['retinyl ester','retinyl esters'], exp:'Retinol is esterified with a long-chain fatty acid for hepatic storage.' },
+      { id:'c7', topic:'Vitamins A & D', prompt:'Plant-derived provitamin A in vegetables is [___], which enterocytes convert to retinal and then retinol.', answer:'beta-carotene', aliases:['beta-carotene','beta carotene','b-carotene','β-carotene'], exp:'Enterocytes convert β-carotene → retinal → retinol → retinyl ester.' },
+      { id:'c8', topic:'Vitamins A & D', prompt:'In the bloodstream, Retinol Binding Protein (RBP) binds to [___] to prevent glomerular filtration in the kidneys.', answer:'transthyretin', aliases:['transthyretin','ttr'], exp:'Both RBP and transthyretin are synthesized by the liver; complexing increases molecular mass.' },
+      { id:'c9', topic:'Vitamins A & D', prompt:'In rod cells, 11-cis retinal combines with opsin protein to form the visual pigment [___].', answer:'rhodopsin', aliases:['rhodopsin'], exp:'Rhodopsin (11-cis retinal + opsin) is the light-sensitive visual pigment.' },
+      { id:'c10', topic:'Vitamins A & D', prompt:'Light triggers [___] of 11-cis retinal in rhodopsin into all-trans retinal to initiate vision.', answer:'photochemical isomerization', aliases:['photochemical isomerization','photoisomerization','isomerization'], exp:'Photochemical isomerization splits rhodopsin into all-trans retinal + opsin, firing sight impulses.' },
+      { id:'c11', topic:'Vitamins A & D', prompt:'Retinol is oxidized to [___], which binds intracellular receptors to regulate epithelial tissue differentiation.', answer:'retinoic acid', aliases:['retinoic acid','all-trans retinoic acid'], exp:'Retinoic acid enters the nucleus bound to its receptor to activate target gene transcription.' },
+      { id:'c12', topic:'Vitamins A & D', prompt:'Vitamin A deficiency causes night blindness, medically termed [___], and corneal keratinization (xerophthalmia).', answer:'nyctalopia', aliases:['nyctalopia'], exp:'Inadequate rhodopsin impairs low-light vision (nyctalopia).' },
+      { id:'c13', topic:'Vitamins A & D', prompt:'Excessive Vitamin A supplementation during pregnancy can cause fetal developmental defects known as [___].', answer:'teratogenesis', aliases:['teratogenesis','teratogenicity'], exp:'Hypervitaminosis A also causes hair loss, dry skin, and hepatomegaly.' },
+      { id:'c14', topic:'Vitamins A & D', prompt:'Plant-derived Vitamin D2 is called [___].', answer:'ergocalciferol', aliases:['ergocalciferol'], exp:'Ergocalciferol (D2) is initially inactive and requires hepatic and renal hydroxylation.' },
+      { id:'c15', topic:'Vitamins A & D', prompt:'Animal-derived and skin-synthesized Vitamin D3 is called [___].', answer:'cholecalciferol', aliases:['cholecalciferol'], exp:'Sunlight converts 7-dehydrocholesterol in the skin into cholecalciferol (D3).' },
+      { id:'c16', topic:'Vitamins A & D', prompt:'In the liver, inactive Vitamin D undergoes its first hydroxylation by [___] to form 25-OH Vitamin D3.', answer:'25-hydroxylase', aliases:['25-hydroxylase','25 hydroxylase'], exp:'25-OH Vitamin D3 circulates in serum or is stored in the liver.' },
+      { id:'c17', topic:'Vitamins A & D', prompt:'In the kidneys, 25-OH Vitamin D3 is activated by [___] to form 1,25-(OH)2 Vitamin D3.', answer:'1-hydroxylase', aliases:['1-hydroxylase','1 hydroxylase','1-alpha-hydroxylase','1 alpha hydroxylase'], exp:'Chronic kidney disease impairs renal 1-hydroxylase, causing Hypovitaminosis D.' },
+      { id:'c18', topic:'Vitamins A & D', prompt:'The biologically active form of Vitamin D3 (1,25-OH Vitamin D3) is called [___].', answer:'calcitriol', aliases:['calcitriol'], exp:'Calcitriol increases plasma Ca2+ via the intestine, bone, and kidneys.' },
+      { id:'c19', topic:'Vitamins A & D', prompt:'In intestinal mucosal cells, calcitriol stimulates synthesis of the calcium-binding protein [___] to boost Ca2+ absorption.', answer:'calbindin', aliases:['calbindin'], exp:'Calbindin pulls dietary Ca2+ across intestinal mucosal cells.' },
+      { id:'c20', topic:'Vitamins A & D', prompt:'In bone, calcitriol facilitates bone-building cells called [___] to perform calcium mineralization.', answer:'osteoblasts', aliases:['osteoblasts','osteoblast'], exp:'Osteoblasts mineralize the collagen bone matrix with Ca2+ salts.' },
+      { id:'c21', topic:'Vitamins A & D', prompt:'Vitamin D deficiency in children causes [___], characterized by soft, pliable bones due to incomplete Ca2+ mineralization.', answer:'rickets', aliases:['rickets'], exp:'In adults, Vitamin D deficiency leads to osteomalacia and high fracture risk.' },
+      { id:'c22', topic:'Vitamins A & D', prompt:'Hypervitaminosis D causes high serum calcium ([___]), muscle weakness, hypercalciuria, and renal calculi (kidney stones).', answer:'hypercalcemia', aliases:['hypercalcemia','hypercalcaemia'], exp:'Excessive Vitamin D supplements drive dangerous calcium elevation.' },
+
+      // Vitamin K & Warfarin (23-28)
+      { id:'c23', topic:'Vitamin K & Warfarin', prompt:'Plant-derived Vitamin K1 is called [___].', answer:'phylloquinone', aliases:['phylloquinone'], exp:'Phylloquinone (K1) is abundant in kale and dark green leafy vegetables.' },
+      { id:'c24', topic:'Vitamin K & Warfarin', prompt:'Vitamin K2, synthesized by commensal intestinal bacteria, is called [___] (menaquinone-4).', answer:'menaquinone', aliases:['menaquinone','menaquinone-4','menaquinone 4'], exp:'Both K1 and K2 support blood clotting factor maturation.' },
+      { id:'c25', topic:'Vitamin K & Warfarin', prompt:'Vitamin K is an essential coenzyme for [___], which adds -COO- groups to glutamyl residues of clotting factors II, VII, IX, and X.', answer:'gamma-glutamyl carboxylase', aliases:['gamma-glutamyl carboxylase','gamma glutamyl carboxylase','γ-glutamyl carboxylase'], exp:'γ-Carboxyglutamyl residues enable clotting factors to bind calcium and form clots.' },
+      { id:'c26', topic:'Vitamin K & Warfarin', prompt:'Oxidized Vitamin K is recycled back to its active form by [___] (Vitamin K epoxide reductase).', answer:'VKOR', aliases:['vkor','vitamin k epoxide reductase'], exp:'VKOR continuously regenerates active Vitamin K in the liver.' },
+      { id:'c27', topic:'Vitamin K & Warfarin', prompt:'The anticoagulant [___] acts as a competitive inhibitor of VKOR, preventing Vitamin K recycling and clot formation.', answer:'warfarin', aliases:['warfarin'], exp:'Warfarin blocks γ-carboxylation of factors II, VII, IX, and X.' },
+      { id:'c28', topic:'Vitamin K & Warfarin', prompt:'Newborns receive a prophylactic intramuscular Vitamin K injection because their [___] intestines lack bacteria to synthesize Vitamin K2.', answer:'sterile', aliases:['sterile','bacteria-free','germ-free'], exp:'A single IM Vitamin K shot prevents hemorrhagic disease of the newborn.' },
+
+      // B Complex (29-40)
+      { id:'c29', topic:'B Complex', prompt:'Vitamin B1 (thiamine) is charged by ATP into [___] (thiamine pyrophosphate), a coenzyme for pyruvate dehydrogenase.', answer:'TPP', aliases:['tpp','thiamine pyrophosphate'], exp:'TPP is essential for pyruvate dehydrogenase and energy metabolism.' },
+      { id:'c30', topic:'B Complex', prompt:'Vitamin B1 deficiency causes limb numbness and weakness known as [___], or Wernicke-Korsakoff syndrome in chronic alcoholism.', answer:'beri-beri', aliases:['beri-beri','beriberi','beri beri'], exp:'Chronic alcohol abuse impairs intestinal Vitamin B1 absorption.' },
+      { id:'c31', topic:'B Complex', prompt:'Vitamin B2 (riboflavin) forms the active redox coenzymes [___].', answer:'FMN and FAD', aliases:['fmn and fad','fad and fmn','fmn, fad','fad, fmn'], exp:'FMN and FAD participate in mitochondrial oxidation-reduction pathways.' },
+      { id:'c32', topic:'B Complex', prompt:'Vitamin B3 ([___]) is required to generate the electron carriers NAD+ and NADP+.', answer:'niacin', aliases:['niacin','nicotinic acid'], exp:'NAD+ and NADP+ are key redox coenzymes for cellular energy production.' },
+      { id:'c33', topic:'B Complex', prompt:'Vitamin B5 ([___]) is a structural component of Coenzyme A (CoA) for acyl group transfer.', answer:'pantothenic acid', aliases:['pantothenic acid','pantothenate'], exp:'CoA-SH carries acyl groups (e.g., Acetyl-CoA).' },
+      { id:'c34', topic:'B Complex', prompt:'Vitamin B6 (pyridoxine) is the precursor of [___] (pyridoxal phosphate), required for amino acid transamination.', answer:'PLP', aliases:['plp','pyridoxal phosphate'], exp:'Transamination transfers an amino group onto a keto-acid to form a new amino acid.' },
+      { id:'c35', topic:'B Complex', prompt:'Vitamin B7 ([___]) serves as a coenzyme in carboxylation reactions to transfer CO2 groups.', answer:'biotin', aliases:['biotin'], exp:'Biotin carries CO2 via an amide linkage for carboxylation.' },
+      { id:'c36', topic:'B Complex', prompt:'Vitamin B9 (folic acid) is reduced to its active coenzyme form [___] (tetrahydrofolate) to transfer one-carbon units from serine, glycine, and histidine.', answer:'THF', aliases:['thf','tetrahydrofolate'], exp:'THF is essential for amino acid synthesis and purine/pyrimidine DNA base synthesis.' },
+      { id:'c37', topic:'B Complex', prompt:'Maternal Vitamin B9 deficiency increases the risk of [___] such as spina bifida and anencephaly.', answer:'neural tube defects', aliases:['neural tube defects','ntds','ntd','neural tube defect'], exp:'Adequate folate during pregnancy is critical for neural tube closure.' },
+      { id:'c38', topic:'B Complex', prompt:'Vitamin B12 ([___]) is found exclusively in animal-derived foods, so strict vegans require supplementation.', answer:'cobalamin', aliases:['cobalamin','cyanocobalamin'], exp:'Active coenzyme forms are methylcobalamin and 5\'-deoxyadenosylcobalamin.' },
+      { id:'c39', topic:'B Complex', prompt:'In the stomach, Vitamin B12 first binds to [___] (a glycoprotein) to protect it from gastric acid degradation.', answer:'R-protein', aliases:['r-protein','r protein','haptocorrin'], exp:'Pancreatic proteases later cleave R-protein in the duodenum.' },
+      { id:'c40', topic:'B Complex', prompt:'Gastric [___] secrete both gastric acid and Intrinsic Factor (IF), which binds B12 in the duodenum for absorption in the ileum.', answer:'parietal cells', aliases:['parietal cells','parietal cell','gastric parietal cells'], exp:'Autoimmune destruction of parietal cells or gastrectomy causes pernicious anemia.' },
+
+      // Iron & Anemias (41-45)
+      { id:'c41', topic:'Iron & Anemias', prompt:'Approximately 90% of daily iron is recycled from old red blood cells by [___].', answer:'splenic macrophages', aliases:['splenic macrophages','splenic macrophage','macrophages'], exp:'Only ~10% of daily iron needs must come from the diet.' },
+      { id:'c42', topic:'Iron & Anemias', prompt:'Plant-derived non-heme Fe3+ must be reduced to Fe2+ by [___] (with Vitamin C as coenzyme) before entering via the divalent metal transporter.', answer:'duodenal cytochrome b', aliases:['duodenal cytochrome b','dcytb','cytochrome b'], exp:'DMT also transports copper (Cu2+), magnesium (Mg2+), and zinc (Zn2+).' },
+      { id:'c43', topic:'Iron & Anemias', prompt:'Inside enterocytes, iron is stored as Fe3+ inside ferritin, or exported into blood via the basolateral channel [___].', answer:'ferroportin', aliases:['ferroportin'], exp:'Ferroportin is the sole basolateral iron export gate, regulated by hepcidin.' },
+      { id:'c44', topic:'Iron & Anemias', prompt:'In the blood, Fe2+ is oxidized by ferroxidase to Fe3+ and transported bound to [___].', answer:'transferrin', aliases:['transferrin'], exp:'Transferrin saturation <20% indicates iron deficiency; >50% indicates iron overload.' },
+      { id:'c45', topic:'Iron & Anemias', prompt:'High plasma Fe3+ stimulates the liver to release the peptide hormone [___], which triggers lysosomal degradation of ferroportin to reduce iron absorption.', answer:'hepcidin', aliases:['hepcidin'], exp:'Hepcidin acts as the master negative-feedback regulator of iron homeostasis.' }
+    ];
+
+    // MODE 2B: 4 INTERACTIVE STEP SEQUENCERS
+    const SEQUENCES = {
+      vitd: {
+        desc: 'Click the 5 steps of the Vitamin D Activation Cascade in exact physiological order:',
+        steps: [
+          'Inactive D2 (plants) or D3 (animal/skin via sunlight) enters circulation',
+          'Liver 25-hydroxylase performs 1st hydroxylation → 25-OH Vitamin D3',
+          'Kidney 1-hydroxylase performs 2nd hydroxylation → active 1,25-(OH)2 D3 (Calcitriol)',
+          'Calcitriol binds intracellular receptor and enters target cell nucleus',
+          'Activates intestinal Calbindin synthesis (↑ Ca2+ uptake) and osteoblast mineralization'
+        ]
+      },
+      vita: {
+        desc: 'Click the 5 steps of the Vitamin A Visual Cycle in exact physiological order:',
+        steps: [
+          'Liver releases Retinol bound to RBP + Transthyretin (prevents renal filtration)',
+          'All-trans Retinol arrives at retina and converts to 11-cis Retinol then 11-cis Retinal',
+          '11-cis Retinal binds Opsin protein in rod cells to form Rhodopsin',
+          'Light triggers photochemical isomerization of Rhodopsin into All-trans Retinal + Opsin',
+          'All-trans Retinal is reduced back to All-trans Retinol to repeat the cycle'
+        ]
+      },
+      b12: {
+        desc: 'Click the 5 steps of Vitamin B12 GI Absorption in exact physiological order:',
+        steps: [
+          'Dietary B12 binds R-protein in the stomach to protect against acid degradation',
+          'Gastric parietal cells secrete Intrinsic Factor (IF) into the stomach',
+          'Complex arrives in the duodenum where pancreatic proteases cleave R-protein',
+          'Free Vitamin B12 binds Intrinsic Factor to form the IF–B12 complex',
+          'IF–B12 complex travels to the ileum for receptor-mediated absorption'
+        ]
+      },
+      vitk: {
+        desc: 'Click the 5 steps of Vitamin K Clotting & Recycling in exact physiological order:',
+        steps: [
+          'Liver synthesizes inactive precursors of clotting factors II, VII, IX, and X',
+          'γ-Glutamyl carboxylase uses active Vitamin K, O2, and CO2 to add -COO- groups',
+          'γ-Carboxyglutamyl residues form mature clotting factors capable of blood clotting',
+          'Active Vitamin K is converted into Oxidized Vitamin K during carboxylation',
+          'VKOR recycles Oxidized Vitamin K back to active Vitamin K (competitively blocked by Warfarin)'
+        ]
+      }
+    };
+
+    // MODE 3: 5 RAPID-FIRE CLASSIFIERS
+    const CLASSIFIERS = {
+      bcomp: {
+        buckets: ['Energy-Releasing (B1/B2/B3/B5/B7)', 'Hematopoietic (B9/B12)', 'AA Metabolism (B6)'],
+        items: [
+          { p:'Thiamine pyrophosphate (TPP) for pyruvate dehydrogenase', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B1 (Thiamine) is energy-releasing.' },
+          { p:'FMN and FAD redox coenzymes (Riboflavin)', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B2 (Riboflavin) powers redox reactions.' },
+          { p:'NAD+ and NADP+ electron carriers (Niacin)', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B3 (Niacin) drives mitochondrial electron harvesting.' },
+          { p:'Coenzyme A (CoA) for acyl group transfer (Pantothenic acid)', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B5 is a structural component of CoA.' },
+          { p:'Carboxylation CO2 carrier (Biotin)', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B7 (Biotin) transfers CO2 groups.' },
+          { p:'Pyridoxal phosphate (PLP) for transamination', a:'AA Metabolism (B6)', e:'Vitamin B6 (Pyridoxine) is essential for amino acid metabolism.' },
+          { p:'Tetrahydrofolate (THF) one-carbon carrier', a:'Hematopoietic (B9/B12)', e:'Vitamin B9 (Folic acid) supports DNA synthesis in RBCs.' },
+          { p:'Methylcobalamin & 5\'-deoxyadenosylcobalamin', a:'Hematopoietic (B9/B12)', e:'Active coenzyme forms of Vitamin B12.' },
+          { p:'Deficiency causes Beri-beri / Wernicke-Korsakoff', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Classic clinical presentations of Vitamin B1 deficiency.' },
+          { p:'Deficiency causes Megaloblastic anemia & NTDs', a:'Hematopoietic (B9/B12)', e:'Impaired DNA synthesis in folate/B12 deficiency.' }
+        ]
+      },
+      fatsol: {
+        buckets: ['Vit A Deficiency', 'Vit A Toxicity', 'Vit D Deficiency', 'Vit D Toxicity'],
+        items: [
+          { p:'Night blindness (nyctalopia)', a:'Vit A Deficiency', e:'Lack of 11-cis retinal for rhodopsin.' },
+          { p:'Keratinized cornea (xerophthalmia)', a:'Vit A Deficiency', e:'Loss of retinoic acid epithelial differentiation.' },
+          { p:'Hair loss & dry skin (↓ keratin synthesis)', a:'Vit A Toxicity', e:'Hypervitaminosis A damages hair follicles and skin.' },
+          { p:'Hepatomegaly & fetal teratogenesis', a:'Vit A Toxicity', e:'Excess hepatic storage and severe fetal birth defects.' },
+          { p:'Rickets (soft, pliable bones)', a:'Vit D Deficiency', e:'Incomplete Ca2+ mineralization of bone collagen.' },
+          { p:'Chronic Kidney Disease impairing 1-hydroxylase', a:'Vit D Deficiency', e:'Blocks conversion of 25-OH D3 to active Calcitriol.' },
+          { p:'Hypercalcemia & muscle weakness', a:'Vit D Toxicity', e:'Excessive Calcitriol elevates serum Ca2+.' },
+          { p:'Hypercalciuria & renal calculi (kidney stones)', a:'Vit D Toxicity', e:'Excess urinary calcium precipitates into stones.' },
+          { p:'Lipoprotein absorption defect causing corneal vision loss', a:'Vit A Deficiency', e:'Fat-soluble vitamins require lipoproteins for absorption.' },
+          { p:'Excessive high-dose supplement causing elevated serum Ca2+', a:'Vit D Toxicity', e:'Hypervitaminosis D from supplement overdose.' }
+        ]
+      },
+      anemia: {
+        buckets: ['Microcytic (MCV < normal)', 'Macrocytic (MCV > normal)'],
+        items: [
+          { p:'Iron deficiency', a:'Microcytic (MCV < normal)', e:'Impairs hemoglobin synthesis → smaller RBCs.' },
+          { p:'Vitamin B9 (folate) deficiency', a:'Macrocytic (MCV > normal)', e:'Impairs DNA synthesis → large megaloblasts.' },
+          { p:'Vitamin B12 (cobalamin) deficiency', a:'Macrocytic (MCV > normal)', e:'Depletes active THF → macrocytic anemia.' },
+          { p:'Vitamin B6 or Vitamin C deficiency', a:'Microcytic (MCV < normal)', e:'Causes microcytic anemia with impaired hemoglobin/iron handling.' },
+          { p:'Transferrin saturation < 20%', a:'Microcytic (MCV < normal)', e:'Diagnostic lab marker of iron deficiency.' },
+          { p:'Accumulation of immature megaloblasts unable to make DNA', a:'Macrocytic (MCV > normal)', e:'Hallmark of B9/B12 deficiency.' },
+          { p:'Pernicious anemia (autoimmune parietal cell destruction)', a:'Macrocytic (MCV > normal)', e:'Loss of Intrinsic Factor → B12 malabsorption.' },
+          { p:'Hemoglobin synthesis primarily impaired', a:'Microcytic (MCV < normal)', e:'Produces small, pale microcytic RBCs.' },
+          { p:'Post-gastrectomy Intrinsic Factor deficiency', a:'Macrocytic (MCV > normal)', e:'Stomach removal eliminates IF-producing parietal cells.' },
+          { p:'Strict vegan diet without supplementation', a:'Macrocytic (MCV > normal)', e:'B12 is exclusively animal-sourced.' }
+        ]
+      },
+      ironp: {
+        buckets: ['Apical Uptake', 'Intracellular / Export', 'Plasma & Regulation'],
+        items: [
+          { p:'Heme carrier protein', a:'Apical Uptake', e:'Imports animal Heme-Fe2+ across apical membrane.' },
+          { p:'Duodenal cytochrome b (Dcytb)', a:'Apical Uptake', e:'Reduces plant Fe3+ to Fe2+ using Vitamin C.' },
+          { p:'Divalent metal transporter (DMT)', a:'Apical Uptake', e:'Transports Fe2+ (and Cu2+, Mg2+, Zn2+) into enterocytes.' },
+          { p:'Heme oxygenase', a:'Intracellular / Export', e:'Frees Fe2+ from heme inside enterocytes.' },
+          { p:'Ferritin (stores Fe3+)', a:'Intracellular / Export', e:'Cytosolic iron storage protein in enterocytes & liver.' },
+          { p:'Ferroportin (basolateral exit)', a:'Intracellular / Export', e:'Exports Fe2+ from enterocytes into bloodstream.' },
+          { p:'Ferroxidase (oxidizes Fe2+ to Fe3+)', a:'Plasma & Regulation', e:'Converts exported Fe2+ to Fe3+ for transferrin binding.' },
+          { p:'Transferrin (plasma Fe3+ carrier)', a:'Plasma & Regulation', e:'Transports Fe3+ through plasma to bone marrow and liver.' },
+          { p:'Hepcidin (degrades ferroportin)', a:'Plasma & Regulation', e:'Liver peptide hormone controlling systemic iron homeostasis.' }
+        ]
+      },
+      solub: {
+        buckets: ['Fat-Soluble Vitamin', 'Water-Soluble Vitamin', 'Mineral'],
+        items: [
+          { p:'Vitamin A (Retinol)', a:'Fat-Soluble Vitamin', e:'Stored in liver as retinyl esters.' },
+          { p:'Vitamin D (Calciferol)', a:'Fat-Soluble Vitamin', e:'Activated in liver and kidneys.' },
+          { p:'Vitamin E', a:'Fat-Soluble Vitamin', e:'One of the 4 fat-soluble vitamins (A, D, E, K).' },
+          { p:'Vitamin K (Phylloquinone)', a:'Fat-Soluble Vitamin', e:'Required for hepatic clotting factor carboxylation.' },
+          { p:'Vitamin C', a:'Water-Soluble Vitamin', e:'Coenzyme for Dcytb; excreted in urine.' },
+          { p:'Vitamin B1 (Thiamine)', a:'Water-Soluble Vitamin', e:'Energy-releasing B vitamin.' },
+          { p:'Vitamin B12 (Cobalamin)', a:'Water-Soluble Vitamin', e:'Hematopoietic B vitamin.' },
+          { p:'Iron (Fe)', a:'Mineral', e:'Inorganic trace metal essential for heme and ETC.' },
+          { p:'Zinc (Zn) & Copper (Cu)', a:'Mineral', e:'Inorganic trace minerals absorbed via DMT.' },
+          { p:'Magnesium (Mg) & Phosphate', a:'Mineral', e:'Inorganic minerals.' }
+        ]
+      }
+    };
+
+    // MODE 4: 22 CLINICAL & APPLICATION MCQS
+    const MCQ_BANK = [
+      { id:'q1', topic:'Vitamins A & D', q:'Why does Retinol Binding Protein (RBP) circulate bound to Transthyretin in plasma?', opts:['To increase molecular mass and prevent glomerular filtration of RBP by the kidneys.','To oxidize retinol into retinoic acid inside the bloodstream.','To directly activate rhodopsin in rod cells without opsin.','To allow RBP to cross the blood-brain barrier.'], ans:0, rat:'RBP has a low molecular mass; binding to liver-synthesized transthyretin prevents it from being filtered out and lost by the kidneys.' },
+      { id:'q2', topic:'Vitamins A & D', q:'A patient with a lipoprotein/fat malabsorption defect presents with difficulty seeing at night and dry, keratinized corneas. Which deficiency explains both findings?', opts:['Hypovitaminosis A (impaired rhodopsin formation and retinoic acid epithelial differentiation).','Hypovitaminosis D (impaired calbindin synthesis).','Vitamin B1 deficiency (impaired pyruvate dehydrogenase).','Vitamin K deficiency (impaired γ-carboxylation).'], ans:0, rat:'Vitamin A is fat-soluble and requires lipoproteins for absorption; deficiency causes nyctalopia (lack of rhodopsin) and corneal keratinization (lack of retinoic acid).' },
+      { id:'q3', topic:'Vitamins A & D', q:'A pregnant woman taking high-dose over-the-counter Vitamin A supplements is at highest risk for which clinical complications?', opts:['Fetal teratogenesis (developmental defects) and hepatomegaly (liver toxicity).','Rickets and osteomalacia.','Megaloblastic anemia and spina bifida.','Hemorrhagic disease and prolonged bleeding.'], ans:0, rat:'Hypervitaminosis A causes teratogenesis, hepatomegaly, hair loss, and dry skin.' },
+      { id:'q4', topic:'Vitamins A & D', q:'A patient with Chronic Kidney Disease (CKD) develops bone fractures and low serum calcium despite normal sun exposure. Which enzyme step is impaired?', opts:['Renal 1-hydroxylase converting 25-OH Vitamin D3 into active Calcitriol.','Hepatic 25-hydroxylase converting D3 into 25-OH Vitamin D3.','Intestinal duodenal cytochrome b reducing Fe3+.','Hepatic VKOR recycling Vitamin K.'], ans:0, rat:'The kidneys perform the second hydroxylation via 1-hydroxylase to produce active 1,25-(OH)2 D3 (Calcitriol).' },
+      { id:'q5', topic:'Vitamins A & D', q:'Why does Vitamin D toxicity (hypervitaminosis D) frequently lead to renal calculi (kidney stones)?', opts:['Excess Calcitriol causes hypercalcemia and hypercalciuria, precipitating calcium stones in the kidneys.','Vitamin D directly crystallizes inside the renal pelvis.','Vitamin D blocks calbindin, forcing calcium into the urine.','Excess Vitamin D destroys renal parietal cells.'], ans:0, rat:'High serum calcium spills into the urine (hypercalciuria), forming painful renal calculi.' },
+      { id:'q6', topic:'Vitamin K & Warfarin', q:'How does Warfarin prevent blood clots at the molecular level?', opts:['It competitively inhibits VKOR, stopping recycling of oxidized Vitamin K needed for γ-glutamyl carboxylase on factors II, VII, IX, and X.','It directly degrades fibrinogen in the bloodstream.','It destroys intestinal bacteria that produce Vitamin K2.','It chelates serum Ca2+ in the small intestine.'], ans:0, rat:'By blocking VKOR, Warfarin depletes active Vitamin K so clotting factor precursors cannot be γ-carboxylated.' },
+      { id:'q7', topic:'Vitamin K & Warfarin', q:'Why do all newborns receive a prophylactic intramuscular Vitamin K injection shortly after birth?', opts:['Their sterile intestinal tract lacks commensal bacteria to synthesize Vitamin K2, risking hemorrhagic disease.','Newborns lack a liver to synthesize clotting factor precursors.','Breast milk contains high levels of Warfarin.','Newborns cannot absorb fat-soluble vitamins until age 5.'], ans:0, rat:'A single IM Vitamin K shot protects newborns against hemorrhagic disease until gut flora colonize.' },
+      { id:'q8', topic:'Vitamin K & Warfarin', q:'A hospitalized patient on long-term broad-spectrum antibiotics develops prolonged bleeding. Which micronutrient deficiency is most likely?', opts:['Vitamin K2 deficiency due to depletion of commensal gut bacteria.','Vitamin B12 deficiency due to loss of R-protein.','Vitamin A deficiency due to hepatomegaly.','Iron deficiency due to hepcidin suppression.'], ans:0, rat:'Broad-spectrum antibiotics wipe out intestinal bacteria responsible for synthesizing Vitamin K2 (menaquinone).' },
+      { id:'q9', topic:'B Complex', q:'A patient with chronic alcoholism presents with neurological confusion and gait ataxia (Wernicke-Korsakoff syndrome). Which enzyme complex is directly impaired by the missing coenzyme?', opts:['Pyruvate dehydrogenase complex (requires TPP derived from Vitamin B1).','γ-Glutamyl carboxylase (requires Vitamin K).','Duodenal cytochrome b (requires Vitamin C).','Heme oxygenase (requires Fe2+).'], ans:0, rat:'Chronic alcoholism impairs Vitamin B1 (thiamine) absorption, depleting TPP needed by pyruvate dehydrogenase.' },
+      { id:'q10', topic:'B Complex', q:'Which pair of B vitamins directly supplies the electron carriers NAD+/NADP+ and FMN/FAD for mitochondrial energy metabolism?', opts:['Vitamin B3 (Niacin) for NAD+/NADP+ and Vitamin B2 (Riboflavin) for FMN/FAD.','Vitamin B1 (Thiamine) and Vitamin B6 (Pyridoxine).','Vitamin B9 (Folate) and Vitamin B12 (Cobalamin).','Vitamin B5 (Pantothenic acid) and Vitamin B7 (Biotin).'], ans:0, rat:'B3 builds NAD+/NADP+ and B2 builds FMN/FAD.' },
+      { id:'q11', topic:'B Complex', q:'A researcher blocks transamination reactions (transferring amino groups to keto-acids to form new amino acids). Which vitamin-derived coenzyme was inhibited?', opts:['Pyridoxal phosphate (PLP) from Vitamin B6.','Tetrahydrofolate (THF) from Vitamin B9.','Thiamine pyrophosphate (TPP) from Vitamin B1.','Coenzyme A (CoA) from Vitamin B5.'], ans:0, rat:'PLP (from Vitamin B6 / pyridoxine) is the mandatory coenzyme for aminotransferases.' },
+      { id:'q12', topic:'B Complex', q:'Which B vitamin acts as a mobile CO2 carrier for carboxylation reactions, versus which forms an integral part of Coenzyme A for acyl group transfer?', opts:['Vitamin B7 (Biotin) for carboxylation; Vitamin B5 (Pantothenic acid) for CoA.','Vitamin B5 for carboxylation; Vitamin B7 for CoA.','Vitamin B6 for carboxylation; Vitamin B3 for CoA.','Vitamin B1 for carboxylation; Vitamin B2 for CoA.'], ans:0, rat:'Biotin (B7) carries CO2; Pantothenic acid (B5) is a structural component of CoA.' },
+      { id:'q13', topic:'B Complex', q:'A pregnant woman with poor intake of dark green vegetables gives birth to an infant with spina bifida. What biochemical process was impaired?', opts:['THF-mediated one-carbon transfer (from serine, glycine, histidine) for purine and pyrimidine DNA synthesis.','Calcium mineralization of the skull via Calcitriol.','γ-Carboxylation of spinal clotting factors.','Reduction of non-heme Fe3+ to Fe2+.'], ans:0, rat:'Vitamin B9 (folate) is reduced to THF, which donates 1-carbon units for DNA base synthesis during rapid fetal neural tube closure.' },
+      { id:'q14', topic:'B Complex', q:'A strict vegan develops fatigue and an MCV of 112 fL (macrocytic anemia). Why is Vitamin B12 deficiency linked to megaloblasts?', opts:['B12 is animal-only and maintains THF bioavailability needed for DNA synthesis and RBC precursor division.','B12 is required to synthesize heme directly in the spleen.','B12 is required to reduce Fe3+ to Fe2+ in the duodenum.','B12 is a fat-soluble vitamin stored only in adipose tissue.'], ans:0, rat:'Without B12, active THF pools cannot be maintained, trapping immature RBC precursors as large megaloblasts.' },
+      { id:'q15', topic:'B Complex', q:'A patient undergoes total gastrectomy for stomach cancer. Years later they develop macrocytic anemia. What is the direct cause?', opts:['Loss of gastric parietal cells → lack of Intrinsic Factor (IF) → failed B12 absorption in the ileum.','Loss of pancreatic proteases → inability to cleave R-protein.','Loss of duodenal cytochrome b → iron malabsorption.','Loss of splenic macrophages → failed iron recycling.'], ans:0, rat:'Gastric parietal cells secrete Intrinsic Factor; gastrectomy or autoimmune destruction causes pernicious anemia.' },
+      { id:'q16', topic:'B Complex', q:'A patient with chronic pancreatitis lacks pancreatic proteases. How does this specifically block Vitamin B12 absorption?', opts:['R-protein cannot be cleaved off B12 in the duodenum, preventing B12 from binding Intrinsic Factor.','Gastric parietal cells stop secreting Intrinsic Factor.','B12 is destroyed by alkaline bile in the ileum.','B12 cannot be converted into THF in the stomach.'], ans:0, rat:'In the duodenum, pancreatic proteases must digest R-protein to free B12 so it can form the IF–B12 complex.' },
+      { id:'q17', topic:'Iron & Anemias', q:'Why does pairing Vitamin C (e.g., orange juice) with plant-based iron (spinach) improve iron absorption?', opts:['Vitamin C acts as a coenzyme for duodenal cytochrome b to reduce non-heme Fe3+ to absorbable Fe2+.','Vitamin C directly binds Fe3+ and carries it through the bloodstream.','Vitamin C inhibits hepatic hepcidin release.','Vitamin C converts plant iron into animal heme-Fe2+.'], ans:0, rat:'Non-heme Fe3+ must be reduced to Fe2+ by Dcytb (requiring Vitamin C) before entering enterocytes via DMT.' },
+      { id:'q18', topic:'Iron & Anemias', q:'Besides Fe2+, which other trace metals share the Divalent Metal Transporter (DMT) on the apical membrane of enterocytes?', opts:['Copper, Magnesium, and Zinc.','Sodium, Potassium, and Chloride.','Calcium, Phosphate, and Cobalt.','Selenium, Iodine, and Chromium.'], ans:0, rat:'DMT is also responsible for apical uptake of Cu2+, Mg2+, and Zn2+.' },
+      { id:'q19', topic:'Iron & Anemias', q:'In the mitochondrial electron transport chain, where is heme-iron versus non-heme iron-sulfur protein specifically located?', opts:['Heme-iron in Complex III; non-heme iron-sulfur (Fe-S) proteins in Complex I.','Heme-iron in Complex I; non-heme Fe-S proteins in Complex III.','Both are exclusively in Complex IV.','Iron is only used in hemoglobin and not in the ETC.'], ans:0, rat:'Heme-containing redox enzymes act in Complex III, while non-heme Fe-S proteins act in Complex I.' },
+      { id:'q20', topic:'Iron & Anemias', q:'A patient has markedly elevated plasma Fe3+ levels. How does the liver restore iron homeostasis?', opts:['It secretes hepcidin, triggering lysosomal degradation of enterocyte ferroportin to decrease iron absorption.','It secretes ferroxidase to destroy serum transferrin.','It increases duodenal cytochrome b expression.','It stimulates splenic macrophages to stop recycling RBCs.'], ans:0, rat:'↑ Plasma Fe3+ → ↑ hepcidin → ↑ lysosomal degradation of ferroportin → ↓ iron absorption.' },
+      { id:'q21', topic:'Iron & Anemias', q:'Lab results show MCV < normal and Transferrin Saturation of 12%. What is the most likely diagnosis?', opts:['Iron-deficiency microcytic anemia (<20% transferrin saturation).','Vitamin B12 macrocytic pernicious anemia.','Primary hemochromatosis (>50% transferrin saturation).','Vitamin B9 folate-deficiency megaloblastic anemia.'], ans:0, rat:'Iron deficiency presents with microcytic RBCs (low MCV) and transferrin saturation <20%.' },
+      { id:'q22', topic:'Iron & Anemias', q:'A patient with thalassemia receives frequent blood transfusions and develops Transferrin Saturation > 60%. Which triad of organs is most vulnerable to secondary iron overload toxicity?', opts:['Liver, heart, and pancreas (endocrine organs).','Lungs, kidneys, and skin.','Cornea, hair follicles, and bone collagen.','Stomach, spleen, and ileum.'], ans:0, rat:'Excess iron deposits mainly in the liver, heart, and endocrine organs (pancreas), causing organ injury.' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (localStorage key: medf1010_l10_minerals_vitamins_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'medf1010_l10_minerals_vitamins_v1';
+
+    const state = {
+      mode: 'typing',
+      theme: null,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      mcqCorrect: 0,
+      mcqTotal: 0,
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Lab
+      labSub: 'iron',
+      ironSource: 'heme',
+      seqKey: 'vitd',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // Classifiers
+      classKey: 'bcomp',
+      classIdx: 0,
+      classScore: 0,
+      classAnswered: false,
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 0;
+          state.bestStreak = d.bestStreak || 0;
+          state.mastered = new Set(d.mastered || []);
+          state.missed = new Set(d.missed || []);
+          state.mcqCorrect = d.mcqCorrect || 0;
+          state.mcqTotal = d.mcqTotal || 0;
+          state.theme = d.theme || null;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          mastered: [...state.mastered],
+          missed: [...state.missed],
+          mcqCorrect: state.mcqCorrect,
+          mcqTotal: state.mcqTotal,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const dark = state.theme
+        ? state.theme === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      state.theme = dark ? 'dark' : 'light';
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      saveProgress();
+    }
+
+    function updateStatsUI() {
+      const total = TYPING_CARDS.length + MCQ_BANK.length;
+      const pct = Math.min(100, Math.round((state.mastered.size / total) * 100));
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('streak-pill').title = `Best Streak: ${state.bestStreak}`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal}`;
+      document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, ok, xpBase = 10, isMcq = false) {
+      if (isMcq) {
+        state.mcqTotal++;
+        if (ok) state.mcqCorrect++;
+      }
+      if (ok) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.xp += xpBase + Math.min(state.streak * 2, 20);
+        if (id) { state.mastered.add(id); state.missed.delete(id); }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0; state.streak = 0; state.bestStreak = 0;
+      state.mcqCorrect = 0; state.mcqTotal = 0;
+      state.mastered.clear(); state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress(); updateStatsUI();
+      filterTyping(); filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       NAVIGATION & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'lab', 'class', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'lab') resizeIronCanvas();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: ACTIVE RECALL TYPING DRILL (45 CARDS)
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim().replace(/['’\-–—_.,]/g, ' ').replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0, prefix = false, exact = false;
+      targets.forEach(t => {
+        if (t === typed) exact = true;
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (exact) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = 'Exact match!';
+      } else if (prefix) {
+        fill.style.width = Math.min(95, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--primary)';
+        txt.textContent = 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const pattern = c.answer.split(' ').map(w => `${w.length} letters`).join(' + ');
+        box.textContent = `Hint 1/3 (Pattern): ${pattern}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split(' ').map(w => w[0] + w.slice(1).replace(/./g, '_')).join('  ');
+        box.textContent = `Hint 2/3 (First Letters): ${mask}`;
+      } else {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 3/3 (Half Reveal): ${mask}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8, false);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: IRON ENTEROCYTE & HEPCIDIN SIMULATOR + 4 SEQUENCERS
+       ========================================================================= */
+    function switchLabSub(sub) {
+      state.labSub = sub;
+      document.getElementById('lab-sub-iron').classList.toggle('hidden', sub !== 'iron');
+      document.getElementById('lab-sub-seq').classList.toggle('hidden', sub !== 'seq');
+      document.getElementById('lab-tab-iron').className = sub === 'iron' ? 'btn btn-primary' : 'btn';
+      document.getElementById('lab-tab-seq').className = sub === 'seq' ? 'btn btn-primary' : 'btn';
+      if (sub === 'iron') resizeIronCanvas();
+    }
+
+    let ironCtx = null, ironW = 680, ironH = 330;
+    let ironTick = 0;
+
+    function setIronSource(src) {
+      state.ironSource = src;
+      document.getElementById('btn-src-heme').className = src === 'heme' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-src-nonheme').className = src === 'nonheme' ? 'btn btn-primary' : 'btn';
+      updateIronReadout();
+    }
+
+    function getIronParams() {
+      const slider = parseInt(document.getElementById('slider-iron').value); // 0..100
+      const sat = Math.round(5 + (slider / 100) * 80); // 5% to 85%
+      const vitC = document.getElementById('chk-vitc').checked;
+      const hemo = document.getElementById('chk-hemo').checked;
+      return { sat, vitC, hemo };
+    }
+
+    function updateIronReadout() {
+      const { sat, vitC, hemo } = getIronParams();
+      document.getElementById('iron-sat-val').textContent = sat + '%';
+
+      const badge = document.getElementById('iron-status-badge');
+      const exp = document.getElementById('iron-explain');
+      badge.className = 'badge';
+
+      if (sat < 20) {
+        badge.classList.add('warn');
+        badge.textContent = `Iron Deficiency (${sat}% Transferrin Sat → Microcytic Anemia)`;
+      } else if (sat <= 50) {
+        badge.classList.add('ok');
+        badge.textContent = `Normal Homeostasis (${sat}% Transferrin Sat)`;
+      } else {
+        badge.classList.add('err');
+        badge.textContent = hemo
+          ? `Primary Hemochromatosis (${sat}% Sat → Unchecked Iron Flooding!)`
+          : `Iron Overload (${sat}% Transferrin Sat → Hepcidin Spike)`;
+      }
+
+      let msg = '';
+      if (state.ironSource === 'heme') {
+        msg += '<strong>Apical Uptake:</strong> Animal Heme-Fe²⁺ enters directly via Heme Carrier Protein (HCP) and is freed by Heme Oxygenase. ';
+      } else {
+        msg += vitC
+          ? '<strong>Apical Uptake:</strong> Plant Non-Heme Fe³⁺ is reduced to Fe²⁺ by Duodenal Cytochrome b (with Vitamin C) and enters via DMT. '
+          : '<strong>Apical Uptake Blocked:</strong> Without Vitamin C coenzyme, Dcytb cannot efficiently reduce plant Fe³⁺ → Fe²⁺, slowing DMT entry! ';
+      }
+
+      if (sat > 50 && hemo) {
+        msg += '<strong>Mutation Active:</strong> Hepcidin fails to degrade Ferroportin, so Fe²⁺ keeps flooding into plasma transferrin and depositing in the <strong>Liver, Heart, and Pancreas</strong>!';
+      } else if (sat > 50) {
+        msg += '<strong>Hepcidin Feedback:</strong> High plasma Fe³⁺ triggers liver Hepcidin release → lysosomal degradation of Ferroportin → iron is trapped in enterocyte Ferritin.';
+      } else if (sat < 20) {
+        msg += '<strong>Low Hepcidin:</strong> Ferroportin gates stay wide open, maximizing Fe²⁺ export to Ferroxidase and plasma Transferrin.';
+      } else {
+        msg += '<strong>Balanced Export:</strong> Fe²⁺ is balanced between intracellular Ferritin (Fe³⁺) storage and Ferroportin export to Transferrin.';
+      }
+      exp.innerHTML = msg;
+    }
+
+    function resizeIronCanvas() {
+      const c = document.getElementById('iron-canvas');
+      if (!c) return;
+      const rect = c.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      ironW = rect.width; ironH = rect.height;
+      c.width = ironW * dpr;
+      c.height = ironH * dpr;
+      ironCtx = c.getContext('2d');
+      ironCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function animateIron() {
+      requestAnimationFrame(animateIron);
+      if (state.mode !== 'lab' || state.labSub !== 'iron' || !ironCtx) return;
+
+      const ctx = ironCtx;
+      const isDark = document.documentElement.classList.contains('dark');
+      const { sat, vitC, hemo } = getIronParams();
+      ironTick += 0.03;
+
+      ctx.clearRect(0, 0, ironW, ironH);
+
+      const xLumenEnd = ironW * 0.24;
+      const xCellEnd = ironW * 0.68;
+
+      // 3 Zones: Gut Lumen | Enterocyte | Bloodstream
+      ctx.fillStyle = isDark ? 'rgba(30,41,59,0.35)' : '#f8fafc';
+      ctx.fillRect(0, 0, xLumenEnd, ironH);
+      ctx.fillStyle = isDark ? 'rgba(99,102,241,0.10)' : '#eef2ff';
+      ctx.fillRect(xLumenEnd, 0, xCellEnd - xLumenEnd, ironH);
+      ctx.fillStyle = isDark ? 'rgba(225,29,72,0.10)' : '#fff1f2';
+      ctx.fillRect(xCellEnd, 0, ironW - xCellEnd, ironH);
+
+      // Membranes
+      ctx.strokeStyle = isDark ? '#475569' : '#94a3b8';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(xLumenEnd, 0); ctx.lineTo(xLumenEnd, ironH);
+      ctx.moveTo(xCellEnd, 0); ctx.lineTo(xCellEnd, ironH);
+      ctx.stroke();
+
+      // Zone Titles
+      ctx.font = '700 11px -apple-system, sans-serif';
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+      ctx.fillText('GUT LUMEN', 12, 20);
+      ctx.fillText('ENTEROCYTE (Duodenum)', xLumenEnd + 12, 20);
+      ctx.fillText('BLOODSTREAM & LIVER', xCellEnd + 12, 20);
+
+      // Apical Transporter (HCP vs Dcytb + DMT)
+      const apicalY = ironH * 0.45;
+      if (state.ironSource === 'heme') {
+        ctx.fillStyle = '#ec4899';
+        ctx.fillRect(xLumenEnd - 12, apicalY - 22, 24, 44);
+        ctx.fillStyle = '#fff'; ctx.font = '700 10px monospace';
+        ctx.fillText('HCP', xLumenEnd - 9, apicalY + 4);
+        // Heme Oxygenase box
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(xLumenEnd + 36, apicalY - 18, 86, 36);
+        ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif';
+        ctx.fillText('Heme Ox.', xLumenEnd + 53, apicalY + 4);
+      } else {
+        // Dcytb + DMT
+        ctx.fillStyle = vitC ? '#f59e0b' : '#64748b';
+        ctx.fillRect(xLumenEnd - 12, apicalY - 46, 24, 34);
+        ctx.fillStyle = '#fff'; ctx.font = '700 9px monospace';
+        ctx.fillText('CytB', xLumenEnd - 11, apicalY - 26);
+        ctx.fillStyle = '#ec4899';
+        ctx.fillRect(xLumenEnd - 12, apicalY + 4, 24, 36);
+        ctx.fillStyle = '#fff';
+        ctx.fillText('DMT', xLumenEnd - 9, apicalY + 26);
+      }
+
+      // Intracellular Ferritin Storage
+      const ferX = (xLumenEnd + xCellEnd) / 2;
+      const ferY = ironH * 0.25;
+      ctx.beginPath();
+      ctx.arc(ferX, ferY, 26, 0, Math.PI * 2);
+      ctx.fillStyle = '#6366f1';
+      ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif';
+      ctx.fillText('Ferritin', ferX - 18, ferY - 2);
+      ctx.fillText('(Fe³⁺)', ferX - 14, ferY + 12);
+
+      // Lysosome inside Enterocyte
+      const lysoX = xCellEnd - 56;
+      const lysoY = ironH * 0.78;
+      ctx.beginPath();
+      ctx.arc(lysoX, lysoY, 22, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? 'rgba(245,158,11,0.28)' : '#fef3c7';
+      ctx.fill();
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = isDark ? '#fbbf24' : '#b45309'; ctx.font = '700 9px sans-serif';
+      ctx.fillText('Lysosome', lysoX - 20, lysoY + 3);
+
+      // Basolateral Ferroportin Gate
+      const fpDegraded = (sat > 50 && !hemo);
+      const fpY = ironH * 0.52;
+      ctx.fillStyle = fpDegraded ? '#64748b' : '#a855f7';
+      ctx.fillRect(xCellEnd - 12, fpY - 22, 24, 44);
+      ctx.fillStyle = '#fff'; ctx.font = '700 10px monospace';
+      ctx.fillText('FPN', xCellEnd - 9, fpY + 4);
+      if (fpDegraded) {
+        ctx.fillStyle = '#e11d48'; ctx.font = '700 10px sans-serif';
+        ctx.fillText('Degraded by Hepcidin!', xCellEnd - 110, fpY + 40);
+      }
+
+      // Bloodstream: Transferrin & Liver Hepcidin
+      const tfX = xCellEnd + (ironW - xCellEnd) * 0.52;
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(tfX - 44, fpY - 20, 96, 40);
+      ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif';
+      ctx.fillText('Transferrin', tfX - 24, fpY - 3);
+      ctx.fillText(`Fe³⁺ (${sat}%)`, tfX - 22, fpY + 12);
+
+      // Liver / Organ Overload warning
+      if (sat > 50 && hemo) {
+        ctx.fillStyle = '#e11d48'; ctx.font = '700 11px sans-serif';
+        ctx.fillText('⚠ Organ Deposition:', xCellEnd + 14, ironH - 34);
+        ctx.fillText('Liver • Heart • Pancreas', xCellEnd + 14, ironH - 18);
+      } else if (sat > 50) {
+        ctx.fillStyle = '#f59e0b'; ctx.font = '700 11px sans-serif';
+        ctx.fillText('← High Liver Hepcidin', xCellEnd + 14, ironH - 22);
+      }
+
+      // Animated Iron Particles
+      const apicalActive = (state.ironSource === 'heme' || vitC);
+      for (let i = 0; i < 4; i++) {
+        const phase = (ironTick + i * 0.7) % 2.8;
+        // Lumen -> Cell
+        if (apicalActive && phase < 1.2) {
+          const px = 20 + (phase / 1.2) * (xLumenEnd + 24);
+          ctx.beginPath();
+          ctx.arc(px, apicalY + 14, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = state.ironSource === 'heme' ? '#e11d48' : '#0284c7';
+          ctx.fill();
+        }
+        // Cell -> Blood (if Ferroportin is open)
+        if (!fpDegraded && phase >= 1.2) {
+          const t = (phase - 1.2) / 1.6;
+          const px = xLumenEnd + 60 + t * (tfX - xLumenEnd - 80);
+          ctx.beginPath();
+          ctx.arc(px, fpY, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#10b981';
+          ctx.fill();
+        }
+      }
+    }
+
+    // PART B: 4 INTERACTIVE STEP SEQUENCERS
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['vitd', 'vita', 'b12', 'vitk'].forEach(k => {
+        document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('seq-feedback').classList.add('hidden');
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-desc').textContent = seq.desc;
+
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequence();
+    }
+
+    function renderSequence() {
+      document.getElementById('seq-container').innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const pos = state.seqSelected.indexOf(i);
+        const sel = pos !== -1;
+        return `
+          <button class="seq-item ${sel ? 'selected' : ''}" onclick="toggleSeq(${i})">
+            <span class="seq-num">${sel ? pos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeq(i) {
+      const pos = state.seqSelected.indexOf(i);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(i);
+      renderSequence();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 Spot on! You sequenced every step in the exact physiological order.'
+        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      recordResult(null, ok, 25, false);
+    }
+
+    /* =========================================================================
+       MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+       ========================================================================= */
+    function loadClassifier(key) {
+      state.classKey = key;
+      state.classIdx = 0;
+      state.classScore = 0;
+      state.classAnswered = false;
+      ['bcomp', 'fatsol', 'anemia', 'ironp', 'solub'].forEach(k => {
+        document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const deck = CLASSIFIERS[state.classKey];
+      document.getElementById('class-score').textContent = `Score: ${state.classScore} / ${deck.items.length}`;
+      document.getElementById('class-feedback').classList.add('hidden');
+      state.classAnswered = false;
+
+      if (state.classIdx >= deck.items.length) {
+        document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length}`;
+        document.getElementById('class-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.classIdx];
+      document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-prompt').textContent = item.p;
+      document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
+        <button class="bucket-btn" onclick="chooseClassifier(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseClassifier(idx) {
+      const deck = CLASSIFIERS[state.classKey];
+      if (state.classAnswered || state.classIdx >= deck.items.length || idx >= deck.buckets.length) return;
+      state.classAnswered = true;
+      const item = deck.items[state.classIdx];
+      const choice = deck.buckets[idx];
+      const ok = choice === item.a;
+      if (ok) state.classScore++;
+      recordResult(null, ok, 10, false);
+
+      const fb = document.getElementById('class-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15, true);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      initTheme();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+      updateIronReadout();
+      resizeIronCanvas();
+      animateIron();
+      loadSequence('vitd');
+      loadClassifier('bcomp');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+      window.addEventListener('resize', () => {
+        if (state.mode === 'lab' && state.labSub === 'iron') resizeIronCanvas();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'class') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.classAnswered) {
+            e.preventDefault();
+            chooseClassifier(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.classAnswered) {
+            e.preventDefault();
+            state.classIdx++;
+            renderClassifier();
+          }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) {
+            e.preventDefault();
+            selectMCQ(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.mcqAnswered) {
+            e.preventDefault();
+            nextMCQ();
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
