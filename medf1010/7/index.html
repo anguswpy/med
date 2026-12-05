@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cell Membrane & Organelles Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & THEME SYSTEM (LIGHT / DARK)
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.14);
+      --primary-border: rgba(99, 102, 241, 0.35);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Layout & Header */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover { filter: brightness(0.96); }
+    html.dark .btn:hover { filter: brightness(1.12); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); filter: none; }
+
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-bar-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .signal-track {
+      width: 110px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Membrane Lab */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: 1.15fr 0.85fr; }
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      height: 310px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .gauge-bar {
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6 0%, #10b981 50%, #f59e0b 80%, #ef4444 100%);
+      position: relative;
+      margin: 10px 0;
+    }
+    .gauge-marker {
+      position: absolute;
+      top: -4px;
+      width: 6px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--text);
+      border: 2px solid var(--surface);
+      transform: translateX(-50%);
+      transition: left 0.2s ease;
+    }
+
+    /* Gatekeeper */
+    .gatekeeper-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      gap: 16px;
+    }
+    .molecule-badge {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 800;
+      padding: 18px 34px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, border-color 0.2s ease;
+    }
+    .molecule-badge.pass { transform: translateY(-10px) scale(1.05); border-color: var(--success); }
+    .molecule-badge.bounce { transform: translateX(8px); border-color: var(--danger); }
+
+    /* Mode 3: Organelle & Pathway Lab */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Custom Modal (No alert/confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <!-- Crisp SVG Cell & Membrane Icon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" stroke-dasharray="3 2"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+              <circle cx="7" cy="15.5" r="1.2" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div>
+            <h1>Cell Membrane & Organelles Mastery</h1>
+            <p>Active Recall • Membrane Lab • Organelle Sequencer • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill</button>
+        <button id="tab-membrane" class="nav-tab" onclick="switchMode('membrane')">2. Membrane Lab</button>
+        <button id="tab-organelle" class="nav-tab" onclick="switchMode('organelle')">3. Organelle & Pathway Lab</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Application MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (48 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 48</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="typing-badge" class="badge">Topic</span>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div class="signal-bar-wrap">
+            <span>Match signal:</span>
+            <div class="signal-track"><div id="signal-fill" class="signal-fill"></div></div>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Check / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (3 levels)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: MEMBRANE LAB
+         ========================================================== -->
+    <section id="mode-membrane" class="hidden">
+      <div class="sub-tabs">
+        <button id="mem-tab-fluid" class="btn btn-primary" onclick="switchMemSub('fluid')">🌊 Fluid Mosaic Fluidity Simulator</button>
+        <button id="mem-tab-gate" class="btn" onclick="switchMemSub('gate')">🚧 Selective Permeability Gatekeeper</button>
+      </div>
+
+      <!-- SUB-TOOL A: FLUIDITY SIMULATOR -->
+      <div id="mem-sub-fluid" class="card">
+        <div class="toolbar" style="margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Fluid Mosaic Fluidity Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Adjust temperature, fatty acid tails, cis double bonds, and cholesterol to observe real-time bilayer dynamics.</p>
+          </div>
+          <button class="btn" onclick="resetFluidity()">↺ Physiological Default</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="canvas-wrap">
+              <canvas id="bilayer-canvas"></canvas>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="control-label">
+                <span>Calculated Membrane Fluidity</span>
+                <span id="fluidity-pct" style="font-family:var(--font-mono); color:var(--primary);">55% (Optimal Fluid)</span>
+              </div>
+              <div class="gauge-bar">
+                <div id="fluidity-marker" class="gauge-marker" style="left:55%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Temperature</span>
+                <span id="val-temp" style="font-family:var(--font-mono);">Physiological (37°C)</span>
+              </div>
+              <input id="ctrl-temp" type="range" min="1" max="3" step="1" value="2" oninput="updateFluidity()" />
+              <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted);">
+                <span>Low (Cold)</span><span>Physiological</span><span>High (Heat)</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Fatty Acid Tail Length</span>
+                <span id="val-len" style="font-family:var(--font-mono);">Long Tails</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button id="btn-tail-short" class="btn" style="flex:1;" onclick="setTailLen('short')">Short (More Fluid)</button>
+                <button id="btn-tail-long" class="btn btn-primary" style="flex:1;" onclick="setTailLen('long')">Long (Less Fluid)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Cis Double Bonds (Kinks)</span>
+                <span id="val-kinks" style="font-family:var(--font-mono);">2 kinks</span>
+              </div>
+              <input id="ctrl-kinks" type="range" min="0" max="4" step="1" value="2" oninput="updateFluidity()" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Cholesterol Level</span>
+                <span id="val-chol" style="font-family:var(--font-mono);">Moderate</span>
+              </div>
+              <input id="ctrl-chol" type="range" min="1" max="3" step="1" value="2" oninput="updateFluidity()" />
+              <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted);">
+                <span>Low</span><span>Moderate</span><span>High</span>
+              </div>
+            </div>
+
+            <div id="fluidity-explain" class="feedback-box" style="margin-top:10px; font-size:0.83rem; background:var(--surface-2);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TOOL B: SELECTIVE PERMEABILITY GATEKEEPER -->
+      <div id="mem-sub-gate" class="card hidden">
+        <div class="toolbar">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Selective Permeability Gatekeeper</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Decide whether each molecule crosses a pure phospholipid bilayer directly (<kbd class="kbd">1</kbd>) or is blocked and requires a protein (<kbd class="kbd">2</kbd>).</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="gate-stats" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0 / 13</span>
+            <button class="btn" onclick="resetGatekeeper()">↺ Restart</button>
+          </div>
+        </div>
+
+        <div class="gatekeeper-stage">
+          <span id="gate-progress" class="badge">Molecule 1 of 13</span>
+          <div id="gate-molecule" class="molecule-badge">O₂</div>
+          <div id="gate-category" style="font-size:0.8rem; color:var(--text-muted);">Small nonpolar gas</div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; width:100%; max-width:560px;">
+            <button id="btn-gate-pass" class="btn btn-primary" style="flex:1; min-width:210px; padding:13px;" onclick="answerGatekeeper(true)">
+              1. Crosses Bilayer Directly
+            </button>
+            <button id="btn-gate-block" class="btn" style="flex:1; min-width:210px; padding:13px;" onclick="answerGatekeeper(false)">
+              2. Blocked — Needs Protein
+            </button>
+          </div>
+
+          <div id="gate-feedback" class="feedback-box hidden" style="width:100%; max-width:560px; text-align:left;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: ORGANELLE & PATHWAY LAB
+         ========================================================== -->
+    <section id="mode-organelle" class="hidden">
+      <div class="sub-tabs">
+        <button id="org-tab-sort" class="btn btn-primary" onclick="switchOrgSub('sort')">🗂️ Quick-Fire Classifier Decks</button>
+        <button id="org-tab-seq" class="btn" onclick="switchOrgSub('seq')">🔗 Pathway Sequencer</button>
+      </div>
+
+      <!-- SUB-TOOL A: QUICK-FIRE CLASSIFIER DECKS -->
+      <div id="org-sub-sort" class="card">
+        <div class="toolbar">
+          <div class="pill-group" id="sorter-deck-pills">
+            <button class="pill active" id="sdeck-mem" onclick="loadSorter('mem')">1. Membranous vs Non-Membranous</button>
+            <button class="pill" id="sdeck-junc" onclick="loadSorter('junc')">2. Cell Junctions</button>
+            <button class="pill" id="sdeck-mito" onclick="loadSorter('mito')">3. Mitochondrial Compartments</button>
+            <button class="pill" id="sdeck-clin" onclick="loadSorter('clin')">4. Clinical Disorders</button>
+          </div>
+          <span id="sorter-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0</span>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="sorter-progress">Item 1 of 8</span>
+            <button class="btn" style="padding:4px 10px; font-size:0.74rem;" onclick="loadSorter(state.sorterKey)">↺ Replay</button>
+          </div>
+          <div id="sorter-prompt" style="font-size:1.1rem; font-weight:700; min-height:48px;"></div>
+          <div id="sorter-buckets" class="bucket-grid"></div>
+          <div id="sorter-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TOOL B: PATHWAY SEQUENCER -->
+      <div id="org-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-rer" onclick="loadSequence('rer')">1. rER & Golgi Secretion (6 steps)</button>
+            <button class="pill" id="seq-pill-ins" onclick="loadSequence('ins')">2. Insulin Signaling (5 steps)</button>
+            <button class="pill" id="seq-pill-lyso" onclick="loadSequence('lyso')">3. Lysosomal Pathways Matcher</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-instructions" style="font-size:0.83rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: CLINICAL & APPLICATION MCQ BANK (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This will clear your saved Mastery %, XP, Streak, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 48 TYPING CARDS, 13 GATEKEEPER MOLECULES, 4 SORTER DECKS,
+       3 PATHWAY SEQUENCERS, AND 22 CLINICAL & APPLICATION MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Cell & Membrane Basics',
+      'Lipids & Fluidity',
+      'Proteins & Transport',
+      'Nucleus & ER/Golgi',
+      'Lysosomes & Peroxisomes',
+      'Mitochondria',
+      'Clinical Links'
+    ];
+
+    const TYPING_CARDS = [
+      { id:'c1', topic:'Cell & Membrane Basics', prompt:'Biological hierarchy: Molecules → [___] → Cell → Tissue → Organ → Organism.', answer:'Organelle', aliases:['organelles'], clue:'A specialized small sub-compartment inside a cell.', exp:'Life builds hierarchically from molecules to organelles, cells, tissues, organs, and organisms.' },
+      { id:'c2', topic:'Cell & Membrane Basics', prompt:'The cytoplasm includes cytosol and organelles, but excludes the [___].', answer:'Nucleus', aliases:['cell nucleus'], clue:'The genetic control center enclosed by a double membrane.', exp:'Cytoplasm = all materials inside the plasma membrane except the nucleus.' },
+      { id:'c3', topic:'Cell & Membrane Basics', prompt:'The two main non-membranous organelles are ribosomes and the [___].', answer:'Cytoskeleton', aliases:['cytoskeletal network'], clue:'Filament network giving cell shape and movement.', exp:'Ribosomes and the cytoskeleton (actin, intermediate filaments, microtubules) lack a surrounding lipid membrane.' },
+      { id:'c4', topic:'Cell & Membrane Basics', prompt:'Among representative human cells in lecture, the largest is a brain [___] (300–400 µm wide).', answer:'Neuron', aliases:['nerve cell','neurons'], clue:'Excitable nerve cell with extensive dendritic branching.', exp:'Brain neurons reach 300–400 µm wide; ovum is ~100 µm; fat cells are 50–150 µm.' },
+      { id:'c5', topic:'Cell & Membrane Basics', prompt:'A human red blood cell has a diameter of approximately [___] µm.', answer:'7.5', aliases:['7.5 um','7.5 µm'], clue:'Half the diameter of a 15 µm white blood cell.', exp:'RBCs (~7.5 µm) are small, flexible discs; WBCs are ~15 µm.' },
+      { id:'c6', topic:'Cell & Membrane Basics', prompt:'A human sperm cell is extremely small, measuring approximately [___] µm in length.', answer:'5', aliases:['5 um','5 µm'], clue:'A single-digit number smaller than an RBC.', exp:'Sperm cells (~5 µm) are the smallest representative cells shown.' },
+      { id:'c7', topic:'Lipids & Fluidity', prompt:'Membrane lipids are [___] because they contain both a hydrophilic head and hydrophobic tails.', answer:'Amphipathic', aliases:['amphiphilic'], clue:'Starts with "amphi-" meaning both.', exp:'Amphipathic molecules self-assemble into bilayers in water.' },
+      { id:'c8', topic:'Lipids & Fluidity', prompt:'The phospholipid bilayer is held together primarily by [___] interactions.', answer:'Hydrophobic', aliases:['hydrophobic interaction'], clue:'Water-fearing tails clustering together to exclude water.', exp:'Hydrophobic interactions stabilize the bilayer interior.' },
+      { id:'c9', topic:'Lipids & Fluidity', prompt:'The most abundant lipid class in the cell membrane is [___].', answer:'Glycerophospholipids', aliases:['glycerophospholipid'], clue:'Glycerol + phosphate + 2 fatty acids + variable head group.', exp:'Glycerophospholipids form the bulk of biological membranes.' },
+      { id:'c10', topic:'Lipids & Fluidity', prompt:'Sphingosine linked to a fatty acid forms the core of all sphingolipids, called [___].', answer:'Ceramide', aliases:['ceramides'], clue:'Amide-linked core precursor of complex sphingolipids.', exp:'Ceramide = sphingosine + fatty acid; adding phosphate+head or sugar creates complex sphingolipids.' },
+      { id:'c11', topic:'Lipids & Fluidity', prompt:'Sphingolipids that contain carbohydrate (sugar) groups are called [___].', answer:'Glycosphingolipids', aliases:['glycosphingolipid','glycolipids','glycolipid'], clue:'Prefix "glyco-" + sphingolipids.', exp:'Glycosphingolipids have sugar residues attached to a ceramide core.' },
+      { id:'c12', topic:'Lipids & Fluidity', prompt:'Sialic acid-containing glycosphingolipids abundant in CNS neuron membranes are [___].', answer:'Gangliosides', aliases:['ganglioside'], clue:'Accumulates as GM2 in Tay-Sachs disease.', exp:'Gangliosides are sialic-acid-containing glycosphingolipids concentrated in brain grey matter.' },
+      { id:'c13', topic:'Lipids & Fluidity', prompt:'The bulky, rigid membrane lipid interspersed between fatty acid tails to regulate fluidity is [___].', answer:'Cholesterol', aliases:['sterol'], clue:'Four fused steroid rings with a small -OH group.', exp:'Cholesterol stiffens fluid membranes at high temp and buffers packing at low temp.' },
+      { id:'c14', topic:'Lipids & Fluidity', prompt:'The insulating membrane sheath around axons with very high lipid (~75%) and low protein content is [___].', answer:'Myelin', aliases:['myelin sheath'], clue:'Speeds up nerve conduction.', exp:'Myelin acts as an electrical insulator with few metabolic functions, so lipids >> proteins.' },
+      { id:'c15', topic:'Lipids & Fluidity', prompt:'Glial cells in the peripheral nervous system (PNS) that produce the myelin sheath are [___].', answer:'Schwann cells', aliases:['schwann cell','schwann'], clue:'Named after Theodor Schwann.', exp:'Schwann cells wrap around peripheral axons to form myelin.' },
+      { id:'c16', topic:'Lipids & Fluidity', prompt:'Hydrophobic proteins with a high lipid content that are abundant in myelin are called [___].', answer:'Proteolipids', aliases:['proteolipid'], clue:'Portmanteau of protein + lipid.', exp:'Proteolipids are lipid-heavy hydrophobic proteins found in myelin.' },
+      { id:'c17', topic:'Lipids & Fluidity', prompt:'The membrane with the highest protein-to-lipid ratio (~75% protein, "metabolic factory") is the [___] mitochondrial membrane.', answer:'Inner', aliases:['inner mitochondrial'], clue:'Site of the electron transport chain and cristae.', exp:'The inner mitochondrial membrane is packed with ETC and ATP synthase proteins.' },
+      { id:'c18', topic:'Lipids & Fluidity', prompt:'Carbohydrate side chains of glycoproteins and glycolipids are located exclusively on the [___] face of the plasma membrane.', answer:'Outer', aliases:['extracellular','external'], clue:'Facing away from the cytosol.', exp:'Membrane asymmetry places all sugar chains on the extracellular face for cell recognition.' },
+      { id:'c19', topic:'Lipids & Fluidity', prompt:'Very slow movement of lipids from one monolayer to the other is called [___] diffusion (or flip-flop).', answer:'Transverse', aliases:['flip-flop','flip flop'], clue:'Across the bilayer; thermodynamically unfavorable.', exp:'Transverse diffusion is very slow because the polar head must cross the hydrophobic core.' },
+      { id:'c20', topic:'Lipids & Fluidity', prompt:'Lipids and proteins move rapidly sideways within the same monolayer via [___] diffusion.', answer:'Lateral', aliases:['lateral movement'], clue:'Side-to-side movement in the "flowing sea".', exp:'Rapid lateral diffusion and axial rotation give the membrane its fluid character.' },
+      { id:'c21', topic:'Proteins & Transport', prompt:'Membrane proteins embedded within or spanning the lipid bilayer are called [___] (or intrinsic) proteins.', answer:'Integral', aliases:['intrinsic','transmembrane'], clue:'Integrated directly into the hydrophobic core.', exp:'Integral proteins span or embed in the bilayer; many act as channels, receptors, or pumps.' },
+      { id:'c22', topic:'Proteins & Transport', prompt:'Membrane proteins attached only to the inner or outer surface without entering the hydrophobic core are [___] (or extrinsic) proteins.', answer:'Peripheral', aliases:['extrinsic'], clue:'On the periphery/surface only.', exp:'Peripheral proteins associate with membrane surfaces without penetrating the hydrophobic core.' },
+      { id:'c23', topic:'Proteins & Transport', prompt:'Insulin binding to its receptor triggers exocytosis of [___] transporters into the membrane to increase glucose uptake.', answer:'GLUT4', aliases:['glut 4','glut-4'], clue:'Glucose transporter isoform 4.', exp:'Insulin signaling inserts GLUT4 vesicles into the plasma membrane, normalizing blood glucose.' },
+      { id:'c24', topic:'Proteins & Transport', prompt:'Cell junctions that seal adjacent epithelial cells just beneath the apical surface to prevent leaks are [___] junctions.', answer:'Tight', aliases:['tight junction','tight junctions'], clue:'Act like waterproof zippers.', exp:'Tight junctions restrict paracellular fluid leakage between epithelial cells.' },
+      { id:'c25', topic:'Proteins & Transport', prompt:'Cell junctions that form tunnels allowing direct ion and electrical signal flow between adjacent cells are [___] junctions.', answer:'Gap', aliases:['gap junction','gap junctions'], clue:'Direct cytoplasmic communication channels.', exp:'Gap junctions enable rapid chemical and electrical coupling between neighboring cells.' },
+      { id:'c26', topic:'Proteins & Transport', prompt:'Structures that anchor the basal face of epithelial cells to the underlying basal lamina are [___].', answer:'Hemidesmosomes', aliases:['hemidesmosome'], clue:'"Half" of a desmosome anchoring to basement membrane.', exp:'Hemidesmosomes secure epithelial cells to the extracellular basal lamina.' },
+      { id:'c27', topic:'Proteins & Transport', prompt:'Anchoring junctions that link internal actin filaments between adjacent cells are [___] junctions.', answer:'Adherens', aliases:['adherens junction','adherens junctions'], clue:'Linked to actin cables.', exp:'Adherens junctions connect actin cytoskeletons of neighboring cells.' },
+      { id:'c28', topic:'Proteins & Transport', prompt:'Spot-weld anchoring junctions providing high mechanical strength between adjacent epithelial cells are [___].', answer:'Desmosomes', aliases:['desmosome'], clue:'Rivet-like junctions linked to intermediate filaments.', exp:'Desmosomes resist mechanical stress by riveting adjacent epithelial cells together.' },
+      { id:'c29', topic:'Nucleus & ER/Golgi', prompt:'The outer nuclear membrane is physically continuous with the [___].', answer:'Rough endoplasmic reticulum', aliases:['rer','rough er','endoplasmic reticulum','er'], clue:'Ribosome-studded membrane network.', exp:'The outer nuclear membrane extends directly into the rER membrane.' },
+      { id:'c30', topic:'Nucleus & ER/Golgi', prompt:'The dense, non-membranous region inside the nucleus responsible for ribosome production is the [___].', answer:'Nucleolus', aliases:['nucleoli'], clue:'Ribosome factory inside the nucleus.', exp:'The nucleolus synthesizes rRNA and assembles ribosomal subunits.' },
+      { id:'c31', topic:'Nucleus & ER/Golgi', prompt:'The narrow space separating the inner and outer nuclear membranes is the [___] space.', answer:'Perinuclear', aliases:['perinuclear space'], clue:'Prefix "peri-" (around) + nuclear.', exp:'The perinuclear space lies between the two lipid bilayers of the nuclear envelope and is continuous with the ER lumen.' },
+      { id:'c32', topic:'Nucleus & ER/Golgi', prompt:'The sER-bound enzyme prominent in the liver that converts glucose-6-phosphate to free glucose is [___].', answer:'Glucose-6-phosphatase', aliases:['glucose 6 phosphatase','g6pase'], clue:'Removes the phosphate from G6P.', exp:'Glucose-6-phosphatase catalyzes the final step of glycogenolysis/gluconeogenesis to release blood glucose.' },
+      { id:'c33', topic:'Nucleus & ER/Golgi', prompt:'In muscle cells, specialized sER that stores and releases Ca²⁺ during excitation is called the [___].', answer:'Sarcoplasmic reticulum', aliases:['sr'], clue:'"Sarco-" refers to muscle.', exp:'The sarcoplasmic reticulum sequesters Ca²⁺ and releases it to trigger muscle contraction.' },
+      { id:'c34', topic:'Nucleus & ER/Golgi', prompt:'A family of sER enzymes in the liver and small intestine that use O₂ and NADPH to hydroxylate drugs is [___].', answer:'Cytochrome P450', aliases:['cyp450','cytochrome p450s','cyp'], clue:'Detoxification oxidases in sER.', exp:'Cytochrome P450 enzymes add -OH groups to lipophilic drugs to make them water-soluble for excretion.' },
+      { id:'c35', topic:'Nucleus & ER/Golgi', prompt:'Flattened, interconnected membranous sacs stacked in the ER and Golgi apparatus are called [___].', answer:'Cisternae', aliases:['cisterna'], clue:'Flattened sac-like tubules.', exp:'Cisternae form the stacked compartments of the Golgi and ER.' },
+      { id:'c36', topic:'Nucleus & ER/Golgi', prompt:'The receiving side of the Golgi apparatus that faces the ER is the [___].', answer:'Cis-Golgi network', aliases:['cgn','cis golgi','cis-golgi','cis face'], clue:'Abbreviated CGN.', exp:'The Cis-Golgi network (CGN) receives incoming transport vesicles from the ER.' },
+      { id:'c37', topic:'Nucleus & ER/Golgi', prompt:'The shipping/sorting exit side of the Golgi apparatus that releases vesicles is the [___].', answer:'Trans-Golgi network', aliases:['tgn','trans golgi','trans-golgi','trans face'], clue:'Abbreviated TGN.', exp:'The Trans-Golgi network (TGN) sorts and packages modified proteins/lipids for final destinations.' },
+      { id:'c38', topic:'Lysosomes & Peroxisomes', prompt:'Lysosomal acid hydrolases require an acidic lumen (pH 4.5–5.5), maintained by an ATP-driven [___] pump.', answer:'Proton', aliases:['h+','hydrogen ion','v-type h+ atpase','h+ atpase','v-type proton'], clue:'Pumps H⁺ ions into the lysosome.', exp:'A V-type H⁺ ATPase proton pump acidifies the lysosome; enzymes remain inactive in neutral cytosol (pH 7.2).' },
+      { id:'c39', topic:'Lysosomes & Peroxisomes', prompt:'The digestion of a cell\'s own worn-out organelles (e.g., old mitochondria) by lysosomes is called [___].', answer:'Autophagocytosis', aliases:['autophagy'], clue:'"Auto-" (self) + eating.', exp:'Worn-out organelles are enclosed in an autophagosome that fuses with a lysosome (autophagolysosome).' },
+      { id:'c40', topic:'Lysosomes & Peroxisomes', prompt:'Peroxisomes oxidize very-long-chain fatty acids (VLCFAs), producing toxic H₂O₂ which is detoxified by [___].', answer:'Catalase', aliases:['catalase enzyme'], clue:'Converts 2 H₂O₂ → 2 H₂O + O₂.', exp:'Catalase protects cells from oxidative damage by breaking down hydrogen peroxide.' },
+      { id:'c41', topic:'Mitochondria', prompt:'Integral channel proteins in the outer mitochondrial membrane allowing passage of molecules < 5000 Da are [___].', answer:'Porins', aliases:['porin'], clue:'Size-selective pores in the outer membrane.', exp:'Porins make the outer mitochondrial membrane permeable to small molecules (< 5000 Da).' },
+      { id:'c42', topic:'Mitochondria', prompt:'The protein in the mitochondrial intermembrane space involved in both the electron transport chain and apoptosis is [___].', answer:'Cytochrome c', aliases:['cyt c'], clue:'Dual role: electron carrier + cell death trigger.', exp:'Release of cytochrome c from the intermembrane space into the cytosol initiates programmed cell death.' },
+      { id:'c43', topic:'Mitochondria', prompt:'Infoldings of the inner mitochondrial membrane where oxidative phosphorylation takes place are called [___].', answer:'Cristae', aliases:['crista'], clue:'Dramatically increases surface area for ATP production.', exp:'Cristae house the electron transport chain and ATP synthase.' },
+      { id:'c44', topic:'Mitochondria', prompt:'Maternally inherited mitochondrial DNA (mtDNA) encodes [___] proteins involved in electron transport and oxidative phosphorylation.', answer:'13', aliases:['thirteen'], clue:'A prime number between 10 and 15.', exp:'Human mtDNA is circular, maternally inherited, and encodes 13 key ETC/OxPhos subunits.' },
+      { id:'c45', topic:'Clinical Links', prompt:'Deficiency of sER glucose-6-phosphatase causes Type 1 glycogen storage disease (hepatomegaly), known as [___] disease.', answer:"von Gierke's", aliases:['von gierke','von gierkes','von gierke disease',"von gierke's disease"], clue:'Named after Edgar von Gierke.', exp:'Without glucose-6-phosphatase, glycogen accumulates in the liver causing severe hepatomegaly.' },
+      { id:'c46', topic:'Clinical Links', prompt:'Deficiency of lysosomal Hexosaminidase A causes GM2 ganglioside buildup in neurons in [___] disease.', answer:'Tay-Sachs', aliases:['tay sachs','tay-sachs disease','tay sachs disease'], clue:'Hyphenated name; causes severe neurodegeneration.', exp:'Tay-Sachs disease leads to bulging neuronal lysosomes filled with undigested GM2 ganglioside.' },
+      { id:'c47', topic:'Clinical Links', prompt:'A defective Golgi enzyme causing deficiencies of multiple lysosomal enzymes and large inclusion bodies is [___] disease.', answer:'I-cell', aliases:['i cell','i-cell disease','inclusion cell'], clue:'"I" stands for inclusion.', exp:'In I-cell disease, lysosomal enzymes fail to be properly tagged in the Golgi, causing inclusion body buildup.' },
+      { id:'c48', topic:'Clinical Links', prompt:'Genetic absence or reduction of peroxisomes leading to toxic VLCFA accumulation and fatal brain defects is [___] syndrome.', answer:'Zellweger', aliases:['zellweger syndrome'], clue:'Starts with Z; peroxisome biogenesis disorder.', exp:'Zellweger syndrome results from PEX gene mutations halting peroxisome formation.' }
+    ];
+
+    const GATEKEEPER_MOLECULES = [
+      { sym:'O₂', desc:'Small nonpolar gas', pass:true, reason:'Small nonpolar gases diffuse rapidly across the hydrophobic bilayer.' },
+      { sym:'CO₂', desc:'Small nonpolar gas', pass:true, reason:'Nonpolar gas; passes directly through the lipid bilayer.' },
+      { sym:'N₂', desc:'Small nonpolar gas', pass:true, reason:'Small uncharged gas; freely permeable.' },
+      { sym:'H₂O', desc:'Very small uncharged polar molecule', pass:true, reason:'Very small uncharged molecule; crosses slowly directly (and faster via aquaporins).' },
+      { sym:'Urea', desc:'Very small uncharged polar molecule', pass:true, reason:'Small uncharged molecule capable of limited direct bilayer diffusion.' },
+      { sym:'Ethanol', desc:'Very small uncharged molecule', pass:true, reason:'Small amphipathic/uncharged molecule that crosses the bilayer directly.' },
+      { sym:'Glucose', desc:'Large uncharged polar molecule', pass:false, reason:'Too large and water-soluble; requires protein transporters (e.g., GLUT4).' },
+      { sym:'Na⁺', desc:'Positively charged ion', pass:false, reason:'Charged ions cannot cross the hydrophobic core; require ion channels or pumps.' },
+      { sym:'K⁺', desc:'Positively charged ion', pass:false, reason:'Blocked by hydrophobic core; requires K⁺ channels or Na⁺/K⁺ pump.' },
+      { sym:'Cl⁻', desc:'Negatively charged ion', pass:false, reason:'Charged anion; requires chloride channels or transporters.' },
+      { sym:'H⁺', desc:'Positively charged proton', pass:false, reason:'Charged proton; requires proton pumps (e.g., V-type H⁺ ATPase in lysosomes).' },
+      { sym:'Ca²⁺', desc:'Divalent cation', pass:false, reason:'Strongly hydrated charge; requires Ca²⁺ channels and pumps (e.g., in SR).' },
+      { sym:'ATP', desc:'Large negatively charged metabolite', pass:false, reason:'Both large and heavily charged; completely impermeable without specific translocases.' }
+    ];
+
+    const SORTER_DECKS = {
+      mem: {
+        buckets: ['Membranous Organelle', 'Non-Membranous Organelle'],
+        items: [
+          { prompt:'Mitochondria', ans:'Membranous Organelle', exp:'Double-membraned powerhouse of the cell.' },
+          { prompt:'Ribosomes', ans:'Non-Membranous Organelle', exp:'rRNA-protein complex without a lipid membrane.' },
+          { prompt:'Lysosomes', ans:'Membranous Organelle', exp:'Single-membrane vesicles containing acid hydrolases.' },
+          { prompt:'Cytoskeleton', ans:'Non-Membranous Organelle', exp:'Protein filament network (actin, intermediate, microtubules) with no membrane.' },
+          { prompt:'Peroxisomes', ans:'Membranous Organelle', exp:'Single-membrane oxidative organelles containing catalase.' },
+          { prompt:'Smooth ER (sER)', ans:'Membranous Organelle', exp:'Tubular membrane network without ribosomes.' },
+          { prompt:'Rough ER (rER)', ans:'Membranous Organelle', exp:'Membrane tubules studded with ribosomes.' },
+          { prompt:'Golgi Apparatus', ans:'Membranous Organelle', exp:'Stacks of flattened membranous cisternae.' }
+        ]
+      },
+      junc: {
+        buckets: ['Tight Junction', 'Adherens Junction', 'Desmosome', 'Hemidesmosome', 'Gap Junction'],
+        items: [
+          { prompt:'Seals adjacent epithelial cells near the apical surface like a zipper to prevent fluid leaks.', ans:'Tight Junction', exp:'Restricts paracellular leakage.' },
+          { prompt:'Links internal actin filament networks between neighboring cells.', ans:'Adherens Junction', exp:'Connects actin cytoskeletons.' },
+          { prompt:'Spot-weld rivet providing high mechanical strength between adjacent epithelial cells.', ans:'Desmosome', exp:'Links intermediate filaments for mechanical resistance.' },
+          { prompt:'Anchors the basal face of epithelial cells down to the underlying basal lamina.', ans:'Hemidesmosome', exp:'Cell-to-matrix anchor at the basement membrane.' },
+          { prompt:'Forms direct tunnels allowing ions and electrical signals to pass between adjacent cells.', ans:'Gap Junction', exp:'Direct chemical and electrical communication.' }
+        ]
+      },
+      mito: {
+        buckets: ['Outer Membrane', 'Intermembrane Space', 'Inner Membrane / Cristae', 'Matrix', 'mtDNA'],
+        items: [
+          { prompt:'Contains porins (integral proteins) allowing passage of molecules < 5000 Da.', ans:'Outer Membrane', exp:'Porins make the outer membrane size-selectively permeable.' },
+          { prompt:'Contains cytochrome c, which participates in ETC and initiates apoptosis.', ans:'Intermembrane Space', exp:'Cytochrome c resides between the outer and inner membranes.' },
+          { prompt:'Infolded membrane housing the electron transport chain and oxidative phosphorylation.', ans:'Inner Membrane / Cristae', exp:'High protein (~75%) site of ATP synthesis.' },
+          { prompt:'Inner chamber where the Krebs (citric acid) cycle and fatty acid β-oxidation occur.', ans:'Matrix', exp:'Enzymatic hub for TCA cycle and β-oxidation.' },
+          { prompt:'Maternally inherited circular genome encoding 13 ETC/OxPhos proteins.', ans:'mtDNA', exp:'Transmitted exclusively from mother to offspring.' }
+        ]
+      },
+      clin: {
+        buckets: ["von Gierke's Disease", 'I-cell Disease', 'Tay-Sachs Disease', 'Zellweger Syndrome'],
+        items: [
+          { prompt:'sER glucose-6-phosphatase deficiency → liver glycogen buildup & severe hepatomegaly.', ans:"von Gierke's Disease", exp:'Type 1 glycogen storage disease.' },
+          { prompt:'Defective Golgi enzyme → deficiencies of multiple lysosomal enzymes & large inclusion bodies.', ans:'I-cell Disease', exp:'Lysosomal enzymes are mis-targeted.' },
+          { prompt:'Hexosaminidase A deficiency → undigested GM2 ganglioside in bulging neuronal lysosomes.', ans:'Tay-Sachs Disease', exp:'Causes severe neurological deterioration.' },
+          { prompt:'Absence/reduction of peroxisomes → toxic VLCFA accumulation & fatal brain defects.', ans:'Zellweger Syndrome', exp:'Peroxisome biogenesis disorder.' }
+        ]
+      }
+    };
+
+    const SEQUENCES = {
+      rer: {
+        title: 'Click the 6 steps in the exact chronological order of rER Protein Synthesis & Golgi Secretion:',
+        steps: [
+          'mRNA is produced in the nucleus and exits through a nuclear pore into the cytoplasm.',
+          'In the cytoplasm, mRNA and ribosomal subunits join to initiate protein translation.',
+          'The ribosome docks on an rER membrane receptor and feeds the nascent protein into the ER lumen.',
+          'Ribosomal subunits and mRNA dissociate while the protein folds into its final shape inside the rER.',
+          'A transport vesicle carries the protein to the Cis-Golgi Network (CGN) for modification (e.g., glycosylation).',
+          'The Trans-Golgi Network (TGN) sorts and packages the mature protein into a secretory vesicle.'
+        ]
+      },
+      ins: {
+        title: 'Click the 5 steps in the exact order of the Insulin Receptor Signaling Cascade:',
+        steps: [
+          'A meal raises blood glucose concentration.',
+          'The pancreas detects high glucose and releases insulin into the bloodstream.',
+          'Insulin binds to specific insulin protein receptors on the target cell plasma membrane.',
+          'An intracellular signal transduction cascade triggers exocytosis of GLUT4 vesicles.',
+          'Inserted GLUT4 transporters allow glucose uptake into the cell, restoring normal blood glucose.'
+        ]
+      }
+    };
+
+    const MCQ_BANK = [
+      { id:'q1', topic:'Lipids & Fluidity', q:'Why does the inner mitochondrial membrane contain ~75% protein while the myelin sheath contains ~75% lipid?', opts:['Inner mitochondrial membrane is an active metabolic factory (ETC/ATP synthesis), whereas myelin is an electrical insulator with few metabolic tasks.','Myelin requires extensive active transport pumps to insulate axons.','Mitochondria cannot synthesize phospholipids for their inner membrane.','Lipids conduct electrical impulses faster than proteins.'], ans:0, rat:'Membrane composition matches function: myelin insulates axons (high lipid, low protein), whereas the inner mitochondrial membrane houses dense ETC and oxidative phosphorylation machinery (high protein).' },
+      { id:'q2', topic:'Lipids & Fluidity', q:'How do cold-water fish adapt their plasma membrane lipids to maintain adequate fluidity at low temperatures?', opts:['By incorporating shorter fatty acid tails and more cis double bonds (kinks).','By increasing saturated, very-long-chain fatty acids.','By removing all unsaturated fatty acids and adding myelin.','By converting all glycerophospholipids into triacylglycerols.'], ans:0, rat:'Shorter tails reduce van der Waals attraction, and cis double bonds introduce kinks that prevent tight packing—both increase membrane fluidity in cold environments.' },
+      { id:'q3', topic:'Lipids & Fluidity', q:'Where are the carbohydrate side chains of glycoproteins and glycolipids located in the plasma membrane?', opts:['Exclusively on the extracellular (outer) face, contributing to membrane asymmetry and cell recognition.','Evenly distributed on both inner and outer leaflets.','Exclusively on the cytosolic (inner) face to anchor actin.','Buried inside the hydrophobic fatty acid tail core.'], ans:0, rat:'Membrane asymmetry ensures that all carbohydrate chains face the extracellular space.' },
+      { id:'q4', topic:'Lipids & Fluidity', q:'Why is spontaneous transverse diffusion ("flip-flop") of phospholipids extremely slow compared to lateral diffusion?', opts:['Pulling a hydrophilic polar head group through the hydrophobic interior faces a high thermodynamic energy barrier.','Phospholipids are covalently bonded to the cytoskeleton.','Cholesterol completely blocks all lipid movement in both directions.','Lateral diffusion requires ATP hydrolysis while flip-flop does not.'], ans:0, rat:'Moving sideways within a leaflet keeps polar heads in water, whereas flip-flopping forces a polar head through the nonpolar core.' },
+      { id:'q5', topic:'Proteins & Transport', q:'Which molecule crosses a pure, protein-free phospholipid bilayer the fastest by simple diffusion?', opts:['O₂ (small nonpolar gas)','Glucose (large polar molecule)','Na⁺ (charged cation)','ATP (large negatively charged molecule)'], ans:0, rat:'Small nonpolar gases (O₂, CO₂, N₂) diffuse directly and rapidly through the lipid bilayer; ions and large polar molecules are blocked.' },
+      { id:'q6', topic:'Clinical Links', q:'An infant presents with severe hepatomegaly (enlarged liver), fasting hypoglycemia, and massive hepatic glycogen accumulation. Deficiency of which sER-bound enzyme is the cause?', opts:['Glucose-6-phosphatase (von Gierke\'s disease)','Hexosaminidase A (Tay-Sachs disease)','Catalase (Zellweger syndrome)','Cytochrome P450'], ans:0, rat:'von Gierke\'s disease (Type 1 glycogen storage disease) is caused by deficiency of sER glucose-6-phosphatase, preventing free glucose release from glycogen.' },
+      { id:'q7', topic:'Clinical Links', q:'Electron microscopy of a neuron from an infant with progressive neurodegeneration shows bulging lysosomes filled with undigested GM2 ganglioside. Which enzyme is deficient?', opts:['Hexosaminidase A (Tay-Sachs disease)','Glucose-6-phosphatase (von Gierke\'s disease)','V-type H⁺ ATPase','Catalase'], ans:0, rat:'Tay-Sachs disease results from Hexosaminidase A deficiency, preventing biodegradation of ganglioside GM2 in neuronal lysosomes.' },
+      { id:'q8', topic:'Clinical Links', q:'Fibroblasts from a patient show large intracellular inclusion bodies and simultaneous deficiencies of multiple lysosomal enzymes due to a Golgi targeting defect. What is the diagnosis?', opts:['I-cell disease','Tay-Sachs disease','von Gierke\'s disease','Zellweger syndrome'], ans:0, rat:'I-cell disease is caused by a defective Golgi enzyme needed to tag lysosomal enzymes, resulting in multiple lysosomal enzyme deficiencies and inclusion bodies.' },
+      { id:'q9', topic:'Clinical Links', q:'A newborn presents with severe brain developmental defects, absent peroxisomes on liver biopsy, and markedly elevated plasma very-long-chain fatty acids (VLCFAs). What is the diagnosis?', opts:['Zellweger syndrome','I-cell disease','Tay-Sachs disease','von Gierke\'s disease'], ans:0, rat:'Zellweger syndrome is a fatal peroxisome biogenesis disorder causing VLCFA accumulation and impaired brain development.' },
+      { id:'q10', topic:'Lysosomes & Peroxisomes', q:'Why does accidental leakage of enzymes from a single ruptured lysosome rarely cause catastrophic self-digestion of the cell?', opts:['Lysosomal acid hydrolases are active only at acidic pH (4.5–5.5) and become inactive in the neutral cytosol (pH ~7.2).','Cytosolic catalase immediately degrades all leaked hydrolases.','Lysosomal enzymes require extracellular Ca²⁺ to function.','The nuclear envelope neutralizes all hydrolases.'], ans:0, rat:'Acidic activation (maintained by the V-type H⁺ ATPase proton pump) acts as a built-in safety switch if enzymes leak into neutral cytosol.' },
+      { id:'q11', topic:'Nucleus & ER/Golgi', q:'Chronic exposure to lipid-soluble drugs (such as barbiturates or alcohol) stimulates proliferation of which hepatocyte organelle for Cytochrome P450 detoxification?', opts:['Smooth endoplasmic reticulum (sER)','Rough endoplasmic reticulum (rER)','Lysosomes','Nucleolus'], ans:0, rat:'Smooth ER houses Cytochrome P450 enzymes that use O₂ and NADPH to hydroxylate drugs for excretion.' },
+      { id:'q12', topic:'Nucleus & ER/Golgi', q:'In skeletal muscle cells, which specialized organelle sequesters Ca²⁺ and rapidly releases it into the cytosol upon excitation to trigger contraction?', opts:['Sarcoplasmic reticulum (specialized sER)','Golgi apparatus','Peroxisomes','Mitochondrial outer membrane'], ans:0, rat:'The sarcoplasmic reticulum is specialized smooth ER dedicated to Ca²⁺ storage and release in muscle.' },
+      { id:'q13', topic:'Nucleus & ER/Golgi', q:'A pancreatic beta cell synthesizes and secretes large amounts of the protein hormone insulin. Which pair of organelles is most extensively developed in this cell?', opts:['Rough ER (rER) and Golgi apparatus','Smooth ER (sER) and Peroxisomes','Lysosomes and Cytoskeleton only','Myelin and Hemidesmosomes'], ans:0, rat:'Secreted proteins like insulin are translated/folded in the rER and modified/packaged for secretion in the Golgi apparatus.' },
+      { id:'q14', topic:'Proteins & Transport', q:'Which cell junction seals adjacent intestinal epithelial cells just beneath the apical surface to prevent luminal fluids from leaking between cells?', opts:['Tight junction','Gap junction','Hemidesmosome','Adherens junction'], ans:0, rat:'Tight junctions act like zippers that seal the paracellular space.' },
+      { id:'q15', topic:'Proteins & Transport', q:'Cardiac muscle cells must pass electrical impulses (ions) rapidly from cell to cell for synchronized contraction. Which junction mediates this direct flow?', opts:['Gap junction','Tight junction','Desmosome','Hemidesmosome'], ans:0, rat:'Gap junctions form direct hydrophilic tunnels for ions and small signaling molecules.' },
+      { id:'q16', topic:'Proteins & Transport', q:'A genetic mutation disrupts proteins that anchor the basal face of skin epithelial cells to the underlying basal lamina, causing severe blistering. Which structure is affected?', opts:['Hemidesmosome','Gap junction','Tight junction','Cis-Golgi network'], ans:0, rat:'Hemidesmosomes anchor epithelial cells to the extracellular basal lamina.' },
+      { id:'q17', topic:'Mitochondria', q:'Release of which protein from the mitochondrial intermembrane space into the cytosol triggers programmed cell death (apoptosis)?', opts:['Cytochrome c','Porin','Catalase','Cytochrome P450'], ans:0, rat:'Cytochrome c has a dual role: electron carrier in the ETC and apoptosis initiator when released into the cytosol.' },
+      { id:'q18', topic:'Mitochondria', q:'Molecule X has a molecular weight of 3,000 Da, while Protein Y is 20,000 Da. How do they interact with porins in the outer mitochondrial membrane?', opts:['Molecule X (< 5,000 Da) passes through porins; Protein Y (> 5,000 Da) is blocked.','Both pass freely through porins.','Protein Y passes through porins while Molecule X is blocked.','Neither can cross because porins only transport H⁺.'], ans:0, rat:'Outer mitochondrial membrane porins allow passive passage of molecules smaller than 5,000 Da.' },
+      { id:'q19', topic:'Mitochondria', q:'A mutation occurs in a mitochondrial DNA (mtDNA) gene encoding one of the 13 ETC subunits. How is this mutation inherited?', opts:['Exclusively from the mother to all of her offspring (maternal inheritance).','Exclusively from the father to sons.','Equally from both parents via Mendelian inheritance.','It cannot be inherited because mtDNA does not replicate.'], ans:0, rat:'Mitochondria (and mtDNA) are inherited maternally from the ovum.' },
+      { id:'q20', topic:'Lysosomes & Peroxisomes', q:'Why is abundant catalase essential inside peroxisomes?', opts:['To detoxify harmful hydrogen peroxide (H₂O₂) generated during VLCFA oxidation into water and oxygen.','To pump H⁺ ions into the peroxisome lumen.','To synthesize gangliosides for the brain.','To cleave glucose-6-phosphate into glucose.'], ans:0, rat:'Peroxisomal oxidation of VLCFAs produces H₂O₂, which catalase safely breaks down (2 H₂O₂ → 2 H₂O + O₂).' },
+      { id:'q21', topic:'Cell & Membrane Basics', q:'Which statement accurately distinguishes cytoplasm from cytosol?', opts:['Cytoplasm includes both cytosol and organelles (excluding the nucleus), whereas cytosol is the fluid component only.','Cytosol includes the nucleus and organelles, whereas cytoplasm is water only.','Cytoplasm and cytosol are exact synonyms.','Cytosol is outside the cell membrane, whereas cytoplasm is inside.'], ans:0, rat:'Cytoplasm = cytosol (intracellular fluid) + organelles (membranous & non-membranous), excluding the nucleus.' },
+      { id:'q22', topic:'Lipids & Fluidity', q:'If you enzymatically remove the carbohydrate (sugar) head group from a glycosphingolipid, which core molecule remains?', opts:['Ceramide (sphingosine + fatty acid)','Glycerol + 2 fatty acids','Cholesterol','Choline + phosphate'], ans:0, rat:'All sphingolipids share a ceramide core (sphingosine linked to a fatty acid).' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE
+       ========================================================================= */
+    const STORAGE_KEY = 'cell_membrane_mastery_v1';
+
+    const state = {
+      mode: 'typing',
+      xp: 0,
+      streak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Membrane Lab
+      memSub: 'fluid',
+      tailLen: 'long',
+      gateIdx: 0,
+      gateScore: 0,
+      gateAnswered: false,
+
+      // Organelle Lab
+      orgSub: 'sort',
+      sorterKey: 'mem',
+      sorterIdx: 0,
+      sorterScore: 0,
+      seqKey: 'rer',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        state.xp = data.xp || 0;
+        state.streak = data.streak || 0;
+        state.mastered = new Set(data.mastered || []);
+        state.missed = new Set(data.missed || []);
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          mastered: [...state.mastered],
+          missed: [...state.missed]
+        }));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function initTheme() {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (prefersDark) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').textContent = '☀️';
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('theme-icon').textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function updateStatsUI() {
+      const totalItems = TYPING_CARDS.length + MCQ_BANK.length;
+      const pct = Math.min(100, Math.round((state.mastered.size / totalItems) * 100));
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+
+      const btn = document.getElementById('btn-review-missed');
+      btn.classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, isCorrect, baseXp = 10) {
+      if (isCorrect) {
+        state.streak++;
+        state.xp += baseXp + Math.min(state.streak * 2, 20);
+        if (id) {
+          state.mastered.add(id);
+          state.missed.delete(id);
+        }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0;
+      state.streak = 0;
+      state.mastered.clear();
+      state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress();
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       MODE SWITCHING & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'membrane', 'organelle', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'membrane') resizeBilayerCanvas();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: TYPING DRILL
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim().replace(/['’\-–—_.,]/g, ' ').replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0;
+      let prefix = false;
+      targets.forEach(t => {
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (prefix) {
+        fill.style.width = Math.min(100, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = best >= 1 ? 'Exact match!' : 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 1/3 (Mask): ${mask}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 2/3 (Half): ${mask}`;
+      } else {
+        box.textContent = `Hint 3/3 (Clue): ${c.clue}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: MEMBRANE LAB (FLUIDITY SIMULATOR + GATEKEEPER)
+       ========================================================================= */
+    function switchMemSub(sub) {
+      state.memSub = sub;
+      document.getElementById('mem-sub-fluid').classList.toggle('hidden', sub !== 'fluid');
+      document.getElementById('mem-sub-gate').classList.toggle('hidden', sub !== 'gate');
+      document.getElementById('mem-tab-fluid').className = sub === 'fluid' ? 'btn btn-primary' : 'btn';
+      document.getElementById('mem-tab-gate').className = sub === 'gate' ? 'btn btn-primary' : 'btn';
+      if (sub === 'fluid') resizeBilayerCanvas();
+    }
+
+    // Fluidity Simulator Canvas
+    let bilayerCtx = null;
+    let bilayerW = 600, bilayerH = 310;
+    let animTime = 0;
+    let currentFluidity = 55;
+
+    function setTailLen(len) {
+      state.tailLen = len;
+      document.getElementById('btn-tail-short').className = len === 'short' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-tail-long').className = len === 'long' ? 'btn btn-primary' : 'btn';
+      document.getElementById('val-len').textContent = len === 'short' ? 'Short Tails' : 'Long Tails';
+      updateFluidity();
+    }
+
+    function resetFluidity() {
+      document.getElementById('ctrl-temp').value = 2;
+      document.getElementById('ctrl-kinks').value = 2;
+      document.getElementById('ctrl-chol').value = 2;
+      setTailLen('long');
+    }
+
+    function updateFluidity() {
+      const temp = parseInt(document.getElementById('ctrl-temp').value); // 1,2,3
+      const kinks = parseInt(document.getElementById('ctrl-kinks').value); // 0..4
+      const chol = parseInt(document.getElementById('ctrl-chol').value); // 1,2,3
+
+      const tempLabels = { 1: 'Low (Cold)', 2: 'Physiological (37°C)', 3: 'High (Heat)' };
+      const cholLabels = { 1: 'Low', 2: 'Moderate', 3: 'High' };
+      document.getElementById('val-temp').textContent = tempLabels[temp];
+      document.getElementById('val-kinks').textContent = `${kinks} kink${kinks === 1 ? '' : 's'}`;
+      document.getElementById('val-chol').textContent = cholLabels[chol];
+
+      // Calculate fluidity score (0-100)
+      let score = 35;
+      score += (temp - 1) * 20;           // +0, +20, +40
+      score += (state.tailLen === 'short' ? 15 : 0);
+      score += kinks * 7;                 // +0..+28
+      // Lecture rule: less cholesterol -> higher fluidity; cholesterol also buffers extremes
+      if (chol === 1) score += 10;
+      if (chol === 3) score -= 18;
+      if (temp === 1 && chol >= 2) score += 8; // prevents tight crystallization at cold temp
+
+      currentFluidity = Math.max(8, Math.min(98, score));
+      const stateLabel = currentFluidity < 35 ? 'Rigid / Gel-like' : (currentFluidity > 75 ? 'Highly Fluid' : 'Optimal Fluid');
+      document.getElementById('fluidity-pct').textContent = `${currentFluidity}% (${stateLabel})`;
+      document.getElementById('fluidity-marker').style.left = currentFluidity + '%';
+
+      document.getElementById('fluidity-explain').innerHTML =
+        `<strong>Fluidity Drivers:</strong> Higher temperature, shorter tails, more <em>cis</em> double-bond kinks, and less cholesterol all increase fluidity. ` +
+        `At physiological/high temp, bulky rigid <strong>cholesterol</strong> restricts excessive movement; at very low temp, it prevents tight fatty acid packing.`;
+    }
+
+    function resizeBilayerCanvas() {
+      const canvas = document.getElementById('bilayer-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      bilayerW = rect.width;
+      bilayerH = rect.height;
+      bilayerCtx = canvas.getContext('2d');
+      bilayerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function animateBilayer() {
+      requestAnimationFrame(animateBilayer);
+      if (state.mode !== 'membrane' || state.memSub !== 'fluid' || !bilayerCtx) return;
+
+      const ctx = bilayerCtx;
+      const isDark = document.documentElement.classList.contains('dark');
+      const kinks = parseInt(document.getElementById('ctrl-kinks').value);
+      const chol = parseInt(document.getElementById('ctrl-chol').value);
+      const speed = 0.02 + (currentFluidity / 100) * 0.1;
+      const amp = 1.2 + (currentFluidity / 100) * 5.5;
+      animTime += speed;
+
+      ctx.clearRect(0, 0, bilayerW, bilayerH);
+
+      // Background labels
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+      ctx.fillText('EXTRACELLULAR FLUID (Aqueous)', 12, 20);
+      ctx.fillText('CYTOSOL (Aqueous)', 12, bilayerH - 12);
+
+      const spacing = 26 + kinks * 3.5;
+      const count = Math.floor((bilayerW - 40) / spacing);
+      const startX = (bilayerW - (count - 1) * spacing) / 2;
+      const tailLenPx = state.tailLen === 'short' ? 42 : 62;
+      const midY = bilayerH / 2;
+      const topHeadY = midY - tailLenPx - 10;
+      const botHeadY = midY + tailLenPx + 10;
+
+      for (let i = 0; i < count; i++) {
+        const jiggleX = Math.sin(animTime + i * 0.9) * amp;
+        const jiggleY = Math.cos(animTime * 0.8 + i * 1.1) * (amp * 0.35);
+        const x = startX + i * spacing + jiggleX;
+
+        // Draw top & bottom phospholipids
+        drawPhospholipid(ctx, x, topHeadY + jiggleY, 1, tailLenPx, kinks, isDark);
+        drawPhospholipid(ctx, x, botHeadY - jiggleY, -1, tailLenPx, kinks, isDark);
+
+        // Draw cholesterol rings wedged between lipids
+        const showChol = (chol === 3 && i % 2 === 0) || (chol === 2 && i % 3 === 1) || (chol === 1 && i === Math.floor(count / 2));
+        if (showChol && i < count - 1) {
+          const cx = x + spacing * 0.5;
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(cx - 3.5, topHeadY + 12 + jiggleY, 7, 26);
+          ctx.fillRect(cx - 3.5, botHeadY - 38 - jiggleY, 7, 26);
+        }
+      }
+    }
+
+    function drawPhospholipid(ctx, x, headY, dir, len, kinks, isDark) {
+      // Tails
+      ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
+      ctx.lineWidth = 2;
+      [-4, 4].forEach((offset, idx) => {
+        ctx.beginPath();
+        ctx.moveTo(x + offset, headY + dir * 8);
+        if (idx === 1 && kinks > 0) {
+          const bend = kinks * 2.8;
+          ctx.lineTo(x + offset, headY + dir * (len * 0.45));
+          ctx.lineTo(x + offset + bend, headY + dir * len);
+        } else {
+          ctx.lineTo(x + offset, headY + dir * len);
+        }
+        ctx.stroke();
+      });
+
+      // Polar Head
+      ctx.beginPath();
+      ctx.arc(x, headY, 8.5, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? '#818cf8' : '#4f46e5';
+      ctx.fill();
+    }
+
+    // Selective Permeability Gatekeeper
+    function resetGatekeeper() {
+      state.gateIdx = 0;
+      state.gateScore = 0;
+      state.gateAnswered = false;
+      renderGatekeeper();
+    }
+
+    function renderGatekeeper() {
+      const m = GATEKEEPER_MOLECULES[state.gateIdx];
+      document.getElementById('gate-stats').textContent = `Score: ${state.gateScore} / ${GATEKEEPER_MOLECULES.length}`;
+      const fb = document.getElementById('gate-feedback');
+      fb.classList.add('hidden');
+
+      if (!m) {
+        document.getElementById('gate-progress').textContent = 'Complete!';
+        document.getElementById('gate-molecule').textContent = '🎉';
+        document.getElementById('gate-molecule').className = 'molecule-badge';
+        document.getElementById('gate-category').textContent = `You sorted ${state.gateScore} / ${GATEKEEPER_MOLECULES.length} molecules accurately!`;
+        return;
+      }
+
+      state.gateAnswered = false;
+      document.getElementById('gate-progress').textContent = `Molecule ${state.gateIdx + 1} of ${GATEKEEPER_MOLECULES.length}`;
+      const badge = document.getElementById('gate-molecule');
+      badge.textContent = m.sym;
+      badge.className = 'molecule-badge';
+      document.getElementById('gate-category').textContent = m.desc;
+    }
+
+    function answerGatekeeper(userSaysPass) {
+      if (state.gateAnswered || state.gateIdx >= GATEKEEPER_MOLECULES.length) return;
+      state.gateAnswered = true;
+      const m = GATEKEEPER_MOLECULES[state.gateIdx];
+      const ok = userSaysPass === m.pass;
+      if (ok) state.gateScore++;
+      recordResult(null, ok, 10);
+
+      const badge = document.getElementById('gate-molecule');
+      badge.classList.add(m.pass ? 'pass' : 'bounce');
+
+      const fb = document.getElementById('gate-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Incorrect'} — ${m.pass ? 'Crosses Bilayer Directly' : 'Blocked (Needs Protein)'}</strong>
+          <button class="btn btn-primary" onclick="state.gateIdx++; renderGatekeeper();">Next →</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${m.reason}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 3: ORGANELLE & PATHWAY LAB
+       ========================================================================= */
+    function switchOrgSub(sub) {
+      state.orgSub = sub;
+      document.getElementById('org-sub-sort').classList.toggle('hidden', sub !== 'sort');
+      document.getElementById('org-sub-seq').classList.toggle('hidden', sub !== 'seq');
+      document.getElementById('org-tab-sort').className = sub === 'sort' ? 'btn btn-primary' : 'btn';
+      document.getElementById('org-tab-seq').className = sub === 'seq' ? 'btn btn-primary' : 'btn';
+    }
+
+    function loadSorter(key) {
+      state.sorterKey = key;
+      state.sorterIdx = 0;
+      state.sorterScore = 0;
+      ['mem', 'junc', 'mito', 'clin'].forEach(k => {
+        document.getElementById('sdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderSorter();
+    }
+
+    function renderSorter() {
+      const deck = SORTER_DECKS[state.sorterKey];
+      document.getElementById('sorter-score').textContent = `Score: ${state.sorterScore} / ${deck.items.length}`;
+      const fb = document.getElementById('sorter-feedback');
+      fb.classList.add('hidden');
+
+      if (state.sorterIdx >= deck.items.length) {
+        document.getElementById('sorter-progress').textContent = 'Deck Complete!';
+        document.getElementById('sorter-prompt').textContent = `🎉 Finished! Final Score: ${state.sorterScore} / ${deck.items.length}`;
+        document.getElementById('sorter-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.sorterIdx];
+      document.getElementById('sorter-progress').textContent = `Item ${state.sorterIdx + 1} of ${deck.items.length}`;
+      document.getElementById('sorter-prompt').textContent = item.prompt;
+
+      const bEl = document.getElementById('sorter-buckets');
+      bEl.innerHTML = deck.buckets.map(b => `
+        <button class="bucket-btn" onclick="chooseSortBucket('${b.replace(/'/g, "\\'")}')">${b}</button>
+      `).join('');
+    }
+
+    function chooseSortBucket(choice) {
+      const deck = SORTER_DECKS[state.sorterKey];
+      const item = deck.items[state.sorterIdx];
+      const ok = choice === item.ans;
+      if (ok) state.sorterScore++;
+      recordResult(null, ok, 10);
+
+      const fb = document.getElementById('sorter-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct Answer: ' + item.ans}</strong>
+          <button class="btn btn-primary" onclick="state.sorterIdx++; renderSorter();">Next →</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.exp}</div>
+      `;
+    }
+
+    // Pathway Sequencer
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['rer', 'ins', 'lyso'].forEach(k => document.getElementById('seq-pill-' + k).classList.toggle('active', k === key));
+      document.getElementById('seq-feedback').classList.add('hidden');
+
+      if (key === 'lyso') {
+        document.getElementById('seq-instructions').textContent = 'Match each lysosomal degradation pathway to its target, intermediate vesicle, and final fused vesicle:';
+        const rows = [
+          { name: 'Phagocytosis', target: 'Bacterium', inter: 'Phagosome', final: 'Phagolysosome' },
+          { name: 'Pinocytosis', target: 'Extracellular fluid', inter: 'Endosome', final: 'Endolysosome' },
+          { name: 'Autophagocytosis', target: 'Worn-out mitochondrion', inter: 'Autophagosome', final: 'Autophagolysosome' }
+        ];
+        const targets = ['Bacterium', 'Extracellular fluid', 'Worn-out mitochondrion'];
+        const inters = ['Phagosome', 'Endosome', 'Autophagosome'];
+        const finals = ['Phagolysosome', 'Endolysosome', 'Autophagolysosome'];
+
+        document.getElementById('seq-container').innerHTML = rows.map((r, i) => `
+          <div style="padding:14px; border-radius:12px; background:var(--bg); border:1px solid var(--border-strong); margin-bottom:10px; display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; align-items:center;">
+            <strong style="color:var(--primary);">${r.name}</strong>
+            <select id="lyso-t-${i}" class="btn" style="justify-content:flex-start;">
+              <option value="">-- Target --</option>
+              ${targets.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>
+            <select id="lyso-i-${i}" class="btn" style="justify-content:flex-start;">
+              <option value="">-- Intermediate --</option>
+              ${inters.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>
+            <select id="lyso-f-${i}" class="btn" style="justify-content:flex-start;">
+              <option value="">-- Final Vesicle --</option>
+              ${finals.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>
+          </div>
+        `).join('');
+        return;
+      }
+
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-instructions').textContent = seq.title;
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequenceList();
+    }
+
+    function renderSequenceList() {
+      const container = document.getElementById('seq-container');
+      container.innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const orderPos = state.seqSelected.indexOf(i);
+        const isSel = orderPos !== -1;
+        return `
+          <button class="seq-item ${isSel ? 'selected' : ''}" onclick="toggleSeqItem(${i})">
+            <span class="seq-num">${isSel ? orderPos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeqItem(idx) {
+      const pos = state.seqSelected.indexOf(idx);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(idx);
+      renderSequenceList();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqKey === 'lyso') {
+        const ans = [
+          ['Bacterium', 'Phagosome', 'Phagolysosome'],
+          ['Extracellular fluid', 'Endosome', 'Endolysosome'],
+          ['Worn-out mitochondrion', 'Autophagosome', 'Autophagolysosome']
+        ];
+        let okCount = 0;
+        ans.forEach((row, i) => {
+          const t = document.getElementById(`lyso-t-${i}`).value;
+          const inter = document.getElementById(`lyso-i-${i}`).value;
+          const f = document.getElementById(`lyso-f-${i}`).value;
+          if (t === row[0] && inter === row[1] && f === row[2]) okCount++;
+        });
+        const allOk = okCount === 3;
+        fb.className = 'feedback-box ' + (allOk ? 'ok' : 'err');
+        fb.textContent = allOk ? '🎉 Perfect! All 3 lysosomal degradation pathways are matched accurately.' : `${okCount} / 3 pathways correct. Check your selections!`;
+        if (allOk) recordResult(null, true, 25);
+        return;
+      }
+
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const isCorrect = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (isCorrect ? 'ok' : 'err');
+      fb.textContent = isCorrect ? '🎉 Spot on! You sequenced the entire pathway in the exact biological order.' : '❌ Not quite in order. Click selected steps to unselect them or hit Reset to try again.';
+      recordResult(null, isCorrect, 25);
+    }
+
+    /* =========================================================================
+       MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       KEYBOARD SHORTCUTS & BOOTSTRAP
+       ========================================================================= */
+    window.onload = function () {
+      initTheme();
+      loadProgress();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+      updateFluidity();
+      resizeBilayerCanvas();
+      animateBilayer();
+      renderGatekeeper();
+      loadSorter('mem');
+      loadSequence('rer');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+
+      window.addEventListener('resize', resizeBilayerCanvas);
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'membrane' && state.memSub === 'gate') {
+          if (e.key === '1' && !state.gateAnswered) { e.preventDefault(); answerGatekeeper(true); }
+          else if (e.key === '2' && !state.gateAnswered) { e.preventDefault(); answerGatekeeper(false); }
+          else if (e.key === 'Enter' && state.gateAnswered) { e.preventDefault(); state.gateIdx++; renderGatekeeper(); }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) { e.preventDefault(); selectMCQ(parseInt(e.key) - 1); }
+          else if (e.key === 'Enter' && state.mcqAnswered) { e.preventDefault(); nextMCQ(); }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
