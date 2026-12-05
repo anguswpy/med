@@ -87,7 +87,7 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers, a
     renderFigureDock(container.querySelector('#inline-3d-dock'), sim, sceneManager, handlers, false);
   }
   container.querySelectorAll('[data-switch-3d]').forEach((btn) => {
-    btn.addEventListener('click', () => handlers.onSwitch3DLab(btn.dataset.switch3d));
+    btn.addEventListener('click', () => handlers.onSwitch3DLab(btn.getAttribute('data-switch-3d')));
   });
 }
 
