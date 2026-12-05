@@ -182,6 +182,42 @@ export function createCellExplorerSim() {
   tagInfo(lysoGroup, 'Lysosome', 'Acidic organelle (pH ~4.8) containing hydrolytic enzymes tagged with Mannose-6-Phosphate.', '#f43f5e');
   group.add(lysoGroup);
 
+  // 7. Smooth ER Branching Tubules + Centrosome (Centriole Pair) + Peroxisome
+  const serGroup = new THREE.Group();
+  const serMat = new THREE.MeshPhysicalMaterial({ color: 0x06b6d4, roughness: 0.3, clearcoat: 0.45 });
+  for (let i = 0; i < 4; i++) {
+    const tub = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.9, -0.2 + i * 0.2, 0.3),
+        new THREE.Vector3(1.35, -0.05 + i * 0.15, 0.65),
+        new THREE.Vector3(1.65, 0.15 + i * 0.1, 0.35),
+      ]), 20, 0.055, 8, false),
+      serMat
+    );
+    serGroup.add(tub);
+  }
+  tagInfo(serGroup, 'Smooth ER Tubules', 'Branching tubular network for lipid/steroid synthesis, Ca²⁺ storage, and detoxification.', '#06b6d4');
+  group.add(serGroup);
+
+  const centroGroup = new THREE.Group();
+  centroGroup.position.set(-0.9, 1.15, 0.25);
+  const cMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35 });
+  const barrel1 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.42, 9, 1, true), cMat);
+  const barrel2 = barrel1.clone();
+  barrel2.rotation.z = Math.PI / 2;
+  barrel2.position.set(0.22, -0.1, 0);
+  centroGroup.add(barrel1, barrel2);
+  tagInfo(centroGroup, 'Centrosome (Centriole Pair)', 'Orthogonal 9-triplet microtubule barrels organizing the mitotic spindle.', '#38bdf8');
+  group.add(centroGroup);
+
+  const perox = new THREE.Mesh(
+    new THREE.SphereGeometry(0.24, 16, 12),
+    new THREE.MeshPhysicalMaterial({ color: 0x84cc16, roughness: 0.25, transparent: true, opacity: 0.65 })
+  );
+  perox.position.set(0.8, 1.25, 0.6);
+  tagInfo(perox, 'Peroxisome', 'Oxidizes very-long-chain fatty acids and breaks down H₂O₂ via catalase.', '#84cc16');
+  group.add(perox);
+
   const defaultState = { scenario: 'cutaway', time: 0, running: true };
 
   function setGroupGhost(g, isGhost) {

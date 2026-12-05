@@ -42,7 +42,34 @@ export function createKinesinSim() {
   tagInfo(footR, 'Kinesin Motor Head', 'Hydrolyzes 1 ATP per 8 nm step walking hand-over-hand toward the (+) end.', '#2dd4bf');
   group.add(kinesin);
 
+  // Compare 3 Filaments Group (Microtubule 25nm, Intermediate 10nm, Actin 7nm)
+  const compareGroup = new THREE.Group();
+  const interFil = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.22, 7.2, 12),
+    new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, roughness: 0.35 })
+  );
+  interFil.rotation.z = Math.PI / 2;
+  interFil.position.y = 0.65;
+  tagInfo(interFil, 'Intermediate Filament (10 nm)', 'Rope-like keratin/lamin polymers providing mechanical tensile strength (no motor).', '#f59e0b');
+
+  const actinFil = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.12, 0.12, 7.2, 10),
+    new THREE.MeshPhysicalMaterial({ color: 0x34d399, roughness: 0.3 })
+  );
+  actinFil.rotation.z = Math.PI / 2;
+  actinFil.position.y = 1.65;
+  tagInfo(actinFil, 'Actin Microfilament (7 nm)', 'Double-helical F-actin supporting cell cortex, cytokinesis & myosin contraction.', '#34d399');
+  compareGroup.add(interFil, actinFil);
+  compareGroup.visible = false;
+  group.add(compareGroup);
+
   const defaultState = { scenario: 'normal', time: 0, running: true };
+
+  function applyState(state) {
+    const isCompare = state.scenario === 'compare';
+    compareGroup.visible = isCompare;
+    kinesin.visible = !isCompare;
+  }
 
   function update(dt, t, state) {
     if (state.scenario === 'colchicine') {
@@ -50,7 +77,7 @@ export function createKinesinSim() {
       return;
     }
     mtInst.visible = true;
-    if (state.scenario === 'no_atp') return;
+    if (state.scenario === 'no_atp' || state.scenario === 'compare') return;
 
     const walkX = -3.0 + ((t * 0.85) % 6.0);
     kinesin.position.x = walkX;
@@ -65,6 +92,7 @@ export function createKinesinSim() {
     defaultState,
     scenarios: [
       { id: 'normal', label: 'Normal Anterograde (+)' },
+      { id: 'compare', label: 'Compare 3 Filaments (25/10/7 nm)' },
       { id: 'no_atp', label: 'ATP Depleted (Locked)' },
       { id: 'colchicine', label: 'Colchicine (MT Disassembly)' },
     ],
@@ -81,12 +109,12 @@ export function createKinesinSim() {
       { time: 900, title: '3/3 Colchicine Effect', body: 'Colchicine prevents tubulin polymerization, halting vesicular transport.' },
     ],
     cameraPresets: [{ position: [0, 1.5, 7.2], target: [0, 0.2, 0] }],
-    getStageInfo: (s) => s.scenario === 'normal' ? null : { title: s.scenario === 'no_atp' ? 'Rigor State' : 'Microtubule Disassembled', body: s.scenario === 'no_atp' ? 'Without ATP, kinesin heads remain locked on tubulin.' : 'Colchicine blocks tubulin assembly.' },
+    getStageInfo: (s) => s.scenario === 'normal' || s.scenario === 'compare' ? null : { title: s.scenario === 'no_atp' ? 'Rigor State' : 'Microtubule Disassembled', body: s.scenario === 'no_atp' ? 'Without ATP, kinesin heads remain locked on tubulin.' : 'Colchicine blocks tubulin assembly.' },
     getTelemetry: (s) => [
       { val: '8 nm', lbl: 'Step Size' },
       { val: s.scenario === 'normal' ? '1 ATP/step' : '0', lbl: 'Energy' },
     ],
-    applyState: () => {},
+    applyState,
     update,
   };
 }
