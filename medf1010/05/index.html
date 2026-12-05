@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioenergetics & Metabolism — Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SYSTEM-AWARE LIGHT/DARK THEME
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.38);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    html.dark .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); filter: none; }
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.16rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-track {
+      width: 115px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Bioenergetics Lab */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .canvas-box {
+      width: 100%;
+      height: 320px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ctrl-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+    }
+    .ctrl-card label.title {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* ATP Calculator Table & Bars */
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 10px;
+    }
+    .calc-table th, .calc-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .calc-table th {
+      background: var(--surface-2);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+    .calc-table tr.total-row td {
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-top: 2px solid var(--primary-border);
+    }
+    .bar-wrap {
+      margin: 12px 0;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 22px;
+      background: var(--surface-2);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+    .bar-fg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Sequencer */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 3: Classifiers */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <div>
+            <h1>Bioenergetics & Metabolism</h1>
+            <p>45 Typing Drills • ETC & ATP Labs • 5 Classifiers • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak" id="streak-pill" title="Best Streak: 0">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset Progress</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Bioenergetics Lab</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Rapid Classifiers</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (45 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 45</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="typing-badge" class="badge">Topic</span>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div>
+            <span>Match signal:</span>
+            <span class="signal-track"><span id="signal-fill" class="signal-fill" style="display:block;"></span></span>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Submit / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (Pattern → 1st Letters → Half)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: INTERACTIVE BIOENERGETICS LAB (3 MODULES)
+         ========================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="sub-tabs">
+        <button id="lab-tab-etc" class="btn btn-primary" onclick="switchLabSub('etc')">⚡ Lab A: ETC & Chemiosmosis</button>
+        <button id="lab-tab-atp" class="btn" onclick="switchLabSub('atp')">🧮 Lab B: ATP & Cycle Calculator</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 Lab C: 4 Pathway Sequencers</button>
+      </div>
+
+      <!-- LAB A: ANIMATED ETC & CHEMIOSMOSIS SIMULATOR -->
+      <div id="lab-sub-etc" class="card">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Electron Transport Chain & Chemiosmosis Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Select an electron donor (NADH vs FADH₂) or trigger Cyanide (CN⁻) poisoning at Complex IV to inspect proton pumping and ATP Synthase.</p>
+          </div>
+          <span id="etc-status-badge" class="badge ok">Normal Aerobic Flow</span>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="etc-canvas"></canvas>
+        </div>
+
+        <div class="lab-controls">
+          <div class="ctrl-card">
+            <label class="title">1. Electron Donor</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btn-don-both" class="btn btn-primary" style="flex:1; font-size:0.75rem;" onclick="setEtcDonor('both')">Both (Normal)</button>
+              <button id="btn-don-nadh" class="btn" style="flex:1; font-size:0.75rem;" onclick="setEtcDonor('nadh')">NADH (C-I)</button>
+              <button id="btn-don-fadh" class="btn" style="flex:1; font-size:0.75rem;" onclick="setEtcDonor('fadh')">FADH₂ (C-II)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">2. Toxin / Inhibitor</label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; color:var(--danger);">
+              <input id="chk-cyanide" type="checkbox" onchange="updateEtcUI()" />
+              <span>☠️ Cyanide (CN⁻) — Inhibits Complex IV</span>
+            </label>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">3. Proton-Motive Force (PMF)</label>
+            <div id="etc-pmf" style="font-weight:700; font-size:0.84rem; color:var(--primary);">ΔpH (Acidic Out) + Δψ (+ Out)</div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">4. Yield & O₂ Reduction</label>
+            <div id="etc-yield" style="font-weight:700; font-size:0.84rem; color:var(--success);">NADH → 3 ATP | FADH₂ → 2 ATP</div>
+          </div>
+        </div>
+
+        <div id="etc-readout" class="feedback-box ok" style="margin-top:12px; font-size:0.86rem;"></div>
+      </div>
+
+      <!-- LAB B: BIOENERGETICS & ATP YIELD CALCULATOR -->
+      <div id="lab-sub-atp" class="card hidden">
+        <div class="toolbar" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Interactive Bioenergetics & ATP Yield Calculator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Compare aerobic vs. anaerobic glucose respiration, lipid β-oxidation (Palmitic acid), and Cori/Urea cycle energy costs.</p>
+          </div>
+        </div>
+
+        <div class="pill-group" style="margin-bottom:14px;">
+          <button class="pill active" id="calc-tab-aer" onclick="renderCalc('aer')">Aerobic Glucose (38 ATP)</button>
+          <button class="pill" id="calc-tab-ana" onclick="renderCalc('ana')">Anaerobic Glucose (2 ATP)</button>
+          <button class="pill" id="calc-tab-lip" onclick="renderCalc('lip')">Palmitic Acid (129) vs. Glucose (38)</button>
+          <button class="pill" id="calc-tab-cyc" onclick="renderCalc('cyc')">Cori & Urea Cycle Costs</button>
+        </div>
+
+        <div id="calc-content"></div>
+      </div>
+
+      <!-- LAB C: 4 INTERACTIVE PATHWAY SEQUENCERS -->
+      <div id="lab-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-glyc" onclick="loadSequence('glyc')">1. Glycolysis & PDH (6)</button>
+            <button class="pill" id="seq-pill-etc" onclick="loadSequence('etc')">2. ETC & Chemiosmosis (6)</button>
+            <button class="pill" id="seq-pill-acid" onclick="loadSequence('acid')">3. Lactic Acidosis → Arrest (6)</button>
+            <button class="pill" id="seq-pill-cori" onclick="loadSequence('cori')">4. Cori & Glc-Ala Cycles (5)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+         ========================================================== -->
+    <section id="mode-class" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="cdeck-cat" onclick="loadClassifier('cat')">1. Catabolism vs. Anabolism (10)</button>
+            <button class="pill" id="cdeck-etc" onclick="loadClassifier('etc')">2. ETC Complex Matcher (10)</button>
+            <button class="pill" id="cdeck-horm" onclick="loadClassifier('horm')">3. Insulin vs. Glucagon (10)</button>
+            <button class="pill" id="cdeck-comp" onclick="loadClassifier('comp')">4. Compartmentalization (10)</button>
+            <button class="pill" id="cdeck-path" onclick="loadClassifier('path')">5. Pathway & Cycle ID (10)</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0/0 (0%)</span>
+            <button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="loadClassifier(state.classKey)">↺ Replay</button>
+          </div>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          </div>
+          <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
+          <div id="class-buckets" class="bucket-grid"></div>
+          <div id="class-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0 (0%)</span>
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This clears your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 45 TYPING CARDS, 4 SEQUENCERS, 5 CLASSIFIERS, 22 CLINICAL MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Metabolism & Glycogen',
+      'Glycolysis & Pyruvate',
+      'Krebs & ETC',
+      'Glucose Homeostasis',
+      'Lipids & Urea Cycle'
+    ];
+
+    const TYPING_CARDS = [
+      // 1. Metabolism & Glycogen (7 cards)
+      { id:'c1', topic:'Metabolism & Glycogen', prompt:'[___] is the breakdown of complex molecules into simpler ones with the release of energy (e.g., glycogenolysis).', answer:'catabolism', aliases:['catabolic'], exp:'Metabolism splits into Catabolism (breaks down, releases energy) and Anabolism (builds up, stores energy).' },
+      { id:'c2', topic:'Metabolism & Glycogen', prompt:'[___] is the synthesis of complex molecules from simpler precursors with the storage of energy (e.g., cholesterol synthesis).', answer:'anabolism', aliases:['anabolic'], exp:'Anabolic pathways require energy input to construct complex biomolecules.' },
+      { id:'c3', topic:'Metabolism & Glycogen', prompt:'During glycogenolysis, [___] cleaves stored glycogen chains into glucose 1-phosphate.', answer:'glycogen phosphorylase', aliases:['phosphorylase'], exp:'Glycogen phosphorylase initiates glycogen breakdown to G1P.' },
+      { id:'c4', topic:'Metabolism & Glycogen', prompt:'[___] rearranges glucose 1-phosphate into glucose 6-phosphate during glycogenolysis.', answer:'phosphoglucomutase', aliases:[], exp:'G1P → G6P via phosphoglucomutase.' },
+      { id:'c5', topic:'Metabolism & Glycogen', prompt:'Only the liver expresses [___], which converts glucose 6-phosphate into free glucose for release into the bloodstream.', answer:'glucose 6-phosphatase', aliases:['glucose-6-phosphatase','g6pase'], exp:'Muscle lacks glucose 6-phosphatase, so muscle glycogen is used locally for glycolysis.' },
+      { id:'c6', topic:'Metabolism & Glycogen', prompt:'Instead of entering glycolysis, glucose 6-phosphate can enter the [___] pathway to produce ribose and NADPH.', answer:'pentose phosphate', aliases:['pentose phosphate pathway','ppp'], exp:'The PPP supplies ribose for nucleotides and NADPH for reductive biosynthesis.' },
+      { id:'c7', topic:'Metabolism & Glycogen', prompt:'The rate-limiting enzyme of cholesterol synthesis (converting HMG-CoA to mevalonate), targeted by statin drugs, is [___].', answer:'HMG-CoA reductase', aliases:['hmg coa reductase','hmgcoa reductase'], exp:'Statins inhibit HMG-CoA reductase to lower plasma cholesterol in hypercholesterolemia.' },
+
+      // 2. Glycolysis & Pyruvate (10 cards)
+      { id:'c8', topic:'Glycolysis & Pyruvate', prompt:'Glycolysis takes place entirely in the [___] rather than in mitochondria.', answer:'cytosol', aliases:['cytoplasm'], exp:'Glycolysis is cytosolic; Krebs cycle and oxidative phosphorylation occur in mitochondria.' },
+      { id:'c9', topic:'Glycolysis & Pyruvate', prompt:'Glycolysis converts one 6-carbon glucose molecule into two 3-carbon [___] molecules.', answer:'pyruvate', aliases:['pyruvic acid'], exp:'Each 6C glucose is split into two 3C pyruvates.' },
+      { id:'c10', topic:'Glycolysis & Pyruvate', prompt:'In the energy investment phase of glycolysis, the 1st ATP is invested by [___] to convert glucose into glucose-6-phosphate.', answer:'hexokinase', aliases:[], exp:'Hexokinase traps glucose inside the cell as G6P.' },
+      { id:'c11', topic:'Glycolysis & Pyruvate', prompt:'The 2nd ATP investment in glycolysis converts fructose-6-phosphate into fructose-1,6-bisphosphate via [___].', answer:'phosphofructokinase', aliases:['pfk','pfk-1','pfk 1','phosphofructokinase-1'], exp:'The energy investment phase consumes a net total of 2 ATP per glucose.' },
+      { id:'c12', topic:'Glycolysis & Pyruvate', prompt:'Aldolase cleaves 6-carbon fructose-1,6-bisphosphate into two 3-carbon molecules: glyceraldehyde-3-phosphate (G3P) and [___] (DHAP).', answer:'dihydroxyacetone phosphate', aliases:['dhap'], exp:'DHAP is isomerized into a second G3P by triose phosphate isomerase.' },
+      { id:'c13', topic:'Glycolysis & Pyruvate', prompt:'In the energy payoff phase, two G3P molecules are oxidized to 1,3-bisphosphoglycerate, generating two [___] coenzymes.', answer:'NADH', aliases:['2 nadh'], exp:'Catalyzed by glyceraldehyde-3-phosphate dehydrogenase.' },
+      { id:'c14', topic:'Glycolysis & Pyruvate', prompt:'Direct transfer of a phosphate group from a substrate to ADP to form ATP (via phosphoglycerate kinase & pyruvate kinase) is called [___] phosphorylation.', answer:'substrate-level', aliases:['substrate level'], exp:'Payoff yields 4 ATP; minus 2 invested = net 2 ATP + 2 NADH.' },
+      { id:'c15', topic:'Glycolysis & Pyruvate', prompt:'Under anaerobic conditions in mammalian muscle, pyruvate is converted into [___] to regenerate NAD+.', answer:'lactate', aliases:['lactic acid'], exp:'Lactate accumulation (lactic acidosis) contributes to muscle fatigue.' },
+      { id:'c16', topic:'Glycolysis & Pyruvate', prompt:'Under anaerobic fermentation, yeast converts pyruvate into CO2 and [___].', answer:'ethanol', aliases:[], exp:'Yeast fermentation produces 2 ethanol + 2 CO2 per glucose.' },
+      { id:'c17', topic:'Glycolysis & Pyruvate', prompt:'In mitochondria, the [___] complex (E1 + E2 + E3) converts 3-carbon pyruvate into 2-carbon acetyl-CoA + 1 NADH + CO2 (ΔG\'° = -33.4 kJ/mol).', answer:'pyruvate dehydrogenase', aliases:['pdh','pyruvate dehydrogenase complex'], exp:'PDH links cytosolic glycolysis to the mitochondrial Krebs cycle.' },
+
+      // 3. Krebs & ETC (11 cards)
+      { id:'c18', topic:'Krebs & ETC', prompt:'The Citric Acid (Krebs) cycle begins with the condensation of 2-carbon acetyl-CoA and 4-carbon [___] to form 6-carbon citrate.', answer:'oxaloacetate', aliases:['oaa'], exp:'Oxaloacetate (4C) + Acetyl-CoA (2C) → Citrate (6C).' },
+      { id:'c19', topic:'Krebs & ETC', prompt:'One turn of the Krebs cycle (1 acetyl-CoA) produces 3 NADH, 1 GTP/ATP, and [___].', answer:'1 FADH2', aliases:['fadh2','one fadh2'], exp:'Per glucose (2 turns), the TCA cycle yields 6 NADH, 2 FADH2, and 2 GTP/ATP.' },
+      { id:'c20', topic:'Krebs & ETC', prompt:'The Electron Transport Chain (ETC) is embedded in the [___] mitochondrial membrane (membranes of cristae).', answer:'inner', aliases:['inner mitochondrial'], exp:'Cristae provide huge surface area for oxidative phosphorylation.' },
+      { id:'c21', topic:'Krebs & ETC', prompt:'ETC Complex I oxidizes [___], reduces Coenzyme Q (CoQ), and pumps H+ from the matrix into the intermembrane space.', answer:'NADH', aliases:[], exp:'NADH enters at Complex I, pumping protons across Complexes I, III, and IV (3 ATP).' },
+      { id:'c22', topic:'Krebs & ETC', prompt:'ETC [___] oxidizes FADH2 to reduce Coenzyme Q, and is the ONLY ETC complex that does NOT pump H+ ions.', answer:'Complex II', aliases:['complex 2','ii'], exp:'Because Complex II skips proton pumping, FADH2 yields 2 ATP instead of 3.' },
+      { id:'c23', topic:'Krebs & ETC', prompt:'ETC Complex III oxidizes Coenzyme Q, pumps H+, and reduces [___] (Fe3+ → Fe2+).', answer:'cytochrome c', aliases:['cyt c','cytochrome-c'], exp:'Cytochrome c shuttles electrons from Complex III to Complex IV.' },
+      { id:'c24', topic:'Krebs & ETC', prompt:'ETC Complex IV oxidizes cytochrome c, pumps H+, and reduces molecular [___] into water (H2O).', answer:'oxygen', aliases:['o2','molecular oxygen'], exp:'2e- + 2H+ + 1/2 O2 → H2O at Complex IV.' },
+      { id:'c25', topic:'Krebs & ETC', prompt:'The movement of H+ ions down their electrochemical gradient through ATP Synthase to generate ATP is called [___].', answer:'chemiosmosis', aliases:[], exp:'Complexes I, III, and IV build the proton gradient that powers ATP Synthase.' },
+      { id:'c26', topic:'Krebs & ETC', prompt:'The [___] force equals chemical potential ΔpH (outside more acidic) plus electrical potential Δψ (outside more positive).', answer:'proton-motive', aliases:['proton motive','pmf'], exp:'PMF = ΔpH + Δψ drives the F0/F1 ATP Synthase turbine.' },
+      { id:'c27', topic:'Krebs & ETC', prompt:'The lethal poison [___] binds and inhibits ETC Complex IV, blocking electron transfer to O2 and halting ATP synthesis.', answer:'cyanide', aliases:['cn-','cn'], exp:'Cyanide shuts down the entire ETC and collapses the proton gradient.' },
+      { id:'c28', topic:'Krebs & ETC', prompt:'Under optimal aerobic conditions, complete oxidation of 1 glucose molecule yields a theoretical maximum of [___] ATP.', answer:'38', aliases:['38 atp','thirty-eight','thirty eight'], exp:'Glycolysis (8) + Link Reaction (6) + TCA Cycle (24) = 38 ATP.' },
+
+      // 4. Glucose Homeostasis (9 cards)
+      { id:'c29', topic:'Glucose Homeostasis', prompt:'[___] is the synthesis of glycogen from glucose for storage in the liver and skeletal muscle.', answer:'glycogenesis', aliases:[], exp:'Promoted by insulin during high blood glucose.' },
+      { id:'c30', topic:'Glucose Homeostasis', prompt:'[___] is the synthesis of new glucose from non-carbohydrate precursors (lactate, glycerol, and most amino acids) in the liver and kidneys.', answer:'gluconeogenesis', aliases:[], exp:'Maintains blood glucose during fasting or starvation.' },
+      { id:'c31', topic:'Glucose Homeostasis', prompt:'Two strictly ketogenic amino acids that CANNOT serve as precursors for gluconeogenesis are leucine and [___].', answer:'lysine', aliases:[], exp:'Leucine and lysine cannot be converted into net glucose.' },
+      { id:'c32', topic:'Glucose Homeostasis', prompt:'In the [___] cycle, lactate from anaerobic muscle glycolysis travels via blood to the liver for gluconeogenesis, returning glucose to muscle.', answer:'Cori', aliases:['cori cycle'], exp:'Prevents muscle lactic acidosis by shifting lactate processing to the liver.' },
+      { id:'c33', topic:'Glucose Homeostasis', prompt:'Each round of the Cori cycle has a net energy cost of [___] ATP (+2 ATP from glycolysis minus 6 ATP for gluconeogenesis).', answer:'4', aliases:['4 atp','-4','-4 atp','four'], exp:'2 ATP gained in muscle − 6 ATP spent in liver = net cost of 4 ATP.' },
+      { id:'c34', topic:'Glucose Homeostasis', prompt:'In severe lactic acidosis, excess H+ enters cells and K+ shifts out to preserve electroneutrality, causing [___] which risks cardiac arrest.', answer:'hyperkalemia', aliases:['hyperkalaemia'], exp:'High extracellular K+ disturbs normal cardiac muscle action potentials.' },
+      { id:'c35', topic:'Glucose Homeostasis', prompt:'The [___] state occurs 2–4 hours after a meal, causing a transient rise in plasma glucose, amino acids, and triacylglycerides.', answer:'absorptive', aliases:['absorptive state'], exp:'Steady state is maintained by insulin and glucagon from pancreatic islets.' },
+      { id:'c36', topic:'Glucose Homeostasis', prompt:'Pancreatic [___] cells secrete insulin when blood glucose is high, promoting glycogenesis and protein/lipid synthesis.', answer:'beta', aliases:['beta-cells','beta cells','β','β-cells'], exp:'Insulin also suppresses glycogenolysis and gluconeogenesis.' },
+      { id:'c37', topic:'Glucose Homeostasis', prompt:'Pancreatic alpha-cells secrete [___] when blood glucose is low, stimulating glycogenolysis, gluconeogenesis, and lipolysis.', answer:'glucagon', aliases:[], exp:'Glucagon suppresses glycogenesis and mobilizes free fatty acids.' },
+
+      // 5. Lipids & Urea Cycle (8 cards)
+      { id:'c38', topic:'Lipids & Urea Cycle', prompt:'A triglyceride consists of a [___] backbone esterified to three fatty acid chains, digested by lipases and bile salts.', answer:'glycerol', aliases:[], exp:'Lipids serve for energy storage, signaling, and cell membranes.' },
+      { id:'c39', topic:'Lipids & Urea Cycle', prompt:'After triglyceride breakdown, glycerol is converted into [___] (G3P), which enters glycolysis to form pyruvate.', answer:'glyceraldehyde-3-phosphate', aliases:['g3p','glyceraldehyde 3-phosphate','glyceraldehyde 3 phosphate'], exp:'Glycerol feeds into glycolysis; fatty acids undergo β-oxidation.' },
+      { id:'c40', topic:'Lipids & Urea Cycle', prompt:'Fatty acids are broken down into acetyl-CoA via [___]; for example, 1 mole of C16 palmitic acid yields 129 moles of ATP.', answer:'beta-oxidation', aliases:['beta oxidation','β-oxidation','β oxidation'], exp:'Fatty acids yield more than 3× the ATP of glucose per mole.' },
+      { id:'c41', topic:'Lipids & Urea Cycle', prompt:'Of the 20 standard amino acids, [___] are essential (must come from the diet) and 11 are non-essential.', answer:'9', aliases:['nine'], exp:'Essential amino acid carbon skeletons cannot be synthesized by human metabolism.' },
+      { id:'c42', topic:'Lipids & Urea Cycle', prompt:'In the mitochondrial matrix of the Urea Cycle, [___] (CPS I) condenses HCO3- and NH4+ into carbamoyl phosphate, consuming 2 ATP.', answer:'carbamoyl phosphate synthetase I', aliases:['cps i','cps 1','cps1'], exp:'Mitochondrial steps: CPS I → carbamoyl phosphate; OTC → citrulline.' },
+      { id:'c43', topic:'Lipids & Urea Cycle', prompt:'In the cytosol of the Urea Cycle, [___] cleaves arginine into urea (for excretion) and ornithine (recycled).', answer:'arginase', aliases:[], exp:'Cytosolic steps: argininosuccinate synthesis (2 ATP eq.) → arginine → urea + ornithine.' },
+      { id:'c44', topic:'Lipids & Urea Cycle', prompt:'Synthesizing one molecule of urea in the Urea Cycle consumes a total of [___] ATP equivalents (2 in mitochondria + 2 in cytosol).', answer:'4', aliases:['4 atp','four'], exp:'2 ATP for carbamoyl phosphate + 1 ATP→AMP+PPi (2 high-energy bonds) for argininosuccinate.' },
+      { id:'c45', topic:'Lipids & Urea Cycle', prompt:'During starvation, muscle protein breaks down into [___], which shuttles carbon and nitrogen to the liver for gluconeogenesis and urea synthesis.', answer:'alanine', aliases:['ala'], exp:'The Glucose-Alanine cycle returns newly made glucose from liver back to muscle.' }
+    ];
+
+    // MODE 2C: 4 INTERACTIVE PATHWAY SEQUENCERS
+    const SEQUENCES = {
+      glyc: {
+        desc: 'Click the 6 steps of Glycolysis & Pyruvate Transition in exact chronological order:',
+        steps: [
+          'Hexokinase invests 1st ATP to convert Glucose into Glucose-6-phosphate (G6P)',
+          'PFK-1 invests 2nd ATP to convert Fructose-6-phosphate into Fructose-1,6-bisphosphate',
+          'Aldolase cleaves 6-carbon F1,6-BP into two 3-carbon sugars: G3P and DHAP',
+          'G3P dehydrogenase oxidizes 2 G3P into 2 1,3-BPG, generating 2 NADH',
+          'Substrate-level phosphorylation (PGK & Pyruvate kinase) yields 4 ATP and 2 Pyruvate',
+          'Mitochondrial Pyruvate Dehydrogenase (PDH) converts Pyruvate into Acetyl-CoA + NADH'
+        ]
+      },
+      etc: {
+        desc: 'Click the 6 steps of the Electron Transport Chain & Chemiosmosis in exact order:',
+        steps: [
+          'NADH (Complex I) and FADH2 (Complex II) donate high-energy electrons, regenerating NAD+ and FAD',
+          'Electrons reduce mobile carrier Coenzyme Q (CoQ) in the inner mitochondrial membrane',
+          'Complex III oxidizes CoQ and transfers electrons to reduce Cytochrome c (Fe3+ → Fe2+)',
+          'Complex IV oxidizes Cytochrome c and reduces molecular O2 to H2O (inhibited by Cyanide)',
+          'Complexes I, III, and IV pump H+ into the intermembrane space, building PMF (ΔpH + Δψ)',
+          'Protons flow down their gradient through ATP Synthase (chemiosmosis) to synthesize ATP'
+        ]
+      },
+      acid: {
+        desc: 'Click the 6 steps linking Severe Lactic Acidosis to Cardiac Arrest in exact order:',
+        steps: [
+          'Anaerobic glycolysis causes excessive lactic acid accumulation in the bloodstream',
+          'Excess extracellular H+ ions are shifted into cells via proton pumps to buffer acidosis',
+          'The intracellular environment becomes excessively positively charged',
+          'Potassium ions (K+) shift out of cells into the blood to restore electroneutrality',
+          'Elevated blood potassium develops into severe hyperkalemia',
+          'Prolonged hyperkalemia disturbs cardiac muscle action potentials, risking cardiac arrest'
+        ]
+      },
+      cori: {
+        desc: 'Click the 5 steps of the Cori & Glucose-Alanine Cycles in exact chronological order:',
+        steps: [
+          'Exercising or starving skeletal muscle generates Lactate (anaerobic) or Alanine (protein breakdown)',
+          'Lactate or Alanine travels through the bloodstream from muscle to the liver',
+          'Liver converts Lactate or transaminates Alanine into Pyruvate (Alanine -NH2 enters Urea Cycle)',
+          'Hepatic gluconeogenesis converts Pyruvate into Glucose (consuming 6 ATP)',
+          'Newly synthesized Glucose returns via blood to skeletal muscle as an energy source'
+        ]
+      }
+    };
+
+    // MODE 3: 5 RAPID-FIRE CLASSIFIERS
+    const CLASSIFIERS = {
+      cat: {
+        buckets: ['Catabolism (Energy Release)', 'Anabolism (Energy Storage)'],
+        items: [
+          { p:'Glycogenolysis (breaking down glycogen into glucose)', a:'Catabolism (Energy Release)', e:'Breaks complex polymer into simple sugar.' },
+          { p:'Glycolysis (splitting glucose into pyruvate)', a:'Catabolism (Energy Release)', e:'Harvests ATP and NADH from glucose.' },
+          { p:'Fatty acid β-oxidation (palmitic acid → acetyl-CoA)', a:'Catabolism (Energy Release)', e:'Generates 129 ATP per mole of palmitate.' },
+          { p:'Cholesterol synthesis (acetyl-CoA → cholesterol via HMG-CoA reductase)', a:'Anabolism (Energy Storage)', e:'Builds complex 4-ring sterol.' },
+          { p:'Glycogenesis (linking glucose into glycogen)', a:'Anabolism (Energy Storage)', e:'Stores glucose in liver and muscle.' },
+          { p:'Gluconeogenesis (synthesizing glucose from lactate/glycerol)', a:'Anabolism (Energy Storage)', e:'Consumes 6 ATP to build glucose.' },
+          { p:'Protein synthesis from 20 amino acids', a:'Anabolism (Energy Storage)', e:'Constructs complex polypeptides.' },
+          { p:'Lipolysis (hydrolysis of triglycerides into free fatty acids)', a:'Catabolism (Energy Release)', e:'Mobilizes stored fat for energy.' },
+          { p:'Lipid / triglyceride synthesis promoted by insulin', a:'Anabolism (Energy Storage)', e:'Stores excess energy as fat.' },
+          { p:'Citric Acid (Krebs) cycle oxidizing acetyl-CoA to CO2', a:'Catabolism (Energy Release)', e:'Harvests NADH, FADH2, and GTP.' }
+        ]
+      },
+      etc: {
+        buckets: ['Complex I', 'Complex II', 'Complex III', 'Complex IV'],
+        items: [
+          { p:'Oxidizes NADH to regenerate NAD+ and reduces CoQ', a:'Complex I', e:'Entry point for NADH electrons.' },
+          { p:'Oxidizes FADH2 to regenerate FAD and reduces CoQ', a:'Complex II', e:'Entry point for FADH2 electrons.' },
+          { p:'The ONLY ETC complex that does NOT pump H+ ions', a:'Complex II', e:'Explains why FADH2 yields 2 ATP instead of 3.' },
+          { p:'Oxidizes Coenzyme Q and reduces Cytochrome c (Fe3+ → Fe2+)', a:'Complex III', e:'Pumps H+ into intermembrane space.' },
+          { p:'Oxidizes Cytochrome c and reduces molecular O2 to H2O', a:'Complex IV', e:'Terminal oxidase of the ETC.' },
+          { p:'Direct molecular target inhibited by Cyanide (CN-) poisoning', a:'Complex IV', e:'Blocks e- transfer to O2 and stops ATP synthesis.' },
+          { p:'First H+-pumping complex in the NADH electron pathway', a:'Complex I', e:'Pumps protons from matrix to intermembrane space.' },
+          { p:'Bypassed when electrons enter from FADH2', a:'Complex I', e:'FADH2 enters at Complex II, bypassing Complex I.' },
+          { p:'Transfers electrons from mobile CoQ to mobile Cytochrome c', a:'Complex III', e:'Bridges CoQ and Cyt c.' },
+          { p:'Catalyzes 2e- + 2H+ + 1/2 O2 → H2O', a:'Complex IV', e:'Final electron reduction to water.' }
+        ]
+      },
+      horm: {
+        buckets: ['Insulin (β-cells)', 'Glucagon (α-cells)'],
+        items: [
+          { p:'Secreted when blood glucose is HIGHER than normal (hyperglycemia)', a:'Insulin (β-cells)', e:'Released by pancreatic β-cells.' },
+          { p:'Secreted when blood glucose is LOWER than normal (hypoglycemia)', a:'Glucagon (α-cells)', e:'Released by pancreatic α-cells.' },
+          { p:'Promotes glycogenesis (glycogen storage)', a:'Insulin (β-cells)', e:'"Spends" and stores excess glucose.' },
+          { p:'Suppresses glycogenolysis and gluconeogenesis', a:'Insulin (β-cells)', e:'Stops endogenous glucose release.' },
+          { p:'Promotes glycogenolysis and gluconeogenesis', a:'Glucagon (α-cells)', e:'Promotes glucose availability in blood.' },
+          { p:'Suppresses glycogenesis', a:'Glucagon (α-cells)', e:'Prevents glucose lock-up during fasting.' },
+          { p:'Promotes protein synthesis and lipid synthesis', a:'Insulin (β-cells)', e:'Anabolic hormone ("sweet drinks make you get fat").' },
+          { p:'Stimulates lipolysis (triglycerides → free fatty acids)', a:'Glucagon (α-cells)', e:'Mobilizes fat reserves.' },
+          { p:'Dominates during the absorptive state (2–4 hours post-meal)', a:'Insulin (β-cells)', e:'Handles post-meal nutrient surge.' },
+          { p:'Dominates during fasting / between meals to raise blood sugar', a:'Glucagon (α-cells)', e:'Maintains euglycemia during fasting.' }
+        ]
+      },
+      comp: {
+        buckets: ['Cytosol', 'Mitochondrial Matrix', 'Inner Mito Membrane', 'Liver-Specific'],
+        items: [
+          { p:'Glycolysis (glucose → 2 pyruvate)', a:'Cytosol', e:'Occurs exclusively in the cytosol.' },
+          { p:'Pyruvate Dehydrogenase (PDH) & Citric Acid (Krebs) Cycle', a:'Mitochondrial Matrix', e:'Pyruvate enters matrix for PDH and TCA.' },
+          { p:'Electron Transport Chain (Complexes I–IV) & ATP Synthase', a:'Inner Mito Membrane', e:'Embedded in cristae membranes.' },
+          { p:'Glucose-6-phosphatase releasing free glucose into blood', a:'Liver-Specific', e:'Muscle lacks this enzyme.' },
+          { p:'Urea Cycle: CPS I (carbamoyl phosphate) & OTC (citrulline)', a:'Mitochondrial Matrix', e:'First two steps of the Urea Cycle.' },
+          { p:'Urea Cycle: Argininosuccinate, Arginine & Arginase (urea release)', a:'Cytosol', e:'Final three steps of the Urea Cycle.' },
+          { p:'Anaerobic lactate formation from pyruvate', a:'Cytosol', e:'Occurs in cytosol when O2 is absent.' },
+          { p:'Cori cycle gluconeogenesis converting muscle lactate to glucose', a:'Liver-Specific', e:'Liver bears the 6-ATP burden of lactate recycling.' },
+          { p:'Chemiosmosis driven by proton gradient across cristae', a:'Inner Mito Membrane', e:'H+ flows from intermembrane space to matrix.' },
+          { p:'Hepatic transamination of muscle alanine back to pyruvate', a:'Liver-Specific', e:'Central hub of the Glucose-Alanine cycle.' }
+        ]
+      },
+      path: {
+        buckets: ['Glycogenesis / Glycogenolysis', 'Gluconeogenesis', 'Cori & Glucose-Alanine', 'Urea Cycle'],
+        items: [
+          { p:'Glycogen phosphorylase & phosphoglucomutase', a:'Glycogenesis / Glycogenolysis', e:'Breakdown of glycogen to G6P.' },
+          { p:'Liver Glucose-6-phosphatase releasing free blood glucose', a:'Glycogenesis / Glycogenolysis', e:'Final step of hepatic glycogenolysis.' },
+          { p:'Builds glucose from lactate, glycerol, and amino acids (except Leu & Lys)', a:'Gluconeogenesis', e:'Occurs in liver and kidneys.' },
+          { p:'Muscle lactate → blood → liver glucose → muscle (net -4 ATP)', a:'Cori & Glucose-Alanine', e:'Prevents muscle lactic acidosis.' },
+          { p:'Starving muscle alanine → liver pyruvate + urea → glucose', a:'Cori & Glucose-Alanine', e:'Shuttles both carbon and nitrogen during starvation.' },
+          { p:'CPS I condenses HCO3- + NH4+ into carbamoyl phosphate (2 ATP)', a:'Urea Cycle', e:'Mitochondrial entry into Urea Cycle.' },
+          { p:'Arginase cleaves arginine into urea + ornithine', a:'Urea Cycle', e:'Releases safe urea for renal excretion.' },
+          { p:'Consumes 4 ATP equivalents to detoxify toxic ammonium (NH4+)', a:'Urea Cycle', e:'2 ATP (CPS I) + 2 ATP eq. (argininosuccinate).' },
+          { p:'Consumes 6 ATP in the liver to rebuild glucose from pyruvate', a:'Gluconeogenesis', e:'Energy-requiring anabolic pathway.' },
+          { p:'Links glucose into glycogen in liver and muscle under insulin', a:'Glycogenesis / Glycogenolysis', e:'Glycogenesis stores excess glucose.' }
+        ]
+      }
+    };
+
+    // MODE 4: 22 CLINICAL & APPLICATION MCQS
+    const MCQ_BANK = [
+      { id:'q1', topic:'Metabolism & Glycogen', q:'How do statin drugs lower plasma cholesterol levels in patients with hypercholesterolemia?', opts:['They inhibit HMG-CoA reductase, the rate-limiting enzyme converting HMG-CoA to mevalonate in cholesterol synthesis.','They activate glycogen phosphorylase to burn cholesterol.','They block bile salt secretion in the intestine.','They inhibit Complex IV of the electron transport chain.'], ans:0, rat:'HMG-CoA reductase is the rate-limiting gatekeeper of cholesterol anabolism; statins inhibit it.' },
+      { id:'q2', topic:'Metabolism & Glycogen', q:'Why can liver glycogenolysis directly raise blood glucose levels during fasting, whereas skeletal muscle glycogenolysis CANNOT?', opts:['The liver expresses Glucose 6-phosphatase to convert G6P into free glucose, whereas muscle lacks this enzyme and uses G6P locally for glycolysis.','Muscle lacks glycogen phosphorylase.','Muscle glycogen is converted directly into cholesterol.','The liver does not perform glycolysis.'], ans:0, rat:'Glucose 6-phosphatase is liver-specific, enabling free glucose export into the bloodstream.' },
+      { id:'q3', topic:'Metabolism & Glycogen', q:'Besides entering glycolysis for ATP production, what are the two primary products when Glucose 6-phosphate enters the Pentose Phosphate Pathway?', opts:['Ribose and NADPH.','Pyruvate and NADH.','Acetyl-CoA and FADH2.','Urea and ornithine.'], ans:0, rat:'The Pentose Phosphate Pathway generates ribose (for nucleic acids) and NADPH.' },
+      { id:'q4', topic:'Glycolysis & Pyruvate', q:'Which two enzymes catalyze the ATP-consuming steps of the Glycolysis Energy Investment Phase, and how many ATP are consumed per glucose?', opts:['Hexokinase and Phosphofructokinase-1 (PFK-1); 2 ATP consumed.','Phosphoglycerate kinase and Pyruvate kinase; 4 ATP consumed.','Aldolase and Enolase; 2 ATP consumed.','Pyruvate dehydrogenase and Citrate synthase; 2 ATP consumed.'], ans:0, rat:'Hexokinase (glucose → G6P) and PFK-1 (F6P → F1,6-BP) invest 2 ATP per glucose.' },
+      { id:'q5', topic:'Glycolysis & Pyruvate', q:'In the Glycolysis Energy Payoff Phase, which two enzymes generate 4 ATP via substrate-level phosphorylation?', opts:['Phosphoglycerate kinase and Pyruvate kinase.','Hexokinase and Phosphofructokinase-1.','Glycogen phosphorylase and Phosphoglucomutase.','ATP Synthase and Complex IV.'], ans:0, rat:'Substrate-level phosphorylation directly transfers phosphate from substrate to ADP via PGK and Pyruvate kinase.' },
+      { id:'q6', topic:'Glycolysis & Pyruvate', q:'During intense sprinting when oxygen is scarce, why do skeletal muscle cells convert pyruvate into lactate instead of stopping at pyruvate?', opts:['Converting pyruvate to lactate oxidizes NADH back to NAD+, which is required for glycolysis to continue producing 2 ATP.','Lactate directly drives the Electron Transport Chain without oxygen.','Lactate is required to synthesize ATP Synthase.','Converting pyruvate to lactate generates 36 additional ATP.'], ans:0, rat:'Regenerating NAD+ keeps G3P dehydrogenase running so anaerobic glycolysis can still make 2 ATP.' },
+      { id:'q7', topic:'Glycolysis & Pyruvate', q:'Which statement accurately characterizes the Pyruvate Dehydrogenase (PDH) complex reaction in mitochondria?', opts:['E1+E2+E3 converts 3C pyruvate into 2C acetyl-CoA + CO2 + 1 NADH, with ΔG\'° = -33.4 kJ/mol (strongly exergonic).','It occurs in the cytosol and consumes 2 ATP.','It converts 2C acetyl-CoA back into 3C pyruvate.','It yields 1 FADH2 and no NADH.'], ans:0, rat:'PDH (requiring TPP, lipoate, FAD, CoA-SH, NAD+) irreversibly converts pyruvate to acetyl-CoA + NADH.' },
+      { id:'q8', topic:'Krebs & ETC', q:'When ONE glucose molecule undergoes complete aerobic respiration, two acetyl-CoA molecules enter the Citric Acid (Krebs) cycle. What is the combined yield from both turns?', opts:['6 NADH, 2 FADH2, and 2 GTP/ATP (equivalent to 24 ATP total).','3 NADH, 1 FADH2, and 1 GTP/ATP (12 ATP total).','2 NADH and 2 ATP (8 ATP total).','10 NADH and 4 FADH2 (38 ATP total).'], ans:0, rat:'One turn = 3 NADH, 1 FADH2, 1 GTP; two turns per glucose = 6 NADH (18 ATP) + 2 FADH2 (4 ATP) + 2 GTP (2 ATP) = 24 ATP.' },
+      { id:'q9', topic:'Krebs & ETC', q:'Why does 1 FADH2 yield only ~2 ATP in oxidative phosphorylation compared to ~3 ATP from 1 NADH?', opts:['FADH2 donates electrons to Complex II, which is the ONLY ETC complex that does NOT pump H+ ions into the intermembrane space.','FADH2 inhibits ATP Synthase.','FADH2 cannot transfer electrons to Coenzyme Q.','NADH directly phosphorylates ADP without using the ETC.'], ans:0, rat:'NADH enters at Complex I (pumps H+ at I, III, IV → 3 ATP), whereas FADH2 enters at Complex II (pumps H+ only at III, IV → 2 ATP).' },
+      { id:'q10', topic:'Krebs & ETC', q:'A patient with acute cyanide poisoning rapidly suffers cellular energy failure. What is the exact molecular mechanism of cyanide?', opts:['Cyanide binds and inhibits ETC Complex IV, blocking electron transfer to O2, halting H+ pumping, and stopping ATP synthesis.','Cyanide inhibits Hexokinase in the cytosol.','Cyanide blocks insulin release from pancreatic β-cells.','Cyanide activates arginase in the Urea Cycle.'], ans:0, rat:'Inhibiting Complex IV halts the entire ETC and collapses the proton-motive force.' },
+      { id:'q11', topic:'Krebs & ETC', q:'What are the two components of the Proton-Motive Force (PMF) across the inner mitochondrial membrane that drive ATP Synthase?', opts:['Chemical potential ΔpH (intermembrane space more acidic) + electrical potential Δψ (intermembrane space more positive).','Chemical potential ΔpH (matrix more acidic) + electrical potential Δψ (matrix more positive).','Substrate-level phosphorylation + β-oxidation.','Osmotic pressure + hydrostatic pressure.'], ans:0, rat:'Complexes I, III, and IV pump H+ outward, making the intermembrane space both more acidic (ΔpH) and more positive (Δψ).' },
+      { id:'q12', topic:'Krebs & ETC', q:'How is the theoretical maximum aerobic yield of 38 ATP per glucose broken down across the three stages?', opts:['Glycolysis: 8 ATP eq. (2 ATP + 2 NADH) + Pyruvate→Acetyl-CoA: 6 ATP (2 NADH) + TCA Cycle: 24 ATP (6 NADH + 2 FADH2 + 2 GTP).','Glycolysis: 2 ATP + PDH: 2 ATP + TCA Cycle: 34 ATP.','Glycolysis: 12 ATP + PDH: 12 ATP + TCA Cycle: 14 ATP.','Glycolysis: 18 ATP + PDH: 6 ATP + TCA Cycle: 14 ATP.'], ans:0, rat:'8 + 6 + 24 = 38 ATP total under optimal aerobic respiration.' },
+      { id:'q13', topic:'Glucose Homeostasis', q:'Which pair of amino acids CANNOT be used as precursors for gluconeogenesis in the liver or kidneys?', opts:['Leucine and Lysine.','Alanine and Glutamate.','Serine and Glycine.','Aspartate and Arginine.'], ans:0, rat:'Gluconeogenesis uses lactate, glycerol, and all amino acids EXCEPT leucine and lysine.' },
+      { id:'q14', topic:'Glucose Homeostasis', q:'What is the net ATP cost of one round of the Cori cycle, and what is its key physiological benefit?', opts:['Net cost of 4 ATP (+2 muscle glycolysis − 6 liver gluconeogenesis); it prevents muscle lactic acidosis by shifting lactate processing to the liver.','Net gain of 4 ATP; it stores fat in adipose tissue.','Net cost of 0 ATP; it converts lactate into ethanol.','Net gain of 38 ATP; it bypasses mitochondria.'], ans:0, rat:'The Cori cycle trades 4 ATP in the liver to protect active muscles from dangerous lactic acidosis.' },
+      { id:'q15', topic:'Glucose Homeostasis', q:'How can severe, prolonged lactic acidosis lead to life-threatening cardiac arrest?', opts:['Excess extracellular H+ shifts into cells via proton pumps → K+ shifts out to restore electroneutrality → hyperkalemia → disturbed cardiac action potentials.','Lactate directly clots coronary arteries.','H+ binds to albumin and blocks oxygen transport.','Acidosis causes hypokalemia by trapping K+ inside cells.'], ans:0, rat:'H+ influx forces K+ efflux (electroneutrality), causing hyperkalemia that disrupts cardiac electrophysiology.' },
+      { id:'q16', topic:'Glucose Homeostasis', q:'During the absorptive state (2–4 hours after a carbohydrate-rich meal), which hormonal response occurs?', opts:['Pancreatic β-cells release insulin → promotes glycogenesis, protein synthesis, and lipid synthesis while suppressing glycogenolysis and gluconeogenesis.','Pancreatic α-cells release glucagon → promotes lipolysis and gluconeogenesis.','Pancreatic β-cells release glucagon → breaks down liver glycogen.','Both insulin and glucagon drop to zero.'], ans:0, rat:'Insulin is the anabolic hormone of the fed/absorptive state.' },
+      { id:'q17', topic:'Glucose Homeostasis', q:'After an overnight fast when blood glucose falls below normal, how does glucagon restore blood glucose?', opts:['Released by pancreatic α-cells → promotes hepatic glycogenolysis, gluconeogenesis, and adipose lipolysis while suppressing glycogenesis.','Released by β-cells → stimulates glycogenesis and fat storage.','Inhibits glucose-6-phosphatase in the liver.','Converts glucose into lactate in the kidneys.'], ans:0, rat:'Glucagon raises blood glucose availability and mobilizes free fatty acids via lipolysis.' },
+      { id:'q18', topic:'Lipids & Urea Cycle', q:'When triglycerides are mobilized for ATP production, how do glycerol and fatty acids enter cellular respiration, and how much ATP does 1 mole of C16 palmitic acid yield?', opts:['Glycerol → G3P (glycolysis → pyruvate); Fatty acids → β-oxidation → Acetyl-CoA; 1 mole C16 palmitic acid yields 129 moles of ATP.','Glycerol → Urea cycle; Fatty acids → Pentose phosphate pathway; 38 ATP.','Both glycerol and fatty acids enter Complex II directly; 2 ATP.','Fatty acids convert to glucose via gluconeogenesis; 12 ATP.'], ans:0, rat:'Lipids are super-dense fuels: C16 palmitate yields 129 ATP vs. 38 ATP for glucose.' },
+      { id:'q19', topic:'Lipids & Urea Cycle', q:'Why are 9 of the 20 standard amino acids classified as "essential" in human nutrition?', opts:['Their carbon skeletons cannot be synthesized by human metabolism and must be obtained from the diet (while 11 are non-essential).','They are the only amino acids used in the Urea Cycle.','They cannot be absorbed by the intestine.','They are only needed during infancy.'], ans:0, rat:'9 essential (dietary) + 11 non-essential (endogenously synthesized) = 20 standard amino acids.' },
+      { id:'q20', topic:'Lipids & Urea Cycle', q:'How are the reactions of the hepatic Urea Cycle compartmentalized between the mitochondrial matrix and the cytosol?', opts:['Mitochondrial matrix: carbamoyl phosphate (CPS I) & citrulline (OTC); Cytosol: argininosuccinate, arginine, and urea + ornithine (arginase).','Entirely in the mitochondrial matrix.','Entirely in the cytosol.','Mitochondrial matrix: arginase; Cytosol: CPS I.'], ans:0, rat:'The Urea Cycle spans both compartments: starts in the matrix and releases urea in the cytosol.' },
+      { id:'q21', topic:'Lipids & Urea Cycle', q:'What is the total energy cost (in ATP equivalents) to synthesize 1 molecule of urea in the Urea Cycle?', opts:['4 ATP equivalents (2 ATP for carbamoyl phosphate + 1 ATP→AMP+PPi [2 ATP eq.] for argininosuccinate).','2 ATP equivalents.','6 ATP equivalents.','0 ATP (it generates 2 ATP).'], ans:0, rat:'Detoxifying NH4+ into urea costs 4 high-energy phosphate bonds (4 ATP equivalents).' },
+      { id:'q22', topic:'Lipids & Urea Cycle', q:'During prolonged starvation, what is the role of Alanine in the Glucose-Alanine Cycle?', opts:['Muscle proteins break down into Alanine, which safely shuttles both carbon skeletons (for hepatic pyruvate → gluconeogenesis) and nitrogen (for the Urea Cycle) to the liver.','Alanine is converted directly into palmitic acid in muscle.','Alanine inhibits gluconeogenesis in the liver.','Alanine replaces O2 as the final electron acceptor in Complex IV.'], ans:0, rat:'Alanine is the principal muscle-to-liver shuttle during starvation, returning glucose to muscle while disposing of nitrogen as urea.' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (medf1010_l05_bioenergetics_metabolism_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'medf1010_l05_bioenergetics_metabolism_v1';
+
+    const state = {
+      mode: 'typing',
+      theme: null,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      mcqCorrect: 0,
+      mcqTotal: 0,
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Lab
+      labSub: 'etc',
+      etcDonor: 'both',
+      cyanide: false,
+      calcTab: 'aer',
+      seqKey: 'glyc',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // Classifiers
+      classKey: 'cat',
+      classIdx: 0,
+      classScore: 0,
+      classAttempted: 0,
+      classAnswered: false,
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 0;
+          state.bestStreak = d.bestStreak || 0;
+          state.mastered = new Set(d.masteredIds || []);
+          state.missed = new Set(d.missedIds || []);
+          state.mcqCorrect = d.mcqCorrect || 0;
+          state.mcqTotal = d.mcqTotal || 0;
+          state.theme = d.theme || null;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          masteredIds: [...state.mastered],
+          missedIds: [...state.missed],
+          mcqCorrect: state.mcqCorrect,
+          mcqTotal: state.mcqTotal,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const dark = state.theme
+        ? state.theme === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      state.theme = dark ? 'dark' : 'light';
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      saveProgress();
+    }
+
+    function updateStatsUI() {
+      const total = TYPING_CARDS.length + MCQ_BANK.length;
+      const pct = Math.min(100, Math.round((state.mastered.size / total) * 100));
+      const mcqAcc = state.mcqTotal === 0 ? 0 : Math.round((state.mcqCorrect / state.mcqTotal) * 100);
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('streak-pill').title = `Best Streak: ${state.bestStreak}`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal} (${mcqAcc}%)`;
+      document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, ok, xpBase = 10, isMcq = false) {
+      if (isMcq) {
+        state.mcqTotal++;
+        if (ok) state.mcqCorrect++;
+      }
+      if (ok) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.xp += xpBase + Math.min(state.streak * 2, 20);
+        if (id) { state.mastered.add(id); state.missed.delete(id); }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0; state.streak = 0; state.bestStreak = 0;
+      state.mcqCorrect = 0; state.mcqTotal = 0;
+      state.mastered.clear(); state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress(); updateStatsUI();
+      filterTyping(); filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       NAVIGATION & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'lab', 'class', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'lab' && state.labSub === 'etc') resizeEtcCanvas();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: ACTIVE RECALL TYPING DRILL (45 CARDS)
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim().replace(/['’\-–—_.,/]/g, ' ').replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0, prefix = false, exact = false;
+      targets.forEach(t => {
+        if (t === typed) exact = true;
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (exact) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = 'Exact match!';
+      } else if (prefix) {
+        fill.style.width = Math.min(95, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--primary)';
+        txt.textContent = 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const pattern = c.answer.split(' ').map(w => w.replace(/./g, '_')).join('   ');
+        box.textContent = `Hint 1/3 (${c.answer.split(' ').length} word${c.answer.split(' ').length > 1 ? 's' : ''}): ${pattern}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split(' ').map(w => w[0] + w.slice(1).replace(/./g, '_')).join('   ');
+        box.textContent = `Hint 2/3 (First Letters): ${mask}`;
+      } else {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 3/3 (Half Reveal): ${mask}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8, false);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: BIOENERGETICS LAB (ETC SIMULATOR + ATP CALC + 4 SEQUENCERS)
+       ========================================================================= */
+    function switchLabSub(sub) {
+      state.labSub = sub;
+      ['etc', 'atp', 'seq'].forEach(s => {
+        document.getElementById('lab-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lab-tab-' + s).className = s === sub ? 'btn btn-primary' : 'btn';
+      });
+      if (sub === 'etc') resizeEtcCanvas();
+    }
+
+    // --- LAB A: ANIMATED ETC & CHEMIOSMOSIS CANVAS ---
+    let etcCtx = null, etcW = 680, etcH = 320, etcTick = 0;
+
+    function resizeEtcCanvas() {
+      const c = document.getElementById('etc-canvas');
+      if (!c) return;
+      const rect = c.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      etcW = rect.width; etcH = rect.height;
+      c.width = etcW * dpr;
+      c.height = etcH * dpr;
+      etcCtx = c.getContext('2d');
+      etcCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function setEtcDonor(d) {
+      state.etcDonor = d;
+      ['both', 'nadh', 'fadh'].forEach(k => {
+        document.getElementById('btn-don-' + k).className = k === d ? 'btn btn-primary' : 'btn';
+      });
+      updateEtcUI();
+    }
+
+    function updateEtcUI() {
+      state.cyanide = document.getElementById('chk-cyanide').checked;
+      const badge = document.getElementById('etc-status-badge');
+      const pmf = document.getElementById('etc-pmf');
+      const yld = document.getElementById('etc-yield');
+      const ro = document.getElementById('etc-readout');
+
+      badge.className = 'badge';
+      ro.className = 'feedback-box';
+
+      if (state.cyanide) {
+        badge.classList.add('err'); badge.textContent = '☠️ CYANIDE POISONING — ETC HALTED';
+        pmf.textContent = 'COLLAPSED (ΔpH ≈ 0, Δψ ≈ 0)';
+        pmf.style.color = 'var(--danger)';
+        yld.textContent = '0 ATP | O₂ → H₂O BLOCKED';
+        yld.style.color = 'var(--danger)';
+        ro.classList.add('err');
+        ro.innerHTML = '<strong>Complex IV Blocked by Cyanide (CN⁻):</strong> Electrons cannot transfer from Cytochrome c to O₂. The entire chain backs up, H⁺ pumping stops, PMF collapses, and ATP Synthase stops rotating!';
+        return;
+      }
+
+      pmf.style.color = 'var(--primary)';
+      yld.style.color = 'var(--success)';
+      badge.classList.add('ok');
+      ro.classList.add('ok');
+
+      if (state.etcDonor === 'nadh') {
+        badge.textContent = 'NADH Pathway (Complexes I → III → IV)';
+        pmf.textContent = 'High PMF: ΔpH (Acidic Out) + Δψ (+ Out)';
+        yld.textContent = '3 ATP / NADH | O₂ → H₂O Active';
+        ro.innerHTML = '<strong>NADH Oxidation:</strong> Enters at <strong>Complex I</strong> → CoQ → Complex III → Cyt c → Complex IV → O₂. Protons are pumped at <strong>3 sites (I, III, IV)</strong>, yielding <strong>3 ATP</strong> per NADH.';
+      } else if (state.etcDonor === 'fadh') {
+        badge.textContent = 'FADH₂ Pathway (Complexes II → III → IV)';
+        pmf.textContent = 'Moderate PMF (Complex II skips H⁺ pumping)';
+        yld.textContent = '2 ATP / FADH₂ | O₂ → H₂O Active';
+        ro.innerHTML = '<strong>FADH₂ Oxidation:</strong> Enters at <strong>Complex II</strong> (which does NOT pump H⁺!) → CoQ → Complex III → Cyt c → Complex IV → O₂. Protons are pumped at only <strong>2 sites (III, IV)</strong>, yielding <strong>2 ATP</strong> per FADH₂.';
+      } else {
+        badge.textContent = 'Normal Aerobic Flow (I, II, III, IV)';
+        pmf.textContent = 'Optimal PMF: ΔpH (Acidic Out) + Δψ (+ Out)';
+        yld.textContent = 'NADH → 3 ATP | FADH₂ → 2 ATP';
+        ro.innerHTML = '<strong>Full Oxidative Phosphorylation:</strong> NADH (Complex I) and FADH₂ (Complex II) both reduce CoQ → Complex III → Cyt c (Fe³⁺→Fe²⁺) → Complex IV (O₂→H₂O). Complexes I, III, and IV pump H⁺ to power ATP Synthase.';
+      }
+    }
+
+    function animateEtc() {
+      requestAnimationFrame(animateEtc);
+      if (state.mode !== 'lab' || state.labSub !== 'etc' || !etcCtx) return;
+      if (!state.cyanide) etcTick += 0.035;
+
+      const ctx = etcCtx;
+      const isDark = document.documentElement.classList.contains('dark');
+      ctx.clearRect(0, 0, etcW, etcH);
+
+      const memY = 128, memH = 44;
+
+      // Intermembrane space (top) & Matrix (bottom)
+      ctx.fillStyle = isDark ? 'rgba(245,158,11,0.08)' : '#fffbeb';
+      ctx.fillRect(0, 0, etcW, memY);
+      ctx.fillStyle = isDark ? 'rgba(99,102,241,0.10)' : '#eef2ff';
+      ctx.fillRect(0, memY + memH, etcW, etcH - memY - memH);
+
+      // Inner Mitochondrial Membrane
+      ctx.fillStyle = isDark ? '#334155' : '#cbd5e1';
+      ctx.fillRect(0, memY, etcW, memH);
+
+      ctx.font = '700 11px -apple-system, sans-serif';
+      ctx.fillStyle = isDark ? '#fbbf24' : '#b45309';
+      ctx.fillText(state.cyanide ? 'INTERMEMBRANE SPACE (H⁺ Gradient Collapsed)' : 'INTERMEMBRANE SPACE (More Acidic ΔpH • More Positive Δψ)', 14, 22);
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+      ctx.fillText('MITOCHONDRIAL MATRIX', 14, etcH - 12);
+
+      // Positions for I, II, III, IV, ATP Synthase
+      const x1 = etcW * 0.13, x2 = etcW * 0.28, x3 = etcW * 0.45, x4 = etcW * 0.64, x5 = etcW * 0.86;
+      const use1 = !state.cyanide && (state.etcDonor === 'both' || state.etcDonor === 'nadh');
+      const use2 = !state.cyanide && (state.etcDonor === 'both' || state.etcDonor === 'fadh');
+      const use34 = !state.cyanide;
+
+      // Draw Complexes I-IV
+      const drawComp = (x, w, h, label, active, col) => {
+        ctx.fillStyle = active ? col : (isDark ? '#475569' : '#94a3b8');
+        ctx.beginPath();
+        ctx.roundRect(x - w / 2, memY + memH / 2 - h / 2, w, h, 10);
+        ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace';
+        ctx.fillText(label, x - label.length * 3.8, memY + memH / 2 + 4);
+      };
+
+      drawComp(x1, 46, 76, 'I', use1, '#10b981');
+      drawComp(x2, 42, 52, 'II', use2, '#0ea5e9');
+      drawComp(x3, 48, 76, 'III', use34, '#8b5cf6');
+      drawComp(x4, 48, 76, 'IV', use34, '#ec4899');
+
+      // Mobile carriers CoQ and Cyt c
+      ctx.beginPath(); ctx.arc((x2 + x3) / 2, memY + memH / 2, 13, 0, Math.PI * 2);
+      ctx.fillStyle = '#f59e0b'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 9px monospace'; ctx.fillText('CoQ', (x2 + x3) / 2 - 9, memY + memH / 2 + 3);
+
+      ctx.beginPath(); ctx.arc((x3 + x4) / 2, memY - 6, 13, 0, Math.PI * 2);
+      ctx.fillStyle = '#6366f1'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText('Cyt', (x3 + x4) / 2 - 9, memY - 3);
+
+      // ATP Synthase (F0/F1)
+      ctx.fillStyle = use34 ? '#2563eb' : '#64748b';
+      ctx.beginPath(); ctx.roundRect(x5 - 18, memY - 12, 36, 68, 8); ctx.fill();
+      ctx.beginPath(); ctx.arc(x5, memY + 76, 24, 0, Math.PI * 2); ctx.fill();
+      // Rotating indicator on F1
+      ctx.save();
+      ctx.translate(x5, memY + 76);
+      ctx.rotate(etcTick * 2.5);
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(14, 0); ctx.moveTo(0, -14); ctx.lineTo(0, 14); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a'; ctx.font = '700 10px monospace';
+      ctx.fillText('ATP Synthase', x5 - 36, memY - 20);
+      if (use34) {
+        ctx.fillStyle = '#10b981'; ctx.font = '800 11px monospace';
+        ctx.fillText('ADP+Pi → ATP', x5 - 40, memY + 118);
+      }
+
+      // Labels below complexes
+      ctx.font = '700 10px monospace';
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+      ctx.fillText('NADH→NAD⁺', x1 - 28, memY + 78);
+      ctx.fillText('FADH₂→FAD', x2 - 28, memY + 78);
+      ctx.fillText('NO H⁺ pump', x2 - 28, memY - 22);
+      ctx.fillText(state.cyanide ? 'O₂ BLOCKED' : '½O₂+2H⁺→H₂O', x4 - 36, memY + 78);
+
+      // Cyanide Red Barrier at Complex IV
+      if (state.cyanide) {
+        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(x4 - 26, memY - 22); ctx.lineTo(x4 + 26, memY + 64);
+        ctx.moveTo(x4 + 26, memY - 22); ctx.lineTo(x4 - 26, memY + 64);
+        ctx.stroke();
+        ctx.fillStyle = '#e11d48'; ctx.font = '800 12px sans-serif';
+        ctx.fillText('☠ CN⁻ BLOCK', x4 - 38, memY - 28);
+      }
+
+      // Animated H+ Protons Pumping Up (I, III, IV) & Down (ATP Synthase)
+      if (!state.cyanide) {
+        const pumpXs = [];
+        if (use1) pumpXs.push(x1);
+        pumpXs.push(x3, x4);
+
+        pumpXs.forEach((px, idx) => {
+          const t = (etcTick * 0.7 + idx * 0.33) % 1;
+          const py = memY + 60 - t * 110;
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#f59e0b'; ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '800 8px monospace'; ctx.fillText('H⁺', px - 4, py + 3);
+        });
+
+        // H+ flowing DOWN through ATP Synthase
+        for (let i = 0; i < 2; i++) {
+          const t = (etcTick * 0.7 + i * 0.5) % 1;
+          const py = 34 + t * (memY + 38);
+          ctx.beginPath(); ctx.arc(x5, py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#f59e0b'; ctx.fill();
+        }
+
+        // Animated Electron (e-) flowing left to right
+        const startX = use1 ? x1 : x2;
+        const et = (etcTick * 0.55) % 1;
+        const ex = startX + et * (x4 - startX);
+        const ey = memY + memH / 2 + Math.sin(et * Math.PI * 4) * 12;
+        ctx.beginPath(); ctx.arc(ex, ey, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8'; ctx.fill();
+      }
+    }
+
+    // --- LAB B: BIOENERGETICS & ATP YIELD CALCULATOR ---
+    function renderCalc(tab) {
+      state.calcTab = tab;
+      ['aer', 'ana', 'lip', 'cyc'].forEach(k => {
+        document.getElementById('calc-tab-' + k).classList.toggle('active', k === tab);
+      });
+      const el = document.getElementById('calc-content');
+
+      if (tab === 'aer') {
+        el.innerHTML = `
+          <table class="calc-table">
+            <thead>
+              <tr><th>Stage</th><th>Location</th><th>Net Products Formed</th><th>ATP Equivalent</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Glycolysis</strong> (1 Glucose)</td><td>Cytosol</td><td>2 ATP (net) + 2 NADH + 2 Pyruvate</td><td>2 + 6 = <strong>8 ATP</strong></td></tr>
+              <tr><td><strong>2. Link Reaction (PDH)</strong> (2 Pyruvate → 2 Acetyl-CoA)</td><td>Mitochondrial Matrix</td><td>2 NADH + 2 CO₂</td><td><strong>6 ATP</strong></td></tr>
+              <tr><td><strong>3. Krebs / TCA Cycle</strong> (×2 turns for 2 Acetyl-CoA)</td><td>Mitochondrial Matrix</td><td>6 NADH (18) + 2 FADH₂ (4) + 2 GTP/ATP (2)</td><td>18 + 4 + 2 = <strong>24 ATP</strong></td></tr>
+              <tr class="total-row"><td colspan="3">TOTAL THEORETICAL AEROBIC YIELD (1 Glucose)</td><td>38 ATP</td></tr>
+            </tbody>
+          </table>
+        `;
+      } else if (tab === 'ana') {
+        el.innerHTML = `
+          <div class="feedback-box warn" style="margin-top:0;">
+            <strong>Anaerobic Glycolysis (No O₂): Net Yield = 2 ATP + 2 Lactate</strong><br/>
+            • Energy Investment: <strong>-2 ATP</strong> (Hexokinase & PFK-1)<br/>
+            • Energy Payoff: <strong>+4 ATP</strong> (Substrate-level phosphorylation)<br/>
+            • NADH Fate: 2 NADH are oxidized back to 2 NAD⁺ when 2 Pyruvate → 2 Lactate (so NADH yields 0 ATP in ETC).<br/>
+            • <em>Clinical Note:</em> Only 2 ATP per glucose cannot sustain normal cellular functions long-term, and lactic acid buildup causes muscle fatigue / lactic acidosis.
+          </div>
+        `;
+      } else if (tab === 'lip') {
+        el.innerHTML = `
+          <div class="bar-wrap">
+            <div class="bar-head"><span>1 mole C₁₆ Palmitic Acid (β-Oxidation + TCA + ETC)</span><span style="color:var(--success);">129 ATP</span></div>
+            <div class="bar-bg"><div class="bar-fg" style="width:100%; background:#059669;">129 moles ATP (>3.3× Glucose)</div></div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar-head"><span>1 mole C₆ Glucose (Aerobic Respiration)</span><span style="color:var(--primary);">38 ATP</span></div>
+            <div class="bar-bg"><div class="bar-fg" style="width:30%; background:#4f46e5;">38 moles ATP</div></div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar-head"><span>1 mole C₆ Glucose (Anaerobic Glycolysis)</span><span style="color:var(--warn);">2 ATP</span></div>
+            <div class="bar-bg"><div class="bar-fg" style="width:5%; background:#d97706;">2</div></div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:12px;">Fatty acids are converted into Acetyl-CoA via <strong>β-oxidation</strong>, while triglyceride <strong>glycerol</strong> is converted to G3P and enters glycolysis.</p>
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="lab-controls" style="margin-top:0;">
+            <div class="ctrl-card">
+              <label class="title">Cori Cycle (Muscle ↔ Liver)</label>
+              <div>• Muscle Anaerobic Glycolysis: <strong style="color:var(--success);">+2 ATP</strong></div>
+              <div>• Liver Gluconeogenesis: <strong style="color:var(--danger);">-6 ATP</strong></div>
+              <div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border-strong);"><strong>Net Cost: -4 ATP per cycle</strong></div>
+              <p style="margin:6px 0 0; font-size:0.78rem; color:var(--text-muted);">Shifts lactate burden to liver to prevent muscle lactic acidosis.</p>
+            </div>
+            <div class="ctrl-card">
+              <label class="title">Urea Cycle (Hepatic NH₄⁺ Detox)</label>
+              <div>• Mitochondria (CPS I: Carbamoyl-P): <strong style="color:var(--danger);">-2 ATP</strong></div>
+              <div>• Cytosol (Argininosuccinate, ATP→AMP+PPi): <strong style="color:var(--danger);">-2 ATP eq.</strong></div>
+              <div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border-strong);"><strong>Total Cost: 4 ATP equivalents</strong></div>
+              <p style="margin:6px 0 0; font-size:0.78rem; color:var(--text-muted);">Safely converts toxic ammonium (NH₄⁺) into urea for kidney excretion.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // --- LAB C: 4 PATHWAY SEQUENCERS ---
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['glyc', 'etc', 'acid', 'cori'].forEach(k => {
+        document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('seq-feedback').classList.add('hidden');
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-desc').textContent = seq.desc;
+
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequence();
+    }
+
+    function renderSequence() {
+      document.getElementById('seq-container').innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const pos = state.seqSelected.indexOf(i);
+        const sel = pos !== -1;
+        return `
+          <button class="seq-item ${sel ? 'selected' : ''}" onclick="toggleSeq(${i})">
+            <span class="seq-num">${sel ? pos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeq(i) {
+      const pos = state.seqSelected.indexOf(i);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(i);
+      renderSequence();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 Spot on! You sequenced every step in the exact biochemical order.'
+        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      recordResult(null, ok, 25, false);
+    }
+
+    /* =========================================================================
+       MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+       ========================================================================= */
+    function loadClassifier(key) {
+      state.classKey = key;
+      state.classIdx = 0;
+      state.classScore = 0;
+      state.classAttempted = 0;
+      state.classAnswered = false;
+      ['cat', 'etc', 'horm', 'comp', 'path'].forEach(k => {
+        document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const deck = CLASSIFIERS[state.classKey];
+      const acc = state.classAttempted === 0 ? 0 : Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+      document.getElementById('class-feedback').classList.add('hidden');
+      state.classAnswered = false;
+
+      if (state.classIdx >= deck.items.length) {
+        document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length} (${acc}%)`;
+        document.getElementById('class-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.classIdx];
+      document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-prompt').textContent = item.p;
+      document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
+        <button class="bucket-btn" onclick="chooseClassifier(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseClassifier(idx) {
+      const deck = CLASSIFIERS[state.classKey];
+      if (state.classAnswered || state.classIdx >= deck.items.length || idx >= deck.buckets.length) return;
+      state.classAnswered = true;
+      state.classAttempted++;
+      const item = deck.items[state.classIdx];
+      const choice = deck.buckets[idx];
+      const ok = choice === item.a;
+      if (ok) state.classScore++;
+      recordResult(null, ok, 10, false);
+
+      const acc = Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+
+      const fb = document.getElementById('class-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15, true);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      initTheme();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+      updateEtcUI();
+      resizeEtcCanvas();
+      animateEtc();
+      renderCalc('aer');
+      loadSequence('glyc');
+      loadClassifier('cat');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+      window.addEventListener('resize', () => {
+        if (state.mode === 'lab' && state.labSub === 'etc') resizeEtcCanvas();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'class') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.classAnswered) {
+            e.preventDefault();
+            chooseClassifier(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.classAnswered) {
+            e.preventDefault();
+            state.classIdx++;
+            renderClassifier();
+          }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) {
+            e.preventDefault();
+            selectMCQ(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.mcqAnswered) {
+            e.preventDefault();
+            nextMCQ();
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
