@@ -1,0 +1,87 @@
+import * as THREE from 'three';
+import { getOrganicBumpTexture } from '../engine/ProceduralTextures.js';
+
+export function createKinesinSim() {
+  const group = new THREE.Group();
+  const bump = getOrganicBumpTexture('mt');
+
+  // 13-protofilament Microtubule (instanced tubulin dimers)
+  const mtCount = 13 * 16;
+  const mtGeo = new THREE.SphereGeometry(0.16, 12, 10);
+  const mtMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, bumpMap: bump, bumpScale: 0.03, roughness: 0.28, clearcoat: 0.5 });
+  const mtInst = new THREE.InstancedMesh(mtGeo, mtMat, mtCount);
+  const dummy = new THREE.Object3D();
+  let idx = 0;
+  for (let x = 0; x < 16; x++) {
+    for (let p = 0; p < 13; p++) {
+      const a = (p / 13) * Math.PI * 2;
+      dummy.position.set((x - 7.5) * 0.52, -0.75 + Math.cos(a) * 0.55, Math.sin(a) * 0.55);
+      dummy.updateMatrix();
+      mtInst.setMatrixAt(idx++, dummy.matrix);
+    }
+  }
+  mtInst.instanceMatrix.needsUpdate = true;
+  group.add(mtInst);
+
+  // Kinesin Dimer + Secretory Vesicle
+  const kinesin = new THREE.Group();
+  const cargo = new THREE.Mesh(
+    new THREE.SphereGeometry(0.85, 24, 20),
+    new THREE.MeshPhysicalMaterial({ color: 0xfbbf24, bumpMap: bump, bumpScale: 0.04, roughness: 0.25, clearcoat: 0.6, transparent: true, opacity: 0.85 })
+  );
+  cargo.position.y = 1.25;
+  const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.15, 10), new THREE.MeshStandardMaterial({ color: 0xa78bfa }));
+  stalk.position.y = 0.6;
+  const footL = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 12), new THREE.MeshStandardMaterial({ color: 0x2dd4bf }));
+  const footR = footL.clone();
+  kinesin.add(cargo, stalk, footL, footR);
+  group.add(kinesin);
+
+  const defaultState = { scenario: 'normal', time: 0, running: true };
+
+  function update(dt, t, state) {
+    if (state.scenario === 'colchicine') {
+      mtInst.visible = false;
+      return;
+    }
+    mtInst.visible = true;
+    if (state.scenario === 'no_atp') return;
+
+    const walkX = -3.0 + ((t * 0.85) % 6.0);
+    kinesin.position.x = walkX;
+    footL.position.set(Math.sin(t * 6) * 0.26, -0.1 + Math.max(0, Math.cos(t * 6)) * 0.16, 0.18);
+    footR.position.set(-Math.sin(t * 6) * 0.26, -0.1 + Math.max(0, -Math.cos(t * 6)) * 0.16, -0.18);
+  }
+
+  return {
+    group,
+    contextPill: '13-PROTOFILAMENT MICROTUBULE (25 nm)',
+    backdrop: 'radial-gradient(ellipse 65% 70% at 50% 50%, rgba(20, 44, 82, 0.55) 0%, rgba(6, 10, 22, 0.92) 72%, #03050c 100%)',
+    defaultState,
+    scenarios: [
+      { id: 'normal', label: 'Normal Anterograde (+)' },
+      { id: 'no_atp', label: 'ATP Depleted (Locked)' },
+      { id: 'colchicine', label: 'Colchicine (MT Disassembly)' },
+    ],
+    primaryAction: { labelIdle: 'Walk Kinesin', labelRunning: 'Pause', onTrigger: (s) => { s.running = !s.running; } },
+    timelineLabels: ['(-) Centrosome', '(+) Cell Periphery'],
+    legend: [
+      { color: '#38bdf8', label: 'α/β-Tubulin MT' },
+      { color: '#2dd4bf', label: 'Kinesin motor heads' },
+      { color: '#fbbf24', label: 'Secretory vesicle' },
+    ],
+    guidedTour: [
+      { time: 100, title: '1/3 Microtubule Track', body: '13 protofilaments of α/β-tubulin form a hollow 25 nm highway.' },
+      { time: 500, title: '2/3 Hand-over-Hand', body: 'Kinesin hydrolyzes 1 ATP per 8 nm step toward the (+) end.' },
+      { time: 900, title: '3/3 Colchicine Effect', body: 'Colchicine prevents tubulin polymerization, halting vesicular transport.' },
+    ],
+    cameraPresets: [{ position: [0, 1.5, 7.2], target: [0, 0.2, 0] }],
+    getStageInfo: (s) => s.scenario === 'normal' ? null : { title: s.scenario === 'no_atp' ? 'Rigor State' : 'Microtubule Disassembled', body: s.scenario === 'no_atp' ? 'Without ATP, kinesin heads remain locked on tubulin.' : 'Colchicine blocks tubulin assembly.' },
+    getTelemetry: (s) => [
+      { val: '8 nm', lbl: 'Step Size' },
+      { val: s.scenario === 'normal' ? '1 ATP/step' : '0', lbl: 'Energy' },
+    ],
+    applyState: () => {},
+    update,
+  };
+}

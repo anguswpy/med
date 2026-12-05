@@ -1,0 +1,166 @@
+import { LECTURES } from './data/lectures.js';
+import { FLAGSHIP_3D_LABS } from './scenes/index.js';
+import { SceneManager } from './engine/SceneManager.js';
+import { renderCourseOverview, renderChapterPage, renderFigureDock } from './ui/ChapterPage.js';
+import { renderEnzymeKineticsLab } from './labs2d/EnzymeKineticsLab.js';
+import { renderLipoproteinLab } from './labs2d/LipoproteinLab.js';
+import { renderCellCycleLab } from './labs2d/CellCycleLab.js';
+
+const shell = document.getElementById('atlas-shell');
+const syllabusList = document.getElementById('syllabus-list');
+const searchInput = document.getElementById('syllabus-search');
+const overviewBtn = document.getElementById('overview-btn');
+const chapterPage = document.getElementById('chapter-page');
+const crumbCode = document.getElementById('crumb-code');
+const crumbTitle = document.getElementById('crumb-title');
+const fsModal = document.getElementById('fullscreen-modal');
+const fsStage = document.getElementById('fs-stage');
+const fsControls = document.getElementById('fs-controls');
+const fsTitle = document.getElementById('fs-title');
+const canvas = document.getElementById('three-canvas');
+
+let activeId = 'L12';
+let activeSim = null;
+let tourIndex = -1;
+let isFullscreen = false;
+
+const sceneManager = new SceneManager(canvas, () => {
+  if (!activeSim) return;
+  const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+  if (dockEl) {
+    const t = sceneManager.state.time || 0;
+    const scrubber = dockEl.querySelector('#dock-scrubber');
+    if (scrubber) {
+      scrubber.value = Math.round(t);
+      scrubber.style.setProperty('--pct', `${(t / 1000) * 100}%`);
+    }
+    const teleEl = dockEl.querySelector('.dock-tele');
+    if (teleEl && activeSim.getTelemetry) {
+      const tele = activeSim.getTelemetry(sceneManager.state);
+      teleEl.innerHTML = tele.map((x) => `<span><strong>${x.val}</strong> ${x.lbl}</span>`).join('');
+    }
+  }
+});
+
+function renderSyllabus() {
+  const q = searchInput.value.trim().toLowerCase();
+  const filtered = LECTURES.filter((l) => !q || l.id.toLowerCase().includes(q) || l.title.toLowerCase().includes(q));
+  const part1 = filtered.filter((l) => LECTURES.indexOf(l) < 6);
+  const part2 = filtered.filter((l) => LECTURES.indexOf(l) >= 6);
+
+  const renderGroup = (label, items) => {
+    if (!items.length) return '';
+    return `<div class="rail-group">${label}</div>` + items.map((l) => `
+      <button class="rail-item ${l.id === activeId ? 'active' : ''}" data-id="${l.id}">
+        <span class="rail-code">${l.id}</span>
+        <span class="rail-title">${l.title}</span>
+        ${l.mode === '3d' ? '<span class="rail-badge b3d">3D</span>' : l.mode === '2d' ? '<span class="rail-badge b2d">2D</span>' : ''}
+      </button>`).join('');
+  };
+
+  syllabusList.innerHTML = renderGroup('Part I • Biomolecules & Metabolism', part1) + renderGroup('Part II • Cell & Blood Biology', part2);
+  syllabusList.querySelectorAll('.rail-item').forEach((b) => b.addEventListener('click', () => loadRoute(b.dataset.id)));
+  overviewBtn.classList.toggle('active', activeId === 'overview');
+}
+
+function getHandlers() {
+  return {
+    onStartTour: () => {
+      if (!activeSim?.guidedTour?.length) return;
+      tourIndex = (tourIndex + 1) % activeSim.guidedTour.length;
+      const step = activeSim.guidedTour[tourIndex];
+      sceneManager.setState({ time: step.time, running: false });
+      const banner = document.getElementById('inline-tour-banner');
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.innerHTML = `<strong>${step.title}:</strong> ${step.body}`;
+      }
+    },
+    onResetView: () => {
+      const cam = activeSim?.cameraPresets?.[0];
+      if (cam) sceneManager.focusCamera(cam.position, cam.target);
+    },
+    onOpenFullscreen: () => {
+      if (!activeSim) return;
+      isFullscreen = true;
+      fsModal.classList.remove('hidden');
+      fsTitle.textContent = `${activeId} • ${activeSim.contextPill}`;
+      sceneManager.mountTo(fsStage);
+      renderFigureDock(fsControls, activeSim, sceneManager, getHandlers(), true);
+    },
+  };
+}
+
+function closeFullscreen() {
+  if (!isFullscreen) return;
+  isFullscreen = false;
+  fsModal.classList.add('hidden');
+  const inlineStage = document.getElementById('inline-3d-stage');
+  if (inlineStage) sceneManager.mountTo(inlineStage);
+}
+
+function loadRoute(id) {
+  closeFullscreen();
+  tourIndex = -1;
+  activeId = id;
+  window.location.hash = id;
+  renderSyllabus();
+
+  if (id === 'overview') {
+    crumbCode.textContent = 'ALL';
+    crumbTitle.textContent = 'Course Overview';
+    activeSim = null;
+    sceneManager.loadModule(null);
+    renderCourseOverview(chapterPage, LECTURES, loadRoute);
+    return;
+  }
+
+  const lec = LECTURES.find((l) => l.id === id) || LECTURES[11];
+  crumbCode.textContent = lec.id;
+  crumbTitle.textContent = lec.title;
+
+  if (lec.mode === '3d') {
+    activeSim = FLAGSHIP_3D_LABS[lec.id].create();
+    sceneManager.loadModule(activeSim);
+    renderChapterPage(chapterPage, lec, activeSim, sceneManager, getHandlers());
+  } else {
+    activeSim = null;
+    sceneManager.loadModule(null);
+    renderChapterPage(chapterPage, lec, null, sceneManager, getHandlers());
+    if (lec.mode === '2d') {
+      const host = document.getElementById('inline-2d-host');
+      if (lec.id === 'L03') renderEnzymeKineticsLab(host, lec);
+      else if (lec.id === 'L06') renderLipoproteinLab(host, lec);
+      else if (lec.id === 'L09') renderCellCycleLab(host, lec);
+    }
+  }
+}
+
+searchInput.addEventListener('input', renderSyllabus);
+overviewBtn.addEventListener('click', () => loadRoute('overview'));
+document.getElementById('fs-close-btn').addEventListener('click', closeFullscreen);
+document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+  document.body.classList.toggle('dark-atlas');
+});
+document.getElementById('rail-toggle-btn').addEventListener('click', () => {
+  shell.classList.add('rail-collapsed');
+  document.getElementById('rail-open-btn').classList.remove('hidden');
+});
+document.getElementById('rail-open-btn').addEventListener('click', () => {
+  shell.classList.remove('rail-collapsed');
+  document.getElementById('rail-open-btn').classList.add('hidden');
+});
+document.getElementById('prev-ch-btn').addEventListener('click', () => {
+  const idx = LECTURES.findIndex((l) => l.id === activeId);
+  loadRoute(LECTURES[(idx - 1 + LECTURES.length) % LECTURES.length].id);
+});
+document.getElementById('next-ch-btn').addEventListener('click', () => {
+  const idx = LECTURES.findIndex((l) => l.id === activeId);
+  loadRoute(LECTURES[(idx + 1) % LECTURES.length].id);
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeFullscreen();
+});
+
+const hash = window.location.hash.replace('#', '');
+loadRoute(hash || 'L12');

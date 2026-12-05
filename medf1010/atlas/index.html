@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDF1010 — Interactive Medical Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="atlas-shell" class="atlas-shell">
+    <!-- Left Syllabus Rail -->
+    <aside id="syllabus-rail" class="syllabus-rail">
+      <div class="rail-header">
+        <div class="rail-brand">
+          <div class="brand-mark">M1</div>
+          <div>
+            <div class="brand-title">MEDF1010 Atlas</div>
+            <div class="brand-sub">CUHK MBChB • Health Sci I</div>
+          </div>
+        </div>
+        <button id="rail-toggle-btn" class="icon-btn" title="Toggle Syllabus" aria-label="Toggle Syllabus">‹</button>
+      </div>
+
+      <div class="rail-search">
+        <input id="syllabus-search" type="search" placeholder="Filter chapters or topics…" autocomplete="off" />
+      </div>
+
+      <button id="overview-btn" class="overview-nav-btn">Course Overview (12 Chapters)</button>
+
+      <nav id="syllabus-list" class="syllabus-list" aria-label="MEDF1010 Chapters"></nav>
+    </aside>
+
+    <!-- Main Scrollable Textbook Canvas -->
+    <main class="textbook-main">
+      <header class="sticky-bar">
+        <div class="sticky-left">
+          <button id="rail-open-btn" class="icon-btn hidden" title="Open Syllabus" aria-label="Open Syllabus">›</button>
+          <span id="crumb-code" class="crumb-code">L12</span>
+          <span id="crumb-title" class="crumb-title">The Biology of Blood Cells</span>
+        </div>
+        <div class="sticky-actions">
+          <button id="prev-ch-btn" class="nav-step-btn">← Prev</button>
+          <button id="next-ch-btn" class="nav-step-btn">Next →</button>
+          <button id="theme-toggle-btn" class="theme-icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <article id="chapter-page" class="chapter-page"></article>
+    </main>
+  </div>
+
+  <!-- Fullscreen 3D Modal Overlay -->
+  <div id="fullscreen-modal" class="fullscreen-modal hidden">
+    <div class="fs-header">
+      <span id="fs-title" class="fs-title">Interactive 3D Laboratory</span>
+      <button id="fs-close-btn" class="fs-close-btn">Exit Fullscreen (Esc)</button>
+    </div>
+    <div id="fs-stage" class="fs-stage"></div>
+    <div id="fs-controls" class="fs-controls"></div>
+  </div>
+
+  <!-- Single shared WebGL canvas dynamically mounted into inline figure or fullscreen modal -->
+  <canvas id="three-canvas" class="three-canvas"></canvas>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

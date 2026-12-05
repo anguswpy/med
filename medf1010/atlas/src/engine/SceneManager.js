@@ -1,0 +1,182 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+export class SceneManager {
+  constructor(canvas, onTick) {
+    this.canvas = canvas;
+    this.onTick = onTick;
+
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.18;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    this.scene = new THREE.Scene();
+
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    this.scene.environment = this.envRT.texture;
+    this.scene.environmentIntensity = 0.6;
+    pmrem.dispose();
+
+    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+    this.camera.position.set(0, 1.4, 9.5);
+
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.06;
+    this.controls.minDistance = 2.5;
+    this.controls.maxDistance = 32;
+
+    this._setupLights();
+    this._setupBokehParticles();
+
+    this.activeModule = null;
+    this.state = {};
+    this.paused = false;
+    this.speed = 1.0;
+    this.elapsed = 0;
+    this.tween = null;
+
+    this._resizeObserver = new ResizeObserver(() => this.resize());
+    if (canvas.parentElement) this._resizeObserver.observe(canvas.parentElement);
+    this.resize();
+
+    this._lastTime = performance.now();
+    this._raf = requestAnimationFrame((now) => this._loop(now));
+  }
+
+  _setupLights() {
+    this.scene.add(new THREE.HemisphereLight(0xffe4e6, 0x0f172a, 0.75));
+    const key = new THREE.DirectionalLight(0xfff5f5, 2.1);
+    key.position.set(5, 10, 8);
+    this.scene.add(key);
+
+    const rim = new THREE.DirectionalLight(0x38bdf8, 0.85);
+    rim.position.set(-8, 3, -7);
+    this.scene.add(rim);
+  }
+
+  _setupBokehParticles() {
+    const count = 90;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 26;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 16;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 20 - 3;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 0.06,
+      transparent: true,
+      opacity: 0.25,
+      depthWrite: false,
+    });
+    this.bokeh = new THREE.Points(geo, mat);
+    this.scene.add(this.bokeh);
+  }
+
+  mountTo(containerEl) {
+    if (!containerEl) return;
+    this._resizeObserver.disconnect();
+    containerEl.appendChild(this.canvas);
+    this._resizeObserver.observe(containerEl);
+    this.resize();
+  }
+
+  resize() {
+    const parent = this.canvas.parentElement;
+    if (!parent) return;
+    const w = Math.max(1, parent.clientWidth);
+    const h = Math.max(1, parent.clientHeight);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h, false);
+  }
+
+  loadModule(mod) {
+    if (this.activeModule) {
+      this.scene.remove(this.activeModule.group);
+      this._disposeObject(this.activeModule.group);
+    }
+    this.activeModule = mod;
+    this.elapsed = 0;
+    this.state = { ...(mod?.defaultState || {}) };
+    if (mod) {
+      this.scene.add(mod.group);
+      if (typeof mod.applyState === 'function') mod.applyState(this.state);
+      const cam = mod.cameraPresets?.[0];
+      if (cam) this.setCameraImmediate(cam.position, cam.target);
+    }
+  }
+
+  setState(patch) {
+    this.state = { ...this.state, ...patch };
+    if (this.activeModule?.applyState) this.activeModule.applyState(this.state);
+  }
+
+  setCameraImmediate(pos, target = [0, 0, 0]) {
+    this.tween = null;
+    this.camera.position.set(pos[0], pos[1], pos[2]);
+    this.controls.target.set(target[0], target[1], target[2]);
+    this.controls.update();
+  }
+
+  focusCamera(pos, target = [0, 0, 0], duration = 0.7) {
+    this.tween = {
+      t: 0,
+      duration,
+      startPos: this.camera.position.clone(),
+      endPos: new THREE.Vector3(...pos),
+      startTarget: this.controls.target.clone(),
+      endTarget: new THREE.Vector3(...target),
+    };
+  }
+
+  _loop(now) {
+    this._raf = requestAnimationFrame((t) => this._loop(t));
+    const rawDt = Math.min((now - this._lastTime) / 1000, 0.05);
+    this._lastTime = now;
+
+    if (this.tween) {
+      this.tween.t += rawDt / this.tween.duration;
+      const k = Math.min(1, this.tween.t);
+      const ease = 1 - Math.pow(1 - k, 3);
+      this.camera.position.lerpVectors(this.tween.startPos, this.tween.endPos, ease);
+      this.controls.target.lerpVectors(this.tween.startTarget, this.tween.endTarget, ease);
+      if (k >= 1) this.tween = null;
+    }
+
+    this.controls.update();
+    if (this.bokeh) this.bokeh.rotation.y += rawDt * 0.01;
+
+    const dt = this.paused ? 0 : rawDt * this.speed;
+    this.elapsed += dt;
+
+    if (this.activeModule?.update) {
+      this.activeModule.update(dt, this.elapsed, this.state);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    if (this.onTick) this.onTick(this.elapsed, this.state);
+  }
+
+  _disposeObject(obj) {
+    obj.traverse((child) => {
+      if (child.geometry) child.geometry.dispose();
+      if (child.material) {
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        for (const m of mats) m.dispose();
+      }
+    });
+  }
+}

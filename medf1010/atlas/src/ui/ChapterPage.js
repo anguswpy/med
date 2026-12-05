@@ -1,0 +1,127 @@
+export function renderCourseOverview(container, lectures, onSelect) {
+  container.innerHTML = `
+    <div class="ch-header">
+      <h1>MEDF1010 Foundation Course for Health Sciences I</h1>
+      <p>Interactive Medical Atlas — 3D simulators, 2D kinetics labs, animated diagrams, and reference tables.</p>
+    </div>
+    <div class="overview-grid">
+      ${lectures
+        .map(
+          (l) => `
+        <button class="overview-card" data-ov="${l.id}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="rail-code">${l.id}</span>
+            <span class="rail-badge ${l.mode === '3d' ? 'b3d' : l.mode === '2d' ? 'b2d' : ''}">
+              ${l.mode === '3d' ? '3D Lab' : l.mode === '2d' ? '2D Lab' : 'Diagram'}
+            </span>
+          </div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--text-primary);margin-bottom:4px;">${l.title}</div>
+          <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.45;">${l.subtitle}</div>
+        </button>`
+        )
+        .join('')}
+    </div>
+  `;
+  container.querySelectorAll('[data-ov]').forEach((btn) => {
+    btn.addEventListener('click', () => onSelect(btn.dataset.ov));
+  });
+}
+
+export function renderChapterPage(container, lec, sim, sceneManager, handlers) {
+  const is3D = lec.mode === '3d' && sim;
+  const is2D = lec.mode === '2d';
+  const hasDiagram = !!lec.diagramSvg;
+
+  container.innerHTML = `
+    <header class="ch-header">
+      <h1>${lec.id} • ${lec.title}</h1>
+      <p>${lec.subtitle}</p>
+    </header>
+
+    ${is3D ? `
+      <section class="figure-3d-card">
+        <div id="inline-3d-stage" class="figure-stage">
+          <div class="figure-stage-badge">${sim.contextPill}</div>
+          <div id="inline-tour-banner" class="figure-tour-banner hidden"></div>
+        </div>
+        <div id="inline-3d-dock" class="figure-dock"></div>
+        <div class="figure-caption">
+          <span><strong>Interactive 3D Figure:</strong> Drag to orbit • Scroll to zoom • Right-drag to pan</span>
+          <div class="legend-strip">
+            ${sim.legend.map((l) => `<span class="legend-chip"><span class="swatch" style="background:${l.color};"></span>${l.label}</span>`).join('')}
+          </div>
+        </div>
+      </section>
+    ` : ''}
+
+    ${is2D ? `<section id="inline-2d-host" class="section-card"></section>` : ''}
+
+    ${hasDiagram ? `
+      <section class="section-card">
+        <h2>${lec.diagramTitle}</h2>
+        ${lec.diagramSvg}
+      </section>
+    ` : ''}
+
+    ${lec.table ? `
+      <section class="section-card">
+        <h2>${lec.table.title}</h2>
+        <table class="atlas-table">
+          <thead><tr>${lec.table.headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${lec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      </section>
+    ` : ''}
+  `;
+
+  if (is3D) {
+    const stage = container.querySelector('#inline-3d-stage');
+    sceneManager.mountTo(stage);
+    renderFigureDock(container.querySelector('#inline-3d-dock'), sim, sceneManager, handlers, false);
+  }
+}
+
+export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false) {
+  const s = sceneManager.state;
+  const tele = sim.getTelemetry ? sim.getTelemetry(s) : [];
+  const pct = `${((s.time || 0) / 1000) * 100}%`;
+  dockEl.innerHTML = `
+    <div class="dock-row">
+      <div class="dock-pills">
+        ${sim.scenarios.map((sc) => `<button class="dock-pill ${s.scenario === sc.id ? 'active' : ''}" data-sc="${sc.id}">${sc.label}</button>`).join('')}
+      </div>
+      <div class="dock-tele">
+        ${tele.map((t) => `<span><strong>${t.val}</strong> ${t.lbl}</span>`).join('')}
+      </div>
+    </div>
+    <div class="dock-row">
+      <button id="dock-cta" class="dock-cta">${s.running ? sim.primaryAction.labelRunning : sim.primaryAction.labelIdle}</button>
+      <input id="dock-scrubber" class="dock-scrubber" type="range" min="0" max="1000" value="${Math.round(s.time || 0)}" style="--pct:${pct};" />
+      <div class="dock-pills">
+        <button id="dock-tour" class="dock-pill">Guided Tour</button>
+        <button id="dock-reset" class="dock-pill">Reset View</button>
+        ${inFullscreen ? '' : '<button id="dock-fs" class="dock-pill">Expand Fullscreen</button>'}
+      </div>
+    </div>
+  `;
+
+  dockEl.querySelectorAll('[data-sc]').forEach((b) => {
+    b.addEventListener('click', () => {
+      sceneManager.setState({ scenario: b.dataset.sc });
+      renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen);
+    });
+  });
+  dockEl.querySelector('#dock-cta').addEventListener('click', () => {
+    sim.primaryAction.onTrigger(sceneManager.state);
+    renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen);
+  });
+  dockEl.querySelector('#dock-scrubber').addEventListener('input', (e) => {
+    const val = parseFloat(e.target.value);
+    e.target.style.setProperty('--pct', `${(val / 1000) * 100}%`);
+    sceneManager.setState({ time: val, running: false });
+  });
+  dockEl.querySelector('#dock-tour').addEventListener('click', () => handlers.onStartTour());
+  dockEl.querySelector('#dock-reset').addEventListener('click', () => handlers.onResetView());
+  const fsBtn = dockEl.querySelector('#dock-fs');
+  if (fsBtn) fsBtn.addEventListener('click', () => handlers.onOpenFullscreen());
+}
