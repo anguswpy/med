@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amino Acids & Proteins — Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SYSTEM-AWARE LIGHT/DARK THEME
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.38);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #8b5cf6, #0ea5e9);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    html.dark .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); filter: none; }
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-track {
+      width: 115px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Interactive pI & Folding Lab */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .canvas-box {
+      width: 100%;
+      height: 310px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ctrl-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+    }
+    .ctrl-card label.title {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ro-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+    .ro-card .ro-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .ro-card .ro-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Sequencer */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 3: Classifiers */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <!-- Alpha-Helix / Protein Ribbon SVG Icon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6c4-3 12 3 16 0"></path>
+              <path d="M4 12c4-3 12 3 16 0"></path>
+              <path d="M4 18c4-3 12 3 16 0"></path>
+              <line x1="8" y1="6" x2="8" y2="12"></line>
+              <line x1="16" y1="12" x2="16" y2="18"></line>
+            </svg>
+          </div>
+          <div>
+            <h1>Amino Acids & Proteins — Mastery Studio</h1>
+            <p>MEDF1010 Chapter 02 • 45 Typing Drills • pI & Folding Labs • 5 Classifiers • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak" id="streak-pill" title="Best Streak: 0">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset Progress</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill (45)</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. pI & Folding Lab</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Rapid Classifiers (5)</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical MCQs (22)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (45 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 45</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="typing-badge" class="badge">Topic</span>
+            <span id="typing-ref" style="font-size:0.74rem; font-family:var(--font-mono); color:var(--text-muted);">Slide Ref</span>
+          </div>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div>
+            <span>Match signal:</span>
+            <span class="signal-track"><span id="signal-fill" class="signal-fill" style="display:block;"></span></span>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Submit / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (Length → 1st Letters → Half)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: INTERACTIVE pI & FOLDING LAB (3 SUB-LABS)
+         ========================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="sub-tabs">
+        <button id="lab-tab-pi" class="btn btn-primary" onclick="switchLabSub('pi')">⚖️ Lab A: Ionization & pI Simulator</button>
+        <button id="lab-tab-uv" class="btn" onclick="switchLabSub('uv')">🌈 Lab B: UV-Vis & Protein Folding</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 Lab C: 4 Pathway Sequencers</button>
+      </div>
+
+      <!-- LAB A: AMINO ACID IONIZATION & pI CHARGE SIMULATOR -->
+      <div id="lab-sub-pi" class="card">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Amino Acid Ionization & pI Charge Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Select an amino acid or therapeutic antibody and sweep pH (1.0–13.0) to observe protonation, net charge, solubility, and membrane electrostatics.</p>
+          </div>
+          <span id="pi-charge-badge" class="badge ok">Net Charge: 0 (Zwitterion)</span>
+        </div>
+
+        <div id="pi-mol-pills" class="pill-group" style="margin-bottom:10px;"></div>
+
+        <div class="canvas-box">
+          <canvas id="pi-canvas"></canvas>
+        </div>
+
+        <div class="ctrl-grid">
+          <div class="ctrl-card">
+            <label class="title"><span>Solution pH</span><span id="lbl-ph" style="color:var(--primary);">7.4</span></label>
+            <input id="sl-ph" type="range" min="1.0" max="13.0" step="0.1" value="7.4" oninput="updatePiUI()" />
+            <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted); font-family:var(--font-mono);">
+              <span>1.0 (Acid)</span><span>7.0</span><span>13.0 (Base)</span>
+            </div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title"><span>Quick pH Presets</span></label>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn" style="padding:5px 9px; font-size:0.74rem;" onclick="setPhPreset(2.0)">Stomach pH 2.0</button>
+              <button class="btn btn-primary" style="padding:5px 9px; font-size:0.74rem;" onclick="setExactPi()">Exact pI (Zwitterion)</button>
+              <button class="btn" style="padding:5px 9px; font-size:0.74rem;" onclick="setPhPreset(7.4)">Blood pH 7.4</button>
+              <button class="btn" style="padding:5px 9px; font-size:0.74rem;" onclick="setPhPreset(11.0)">Basic pH 11.0</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="readout-grid">
+          <div class="ro-card"><div class="ro-lbl">Molecule pI</div><div id="ro-pi" class="ro-val">5.97</div></div>
+          <div class="ro-card"><div class="ro-lbl">Net Charge</div><div id="ro-net" class="ro-val">0 (Zwitterion)</div></div>
+          <div class="ro-card"><div class="ro-lbl">Water Solubility</div><div id="ro-sol" class="ro-val">High</div></div>
+          <div class="ro-card"><div class="ro-lbl">Electrophoresis</div><div id="ro-elec" class="ro-val">Stationary</div></div>
+        </div>
+
+        <div id="pi-explain" class="feedback-box ok" style="margin-top:12px; font-size:0.85rem;"></div>
+      </div>
+
+      <!-- LAB B: UV-VIS ABSORBANCE & PROTEIN FOLDING EXPLORER -->
+      <div id="lab-sub-uv" class="card hidden">
+        <div class="pill-group" style="margin-bottom:14px;">
+          <button class="pill active" id="uv-tab-spec" onclick="switchUvSub('spec')">1. UV-Vis Absorbance Spectrum (230–310 nm)</button>
+          <button class="pill" id="uv-tab-fold" onclick="switchUvSub('fold')">2. Protein Folding & Misfolding Visualizer</button>
+        </div>
+
+        <!-- Sub-tab 1: UV-Vis Spectrum -->
+        <div id="uv-sub-spec">
+          <div class="toolbar" style="margin-bottom:6px;">
+            <div>
+              <h2 style="margin:0; font-size:1.05rem;">Aromatic Amino Acid UV-Vis Spectrum (230–310 nm)</h2>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Scrub wavelength to inspect why proteins are quantified at 280 nm (Trp & Tyr) vs. 260 nm (Phe).</p>
+            </div>
+            <span id="uv-wl-badge" class="badge">λ = 280 nm</span>
+          </div>
+          <div class="canvas-box"><canvas id="uv-canvas"></canvas></div>
+          <div class="ctrl-card" style="margin-top:10px;">
+            <label class="title"><span>Wavelength Scrubber (nm)</span><span id="lbl-wl">280 nm</span></label>
+            <input id="sl-wl" type="range" min="230" max="310" step="1" value="280" oninput="drawUvCanvas()" />
+            <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+              <button class="btn" style="padding:4px 10px; font-size:0.74rem;" onclick="setWl(260)">Jump to 260 nm (Phe)</button>
+              <button class="btn btn-primary" style="padding:4px 10px; font-size:0.74rem;" onclick="setWl(280)">Jump to 280 nm (Trp & Tyr)</button>
+            </div>
+          </div>
+          <div id="uv-readout" class="feedback-box" style="margin-top:10px; background:var(--surface-2); font-size:0.85rem;"></div>
+        </div>
+
+        <!-- Sub-tab 2: Protein Folding & Misfolding -->
+        <div id="uv-sub-fold" class="hidden">
+          <div class="toolbar" style="margin-bottom:6px;">
+            <div>
+              <h2 style="margin:0; font-size:1.05rem;">Protein Folding & Conformational Misfolding Explorer</h2>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Compare healthy hydrophobic core folding with Sickle Cell Anemia (HbS) and Prion Disease (PrPSc).</p>
+            </div>
+            <span id="fold-badge" class="badge ok">Normal Globular Folding</span>
+          </div>
+          <div class="pill-group" style="margin-bottom:10px;">
+            <button class="pill active" id="fmode-normal" onclick="setFoldMode('normal')">1. Normal Globular Folding</button>
+            <button class="pill" id="fmode-sickle" onclick="setFoldMode('sickle')">2. Sickle Cell (HbA → HbS)</button>
+            <button class="pill" id="fmode-prion" onclick="setFoldMode('prion')">3. Prion Conversion (PrPc → PrPSc)</button>
+          </div>
+          <div class="canvas-box"><canvas id="fold-canvas"></canvas></div>
+          <div id="fold-explain" class="feedback-box ok" style="margin-top:10px; font-size:0.85rem;"></div>
+        </div>
+      </div>
+
+      <!-- LAB C: 4 INTERACTIVE PATHWAY SEQUENCERS -->
+      <div id="lab-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-dna" onclick="loadSequence('dna')">1. DNA → 4° Protein (5)</button>
+            <button class="pill" id="seq-pill-ab" onclick="loadSequence('ab')">2. Antibody Targeting (5)</button>
+            <button class="pill" id="seq-pill-hbs" onclick="loadSequence('hbs')">3. Sickle Cell HbS (5)</button>
+            <button class="pill" id="seq-pill-prion" onclick="loadSequence('prion')">4. Prion Propagation (5)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+         ========================================================== -->
+    <section id="mode-class" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="cdeck-aa20" onclick="loadClassifier('aa20')">1. 20 Amino Acids (20)</button>
+            <button class="pill" id="cdeck-codes" onclick="loadClassifier('codes')">2. Tricky 1-Letter Codes (16)</button>
+            <button class="pill" id="cdeck-ph74" onclick="loadClassifier('ph74')">3. Charge at pH 7.4 (12)</button>
+            <button class="pill" id="cdeck-levels" onclick="loadClassifier('levels')">4. 1°–4° Structure (12)</button>
+            <button class="pill" id="cdeck-helix" onclick="loadClassifier('helix')">5. Helix & Misfolding (12)</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0/0 (0%)</span>
+            <button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="loadClassifier(state.classKey)">↺ Replay</button>
+          </div>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–5</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          </div>
+          <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
+          <div id="class-buckets" class="bucket-grid"></div>
+          <div id="class-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0 (0%)</span>
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This clears your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 45 TYPING CARDS, 4 SEQUENCERS, 5 CLASSIFIERS, 22 CLINICAL MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Basics & Structure',
+      'R-Groups & Codes',
+      'pI, Charge & UV',
+      '1°–4° Structure',
+      'Misfolding Disorders'
+    ];
+
+    const TYPING_CARDS = [
+      // Basics & Structure (8 cards)
+      { id:'c1', topic:'Basics & Structure', ref:'Slide 3', prompt:'Hydrocarbons consist only of H and C, whereas carbohydrates and lipids are composed of H, C, and [___].', answer:'oxygen', aliases:['o'], exp:'Elemental progression: Hydrocarbons (H, C) → Carbs/Lipids (H, C, O) → Proteins (H, C, O, N, sometimes S) → Nucleic Acids (+P).' },
+      { id:'c2', topic:'Basics & Structure', ref:'Slide 3', prompt:'Amino acids and proteins always contain H, C, O, and nitrogen (N), and some (Cys, Met) also contain [___].', answer:'sulfur', aliases:['sulphur','s'], exp:'Cysteine (-SH) and Methionine (-S-CH3) contain sulfur.' },
+      { id:'c3', topic:'Basics & Structure', ref:'Slide 5', prompt:'Insulin is a peptide hormone produced by pancreatic [___] to lower blood glucose after meals.', answer:'beta-cells', aliases:['beta cells','β-cells','β cells','b-cells','b cells'], exp:'Pancreatic β-cells secrete insulin during hyperglycemia.' },
+      { id:'c4', topic:'Basics & Structure', ref:'Slide 5', prompt:'Human insulin contains [___] amino acids arranged in two chains (A: 21 aa, B: 30 aa) linked by disulfide bonds.', answer:'51', aliases:['51 amino acids','fifty-one'], exp:'Chain A (21 aa) + Chain B (30 aa) = 51 amino acids held by disulfide bridges.' },
+      { id:'c5', topic:'Basics & Structure', ref:'Slide 6', prompt:'Every amino acid has four components covalently bonded to its central [___] carbon: amino group, carboxyl group, H atom, and variable R-group.', answer:'alpha', aliases:['α','a'], exp:'The α-carbon is the central chiral hub of standard amino acids.' },
+      { id:'c6', topic:'Basics & Structure', ref:'Slide 7', prompt:'The ONLY standard human amino acid that is achiral (symmetrical, with R = H) is [___].', answer:'glycine', aliases:['gly','g'], exp:'Glycine has two identical H atoms on its α-carbon, so it lacks chirality.' },
+      { id:'c7', topic:'Basics & Structure', ref:'Slide 7', prompt:'All amino acids utilized by the human body exist exclusively in the [___]-configuration (amino group on the left; laevus = left).', answer:'L', aliases:['l-configuration','l configuration','l-isomer','l isomer'], exp:'L = laevus (left); D = dexter (right). Human proteins use L-amino acids.' },
+      { id:'c8', topic:'Basics & Structure', ref:'Slide 4', prompt:'A protein is a linear [___] of amino acids responsible for cellular functions including enzymes, pumps, motors, receptors, and hormones.', answer:'polymer', aliases:['polypeptide','chain'], exp:'Amino acids polymerize via peptide bonds to form functional proteins.' },
+
+      // R-Groups & Codes (10 cards)
+      { id:'c9', topic:'R-Groups & Codes', ref:'Slide 10', prompt:'Non-polar (hydrophobic) amino acids have hydrocarbon R-groups lacking O/N and cluster in hydrophobic regions such as the interior of [___].', answer:'cell membranes', aliases:['cell membrane','membranes','membrane','protein core'], exp:'The 9 hydrophobic amino acids (Gly, Ala, Val, Leu, Ile, Met, Phe, Trp, Pro) avoid water.' },
+      { id:'c10', topic:'R-Groups & Codes', ref:'Slide 11', prompt:'The 6 polar, uncharged (hydrophilic) amino acids are Ser, Thr, Cys, Tyr, Asn, and [___].', answer:'glutamine', aliases:['gln','q'], exp:'Polar uncharged residues sit on protein surfaces to form H-bonds with water.' },
+      { id:'c11', topic:'R-Groups & Codes', ref:'Slide 12', prompt:'The two acidic (negatively charged at cellular pH) amino acids are aspartate (Asp, D) and [___] (Glu, E).', answer:'glutamate', aliases:['glutamic acid','glu','e'], exp:'Acidic R-groups deprotonate (-COO-) at physiological pH.' },
+      { id:'c12', topic:'R-Groups & Codes', ref:'Slide 12', prompt:'The three basic (positively charged) amino acids are lysine (Lys, K), arginine (Arg, R), and [___] (His, H).', answer:'histidine', aliases:['his','h'], exp:'Basic amino acids carry protonated nitrogen side chains.' },
+      { id:'c13', topic:'R-Groups & Codes', ref:'Slide 13', prompt:'The two sulfur-containing amino acids are methionine (-CH2-CH2-S-CH3) and [___] (-CH2-SH).', answer:'cysteine', aliases:['cys','c'], exp:'Two cysteine -SH groups oxidize to form covalent disulfide (S-S) bonds.' },
+      { id:'c14', topic:'R-Groups & Codes', ref:'Slide 13', prompt:'The three aromatic amino acids are phenylalanine (Phe, F), tyrosine (Tyr, Y), and [___] (Trp, W).', answer:'tryptophan', aliases:['trp','w'], exp:'Aromatic rings confer characteristic UV light absorption.' },
+      { id:'c15', topic:'R-Groups & Codes', ref:'Slide 13', prompt:'[___] (Pro, P) is uniquely classified as an imino acid because its side chain loops back covalently onto its own amino group.', answer:'proline', aliases:['pro','p'], exp:'Proline\'s rigid 5-membered ring restricts backbone rotation.' },
+      { id:'c16', topic:'R-Groups & Codes', ref:'Slide 13', prompt:'The 1-letter abbreviation "W" represents [___], while "Y" represents tyrosine.', answer:'tryptophan', aliases:['trp'], exp:'Mnemonic: tWiptophan (W) and tYrosine (Y).' },
+      { id:'c17', topic:'R-Groups & Codes', ref:'Slide 13', prompt:'The 1-letter abbreviation "K" represents [___], while "R" represents arginine.', answer:'lysine', aliases:['lys'], exp:'K is right next to L in the alphabet (Lysine); aRginine = R.' },
+      { id:'c18', topic:'R-Groups & Codes', ref:'Slide 13', prompt:'The 1-letter code "D" stands for aspartate, "E" for glutamate, "N" for asparagine, and "Q" for [___].', answer:'glutamine', aliases:['gln'], exp:'asparD = D, glutamE = E, asparagiNe = N, Q-tamine = Q.' },
+
+      // pI, Charge & UV (9 cards)
+      { id:'c19', topic:'pI, Charge & UV', ref:'Slide 15', prompt:'At the pH where positive and negative charges balance to a net charge of zero, an amino acid exists as a [___] ("hybrid ion").', answer:'zwitterion', aliases:['zwitter ion'], exp:'Zwitterions carry both + and - charges simultaneously, yielding 0 net charge.' },
+      { id:'c20', topic:'pI, Charge & UV', ref:'Slide 15', prompt:'The exact pH at which an amino acid or protein carries a net electrical charge of zero is its [___] (pI).', answer:'isoelectric point', aliases:['pi'], exp:'At pH = pI, water solubility is at its minimum.' },
+      { id:'c21', topic:'pI, Charge & UV', ref:'Slide 15', prompt:'When environmental pH is LOWER than pI (acidic media, excess H+), an amino acid gains protons and carries a net [___] charge.', answer:'positive', aliases:['+','plus','positive (+)'], exp:'pH < pI → protonated → net positive (+).' },
+      { id:'c22', topic:'pI, Charge & UV', ref:'Slide 15', prompt:'When environmental pH is HIGHER than pI (basic media, excess OH-), an amino acid loses protons and carries a net [___] charge.', answer:'negative', aliases:['-','minus','negative (-)'], exp:'pH > pI → deprotonated → net negative (-).' },
+      { id:'c23', topic:'pI, Charge & UV', ref:'Slide 16', prompt:'Normal physiological human blood pH is tightly maintained at approximately [___].', answer:'7.4', aliases:['ph 7.4'], exp:'Blood pH 7.4 determines the in vivo charge of circulating amino acids and proteins.' },
+      { id:'c24', topic:'pI, Charge & UV', ref:'Slide 16', prompt:'The only three amino acids with pI > 7.4 (thus positively charged at blood pH 7.4) are lysine (9.74), arginine (10.76), and [___] (7.59).', answer:'histidine', aliases:['his','h'], exp:'All other 17 amino acids have pI < 7.4 and carry a net negative charge at pH 7.4.' },
+      { id:'c25', topic:'pI, Charge & UV', ref:'Slide 17', prompt:'Most therapeutic monoclonal antibodies have a pI of [___], making them positively charged in blood (pH 7.4) to attract negatively charged cell membranes.', answer:'8.0-9.0', aliases:['8-9','8.0 to 9.0','8 to 9','8.0–9.0'], exp:'Outer cell membranes are negative (phosphate groups), attracting positively charged antibodies.' },
+      { id:'c26', topic:'pI, Charge & UV', ref:'Slide 18', prompt:'Aromatic amino acids tyrosine and tryptophan strongly absorb UV light at [___] nm, enabling rapid protein concentration measurement.', answer:'280', aliases:['280 nm','280nm'], exp:'Comparing unknown A280 against a standard curve quantifies protein concentration.' },
+      { id:'c27', topic:'pI, Charge & UV', ref:'Slide 18', prompt:'Unlike Tyr and Trp (280 nm), phenylalanine absorbs UV light at a shorter wavelength around [___] nm.', answer:'260', aliases:['260 nm','260nm'], exp:'Phe has a weaker UV absorbance peak near 260 nm.' },
+
+      // 1°–4° Structure (11 cards)
+      { id:'c28', topic:'1°–4° Structure', ref:'Slide 21', prompt:'Primary protein structure is the linear sequence of amino acids linked by [___] bonds, numbered directionally from N-terminus to C-terminus.', answer:'peptide', aliases:['peptide bond','covalent peptide'], exp:'The primary sequence is encoded directly by genomic DNA (transcription → translation).' },
+      { id:'c29', topic:'1°–4° Structure', ref:'Slide 23', prompt:'Secondary protein structures (α-helix and β-conformation) are stabilized exclusively by backbone [___] bonds between C=O and -NH.', answer:'hydrogen', aliases:['h','h-bonds','hydrogen bonds'], exp:'Backbone H-bonds twist or align the polypeptide chain.' },
+      { id:'c30', topic:'1°–4° Structure', ref:'Slide 24', prompt:'In a right-handed α-helix, the C=O group of residue n forms a hydrogen bond with the -NH group of residue [___].', answer:'n+4', aliases:['n + 4','n+4th'], exp:'For example, AA1 bonds to AA5, and AA2 bonds to AA6.' },
+      { id:'c31', topic:'1°–4° Structure', ref:'Slide 28', prompt:'The five amino acids with especially high α-helix forming tendency are remembered by the mnemonic [___] (Met, Ala, Leu, Glu, Lys).', answer:'MALEK', aliases:['m a l e k'], exp:'M, A, L, E, K strongly favor stable α-helix formation.' },
+      { id:'c32', topic:'1°–4° Structure', ref:'Slide 25', prompt:'Because of its bulky, rigid ring structure, [___] severely destabilizes α-helices and is famously called a "helix breaker".', answer:'proline', aliases:['pro','p'], exp:'Glycine (too small/flexible) and bulky aromatics (Trp, Tyr, Phe) also create irregular helical turns.' },
+      { id:'c33', topic:'1°–4° Structure', ref:'Slide 25', prompt:'Placing two amino acids with the SAME charged R-group at positions n and n+4 destabilizes an α-helix due to [___].', answer:'electrostatic repulsion', aliases:['repulsion','charge repulsion'], exp:'Residues n and n+4 stack directly atop each other on the same face of the helix.' },
+      { id:'c34', topic:'1°–4° Structure', ref:'Slide 26', prompt:'In β-conformation (which exists in parallel and [___] forms), R-groups protrude alternately above and below the peptide backbone plane.', answer:'anti-parallel', aliases:['antiparallel','anti parallel'], exp:'Adjacent polypeptide strands form flat pleated sheets via H-bonds.' },
+      { id:'c35', topic:'1°–4° Structure', ref:'Slide 28', prompt:'Sharp [___] connecting β-strands are characteristically enriched in Proline and Glycine ("P&G").', answer:'beta-turns', aliases:['beta turns','β-turns','β-turn','beta-turn','beta turn'], exp:'P&G break α-helices but excel at making tight β-turns.' },
+      { id:'c36', topic:'1°–4° Structure', ref:'Slide 30', prompt:'Tertiary (3°) structure folds into extended [___] proteins or compact globular proteins, stabilized by disulfide, H-bond, ionic, and hydrophobic interactions.', answer:'fibrous', aliases:['fiber-like'], exp:'Fibrous = ordered repetitive ropes; Globular = compact spheres.' },
+      { id:'c37', topic:'1°–4° Structure', ref:'Slide 31', prompt:'The ONLY covalent side-chain bond stabilizing tertiary structure is the [___] bond formed between two cysteine residues.', answer:'disulfide', aliases:['disulphide','s-s','disulfide bond'], exp:'Disulfide (S-S) bridges lock folded tertiary/quaternary conformations.' },
+      { id:'c38', topic:'1°–4° Structure', ref:'Slide 33', prompt:'Adult hemoglobin exhibits quaternary (4°) structure as a [___] tetramer composed of 2 α-globin and 2 β-globin subunits, each holding an iron-heme.', answer:'heteromeric', aliases:['heterotetramer'], exp:'Homomeric = identical subunits; Heteromeric = different subunit types.' },
+
+      // Misfolding Disorders (7 cards)
+      { id:'c39', topic:'Misfolding Disorders', ref:'Slide 35', prompt:'Sickle Cell Anemia is a genetic disorder affecting the [___] subunit of hemoglobin, while the alpha subunit remains completely normal.', answer:'beta', aliases:['β','beta-globin','β-globin','beta subunit'], exp:'Point mutation in the β-globin gene produces abnormal HbS.' },
+      { id:'c40', topic:'Misfolding Disorders', ref:'Slide 35', prompt:'In Sickle Cell Anemia (HbS), normal hydrophilic glutamate at position 6 of the β-subunit is replaced by hydrophobic [___].', answer:'valine', aliases:['val','v'], exp:'HbA has AA6 = Glu; HbS has AA6 = Val.' },
+      { id:'c41', topic:'Misfolding Disorders', ref:'Slide 35', prompt:'Abnormal HbS molecules [___] (stick together), distorting RBCs into rigid sickles that lower O2 capacity and block small blood vessels.', answer:'aggregate', aliases:['polymerize','clump'], exp:'Exposed hydrophobic Val6 patches cause deoxygenated HbS polymerization.' },
+      { id:'c42', topic:'Misfolding Disorders', ref:'Slide 36', prompt:'Spongiform encephalopathy (e.g., Mad Cow Disease, CJD) is transmitted by a [___] ("Proteinaceous infectious particle"), NOT a virus or bacterium.', answer:'prion', aliases:['prions'], exp:'Prions are purely proteinaceous infectious agents lacking nucleic acid.' },
+      { id:'c43', topic:'Misfolding Disorders', ref:'Slide 37', prompt:'Normal cellular [___] is a neuronal surface glycoprotein for cell adhesion and oxidative stress defense, organized mostly in α-helices.', answer:'PrPc', aliases:['prp c','prp^c'], exp:'PrPc is harmless, soluble, and rich in α-helices.' },
+      { id:'c44', topic:'Misfolding Disorders', ref:'Slide 38', prompt:'Infectious [___] (where Sc = Scrapie) misfolds its amino acids predominantly into abnormal β-conformations (β-sheets).', answer:'PrPSc', aliases:['prpsc','prp sc','prp^sc'], exp:'α-helix → β-sheet refolding converts PrPc into toxic PrPSc.' },
+      { id:'c45', topic:'Misfolding Disorders', ref:'Slide 36–38', prompt:'Ingested PrPSc enters the nervous system and induces normal PrPc to misfold into PrPSc, causing massive neuron death and [___] holes in brain tissue.', answer:'sponge-like', aliases:['sponge like','spongiform'], exp:'Hence the name "spongiform encephalopathy" (encephalo = brain, pathy = disease).' }
+    ];
+
+    // MODE 2A: IONIZATION MOLECULES
+    const PI_MOLS = [
+      { id:'asp', name:'Aspartate (Asp)', pI:2.77, pka1:1.88, pka2:9.60, pkaR:3.65, rType:'acid', rPos:'-COOH', rNeg:'-COO⁻', note:'Acidic amino acid (pI 2.77). At blood pH 7.4, both carboxyls are deprotonated → net charge -1.' },
+      { id:'glu', name:'Glutamate (Glu)', pI:3.22, pka1:2.19, pka2:9.67, pkaR:4.25, rType:'acid', rPos:'-COOH', rNeg:'-COO⁻', note:'Acidic amino acid (pI 3.22). Substituted by Val in Sickle Cell Anemia (HbS).' },
+      { id:'cys', name:'Cysteine (Cys)', pI:5.07, pka1:1.96, pka2:8.18, pkaR:8.3, rType:'neutral', rPos:'-CH₂SH', rNeg:'-CH₂SH', note:'Polar uncharged thiol (-SH, pI 5.07). Forms covalent disulfide (S-S) bonds.' },
+      { id:'gly', name:'Glycine (Gly)', pI:5.97, pka1:2.34, pka2:9.60, pkaR:null, rType:'neutral', rPos:'-H', rNeg:'-H', note:'Achiral neutral amino acid (pI 5.97). Zwitterion spans pH ~2.4 to ~9.6; slightly negative at blood pH 7.4.' },
+      { id:'his', name:'Histidine (His)', pI:7.59, pka1:1.82, pka2:9.17, pkaR:6.00, rType:'base', rPos:'-Imid⁺', rNeg:'-Imid', note:'Basic amino acid (pI 7.59, just above blood pH 7.4) → slight net positive charge in blood.' },
+      { id:'mab', name:'Therapeutic Antibody', pI:8.50, pka1:null, pka2:null, pkaR:null, rType:'antibody', note:'Engineered with pI 8.0–9.0 (> blood pH 7.4) so it carries a net POSITIVE charge in blood, electrostatically attracting negatively charged cell membranes (phosphate groups)!' },
+      { id:'lys', name:'Lysine (Lys)', pI:9.74, pka1:2.18, pka2:8.95, pkaR:10.53, rType:'base', rPos:'-NH₃⁺', rNeg:'-NH₂', note:'Basic amino acid (pI 9.74 >> blood pH 7.4) → strongly positive (+1) in blood.' },
+      { id:'arg', name:'Arginine (Arg)', pI:10.76, pka1:2.17, pka2:9.04, pkaR:12.48, rType:'base', rPos:'-Guan⁺', rNeg:'-Guan', note:'Most basic standard amino acid (pI 10.76) → strongly positive (+1) in blood.' }
+    ];
+
+    // MODE 2C: 4 INTERACTIVE PATHWAY SEQUENCERS
+    const SEQUENCES = {
+      dna: {
+        desc: 'Click the 5 stages from Genomic DNA to Functional Quaternary Protein in exact order:',
+        steps: [
+          'Transcription: Genomic DNA blueprint is transcribed into mRNA',
+          'Translation (1° Structure): Ribosomes link L-amino acids via peptide bonds from N-terminus to C-terminus',
+          'Secondary (2°) Folding: Backbone C=O and -NH hydrogen bonds form α-helices (n to n+4) and β-sheets',
+          'Tertiary (3°) Folding: R-group interactions (disulfide, ionic, H-bond, hydrophobic core) fold the 3D domain',
+          'Quaternary (4°) Assembly: Multiple polypeptide subunits assemble into a functional multimeric complex (e.g., α2β2 Hb)'
+        ]
+      },
+      ab: {
+        desc: 'Click the 5 steps of Therapeutic Antibody Charge & Membrane Targeting in exact order:',
+        steps: [
+          'Therapeutic monoclonal antibodies are engineered with a high isoelectric point (pI 8.0–9.0)',
+          'Antibodies are administered intravenously into human blood at physiological pH 7.4',
+          'Because blood pH (7.4) is lower than antibody pI (8.0–9.0), the antibodies acquire a net positive charge',
+          'Positively charged antibodies are electrostatically attracted to negatively charged membrane phosphate groups',
+          'Antibody locks onto target cell-surface antigen to trigger immune destruction of infected/cancer cells'
+        ]
+      },
+      hbs: {
+        desc: 'Click the 5 steps of Sickle Cell Anemia (HbS) Pathogenesis in exact order:',
+        steps: [
+          'A genetic point mutation occurs in the β-globin gene (while α-globin remains normal)',
+          'At position 6 (AA6) of the β-subunit, hydrophilic Glutamate (Glu) is substituted by hydrophobic Valine (Val)',
+          'Exposed hydrophobic Val6 patches cause deoxygenated HbS molecules to aggregate into stiff fibers',
+          'Normal round biconcave RBCs distort into rigid, fragile sickle shapes with reduced O2 capacity',
+          'Sticky sickled RBCs clump together, blocking blood flow in narrow capillaries'
+        ]
+      },
+      prion: {
+        desc: 'Click the 5 steps of Prion Propagation & Spongiform Encephalopathy in exact order:',
+        steps: [
+          'Host ingests infected neural tissue containing abnormal β-sheet prion protein (PrPSc)',
+          'PrPSc enters the host central nervous system without any bacterial, viral, or nucleic acid genome',
+          'Abnormal PrPSc contacts normal neuronal surface glycoprotein PrPc (which is rich in α-helices)',
+          'PrPSc induces normal PrPc to unfold and refold into abnormal β-conformation PrPSc',
+          'Accumulating misfolded PrPSc aggregates kill neurons, leaving characteristic sponge-like holes in the brain'
+        ]
+      }
+    };
+
+    // MODE 3: 5 RAPID-FIRE CLASSIFIERS
+    const CLASSIFIERS = {
+      aa20: {
+        buckets: ['Non-polar (Hydrophobic)', 'Polar Uncharged', 'Acidic (Neg)', 'Basic (Pos)'],
+        items: [
+          { p:'Glycine (Gly, G) — R = -H', a:'Non-polar (Hydrophobic)', e:'Achiral hydrophobic amino acid.' },
+          { p:'Alanine (Ala, A) — R = -CH3', a:'Non-polar (Hydrophobic)', e:'Aliphatic non-polar.' },
+          { p:'Valine (Val, V) — Branched hydrocarbon', a:'Non-polar (Hydrophobic)', e:'Hydrophobic (substitutes Glu6 in HbS).' },
+          { p:'Leucine (Leu, L) — Branched hydrocarbon', a:'Non-polar (Hydrophobic)', e:'Hydrophobic.' },
+          { p:'Isoleucine (Ile, I) — Branched hydrocarbon', a:'Non-polar (Hydrophobic)', e:'Hydrophobic.' },
+          { p:'Methionine (Met, M) — Sulfur thioether', a:'Non-polar (Hydrophobic)', e:'Non-polar sulfur-containing.' },
+          { p:'Phenylalanine (Phe, F) — Benzene ring', a:'Non-polar (Hydrophobic)', e:'Aromatic hydrophobic (UV 260 nm).' },
+          { p:'Tryptophan (Trp, W) — Indole ring', a:'Non-polar (Hydrophobic)', e:'Aromatic hydrophobic (strong UV 280 nm).' },
+          { p:'Proline (Pro, P) — Rigid imino ring', a:'Non-polar (Hydrophobic)', e:'Non-polar helix breaker.' },
+          { p:'Serine (Ser, S) — R = -CH2OH', a:'Polar Uncharged', e:'Polar hydroxyl group.' },
+          { p:'Threonine (Thr, T) — R = -CH(OH)CH3', a:'Polar Uncharged', e:'Polar hydroxyl group.' },
+          { p:'Cysteine (Cys, C) — R = -CH2SH', a:'Polar Uncharged', e:'Polar thiol; forms disulfide bonds.' },
+          { p:'Tyrosine (Tyr, Y) — Phenolic -OH ring', a:'Polar Uncharged', e:'Polar aromatic (UV 280 nm).' },
+          { p:'Asparagine (Asn, N) — Amide side chain', a:'Polar Uncharged', e:'Polar uncharged amide.' },
+          { p:'Glutamine (Gln, Q) — Amide side chain', a:'Polar Uncharged', e:'Polar uncharged amide.' },
+          { p:'Aspartate (Asp, D) — R = -CH2COO-', a:'Acidic (Neg)', e:'Acidic negatively charged (pI 2.77).' },
+          { p:'Glutamate (Glu, E) — R = -CH2CH2COO-', a:'Acidic (Neg)', e:'Acidic negatively charged (pI 3.22).' },
+          { p:'Lysine (Lys, K) — Terminal -NH3+', a:'Basic (Pos)', e:'Basic positively charged (pI 9.74).' },
+          { p:'Arginine (Arg, R) — Guanidinium group', a:'Basic (Pos)', e:'Basic positively charged (pI 10.76).' },
+          { p:'Histidine (His, H) — Imidazole ring', a:'Basic (Pos)', e:'Basic amino acid (pI 7.59).' }
+        ]
+      },
+      codes: {
+        // Per-item 4 choices for rapid 1-letter <-> Amino Acid matching!
+        items: [
+          { p:'1-Letter Code: "W"', opts:['Tryptophan (Trp)','Tyrosine (Tyr)','Phenylalanine (Phe)','Valine (Val)'], a:'Tryptophan (Trp)', e:'W = Tryptophan (Trp).' },
+          { p:'1-Letter Code: "Y"', opts:['Tyrosine (Tyr)','Tryptophan (Trp)','Lysine (Lys)','Glycine (Gly)'], a:'Tyrosine (Tyr)', e:'Y = Tyrosine (Tyr).' },
+          { p:'1-Letter Code: "F"', opts:['Phenylalanine (Phe)','Proline (Pro)','Tryptophan (Trp)','Methionine (Met)'], a:'Phenylalanine (Phe)', e:'F = Fenylalanine / Phenylalanine (Phe).' },
+          { p:'1-Letter Code: "K"', opts:['Lysine (Lys)','Leucine (Leu)','Arginine (Arg)','Glutamine (Gln)'], a:'Lysine (Lys)', e:'K = Lysine (Lys).' },
+          { p:'1-Letter Code: "R"', opts:['Arginine (Arg)','Asparagine (Asn)','Proline (Pro)','Threonine (Thr)'], a:'Arginine (Arg)', e:'R = aRginine (Arg).' },
+          { p:'1-Letter Code: "D"', opts:['Aspartate (Asp)','Glutamate (Glu)','Asparagine (Asn)','Alanine (Ala)'], a:'Aspartate (Asp)', e:'D = asparDate / Aspartate (Asp).' },
+          { p:'1-Letter Code: "E"', opts:['Glutamate (Glu)','Glutamine (Gln)','Aspartate (Asp)','Serine (Ser)'], a:'Glutamate (Glu)', e:'E = glutamE / Glutamate (Glu).' },
+          { p:'1-Letter Code: "Q"', opts:['Glutamine (Gln)','Glutamate (Glu)','Glycine (Gly)','Cysteine (Cys)'], a:'Glutamine (Gln)', e:'Q = Q-tamine / Glutamine (Gln).' },
+          { p:'1-Letter Code: "N"', opts:['Asparagine (Asn)','Alanine (Ala)','Arginine (Arg)','Aspartate (Asp)'], a:'Asparagine (Asn)', e:'N = asparagiNe (Asn).' },
+          { p:'1-Letter Code: "P"', opts:['Proline (Pro)','Phenylalanine (Phe)','Glycine (Gly)','Histidine (His)'], a:'Proline (Pro)', e:'P = Proline (Pro, imino acid).' },
+          { p:'1-Letter Code: "G"', opts:['Glycine (Gly)','Glutamate (Glu)','Glutamine (Gln)','Isoleucine (Ile)'], a:'Glycine (Gly)', e:'G = Glycine (Gly, achiral).' },
+          { p:'1-Letter Code: "M"', opts:['Methionine (Met)','Cysteine (Cys)','Leucine (Leu)','Valine (Val)'], a:'Methionine (Met)', e:'M = Methionine (Met, sulfur).' },
+          { p:'1-Letter Code: "C"', opts:['Cysteine (Cys)','Methionine (Met)','Serine (Ser)','Glycine (Gly)'], a:'Cysteine (Cys)', e:'C = Cysteine (Cys, disulfide).' },
+          { p:'1-Letter Code: "H"', opts:['Histidine (His)','Isoleucine (Ile)','Lysine (Lys)','Threonine (Thr)'], a:'Histidine (His)', e:'H = Histidine (His, pI 7.59).' },
+          { p:'1-Letter Code: "I"', opts:['Isoleucine (Ile)','Leucine (Leu)','Lysine (Lys)','Alanine (Ala)'], a:'Isoleucine (Ile)', e:'I = Isoleucine (Ile).' },
+          { p:'1-Letter Code: "L"', opts:['Leucine (Leu)','Lysine (Lys)','Isoleucine (Ile)','Valine (Val)'], a:'Leucine (Leu)', e:'L = Leucine (Leu).' }
+        ]
+      },
+      ph74: {
+        buckets: ['Net Negative (pI < 7.4)', 'Net Positive (pI > 7.4)', 'Zwitterion (at pH = pI)'],
+        items: [
+          { p:'Aspartate (pI 2.77) in blood (pH 7.4)', a:'Net Negative (pI < 7.4)', e:'Blood pH 7.4 is basic relative to pI 2.77.' },
+          { p:'Glutamate (pI 3.22) in blood (pH 7.4)', a:'Net Negative (pI < 7.4)', e:'pH > pI → net negative.' },
+          { p:'Glycine (pI 5.97) in blood (pH 7.4)', a:'Net Negative (pI < 7.4)', e:'pI 5.97 < 7.4 → net negative in blood.' },
+          { p:'Alanine (pI 6.00) in blood (pH 7.4)', a:'Net Negative (pI < 7.4)', e:'pI 6.00 < 7.4 → net negative in blood.' },
+          { p:'Lysine (pI 9.74) in blood (pH 7.4)', a:'Net Positive (pI > 7.4)', e:'pH 7.4 < pI 9.74 → net positive.' },
+          { p:'Arginine (pI 10.76) in blood (pH 7.4)', a:'Net Positive (pI > 7.4)', e:'pH 7.4 < pI 10.76 → net positive.' },
+          { p:'Histidine (pI 7.59) in blood (pH 7.4)', a:'Net Positive (pI > 7.4)', e:'pI 7.59 > 7.4 → slight net positive.' },
+          { p:'Therapeutic Antibody (pI 8.50) in blood (pH 7.4)', a:'Net Positive (pI > 7.4)', e:'Positive charge attracts negative cell membranes.' },
+          { p:'Glycine placed in a pH 5.97 buffer', a:'Zwitterion (at pH = pI)', e:'pH = pI → electrically neutral zwitterion.' },
+          { p:'Lysine placed in a pH 9.74 buffer', a:'Zwitterion (at pH = pI)', e:'pH = pI → net charge 0.' },
+          { p:'Aspartate placed in a pH 2.77 buffer', a:'Zwitterion (at pH = pI)', e:'pH = pI → minimum solubility.' },
+          { p:'Cysteine (pI 5.07) in blood (pH 7.4)', a:'Net Negative (pI < 7.4)', e:'pI 5.07 < 7.4 → net negative.' }
+        ]
+      },
+      levels: {
+        buckets: ['Primary (1°)', 'Secondary (2°)', 'Tertiary (3°)', 'Quaternary (4°)'],
+        items: [
+          { p:'Linear N-terminus to C-terminus amino acid sequence', a:'Primary (1°)', e:'Determined by genomic DNA.' },
+          { p:'Covalent peptide bonds linking consecutive amino acids', a:'Primary (1°)', e:'Defines primary structure.' },
+          { p:'Right-handed α-helix stabilized by n to n+4 backbone H-bonds', a:'Secondary (2°)', e:'Local backbone folding.' },
+          { p:'Parallel and anti-parallel β-pleated sheets', a:'Secondary (2°)', e:'Backbone H-bonds between adjacent strands.' },
+          { p:'Proline & Glycine β-turns', a:'Secondary (2°)', e:'Sharp turns in secondary conformation.' },
+          { p:'Covalent disulfide (S-S) bond between distant Cysteine R-groups', a:'Tertiary (3°)', e:'Stabilizes 3D folding.' },
+          { p:'Hydrophobic core packaging of non-polar side chains', a:'Tertiary (3°)', e:'Drives globular 3D folding in water.' },
+          { p:'Ionic salt bridges between Asp/Glu and Lys/Arg side chains', a:'Tertiary (3°)', e:'R-group tertiary stabilization.' },
+          { p:'Formation of an enzyme\'s 3D active site pocket', a:'Tertiary (3°)', e:'Proper 3° folding creates functional sites.' },
+          { p:'Assembly of 2 α-globin and 2 β-globin subunits in Hemoglobin', a:'Quaternary (4°)', e:'Heteromeric multimeric assembly.' },
+          { p:'Homomeric vs. heteromeric subunit organization', a:'Quaternary (4°)', e:'Applies only to multi-chain proteins.' },
+          { p:'Fibrous vs. globular overall 3D polypeptide fold', a:'Tertiary (3°)', e:'Two major tertiary folding classes.' }
+        ]
+      },
+      helix: {
+        buckets: ['α-Helix Former (MALEK)', 'Helix Breaker & β-Turn (P&G)', 'Sickle Cell (HbS)', 'Prion Disease'],
+        items: [
+          { p:'Methionine (M) & Alanine (A)', a:'α-Helix Former (MALEK)', e:'High α-helix forming tendency.' },
+          { p:'Leucine (L), Glutamate (E) & Lysine (K)', a:'α-Helix Former (MALEK)', e:'Core MALEK helix formers.' },
+          { p:'Proline (P) — bulky rigid ring disrupts spiral', a:'Helix Breaker & β-Turn (P&G)', e:'Classic helix breaker.' },
+          { p:'Glycine (G) — too small/flexible; forms β-turns', a:'Helix Breaker & β-Turn (P&G)', e:'P&G excel at β-turns.' },
+          { p:'β-globin AA6 Glu → Val point mutation', a:'Sickle Cell (HbS)', e:'Hydrophilic to hydrophobic swap.' },
+          { p:'Deoxygenated hemoglobin aggregation & capillary blockage', a:'Sickle Cell (HbS)', e:'Causes anemia and vaso-occlusion.' },
+          { p:'Normal α-globin with abnormal β-globin subunit', a:'Sickle Cell (HbS)', e:'α-chain is unaffected in HbS.' },
+          { p:'PrPc (α-helical) refolding into PrPSc (β-sheet)', a:'Prion Disease', e:'Conformational misfolding cascade.' },
+          { p:'Proteinaceous infectious particle (no DNA/RNA)', a:'Prion Disease', e:'Not bacteria, virus, or parasite.' },
+          { p:'Mad Cow Disease & Creutzfeldt-Jakob Disease (CJD)', a:'Prion Disease', e:'Spongiform encephalopathies.' },
+          { p:'Sponge-like holes from massive neuronal death', a:'Prion Disease', e:'Hallmark brain biopsy pathology.' },
+          { p:'Highest turn frequency (1.91 & 1.64 in Table 3.3)', a:'Helix Breaker & β-Turn (P&G)', e:'Pro (1.91) and Gly (1.64) lead β-turns.' }
+        ]
+      }
+    };
+
+    // MODE 4: 22 CLINICAL & APPLICATION MCQS
+    const MCQ_BANK = [
+      { id:'q1', topic:'pI, Charge & UV', q:'What is the net electrical charge of Aspartate (pI 2.77), Glycine (pI 5.97), and Lysine (pI 9.74) respectively when placed in human blood at physiological pH 7.4?', opts:['Aspartate: Negative; Glycine: Negative; Lysine: Positive.','Aspartate: Positive; Glycine: Neutral; Lysine: Negative.','Aspartate: Negative; Glycine: Positive; Lysine: Positive.','All three are neutral zwitterions at pH 7.4.'], ans:0, rat:'Whenever pH > pI, net charge is negative (Asp 2.77 < 7.4, Gly 5.97 < 7.4). Whenever pH < pI, net charge is positive (Lys 9.74 > 7.4).' },
+      { id:'q2', topic:'pI, Charge & UV', q:'A mixture of Glutamate (pI 3.22), Glycine (pI 5.97), and Arginine (pI 10.76) is separated by electrophoresis in a buffer at pH 6.0. Which way does each amino acid migrate?', opts:['Glutamate (-) migrates toward the positive anode; Arginine (+) toward the negative cathode; Glycine (≈0) stays near the origin.','Arginine migrates toward the positive anode; Glutamate toward the negative cathode.','All three migrate rapidly toward the negative cathode.','All three precipitate at the origin.'], ans:0, rat:'At pH 6.0: Glu (pI 3.22 < 6.0) is negative → anode (+); Arg (pI 10.76 > 6.0) is positive → cathode (-); Gly (pI 5.97 ≈ 6.0) is neutral → stays put.' },
+      { id:'q3', topic:'pI, Charge & UV', q:'Why are most therapeutic monoclonal antibodies engineered with isoelectric points (pI) between 8.0 and 9.0?', opts:['At blood pH 7.4 (pH < pI), the antibodies become positively charged, facilitating electrostatic binding to the negatively charged outer cell membrane (phosphate groups).','At blood pH 7.4, they become neutral zwitterions so they precipitate out of blood.','At blood pH 7.4, they become negatively charged to repel cell membranes.','A pI of 8.0–9.0 allows them to absorb UV light at 260 nm.'], ans:0, rat:'pH 7.4 < pI (8.0–9.0) imparts a net positive charge that attracts negatively charged membrane phospholipids.' },
+      { id:'q4', topic:'pI, Charge & UV', q:'A newly purified protein happens to contain NO Tryptophan (Trp) and NO Tyrosine (Tyr), but contains several Phenylalanine (Phe) residues. What will happen during a standard A280 UV assay?', opts:['It will show minimal absorbance at 280 nm (since Trp and Tyr drive 280 nm absorbance), and will instead absorb weakly around 260 nm due to Phe.','It will show an abnormally massive peak at 280 nm.','It will absorb maximally at 740 nm.','Proteins absorb at 280 nm via Glycine, so A280 will be normal.'], ans:0, rat:'Trp and Tyr strongly absorb at 280 nm, whereas Phe absorbs weakly around 260 nm.' },
+      { id:'q5', topic:'1°–4° Structure', q:'An α-helix contains a Glutamate (Glu, -) at position 10. Which mutation would MOST severely destabilize this α-helix?', opts:['Inserting a Proline at position 12 (helix breaker) OR placing another Glutamate (-) at position 14 (n and n+4 electrostatic repulsion).','Placing an Alanine at position 11 and a Leucine at position 12.','Placing a Lysine (+) at position 14 (forming an attractive salt bridge).','Placing a Methionine at position 13.'], ans:0, rat:'Proline breaks helices via its rigid ring, and identical charges at n (10) and n+4 (14) repel on the same helical face.' },
+      { id:'q6', topic:'1°–4° Structure', q:'Which statement accurately distinguishes Secondary (2°) protein structure from Tertiary (3°) protein structure?', opts:['Secondary structure is stabilized exclusively by peptide backbone H-bonds (C=O···H-N), whereas tertiary structure is stabilized by side-chain (R-group) interactions (disulfide, H-bonds, ionic, hydrophobic).','Secondary structure uses disulfide bonds; tertiary structure uses only peptide bonds.','Tertiary structure only occurs in multimeric proteins like hemoglobin.','Secondary structure is determined by R-group repulsion alone.'], ans:0, rat:'Backbone H-bonds = 2°; Side-chain (R-group) interactions = 3°.' },
+      { id:'q7', topic:'R-Groups & Codes', q:'In an integral membrane protein, a Leucine (Leu) residue embedded inside the hydrophobic lipid bilayer is mutated. Which substitution would MOST severely destabilize membrane anchoring?', opts:['Leucine → Aspartate (non-polar hydrophobic replaced by negatively charged hydrophilic).','Leucine → Valine.','Leucine → Isoleucine.','Leucine → Phenylalanine.'], ans:0, rat:'Introducing a charged hydrophilic residue (Asp) into the hydrophobic membrane core is energetically unfavorable.' },
+      { id:'q8', topic:'Basics & Structure', q:'Which structural summary of Human Insulin is completely accurate?', opts:['51 amino acids total arranged as two chains (A: 21 aa, B: 30 aa) held together by disulfide bonds, secreted by pancreatic β-cells.','146 amino acids arranged as a single α-helical chain with no disulfide bonds.','Four subunits (2α, 2β) each containing an iron-heme group.','Synthesized exclusively from D-amino acids by pancreatic α-cells.'], ans:0, rat:'Insulin has 51 aa across Chain A and Chain B stabilized by covalent Cys-Cys disulfide bonds.' },
+      { id:'q9', topic:'1°–4° Structure', q:'Adult Hemoglobin (HbA) is composed of two α-globin and two β-globin polypeptide chains, each holding an iron-heme group. How is its quaternary structure classified?', opts:['A heteromeric tetramer (4 subunits of two different polypeptide types).','A homomeric tetramer (4 identical subunits).','A monomeric globular protein with no quaternary structure.','A fibrous β-sheet protein.'], ans:0, rat:'Different subunit types (2 α + 2 β) = heteromeric quaternary structure.' },
+      { id:'q10', topic:'Misfolding Disorders', q:'What is the exact molecular defect in Sickle Cell Anemia (HbS)?', opts:['In the β-globin subunit (α-globin is normal), hydrophilic Glutamate at position 6 is replaced by hydrophobic Valine (Glu6Val), causing HbS aggregation and RBC sickling.','In the α-globin subunit, Valine at position 6 is replaced by Glutamate.','A prion converts normal α-helical hemoglobin into β-sheets.','Cysteine disulfide bonds break inside the RBC membrane.'], ans:0, rat:'AA6 Glu → Val on the β-subunit creates a sticky hydrophobic patch that causes deoxygenated HbS fibers to aggregate.' },
+      { id:'q11', topic:'Misfolding Disorders', q:'Why are standard antibiotics and antiviral drugs completely ineffective against Spongiform Encephalopathy (e.g., Mad Cow Disease / CJD)?', opts:['The infectious agent is a Prion ("Proteinaceous infectious particle")—a misfolded protein (PrPSc) with NO bacterial cell wall, viral genome, or nucleic acid.','Prions hide inside red blood cells where drugs cannot reach.','Prions are made of indigestible cellulose.','Prions mutate their DNA every 5 seconds.'], ans:0, rat:'Prions transmit disease purely by inducing conformational misfolding of host PrPc without any DNA/RNA.' },
+      { id:'q12', topic:'Misfolding Disorders', q:'What is the key secondary-structure shift when normal cellular PrPc is converted into infectious PrPSc?', opts:['Normal PrPc is predominantly α-helical (functioning in neuronal adhesion & oxidative stress defense), whereas abnormal PrPSc refolds into β-conformations (β-sheets).','Normal PrPc is β-sheet and PrPSc is α-helical.','PrPSc loses all of its peptide bonds and breaks into free amino acids.','PrPc contains D-amino acids while PrPSc contains L-amino acids.'], ans:0, rat:'α-helix (PrPc) → β-sheet (PrPSc) causes insoluble aggregation and neuronal death.' },
+      { id:'q13', topic:'Basics & Structure', q:'Why is Glycine the ONLY achiral amino acid among the 20 standard amino acids used in human proteins?', opts:['Its R-group is a hydrogen atom (-H), so its α-carbon is bonded to two identical H atoms rather than four different chemical groups.','Its amino group is attached to the right side (D-configuration).','Its side chain forms a cyclic ring with the amino group.','It lacks a carboxyl group.'], ans:0, rat:'Chirality requires 4 different groups on the α-carbon; Glycine has two hydrogens.' },
+      { id:'q14', topic:'pI, Charge & UV', q:'At what pH does a water-soluble protein exhibit its MINIMUM water solubility (and maximum tendency to precipitate out of solution)?', opts:['At its isoelectric point (pH = pI), where net charge is 0 and intermolecular electrostatic repulsion is lost.','At pH 1.0, where net charge is strongly positive.','At pH 13.0, where net charge is strongly negative.','At pH 7.4 regardless of the protein\'s pI.'], ans:0, rat:'Without net charge repulsion at pH = pI, protein molecules aggregate and precipitate.' },
+      { id:'q15', topic:'1°–4° Structure', q:'Which five amino acids have especially high α-helix forming tendency, versus which two are enriched in sharp β-turns?', opts:['α-helix formers: Met, Ala, Leu, Glu, Lys ("MALEK"); β-turns: Proline & Glycine ("P&G").','α-helix formers: Pro & Gly; β-turns: MALEK.','α-helix formers: Trp, Tyr, Phe; β-turns: Val & Ile.','All 20 amino acids have identical α-helix propensity.'], ans:0, rat:'MALEK strongly stabilizes α-helices; P&G break helices and form tight β-turns.' },
+      { id:'q16', topic:'pI, Charge & UV', q:'Which three amino acids are the ONLY ones with pI values above physiological blood pH (7.4)?', opts:['Lysine (9.74), Arginine (10.76), and Histidine (7.59).','Aspartate (2.77), Glutamate (3.22), and Cysteine (5.07).','Glycine (5.97), Alanine (6.00), and Proline (6.30).','Serine, Threonine, and Tyrosine.'], ans:0, rat:'Only the three basic amino acids (Lys, Arg, His) have pI > 7.4.' },
+      { id:'q17', topic:'1°–4° Structure', q:'How do the side chains (R-groups) orient in a β-pleated sheet compared to how hydrogen bonds form in an α-helix?', opts:['In a β-sheet, R-groups protrude alternately above and below the backbone plane with H-bonds between adjacent strands; in an α-helix, H-bonds form intrachain from residue n (C=O) to n+4 (-NH).','In a β-sheet, all R-groups point exclusively upward.','In an α-helix, H-bonds form between residue n and n+1.','β-sheets do not use hydrogen bonds at all.'], ans:0, rat:'Alternating up/down R-groups and inter-strand H-bonds define β-sheets; n to n+4 intra-strand H-bonds define α-helices.' },
+      { id:'q18', topic:'1°–4° Structure', q:'When a newly synthesized globular protein folds in aqueous blood plasma, where are non-polar vs. polar side chains packaged, and why?', opts:['Non-polar side chains pack into the hydrophobic inner core while polar/charged side chains face the aqueous exterior to maximize H-bonding with water and solubility.','Polar side chains bury inside the core while non-polar chains coat the exterior.','Both distribute randomly to minimize hydrophilicity.','Only disulfide bonds fold globular proteins; water plays no role.'], ans:0, rat:'Hydrophobic core packaging stabilizes the native fold and maximizes aqueous solubility.' },
+      { id:'q19', topic:'pI, Charge & UV', q:'When Lysine (pKa1 = 2.18, pKa2 = 8.95, pKa3 = 10.53) is placed in an extremely acidic stomach environment (pH 1.0), what is its net charge?', opts:['+2 (both α-NH3+ and R-group -NH3+ are protonated; α-COOH is neutral).','+1.','0 (Zwitterion).','-1.'], ans:0, rat:'At pH 1.0 (below all three pKa values), all groups are fully protonated: +1 + 1 + 0 = +2.' },
+      { id:'q20', topic:'pI, Charge & UV', q:'When Aspartate (pKa1 = 1.88, pKa3 = 3.65, pKa2 = 9.60) is placed in a strongly basic solution (pH 12.0), what is its net charge?', opts:['-2 (both carboxyl groups are -COO- and α-NH2 is neutral).','-1.','0 (Zwitterion).','+1.'], ans:0, rat:'At pH 12.0 (above all three pKa values), all groups are fully deprotonated: -1 - 1 + 0 = -2.' },
+      { id:'q21', topic:'R-Groups & Codes', q:'Which pair of amino acids both contain sulfur atoms, yet ONLY ONE can form covalent disulfide (S-S) bonds in proteins?', opts:['Cysteine (-CH2-SH, forms disulfide bonds) and Methionine (-CH2-CH2-S-CH3, thioether cannot form disulfide bonds).','Serine and Threonine.','Asparagine and Glutamine.','Phenylalanine and Tryptophan.'], ans:0, rat:'Only Cysteine has a free reactive thiol (-SH) group capable of oxidizing into an S-S disulfide bridge.' },
+      { id:'q22', topic:'Basics & Structure', q:'What determines the exact primary (1°) amino acid sequence of a human polypeptide, and in which direction is it numbered?', opts:['Determined non-randomly by genomic DNA (via transcription and translation), numbered from the N-terminus (amino) to the C-terminus (carboxyl).','Randomly assembled in the cytoplasm, numbered from C-terminus to N-terminus.','Determined by surrounding blood pH.','Assembled from D-amino acids starting at the R-group.'], ans:0, rat:'Genomic DNA dictates the exact N→C primary sequence.' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (medf1010_l02_amino_acids_proteins_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'medf1010_l02_amino_acids_proteins_v1';
+
+    const state = {
+      mode: 'typing',
+      theme: null,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      mcqCorrect: 0,
+      mcqTotal: 0,
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Lab
+      labSub: 'pi',
+      piMolId: 'gly',
+      uvSub: 'spec',
+      foldMode: 'normal',
+      seqKey: 'dna',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // Classifiers
+      classKey: 'aa20',
+      classIdx: 0,
+      classScore: 0,
+      classAttempted: 0,
+      classAnswered: false,
+      classActiveOpts: [],
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 0;
+          state.bestStreak = d.bestStreak || 0;
+          state.mastered = new Set(d.masteredIds || []);
+          state.missed = new Set(d.missedIds || []);
+          state.mcqCorrect = d.mcqCorrect || 0;
+          state.mcqTotal = d.mcqTotal || 0;
+          state.theme = d.theme || null;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          masteredIds: [...state.mastered],
+          missedIds: [...state.missed],
+          mcqCorrect: state.mcqCorrect,
+          mcqTotal: state.mcqTotal,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const dark = state.theme
+        ? state.theme === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      state.theme = dark ? 'dark' : 'light';
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      saveProgress();
+      redrawActiveLab();
+    }
+
+    function updateStatsUI() {
+      const typingMastered = TYPING_CARDS.filter(c => state.mastered.has(c.id)).length;
+      const pct = Math.min(100, Math.round((typingMastered / TYPING_CARDS.length) * 100));
+      const mcqAcc = state.mcqTotal === 0 ? 0 : Math.round((state.mcqCorrect / state.mcqTotal) * 100);
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('streak-pill').title = `Best Streak: ${state.bestStreak}`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal} (${mcqAcc}%)`;
+      document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, ok, xpBase = 10, isMcq = false) {
+      if (isMcq) {
+        state.mcqTotal++;
+        if (ok) state.mcqCorrect++;
+      }
+      if (ok) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.xp += xpBase + Math.min(state.streak * 2, 20);
+        if (id) { state.mastered.add(id); state.missed.delete(id); }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0; state.streak = 0; state.bestStreak = 0;
+      state.mcqCorrect = 0; state.mcqTotal = 0;
+      state.mastered.clear(); state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress(); updateStatsUI();
+      filterTyping(); filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       NAVIGATION & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'lab', 'class', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'lab') redrawActiveLab();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t === 'All' ? `All (${elId === 'typing-pills' ? TYPING_CARDS.length : MCQ_BANK.length})` : t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: ACTIVE RECALL TYPING DRILL (45 CARDS)
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim()
+        .replace(/α/g, 'alpha')
+        .replace(/β/g, 'beta')
+        .replace(/['’\-–—_.,()]/g, ' ')
+        .replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-ref').textContent = c.ref || '';
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">________</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0, prefix = false, exact = false;
+      targets.forEach(t => {
+        if (t === typed) exact = true;
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (exact) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = 'Exact match!';
+      } else if (prefix) {
+        fill.style.width = Math.min(95, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--primary)';
+        txt.textContent = 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const words = c.answer.split(' ');
+        box.textContent = `Hint 1/3 (${words.length} word${words.length > 1 ? 's' : ''}): ${words.map(w => w.length + ' chars').join(' + ')}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split(' ').map(w => w[0] + w.slice(1).replace(/./g, '_')).join('   ');
+        box.textContent = `Hint 2/3 (First Letters): ${mask}`;
+      } else {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 3/3 (Half Reveal): ${mask}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8, false);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: INTERACTIVE pI & FOLDING LAB
+       ========================================================================= */
+    let labTick = 0;
+
+    function switchLabSub(sub) {
+      state.labSub = sub;
+      ['pi', 'uv', 'seq'].forEach(s => {
+        document.getElementById('lab-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lab-tab-' + s).className = s === sub ? 'btn btn-primary' : 'btn';
+      });
+      redrawActiveLab();
+    }
+
+    function switchUvSub(sub) {
+      state.uvSub = sub;
+      ['spec', 'fold'].forEach(s => {
+        document.getElementById('uv-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('uv-tab-' + s).classList.toggle('active', s === sub);
+      });
+      redrawActiveLab();
+    }
+
+    function prepCanvas(id) {
+      const c = document.getElementById(id);
+      if (!c) return null;
+      const rect = c.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return null;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = rect.width * dpr;
+      c.height = rect.height * dpr;
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height, isDark: document.documentElement.classList.contains('dark') };
+    }
+
+    function redrawActiveLab() {
+      if (state.mode !== 'lab') return;
+      if (state.labSub === 'pi') updatePiUI();
+      else if (state.labSub === 'uv') {
+        if (state.uvSub === 'spec') drawUvCanvas();
+        else drawFoldCanvas();
+      }
+    }
+
+    // --- LAB A: AMINO ACID IONIZATION & pI SIMULATOR ---
+    function renderPiMolPills() {
+      document.getElementById('pi-mol-pills').innerHTML = PI_MOLS.map(m => `
+        <button class="pill ${state.piMolId === m.id ? 'active' : ''}" onclick="selectPiMol('${m.id}')">${m.name} (pI ${m.pI.toFixed(2)})</button>
+      `).join('');
+    }
+
+    function selectPiMol(id) {
+      state.piMolId = id;
+      renderPiMolPills();
+      updatePiUI();
+    }
+
+    function setPhPreset(val) {
+      document.getElementById('sl-ph').value = val.toFixed(1);
+      updatePiUI();
+    }
+
+    function setExactPi() {
+      const mol = PI_MOLS.find(m => m.id === state.piMolId);
+      document.getElementById('sl-ph').value = mol.pI.toFixed(1);
+      updatePiUI();
+    }
+
+    function computeCharge(mol, ph) {
+      if (mol.rType === 'antibody') {
+        const diff = mol.pI - ph;
+        if (Math.abs(diff) <= 0.35) return { net: 0, label: '0 (Zwitterion / Neutral)', nh: '', cooh: '', r: '' };
+        if (diff > 0) return { net: +1, label: '+ (Net Positive)', nh: '', cooh: '', r: '' };
+        return { net: -1, label: '- (Net Negative)', nh: '', cooh: '', r: '' };
+      }
+      let q = 0;
+      const nhProt = ph < mol.pka2;
+      const coohDeprot = ph > mol.pka1;
+      if (nhProt) q += 1;
+      if (coohDeprot) q -= 1;
+
+      let rLabel = mol.rPos;
+      if (mol.rType === 'acid') {
+        if (ph > mol.pkaR) { q -= 1; rLabel = mol.rNeg; }
+        else { rLabel = mol.rPos; }
+      } else if (mol.rType === 'base') {
+        if (ph < mol.pkaR) { q += 1; rLabel = mol.rPos; }
+        else { rLabel = mol.rNeg; }
+      }
+
+      const nearPi = Math.abs(ph - mol.pI) <= 0.25;
+      const net = nearPi ? 0 : q;
+      const label = net === 0 ? '0 (Zwitterion)' : (net > 0 ? `+${net}` : `${net}`);
+      return {
+        net,
+        label,
+        nh: nhProt ? 'H₃N⁺' : 'H₂N',
+        cooh: coohDeprot ? 'COO⁻' : 'COOH',
+        r: rLabel
+      };
+    }
+
+    function updatePiUI() {
+      const mol = PI_MOLS.find(m => m.id === state.piMolId);
+      const ph = parseFloat(document.getElementById('sl-ph').value);
+      document.getElementById('lbl-ph').textContent = ph.toFixed(1);
+
+      const res = computeCharge(mol, ph);
+      const nearPi = Math.abs(ph - mol.pI) <= 0.35;
+
+      const badge = document.getElementById('pi-charge-badge');
+      badge.className = 'badge ' + (res.net === 0 ? 'warn' : (res.net > 0 ? 'ok' : 'err'));
+      badge.textContent = 'Net Charge: ' + res.label;
+
+      document.getElementById('ro-pi').textContent = mol.pI.toFixed(2);
+      document.getElementById('ro-net').textContent = res.label;
+      document.getElementById('ro-sol').textContent = nearPi ? 'MINIMUM (Precipitates)' : 'High (Soluble)';
+      document.getElementById('ro-elec').textContent = res.net === 0 ? 'Stationary (Origin)' : (res.net > 0 ? '→ Negative Cathode (-)' : '→ Positive Anode (+)');
+
+      const exp = document.getElementById('pi-explain');
+      exp.className = 'feedback-box ' + (nearPi ? 'warn' : 'ok');
+      const rel = nearPi
+        ? `<strong>pH ≈ pI (${mol.pI.toFixed(2)}):</strong> Zwitterion dominates! Net charge is 0, causing <strong>minimum water solubility</strong> due to loss of electrostatic repulsion.`
+        : (ph < mol.pI
+          ? `<strong>pH (${ph.toFixed(1)}) &lt; pI (${mol.pI.toFixed(2)}):</strong> Excess H⁺ protonates the molecule → <strong>Net Positive Charge</strong>.`
+          : `<strong>pH (${ph.toFixed(1)}) &gt; pI (${mol.pI.toFixed(2)}):</strong> Excess OH⁻ deprotonates the molecule → <strong>Net Negative Charge</strong>.`);
+      exp.innerHTML = `${rel}<br/><span style="opacity:0.9;">${mol.note}</span>`;
+    }
+
+    function drawPiCanvas() {
+      const p = prepCanvas('pi-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const mol = PI_MOLS.find(m => m.id === state.piMolId);
+      const ph = parseFloat(document.getElementById('sl-ph').value);
+      const res = computeCharge(mol, ph);
+      const strokeCol = isDark ? '#e2e8f0' : '#0f172a';
+
+      // Background floating H+ (acidic) or OH- (basic) ions
+      const ionCount = Math.round(Math.abs(ph - 7.0) * 2.2) + 2;
+      const isAcid = ph < 7.0;
+      for (let i = 0; i < ionCount; i++) {
+        const ix = ((labTick * 18 + i * 97) % (w - 30)) + 15;
+        const iy = ((Math.sin(labTick + i * 1.7) * 0.4 + 0.5) * (h - 40)) + 20;
+        ctx.fillStyle = isAcid ? 'rgba(244,63,94,0.22)' : 'rgba(59,130,246,0.22)';
+        ctx.beginPath(); ctx.arc(ix, iy, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = isAcid ? '#e11d48' : '#2563eb';
+        ctx.font = '800 9px monospace';
+        ctx.fillText(isAcid ? 'H⁺' : 'OH⁻', ix - (isAcid ? 5 : 9), iy + 3);
+      }
+
+      if (mol.rType === 'antibody') {
+        // Draw negatively charged phospholipid cell membrane on the right
+        const memX = w * 0.72;
+        ctx.fillStyle = isDark ? 'rgba(244,63,94,0.18)' : '#ffe4e6';
+        ctx.fillRect(memX, 24, 34, h - 48);
+        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 2;
+        ctx.strokeRect(memX, 24, 34, h - 48);
+        for (let y = 44; y < h - 36; y += 34) {
+          ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(memX, y, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '800 10px monospace'; ctx.fillText('-', memX - 3, y + 3);
+        }
+        ctx.fillStyle = isDark ? '#fda4af' : '#be123c'; ctx.font = '700 11px sans-serif';
+        ctx.fillText('Cell Membrane (-)', memX - 24, 16);
+        ctx.fillText('(Phosphate Groups)', memX - 26, h - 8);
+
+        // Draw Y-shaped Monoclonal Antibody moving toward or away from membrane
+        const drift = res.net > 0 ? Math.min(80, (labTick * 18) % 90) : (res.net < 0 ? -Math.min(50, (labTick * 14) % 60) : 0);
+        const ax = w * 0.34 + drift, ay = h * 0.5;
+        const abCol = res.net > 0 ? '#10b981' : (res.net < 0 ? '#e11d48' : '#d97706');
+
+        ctx.strokeStyle = abCol; ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(ax - 32, ay); ctx.lineTo(ax + 6, ay);
+        ctx.lineTo(ax + 34, ay - 26);
+        ctx.moveTo(ax + 6, ay);
+        ctx.lineTo(ax + 34, ay + 26);
+        ctx.stroke();
+
+        ctx.fillStyle = abCol; ctx.font = '800 13px monospace';
+        const statusTxt = res.net > 0 ? 'mAb (+) → ATTRACTED to Membrane!' : (res.net < 0 ? 'mAb (-) ← REPELLED by Membrane!' : 'mAb (0) Neutral at pI 8.5');
+        ctx.fillText(statusTxt, 24, 28);
+        return;
+      }
+
+      // Draw Amino Acid Central Alpha Carbon Structure (L-Configuration: Amino on LEFT)
+      const cx = w * 0.5, cy = h * 0.5;
+      ctx.strokeStyle = strokeCol; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx - 72, cy); ctx.lineTo(cx + 72, cy);
+      ctx.moveTo(cx, cy - 66); ctx.lineTo(cx, cy + 66);
+      ctx.stroke();
+
+      // Central Cα
+      ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? '#334155' : '#0f172a'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 14px monospace';
+      ctx.fillText('Cα', cx - 9, cy + 5);
+
+      const drawGroup = (x, y, txt, col) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.roundRect(x - 42, y - 18, 84, 36, 10); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 13px monospace';
+        ctx.fillText(txt, x - txt.length * 4, y + 5);
+      };
+
+      // Left: Amino group (L-isomer)
+      drawGroup(cx - 108, cy, res.nh, res.nh.includes('⁺') ? '#059669' : '#64748b');
+      // Top: Carboxyl group
+      drawGroup(cx, cy - 86, res.cooh, res.cooh.includes('⁻') ? '#e11d48' : '#64748b');
+      // Right: Hydrogen
+      drawGroup(cx + 100, cy, 'H', '#6366f1');
+      // Bottom: R-group
+      const rCol = res.r.includes('⁺') ? '#059669' : (res.r.includes('⁻') ? '#e11d48' : '#d97706');
+      drawGroup(cx, cy + 86, res.r, rCol);
+
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569'; ctx.font = '700 11px monospace';
+      ctx.fillText('L-Configuration (Amino on LEFT)', 16, 22);
+      ctx.fillText(`pH = ${ph.toFixed(1)} | pI = ${mol.pI.toFixed(2)}`, w - 165, 22);
+    }
+
+    // --- LAB B1: UV-VIS ABSORBANCE SPECTRUM ---
+    function setWl(val) {
+      document.getElementById('sl-wl').value = val;
+      drawUvCanvas();
+    }
+
+    function uvVal(wl, center, height, width) {
+      return height * Math.exp(-Math.pow((wl - center) / width, 2));
+    }
+
+    function drawUvCanvas() {
+      const p = prepCanvas('uv-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const wl = parseInt(document.getElementById('sl-wl').value, 10);
+      document.getElementById('lbl-wl').textContent = wl + ' nm';
+      document.getElementById('uv-wl-badge').textContent = `λ = ${wl} nm`;
+
+      const padL = 48, padR = 24, padT = 24, padB = 34;
+      const gw = w - padL - padR, gh = h - padT - padB;
+      const xOf = x => padL + ((x - 230) / 80) * gw;
+      const yOf = y => padT + gh - (y / 6.5) * gh;
+
+      ctx.strokeStyle = isDark ? '#334155' : '#cbd5e1'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(padL + gw, padT + gh); ctx.stroke();
+
+      const plotCurve = (fn, col, label, lx, ly) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let x = 230; x <= 310; x += 1) {
+          const y = fn(x);
+          if (x === 230) ctx.moveTo(xOf(x), yOf(y)); else ctx.lineTo(xOf(x), yOf(y));
+        }
+        ctx.stroke();
+        ctx.fillStyle = col; ctx.font = '800 11px monospace';
+        ctx.fillText(label, xOf(lx), yOf(ly));
+      };
+
+      const trpFn = x => uvVal(x, 280, 5.8, 12) + uvVal(x, 230, 4.5, 8);
+      const tyrFn = x => uvVal(x, 276, 1.6, 11) + uvVal(x, 230, 3.8, 6);
+      const pheFn = x => uvVal(x, 260, 0.35, 8);
+
+      plotCurve(trpFn, '#6366f1', 'Tryptophan (280 nm)', 282, 5.9);
+      plotCurve(tyrFn, '#e11d48', 'Tyrosine (280 nm)', 282, 1.8);
+      plotCurve(pheFn, '#10b981', 'Phenylalanine (260 nm)', 244, 0.7);
+
+      // Scrubber line
+      const sx = xOf(wl);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(sx, padT); ctx.lineTo(sx, padT + gh); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569'; ctx.font = '600 10px monospace';
+      [230, 240, 250, 260, 270, 280, 290, 300, 310].forEach(t => {
+        ctx.fillText(t, xOf(t) - 10, padT + gh + 16);
+      });
+      ctx.fillText('Absorbance', 6, padT - 6);
+
+      const aTrp = trpFn(wl).toFixed(2), aTyr = tyrFn(wl).toFixed(2), aPhe = pheFn(wl).toFixed(2);
+      document.getElementById('uv-readout').innerHTML = `<strong>At λ = ${wl} nm:</strong> Tryptophan = <strong>${aTrp}</strong> • Tyrosine = <strong>${aTyr}</strong> • Phenylalanine = <strong>${aPhe}</strong>.<br/>Proteins are routinely quantified at <strong>280 nm</strong> by comparing unknown absorbance against standard protein curves (driven primarily by Trp and Tyr aromatic rings).`;
+    }
+
+    // --- LAB B2: PROTEIN FOLDING & MISFOLDING VISUALIZER ---
+    function setFoldMode(m) {
+      state.foldMode = m;
+      ['normal', 'sickle', 'prion'].forEach(k => {
+        document.getElementById('fmode-' + k).classList.toggle('active', k === m);
+      });
+      drawFoldCanvas();
+    }
+
+    function drawFoldCanvas() {
+      const p = prepCanvas('fold-canvas');
+      if (!p) return;
+      const { ctx, w, h, isDark } = p;
+      ctx.clearRect(0, 0, w, h);
+
+      const badge = document.getElementById('fold-badge');
+      const exp = document.getElementById('fold-explain');
+      badge.className = 'badge';
+      exp.className = 'feedback-box';
+
+      const cx = w * 0.5, cy = h * 0.5;
+
+      if (state.foldMode === 'normal') {
+        badge.classList.add('ok'); badge.textContent = 'Normal Globular Folding';
+        exp.classList.add('ok');
+        exp.innerHTML = '<strong>Hydrophobic Core Packaging:</strong> Non-polar side chains (Val, Leu, Ile, Phe) bury inside the water-free core, while polar/charged side chains coat the outer shell to H-bond with water.';
+
+        // Outer hydrophilic ring (blue beads)
+        for (let i = 0; i < 14; i++) {
+          const ang = (i / 14) * Math.PI * 2 + labTick * 0.25;
+          const x = cx + Math.cos(ang) * 74, y = cy + Math.sin(ang) * 74;
+          ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2);
+          ctx.fillStyle = '#3b82f6'; ctx.fill();
+        }
+        // Inner hydrophobic core (amber beads)
+        for (let i = 0; i < 7; i++) {
+          const ang = (i / 7) * Math.PI * 2 - labTick * 0.2;
+          const r = i === 0 ? 0 : 32;
+          const x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
+          ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2);
+          ctx.fillStyle = '#f59e0b'; ctx.fill();
+        }
+        ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a'; ctx.font = '800 11px monospace';
+        ctx.fillText('Blue = Polar Surface (H₂O-loving)', 14, 22);
+        ctx.fillText('Amber = Non-Polar Core (Buried)', 14, 38);
+      } else if (state.foldMode === 'sickle') {
+        badge.classList.add('err'); badge.textContent = 'Sickle Cell Anemia (HbS)';
+        exp.classList.add('err');
+        exp.innerHTML = '<strong>β-Globin AA6 Glu → Val Mutation:</strong> Swapping hydrophilic Glutamate for hydrophobic Valine creates a sticky patch on deoxygenated HbS, causing rigid fibers to aggregate and deform RBCs into sickles that block capillaries.';
+
+        // Draw aggregated HbS fiber chain
+        for (let i = 0; i < 5; i++) {
+          const x = w * 0.16 + i * 74;
+          const y = cy + Math.sin(labTick * 2 + i) * 3;
+          ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fillStyle = '#dc2626'; ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '800 10px monospace';
+          ctx.fillText('HbS', x - 10, y + 3);
+          // Sticky Val6 patch
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(x + 18, y - 6, 12, 12);
+        }
+        // Sickle crescent on right
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath();
+        ctx.arc(w * 0.82, cy, 48, 0.3, Math.PI * 1.4);
+        ctx.arc(w * 0.82 + 16, cy - 6, 40, Math.PI * 1.4, 0.3, true);
+        ctx.fill();
+        ctx.fillStyle = isDark ? '#fda4af' : '#be123c'; ctx.font = '800 11px monospace';
+        ctx.fillText('Glu6Val Hydrophobic Patches Stick Together → Sickled RBC', 14, 22);
+      } else {
+        badge.classList.add('err'); badge.textContent = 'Prion Conversion (PrPc → PrPSc)';
+        exp.classList.add('err');
+        exp.innerHTML = '<strong>Prion Propagation:</strong> Infectious β-sheet <strong>PrPSc</strong> contacts normal α-helical <strong>PrPc</strong> and forces it to refold into toxic β-sheets, accumulating into aggregates that kill neurons and leave sponge-like brain holes.';
+
+        // Left: Normal α-helix PrPc (blue spiral)
+        ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const x = w * 0.14 + Math.sin(i * 0.5 + labTick) * 18;
+          const y = 70 + i * 2.8;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#3b82f6'; ctx.font = '800 12px monospace';
+        ctx.fillText('Normal PrPc (α-Helix)', w * 0.05, 52);
+
+        // Arrow
+        ctx.fillStyle = '#f59e0b'; ctx.font = '800 18px sans-serif';
+        ctx.fillText('━━▶ Induces Refolding ━━▶', w * 0.28, cy);
+
+        // Right: Abnormal β-sheet PrPSc (red zig-zag stack)
+        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 5;
+        for (let row = 0; row < 4; row++) {
+          const y = 85 + row * 36;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.68, y);
+          ctx.lineTo(w * 0.74, y - 12);
+          ctx.lineTo(w * 0.80, y + 12);
+          ctx.lineTo(w * 0.86, y - 12);
+          ctx.lineTo(w * 0.92, y);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#e11d48'; ctx.font = '800 12px monospace';
+        ctx.fillText('Toxic PrPSc (β-Sheet Aggregates)', w * 0.62, 52);
+      }
+    }
+
+    function animateLabs() {
+      requestAnimationFrame(animateLabs);
+      labTick += 0.03;
+      if (state.mode === 'lab') {
+        if (state.labSub === 'pi') drawPiCanvas();
+        else if (state.labSub === 'uv' && state.uvSub === 'fold') drawFoldCanvas();
+      }
+    }
+
+    // --- LAB C: 4 PATHWAY SEQUENCERS ---
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['dna', 'ab', 'hbs', 'prion'].forEach(k => {
+        document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('seq-feedback').classList.add('hidden');
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-desc').textContent = seq.desc;
+
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequence();
+    }
+
+    function renderSequence() {
+      document.getElementById('seq-container').innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const pos = state.seqSelected.indexOf(i);
+        const sel = pos !== -1;
+        return `
+          <button class="seq-item ${sel ? 'selected' : ''}" onclick="toggleSeq(${i})">
+            <span class="seq-num">${sel ? pos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeq(i) {
+      const pos = state.seqSelected.indexOf(i);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(i);
+      renderSequence();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 Spot on! You sequenced every step in the exact biological order.'
+        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      recordResult(null, ok, 25, false);
+    }
+
+    /* =========================================================================
+       MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+       ========================================================================= */
+    function loadClassifier(key) {
+      state.classKey = key;
+      state.classIdx = 0;
+      state.classScore = 0;
+      state.classAttempted = 0;
+      state.classAnswered = false;
+      ['aa20', 'codes', 'ph74', 'levels', 'helix'].forEach(k => {
+        document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const deck = CLASSIFIERS[state.classKey];
+      const acc = state.classAttempted === 0 ? 0 : Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+      document.getElementById('class-feedback').classList.add('hidden');
+      state.classAnswered = false;
+
+      if (state.classIdx >= deck.items.length) {
+        document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length} (${acc}%)`;
+        document.getElementById('class-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.classIdx];
+      document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-prompt').textContent = item.p;
+
+      // Support either fixed deck buckets or shuffled per-item options (Deck 2)
+      let opts = deck.buckets ? [...deck.buckets] : [...item.opts];
+      if (!deck.buckets) {
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+      }
+      state.classActiveOpts = opts;
+
+      document.getElementById('class-buckets').innerHTML = opts.map((b, i) => `
+        <button class="bucket-btn" onclick="chooseClassifier(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseClassifier(idx) {
+      const deck = CLASSIFIERS[state.classKey];
+      if (state.classAnswered || state.classIdx >= deck.items.length || idx >= state.classActiveOpts.length) return;
+      state.classAnswered = true;
+      state.classAttempted++;
+      const item = deck.items[state.classIdx];
+      const choice = state.classActiveOpts[idx];
+      const ok = choice === item.a;
+      if (ok) state.classScore++;
+      recordResult(null, ok, 10, false);
+
+      const acc = Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+
+      const fb = document.getElementById('class-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15, true);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      initTheme();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+
+      renderPiMolPills();
+      updatePiUI();
+      animateLabs();
+      loadSequence('dna');
+      loadClassifier('aa20');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+      window.addEventListener('resize', () => redrawActiveLab());
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'class') {
+          if (['1', '2', '3', '4', '5'].includes(e.key) && !state.classAnswered) {
+            e.preventDefault();
+            chooseClassifier(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.classAnswered) {
+            e.preventDefault();
+            state.classIdx++;
+            renderClassifier();
+          }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) {
+            e.preventDefault();
+            selectMCQ(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.mcqAnswered) {
+            e.preventDefault();
+            nextMCQ();
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
