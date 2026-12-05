@@ -40,10 +40,17 @@ export function createHemoglobinSim() {
         roughness: 0.28,
         clearcoat: 0.55,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.3,
       })
     );
-    const helix = createAlphaHelix(2.5, 0.25, 1.1, s.color);
+    // Globin fold: bundle of 4 α-helices (A–H helices) around the heme pocket
+    const helix = new THREE.Group();
+    [[-0.32, 0, 0.1], [0.32, 0, 0.1], [0, -0.3, -0.25], [0, 0.3, -0.25]].forEach(([hx, hy, hz], k) => {
+      const hh = createAlphaHelix(2.2, 0.12, 1.15, s.color);
+      hh.position.set(hx, hy, hz);
+      hh.rotation.set(k * 0.35, 0, (k % 2 ? 1 : -1) * 0.25);
+      helix.add(hh);
+    });
     const heme = new THREE.Mesh(
       new THREE.CylinderGeometry(0.24, 0.24, 0.06, 20),
       new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.5 })

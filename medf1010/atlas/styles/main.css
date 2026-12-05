@@ -393,6 +393,18 @@ html.dark-atlas .theme-icon-btn .icon-moon, body.dark-atlas .theme-icon-btn .ico
 .fs-stage { flex: 1; position: relative; overflow: hidden; }
 .fs-controls { border-top: 1px solid #1e293b; }
 
+/* Responsive: narrow screens */
+@media (max-width: 900px) {
+  .atlas-shell { grid-template-columns: 0px 1fr; }
+  .atlas-shell:not(.rail-collapsed) { grid-template-columns: 1fr; }
+  .atlas-shell:not(.rail-collapsed) .textbook-main { display: none; }
+  .chapter-page { padding: 18px 14px 48px; }
+  .figure-stage { height: 340px; }
+  .sticky-bar { padding: 8px 12px; }
+  .crumb-title { display: none; }
+  .atlas-card, .section-card { overflow-x: auto; }
+}
+
 /* 3D Raycast Hover Tooltip */
 .hover-tooltip {
   position: fixed;

@@ -28,11 +28,14 @@ let lastTourStepIdx = -1;
 let isFullscreen = false;
 
 function syncTourBanner(t) {
-  const banner = document.getElementById('inline-tour-banner');
+  const banner = document.getElementById(isFullscreen ? 'fs-tour-banner' : 'inline-tour-banner');
+  const other = document.getElementById(isFullscreen ? 'inline-tour-banner' : 'fs-tour-banner');
+  if (other) other.classList.add('hidden');
   if (!tourActive || !activeSim?.guidedTour?.length) {
     if (banner) banner.classList.add('hidden');
     return;
   }
+  if (banner && banner.dataset.stepFor !== String(lastTourStepIdx) && lastTourStepIdx === -1) banner.classList.add('hidden');
   const steps = activeSim.guidedTour;
   let idx = 0;
   for (let i = 0; i < steps.length; i++) {
@@ -129,6 +132,7 @@ function getHandlers() {
     onOpenFullscreen: () => {
       if (!activeSim) return;
       isFullscreen = true;
+      lastTourStepIdx = -1;
       fsModal.classList.remove('hidden');
       fsTitle.textContent = `${activeId} • ${activeSim.contextPill}`;
       sceneManager.mountTo(fsStage);
@@ -143,6 +147,7 @@ function getHandlers() {
 function closeFullscreen() {
   if (!isFullscreen) return;
   isFullscreen = false;
+  lastTourStepIdx = -1;
   fsModal.classList.add('hidden');
   const inlineStage = document.getElementById('inline-3d-stage');
   if (inlineStage) sceneManager.mountTo(inlineStage);
@@ -207,7 +212,7 @@ document.getElementById('rail-open-btn').addEventListener('click', () => {
   document.getElementById('rail-open-btn').classList.add('hidden');
   localStorage.setItem('medf1010_rail', 'open');
 });
-if (localStorage.getItem('medf1010_rail') === 'collapsed') {
+if (localStorage.getItem('medf1010_rail') === 'collapsed' || window.innerWidth < 900) {
   shell.classList.add('rail-collapsed');
   document.getElementById('rail-open-btn').classList.remove('hidden');
 }
@@ -218,6 +223,12 @@ document.getElementById('prev-ch-btn').addEventListener('click', () => {
 document.getElementById('next-ch-btn').addEventListener('click', () => {
   const idx = LECTURES.findIndex((l) => l.id === activeId);
   loadRoute(LECTURES[(idx + 1) % LECTURES.length].id);
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth < 900 && !shell.classList.contains('rail-collapsed')) {
+    shell.classList.add('rail-collapsed');
+    document.getElementById('rail-open-btn').classList.remove('hidden');
+  }
 });
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeFullscreen();
