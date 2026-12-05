@@ -285,6 +285,18 @@
       color: var(--primary);
       border: 1px solid var(--primary-border);
     }
+    .ref-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
     .kbd {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -622,7 +634,10 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span id="typing-badge" class="badge">Topic</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="typing-badge" class="badge">Topic</span>
+            <span id="typing-ref" class="ref-tag">PPT p. 2</span>
+          </div>
           <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
         </div>
 
@@ -677,8 +692,10 @@
         <div class="toolbar" style="margin-bottom:12px;">
           <div>
             <h2 style="margin:0; font-size:1.1rem;">Microtubule Highway & Drug Simulator</h2>
-            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Observe α/β-tubulin polarity, GTP cap dynamics, Kinesin (+) vs Dynein (−) motors, and pharmacological inhibitors.</p>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Observe α/β-tubulin polarity, GTP hydrolysis dynamics, Kinesin (+) vs Dynein (−) motors, and pharmacological inhibitors.</p>
           </div>
+          <span class="ref-tag">PPT p. 53–59</span>
+        </div>
         </div>
 
         <div class="canvas-wrap">
@@ -707,10 +724,10 @@
       <div id="lab-sub-seq" class="card hidden">
         <div class="toolbar">
           <div class="pill-group">
-            <button class="pill active" id="seq-pill-m6p" onclick="loadSequence('m6p')">1. M6P Lysosomal Sorting (5)</button>
-            <button class="pill" id="seq-pill-ins" onclick="loadSequence('ins')">2. Insulin Biosynthesis (5)</button>
-            <button class="pill" id="seq-pill-ldl" onclick="loadSequence('ldl')">3. LDL Endocytosis (5)</button>
-            <button class="pill" id="seq-pill-phago" onclick="loadSequence('phago')">4. Phagocytosis (7)</button>
+            <button class="pill active" id="seq-pill-m6p" onclick="loadSequence('m6p')">1. M6P Lysosomal Sorting (PPT p. 13)</button>
+            <button class="pill" id="seq-pill-ins" onclick="loadSequence('ins')">2. Insulin Biosynthesis (PPT p. 15–16)</button>
+            <button class="pill" id="seq-pill-ldl" onclick="loadSequence('ldl')">3. LDL Endocytosis (PPT p. 25–26)</button>
+            <button class="pill" id="seq-pill-phago" onclick="loadSequence('phago')">4. Phagocytosis (PPT p. 20)</button>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
@@ -744,8 +761,11 @@
         </div>
 
         <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
-            <span id="class-progress">Item 1</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="class-progress">Item 1</span>
+              <span id="class-ref" class="ref-tag">PPT p. 37</span>
+            </div>
             <span>Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
           </div>
           <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
@@ -771,7 +791,10 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <span id="mcq-badge" class="badge">Topic</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="mcq-badge" class="badge">Topic</span>
+            <span id="mcq-ref" class="ref-tag">PPT p. 14</span>
+          </div>
           <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
         </div>
 
@@ -820,70 +843,61 @@
 
     const TYPING_CARDS = [
       // Transport Layers (4)
-      { id:'t1', topic:'Transport Layers', prompt:'Movement of ions and small molecules directly through a cell, crossing both apical and basolateral membranes, is the [___] pathway.', answer:'transcellular', aliases:['transcellular pathway','transcellular transport'], exp:'Transcellular transport passes through the cell via simple diffusion, facilitated diffusion, or active transport.' },
-      { id:'t2', topic:'Transport Layers', prompt:'Movement of ions and small molecules between adjacent epithelial cells is called [___] transport.', answer:'paracellular', aliases:['paracellular transport','paracellular pathway'], exp:'Paracellular transport slips between neighboring cells rather than crossing their plasma membranes.' },
-      { id:'t3', topic:'Transport Layers', prompt:'Paracellular transport between adjacent cells is controlled by regulating the permeability of [___].', answer:'tight junctions', aliases:['tight junction'], exp:'Tight junctions act as regulated seals between epithelial cells.' },
-      { id:'t4', topic:'Transport Layers', prompt:'Transport of macromolecules across a polarized cell by endocytosis on one side and exocytosis on the opposite side is [___].', answer:'transcytosis', aliases:[], exp:'Transcytosis uses membrane vesicles to carry bulky macromolecules across epithelial layers.' },
+      { id:'t1', topic:'Transport Layers', ref:'PPT p. 2', prompt:'Movement of ions and small molecules directly through a cell, crossing the cell membrane via diffusion or transporters, is the [___] pathway.', answer:'transcellular', aliases:['transcellular pathway','transcellular transport'], exp:'Transcellular transport passes through the cell via simple diffusion, facilitated diffusion, or active transport.' },
+      { id:'t2', topic:'Transport Layers', ref:'PPT p. 2', prompt:'Movement of ions and small molecules between adjacent epithelial cells is called [___] transport.', answer:'paracellular', aliases:['paracellular transport','paracellular pathway'], exp:'Paracellular transport slips between neighboring cells rather than crossing their plasma membranes.' },
+      { id:'t3', topic:'Transport Layers', ref:'PPT p. 2', prompt:'Paracellular transport between adjacent cells is accomplished by regulating the permeability of [___].', answer:'tight junctions', aliases:['tight junction'], exp:'Tight junctions regulate solute movement between adjacent cells.' },
+      { id:'t4', topic:'Transport Layers', ref:'PPT p. 3', prompt:'Transport of macromolecules across an epithelial cell by endocytosis on one side and exocytosis on the opposite side is [___].', answer:'transcytosis', aliases:[], exp:'Transcytosis uses membrane vesicles to carry macromolecules across epithelial cells.' },
 
       // Secretory & Sorting (13)
-      { id:'t5', topic:'Secretory & Sorting', prompt:'In Pathway A, a translating ribosome is directed to the rough ER by a short [___].', answer:'ER signal sequence', aliases:['signal sequence','signal peptide','er signal peptide'], exp:'The ER signal sequence targets nascent secretory, membrane, and lysosomal proteins to the rER.' },
-      { id:'t6', topic:'Secretory & Sorting', prompt:'Transport vesicles from the rough ER enter the Golgi apparatus at its receiving face, the [___] network.', answer:'cis-Golgi', aliases:['cis golgi','cgn','cis'], exp:'Proteins enter the cis-Golgi network (CGN) and move outward toward the trans-face.' },
-      { id:'t7', topic:'Secretory & Sorting', prompt:'Mature proteins are sorted and packaged into outgoing vesicles at the exit face of the Golgi, the [___] network.', answer:'trans-Golgi', aliases:['trans golgi','tgn','trans'], exp:'The trans-Golgi network (TGN) targets proteins to the plasma membrane, secretory vesicles, or lysosomes.' },
-      { id:'t8', topic:'Secretory & Sorting', prompt:'Continuous, non-stop release of proteins (such as extracellular matrix proteins) without needing a signal is the [___] secretory pathway.', answer:'constitutive', aliases:['constitutive secretory pathway','constitutive pathway'], exp:'The constitutive pathway supplies routine plasma membrane and ECM proteins continuously.' },
-      { id:'t9', topic:'Secretory & Sorting', prompt:'Storage of soluble proteins (like insulin) in vesicles until a specific stimulus triggers exocytosis is the [___] secretory pathway.', answer:'regulated', aliases:['regulatory','regulated secretory pathway','regulatory secretory pathway'], exp:'Regulated secretion releases hormones or neurotransmitters only upon receiving a signal.' },
-      { id:'t10', topic:'Secretory & Sorting', prompt:'In Pathway B, proteins lacking an ER signal sequence are synthesized on [___] in the cytosol.', answer:'free ribosomes', aliases:['free ribosome','cytosolic ribosomes'], exp:'Free ribosomes release proteins into the cytosol for import into the nucleus, mitochondria, or peroxisomes.' },
-      { id:'t11', topic:'Secretory & Sorting', prompt:'In the cis-Golgi, lysosomal enzymes are tagged with [___] (M6P) as their sorting signal.', answer:'mannose 6-phosphate', aliases:['m6p','mannose-6-phosphate'], exp:'M6P binds M6P receptors in the trans-Golgi to package lysosomal hydrolases into transport vesicles.' },
-      { id:'t12', topic:'Secretory & Sorting', prompt:'I-cell disease is caused by a deficiency of the cis-Golgi enzyme [___], which is required to form M6P tags.', answer:'N-acetylglucosamine phosphotransferase', aliases:['phosphotransferase','glcnac phosphotransferase','n-acetylglucosamine-1-phosphotransferase'], exp:'Without phosphotransferase, lysosomal enzymes lack M6P and are secreted outside the cell.' },
-      { id:'t13', topic:'Secretory & Sorting', prompt:'A lysosomal storage disorder where untagged lysosomal enzymes are secreted extracellularly and large inclusions build up in macrophages is [___].', answer:'I-cell disease', aliases:['i cell disease','i-cell'], exp:'I-cell disease causes severe cognitive deficits, organ failure, and early death.' },
-      { id:'t14', topic:'Secretory & Sorting', prompt:'Inside the late endosome, [___] causes both M6P enzymes and LDL particles to dissociate from their receptors.', answer:'low pH', aliases:['acidic ph','acidity','acidification'], exp:'Acidic pH splits cargo from receptors so receptors can recycle back to the Golgi or plasma membrane.' },
-      { id:'t15', topic:'Secretory & Sorting', prompt:'Insulin mRNA is initially translated as a single-chain precursor with a signal peptide called [___].', answer:'preproinsulin', aliases:[], exp:'Preproinsulin contains the ER signal peptide plus the B chain, C-peptide, and A chain.' },
-      { id:'t16', topic:'Secretory & Sorting', prompt:'After translocation into the ER, cleavage of the signal peptide and disulfide bond formation produces [___].', answer:'proinsulin', aliases:[], exp:'Proinsulin still contains the connecting C-peptide until it passes through the Golgi.' },
-      { id:'t17', topic:'Secretory & Sorting', prompt:'Upon transit through the Golgi, proteases excise the [___] from proinsulin to yield mature active insulin.', answer:'C-peptide', aliases:['c peptide','chain c'], exp:'Excising C-peptide leaves the A and B chains linked by disulfide bonds.' },
+      { id:'t5', topic:'Secretory & Sorting', ref:'PPT p. 12, 18', prompt:'In Pathway A, a translating ribosome is directed to the rough ER by a short [___].', answer:'ER signal sequence', aliases:['signal sequence','signal peptide','er signal peptide'], exp:'The ER signal sequence targets nascent secretory, membrane, and lysosomal proteins to the rER.' },
+      { id:'t6', topic:'Secretory & Sorting', ref:'PPT p. 7, 11', prompt:'Transport vesicles from the rough ER enter the Golgi apparatus at its receiving face, the [___] network.', answer:'cis-Golgi', aliases:['cis golgi','cgn','cis'], exp:'Proteins enter the cis-face / cis-Golgi network and move outward toward the trans-face.' },
+      { id:'t7', topic:'Secretory & Sorting', ref:'PPT p. 7, 11', prompt:'Mature proteins are sorted and packaged into outgoing vesicles at the exit face of the Golgi, the [___] network.', answer:'trans-Golgi', aliases:['trans golgi','tgn','trans'], exp:'The trans-Golgi network targets proteins to the plasma membrane, secretory vesicles, or lysosomes.' },
+      { id:'t8', topic:'Secretory & Sorting', ref:'PPT p. 6–7', prompt:'Continual release of proteins (such as extracellular matrix proteins) in transport vesicles without needing a signal is the [___] secretory pathway.', answer:'constitutive', aliases:['constitutive secretory pathway','constitutive pathway'], exp:'The constitutive pathway continually secretes proteins such as extracellular matrix proteins.' },
+      { id:'t9', topic:'Secretory & Sorting', ref:'PPT p. 6–7, 16', prompt:'Storage of soluble proteins (like insulin or antibodies) in vesicles until triggered by hormones or neurotransmitters is the [___] secretory pathway.', answer:'regulated', aliases:['regulatory','regulated secretory pathway','regulatory secretory pathway'], exp:'Regulated (regulatory) secretion releases stored proteins only after receiving specific signals.' },
+      { id:'t10', topic:'Secretory & Sorting', ref:'PPT p. 12, 18', prompt:'In Pathway B, proteins lacking an ER signal sequence are synthesized on [___] and released into the cytosol.', answer:'free ribosomes', aliases:['free ribosome','cytosolic ribosomes'], exp:'Free ribosomes synthesize proteins that remain in the cytosol or enter mitochondria, the nucleus, or peroxisomes.' },
+      { id:'t11', topic:'Secretory & Sorting', ref:'PPT p. 13–14', prompt:'In the cis-Golgi, lysosomal enzymes are tagged with [___] (M6P) as their sorting signal.', answer:'mannose 6-phosphate', aliases:['m6p','mannose-6-phosphate'], exp:'M6P binds M6P receptors in the trans-Golgi to package lysosomal hydrolases into transport vesicles.' },
+      { id:'t12', topic:'Secretory & Sorting', ref:'PPT p. 14', prompt:'I-cell disease is caused by a lack of the cis-Golgi enzyme [___], which is required to form M6P residues.', answer:'N-acetylglucosamine phosphotransferase', aliases:['phosphotransferase','glcnac phosphotransferase','n-acetylglucosamine-1-phosphotransferase'], exp:'Without this enzyme, lysosomal enzymes lack M6P and fail to be targeted to lysosomes.' },
+      { id:'t13', topic:'Secretory & Sorting', ref:'PPT p. 14', prompt:'A lysosomal storage disease where untagged lysosomal enzymes are not targeted to lysosomes and large inclusions accumulate in macrophages is [___].', answer:'I-cell disease', aliases:['i cell disease','i-cell'], exp:'I-cell disease causes mental retardation, organ failure, and early death.' },
+      { id:'t14', topic:'Secretory & Sorting', ref:'PPT p. 13, 26', prompt:'Inside the late endosome, [___] causes both M6P enzymes and LDL particles to dissociate from their receptors.', answer:'low pH', aliases:['acidic ph','acidity','lowered ph'], exp:'Low pH splits cargo from receptors so receptors can recycle back to the Golgi or cell surface.' },
+      { id:'t15', topic:'Secretory & Sorting', ref:'PPT p. 15', prompt:'Insulin mRNA is initially translated as a single-chain precursor with a signal peptide called [___].', answer:'preproinsulin', aliases:[], exp:'Preproinsulin contains the signal sequence directing the nascent polypeptide to the rER.' },
+      { id:'t16', topic:'Secretory & Sorting', ref:'PPT p. 15', prompt:'When translocated into the ER, cleavage of the signal sequence and disulfide bond formation produces [___].', answer:'proinsulin', aliases:[], exp:'Proinsulin retains chain C (C-peptide) until it transits through the Golgi.' },
+      { id:'t17', topic:'Secretory & Sorting', ref:'PPT p. 15', prompt:'Upon transit through the Golgi, proteases excise the [___] from proinsulin to yield mature insulin.', answer:'C-peptide', aliases:['c peptide','chain c'], exp:'Excising C-peptide leaves chains A and B linked by disulfide bonds.' },
 
-      // Endocytosis & LDL (12)
-      { id:'t18', topic:'Endocytosis & LDL', prompt:'Continuous, non-specific uptake of extracellular fluid and small solutes ("cell drinking") in all eukaryotic cells is [___].', answer:'pinocytosis', aliases:[], exp:'Pinocytosis ingests fluids and small molecules into small pinocytotic vesicles.' },
-      { id:'t19', topic:'Endocytosis & LDL', prompt:'Engulfment of large particles like microorganisms ("cell eating") by macrophages and neutrophils is [___].', answer:'phagocytosis', aliases:[], exp:'Phagocytosis is performed by professional phagocytes as an immune defense.' },
-      { id:'t20', topic:'Endocytosis & LDL', prompt:'During phagocytosis, phagocytes extend actin-rich projections called [___] to engulf microbes.', answer:'pseudopods', aliases:['pseudopodia','pseudopodium'], exp:'Pseudopods wrap around the microbe and pinch off to form a phagosome.' },
-      { id:'t21', topic:'Endocytosis & LDL', prompt:'The phagocytic vesicle that holds an engulfed microbe before fusing with a lysosome is a [___].', answer:'phagosome', aliases:[], exp:'The phagosome fuses with a lysosome to form a phagolysosome.' },
-      { id:'t22', topic:'Endocytosis & LDL', prompt:'Fusion of a phagosome with a lysosome forms a [___], where digestive enzymes destroy the microbe.', answer:'phagolysosome', aliases:[], exp:'Lysosomal acid hydrolases digest the microbe inside the phagolysosome.' },
-      { id:'t23', topic:'Endocytosis & LDL', prompt:'After enzymatic digestion in phagocytosis, indigestible material remains in a [___] before waste discharge.', answer:'residual body', aliases:[], exp:'The residual body expels indigestible waste out of the cell via exocytosis.' },
-      { id:'t24', topic:'Endocytosis & LDL', prompt:'In receptor-mediated endocytosis, [___] bind the cytosolic tail of receptors and recruit clathrin.', answer:'adaptor proteins', aliases:['adaptors','adaptor','adaptor protein'], exp:'Adaptors bridge cargo-bound receptors to the clathrin coat.' },
-      { id:'t25', topic:'Endocytosis & LDL', prompt:'The three-legged clathrin building block composed of 3 heavy chains and 3 light chains is a clathrin [___].', answer:'triskelion', aliases:['triskelions'], exp:'Clathrin triskelions polymerize into a polyhedral cage around coated vesicles.' },
-      { id:'t26', topic:'Endocytosis & LDL', prompt:'Polymerization of [___] clathrin triskelions forms a cage-like coated vesicle (~50 nm in diameter).', answer:'36', aliases:['thirty-six','thirty six'], exp:'36 triskelions assemble into a ~50 nm coated vesicle, then depolymerize for recycling.' },
-      { id:'t27', topic:'Endocytosis & LDL', prompt:'After the clathrin coat depolymerizes into triskelions, the resulting uncoated vesicle is an [___].', answer:'early endosome', aliases:[], exp:'The early endosome subsequently fuses with the acidic late endosome.' },
-      { id:'t28', topic:'Endocytosis & LDL', prompt:'In the LDL pathway, the acidic compartment where LDL separates from its receptor so receptors recycle is the [___].', answer:'late endosome', aliases:['sorting vesicle'], exp:'The late endosome then fuses with a lysosome to degrade LDL into amino acids, cholesterol, and fatty acids.' },
-      { id:'t29', topic:'Endocytosis & LDL', prompt:'A genetic disorder with fewer or absent LDL receptors causing blood cholesterol buildup and heart disease is [___].', answer:'hypercholesterolemia', aliases:['familial hypercholesterolemia'], exp:'Impaired receptor-mediated endocytosis prevents hepatic clearance of circulating LDL.' },
+      // Endocytosis & LDL (9)
+      { id:'t18', topic:'Endocytosis & LDL', ref:'PPT p. 19, 28', prompt:'Ingestion of extracellular fluids and small molecules ("little stuff" / "cell drinking") into small vesicles in all eukaryotic cells is [___].', answer:'pinocytosis', aliases:[], exp:'Pinocytosis ingests fluids and molecules into small pinocytotic vesicles.' },
+      { id:'t19', topic:'Endocytosis & LDL', ref:'PPT p. 19, 28', prompt:'Ingestion of microorganisms and dead cells ("cell eating") by macrophages and neutrophils is [___].', answer:'phagocytosis', aliases:[], exp:'Phagocytosis is performed by professional phagocytes.' },
+      { id:'t20', topic:'Endocytosis & LDL', ref:'PPT p. 20–21', prompt:'During phagocytosis, phagocytes extend projections called [___] to engulf microbes into a phagosome.', answer:'pseudopods', aliases:['pseudopodia','pseudopodium'], exp:'Pseudopods wrap around the microbe to form a phagosome (phagocytic vesicle).' },
+      { id:'t24', topic:'Endocytosis & LDL', ref:'PPT p. 22–24', prompt:'In receptor-mediated endocytosis, [___] bind to the cytosolic side of receptors so clathrin can assemble a coated pit.', answer:'adaptor proteins', aliases:['adaptors','adaptor','adaptor protein'], exp:'Only ligand-receptor complexes bound to adaptors and clathrin triskelions are internalized.' },
+      { id:'t25', topic:'Endocytosis & LDL', ref:'PPT p. 24', prompt:'The three-legged clathrin building block composed of heavy chains and light chains is a clathrin [___].', answer:'triskelion', aliases:['triskelions'], exp:'Clathrin triskelions polymerize into a polyhedral cage around coated vesicles.' },
+      { id:'t26', topic:'Endocytosis & LDL', ref:'PPT p. 24', prompt:'Polymerization of [___] clathrin triskelions forms a cage-like coated vesicle (~50 nm in diameter).', answer:'36', aliases:['thirty-six','thirty six'], exp:'36 triskelions assemble into a ~50 nm coated vesicle, then depolymerize for recycling.' },
+      { id:'t27', topic:'Endocytosis & LDL', ref:'PPT p. 25–26', prompt:'After the clathrin coat depolymerizes into triskelions, the resulting uncoated vesicle is an [___].', answer:'early endosome', aliases:[], exp:'The early endosome fuses with the late endosome (sorting vesicle).' },
+      { id:'t28', topic:'Endocytosis & LDL', ref:'PPT p. 25–26', prompt:'In the LDL pathway, the acidic sorting vesicle where LDL separates from its receptor so receptors recycle is the [___].', answer:'late endosome', aliases:['sorting vesicle'], exp:'The late endosome then fuses with a lysosome to degrade LDL into amino acids, cholesterol, and fatty acids.' },
+      { id:'t29', topic:'Endocytosis & LDL', ref:'PPT p. 25', prompt:'A condition with fewer or no LDL receptor sites causing blood cholesterol accumulation and cardiovascular disease is [___].', answer:'hypercholesterolemia', aliases:['familial hypercholesterolemia','hyper-cholesterolemia'], exp:'Impaired receptor-mediated endocytosis prevents liver clearance of blood LDL.' },
 
-      // Microfilaments (9)
-      { id:'t30', topic:'Microfilaments', prompt:'Actin microfilaments are the thinnest cytoskeletal filaments, measuring [___] nm in diameter.', answer:'7', aliases:['7 nm','7nm'], exp:'Cytoskeleton diameters: Microfilaments (7 nm) < Intermediate filaments (10 nm) < Microtubules (25 nm).' },
-      { id:'t31', topic:'Microfilaments', prompt:'Actin microfilaments are built from globular monomers called [___] that polymerize into F-actin.', answer:'G-actin', aliases:['g actin'], exp:'G-actin (globular) monomers assemble into dimers, trimers, and then filamentous F-actin.' },
-      { id:'t32', topic:'Microfilaments', prompt:'Polymerization of G-actin into F-actin requires [___], which is hydrolyzed to ADP after monomer addition.', answer:'ATP', aliases:['atp'], exp:'Actin uses ATP; microtubules use GTP; intermediate filaments require no nucleotide.' },
-      { id:'t33', topic:'Microfilaments', prompt:'The fast-growing plus (+) end of an actin filament is called the [___] end.', answer:'barbed', aliases:['barbed end','plus end'], exp:'Actin filaments are polar: barbed (+) end grows fast; pointed (−) end grows slowly.' },
-      { id:'t34', topic:'Microfilaments', prompt:'The small-rigid cross-linker that packs actin into tight parallel bundles in intestinal microvilli (excluding myosin) is [___].', answer:'fimbrin', aliases:[], exp:'Fimbrin tightly cross-links parallel actin bundles so myosin cannot fit between filaments.' },
-      { id:'t35', topic:'Microfilaments', prompt:'The cross-linker that spaces actin filaments widely enough for myosin to enter and drive contraction is [___].', answer:'alpha-actinin', aliases:['α-actinin','alpha actinin','a-actinin'], exp:'α-actinin forms looser contractile bundles in muscle and stress fibers.' },
-      { id:'t36', topic:'Microfilaments', prompt:'The large-flexible cross-linking protein that organizes actin into 3D networks supporting the cell cortex is [___].', answer:'filamin', aliases:[], exp:'Filamin holds actin filaments at wide angles to form flexible 3D networks.' },
+      // Microfilaments (7)
+      { id:'t30', topic:'Microfilaments', ref:'PPT p. 37–38', prompt:'Actin microfilaments are the thinnest cytoskeletal filaments, measuring [___] nm thick.', answer:'7', aliases:['7 nm','7nm'], exp:'Cytoskeleton thickness: Microfilaments (7 nm) < Intermediate filaments (10 nm) < Microtubules (25 nm).' },
+      { id:'t31', topic:'Microfilaments', ref:'PPT p. 40, 60', prompt:'Actin microfilaments are built from globular monomers called [___] that polymerize into F-actin.', answer:'G-actin', aliases:['g actin'], exp:'G-actin (globular) monomers assemble into dimers, trimers, and then filamentous F-actin.' },
+      { id:'t32', topic:'Microfilaments', ref:'PPT p. 40, 60', prompt:'Polymerization of G-actin into F-actin requires [___], which is hydrolyzed to ADP after monomer binding.', answer:'ATP', aliases:['atp'], exp:'Actin assembly requires ATP; microtubule assembly requires GTP.' },
+      { id:'t33', topic:'Microfilaments', ref:'PPT p. 41–42', prompt:'The faster-growing plus (+) end of an actin filament is called the [___] end.', answer:'barbed', aliases:['barbed end','plus end'], exp:'Actin filaments are polar: barbed (+) end elongates faster than the pointed (−) end.' },
+      { id:'t34', topic:'Microfilaments', ref:'PPT p. 44–45, 47', prompt:'The small-rigid cross-linker that forms tightly packed parallel actin bundles in intestinal microvilli (preventing myosin entry) is [___].', answer:'fimbrin', aliases:[], exp:'Fimbrin forces actin filaments to align closely so myosin cannot enter the bundle.' },
+      { id:'t35', topic:'Microfilaments', ref:'PPT p. 46–47', prompt:'The cross-linker that forms more widely-spaced contractile actin bundles allowing myosin to enter for muscle contraction is [___].', answer:'alpha-actinin', aliases:['α-actinin','alpha actinin','a-actinin'], exp:'α-actinin creates loose packing so myosin can interact with actin for muscle contraction.' },
+      { id:'t36', topic:'Microfilaments', ref:'PPT p. 48', prompt:'The large-flexible cross-linking protein (with a β-sheet spacer domain) that organizes actin into networks supporting cells is [___].', answer:'filamin', aliases:[], exp:'Filamin cross-links actin filaments into supportive cellular networks.' },
 
-      // Intermediate Filaments (6)
-      { id:'t37', topic:'Intermediate Filaments', prompt:'Intermediate filaments have an intermediate diameter of approximately [___] nm.', answer:'10', aliases:['10 nm','10nm','8-12'], exp:'Intermediate filaments (~10 nm) provide mechanical strength and are not directly involved in cell movement.' },
-      { id:'t38', topic:'Intermediate Filaments', prompt:'Because intermediate filaments assemble from staggered antiparallel tetramers, both ends are equivalent, making them [___].', answer:'non-polar', aliases:['nonpolar','apolar'], exp:'Non-polarity explains why intermediate filaments do not serve as directional tracks for motor proteins.' },
-      { id:'t39', topic:'Intermediate Filaments', prompt:'Approximately [___] protofilaments wind around each other to form a tough, ropelike intermediate filament.', answer:'8', aliases:['eight'], exp:'Polypeptide → coiled-coil dimer → antiparallel tetramer → protofilament → 8 protofilaments wound into a filament.' },
-      { id:'t40', topic:'Intermediate Filaments', prompt:'Cytoplasmic intermediate filaments found in epithelial cells (like skin) are [___].', answer:'keratins', aliases:['keratin'], exp:'IF tissue map: Keratins (epithelial), Vimentins (connective/muscle/glial), Neurofilaments (nerve), Lamins (nucleus).' },
-      { id:'t41', topic:'Intermediate Filaments', prompt:'Intermediate filaments found in the nucleus that form the nuclear lamina inside the inner nuclear membrane are [___].', answer:'nuclear lamins', aliases:['lamins','lamin','nuclear lamin'], exp:'Nuclear lamins maintain the spherical structural integrity of the nucleus in all nucleated animal cells.' },
+      // Intermediate Filaments (4)
+      { id:'t37', topic:'Intermediate Filaments', ref:'PPT p. 37–38', prompt:'Intermediate filaments have an intermediate thickness of approximately [___] nm (8–12 nm).', answer:'10', aliases:['10 nm','10nm','8-12'], exp:'Intermediate filaments (~10 nm) provide mechanical strength and are not directly involved in cell movements.' },
+      { id:'t38', topic:'Intermediate Filaments', ref:'PPT p. 52', prompt:'Because intermediate filaments assemble from staggered antiparallel tetramers, both ends are equivalent, making them [___].', answer:'non-polar', aliases:['nonpolar','apolar'], exp:'Antiparallel tetramer assembly makes both ends structurally identical.' },
+      { id:'t40', topic:'Intermediate Filaments', ref:'PPT p. 50–51', prompt:'Cytoplasmic intermediate filaments found in epithelial cells are [___].', answer:'keratins', aliases:['keratin'], exp:'IF tissue map: Keratins (epithelial), Vimentins (connective/muscle/glial), Neurofilaments (nerve), Lamins (nucleus).' },
+      { id:'t41', topic:'Intermediate Filaments', ref:'PPT p. 50–51', prompt:'Intermediate filaments found in the nucleus that form the nuclear lamina in the inner nuclear membrane are [___].', answer:'nuclear lamins', aliases:['lamins','lamin','nuclear lamin'], exp:'Nuclear lamins maintain the structure of the nucleus in all animal cells containing a nucleus.' },
 
-      // Microtubules & Drugs (10 -> total 44? Let's count: 4+13+12+7+5+... wait: 4+13=17, +12=29, +7=36, +5=41 -> let's add 3 more to hit exact 44, or let's include all key MT facts = 44 total!)
-      { id:'t42', topic:'Microtubules & Drugs', prompt:'Microtubules are 25 nm hollow tubes built from [___] protofilaments of α/β-tubulin dimers.', answer:'13', aliases:['thirteen'], exp:'13 longitudinal protofilaments arrange side-by-side around a hollow center.' },
-      { id:'t43', topic:'Microtubules & Drugs', prompt:'In microtubule polarity, [___]-tubulin is exposed at the fast-growing plus (+) end, stabilized by a GTP cap.', answer:'beta', aliases:['β','b','beta-tubulin','β-tubulin'], exp:'β-tubulin faces the (+) end; α-tubulin faces the (−) end. Hydrolysis of GTP to GDP causes peeling/instability.' },
-      { id:'t44', topic:'Microtubules & Drugs', prompt:'Microtubules are nucleated from MTOCs: the centrosome in most cells, and the [___] in cilia and flagella.', answer:'basal body', aliases:['basal bodies'], exp:'Both centrosomes and basal bodies anchor the minus (−) ends of microtubules.' }
+      // Microtubules & Drugs (7)
+      { id:'t42', topic:'Microtubules & Drugs', ref:'PPT p. 53', prompt:'Microtubules are 25 nm hollow tubes built from [___] protofilaments of α/β-tubulin dimers.', answer:'13', aliases:['thirteen'], exp:'13 longitudinal protofilaments arrange side-by-side around a 14 nm hollow center.' },
+      { id:'t43', topic:'Microtubules & Drugs', ref:'PPT p. 54', prompt:'In microtubule polarity, [___]-tubulin is exposed at the faster-growing plus (+) end, where GTP-bound dimers associate.', answer:'beta', aliases:['β','b','beta-tubulin','β-tubulin'], exp:'β-tubulin faces the (+) end; α-tubulin faces the (−) end. Hydrolysis of GTP to GDP makes protofilaments unstable.' },
+      { id:'t44', topic:'Microtubules & Drugs', ref:'PPT p. 53', prompt:'Microtubules are nucleated from MTOCs: the centrosome in most cells, and the [___] in cilia and flagella.', answer:'basal body', aliases:['basal bodies'], exp:'Centrosomes and basal bodies act as microtubule-organizing centers (MTOCs).' },
+      { id:'t21', topic:'Microtubules & Drugs', ref:'PPT p. 56–57', prompt:'Motor proteins that transport organelles and vesicles outward toward the plus (+) end of microtubules are [___].', answer:'kinesins', aliases:['kinesin'], exp:'Kinesins move cargo toward the (+) end (e.g., down axons or toward the cell periphery).' },
+      { id:'t22', topic:'Microtubules & Drugs', ref:'PPT p. 56–57', prompt:'Motor proteins that transport organelles and vesicles inward toward the minus (−) end of microtubules are [___].', answer:'dyneins', aliases:['dynein'], exp:'Dyneins move cargo toward the (−) end (e.g., toward the centrosome / cell body).' },
+      { id:'t23', topic:'Microtubules & Drugs', ref:'PPT p. 59', prompt:'The drug [___] binds directly to tubulin dimers to prevent their assembly into microtubules (similar to antitumor drugs vincristine and vinblastine).', answer:'colchicine', aliases:['vincristine','vinblastine'], exp:'Colchicine, vincristine, and vinblastine all inhibit tubulin polymerization.' },
+      { id:'t39', topic:'Microtubules & Drugs', ref:'PPT p. 59–60', prompt:'The anti-cancer drug [___] binds to microtubules and prevents their depolymerization, disrupting the dynamic mitotic spindle.', answer:'Taxol', aliases:['paclitaxel'], exp:'Taxol prevents microtubule disassembly, halting chromosome separation during mitosis.' }
     ];
-
-    // Extra typing cards? Wait—let's check if we covered kinesin, dynein, colchicine, vincristine, Taxol in typing cards!
-    // Let's add them right into TYPING_CARDS? No, prompt says "44 cloze-deletion cards" and lists kinesin, dynein, colchicine, vincristine, Taxol!
-    // Let's make sure kinesin, dynein, colchicine, Taxol are IN the 44 cards by swapping 4 redundant ones or keeping 44 super tight!
-    // Actually, let's check: t1..t44 is 44 cards. Let's replace t21, t22, t23, t39 with Kinesin, Dynein, Colchicine/Vincristine, and Taxol so EVERY high-yield drug & motor is in the 44-card typing drill!
-    TYPING_CARDS[20] = { id:'t21', topic:'Microtubules & Drugs', prompt:'ATP-driven motor proteins that walk cargo outward toward the plus (+) end of microtubules are [___].', answer:'kinesins', aliases:['kinesin'], exp:'Kinesins drive anterograde transport toward the (+) end (cell periphery / synaptic terminal).' };
-    TYPING_CARDS[21] = { id:'t22', topic:'Microtubules & Drugs', prompt:'ATP-driven motor proteins that transport cargo inward toward the minus (−) end of microtubules are [___].', answer:'dyneins', aliases:['dynein'], exp:'Dyneins drive retrograde transport toward the (−) end (centrosome / neuron cell body).' };
-    TYPING_CARDS[22] = { id:'t23', topic:'Microtubules & Drugs', prompt:'The drug used to treat gout that binds tubulin dimers and prevents microtubule polymerization is [___].', answer:'colchicine', aliases:['vincristine','vinblastine'], exp:'Colchicine (gout) and vincristine/vinblastine (cancer chemo) inhibit tubulin polymerization.' };
-    TYPING_CARDS[38] = { id:'t39', topic:'Microtubules & Drugs', prompt:'The anti-cancer drug [___] binds microtubules to prevent depolymerization, freezing the mitotic spindle.', answer:'Taxol', aliases:['paclitaxel'], exp:'Taxol stabilizes microtubules and blocks disassembly, halting chromosome segregation in mitosis.' };
 
     // MODE 2B: 4 INTERACTIVE STEP SEQUENCERS
     const SEQUENCES = {
@@ -931,113 +945,113 @@
       }
     };
 
-    // MODE 3: 5 RAPID-FIRE CLASSIFIER DECKS
+    // MODE 3: 5 RAPID-FIRE CLASSIFIERS
     const CLASSIFIERS = {
       triad: {
         buckets: ['Microfilament (7 nm)', 'Intermediate Filament (10 nm)', 'Microtubule (25 nm)'],
         items: [
-          { p:'Diameter is 7 nm (thinnest filament).', a:'Microfilament (7 nm)', e:'Actin microfilaments are 7 nm thick.' },
-          { p:'Diameter is 10 nm (8–12 nm).', a:'Intermediate Filament (10 nm)', e:'Intermediate filaments are ~10 nm thick.' },
-          { p:'Diameter is 25 nm (thickest, hollow tube).', a:'Microtubule (25 nm)', e:'Microtubules are 25 nm hollow cylinders.' },
-          { p:'Built from G-actin monomers polymerizing into F-actin.', a:'Microfilament (7 nm)', e:'Actin is the subunit of microfilaments.' },
-          { p:'Built from 13 protofilaments of α/β-tubulin dimers.', a:'Microtubule (25 nm)', e:'Tubulin heterodimers form 13 protofilaments.' },
-          { p:'Built from ~8 protofilaments of antiparallel tetramers.', a:'Intermediate Filament (10 nm)', e:'Tissue-specific fibrous proteins wind into ropelike IFs.' },
-          { p:'Requires ATP hydrolysis for polymerization.', a:'Microfilament (7 nm)', e:'ATP-bound G-actin hydrolyzes ATP to ADP.' },
-          { p:'Requires GTP; hydrolysis to GDP causes peeling/instability.', a:'Microtubule (25 nm)', e:'GTP cap stabilizes the growing (+) end.' },
-          { p:'Requires NO ATP or GTP for assembly.', a:'Intermediate Filament (10 nm)', e:'IF assembly is nucleotide-independent.' },
-          { p:'Non-polar: both ends are structurally equivalent.', a:'Intermediate Filament (10 nm)', e:'Antiparallel tetramers eliminate polarity.' },
-          { p:'Polar with fast-growing barbed (+) and slow pointed (−) ends.', a:'Microfilament (7 nm)', e:'Barbed (+) end elongates faster than pointed (−) end.' },
-          { p:'Polar with β-tubulin at (+) end and α-tubulin at (−) end.', a:'Microtubule (25 nm)', e:'Anchored at MTOCs (centrosome / basal body).' },
-          { p:'Interacts with myosin for muscle contraction & pseudopods.', a:'Microfilament (7 nm)', e:'Actin-myosin drives contraction and crawling.' },
-          { p:'Tracks for Kinesin (+) and Dynein (−) motor proteins.', a:'Microtubule (25 nm)', e:'Drives axonal transport and organelle trafficking.' },
-          { p:'Forms the mitotic spindle and core of cilia/flagella.', a:'Microtubule (25 nm)', e:'Separates sister chromatids and powers sperm swimming.' }
+          { p:'Thickness is 7 nm (thinnest cytoskeletal filament).', ref:'PPT p. 37–38', a:'Microfilament (7 nm)', e:'Actin microfilaments are 7 nm thick.' },
+          { p:'Thickness is 10 nm (8–12 nm).', ref:'PPT p. 37–38', a:'Intermediate Filament (10 nm)', e:'Intermediate filaments are 8–12 nm (~10 nm) thick.' },
+          { p:'Thickness is 25 nm (thickest, hollow tube with 14 nm inner diameter).', ref:'PPT p. 37, 53', a:'Microtubule (25 nm)', e:'Microtubules are 25 nm hollow cylinders.' },
+          { p:'Built from G-actin monomers polymerizing into F-actin.', ref:'PPT p. 40, 60', a:'Microfilament (7 nm)', e:'Actin is the major component of microfilaments.' },
+          { p:'Built from 13 protofilaments of α/β-tubulin dimers.', ref:'PPT p. 53', a:'Microtubule (25 nm)', e:'13 longitudinal protofilaments surround a hollow center.' },
+          { p:'Built from ~8 protofilaments wound in a ropelike structure from antiparallel tetramers.', ref:'PPT p. 52', a:'Intermediate Filament (10 nm)', e:'Coiled-coil dimers → antiparallel tetramers → protofilaments → ~8 wound into a filament.' },
+          { p:'Requires ATP for polymerization (hydrolyzed to ADP after binding).', ref:'PPT p. 40, 60', a:'Microfilament (7 nm)', e:'ATP is required to assemble G-actin into F-actin.' },
+          { p:'Requires GTP; hydrolysis to GDP + Pi makes protofilaments unstable and peel away.', ref:'PPT p. 54, 60', a:'Microtubule (25 nm)', e:'GTP-bound tubulin dimers add to the rapidly growing plus end.' },
+          { p:'Not directly involved in cell movements; provides mechanical strength to cells.', ref:'PPT p. 50, 60', a:'Intermediate Filament (10 nm)', e:'Purely structural/mechanical support role.' },
+          { p:'Both ends are structurally equivalent (non-polar) due to antiparallel tetramer assembly.', ref:'PPT p. 52', a:'Intermediate Filament (10 nm)', e:'Antiparallel tetramers make both ends identical.' },
+          { p:'Polar with faster-growing barbed (+) and slower-growing pointed (−) ends.', ref:'PPT p. 41–42', a:'Microfilament (7 nm)', e:'Barbed (+) end elongates faster than pointed (−) end.' },
+          { p:'Polar with β-tubulin at (+) end and α-tubulin at (−) end.', ref:'PPT p. 54', a:'Microtubule (25 nm)', e:'Nucleated from MTOCs (centrosome or basal body).' },
+          { p:'Creates pseudopods for crawling and interacts with myosin for muscle contraction.', ref:'PPT p. 49, 60', a:'Microfilament (7 nm)', e:'Drives amoeboid crawling and muscle contraction.' },
+          { p:'Tracks for Kinesin (+) and Dynein (−) motor proteins during axonal/organelle transport.', ref:'PPT p. 55–57', a:'Microtubule (25 nm)', e:'Guides intracellular transport of organelles and vesicles.' },
+          { p:'Forms the mitotic spindle and powers cell locomotion (e.g., flagella of sperm).', ref:'PPT p. 58', a:'Microtubule (25 nm)', e:'Segregates sister chromatids and drives sperm flagella.' }
         ]
       },
       actin: {
         buckets: ['Fimbrin', 'α-Actinin', 'Filamin'],
         items: [
-          { p:'Small-rigid cross-linker forming tight parallel bundles in intestinal microvilli.', a:'Fimbrin', e:'Fimbrin packs actin tightly in microvilli.' },
-          { p:'Tight packing physically prevents myosin from entering the bundle.', a:'Fimbrin', e:'Microvilli are non-contractile because fimbrin excludes myosin.' },
-          { p:'Small-rigid cross-linker forming wider-spaced contractile bundles.', a:'α-Actinin', e:'α-actinin creates wider spacing between actin filaments.' },
-          { p:'Allows myosin motor proteins to enter and drive muscle contraction.', a:'α-Actinin', e:'Essential for contractile actin bundles.' },
-          { p:'Large-flexible cross-linker holding actin filaments at wide angles.', a:'Filamin', e:'Filamin builds 3D actin networks.' },
-          { p:'Forms flexible 3D gel-like networks supporting the cell cortex and shape.', a:'Filamin', e:'Provides cortical mechanical support.' },
-          { p:'Maintains polarity and rigid finger-like projections on absorptive gut cells.', a:'Fimbrin', e:'Characteristic of intestinal brush border microvilli.' },
-          { p:'Dimer with β-sheet spacer domain and two actin-binding domains.', a:'Filamin', e:'V-shaped flexible dimer bridging crossing filaments.' },
-          { p:'Present in contractile stress fibers and sarcomeres alongside myosin.', a:'α-Actinin', e:'Enables actin-myosin sliding.' }
+          { p:'Small-rigid cross-linker forming closely aligned parallel bundles in intestinal microvilli.', ref:'PPT p. 44–45', a:'Fimbrin', e:'Fimbrin packs parallel actin bundles in microvilli.' },
+          { p:'Tight packing prevents myosin from entering the actin bundle.', ref:'PPT p. 47', a:'Fimbrin', e:'Parallel bundles cross-linked by fimbrin exclude myosin.' },
+          { p:'Small-rigid cross-linker forming more widely-spaced contractile bundles.', ref:'PPT p. 46–47', a:'α-Actinin', e:'α-actinin creates wider spacing between actin filaments.' },
+          { p:'Increased spacing allows myosin to interact with actin for muscle contraction.', ref:'PPT p. 46–47', a:'α-Actinin', e:'Essential for contractile actin bundles.' },
+          { p:'Large-flexible cross-linking protein that forms actin networks to support cells.', ref:'PPT p. 48', a:'Filamin', e:'Filamin builds supportive actin networks.' },
+          { p:'Cross-links intersecting actin filaments into a supportive 3D meshwork.', ref:'PPT p. 43, 48–49', a:'Filamin', e:'Provides structural network support beneath the membrane.' },
+          { p:'Actin-bundling protein aligning parallel microfilaments inside intestinal microvilli.', ref:'PPT p. 45', a:'Fimbrin', e:'Characteristic of intestinal microvilli structure.' },
+          { p:'Dimer featuring a dimerization domain, β-sheet spacer domain, and two actin-binding domains.', ref:'PPT p. 48', a:'Filamin', e:'Diagrammed structural domains of filamin on PPT p. 48.' },
+          { p:'Creates loose packing in contractile bundles for muscle contraction.', ref:'PPT p. 46–47', a:'α-Actinin', e:'Enables myosin entry between actin filaments.' }
         ]
       },
       if: {
         buckets: ['Keratins', 'Vimentins', 'Neurofilaments', 'Nuclear Lamins'],
         items: [
-          { p:'Cytoplasmic IFs found in epithelial cells (e.g., skin).', a:'Keratins', e:'Keratins form protective meshes in epithelia.' },
-          { p:'Cytoplasmic IFs in connective tissue, muscle cells, and glial cells.', a:'Vimentins', e:'Vimentin supports mesenchymal/connective tissues.' },
-          { p:'Cytoplasmic IFs forming bundles to maintain strength of long axons.', a:'Neurofilaments', e:'Neurofilaments reinforce nerve fibers.' },
-          { p:'Nuclear IFs found in all animal cells that contain a nucleus.', a:'Nuclear Lamins', e:'Form the nuclear lamina lining the inner nuclear membrane.' },
-          { p:'Maintains the spherical structural integrity of the cell nucleus.', a:'Nuclear Lamins', e:'Only nuclear class of intermediate filaments.' },
-          { p:'Protects skin and lining epithelia against mechanical shearing.', a:'Keratins', e:'Epithelial mechanical strength.' },
-          { p:'Abundant in fibroblasts and mesenchymal cells.', a:'Vimentins', e:'Classic marker of connective tissue cells.' },
-          { p:'Runs parallel along neuronal processes to prevent axonal breakage.', a:'Neurofilaments', e:'Specific to nerve cells.' }
+          { p:'Cytoplasmic intermediate filaments found in epithelial cells.', ref:'PPT p. 50–51', a:'Keratins', e:'Keratins are expressed in epithelial cells.' },
+          { p:'Cytoplasmic intermediate filaments in connective tissue, muscle cells, and glial cells.', ref:'PPT p. 50', a:'Vimentins', e:'Vimentins support connective tissue, muscle, and glial cells.' },
+          { p:'Cytoplasmic intermediate filaments forming bundles to maintain the strength of neural fibers.', ref:'PPT p. 50–51', a:'Neurofilaments', e:'Neurofilaments reinforce nerve cells/axons.' },
+          { p:'Nuclear intermediate filaments found in all animal cells that contain a nucleus.', ref:'PPT p. 50', a:'Nuclear Lamins', e:'The sole nuclear class of intermediate filaments.' },
+          { p:'Forms the nuclear lamina in the inner membrane of the nucleus to maintain nuclear structure.', ref:'PPT p. 51', a:'Nuclear Lamins', e:'Maintains structural integrity of the nucleus.' },
+          { p:'Provides mechanical strength inside epithelial cells.', ref:'PPT p. 50–51', a:'Keratins', e:'Epithelial intermediate filament class.' },
+          { p:'Expressed in connective tissues (as well as muscle and glial cells).', ref:'PPT p. 50–51', a:'Vimentins', e:'Connective tissue intermediate filament class.' },
+          { p:'Bundled along the axon of a neuron to maintain neural fiber strength.', ref:'PPT p. 51', a:'Neurofilaments', e:'Specific to nerve cells.' }
         ]
       },
       sort: {
         buckets: ['Pathway A (rER → Golgi)', 'Pathway B (Free Ribosome)', 'Constitutive Secretion', 'Regulated Secretion'],
         items: [
-          { p:'Nascent protein has an ER signal sequence directing the ribosome to rER.', a:'Pathway A (rER → Golgi)', e:'Pathway A handles secreted, membrane, and lysosomal proteins.' },
-          { p:'Protein lacks an ER signal sequence and is released into the cytosol.', a:'Pathway B (Free Ribosome)', e:'Free ribosomes synthesize cytosolic, nuclear, mitochondrial, and peroxisomal proteins.' },
-          { p:'Continuous, automatic release of extracellular matrix proteins.', a:'Constitutive Secretion', e:'No external trigger required.' },
-          { p:'Insulin stored in secretory granules and released only when blood glucose rises.', a:'Regulated Secretion', e:'Requires a hormone, neurotransmitter, or metabolic trigger.' },
-          { p:'Post-translational import of proteins into mitochondria via uptake-targeting sequence.', a:'Pathway B (Free Ribosome)', e:'Mitochondrial proteins are made on free ribosomes.' },
-          { p:'Post-translational import of proteins into the nucleus through nuclear pores.', a:'Pathway B (Free Ribosome)', e:'Nuclear proteins follow Pathway B.' },
-          { p:'Post-translational import of catalase into peroxisomes.', a:'Pathway B (Free Ribosome)', e:'Peroxisomal proteins use free ribosomes.' },
-          { p:'Routine delivery of newly made plasma membrane proteins to the cell surface.', a:'Constitutive Secretion', e:'Maintains baseline membrane composition.' },
-          { p:'Synthesis of lysosomal hydrolases destined for M6P tagging.', a:'Pathway A (rER → Golgi)', e:'Lysosomal enzymes enter rER and cis-Golgi.' },
-          { p:'Release of digestive enzymes from exocrine glands upon stimulation.', a:'Regulated Secretion', e:'Triggered exocytosis from secretory granules.' },
-          { p:'Synthesis of plasma membrane receptor proteins.', a:'Pathway A (rER → Golgi)', e:'Inserted into rER membrane and trafficked via Golgi.' },
-          { p:'Cytosolic enzymes (e.g., glycolysis enzymes) remaining in the cytoplasm.', a:'Pathway B (Free Ribosome)', e:'Synthesized on free ribosomes without ER signal.' }
+          { p:'Nascent protein has an ER signal sequence directing the ribosome to rER.', ref:'PPT p. 12, 18', a:'Pathway A (rER → Golgi)', e:'Pathway A handles secreted, membrane, and lysosomal proteins.' },
+          { p:'Protein lacks an ER signal sequence and is synthesized on free ribosomes into the cytosol.', ref:'PPT p. 12, 18', a:'Pathway B (Free Ribosome)', e:'Free ribosomes synthesize cytosolic, nuclear, mitochondrial, and peroxisomal proteins.' },
+          { p:'Continual release of extracellular matrix proteins in transport vesicles.', ref:'PPT p. 6–7', a:'Constitutive Secretion', e:'No external trigger signal required.' },
+          { p:'Insulin stored in secretory vesicles and released when blood glucose rises.', ref:'PPT p. 15–16, 28', a:'Regulated Secretion', e:'Triggered by specific signals such as hormones or blood glucose rise.' },
+          { p:'Import of proteins into mitochondria via an organelle-specific uptake-targeting sequence.', ref:'PPT p. 12, 18', a:'Pathway B (Free Ribosome)', e:'Mitochondrial proteins are synthesized on free ribosomes.' },
+          { p:'Import of proteins into the nucleus through nuclear pores.', ref:'PPT p. 12, 18', a:'Pathway B (Free Ribosome)', e:'Nuclear proteins follow Pathway B.' },
+          { p:'Import of proteins into peroxisomes via an uptake-targeting sequence.', ref:'PPT p. 12, 18', a:'Pathway B (Free Ribosome)', e:'Peroxisomal proteins use free ribosomes.' },
+          { p:'Transport vesicles moving continually from trans-Golgi to the cell surface without a trigger.', ref:'PPT p. 6–7', a:'Constitutive Secretion', e:'Continual default secretory pathway.' },
+          { p:'Synthesis of lysosomal enzymes destined for M6P tagging in the cis-Golgi.', ref:'PPT p. 9, 13', a:'Pathway A (rER → Golgi)', e:'Lysosomal enzymes enter rER and cis-Golgi.' },
+          { p:'Release of antibodies from B cells and enzymes from exocrine glands upon signal trigger.', ref:'PPT p. 6–7, 28', a:'Regulated Secretion', e:'Triggered exocytosis from secretory granules.' },
+          { p:'Synthesis of plasma membrane proteins inserted directly into the ER membrane.', ref:'PPT p. 6–7, 9', a:'Pathway A (rER → Golgi)', e:'Inserted into rER membrane and trafficked via Golgi.' },
+          { p:'Cytosolic proteins lacking an ER signal sequence that remain in the cytosol.', ref:'PPT p. 12, 18', a:'Pathway B (Free Ribosome)', e:'Synthesized on free ribosomes without an ER signal sequence.' }
         ]
       },
       trans: {
         buckets: ['Transcellular / Paracellular', 'Transcytosis', 'Pinocytosis / Phagocytosis', 'Receptor-Mediated Endocytosis'],
         items: [
-          { p:'Ions and small solutes slipping between adjacent cells via regulated tight junctions.', a:'Transcellular / Paracellular', e:'Paracellular transport is governed by tight junction permeability.' },
-          { p:'Small molecules crossing apical and basolateral membranes via transporters.', a:'Transcellular / Paracellular', e:'Transcellular pathway passes through the cell.' },
-          { p:'Macromolecules entering the apical side by endocytosis and exiting basolaterally by exocytosis.', a:'Transcytosis', e:'Vesicular transport of bulky macromolecules across a polarized cell.' },
-          { p:'Non-specific "cell drinking" of extracellular fluid in all eukaryotic cells.', a:'Pinocytosis / Phagocytosis', e:'Pinocytosis takes in fluids and small solutes.' },
-          { p:'Macrophages and neutrophils extending pseudopods to engulf bacteria.', a:'Pinocytosis / Phagocytosis', e:'Phagocytosis ("cell eating") by professional phagocytes.' },
-          { p:'Selective uptake of LDL particles using adaptors and 36 clathrin triskelions.', a:'Receptor-Mediated Endocytosis', e:'Concentrates specific ligands in clathrin-coated pits.' },
-          { p:'Defective in Familial Hypercholesterolemia when LDL receptors are missing.', a:'Receptor-Mediated Endocytosis', e:'Impaired RME causes blood LDL accumulation.' },
-          { p:'Forms a phagosome → phagolysosome → residual body.', a:'Pinocytosis / Phagocytosis', e:'Classic phases of phagocytosis.' },
-          { p:'Combines endocytosis on one pole with exocytosis on the opposite pole.', a:'Transcytosis', e:'Moves intact macromolecules across epithelial barriers.' },
-          { p:'Clathrin coat depolymerizes after budding so uncoated early endosome can fuse.', a:'Receptor-Mediated Endocytosis', e:'Clathrin and adaptors recycle back to the plasma membrane.' }
+          { p:'Ions and small molecules moving between adjacent cells by regulating tight junction permeability.', ref:'PPT p. 2', a:'Transcellular / Paracellular', e:'Paracellular transport is governed by tight junction permeability.' },
+          { p:'Ions and small molecules crossing through a cell via simple/facilitated diffusion or active transport.', ref:'PPT p. 2', a:'Transcellular / Paracellular', e:'Transcellular pathway passes through the cell membrane.' },
+          { p:'Macromolecules entering one side of an epithelial cell by endocytosis and exiting the other side by exocytosis.', ref:'PPT p. 3', a:'Transcytosis', e:'Vesicular transport of macromolecules across epithelial cells.' },
+          { p:'Ingestion of fluids and small molecules ("little stuff" / "cell drinking") in all eukaryotic cells.', ref:'PPT p. 19, 28', a:'Pinocytosis / Phagocytosis', e:'Pinocytosis takes in fluids and small solutes.' },
+          { p:'Macrophages and neutrophils using pseudopods to ingest microorganisms and dead cells.', ref:'PPT p. 19–21', a:'Pinocytosis / Phagocytosis', e:'Phagocytosis ("cell eating") by professional phagocytes.' },
+          { p:'Selective uptake of LDL particles using adaptors and 36 clathrin triskelions.', ref:'PPT p. 24–26', a:'Receptor-Mediated Endocytosis', e:'Concentrates specific ligand-receptor complexes in coated pits.' },
+          { p:'Impaired in hypercholesterolemia when fewer or no LDL receptor sites exist in the liver.', ref:'PPT p. 25', a:'Receptor-Mediated Endocytosis', e:'Impaired RME causes cholesterol accumulation in blood.' },
+          { p:'Forms a phagosome → phagolysosome → residual body → waste discharge.', ref:'PPT p. 20', a:'Pinocytosis / Phagocytosis', e:'Classic 7 phases of phagocytosis.' },
+          { p:'Combines endocytosis at the apical membrane with exocytosis at the basolateral membrane.', ref:'PPT p. 3', a:'Transcytosis', e:'Moves intact macromolecules across epithelial barriers.' },
+          { p:'Clathrin coat depolymerizes into triskelions so the uncoated early endosome can fuse.', ref:'PPT p. 23–26', a:'Receptor-Mediated Endocytosis', e:'Clathrin and adaptors recycle back to the plasma membrane.' }
         ]
       }
     };
 
     // MODE 4: 22 HIGH-YIELD APPLICATION & CLINICAL MCQS
     const MCQ_BANK = [
-      { id:'q1', topic:'Secretory & Sorting', q:'In I-cell disease, fibroblasts lack N-acetylglucosamine phosphotransferase in the cis-Golgi. Where do newly synthesized lysosomal hydrolases end up?', opts:['They are secreted into the extracellular space instead of being targeted to lysosomes.','They remain permanently trapped inside the nucleus.','They are imported into mitochondria via Pathway B.','They are degraded immediately by free ribosomes.'], ans:0, rat:'Without M6P tags, lysosomal enzymes cannot bind M6P receptors in the trans-Golgi, so they default to the constitutive secretory pathway and are secreted outside the cell.' },
-      { id:'q2', topic:'Endocytosis & LDL', q:'A drug neutralizes the acidic pH of late endosomes (raising it from ~5.5 to 7.2). What happens to LDL receptor-mediated endocytosis?', opts:['LDL fails to dissociate from its receptor, preventing receptor recycling to the plasma membrane.','Clathrin triskelions cannot polymerize at the plasma membrane.','LDL is immediately converted into preproinsulin.','Microtubules depolymerize into α/β-tubulin dimers.'], ans:0, rat:'Acidic (low) pH in the late endosome is required to split LDL from the LDL receptor so the receptor can recycle back to the cell surface.' },
-      { id:'q3', topic:'Secretory & Sorting', q:'If late endosomal acidification is blocked, what happens to the Mannose 6-Phosphate (M6P) sorting pathway?', opts:['Lysosomal enzymes remain bound to M6P receptors, preventing receptor recycling back to the Golgi.','Phosphotransferase cannot add M6P in the cis-Golgi.','Proteases excise C-peptide inside the ER.','Ribosomes detach from the rough ER.'], ans:0, rat:'Low pH in the late endosome triggers dissociation of M6P-tagged enzymes from M6P receptors so receptors can return to the Golgi.' },
-      { id:'q4', topic:'Secretory & Sorting', q:'Why is blood C-peptide level a reliable clinical marker for a patient\'s own endogenous insulin production (even if they inject synthetic insulin)?', opts:['C-peptide is excised from proinsulin in the Golgi and co-secreted in equimolar amounts with endogenous mature insulin.','C-peptide is the ER signal sequence cleaved inside the rough ER.','Synthetic insulin injections contain 10 times more C-peptide than insulin.','C-peptide is produced only during constitutive secretion of ECM proteins.'], ans:0, rat:'Proinsulin is cleaved in the Golgi into mature insulin + C-peptide, which are packaged together and released during regulated exocytosis.' },
-      { id:'q5', topic:'Secretory & Sorting', q:'A researcher genetically deletes the ER signal sequence from a gene encoding a normally secreted protein. Where will this mutated protein localize?', opts:['It will be translated on free ribosomes and remain in the cytosol (Pathway B).','It will still enter the rough ER and be secreted constitutively.','It will be tagged with M6P and sent to lysosomes.','It will be exported via paracellular transport.'], ans:0, rat:'Without an ER signal sequence, ribosomes remain free in the cytosol and release the protein into the cytoplasm.' },
-      { id:'q6', topic:'Secretory & Sorting', q:'Which group of proteins is synthesized on free cytosolic ribosomes (Pathway B) and imported post-translationally using organelle-specific uptake-targeting sequences?', opts:['Nuclear proteins, mitochondrial proteins, and peroxisomal proteins.','Insulin, extracellular matrix proteins, and lysosomal hydrolases.','Plasma membrane LDL receptors and digestive enzymes.','Antibodies secreted by B cells and membrane channels.'], ans:0, rat:'Pathway B synthesizes cytosolic, nuclear, mitochondrial, and peroxisomal proteins on free ribosomes.' },
-      { id:'q7', topic:'Transport Layers', q:'A toxin loosens tight junctions between intestinal epithelial cells without affecting membrane transporters. Which transport pathway increases?', opts:['Paracellular transport','Transcellular transport','Transcytosis','Receptor-mediated endocytosis'], ans:0, rat:'Paracellular transport occurs between adjacent cells and is directly controlled by tight junction permeability.' },
-      { id:'q8', topic:'Transport Layers', q:'An intact antibody (large macromolecule) must cross from the intestinal lumen into the interstitial fluid across a polarized epithelial cell. Which mechanism is required?', opts:['Transcytosis (endocytosis at apical side, vesicular transport, exocytosis at basolateral side).','Simple diffusion via the transcellular pathway.','Paracellular diffusion through tight junctions.','Direct passage through cytosolic nuclear pores.'], ans:0, rat:'Macromolecules cannot use small-molecule channels or tight junctions; they cross polarized epithelia via transcytosis.' },
-      { id:'q9', topic:'Endocytosis & LDL', q:'A mutation prevents adaptor proteins from binding the cytosolic tail of the LDL receptor, while the extracellular LDL-binding domain remains normal. What is observed?', opts:['LDL binds the receptor at the surface, but clathrin is not recruited and no coated pit forms.','Clathrin forms coated vesicles without any receptors inside.','LDL enters the cell via pinocytosis at 100× normal speed.','Receptors are degraded inside the cis-Golgi.'], ans:0, rat:'Adaptor proteins link ligand-bound receptor tails to clathrin triskelions; without adaptors, coated pits cannot assemble.' },
-      { id:'q10', topic:'Microfilaments', q:'Why are intestinal microvilli rigid and non-contractile even though they are packed with actin microfilaments?', opts:['Fimbrin cross-links the parallel actin bundles so tightly that myosin motors cannot enter.','Microvilli are made of non-polar intermediate filaments instead of actin.','Filamin locks the actin filaments into a 3D gel that blocks ATP.','Microvilli lack a plasma membrane.'], ans:0, rat:'Fimbrin creates tightly packed parallel bundles that physically exclude myosin, unlike wider α-actinin bundles.' },
-      { id:'q11', topic:'Microfilaments', q:'Which actin cross-linking protein is essential in muscle sarcomeres and stress fibers because it spaces actin filaments widely enough for myosin to bind?', opts:['α-Actinin','Fimbrin','Filamin','Clathrin'], ans:0, rat:'α-actinin forms looser contractile bundles that allow myosin interaction.' },
-      { id:'q12', topic:'Intermediate Filaments', q:'Why do no directional motor proteins (like myosin, kinesin, or dynein) walk along intermediate filaments?', opts:['Intermediate filaments are non-polar (assembled from staggered antiparallel tetramers), so both ends are equivalent.','Intermediate filaments are located exclusively inside the extracellular matrix.','Intermediate filaments hydrolyze GTP too rapidly for motors to attach.','Intermediate filaments are 25 nm hollow tubes that collapse under motor weight.'], ans:0, rat:'Antiparallel tetramers make both ends identical (non-polar), eliminating directional tracks.' },
-      { id:'q13', topic:'Intermediate Filaments', q:'A biopsy of a tumor stains strongly positive for keratin intermediate filaments. From which tissue type did this tumor most likely originate?', opts:['Epithelial tissue','Nerve tissue (neurons)','Connective tissue (fibroblasts)','Nuclear lamina only'], ans:0, rat:'Intermediate filament distribution is tissue-specific: keratins in epithelia, vimentins in connective/muscle/glial, neurofilaments in neurons.' },
-      { id:'q14', topic:'Microtubules & Drugs', q:'A researcher adds a non-hydrolyzable GTP analog to polymerizing microtubules in vitro. What is the expected effect?', opts:['Microtubules remain stabilized and resist depolymerization (similar to Taxol).','Microtubules immediately shatter into α/β-tubulin dimers (similar to colchicine).','Microtubules convert into 7 nm actin filaments.','Kinesin reverses direction and walks toward the minus end.'], ans:0, rat:'GTP-bound tubulin stabilizes the microtubule; without hydrolysis to GDP, protofilaments cannot peel away.' },
-      { id:'q15', topic:'Microtubules & Drugs', q:'In a neuron, newly synthesized synaptic vesicles travel from the cell body (minus end) down the axon to the synaptic terminal (plus end). Which motor drives this?', opts:['Kinesin (moves toward the + end using ATP)','Dynein (moves toward the − end using ATP)','Myosin (walks along intermediate filaments)','Fimbrin (cross-links microtubules)'], ans:0, rat:'Kinesins drive anterograde axonal transport toward the (+) end; dyneins drive retrograde transport toward the (−) end.' },
-      { id:'q16', topic:'Microtubules & Drugs', q:'Old organelles and endosomes at the synaptic terminal must be returned to the neuron cell body for lysosomal degradation. Which motor protein mediates this retrograde transport?', opts:['Dynein (moves toward the − end)','Kinesin (moves toward the + end)','α-Actinin','Nuclear lamin'], ans:0, rat:'Dyneins walk toward the minus (−) end anchored at the centrosome in the cell body.' },
-      { id:'q17', topic:'Microtubules & Drugs', q:'Taxol prevents microtubule depolymerization, whereas vincristine prevents tubulin polymerization. Why are BOTH effective anti-cancer chemotherapy drugs?', opts:['Mitosis requires dynamic assembly AND disassembly of the mitotic spindle; blocking either halts chromosome segregation.','Both drugs selectively destroy DNA in non-dividing neurons.','Both drugs dissolve the plasma membrane of cancer cells.','Taxol activates kinesin while vincristine activates dynein.'], ans:0, rat:'Dynamic instability (both growth and shrinkage) of spindle microtubules is essential to pull sister chromatids apart.' },
-      { id:'q18', topic:'Microtubules & Drugs', q:'Which microtubule-inhibiting drug binds tubulin dimers to prevent polymerization and is clinically used to reduce inflammation in gout?', opts:['Colchicine','Taxol','Filamin','Insulin'], ans:0, rat:'Colchicine inhibits tubulin assembly and is a classic treatment for gout.' },
-      { id:'q19', topic:'Microtubules & Drugs', q:'Where are the minus (−) ends of microtubules anchored in most animal cells versus in cilia and flagella?', opts:['Centrosome in most cells; basal body in cilia and flagella.','Kinetochore in most cells; lysosome in cilia and flagella.','Plasma membrane in most cells; Golgi in cilia and flagella.','Nucleolus in most cells; rough ER in cilia and flagella.'], ans:0, rat:'Both centrosomes and basal bodies act as Microtubule-Organizing Centers (MTOCs).' },
-      { id:'q20', topic:'Microtubules & Drugs', q:'During mitosis, spindle microtubules attach to sister chromatids at a specialized protein structure called the:', opts:['Kinetochore','Centrosome','Triskelion','Phagosome'], ans:0, rat:'Kinetochores on sister chromatids link chromosomes to spindle microtubules for segregation.' },
-      { id:'q21', topic:'Endocytosis & LDL', q:'How many clathrin triskelions polymerize to form a ~50 nm coated vesicle, and what is each triskelion composed of?', opts:['36 triskelions; each has 3 heavy chains and 3 light chains.','13 triskelions; each has α- and β-tubulin.','8 triskelions; each is an antiparallel tetramer.','100 triskelions; each is a G-actin monomer.'], ans:0, rat:'36 three-legged triskelions (3 heavy + 3 light chains each) assemble into a ~50 nm polyhedral cage.' },
-      { id:'q22', topic:'Microfilaments', q:'During actin filament assembly, which step occurs first before rapid elongation at the barbed (+) end?', opts:['G-actin monomers form a dimer, then a stable trimer (nucleus).','13 protofilaments form a hollow tube around a centrosome.','Antiparallel tetramers wind into 8 protofilaments.','GTP is hydrolyzed to GDP before any monomers bind.'], ans:0, rat:'Actin assembly proceeds: G-actin → dimer → stable trimer → elongation (faster at barbed + end than pointed − end).' }
+      { id:'q1', topic:'Secretory & Sorting', ref:'PPT p. 14', q:'In I-cell disease, cells lack N-acetylglucosamine phosphotransferase in the cis-Golgi. Where do newly synthesized lysosomal enzymes end up?', opts:['They lack the M6P sorting signal and are released extracellularly instead of being targeted to lysosomes.','They remain permanently trapped inside the nucleus.','They are imported into mitochondria via Pathway B.','They are degraded immediately by free ribosomes.'], ans:0, rat:'PPT p. 14: Without M6P tags, patients synthesize and release lysosomal enzymes, but they are not targeted to lysosomes, leaving undigested glycolipids as large inclusions.' },
+      { id:'q2', topic:'Endocytosis & LDL', ref:'PPT p. 25–26', q:'A drug neutralizes the low pH of late endosomes. What happens to LDL receptor-mediated endocytosis?', opts:['LDL fails to dissociate from its receptor, preventing LDL receptors from recycling back to the cell surface.','Clathrin triskelions cannot polymerize at the plasma membrane.','LDL is immediately converted into preproinsulin.','Microtubules depolymerize into α/β-tubulin dimers.'], ans:0, rat:'PPT p. 25–26: Lowered pH in the late endosome (sorting vesicle) causes LDL to separate from its receptor so receptors recycle to the plasma membrane.' },
+      { id:'q3', topic:'Secretory & Sorting', ref:'PPT p. 13', q:'If late endosomal acidification is blocked, what happens to the Mannose 6-Phosphate (M6P) sorting pathway?', opts:['Lysosomal enzymes remain bound to M6P receptors, preventing receptor recycling back to the Golgi.','Mannose cannot be phosphorylated in the cis-Golgi.','Proteases excise C-peptide inside the ER.','Ribosomes detach from the rough ER.'], ans:0, rat:'PPT p. 13: Step 4—Low pH in the late endosome causes dissociation of the lysosomal enzyme and M6P receptor so the receptor can recycle.' },
+      { id:'q4', topic:'Secretory & Sorting', ref:'PPT p. 15–16', q:'During insulin biosynthesis in pancreatic beta cells, where is the signal sequence removed versus where is the C-peptide excised?', opts:['Signal sequence is cleaved upon translocation into the ER (forming proinsulin with disulfide bonds); C-peptide is excised by proteases upon transit through the Golgi (forming mature insulin).','Both the signal sequence and C-peptide are removed on free ribosomes in the cytosol.','C-peptide is removed in the ER; signal sequence is removed in the bloodstream.','Neither is removed; preproinsulin is secreted directly by constitutive exocytosis.'], ans:0, rat:'PPT p. 15: Preproinsulin → ER cleaves signal sequence & forms disulfide bonds (proinsulin) → Golgi proteases excise chain C (C-peptide) → mature insulin.' },
+      { id:'q5', topic:'Secretory & Sorting', ref:'PPT p. 12, 18', q:'A researcher deletes the ER signal sequence from a gene encoding a normally secreted protein. Where will this mutated protein be synthesized and released?', opts:['It will be synthesized on free ribosomes and released into the cytosol (Pathway B).','It will still enter the rough ER and be secreted constitutively.','It will be tagged with M6P and sent to lysosomes.','It will be exported via paracellular transport.'], ans:0, rat:'PPT p. 12 & 18: Proteins lacking an ER signal sequence are synthesized on free ribosomes and released into the cytosol (Pathway B).' },
+      { id:'q6', topic:'Secretory & Sorting', ref:'PPT p. 12, 18', q:'Which group of proteins is synthesized on free ribosomes (Pathway B) and imported using organelle-specific uptake-targeting sequences?', opts:['Mitochondrial proteins, nuclear proteins, and peroxisomal proteins.','Insulin, extracellular matrix proteins, and lysosomal enzymes.','Plasma membrane LDL receptors and exocrine gland enzymes.','Antibodies secreted by B cells and plasma membrane channels.'], ans:0, rat:'PPT p. 18: Pathway B imports proteins with organelle-specific uptake-targeting sequences into mitochondria, the nucleus, and peroxisomes.' },
+      { id:'q7', topic:'Transport Layers', ref:'PPT p. 2', q:'A toxin increases the permeability of tight junctions between adjacent epithelial cells without affecting membrane transporters. Which transport pathway increases?', opts:['Paracellular transport','Transcellular pathway','Transcytosis','Receptor-mediated endocytosis'], ans:0, rat:'PPT p. 2: Paracellular transport (between adjacent cells) is accomplished by regulation of tight junction permeability.' },
+      { id:'q8', topic:'Transport Layers', ref:'PPT p. 3', q:'A large macromolecule must cross an epithelial cell from the lumen (apical membrane) into the interstitial fluid (basolateral membrane). Which mechanism is required?', opts:['Transcytosis (endocytosis on one side, membrane vesicle transit, exocytosis on the opposite side).','Simple diffusion via the transcellular pathway.','Paracellular transport through tight junctions.','Direct passage through cytosolic nuclear pores.'], ans:0, rat:'PPT p. 3: Transcytosis transports macromolecules across epithelial cells via endocytosis on one side and exocytosis on the other.' },
+      { id:'q9', topic:'Endocytosis & LDL', ref:'PPT p. 22–24', q:'A mutation prevents adaptor proteins from binding the cytosolic side of the LDL receptor, while extracellular LDL binding remains normal. What is observed?', opts:['LDL binds the receptor at the surface, but clathrin triskelions are not recruited and the receptor-ligand complex is not internalized.','Clathrin forms coated vesicles without any receptors inside.','LDL enters via pinocytosis at 100× normal speed.','Receptors are degraded inside the cis-Golgi.'], ans:0, rat:'PPT p. 23–24: Adaptor proteins bind the cytosolic side of receptors and recruit clathrin; only complexes bound to adaptors & clathrin triskelions are internalized.' },
+      { id:'q10', topic:'Microfilaments', ref:'PPT p. 44–45, 47', q:'Why are intestinal microvilli non-contractile even though they are packed with parallel bundles of actin microfilaments?', opts:['Fimbrin cross-links the parallel actin bundles so tightly that myosin is prevented from entering the bundle.','Microvilli are made of non-polar intermediate filaments instead of actin.','Filamin locks the actin filaments into a rigid hollow tube.','Microvilli lack a plasma membrane.'], ans:0, rat:'PPT p. 44–45 & 47: Fimbrin produces tight parallel packing that prevents myosin from entering the bundle.' },
+      { id:'q11', topic:'Microfilaments', ref:'PPT p. 46–47', q:'Which actin cross-linking protein creates looser, more widely-spaced contractile bundles that allow myosin to enter and interact with actin for muscle contraction?', opts:['α-Actinin','Fimbrin','Filamin','Clathrin'], ans:0, rat:'PPT p. 46–47: α-actinin spaces actin filaments more widely so myosin can enter the contractile bundle for muscle contraction.' },
+      { id:'q12', topic:'Intermediate Filaments', ref:'PPT p. 50, 52', q:'Why are both ends of an intermediate filament structurally equivalent (non-polar), unlike actin microfilaments and microtubules?', opts:['Two coiled-coil dimers associate in a staggered antiparallel fashion to form symmetrical tetramers.','Intermediate filaments are composed of single globular monomers.','Intermediate filaments hydrolyze GTP at both ends equally.','Intermediate filaments are 25 nm hollow tubes anchored at centrosomes.'], ans:0, rat:'PPT p. 52: Because intermediate filaments are assembled from antiparallel tetramers, both ends are equivalent.' },
+      { id:'q13', topic:'Intermediate Filaments', ref:'PPT p. 50–51', q:'A tissue biopsy stains strongly positive for keratin intermediate filaments. From which cell type did this tissue originate?', opts:['Epithelial cells','Nerve cells (neurons)','Connective tissue, muscle, or glial cells','Nuclear lamina only'], ans:0, rat:'PPT p. 50–51: Keratins = epithelial cells; Vimentins = connective tissue/muscle/glial; Neurofilaments = nerve cells; Nuclear lamins = nucleus.' },
+      { id:'q14', topic:'Microtubules & Drugs', ref:'PPT p. 54', q:'During microtubule polymerization, GTP bound to tubulin dimers is normally hydrolyzed to GDP + Pi after addition. What happens if GTP hydrolysis is prevented?', opts:['Protofilaments remain stable and resist peeling away from the microtubule wall (similar to Taxol).','Microtubules immediately shatter into α/β-tubulin dimers (similar to colchicine).','Microtubules convert into 7 nm actin filaments.','Kinesin reverses direction and walks toward the minus end.'], ans:0, rat:'PPT p. 54: After GTP is hydrolyzed to GDP and Pi is released, GDP-bound protofilaments become unstable and can peel away.' },
+      { id:'q15', topic:'Microtubules & Drugs', ref:'PPT p. 55–57', q:'In a neuron, proteins and lipids synthesized in the cell body (− end) must be transported down the axon toward the synaptic terminal (+ end). Which motor protein drives this?', opts:['Kinesin (moves organelles/vesicles toward the + end)','Dynein (moves organelles/vesicles toward the − end)','Myosin (walks along intermediate filaments)','Fimbrin (cross-links microtubules)'], ans:0, rat:'PPT p. 55–57: Kinesins move cargo toward the (+) end; dyneins move cargo toward the (−) end.' },
+      { id:'q16', topic:'Microtubules & Drugs', ref:'PPT p. 55–57', q:'Organelles and vesicles moving inward toward the minus (−) end (centrosome / neuron cell body) along microtubules are transported by which motor protein?', opts:['Dynein (moves toward the − end)','Kinesin (moves toward the + end)','α-Actinin','Nuclear lamin'], ans:0, rat:'PPT p. 56–57: Dyneins transport cargo toward the (−) end of microtubules.' },
+      { id:'q17', topic:'Microtubules & Drugs', ref:'PPT p. 59–60', q:'Taxol prevents microtubule depolymerization, whereas vincristine and vinblastine prevent tubulin polymerization. Why do BOTH disrupt cancer cell division?', opts:['Chromosome separation during mitosis requires dynamic assembly AND disassembly of the mitotic spindle; blocking either halts mitosis.','Both drugs selectively destroy nuclear DNA in non-dividing cells.','Both drugs dissolve the plasma membrane of cancer cells.','Taxol activates kinesin while vincristine activates dynein.'], ans:0, rat:'PPT p. 59–60: Mitosis depends on dynamic microtubule assembly and disassembly to segregate sister chromatids.' },
+      { id:'q18', topic:'Microtubules & Drugs', ref:'PPT p. 59', q:'Which microtubule-targeting agent binds directly to tubulin dimers to prevent their assembly into microtubules, sharing the same polymerization-blocking mechanism as vincristine and vinblastine?', opts:['Colchicine','Taxol','Filamin','Insulin'], ans:0, rat:'PPT p. 59: Colchicine binds to tubulin dimers and prevents their assembly into microtubules (vincristine & vinblastine also inhibit tubulin polymerization in antitumor therapy).' },
+      { id:'q19', topic:'Microtubules & Drugs', ref:'PPT p. 53', q:'From which microtubule-organizing centers (MTOCs) are microtubules nucleated in most animal cells versus in cilia and flagella?', opts:['Centrosome in most cells; basal body in cilia and flagella.','Kinetochore in most cells; lysosome in cilia and flagella.','Plasma membrane in most cells; Golgi in cilia and flagella.','Nucleolus in most cells; rough ER in cilia and flagella.'], ans:0, rat:'PPT p. 53: Microtubules nucleate from the centrosome in most cells and from the basal body in cilia and flagella.' },
+      { id:'q20', topic:'Microtubules & Drugs', ref:'PPT p. 58', q:'During mitosis, spindle microtubules attach to sister chromatids at which structure to guide chromosome movement and segregation?', opts:['Kinetochore','Centrosome','Triskelion','Phagosome'], ans:0, rat:'PPT p. 58: Spindle microtubules attach to kinetochores on sister chromatids during chromosome segregation.' },
+      { id:'q21', topic:'Endocytosis & LDL', ref:'PPT p. 24', q:'How many clathrin triskelions polymerize to form a ~50 nm coated vesicle, and what is the structure of each triskelion?', opts:['36 triskelions; each is a 3-legged structure made of heavy chains and light chains.','13 triskelions; each is an α/β-tubulin heterodimer.','8 triskelions; each is a staggered antiparallel tetramer.','100 triskelions; each is a G-actin monomer.'], ans:0, rat:'PPT p. 24: Polymerization of 36 three-legged clathrin triskelions (heavy chain + light chain) forms a ~50 nm coated vesicle.' },
+      { id:'q22', topic:'Microfilaments', ref:'PPT p. 41', q:'During actin filament assembly, what steps occur before monomers elongate rapidly at the barbed (+) end?', opts:['G-actin monomers first form a dimer, then a trimer, before growing at both ends (faster at the barbed + end).','13 protofilaments form a hollow tube around a centrosome.','Antiparallel tetramers wind into 8 protofilaments.','GTP is hydrolyzed to GDP before any monomers bind.'], ans:0, rat:'PPT p. 41: Assembly of actin filaments: (1) formation of dimer → (2) formation of trimer → (3) monomer addition at both ends (faster at barbed + end than pointed − end).' }
     ];
 
     /* =========================================================================
@@ -1240,6 +1254,7 @@
       document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
       document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
       document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-ref').textContent = c.ref || '';
       document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
 
       document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
@@ -1371,11 +1386,11 @@
       });
       const out = document.getElementById('mt-readout');
       if (d === 'normal') {
-        out.innerHTML = '<strong>Normal Dynamic Instability:</strong> GTP-bound α/β-tubulin dimers add rapidly at the <strong>β-tubulin (+) end</strong>. After binding, GTP hydrolyzes to GDP, allowing controlled peeling when needed. <strong>Kinesin</strong> walks cargo toward (+), while <strong>Dynein</strong> walks toward (−) at the Centrosome.';
+        out.innerHTML = '<strong>Normal Dynamic Instability (PPT p. 54–56):</strong> GTP-bound α/β-tubulin dimers add rapidly at the <strong>β-tubulin (+) end</strong>. After binding, GTP is hydrolyzed to GDP + Pi, allowing unstable GDP protofilaments to peel away. <strong>Kinesin</strong> moves cargo toward (+), while <strong>Dynein</strong> moves toward (−) at the Centrosome.';
       } else if (d === 'colchicine') {
-        out.innerHTML = '<strong>Colchicine (Gout) & Vincristine/Vinblastine (Cancer Chemo):</strong> Bind free tubulin dimers and <strong>block polymerization</strong>. Without new GTP-tubulin adding at the (+) end, the microtubule shrinks/disassembles, halting neutrophil migration (gout) or mitotic spindle assembly (cancer).';
+        out.innerHTML = '<strong>Colchicine & Vincristine/Vinblastine (PPT p. 59–60):</strong> Bind free tubulin dimers and <strong>prevent polymerization/assembly</strong> into microtubules. Vincristine and vinblastine are used in antitumor therapy to block mitotic spindle formation.';
       } else {
-        out.innerHTML = '<strong>Taxol (Paclitaxel — Cancer Chemo):</strong> Binds directly along the microtubule wall and <strong>prevents depolymerization</strong>. The microtubule is frozen/locked, destroying the dynamic assembly/disassembly needed to separate sister chromatids during mitosis.';
+        out.innerHTML = '<strong>Taxol (PPT p. 59–60):</strong> Binds directly to microtubules and <strong>prevents depolymerization</strong>, disrupting mitosis by blocking the dynamic assembly and disassembly of the mitotic spindle required to separate chromosomes.';
       }
     }
 
@@ -1619,6 +1634,7 @@
 
       if (state.classIdx >= deck.items.length) {
         document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-ref').textContent = '';
         document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length}`;
         document.getElementById('class-buckets').innerHTML = '';
         return;
@@ -1626,6 +1642,7 @@
 
       const item = deck.items[state.classIdx];
       document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-ref').textContent = item.ref || '';
       document.getElementById('class-prompt').textContent = item.p;
       document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
         <button class="bucket-btn" onclick="chooseClassifier(${i})">
@@ -1688,6 +1705,7 @@
       document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
       document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
       document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-ref').textContent = q.ref || '';
       document.getElementById('mcq-question').textContent = q.q;
       document.getElementById('mcq-rationale').classList.add('hidden');
 
