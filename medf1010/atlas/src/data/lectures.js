@@ -1,22 +1,6 @@
 export const LECTURES = [
   {
     id: 'L01', mode: '3d', labs3d: [{ key: 'L01_water', label: 'Water & H-Bonds' }], title: 'The Ingredients of Life', subtitle: 'Chemical logic, H-bonding & Grotthuss proton hopping',
-    diagramTitle: 'Animated Grotthuss Proton Hopping (H₃O⁺ → H₂O)',
-    diagramSvg: `
-      <svg viewBox="0 0 680 150" width="100%" style="background:#080d18;border-radius:12px;">
-        <defs><radialGradient id="pg"><stop offset="0%" stop-color="#fff"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
-        <line x1="110" y1="75" x2="250" y2="75" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5" opacity="0.6"/>
-        <line x1="250" y1="75" x2="390" y2="75" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5" opacity="0.6"/>
-        <line x1="390" y1="75" x2="530" y2="75" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5" opacity="0.6"/>
-        <circle cx="110" cy="75" r="22" fill="#ef4444"/><text x="110" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H₃O⁺</text>
-        <circle cx="250" cy="75" r="20" fill="#dc2626"/><text x="250" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H₂O</text>
-        <circle cx="390" cy="75" r="20" fill="#dc2626"/><text x="390" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H₂O</text>
-        <circle cx="530" cy="75" r="20" fill="#dc2626"/><text x="530" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H₂O</text>
-        <circle r="11" cy="75" fill="url(#pg)">
-          <animate attributeName="cx" values="110;250;390;530" dur="2.2s" repeatCount="indefinite"/>
-        </circle>
-        <text x="340" y="132" text-anchor="middle" fill="#94a3b8" font-size="11">H⁺ cascades across H-bonds far faster than Na⁺ or K⁺ ion diffusion</text>
-      </svg>`,
     table: {
       title: 'Organic Functional Groups & Chemical Bonds',
       headers: ['Group / Bond', 'Formula / Mechanism', 'Biological Significance'],
@@ -29,7 +13,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L02', mode: '3d', labs3d: [{ key: 'L02_hb', label: 'Hemoglobin & HbS' }], title: 'Amino Acids & Proteins', subtitle: 'Chirality, 4 structural levels, folding & Sickle-Cell HbS',
+    id: 'L02', mode: '3d', labs3d: [{ key: 'L02_hb', label: 'Hemoglobin & HbS' }, { key: 'L02_folding', label: '1°–3° Protein Folding' }], title: 'Amino Acids & Proteins', subtitle: 'Chirality, 4 structural levels, folding & Sickle-Cell HbS',
     table: {
       title: 'Four Levels of Protein Structure',
       headers: ['Level', 'Stabilizing Bonds', 'Example'],
@@ -54,17 +38,6 @@ export const LECTURES = [
   },
   {
     id: 'L04', mode: '3d', labs3d: [{ key: 'L04_carbs', label: 'D-Glucose & Polysaccharides' }], title: 'Carbohydrates', subtitle: 'α/β-Anomers, reducing sugars & polysaccharides',
-    diagramTitle: 'Glycogen (Branched α-1,4 / α-1,6) vs Cellulose (Linear β-1,4)',
-    diagramSvg: `
-      <svg viewBox="0 0 680 155" width="100%" style="background:#080d18;border-radius:12px;">
-        <text x="170" y="26" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">Glycogen (α-1,4 + α-1,6 Branch)</text>
-        <g fill="#38bdf8"><circle cx="60" cy="70" r="10"/><circle cx="95" cy="70" r="10"/><circle cx="130" cy="70" r="10"/><circle cx="165" cy="70" r="10"/><circle cx="200" cy="70" r="10"/><circle cx="235" cy="70" r="10"/></g>
-        <g fill="#2dd4bf"><circle cx="165" cy="105" r="9"/><circle cx="200" cy="118" r="9"/><circle cx="235" cy="118" r="9"/></g>
-        <text x="510" y="26" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">Cellulose (β-1,4 H-Bonded Sheets)</text>
-        <g fill="#34d399"><rect x="400" y="55" width="24" height="14" rx="3"/><rect x="435" y="55" width="24" height="14" rx="3"/><rect x="470" y="55" width="24" height="14" rx="3"/><rect x="505" y="55" width="24" height="14" rx="3"/><rect x="540" y="55" width="24" height="14" rx="3"/></g>
-        <g fill="#34d399"><rect x="400" y="95" width="24" height="14" rx="3"/><rect x="435" y="95" width="24" height="14" rx="3"/><rect x="470" y="95" width="24" height="14" rx="3"/><rect x="505" y="95" width="24" height="14" rx="3"/><rect x="540" y="95" width="24" height="14" rx="3"/></g>
-        <line x1="412" y1="69" x2="412" y2="95" stroke="#38bdf8" stroke-dasharray="3 3"/><line x1="482" y1="69" x2="482" y2="95" stroke="#38bdf8" stroke-dasharray="3 3"/><line x1="552" y1="69" x2="552" y2="95" stroke="#38bdf8" stroke-dasharray="3 3"/>
-      </svg>`,
     table: {
       title: 'Carbohydrate & Disaccharide Reference',
       headers: ['Sugar', 'Composition', 'Reducing?', 'Key Feature'],
@@ -125,7 +98,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L08', mode: '3d', labs3d: [{ key: 'L08_kinesin', label: 'Kinesin on Microtubule' }], title: 'Cellular Transport & Cytoskeleton', subtitle: 'Kinesin motor on 13-protofilament Microtubule & M6P sorting',
+    id: 'L08', mode: '3d', labs3d: [{ key: 'L08_kinesin', label: 'Kinesin & Cytoskeleton' }, { key: 'L08_secretory', label: 'Secretory & I-Cell' }], title: 'Cellular Transport & Cytoskeleton', subtitle: 'Kinesin motor on 13-protofilament Microtubule & M6P sorting',
     table: {
       title: 'Cytoskeletal Filaments',
       headers: ['Filament', 'Diameter', 'Subunit', 'Motor / Role'],
@@ -150,19 +123,6 @@ export const LECTURES = [
   },
   {
     id: 'L10', mode: '3d', labs3d: [{ key: 'L10_visual', label: 'Rhodopsin Visual Cycle' }], title: 'Minerals & Vitamins', subtitle: 'Rhodopsin visual cycle, ADEK vs B/C & trace metals',
-    diagramTitle: 'Vitamin A Visual Cycle: Photon-Triggered 11-cis → all-trans Retinal',
-    diagramSvg: `
-      <svg viewBox="0 0 680 140" width="100%" style="background:#080d18;border-radius:12px;">
-        <rect x="60" y="35" width="170" height="70" rx="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
-        <text x="145" y="65" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">11-cis Retinal</text>
-        <text x="145" y="85" text-anchor="middle" fill="#a78bfa" font-size="11">+ Opsin (Rhodopsin)</text>
-        <line x1="240" y1="70" x2="410" y2="70" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4"/>
-        <circle r="7" cy="70" fill="#fde047"><animate attributeName="cx" values="245;405" dur="1.4s" repeatCount="indefinite"/></circle>
-        <text x="325" y="54" text-anchor="middle" fill="#fde047" font-size="11" font-weight="700">Photon (Light)</text>
-        <rect x="420" y="35" width="190" height="70" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-        <text x="515" y="65" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">all-trans Retinal</text>
-        <text x="515" y="85" text-anchor="middle" fill="#34d399" font-size="11">Triggers Visual Impulse</text>
-      </svg>`,
     table: {
       title: 'Vitamins & Minerals: Functions, Hypo- & Hyper-Effects',
       headers: ['Micronutrient', 'Key Functions', 'Deficiency (Hypo-)', 'Excess / Toxicity (Hyper-)'],

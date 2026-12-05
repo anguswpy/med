@@ -42,23 +42,38 @@ export function createKinesinSim() {
   tagInfo(footR, 'Kinesin Motor Head', 'Hydrolyzes 1 ATP per 8 nm step walking hand-over-hand toward the (+) end.', '#2dd4bf');
   group.add(kinesin);
 
-  // Compare 3 Filaments Group (Microtubule 25nm, Intermediate 10nm, Actin 7nm)
+  // Compare 3 Filaments Group (Microtubule 25nm, Braided Intermediate 10nm, Double-Helical Actin 7nm)
   const compareGroup = new THREE.Group();
-  const interFil = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.22, 0.22, 7.2, 12),
-    new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, roughness: 0.35 })
+  const interPts1 = [], interPts2 = [];
+  for (let k = 0; k <= 36; k++) {
+    const x = (k / 36 - 0.5) * 7.2;
+    const a = k * 0.55;
+    interPts1.push(new THREE.Vector3(x, 0.65 + Math.cos(a) * 0.1, Math.sin(a) * 0.1));
+    interPts2.push(new THREE.Vector3(x, 0.65 + Math.cos(a + Math.PI) * 0.1, Math.sin(a + Math.PI) * 0.1));
+  }
+  const interMat = new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, roughness: 0.32, clearcoat: 0.45 });
+  const interFil = new THREE.Group();
+  interFil.add(
+    new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(interPts1), 64, 0.095, 8, false), interMat),
+    new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(interPts2), 64, 0.095, 8, false), interMat)
   );
-  interFil.rotation.z = Math.PI / 2;
-  interFil.position.y = 0.65;
-  tagInfo(interFil, 'Intermediate Filament (10 nm)', 'Rope-like keratin/lamin polymers providing mechanical tensile strength (no motor).', '#f59e0b');
+  tagInfo(interFil, 'Intermediate Filament (10 nm)', 'Braided rope-like keratin/lamin polymers providing mechanical tensile strength (no motor).', '#f59e0b');
 
-  const actinFil = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.12, 0.12, 7.2, 10),
-    new THREE.MeshPhysicalMaterial({ color: 0x34d399, roughness: 0.3 })
+  const actinFil = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.11, 10, 8),
+    new THREE.MeshPhysicalMaterial({ color: 0x34d399, roughness: 0.25, clearcoat: 0.5 }),
+    44
   );
-  actinFil.rotation.z = Math.PI / 2;
-  actinFil.position.y = 1.65;
-  tagInfo(actinFil, 'Actin Microfilament (7 nm)', 'Double-helical F-actin supporting cell cortex, cytokinesis & myosin contraction.', '#34d399');
+  const aDummy = new THREE.Object3D();
+  for (let i = 0; i < 44; i++) {
+    const x = -3.4 + (i / 44) * 6.8;
+    const a = i * 0.65 + (i % 2) * Math.PI;
+    aDummy.position.set(x, 1.65 + Math.cos(a) * 0.08, Math.sin(a) * 0.08);
+    aDummy.updateMatrix();
+    actinFil.setMatrixAt(i, aDummy.matrix);
+  }
+  actinFil.instanceMatrix.needsUpdate = true;
+  tagInfo(actinFil, 'Actin Microfilament (7 nm)', 'Double-helical F-actin pearl strand supporting cell cortex, cytokinesis & myosin contraction.', '#34d399');
   compareGroup.add(interFil, actinFil);
   compareGroup.visible = false;
   group.add(compareGroup);

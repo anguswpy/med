@@ -6,20 +6,45 @@ export function createMitochondriaSim() {
   const group = new THREE.Group();
   const bump = getOrganicBumpTexture('mito');
 
-  // Inner Mitochondrial Membrane
+  // Inner Mitochondrial Membrane Phospholipid Bilayer
   const imm = new THREE.Mesh(
-    new THREE.BoxGeometry(9.6, 0.42, 3.2),
-    new THREE.MeshPhysicalMaterial({ color: 0x0f172a, bumpMap: bump, bumpScale: 0.04, roughness: 0.3, transparent: true, opacity: 0.78 })
+    new THREE.BoxGeometry(9.6, 0.52, 3.2),
+    new THREE.MeshPhysicalMaterial({ color: 0x0f172a, bumpMap: bump, bumpScale: 0.04, roughness: 0.3, transparent: true, opacity: 0.6 })
   );
+  const immHeads = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.1, 8, 8),
+    new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.25, clearcoat: 0.6 }),
+    90
+  );
+  const hDummy = new THREE.Object3D();
+  let hIdx = 0;
+  for (let x = -4.4; x <= 4.4; x += 0.45) {
+    for (const y of [0.32, -0.32]) {
+      if (hIdx >= 90) break;
+      hDummy.position.set(x, y, (hIdx % 3 - 1) * 0.8);
+      hDummy.updateMatrix();
+      immHeads.setMatrixAt(hIdx++, hDummy.matrix);
+    }
+  }
+  immHeads.instanceMatrix.needsUpdate = true;
   tagInfo(imm, 'Inner Mitochondrial Membrane', 'Impermeable to H⁺ ions, maintaining the electrochemical proton-motive force.', '#38bdf8');
-  group.add(imm);
+  group.add(imm, immHeads);
 
-  // Complexes I, II, III, IV
+  // L-shaped Complex I + Complexes II, III, IV + Cytochrome c shuttle
+  const c1Group = new THREE.Group();
+  c1Group.position.set(-3.2, 0, 0);
+  const c1Mat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, bumpMap: bump, roughness: 0.25, clearcoat: 0.6 });
+  c1Group.add(
+    new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 0.9, 10, 16), c1Mat),
+    (() => { const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.7, 10, 14), c1Mat); arm.position.set(0.25, -0.75, 0); arm.rotation.z = 0.4; return arm; })()
+  );
+  tagInfo(c1Group, 'Complex I (NADH Dehydrogenase)', 'L-shaped complex oxidizing NADH and pumping 4 H⁺ into the intermembrane space.', '#38bdf8');
+  group.add(c1Group);
+
   const complexes = [
-    { x: -3.2, h: 1.5, color: 0x38bdf8 },
-    { x: -1.8, h: 1.0, color: 0x60a5fa },
-    { x: -0.4, h: 1.5, color: 0x2dd4bf },
-    { x: 1.1, h: 1.5, color: 0xa78bfa },
+    { x: -1.8, h: 1.0, color: 0x60a5fa, name: 'Complex II (Succinate Dehydrogenase)' },
+    { x: -0.4, h: 1.5, color: 0x2dd4bf, name: 'Complex III (Cytochrome bc1)' },
+    { x: 1.1, h: 1.5, color: 0xa78bfa, name: 'Complex IV (Cytochrome c Oxidase)' },
   ];
   complexes.forEach((c) => {
     const m = new THREE.Mesh(
@@ -27,7 +52,7 @@ export function createMitochondriaSim() {
       new THREE.MeshPhysicalMaterial({ color: c.color, bumpMap: bump, bumpScale: 0.03, roughness: 0.25, clearcoat: 0.6 })
     );
     m.position.set(c.x, 0, 0);
-    tagInfo(m, 'ETC Complex', 'Transfers electrons from NADH/FADH₂ to O₂ while pumping H⁺ into the intermembrane space.', '#38bdf8');
+    tagInfo(m, c.name, 'Transfers electrons toward O₂ while contributing to the proton-motive force.', '#38bdf8');
     group.add(m);
   });
 
