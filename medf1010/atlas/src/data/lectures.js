@@ -119,7 +119,7 @@ export const LECTURES = [
     id: 'L06', mode: '3d', labs3d: [{ key: 'L06_lipo', label: 'Lipoprotein Cutaway' }], title: 'Lipids & Derivatives', subtitle: 'Lipoproteins, β-oxidation & Familial Hypercholesterolemia',
     diagramTitle: 'Lipoprotein Relative Size & Composition (Chylomicron → HDL)',
     diagramSvg: `
-      <svg viewBox="0 0 740 230" width="100%" style="background:#080d18;border-radius:12px;display:block;font-family:inherit;">
+      <svg viewBox="0 0 740 245" width="100%" style="background:#080d18;border-radius:12px;display:block;font-family:inherit;">
         <!-- Legend -->
         <circle cx="30" cy="22" r="5.5" fill="#fbbf24"/><text x="42" y="26" fill="#cbd5e1" font-size="11" font-weight="600">Triglyceride (TG)</text>
         <circle cx="165" cy="22" r="5.5" fill="#fb7185"/><text x="177" y="26" fill="#cbd5e1" font-size="11" font-weight="600">Cholesterol</text>
@@ -132,10 +132,10 @@ export const LECTURES = [
           <circle r="46" fill="none" stroke="#fb7185" stroke-width="16" stroke-dasharray="26.01 289.03" stroke-dashoffset="-254.35"/>
           <circle r="46" fill="none" stroke="#a78bfa" stroke-width="16" stroke-dasharray="8.67 289.03" stroke-dashoffset="-280.36"/>
         </g>
-        <text x="115" y="112" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">85% TG</text>
         <text x="115" y="182" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Chylomicron</text>
-        <text x="115" y="198" text-anchor="middle" fill="#94a3b8" font-size="11">75–1200 nm</text>
-        <text x="115" y="213" text-anchor="middle" fill="#64748b" font-size="10">&lt; 0.95 g/mL</text>
+        <text x="115" y="198" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">85% TG</text>
+        <text x="115" y="213" text-anchor="middle" fill="#94a3b8" font-size="11">75–1200 nm</text>
+        <text x="115" y="228" text-anchor="middle" fill="#64748b" font-size="10">&lt; 0.95 g/mL</text>
 
         <!-- VLDL (r=34, C=213.63) -->
         <g transform="translate(305, 108) rotate(-90)">
@@ -143,10 +143,10 @@ export const LECTURES = [
           <circle r="34" fill="none" stroke="#fb7185" stroke-width="14" stroke-dasharray="53.41 213.63" stroke-dashoffset="-128.18"/>
           <circle r="34" fill="none" stroke="#a78bfa" stroke-width="14" stroke-dasharray="32.04 213.63" stroke-dashoffset="-181.59"/>
         </g>
-        <text x="305" y="112" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">55% TG</text>
         <text x="305" y="182" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">VLDL</text>
-        <text x="305" y="198" text-anchor="middle" fill="#94a3b8" font-size="11">30–80 nm</text>
-        <text x="305" y="213" text-anchor="middle" fill="#64748b" font-size="10">0.95–1.006 g/mL</text>
+        <text x="305" y="198" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">55% TG</text>
+        <text x="305" y="213" text-anchor="middle" fill="#94a3b8" font-size="11">30–80 nm</text>
+        <text x="305" y="228" text-anchor="middle" fill="#64748b" font-size="10">0.95–1.006 g/mL</text>
 
         <!-- LDL (r=24, C=150.80) -->
         <g transform="translate(475, 108) rotate(-90)">
@@ -154,10 +154,10 @@ export const LECTURES = [
           <circle r="24" fill="none" stroke="#fb7185" stroke-width="12" stroke-dasharray="84.45 150.80" stroke-dashoffset="-18.10"/>
           <circle r="24" fill="none" stroke="#a78bfa" stroke-width="12" stroke-dasharray="48.25 150.80" stroke-dashoffset="-102.55"/>
         </g>
-        <text x="475" y="111" text-anchor="middle" fill="#fb7185" font-size="9.5" font-weight="700">45% Chol</text>
         <text x="475" y="182" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">LDL</text>
-        <text x="475" y="198" text-anchor="middle" fill="#94a3b8" font-size="11">18–25 nm</text>
-        <text x="475" y="213" text-anchor="middle" fill="#64748b" font-size="10">1.019–1.063 g/mL</text>
+        <text x="475" y="198" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="700">45% Chol</text>
+        <text x="475" y="213" text-anchor="middle" fill="#94a3b8" font-size="11">18–25 nm</text>
+        <text x="475" y="228" text-anchor="middle" fill="#64748b" font-size="10">1.019–1.063 g/mL</text>
 
         <!-- HDL (r=16, C=100.53) -->
         <g transform="translate(625, 108) rotate(-90)">
@@ -165,10 +165,10 @@ export const LECTURES = [
           <circle r="16" fill="none" stroke="#fb7185" stroke-width="10" stroke-dasharray="27.14 100.53" stroke-dashoffset="-6.03"/>
           <circle r="16" fill="none" stroke="#a78bfa" stroke-width="10" stroke-dasharray="67.36 100.53" stroke-dashoffset="-33.17"/>
         </g>
-        <text x="625" y="111" text-anchor="middle" fill="#34d399" font-size="9" font-weight="700">50% Prot</text>
         <text x="625" y="182" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">HDL</text>
-        <text x="625" y="198" text-anchor="middle" fill="#94a3b8" font-size="11">5–12 nm</text>
-        <text x="625" y="213" text-anchor="middle" fill="#64748b" font-size="10">1.063–1.21 g/mL</text>
+        <text x="625" y="198" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">50% Prot</text>
+        <text x="625" y="213" text-anchor="middle" fill="#94a3b8" font-size="11">5–12 nm</text>
+        <text x="625" y="228" text-anchor="middle" fill="#64748b" font-size="10">1.063–1.21 g/mL</text>
       </svg>`,
     table: {
       title: 'Human Plasma Lipoproteins',
