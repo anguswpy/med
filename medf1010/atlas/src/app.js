@@ -125,7 +125,7 @@ function loadRoute(id, requestedLabKey = null) {
 
   if (lec.mode === '3d' && lec.labs3d?.length) {
     activeLabKey = requestedLabKey || lec.labs3d[0].key;
-    activeSim = LABS_3D[activeLabKey].create();
+    activeSim = LABS_3D[activeLabKey]();
     sceneManager.loadModule(activeSim);
     renderChapterPage(chapterPage, lec, activeSim, sceneManager, getHandlers(), activeLabKey);
   } else {
