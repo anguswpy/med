@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cell Signaling & Cellular Response — Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SYSTEM-AWARE LIGHT/DARK THEME
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.38);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover { filter: brightness(0.96); }
+    html.dark .btn:hover { filter: brightness(1.12); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); filter: none; }
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-track {
+      width: 115px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Signaling Lab */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .canvas-box {
+      width: 100%;
+      height: 320px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ctrl-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+    }
+    .ctrl-card label.title {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      margin-top: 6px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--primary);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* Sequencer */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 3: Classifiers */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="2.5"></circle>
+              <path d="M12 7.5v4"></path>
+              <path d="M7 11.5h10"></path>
+              <path d="M7 11.5v5"></path>
+              <path d="M17 11.5v5"></path>
+              <circle cx="7" cy="18.5" r="2"></circle>
+              <circle cx="17" cy="18.5" r="2"></circle>
+            </svg>
+          </div>
+          <div>
+            <h1>Cell Signaling & Cellular Response — Mastery Studio</h1>
+            <p>45 Typing Drills • GPCR & CCB Simulators • 5 Classifiers • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak" id="streak-pill" title="Best Streak: 0">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset Progress</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Signaling Lab</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Classifiers</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (45 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 45</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="typing-badge" class="badge">Topic</span>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div>
+            <span>Match signal:</span>
+            <span class="signal-track"><span id="signal-fill" class="signal-fill" style="display:block;"></span></span>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Submit / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (Length → 1st Letters → Half)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: SIGNALING & AMPLIFICATION LAB
+         ========================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="sub-tabs">
+        <button id="lab-tab-gpcr" class="btn btn-primary" onclick="switchLabSub('gpcr')">⚡ GPCR & Amplification Cascade</button>
+        <button id="lab-tab-ccb" class="btn" onclick="switchLabSub('ccb')">❤️ Muscle Contraction & CCBs</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 4 Pathway Sequencers</button>
+      </div>
+
+      <!-- SIMULATOR 1: GPCR & AMPLIFICATION CASCADE -->
+      <div id="lab-sub-gpcr" class="card">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">GPCR & Signal Amplification Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Test Gs, Gi, and Gq coupling with Agonist/Antagonist ligands and Protein Phosphatase (PP) reset.</p>
+          </div>
+          <span id="gpcr-amp-badge" class="badge ok">Amplification: 100× (Active)</span>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="gpcr-canvas"></canvas>
+        </div>
+
+        <div class="lab-controls">
+          <div class="ctrl-card">
+            <label class="title">1. G-Protein Subtype</label>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-g-gs" class="btn btn-primary" style="flex:1;" onclick="setGProtein('Gs')">Gs (AC ↑)</button>
+              <button id="btn-g-gi" class="btn" style="flex:1;" onclick="setGProtein('Gi')">Gi (AC ↓)</button>
+              <button id="btn-g-gq" class="btn" style="flex:1;" onclick="setGProtein('Gq')">Gq (PLC ↑)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">2. Ligand State</label>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-lig-ag" class="btn btn-primary" style="flex:1; font-size:0.75rem;" onclick="setLigand('agonist')">Agonist (ON)</button>
+              <button id="btn-lig-ant" class="btn" style="flex:1; font-size:0.75rem;" onclick="setLigand('antagonist')">Antagonist (OFF)</button>
+              <button id="btn-lig-none" class="btn" style="flex:1; font-size:0.75rem;" onclick="setLigand('none')">None</button>
+            </div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">3. Second Messenger (<span id="gpcr-meter-lbl">cAMP: High</span>)</label>
+            <div class="meter-track"><div id="gpcr-meter-fill" class="meter-fill" style="width:85%;"></div></div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">4. Termination / Reset</label>
+            <button class="btn" style="width:100%;" onclick="triggerPhosphatase()">🧹 Trigger Phosphatase (PP) Reset</button>
+          </div>
+        </div>
+
+        <div id="gpcr-summary" class="feedback-box" style="margin-top:12px; background:var(--surface-2); font-size:0.85rem;"></div>
+      </div>
+
+      <!-- SIMULATOR 2: MUSCLE CONTRACTION & CCBs -->
+      <div id="lab-sub-ccb" class="card hidden">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Muscle Contraction & Calcium Channel Blockers (CCBs)</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Observe L-type voltage-gated Ca²⁺ influx, Sarcoplasmic Reticulum (SR) release, and antihypertensive blockade.</p>
+          </div>
+          <span id="ccb-bp-badge" class="badge ok">Blood Pressure: Normal</span>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="ccb-canvas"></canvas>
+        </div>
+
+        <div class="lab-controls">
+          <div class="ctrl-card">
+            <label class="title">Clinical Scenario Preset</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btn-ccb-norm" class="btn btn-primary" style="flex:1; font-size:0.76rem;" onclick="setCcbMode('normal')">Normal Stimulation</button>
+              <button id="btn-ccb-htn" class="btn" style="flex:1; font-size:0.76rem;" onclick="setCcbMode('htn')">Uncontrolled (HTN)</button>
+              <button id="btn-ccb-ccb" class="btn" style="flex:1; font-size:0.76rem;" onclick="setCcbMode('ccb')">Calcium Channel Blocker</button>
+            </div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">Cytosolic [Ca²⁺] Level (<span id="ccb-ca-lbl">Moderate</span>)</label>
+            <div class="meter-track"><div id="ccb-ca-fill" class="meter-fill" style="width:55%;"></div></div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">Arterial Tone & BP</label>
+            <div id="ccb-tone-lbl" style="font-weight:700; font-size:0.9rem; color:var(--primary);">Balanced Tone • Normal BP</div>
+          </div>
+        </div>
+
+        <div id="ccb-summary" class="feedback-box" style="margin-top:12px; background:var(--surface-2); font-size:0.85rem;"></div>
+      </div>
+
+      <!-- SECTION B: 4 INTERACTIVE PATHWAY SEQUENCERS -->
+      <div id="lab-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-beta" onclick="loadSequence('beta')">1. β-Adrenergic Gs (6)</button>
+            <button class="pill" id="seq-pill-ins" onclick="loadSequence('ins')">2. Insulin → GLUT4 (5)</button>
+            <button class="pill" id="seq-pill-nr1" onclick="loadSequence('nr1')">3. Class I Nuclear (4)</button>
+            <button class="pill" id="seq-pill-nr2" onclick="loadSequence('nr2')">4. Class II Nuclear (4)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+         ========================================================== -->
+    <section id="mode-class" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="cdeck-modes" onclick="loadClassifier('modes')">1. Signaling Modes (10)</button>
+            <button class="pill" id="cdeck-rec" onclick="loadClassifier('rec')">2. Receptor Families (10)</button>
+            <button class="pill" id="cdeck-gprot" onclick="loadClassifier('gprot')">3. G-Protein Subtypes (9)</button>
+            <button class="pill" id="cdeck-nuc" onclick="loadClassifier('nuc')">4. Class I vs II Nuclear (8)</button>
+            <button class="pill" id="cdeck-pharm" onclick="loadClassifier('pharm')">5. Responses & Pharm (8)</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0</span>
+            <button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="loadClassifier(state.classKey)">↺ Replay</button>
+          </div>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–6</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          </div>
+          <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
+          <div id="class-buckets" class="bucket-grid"></div>
+          <div id="class-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0 (0%)</span>
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This clears your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 45 TYPING CARDS, 4 SEQUENCERS, 5 CLASSIFIERS, 22 CLINICAL MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Signaling Modes',
+      'Ligands & Receptors',
+      'GPCR & 2nd Messengers',
+      'RTK & Nuclear',
+      'Amplification & CCBs'
+    ];
+
+    const TYPING_CARDS = [
+      // 1-8: Signaling Modes
+      { id:'c1', topic:'Signaling Modes', prompt:'Signaling molecules (e.g., local testosterone/DHT) synthesized and acting inside the same cell without extracellular release exemplify [___] signaling.', answer:'intracrine', aliases:['intracrine signaling'], exp:'Intracrine signals bind intracellular receptors (like androgen receptors) without leaving the cell.' },
+      { id:'c2', topic:'Signaling Modes', prompt:'When a cell secretes a ligand (e.g., cancer cell growth factors) that binds receptors on its own surface, it is [___] signaling.', answer:'autocrine', aliases:['autocrine signaling'], exp:'Autocrine signaling allows a cell to stimulate its own division or function.' },
+      { id:'c3', topic:'Signaling Modes', prompt:'Cardiac myocytes transfer ions directly between adjacent cells for synchronized heart contraction via juxtacrine [___].', answer:'gap junctions', aliases:['gap junction'], exp:'Gap junctions are direct physical tunnels enabling rapid ion and small-molecule transfer.' },
+      { id:'c4', topic:'Signaling Modes', prompt:'Contact-dependent juxtacrine immune activation occurs when T-cell surface [___] binds CD40 receptors on B cells or APCs.', answer:'CD40L', aliases:['cd40 ligand','cd40','cd154'], exp:'Surface-bound CD40L/CD40 interactions require direct cell-to-cell contact.' },
+      { id:'c5', topic:'Signaling Modes', prompt:'Local diffusion of VEGF to neighboring endothelial cells in the same tissue to promote capillary growth is [___] signaling.', answer:'paracrine', aliases:['paracrine signaling'], exp:'Paracrine ligands act locally on nearby target cells within the same tissue.' },
+      { id:'c6', topic:'Signaling Modes', prompt:'A specialized nervous-system paracrine mechanism where neurotransmitters like serotonin cross a synaptic cleft is [___] signaling.', answer:'synaptic', aliases:['synaptic signaling'], exp:'Synaptic signaling delivers rapid, localized messages between neurons or target tissues.' },
+      { id:'c7', topic:'Signaling Modes', prompt:'Long-distance communication where hormones like insulin travel through the bloodstream to distant tissues is [___] signaling.', answer:'endocrine', aliases:['endocrine signaling'], exp:'Endocrine hormones enter blood vessels to regulate distant organs.' },
+      { id:'c8', topic:'Signaling Modes', prompt:'Cell signaling proceeds through three core phases: Reception, [___], and Response.', answer:'transduction', aliases:['signal transduction'], exp:'Reception (ligand binding) → Transduction (biochemical relay) → Cellular Response.' },
+
+      // 9-16: Ligands & Receptors
+      { id:'c9', topic:'Ligands & Receptors', prompt:'A ligand that binds and activates a receptor to switch the signaling system "ON" is an [___].', answer:'agonist', aliases:['agonists'], exp:'Agonists induce a conformational change that activates downstream signaling.' },
+      { id:'c10', topic:'Ligands & Receptors', prompt:'A ligand that binds a receptor and blocks agonist activation, keeping the system "OFF", is an [___].', answer:'antagonist', aliases:['antagonists'], exp:'Antagonists occupy binding sites as inhibitors without triggering activation.' },
+      { id:'c11', topic:'Ligands & Receptors', prompt:'Specific activating or inhibitory receptor binding sites are discovered through genomics and [___].', answer:'structural biology', aliases:['structural'], exp:'Genomics and structural biology map receptor pockets for drug design.' },
+      { id:'c12', topic:'Ligands & Receptors', prompt:'Ligand-gated ion channels (also called [___] receptors) consist of 4–5 homologous subunits and respond within milliseconds.', answer:'ionotropic', aliases:['ionotropic receptors'], exp:'Direct ion flux (Na+, K+, Ca2+, Cl-) alters membrane potential in milliseconds.' },
+      { id:'c13', topic:'Ligands & Receptors', prompt:'The pentameric [___] receptor has 2 acetylcholine binding sites on its α subunits and conducts cations (Na+) to cause depolarization.', answer:'nicotinic acetylcholine', aliases:['nachr','nicotinic','nicotinic ach'], exp:'Adult muscle nAChR (2 α1, β1, δ, ε) drives rapid neuromuscular depolarization.' },
+      { id:'c14', topic:'Ligands & Receptors', prompt:'The largest receptor superfamily, composed of 7 transmembrane α-helices acting within seconds, is the [___] (metabotropic receptor).', answer:'GPCR', aliases:['g-protein-coupled receptor','g protein coupled receptor','gpcrs'], exp:'GPCRs couple to intracellular heterotrimeric G-proteins to regulate effectors.' },
+      { id:'c15', topic:'Ligands & Receptors', prompt:'Single-transmembrane receptors with an intracellular kinase domain (e.g., insulin receptor) that typically act within minutes are [___] receptors.', answer:'kinase-linked', aliases:['kinase linked','rtk','receptor tyrosine kinase'], exp:'Kinase-linked receptors phosphorylate tyrosine residues and recruit signaling proteins.' },
+      { id:'c16', topic:'Ligands & Receptors', prompt:'Intracellular [___] receptors contain LBD, DBD, and transactivation domains and regulate gene transcription over hours.', answer:'nuclear', aliases:['nuclear receptors'], exp:'Lipid-soluble ligands cross the membrane to modulate transcription via nuclear receptors.' },
+
+      // 17-25: GPCR & 2nd Messengers
+      { id:'c17', topic:'GPCR & 2nd Messengers', prompt:'The [___] G-protein pathway activates adenylyl cyclase, increasing cAMP and activating Protein Kinase A (PKA).', answer:'Gs', aliases:['g-s','gas','g alpha s'], exp:'Gs is the stimulatory G-protein driving cAMP–PKA phosphorylation.' },
+      { id:'c18', topic:'GPCR & 2nd Messengers', prompt:'The [___] G-protein pathway inhibits adenylyl cyclase, decreasing intracellular cAMP and PKA phosphorylation.', answer:'Gi', aliases:['g-i','gai','g alpha i'], exp:'Gi is the inhibitory G-protein opposing Gs on adenylyl cyclase.' },
+      { id:'c19', topic:'GPCR & 2nd Messengers', prompt:'The Gq pathway activates [___] (PLC), which cleaves membrane PIP2 into IP3 and DAG.', answer:'phospholipase C', aliases:['plc','plc beta','plc-beta'], exp:'PLC generates two second messengers simultaneously: IP3 and DAG.' },
+      { id:'c20', topic:'GPCR & 2nd Messengers', prompt:'In the Gq cascade, [___] (inositol trisphosphate) diffuses to the ER to trigger intracellular Ca2+ release.', answer:'IP3', aliases:['inositol trisphosphate','inositol 1,4,5-trisphosphate'], exp:'IP3 opens ER calcium channels, raising cytosolic Ca2+.' },
+      { id:'c21', topic:'GPCR & 2nd Messengers', prompt:'In the Gq cascade, diacylglycerol (DAG) together with Ca2+ activates [___] (PKC).', answer:'Protein Kinase C', aliases:['pkc'], exp:'PKC phosphorylates downstream substrates to execute Gq responses.' },
+      { id:'c22', topic:'GPCR & 2nd Messengers', prompt:'The five classic second messengers are cAMP, IP3, Ca2+, DAG, and [___].', answer:'cGMP', aliases:['cyclic gmp','cyclic guanosine monophosphate'], exp:'Second messengers are rapidly synthesized or released intracellularly.' },
+      { id:'c23', topic:'GPCR & 2nd Messengers', prompt:'Beta-adrenergic receptors bind [___] (such as epinephrine and norepinephrine) within their 7TM pocket.', answer:'catecholamines', aliases:['catecholamine','epinephrine','adrenaline','norepinephrine'], exp:'Catecholamines trigger a conformational change in β-adrenergic receptors.' },
+      { id:'c24', topic:'GPCR & 2nd Messengers', prompt:'Beta-adrenergic receptors primarily couple to the [___] G-protein to elevate cAMP and activate PKA.', answer:'Gs', aliases:['gs protein'], exp:'β-adrenergic receptor → Gs → Adenylyl Cyclase → cAMP → PKA.' },
+      { id:'c25', topic:'GPCR & 2nd Messengers', prompt:'The amplifier enzyme [___] catalyzes the conversion of ATP into cAMP + PPi.', answer:'adenylyl cyclase', aliases:['adenylate cyclase','ac'], exp:'Repeated catalytic turnovers of adenylyl cyclase amplify the cAMP signal.' },
+
+      // 26-35: RTK & Nuclear
+      { id:'c26', topic:'RTK & Nuclear', prompt:'Ligand binding to receptor tyrosine kinases induces dimerization and [___] on intracellular tyrosine residues.', answer:'autophosphorylation', aliases:['tyrosine autophosphorylation','phosphorylation'], exp:'Phosphotyrosines serve as docking sites for downstream signaling proteins.' },
+      { id:'c27', topic:'RTK & Nuclear', prompt:'The RTK [___] pathway is primarily involved in cell proliferation and differentiation.', answer:'MAPK/ERK', aliases:['mapk','erk','mapk erk'], exp:'MAPK/ERK drives growth, division, and differentiation.' },
+      { id:'c28', topic:'RTK & Nuclear', prompt:'The RTK [___] pathway is critical for cell survival (anti-apoptosis) and metabolism.', answer:'PI3K/Akt', aliases:['pi3k akt','pi3k','akt'], exp:'PI3K/Akt promotes cell survival and insulin-mediated glucose uptake.' },
+      { id:'c29', topic:'RTK & Nuclear', prompt:'The [___] pathway mediates rapid transcriptional responses to cytokines (often via JAK-associated receptors).', answer:'STAT', aliases:['jak-stat','jak stat','stat pathway'], exp:'Cytokine receptors activate associated JAK kinases to phosphorylate STAT proteins.' },
+      { id:'c30', topic:'RTK & Nuclear', prompt:'Autophosphorylated insulin receptors recruit and phosphorylate [___] (insulin receptor substrates).', answer:'IRS', aliases:['insulin receptor substrates','insulin receptor substrate'], exp:'Phosphorylated IRS docks PI3K to launch the Akt cascade.' },
+      { id:'c31', topic:'RTK & Nuclear', prompt:'Insulin-activated PI3K/Akt signaling promotes translocation of [___] vesicles to the plasma membrane for glucose entry.', answer:'GLUT4', aliases:['glut-4','glut 4','glucose transporter 4'], exp:'GLUT4 insertion rapidly lowers blood glucose within minutes.' },
+      { id:'c32', topic:'RTK & Nuclear', prompt:'Class I nuclear receptors reside in the cytoplasm, bind mainly endocrine steroids, and operate on DNA as [___].', answer:'homodimers', aliases:['homodimer'], exp:'Class I receptors (e.g., glucocorticoid, androgen) form homodimers after nuclear entry.' },
+      { id:'c33', topic:'RTK & Nuclear', prompt:'Unliganded Class I nuclear receptors are held inactive in the cytoplasm bound to [___] (HSPs).', answer:'heat shock proteins', aliases:['hsps','hsp','heat-shock proteins'], exp:'Ligand binding triggers HSP dissociation and nuclear translocation.' },
+      { id:'c34', topic:'RTK & Nuclear', prompt:'Class II nuclear receptors reside permanently in the nucleus, bind mainly lipid ligands, and operate as [___].', answer:'heterodimers', aliases:['heterodimer'], exp:'Class II receptors stay bound to DNA in the nucleus as heterodimers.' },
+      { id:'c35', topic:'RTK & Nuclear', prompt:'When a lipid ligand binds a Class II nuclear receptor, the [___] dissociates and a coactivator is recruited to start transcription.', answer:'corepressor', aliases:['co-repressor'], exp:'Corepressor release + coactivator & RNA polymerase recruitment turns gene expression ON.' },
+
+      // 36-45: Amplification, Phosphatases & CCBs
+      { id:'c36', topic:'Amplification & CCBs', prompt:'A single ligand-bound GPCR activates multiple G-proteins and adenylyl cyclase turnovers, illustrating [___].', answer:'signal amplification', aliases:['amplification'], exp:'Small extracellular signals are multiplied into massive intracellular responses.' },
+      { id:'c37', topic:'Amplification & CCBs', prompt:'In a phosphorylation cascade (PK1 → PK2 → Protein B), each activated protein kinase uses [___] as the phosphate donor.', answer:'ATP', aliases:['atp'], exp:'Kinases transfer a phosphate from ATP onto substrates—they do not pass their own phosphate.' },
+      { id:'c38', topic:'Amplification & CCBs', prompt:'[___] (PP) catalyze the removal of phosphate groups (dephosphorylation) to reverse kinase cascades.', answer:'protein phosphatases', aliases:['phosphatases','pp','phosphatase','protein phosphatase'], exp:'Dephosphorylation reverses kinase action and can decrease or increase activity depending on substrate.' },
+      { id:'c39', topic:'Amplification & CCBs', prompt:'Interaction between multiple signaling pathways to fine-tune cellular outcomes based on context is called [___].', answer:'cross-talk', aliases:['crosstalk','pathway interactions','cross talk'], exp:'Pathway cross-talk integrates multiple signals into a coordinated response.' },
+      { id:'c40', topic:'Amplification & CCBs', prompt:'In cardiac and vascular smooth muscle, stimulation opens [___] Ca2+ channels (L-type) to drive extracellular Ca2+ influx.', answer:'voltage-gated', aliases:['voltage gated','l-type','l type'], exp:'L-type voltage-gated Ca2+ channels initiate trigger Ca2+ entry.' },
+      { id:'c41', topic:'Amplification & CCBs', prompt:'Incoming trigger Ca2+ stimulates the release of stored Ca2+ from the [___] (SR) to drive muscle contraction.', answer:'sarcoplasmic reticulum', aliases:['sr'], exp:'In cardiac muscle, this is calcium-induced calcium release (CICR) via RyR2.' },
+      { id:'c42', topic:'Amplification & CCBs', prompt:'Uncontrolled vascular smooth muscle contraction increases peripheral resistance and leads to [___] (high blood pressure).', answer:'hypertension', aliases:['high blood pressure','increased blood pressure'], exp:'Excessive arterial tone elevates systemic blood pressure.' },
+      { id:'c43', topic:'Amplification & CCBs', prompt:'[___] (CCBs) inhibit L-type Ca2+ channels, lowering intracellular Ca2+ to reduce muscle contraction and blood pressure.', answer:'calcium channel blockers', aliases:['ccbs','calcium channel blocker','ccb'], exp:'Blocking L-type Ca2+ entry relaxes arterial smooth muscle.' },
+      { id:'c44', topic:'Amplification & CCBs', prompt:'The dihydropyridine calcium channel blocker [___] acts mainly on vascular smooth muscle to dilate arteries.', answer:'amlodipine', aliases:['dihydropyridine'], exp:'Dihydropyridines (e.g., amlodipine) primarily lower peripheral vascular resistance.' },
+      { id:'c45', topic:'Amplification & CCBs', prompt:'Non-dihydropyridine CCBs such as [___] (or diltiazem) dilate arteries AND slow heart rate and AV conduction.', answer:'verapamil', aliases:['diltiazem','verapamil and diltiazem'], exp:'Non-dihydropyridines act on both cardiac tissue and vascular smooth muscle.' }
+    ];
+
+    // MODE 2B: 4 INTERACTIVE PATHWAY SEQUENCERS
+    const SEQUENCES = {
+      beta: {
+        desc: 'Click the 6 steps of the Beta-Adrenergic (Gs) Amplification Cascade in exact order:',
+        steps: [
+          'Catecholamine (epinephrine) binds the extracellular pocket of the β-adrenergic receptor',
+          'Receptor undergoes conformational change and activates the stimulatory Gs protein',
+          'Activated Gs stimulates membrane-embedded adenylyl cyclase (AC)',
+          'Adenylyl cyclase converts ATP into cAMP + PPi (amplifying second messenger)',
+          'Elevated cAMP binds to and activates Protein Kinase A (PKA)',
+          'Active PKA phosphorylates multiple target proteins to generate the cellular response'
+        ]
+      },
+      ins: {
+        desc: 'Click the 5 steps of the Insulin Receptor → GLUT4 Cascade in exact order:',
+        steps: [
+          'Insulin binds the extracellular ligand-binding domain of the insulin receptor',
+          'Binding induces a conformational change activating the intrinsic tyrosine kinase',
+          'Receptor undergoes autophosphorylation on intracellular tyrosine residues',
+          'Insulin Receptor Substrates (IRS) dock at phosphotyrosines and become phosphorylated',
+          'PI3K/Akt pathway promotes GLUT4 vesicle translocation to the plasma membrane for glucose entry'
+        ]
+      },
+      nr1: {
+        desc: 'Click the 4 steps of the Class I (Cytoplasmic) Nuclear Receptor Pathway in exact order:',
+        steps: [
+          'Lipid-soluble steroid hormone enters the cytoplasm and binds the receptor LBD',
+          'Conformational change causes the receptor to dissociate from Heat Shock Proteins (HSPs)',
+          'Activated receptor translocates into the nucleus and forms a homodimer',
+          'Homodimer binds target gene promoter/HRE and recruits coactivators or corepressors'
+        ]
+      },
+      nr2: {
+        desc: 'Click the 4 steps of the Class II (Nuclear) Receptor Pathway in exact order:',
+        steps: [
+          'Lipid ligand enters the nucleus and binds the DNA-bound receptor heterodimer',
+          'Ligand binding promotes dissociation of the inhibitory corepressor',
+          'A coactivator protein is recruited to the activated receptor complex',
+          'RNA polymerase is recruited to drive gene transcription and cellular response (hours)'
+        ]
+      }
+    };
+
+    // MODE 3: 5 RAPID-FIRE CLASSIFIERS
+    const CLASSIFIERS = {
+      modes: {
+        buckets: ['Intracrine', 'Autocrine', 'Juxtacrine', 'Paracrine', 'Synaptic', 'Endocrine'],
+        items: [
+          { p:'Local testosterone/DHT synthesized and acting inside the same cell without leaving.', a:'Intracrine', e:'Never exits the cell membrane.' },
+          { p:'Cancer cell secreting growth factors that bind its own surface receptors.', a:'Autocrine', e:'Self-stimulation via secreted ligand.' },
+          { p:'Cardiac myocytes passing ions through gap junctions for synchronized beating.', a:'Juxtacrine', e:'Contact-dependent gap junction signaling.' },
+          { p:'T-cell surface CD40L binding CD40 receptor on an adjacent B cell/APC.', a:'Juxtacrine', e:'Direct cell-to-cell surface protein contact.' },
+          { p:'Hypoxic tissue releasing VEGF to nearby endothelial cells to sprout capillaries.', a:'Paracrine', e:'Local diffusion within the same tissue.' },
+          { p:'Serotonin diffusing across a narrow synaptic cleft to a postsynaptic neuron.', a:'Synaptic', e:'Specialized nervous-system paracrine signaling.' },
+          { p:'Pancreatic insulin traveling through the bloodstream to skeletal muscle.', a:'Endocrine', e:'Long-distance bloodborne hormone signaling.' },
+          { p:'Circulating testosterone traveling in blood to act on distant target organs.', a:'Endocrine', e:'Distinguished from local intracrine androgen action.' },
+          { p:'Presynaptic neuron releasing neurotransmitter that binds postsynaptic receptors.', a:'Synaptic', e:'Classic neural synaptic cleft transmission.' },
+          { p:'Local inflammatory mediators diffusing to neighboring cells in an injured tissue.', a:'Paracrine', e:'Acts on nearby neighbors without entering systemic blood.' }
+        ]
+      },
+      rec: {
+        buckets: ['Ionotropic (ms)', 'GPCR (sec)', 'Kinase-Linked (min)', 'Nuclear (hrs)'],
+        items: [
+          { p:'Nicotinic acetylcholine receptor (5 subunits, Na+ influx).', a:'Ionotropic (ms)', e:'Direct channel opening in milliseconds.' },
+          { p:'7-transmembrane α-helices; largest receptor superfamily.', a:'GPCR (sec)', e:'Metabotropic receptors acting via G-proteins.' },
+          { p:'Insulin receptor (autophosphorylation on tyrosines → IRS → PI3K/Akt).', a:'Kinase-Linked (min)', e:'Single-transmembrane RTK.' },
+          { p:'Steroid hormone receptors (LBD, DBD, transactivation domain).', a:'Nuclear (hrs)', e:'Direct transcriptional regulation over hours.' },
+          { p:'GABA-A Cl- channel causing rapid hyperpolarization.', a:'Ionotropic (ms)', e:'Ligand-gated ion channel.' },
+          { p:'β-adrenergic receptor activating Gs → Adenylyl Cyclase → cAMP.', a:'GPCR (sec)', e:'Classic Gs-coupled GPCR.' },
+          { p:'EGF receptor (EGFR) driving MAPK/ERK proliferation.', a:'Kinase-Linked (min)', e:'Receptor tyrosine kinase.' },
+          { p:'Cytokine receptors signaling through associated JAK kinases → STAT.', a:'Kinase-Linked (min)', e:'Kinase-linked receptor family.' },
+          { p:'Class II heterodimers residing permanently on DNA in the nucleus.', a:'Nuclear (hrs)', e:'Intracellular lipid-ligand receptors.' },
+          { p:'Generates second messengers cAMP, IP3, and DAG within seconds.', a:'GPCR (sec)', e:'Metabotropic second-messenger cascade.' }
+        ]
+      },
+      gprot: {
+        buckets: ['Gs Pathway', 'Gi Pathway', 'Gq Pathway'],
+        items: [
+          { p:'Activates adenylyl cyclase (AC).', a:'Gs Pathway', e:'Gs stimulates AC.' },
+          { p:'Inhibits adenylyl cyclase (AC).', a:'Gi Pathway', e:'Gi suppresses AC.' },
+          { p:'Activates Phospholipase C (PLC).', a:'Gq Pathway', e:'Gq stimulates PLCβ.' },
+          { p:'Increases intracellular cAMP.', a:'Gs Pathway', e:'ATP → cAMP rises.' },
+          { p:'Decreases intracellular cAMP.', a:'Gi Pathway', e:'Reduces cAMP–PKA signaling.' },
+          { p:'Cleaves PIP2 into IP3 and DAG.', a:'Gq Pathway', e:'PLC generates IP3 + DAG.' },
+          { p:'Triggers ER Ca2+ release and activates PKC.', a:'Gq Pathway', e:'IP3 releases Ca2+; DAG + Ca2+ activate PKC.' },
+          { p:'Primary G-protein coupled to β-adrenergic receptors.', a:'Gs Pathway', e:'Catecholamines → β-receptor → Gs.' },
+          { p:'Activates Protein Kinase A (PKA).', a:'Gs Pathway', e:'cAMP wakes up PKA.' }
+        ]
+      },
+      nuc: {
+        buckets: ['Class I Nuclear Receptor', 'Class II Nuclear Receptor'],
+        items: [
+          { p:'Resides in the cytoplasm before ligand binding.', a:'Class I Nuclear Receptor', e:'Translocates to nucleus after ligand binding.' },
+          { p:'Resides permanently inside the nucleus.', a:'Class II Nuclear Receptor', e:'Already bound to DNA in the nucleus.' },
+          { p:'Bound to Heat Shock Proteins (HSPs) when inactive.', a:'Class I Nuclear Receptor', e:'Ligand binding releases HSPs.' },
+          { p:'Bound to corepressors on DNA when inactive.', a:'Class II Nuclear Receptor', e:'Ligand binding kicks off corepressor.' },
+          { p:'Operates as homodimers.', a:'Class I Nuclear Receptor', e:'Two identical receptor subunits pair up.' },
+          { p:'Operates as heterodimers.', a:'Class II Nuclear Receptor', e:'Two different receptor subunits pair up.' },
+          { p:'Mainly binds endocrine steroid hormones (e.g., cortisol, testosterone).', a:'Class I Nuclear Receptor', e:'Classic steroid hormone receptors.' },
+          { p:'Mainly binds lipid ligands.', a:'Class II Nuclear Receptor', e:'Lipid-sensing nuclear heterodimers.' }
+        ]
+      },
+      pharm: {
+        buckets: ['Agonist / Antagonist', 'Kinase / Phosphatase', 'Calcium Channel Blockers', 'Second Messenger'],
+        items: [
+          { p:'Binds and activates a receptor, switching the system ON (e.g., morphine at μ-opioid).', a:'Agonist / Antagonist', e:'Definition of an agonist.' },
+          { p:'Binds and blocks agonist activation, keeping the system OFF.', a:'Agonist / Antagonist', e:'Definition of an antagonist.' },
+          { p:'Uses ATP to phosphorylate downstream substrates in a cascade.', a:'Kinase / Phosphatase', e:'Protein kinase function.' },
+          { p:'Removes phosphate groups (dephosphorylation) to reverse kinase signaling.', a:'Kinase / Phosphatase', e:'Protein phosphatase (PP) function.' },
+          { p:'Inhibits L-type voltage-gated Ca2+ channels to lower blood pressure.', a:'Calcium Channel Blockers', e:'Core mechanism of CCBs.' },
+          { p:'Dihydropyridine (e.g., amlodipine) — mainly dilates arterial smooth muscle.', a:'Calcium Channel Blockers', e:'Vascular-selective CCB subclass.' },
+          { p:'Non-dihydropyridine (verapamil/diltiazem) — also slows heart rate & AV conduction.', a:'Calcium Channel Blockers', e:'Cardiac + vascular CCB subclass.' },
+          { p:'cAMP, IP3, DAG, Ca2+, or cGMP spreading signals intracellularly.', a:'Second Messenger', e:'Intracellular relay molecules.' }
+        ]
+      }
+    };
+
+    // MODE 4: 22 HIGH-YIELD CLINICAL & APPLICATION MCQS
+    const MCQ_BANK = [
+      { id:'q1', topic:'Signaling Modes', q:'Inside a target cell, testosterone is locally converted to DHT and binds an androgen receptor in that same cell, whereas circulating testosterone travels in blood to distant tissues. What two signaling modes are these?', opts:['Intracrine (local action inside producing cell) vs. Endocrine (circulating via bloodstream).','Autocrine vs. Paracrine.','Juxtacrine vs. Synaptic.','Paracrine vs. Intracrine.'], ans:0, rat:'Intracrine acts inside the same cell without extracellular release; circulating hormones acting on distant cells are endocrine.' },
+      { id:'q2', topic:'Signaling Modes', q:'A tumor cell overexpresses both Epidermal Growth Factor (EGF) and its surface receptor (EGFR), continuously driving its own proliferation. Which signaling mode is this?', opts:['Autocrine signaling','Intracrine signaling','Paracrine signaling','Endocrine signaling'], ans:0, rat:'Autocrine signaling occurs when a cell secretes a ligand that binds receptors on its own plasma membrane.' },
+      { id:'q3', topic:'Signaling Modes', q:'A drug disrupts gap junctions between cardiac myocytes, resulting in loss of synchronized heart contraction. Which signaling mechanism was impaired?', opts:['Juxtacrine signaling via gap junctions','Endocrine signaling','Synaptic signaling','Autocrine signaling'], ans:0, rat:'Cardiac myocytes rely on juxtacrine gap junctions to rapidly transfer ions between adjacent cells.' },
+      { id:'q4', topic:'Signaling Modes', q:'Hypoxic tissue cells release Vascular Endothelial Growth Factor (VEGF) into the local extracellular space, stimulating adjacent endothelial cells to sprout new capillaries. This is an example of:', opts:['Paracrine signaling','Endocrine signaling','Intracrine signaling','Juxtacrine signaling'], ans:0, rat:'Paracrine signals diffuse locally within the same tissue to act on neighboring target cells.' },
+      { id:'q5', topic:'Signaling Modes', q:'A medication selectively blocks postsynaptic serotonin receptors within the ~20–40 nm synaptic cleft between neurons. Which signaling mode is targeted?', opts:['Synaptic signaling (a specialized form of paracrine signaling in nervous tissue).','Endocrine signaling','Intracrine signaling','Juxtacrine gap-junction signaling'], ans:0, rat:'Synaptic signaling uses neurotransmitters like serotonin across a synaptic cleft.' },
+      { id:'q6', topic:'Ligands & Receptors', q:'Drug X binds the active site of a β-adrenergic receptor with high affinity, causes NO conformational activation, and prevents epinephrine from binding. Drug X is a(n):', opts:['Antagonist (keeps the system OFF).','Agonist (turns the system ON).','Second messenger.','Protein phosphatase.'], ans:0, rat:'Antagonists bind receptors without activating them and block agonist binding.' },
+      { id:'q7', topic:'Ligands & Receptors', q:'Why are glucose and acetaminophen NOT automatically classified as classic signaling-receptor agonists?', opts:['Glucose is primarily a nutrient/GLUT-transporter substrate, and acetaminophen inhibits the COX enzyme rather than activating a "COX receptor".','Neither molecule can enter the bloodstream.','Both molecules only bind Class II nuclear receptors.','Glucose is an antagonist at the insulin receptor.'], ans:0, rat:'Agonist action requires activating a specific receptor; glucose is a transporter substrate and COX is an enzyme.' },
+      { id:'q8', topic:'Ligands & Receptors', q:'Rank the four major receptor families from FASTEST to SLOWEST typical response time scale:', opts:['Ligand-gated ion channels (ms) → GPCRs (sec) → Kinase-linked (min) → Nuclear receptors (hrs).','Nuclear (ms) → Kinase-linked (sec) → GPCRs (min) → Ion channels (hrs).','GPCRs (ms) → Ion channels (sec) → Nuclear (min) → Kinase-linked (hrs).','Ion channels (ms) → Kinase-linked (sec) → GPCRs (min) → Nuclear (hrs).'], ans:0, rat:'Direct ion flux is fastest (ms); G-protein second messengers take seconds; kinase cascades take minutes; nuclear transcription takes hours.' },
+      { id:'q9', topic:'Ligands & Receptors', q:'Which statement accurately describes the adult muscle-type nicotinic acetylcholine receptor (nAChR)?', opts:['It is a pentamer (2 α1, β1, δ, ε) with 2 ACh binding sites at α1 interfaces, permeable to cations (Na+) causing depolarization.','It is a 7-transmembrane GPCR coupled to Gs.','It is a single-transmembrane tyrosine kinase that phosphorylates IRS.','It is a Cl- channel that always causes hyperpolarization.'], ans:0, rat:'Muscle nAChR is a pentameric cation channel with 2 ACh binding sites at the α1–δ and α1–ε interfaces.' },
+      { id:'q10', topic:'Ligands & Receptors', q:'Which structural feature is the defining hallmark of G-Protein-Coupled Receptors (GPCRs)?', opts:['Seven transmembrane α-helices (7TM) forming the largest receptor superfamily.','Four to five homologous subunits forming a central ion pore.','A single transmembrane helix with an intrinsic cytosolic tyrosine kinase.','A DNA-binding domain (DBD) and heat shock protein chaperone.'], ans:0, rat:'GPCRs (metabotropic receptors) all share a 7-transmembrane α-helical architecture.' },
+      { id:'q11', topic:'GPCR & 2nd Messengers', q:'A compound selectively inhibits Gq protein activation. Which downstream changes immediately occur?', opts:['Decreased Phospholipase C (PLC) activity, lower IP3 and DAG, reduced ER Ca2+ release, and lower PKC activation.','Increased adenylyl cyclase activity and massive cAMP accumulation.','Increased tyrosine autophosphorylation of the insulin receptor.','Immediate nuclear translocation of Class I steroid receptors.'], ans:0, rat:'Gq drives the PLC → PIP2 → IP3 + DAG → ER Ca2+ & PKC cascade.' },
+      { id:'q12', topic:'GPCR & 2nd Messengers', q:'A bacterial toxin locks the Gs α-subunit in its permanently active state. What is the direct intracellular consequence?', opts:['Constitutive activation of adenylyl cyclase, causing persistently elevated cAMP and hyperactive PKA.','Complete inhibition of adenylyl cyclase and zero cAMP.','Blockade of L-type voltage-gated Ca2+ channels.','Dissociation of corepressors from Class II nuclear receptors.'], ans:0, rat:'Locked-ON Gs continuously stimulates adenylyl cyclase to convert ATP into cAMP, keeping PKA active.' },
+      { id:'q13', topic:'GPCR & 2nd Messengers', q:'Activation of a Gi-coupled GPCR primarily affects the cAMP–PKA pathway by:', opts:['Inhibiting adenylyl cyclase, thereby lowering cAMP and reducing PKA-mediated phosphorylation.','Activating adenylyl cyclase to boost cAMP.','Cleaving PIP2 into IP3 and DAG.','Directly opening Na+ ionotropic channels.'], ans:0, rat:'Gi opposes Gs by inhibiting adenylyl cyclase.' },
+      { id:'q14', topic:'Amplification & CCBs', q:'Why can a single epinephrine molecule binding one β-adrenergic receptor produce a massive cellular metabolic response?', opts:['Signal amplification: one receptor activates multiple Gs proteins, each AC catalyzes repeated ATP→cAMP turnovers, and PKA phosphorylates many substrates.','Epinephrine enters the nucleus and directly synthesizes glucose.','Each ATP molecule is converted into 100 cAMP molecules in a single step.','β-adrenergic receptors open gap junctions to import PKA from neighboring cells.'], ans:0, rat:'Each ATP yields 1 cAMP per turnover, but repeated catalytic turnovers across multiple activated enzymes create massive amplification.' },
+      { id:'q15', topic:'RTK & Nuclear', q:'A mutation in a Receptor Tyrosine Kinase (RTK) prevents two receptor monomers from dimerizing upon ligand binding. What fails next?', opts:['Trans-autophosphorylation on intracellular tyrosine residues and subsequent docking of downstream signaling proteins.','Binding of Gs to adenylyl cyclase.','Opening of the central Na+ pore.','Release of Heat Shock Proteins in the cytoplasm.'], ans:0, rat:'Dimerization brings intracellular kinase domains into proximity for tyrosine autophosphorylation.' },
+      { id:'q16', topic:'RTK & Nuclear', q:'Which pairing correctly matches kinase-linked receptor downstream pathways with their primary cellular roles?', opts:['MAPK/ERK → proliferation & differentiation; PI3K/Akt → survival & metabolism; STAT → cytokine responses.','MAPK/ERK → cytokine responses; PI3K/Akt → proliferation only; STAT → GLUT4 translocation.','STAT → muscle contraction; MAPK/ERK → Ca2+ release; PI3K/Akt → ionotropic depolarization.','All three pathways exclusively trigger apoptosis.'], ans:0, rat:'MAPK/ERK = proliferation/differentiation; PI3K/Akt = survival/metabolism; STAT = cytokine signaling.' },
+      { id:'q17', topic:'RTK & Nuclear', q:'An adipocyte has a loss-of-function defect in the PI3K/Akt pathway downstream of the insulin receptor. What is the direct clinical result?', opts:['Impaired GLUT4 vesicle translocation to the plasma membrane, reducing glucose uptake and causing hyperglycemia.','Excessive GLUT4 insertion causing severe hypoglycemia.','Failure of insulin to be released from the pancreas.','Inability of steroid hormones to bind nuclear receptors.'], ans:0, rat:'Insulin → IRS → PI3K/Akt is required to move GLUT4 vesicles to the cell surface.' },
+      { id:'q18', topic:'RTK & Nuclear', q:'A mutation prevents Heat Shock Proteins (HSPs) from dissociating from a Class I glucocorticoid receptor after cortisol binds. Where will the receptor remain?', opts:['Trapped in the cytoplasm, unable to translocate to the nucleus or regulate target gene transcription.','Permanently bound to DNA in the nucleus as a heterodimer.','Inserted into the plasma membrane as a 7TM GPCR.','Secreted out of the cell via autocrine signaling.'], ans:0, rat:'Class I nuclear receptors require HSP release to unmask nuclear translocation and homodimerization.' },
+      { id:'q19', topic:'RTK & Nuclear', q:'In the ABSENCE of its lipid ligand, how does a Class II nuclear receptor typically exist inside the cell?', opts:['Inside the nucleus bound to DNA as a heterodimer associated with a corepressor keeping transcription OFF.','In the cytoplasm bound to Heat Shock Proteins.','Embedded in the plasma membrane coupled to Gq.','Degraded immediately by protein phosphatases.'], ans:0, rat:'Class II receptors reside in the nucleus on DNA with corepressors until ligand binding swaps in coactivators.' },
+      { id:'q20', topic:'Amplification & CCBs', q:'Which statement about phosphorylation cascades and protein phosphatases (PP) is biochemically accurate?', opts:['Kinases use ATP as the phosphate donor (not passing their own phosphate), and phosphatases reverse phosphorylation—which can decrease OR increase activity depending on the substrate.','Kinases physically hand their own attached phosphate to the next kinase.','Phosphatases always switch every target protein OFF.','Phosphorylation cascades only occur inside nuclear receptors.'], ans:0, rat:'Each kinase uses fresh ATP; dephosphorylation by PP alters activity according to the specific substrate.' },
+      { id:'q21', topic:'Amplification & CCBs', q:'How does excitation-contraction coupling in cardiac muscle differ from skeletal muscle?', opts:['Cardiac muscle requires extracellular trigger Ca2+ entry via L-type channels to open RyR2 (CICR), whereas skeletal muscle uses mechanical coupling from DHPR/CaV1.1 to RyR1.','Skeletal muscle relies on extracellular Ca2+ influx while cardiac muscle does not.','Cardiac muscle lacks a sarcoplasmic reticulum.','Skeletal muscle uses cAMP instead of Ca2+ for contraction.'], ans:0, rat:'Cardiac = L-type Ca2+ influx → RyR2 CICR; Skeletal = DHPR voltage-sensor mechanical coupling to RyR1.' },
+      { id:'q22', topic:'Amplification & CCBs', q:'How do Calcium Channel Blockers (CCBs) lower blood pressure, and how do non-dihydropyridines (verapamil/diltiazem) differ from dihydropyridines (amlodipine)?', opts:['CCBs block L-type Ca2+ channels to lower cytosolic [Ca2+] and dilate arteries; non-dihydropyridines also slow heart rate and AV conduction.','CCBs open L-type Ca2+ channels to increase SR release; amlodipine slows heart rate.','CCBs inhibit adenylyl cyclase; verapamil activates β-adrenergic receptors.','CCBs block nuclear receptors in the kidney.'], ans:0, rat:'Blocking L-type Ca2+ entry relaxes vascular smooth muscle (↓ resistance & BP); verapamil/diltiazem additionally act on cardiac nodal tissue.' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (localStorage key: medf1010_l11_cell_signaling_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'medf1010_l11_cell_signaling_v1';
+
+    const state = {
+      mode: 'typing',
+      theme: null,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      mcqCorrect: 0,
+      mcqTotal: 0,
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Lab
+      labSub: 'gpcr',
+      gProtein: 'Gs',
+      ligand: 'agonist',
+      ppFlash: 0,
+      ccbMode: 'normal',
+      seqKey: 'beta',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // Classifiers
+      classKey: 'modes',
+      classIdx: 0,
+      classScore: 0,
+      classAnswered: false,
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 0;
+          state.bestStreak = d.bestStreak || 0;
+          state.mastered = new Set(d.mastered || []);
+          state.missed = new Set(d.missed || []);
+          state.mcqCorrect = d.mcqCorrect || 0;
+          state.mcqTotal = d.mcqTotal || 0;
+          state.theme = d.theme || null;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          mastered: [...state.mastered],
+          missed: [...state.missed],
+          mcqCorrect: state.mcqCorrect,
+          mcqTotal: state.mcqTotal,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const dark = state.theme
+        ? state.theme === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      state.theme = dark ? 'dark' : 'light';
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      saveProgress();
+    }
+
+    function updateStatsUI() {
+      const total = TYPING_CARDS.length + MCQ_BANK.length;
+      const pct = Math.min(100, Math.round((state.mastered.size / total) * 100));
+      const mcqAcc = state.mcqTotal === 0 ? 0 : Math.round((state.mcqCorrect / state.mcqTotal) * 100);
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('streak-pill').title = `Best Streak: ${state.bestStreak}`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal} (${mcqAcc}%)`;
+      document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, ok, xpBase = 10, isMcq = false) {
+      if (isMcq) {
+        state.mcqTotal++;
+        if (ok) state.mcqCorrect++;
+      }
+      if (ok) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.xp += xpBase + Math.min(state.streak * 2, 20);
+        if (id) { state.mastered.add(id); state.missed.delete(id); }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0; state.streak = 0; state.bestStreak = 0;
+      state.mcqCorrect = 0; state.mcqTotal = 0;
+      state.mastered.clear(); state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress(); updateStatsUI();
+      filterTyping(); filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       NAVIGATION & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'lab', 'class', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'lab') resizeLabCanvases();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: ACTIVE RECALL TYPING DRILL (45 CARDS)
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim().replace(/['’\-–—_.,/]/g, ' ').replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0, prefix = false, exact = false;
+      targets.forEach(t => {
+        if (t === typed) exact = true;
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (exact) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = 'Exact match!';
+      } else if (prefix) {
+        fill.style.width = Math.min(95, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--primary)';
+        txt.textContent = 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const pattern = c.answer.split(' ').map(w => `${w.length} letters`).join(' + ');
+        box.textContent = `Hint 1/3 (Pattern): ${pattern}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split(' ').map(w => w[0] + w.slice(1).replace(/./g, '_')).join('  ');
+        box.textContent = `Hint 2/3 (First Letters): ${mask}`;
+      } else {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 3/3 (Half Reveal): ${mask}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8, false);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: SIGNALING LAB (GPCR SIMULATOR + CCB SIMULATOR + 4 SEQUENCERS)
+       ========================================================================= */
+    function switchLabSub(sub) {
+      state.labSub = sub;
+      ['gpcr', 'ccb', 'seq'].forEach(s => {
+        document.getElementById('lab-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lab-tab-' + s).className = s === sub ? 'btn btn-primary' : 'btn';
+      });
+      if (sub === 'gpcr' || sub === 'ccb') resizeLabCanvases();
+    }
+
+    let gpcrCtx = null, ccbCtx = null;
+    let labW = 680, labH = 320;
+    let labTick = 0;
+
+    function resizeLabCanvases() {
+      const g = document.getElementById('gpcr-canvas');
+      const c = document.getElementById('ccb-canvas');
+      const active = state.labSub === 'ccb' ? c : g;
+      if (!active) return;
+      const rect = active.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      labW = rect.width; labH = rect.height;
+      [g, c].forEach(el => {
+        el.width = labW * dpr;
+        el.height = labH * dpr;
+      });
+      gpcrCtx = g.getContext('2d');
+      ccbCtx = c.getContext('2d');
+      gpcrCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ccbCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // --- Simulator 1: GPCR ---
+    function setGProtein(g) {
+      state.gProtein = g;
+      ['Gs', 'Gi', 'Gq'].forEach(k => {
+        document.getElementById('btn-g-' + k.toLowerCase()).className = k === g ? 'btn btn-primary' : 'btn';
+      });
+      updateGpcrUI();
+    }
+
+    function setLigand(l) {
+      state.ligand = l;
+      document.getElementById('btn-lig-ag').className = l === 'agonist' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-lig-ant').className = l === 'antagonist' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-lig-none').className = l === 'none' ? 'btn btn-primary' : 'btn';
+      updateGpcrUI();
+    }
+
+    function triggerPhosphatase() {
+      state.ppFlash = 45;
+      setLigand('none');
+      showToast('Protein Phosphatase (PP) removed phosphate groups — pathway reset!');
+    }
+
+    function updateGpcrUI() {
+      const badge = document.getElementById('gpcr-amp-badge');
+      const meterLbl = document.getElementById('gpcr-meter-lbl');
+      const meterFill = document.getElementById('gpcr-meter-fill');
+      const sum = document.getElementById('gpcr-summary');
+
+      const active = state.ligand === 'agonist';
+      badge.className = 'badge';
+
+      if (!active) {
+        badge.classList.add(state.ligand === 'antagonist' ? 'err' : 'warn');
+        badge.textContent = state.ligand === 'antagonist' ? 'System OFF (Antagonist Blocked)' : 'Baseline (No Ligand)';
+        meterLbl.textContent = state.gProtein === 'Gq' ? 'IP3 / Ca²⁺: Baseline' : 'cAMP: Baseline';
+        meterFill.style.width = '20%';
+        meterFill.style.background = 'var(--text-muted)';
+        sum.innerHTML = state.ligand === 'antagonist'
+          ? '<strong>Antagonist Bound:</strong> Occupies the GPCR binding pocket without inducing conformational change, blocking agonist activation (System OFF).'
+          : '<strong>Resting State:</strong> No agonist bound. Select <strong>Agonist (ON)</strong> to activate the 7TM GPCR and observe signal amplification.';
+        return;
+      }
+
+      if (state.gProtein === 'Gs') {
+        badge.classList.add('ok');
+        badge.textContent = 'Amplification: ~100× (Gs → AC → cAMP → PKA)';
+        meterLbl.textContent = 'cAMP: High ↑↑';
+        meterFill.style.width = '92%';
+        meterFill.style.background = 'var(--success)';
+        sum.innerHTML = '<strong>Gs Pathway Active:</strong> Agonist activates Gs → stimulates <strong>Adenylyl Cyclase</strong> → repeated ATP→cAMP turnovers → activates <strong>PKA</strong> → massive target phosphorylation.';
+      } else if (state.gProtein === 'Gi') {
+        badge.classList.add('warn');
+        badge.textContent = 'Inhibition Active (Gi ⊣ AC → ↓ cAMP)';
+        meterLbl.textContent = 'cAMP: Suppressed ↓↓';
+        meterFill.style.width = '8%';
+        meterFill.style.background = 'var(--danger)';
+        sum.innerHTML = '<strong>Gi Pathway Active:</strong> Agonist activates Gi → <strong>inhibits Adenylyl Cyclase</strong> → intracellular cAMP drops → reduced PKA substrate phosphorylation.';
+      } else {
+        badge.classList.add('ok');
+        badge.textContent = 'Amplification: ~100× (Gq → PLC → IP3/DAG → Ca²⁺/PKC)';
+        meterLbl.textContent = 'IP3 / Ca²⁺: High ↑↑';
+        meterFill.style.width = '90%';
+        meterFill.style.background = 'var(--primary)';
+        sum.innerHTML = '<strong>Gq Pathway Active:</strong> Agonist activates Gq → stimulates <strong>Phospholipase C (PLC)</strong> → cleaves PIP2 into <strong>IP3</strong> (triggers ER Ca²⁺ release) and <strong>DAG</strong> (+ Ca²⁺ activates <strong>PKC</strong>).';
+      }
+    }
+
+    // --- Simulator 2: Muscle Contraction & CCBs ---
+    function setCcbMode(m) {
+      state.ccbMode = m;
+      document.getElementById('btn-ccb-norm').className = m === 'normal' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-ccb-htn').className = m === 'htn' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-ccb-ccb').className = m === 'ccb' ? 'btn btn-primary' : 'btn';
+
+      const badge = document.getElementById('ccb-bp-badge');
+      const caLbl = document.getElementById('ccb-ca-lbl');
+      const caFill = document.getElementById('ccb-ca-fill');
+      const toneLbl = document.getElementById('ccb-tone-lbl');
+      const sum = document.getElementById('ccb-summary');
+
+      badge.className = 'badge';
+      if (m === 'normal') {
+        badge.classList.add('ok'); badge.textContent = 'Blood Pressure: Normal';
+        caLbl.textContent = 'Physiological'; caFill.style.width = '55%'; caFill.style.background = 'var(--primary)';
+        toneLbl.textContent = 'Balanced Arterial Tone • Normal BP';
+        sum.innerHTML = '<strong>Normal Stimulation:</strong> Voltage-gated L-type Ca²⁺ channels open → trigger Ca²⁺ influx → stimulates SR Ca²⁺ release → controlled muscle contraction.';
+      } else if (m === 'htn') {
+        badge.classList.add('err'); badge.textContent = 'Blood Pressure: HYPERTENSION ↑↑';
+        caLbl.textContent = 'Excessive ↑↑'; caFill.style.width = '95%'; caFill.style.background = 'var(--danger)';
+        toneLbl.textContent = 'Excessive Vasoconstriction • High BP';
+        sum.innerHTML = '<strong>Uncontrolled Contraction:</strong> Excessive L-type Ca²⁺ influx and SR release elevate cytosolic [Ca²⁺], driving excessive vascular smooth muscle contraction and <strong>hypertension</strong>.';
+      } else {
+        badge.classList.add('ok'); badge.textContent = 'Blood Pressure: Reduced ↓ (CCB Active)';
+        caLbl.textContent = 'Reduced ↓'; caFill.style.width = '22%'; caFill.style.background = 'var(--success)';
+        toneLbl.textContent = 'Arterial Dilation • Lower Resistance & BP';
+        sum.innerHTML = '<strong>Calcium Channel Blocker (CCB):</strong> Blocks L-type Ca²⁺ channels → lowers cytosolic [Ca²⁺] → relaxes arterial smooth muscle (e.g., <strong>amlodipine</strong>) and lowers BP. Non-dihydropyridines (<strong>verapamil/diltiazem</strong>) also slow heart rate & AV conduction.';
+      }
+    }
+
+    function animateLabs() {
+      requestAnimationFrame(animateLabs);
+      labTick += 0.035;
+      const isDark = document.documentElement.classList.contains('dark');
+
+      if (state.mode === 'lab' && state.labSub === 'gpcr' && gpcrCtx) {
+        drawGpcrCanvas(gpcrCtx, isDark);
+      } else if (state.mode === 'lab' && state.labSub === 'ccb' && ccbCtx) {
+        drawCcbCanvas(ccbCtx, isDark);
+      }
+    }
+
+    function drawGpcrCanvas(ctx, isDark) {
+      ctx.clearRect(0, 0, labW, labH);
+      const memY = 92;
+      const active = state.ligand === 'agonist';
+
+      // Membrane
+      ctx.fillStyle = isDark ? 'rgba(99,102,241,0.18)' : '#e0e7ff';
+      ctx.fillRect(0, memY, labW, 24);
+      ctx.strokeStyle = isDark ? '#4f46e5' : '#818cf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, memY); ctx.lineTo(labW, memY);
+      ctx.moveTo(0, memY + 24); ctx.lineTo(labW, memY + 24);
+      ctx.stroke();
+
+      ctx.font = '700 11px -apple-system, sans-serif';
+      ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+      ctx.fillText('EXTRACELLULAR SPACE', 14, 22);
+      ctx.fillText('CYTOSOL', 14, memY + 46);
+
+      // 7TM GPCR (7 vertical helices)
+      const rx = labW * 0.22;
+      for (let i = 0; i < 7; i++) {
+        ctx.fillStyle = active ? '#6366f1' : '#64748b';
+        ctx.fillRect(rx - 32 + i * 10, memY - 12, 7, 48);
+      }
+      ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+      ctx.font = '700 10px monospace';
+      ctx.fillText('7TM GPCR', rx - 24, memY - 18);
+
+      // Ligand
+      if (state.ligand === 'agonist') {
+        ctx.beginPath(); ctx.arc(rx + 2, memY - 34, 11, 0, Math.PI * 2);
+        ctx.fillStyle = '#10b981'; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 9px sans-serif'; ctx.fillText('ON', rx - 5, memY - 31);
+      } else if (state.ligand === 'antagonist') {
+        ctx.fillStyle = '#e11d48';
+        ctx.fillRect(rx - 12, memY - 42, 28, 18);
+        ctx.fillStyle = '#fff'; ctx.font = '700 9px sans-serif'; ctx.fillText('OFF', rx - 8, memY - 30);
+      }
+
+      // G-Protein
+      const gx = active ? rx + 70 + Math.sin(labTick * 2) * 8 : rx + 26;
+      ctx.beginPath(); ctx.roundRect(gx - 22, memY + 32, 44, 26, 8);
+      ctx.fillStyle = state.gProtein === 'Gi' ? '#e11d48' : (state.gProtein === 'Gq' ? '#0284c7' : '#10b981');
+      ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 11px monospace';
+      ctx.fillText(state.gProtein, gx - 8, memY + 49);
+
+      // Effector (AC or PLC)
+      const ex = labW * 0.54;
+      ctx.fillStyle = state.gProtein === 'Gq' ? '#0ea5e9' : '#8b5cf6';
+      ctx.fillRect(ex - 32, memY - 8, 64, 42);
+      ctx.fillStyle = '#fff'; ctx.font = '700 11px monospace';
+      ctx.fillText(state.gProtein === 'Gq' ? 'PLCβ' : 'AC', ex - 12, memY + 17);
+
+      // Downstream Kinase (PKA or PKC)
+      const kx = labW * 0.82;
+      const ky = memY + 115;
+      ctx.beginPath(); ctx.arc(kx, ky, 26, 0, Math.PI * 2);
+      const kinaseOn = active && state.gProtein !== 'Gi';
+      ctx.fillStyle = kinaseOn ? '#f59e0b' : (isDark ? '#334155' : '#cbd5e1');
+      ctx.fill();
+      ctx.fillStyle = kinaseOn ? '#fff' : (isDark ? '#94a3b8' : '#475569');
+      ctx.font = '800 12px monospace';
+      ctx.fillText(state.gProtein === 'Gq' ? 'PKC' : 'PKA', kx - 13, ky + 4);
+
+      // Animated Second Messenger Particles
+      if (kinaseOn) {
+        for (let i = 0; i < 8; i++) {
+          const t = (labTick * 0.45 + i * 0.14) % 1;
+          const px = ex + t * (kx - ex - 24);
+          const py = (memY + 40) + t * (ky - memY - 40) + Math.sin(t * Math.PI * 3 + i) * 14;
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = state.gProtein === 'Gq' ? '#38bdf8' : '#10b981';
+          ctx.fill();
+        }
+        ctx.fillStyle = isDark ? '#34d399' : '#059669';
+        ctx.font = '700 11px monospace';
+        ctx.fillText(state.gProtein === 'Gq' ? 'IP3 / DAG / Ca²⁺ ↑↑' : 'cAMP ↑↑ (Amplified)', ex + 10, ky + 46);
+      } else if (active && state.gProtein === 'Gi') {
+        ctx.fillStyle = '#e11d48'; ctx.font = '700 12px monospace';
+        ctx.fillText('✕ Adenylyl Cyclase Inhibited (↓ cAMP)', ex - 20, ky + 36);
+      }
+
+      // Phosphatase Flash
+      if (state.ppFlash > 0) {
+        state.ppFlash--;
+        ctx.fillStyle = isDark ? 'rgba(16,185,129,0.22)' : 'rgba(16,185,129,0.16)';
+        ctx.fillRect(0, memY + 26, labW, labH - memY - 26);
+        ctx.fillStyle = '#10b981'; ctx.font = '800 13px sans-serif';
+        ctx.fillText('Protein Phosphatase (PP) Dephosphorylating Targets...', 20, labH - 18);
+      }
+    }
+
+    function drawCcbCanvas(ctx, isDark) {
+      ctx.clearRect(0, 0, labW, labH);
+      const memY = 76;
+      const mode = state.ccbMode;
+
+      // Membrane
+      ctx.fillStyle = isDark ? 'rgba(99,102,241,0.18)' : '#e0e7ff';
+      ctx.fillRect(0, memY, labW, 20);
+      ctx.strokeStyle = isDark ? '#4f46e5' : '#818cf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, memY); ctx.lineTo(labW, memY); ctx.moveTo(0, memY + 20); ctx.lineTo(labW, memY + 20); ctx.stroke();
+
+      // L-type Ca2+ Channel
+      const chX = labW * 0.24;
+      ctx.fillStyle = mode === 'ccb' ? '#64748b' : '#2563eb';
+      ctx.fillRect(chX - 24, memY - 8, 16, 36);
+      ctx.fillRect(chX + 8, memY - 8, 16, 36);
+      ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+      ctx.font = '700 10px monospace';
+      ctx.fillText('L-type Ca²⁺ Channel', chX - 48, memY - 16);
+
+      // CCB Red X Block
+      if (mode === 'ccb') {
+        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(chX - 14, memY - 6); ctx.lineTo(chX + 14, memY + 26);
+        ctx.moveTo(chX + 14, memY - 6); ctx.lineTo(chX - 14, memY + 26);
+        ctx.stroke();
+        ctx.fillStyle = '#e11d48'; ctx.font = '800 11px sans-serif';
+        ctx.fillText('CCB BLOCKED', chX - 36, memY + 46);
+      }
+
+      // Sarcoplasmic Reticulum (SR)
+      const srX = labW * 0.48, srY = memY + 120;
+      ctx.beginPath(); ctx.ellipse(srX, srY, 56, 38, 0, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? 'rgba(16,185,129,0.22)' : '#d1fae5';
+      ctx.fill();
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = isDark ? '#34d399' : '#065f46'; ctx.font = '800 11px sans-serif';
+      ctx.fillText('Sarcoplasmic', srX - 36, srY - 4);
+      ctx.fillText('Reticulum (SR)', srX - 38, srY + 12);
+
+      // Animated Muscle Fiber (Right Side)
+      const mfX = labW * 0.78, mfY = memY + 120;
+      const squeeze = mode === 'htn' ? 24 + Math.sin(labTick * 5) * 6 : (mode === 'normal' ? 12 + Math.sin(labTick * 2.5) * 6 : 2);
+      ctx.fillStyle = mode === 'htn' ? '#e11d48' : (mode === 'ccb' ? '#10b981' : '#f59e0b');
+      ctx.beginPath();
+      ctx.roundRect(mfX - 55 + squeeze * 0.5, mfY - 26, 110 - squeeze, 52, 12);
+      ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 11px sans-serif';
+      ctx.fillText(mode === 'htn' ? 'HYPER-CONTRACT' : (mode === 'ccb' ? 'RELAXED' : 'CONTRACTING'), mfX - 38 + squeeze * 0.2, mfY + 4);
+
+      // Animated Ca2+ Ions
+      const ionCount = mode === 'htn' ? 9 : (mode === 'normal' ? 5 : 1);
+      for (let i = 0; i < ionCount; i++) {
+        const t = (labTick * (mode === 'htn' ? 0.7 : 0.4) + i * (1 / ionCount)) % 1;
+        if (mode !== 'ccb') {
+          // Entry through channel
+          const px = chX + Math.sin(i) * 3;
+          const py = 20 + t * (memY + 80);
+          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#38bdf8'; ctx.fill();
+        }
+        // SR -> Muscle
+        const px2 = srX + 45 + t * (mfX - srX - 95);
+        const py2 = srY + Math.sin(t * Math.PI * 2 + i) * 16;
+        ctx.beginPath(); ctx.arc(px2, py2, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8'; ctx.fill();
+      }
+    }
+
+    // --- Section B: 4 Pathway Sequencers ---
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['beta', 'ins', 'nr1', 'nr2'].forEach(k => {
+        document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('seq-feedback').classList.add('hidden');
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-desc').textContent = seq.desc;
+
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequence();
+    }
+
+    function renderSequence() {
+      document.getElementById('seq-container').innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const pos = state.seqSelected.indexOf(i);
+        const sel = pos !== -1;
+        return `
+          <button class="seq-item ${sel ? 'selected' : ''}" onclick="toggleSeq(${i})">
+            <span class="seq-num">${sel ? pos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeq(i) {
+      const pos = state.seqSelected.indexOf(i);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(i);
+      renderSequence();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 Spot on! You sequenced every step in the exact biological order.'
+        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      recordResult(null, ok, 25, false);
+    }
+
+    /* =========================================================================
+       MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+       ========================================================================= */
+    function loadClassifier(key) {
+      state.classKey = key;
+      state.classIdx = 0;
+      state.classScore = 0;
+      state.classAnswered = false;
+      ['modes', 'rec', 'gprot', 'nuc', 'pharm'].forEach(k => {
+        document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const deck = CLASSIFIERS[state.classKey];
+      document.getElementById('class-score').textContent = `Score: ${state.classScore} / ${deck.items.length}`;
+      document.getElementById('class-feedback').classList.add('hidden');
+      state.classAnswered = false;
+
+      if (state.classIdx >= deck.items.length) {
+        document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length}`;
+        document.getElementById('class-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.classIdx];
+      document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-prompt').textContent = item.p;
+      document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
+        <button class="bucket-btn" onclick="chooseClassifier(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseClassifier(idx) {
+      const deck = CLASSIFIERS[state.classKey];
+      if (state.classAnswered || state.classIdx >= deck.items.length || idx >= deck.buckets.length) return;
+      state.classAnswered = true;
+      const item = deck.items[state.classIdx];
+      const choice = deck.buckets[idx];
+      const ok = choice === item.a;
+      if (ok) state.classScore++;
+      recordResult(null, ok, 10, false);
+
+      const fb = document.getElementById('class-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15, true);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      initTheme();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+      updateGpcrUI();
+      setCcbMode('normal');
+      resizeLabCanvases();
+      animateLabs();
+      loadSequence('beta');
+      loadClassifier('modes');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+      window.addEventListener('resize', () => {
+        if (state.mode === 'lab') resizeLabCanvases();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'class') {
+          if (['1', '2', '3', '4', '5', '6'].includes(e.key) && !state.classAnswered) {
+            e.preventDefault();
+            chooseClassifier(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.classAnswered) {
+            e.preventDefault();
+            state.classIdx++;
+            renderClassifier();
+          }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) {
+            e.preventDefault();
+            selectMCQ(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.mcqAnswered) {
+            e.preventDefault();
+            nextMCQ();
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
