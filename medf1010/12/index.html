@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hematology & Immunology — Mastery Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SYSTEM-AWARE LIGHT/DARK THEME
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --crimson: #dc2626;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.38);
+      --crimson: #f87171;
+      --crimson-soft: rgba(239, 68, 68, 0.15);
+      --crimson-border: rgba(239, 68, 68, 0.35);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dc2626, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-weight: 500; }
+    .stat-pill.streak { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .stat-pill.xp { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    html.dark .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); filter: none; }
+    .btn-danger-active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: transparent;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Mode 1: Typing Drill */
+    .prompt-text {
+      font-size: 1.16rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 18px 0 22px;
+    }
+    .cloze-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.ok { border-color: var(--success); background: var(--success-soft); }
+    .text-input.err { border-color: var(--danger); background: var(--danger-soft); }
+
+    .signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .signal-track {
+      width: 115px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+    .signal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-box {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback-box.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+    .feedback-box.err { background: var(--danger-soft); border-color: var(--danger-border); }
+    .legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Mode 2: Interactive Labs */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .canvas-box {
+      width: 100%;
+      height: 310px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ctrl-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+    }
+    .ctrl-card label.title {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .bt-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .bt-btn {
+      padding: 7px 4px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+    }
+    .bt-btn:hover { border-color: var(--primary); }
+    .bt-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .bt-btn.active-donor { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Sequencer */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .seq-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text);
+    }
+    .seq-item:hover { border-color: var(--primary); }
+    .seq-item.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .seq-item.selected .seq-num { background: var(--primary); color: #fff; }
+
+    /* Mode 3: Classifiers */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bucket-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bucket-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Mode 4: MCQs */
+    .mcq-option {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mcq-option.dim { opacity: 0.5; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1>Hematology & Immunology Mastery Studio</h1>
+            <p>45 Typing Drills • Transfusion & Hemostasis Labs • 5 Classifiers • 22 Clinical MCQs</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stat-pill"><span class="lbl">Mastery</span> <span id="stat-mastery">0%</span></div>
+          <div class="stat-pill streak" id="streak-pill" title="Best Streak: 0">🔥 <span id="stat-streak">0</span></div>
+          <div class="stat-pill xp"><span class="lbl">XP</span> <span id="stat-xp">0</span></div>
+
+          <button id="btn-review-missed" class="btn" onclick="toggleReviewMissed()">
+            Review Missed (<span id="missed-count">0</span>)
+          </button>
+          <button class="btn" onclick="openResetModal()" title="Reset Saved Progress">↺ Reset Progress</button>
+          <button id="btn-theme" class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study Modes">
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Interactive Labs</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Rapid Classifiers</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==========================================================
+         MODE 1: ACTIVE RECALL TYPING DRILL (45 CLOZE CARDS)
+         ========================================================== -->
+    <section id="mode-typing">
+      <div class="toolbar">
+        <div id="typing-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn" onclick="shuffleTyping()">🔀 Shuffle</button>
+          <span id="typing-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 45</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="typing-progress" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="typing-badge" class="badge">Topic</span>
+          <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
+        </div>
+
+        <div id="typing-prompt" class="prompt-text"></div>
+        <div id="typing-hint" class="hint-box hidden"></div>
+
+        <div class="input-row">
+          <input id="typing-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer..." />
+          <button id="btn-typing-check" class="btn btn-primary" style="padding:12px 22px;" onclick="handleTypingSubmit()">Check Answer</button>
+        </div>
+
+        <div class="signal-row">
+          <div>
+            <span>Match signal:</span>
+            <span class="signal-track"><span id="signal-fill" class="signal-fill" style="display:block;"></span></span>
+            <span id="signal-text" style="font-family:var(--font-mono); font-size:0.74rem;"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="showTypingHint()">💡 Hint <span class="kbd">Tab / ?</span></button>
+            <button class="btn" onclick="revealTyping()">👁️ Reveal <span class="kbd">Esc</span></button>
+          </div>
+        </div>
+
+        <div id="typing-feedback" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="typing-fb-title"></strong>
+            <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
+          </div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+        </div>
+
+        <div class="legend">
+          <span><kbd class="kbd">Enter</kbd> Submit / Next</span>
+          <span><kbd class="kbd">Tab</kbd> or <kbd class="kbd">?</kbd> Progressive Hint (Pattern → 1st Letters → Half)</span>
+          <span><kbd class="kbd">Esc</kbd> Reveal Answer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 2: INTERACTIVE LABS & PATHWAY SEQUENCERS
+         ========================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="sub-tabs">
+        <button id="lab-tab-trans" class="btn btn-primary" onclick="switchLabSub('trans')">🩸 Lab A: Blood Transfusion & Rh</button>
+        <button id="lab-tab-hemo" class="btn" onclick="switchLabSub('hemo')">🩹 Lab B: Hemostasis & Fibrinolysis</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 Lab C: 4 Pathway Sequencers</button>
+      </div>
+
+      <!-- LAB A: BLOOD TRANSFUSION & RH SENSITIZATION SIMULATOR -->
+      <div id="lab-sub-trans" class="card">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Blood Transfusion & Rh Sensitization Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Select recipient and donor packed RBC types (plus Rh- sensitization status) to test ABO/Rh compatibility and hemolysis.</p>
+          </div>
+          <span id="trans-badge" class="badge ok">COMPATIBLE</span>
+        </div>
+
+        <div class="pill-group" style="margin-bottom:10px;">
+          <button class="pill" onclick="applyTransPreset('levine')">1939 Levine-Stetson (O- Sensitized + O+)</button>
+          <button class="pill" onclick="applyTransPreset('univo')">Emergency Universal RBC (O-)</button>
+          <button class="pill" onclick="applyTransPreset('abpos')">AB+ Recipient</button>
+          <button class="pill" onclick="applyTransPreset('mismatch')">ABO Mismatch (A+ receiving B+)</button>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="trans-canvas"></canvas>
+        </div>
+
+        <div class="lab-controls">
+          <div class="ctrl-card">
+            <label class="title">1. Recipient Blood Type (<span id="lbl-rec-type">A+</span>)</label>
+            <div id="rec-bt-grid" class="bt-grid"></div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">2. Donor Packed RBC Type (<span id="lbl-don-type">O-</span>)</label>
+            <div id="don-bt-grid" class="bt-grid"></div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">3. Rh- Sensitization Status</label>
+            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-weight:600; font-size:0.8rem;">
+              <input id="chk-rh-sens" type="checkbox" onchange="updateTransfusionUI()" />
+              <span id="lbl-rh-sens">Unsensitized (No Anti-D in plasma)</span>
+            </label>
+            <div id="trans-ab-list" style="margin-top:8px; font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);"></div>
+          </div>
+        </div>
+
+        <div id="trans-banner" class="feedback-box ok" style="margin-top:12px; font-size:0.86rem;"></div>
+      </div>
+
+      <!-- LAB B: HEMOSTASIS, CLOTTING & FIBRINOLYSIS VESSEL SIMULATOR -->
+      <div id="lab-sub-hemo" class="card hidden">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Hemostasis, Clotting & Fibrinolysis Vessel Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Step through the 5 vascular stages and toggle anticoagulants or catheter-directed thrombolysis.</p>
+          </div>
+          <span id="hemo-stage-badge" class="badge">Stage 0: Intact Vessel</span>
+        </div>
+
+        <div class="pill-group" style="margin-bottom:10px;">
+          <button class="pill active" id="hstage-0" onclick="setHemoStage(0)">0. Intact Vessel (NO & PGI2)</button>
+          <button class="pill" id="hstage-1" onclick="setHemoStage(1)">1. Vascular Spasm</button>
+          <button class="pill" id="hstage-2" onclick="setHemoStage(2)">2. Platelet Plug (vWF, ADP, TXA2)</button>
+          <button class="pill" id="hstage-3" onclick="setHemoStage(3)">3. Coagulation (Fibrin Mesh)</button>
+          <button class="pill" id="hstage-4" onclick="setHemoStage(4)">4. Fibrinolysis (tPA & Plasmin)</button>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="hemo-canvas"></canvas>
+        </div>
+
+        <div class="lab-controls">
+          <div class="ctrl-card">
+            <label class="title">Clinical / Pharmacological Modulator</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="hdrug-normal" class="btn btn-primary" style="flex:1; font-size:0.75rem;" onclick="setHemoDrug('normal')">Normal Physiology</button>
+              <button id="hdrug-anticoag" class="btn" style="flex:1; font-size:0.75rem;" onclick="setHemoDrug('anticoag')">Anticoagulant (Rivaroxaban / Warfarin)</button>
+              <button id="hdrug-tpa" class="btn" style="flex:1; font-size:0.75rem;" onclick="setHemoDrug('tpa')">Catheter Thrombolysis (tPA)</button>
+            </div>
+          </div>
+          <div class="ctrl-card">
+            <label class="title">Active Mediators</label>
+            <div id="hemo-mediators" style="font-weight:700; color:var(--primary); font-size:0.84rem;"></div>
+          </div>
+        </div>
+
+        <div id="hemo-readout" class="feedback-box" style="margin-top:12px; background:var(--surface-2); font-size:0.86rem;"></div>
+      </div>
+
+      <!-- LAB C: 4 INTERACTIVE STEP SEQUENCERS -->
+      <div id="lab-sub-seq" class="card hidden">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="seq-pill-hemo" onclick="loadSequence('hemo')">1. Hemostasis & Fibrinolysis (6)</button>
+            <button class="pill" id="seq-pill-phago" onclick="loadSequence('phago')">2. Phagocytosis (5)</button>
+            <button class="pill" id="seq-pill-coag" onclick="loadSequence('coag')">3. Coagulation Cascade (5)</button>
+            <button class="pill" id="seq-pill-asthma" onclick="loadSequence('asthma')">4. Allergic Asthma & IgE (5)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
+            <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
+          </div>
+        </div>
+
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
+        <div id="seq-container"></div>
+        <div id="seq-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+         ========================================================== -->
+    <section id="mode-class" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="pill-group">
+            <button class="pill active" id="cdeck-blood" onclick="loadClassifier('blood')">1. Blood & Plasma (12)</button>
+            <button class="pill" id="cdeck-wbc" onclick="loadClassifier('wbc')">2. Leukocytes & Macrophages (12)</button>
+            <button class="pill" id="cdeck-imm" onclick="loadClassifier('imm')">3. Innate vs. Adaptive (14)</button>
+            <button class="pill" id="cdeck-ig" onclick="loadClassifier('ig')">4. Ig Classes & Structure (10)</button>
+            <button class="pill" id="cdeck-clin" onclick="loadClassifier('clin')">5. Hemostasis, DVT & Asthma (12)</button>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0/0 (0%)</span>
+            <button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="loadClassifier(state.classKey)">↺ Replay</button>
+          </div>
+        </div>
+
+        <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–5</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          </div>
+          <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
+          <div id="class-buckets" class="bucket-grid"></div>
+          <div id="class-feedback" class="feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+         ========================================================== -->
+    <section id="mode-mcq" class="hidden">
+      <div class="toolbar">
+        <div id="mcq-pills" class="pill-group"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0 (0%)</span>
+          <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
+          <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="mcq-progress" class="progress-fill" style="width:0%; background:var(--success);"></div></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <span id="mcq-badge" class="badge">Topic</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+        </div>
+
+        <h2 id="mcq-question" style="margin:0 0 18px; font-size:1.12rem; line-height:1.55;"></h2>
+        <div id="mcq-options"></div>
+
+        <div id="mcq-rationale" class="feedback-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong id="mcq-rat-title"></strong>
+            <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
+          </div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This clears your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       DATA: 45 TYPING CARDS, 4 SEQUENCERS, 5 CLASSIFIERS, 22 CLINICAL MCQS
+       ========================================================================= */
+    const TOPICS = [
+      'All',
+      'Blood & Plasma',
+      'ABO & Rh',
+      'Hemostasis & DVT',
+      'Innate Immunity',
+      'Adaptive & Ig',
+      'Allergy & Asthma'
+    ];
+
+    const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+
+    const TYPING_CARDS = [
+      // Blood & Plasma (1-12)
+      { id:'c1', topic:'Blood & Plasma', prompt:'After centrifugation, the least dense fluid layer making up approximately [___] of whole blood is plasma.', answer:'55%', aliases:['55','55 percent'], exp:'Plasma (~55%) is the least dense top fluid layer of centrifuged blood.' },
+      { id:'c2', topic:'Blood & Plasma', prompt:'The thin middle layer (<1% of whole blood) containing leukocytes and platelets is the [___].', answer:'buffy coat', aliases:['buffy-coat'], exp:'The buffy coat sits between plasma and erythrocytes and contains WBCs and platelets.' },
+      { id:'c3', topic:'Blood & Plasma', prompt:'The densest bottom layer (~45% of whole blood) consists of [___] (red blood cells).', answer:'erythrocytes', aliases:['rbcs','red blood cells','erythrocyte'], exp:'Erythrocytes settle at the bottom after centrifugation due to their high density.' },
+      { id:'c4', topic:'Blood & Plasma', prompt:'Platelets are not complete cells; they are specialized cell fragments produced by giant bone marrow cells called [___].', answer:'megakaryocytes', aliases:['megakaryocyte'], exp:'Megakaryocytes fragment to produce platelets essential for hemostasis.' },
+      { id:'c5', topic:'Blood & Plasma', prompt:'Plasma consists of 90–92% water and approximately [___] plasma proteins.', answer:'7-8%', aliases:['7 8%','7 to 8%','7-8','7 to 8 percent'], exp:'Water maintains blood volume, while plasma proteins (7–8%) regulate osmotic pressure, transport, immunity, and clotting.' },
+      { id:'c6', topic:'Blood & Plasma', prompt:'The most abundant plasma protein, synthesized by the liver to maintain blood osmotic pressure and transport hormones/fatty acids, is [___].', answer:'albumin', aliases:[], exp:'Albumin is the primary determinant of plasma colloid osmotic pressure.' },
+      { id:'c7', topic:'Blood & Plasma', prompt:'Low serum albumin ([___]) can result from chronic liver disease (cirrhosis), kidney protein loss, inflammation, or malnutrition.', answer:'hypoalbuminemia', aliases:['hypoalbuminaemia'], exp:'Hypoalbuminemia is not specific to one single disease and requires clinical correlation.' },
+      { id:'c8', topic:'Blood & Plasma', prompt:'Unlike most plasma proteins synthesized by the liver, immunoglobulins (antibodies) are a class of globulins produced by [___].', answer:'plasma cells', aliases:['plasma cell','activated b cells'], exp:'Transport globulins come from the liver; immunoglobulins are secreted by plasma cells.' },
+      { id:'c9', topic:'Blood & Plasma', prompt:'The soluble plasma clotting factor converted into insoluble fibrin strands to stop bleeding is [___].', answer:'fibrinogen', aliases:[], exp:'Fibrinogen is synthesized by the liver and forms the fibrin mesh during coagulation.' },
+      { id:'c10', topic:'Blood & Plasma', prompt:'In plasma, nitrogenous wastes excreted by the kidneys include urea (from the liver) and [___] (from purine breakdown).', answer:'uric acid', aliases:[], exp:'Both urea and uric acid circulate in plasma to the kidneys for excretion.' },
+      { id:'c11', topic:'Blood & Plasma', prompt:'The production of new blood cells ([___]) occurs predominantly in red bone marrow of the ribs, pelvis, sternum, and vertebrae.', answer:'hematopoiesis', aliases:['haematopoiesis'], exp:'Red bone marrow is the primary adult site of blood cell production.' },
+      { id:'c12', topic:'Blood & Plasma', prompt:'[___] bone marrow, found in the shafts of long bones (femur, humerus), is comprised of adipocytes for energy storage.', answer:'yellow', aliases:['yellow bone marrow'], exp:'Yellow marrow stores fat/energy, whereas red marrow produces blood cells.' },
+
+      // ABO & Rh (13-19)
+      { id:'c13', topic:'ABO & Rh', prompt:'In the ABO system, [___] on the surface of RBCs determine blood type, while antibodies in plasma determine which RBC types cannot be received.', answer:'antigens', aliases:['antigen','a and b antigens'], exp:'Surface A/B antigens define blood type; plasma anti-A/anti-B block incompatible donor RBCs.' },
+      { id:'c14', topic:'ABO & Rh', prompt:'In the ABO system, Blood Group [___] has both A and B antigens and neither anti-A nor anti-B antibodies, so it can receive A, B, AB, or O packed RBCs.', answer:'AB', aliases:['group ab','type ab'], exp:'RhD matching and cross-matching still apply for AB recipients.' },
+      { id:'c15', topic:'ABO & Rh', prompt:'In the ABO system, Blood Group [___] has neither A nor B antigens but both anti-A and anti-B antibodies, so it can receive only O packed RBCs.', answer:'O', aliases:['group o','type o'], exp:'Group O RBCs lack A and B antigens (though they still carry other antigens like RhD).' },
+      { id:'c16', topic:'ABO & Rh', prompt:'An incompatible transfusion allows recipient antibodies to bind donor RBC antigens, triggering an acute [___] transfusion reaction (lysis of donor RBCs).', answer:'hemolytic', aliases:['haemolytic'], exp:'Prevented by pretransfusion blood typing and cross-matching.' },
+      { id:'c17', topic:'ABO & Rh', prompt:'The pretransfusion [___] test mixes recipient plasma with donor erythrocytes to verify compatibility.', answer:'cross-matching', aliases:['cross matching','crossmatch','cross-match'], exp:'Cross-matching detects unexpected antibodies before transfusion.' },
+      { id:'c18', topic:'ABO & Rh', prompt:'Out of more than 50 Rh antigens, the [___] antigen is the most clinically important and defines Rh+ vs. Rh-.', answer:'D', aliases:['d antigen','rh d','rhd'], exp:'Presence of D antigen = Rh+; absence = Rh-.' },
+      { id:'c19', topic:'ABO & Rh', prompt:'Rh- individuals do not naturally possess anti-D antibodies; exposure to Rh+ RBCs causes [___], triggering anti-D production.', answer:'sensitization', aliases:['sensitisation','alloimmunization'], exp:'Sensitization explains the 1939 Levine-Stetson transfusion reaction case.' },
+
+      // Hemostasis & DVT (20-32)
+      { id:'c20', topic:'Hemostasis & DVT', prompt:'The three major steps of hemostasis are vascular spasm, [___], and coagulation.', answer:'platelet plug formation', aliases:['platelet plug'], exp:'Vascular spasm → Platelet plug formation → Coagulation.' },
+      { id:'c21', topic:'Hemostasis & DVT', prompt:'Immediately after vessel injury, damaged endothelial cells release the potent vasoconstrictor [___] to trigger vascular spasm.', answer:'endothelin', aliases:[], exp:'Endothelin (endothelium), serotonin/5-HT (platelets), and norepinephrine (pain reflex) drive spasm.' },
+      { id:'c22', topic:'Hemostasis & DVT', prompt:'Intact endothelial cells prevent platelet adhesion by releasing nitric oxide (NO) and [___] (prostacyclin).', answer:'PGI2', aliases:['prostacyclin','pgi 2'], exp:'Healthy vessels actively repel platelets using NO and PGI2.' },
+      { id:'c23', topic:'Hemostasis & DVT', prompt:'During platelet adhesion, the large plasma protein [___] forms a molecular bridge between platelets and exposed collagen.', answer:'von Willebrand factor', aliases:['vwf','von willebrand'], exp:'vWF anchors platelets to subendothelial collagen at injury sites.' },
+      { id:'c24', topic:'Hemostasis & DVT', prompt:'Activated platelets sprout spiked processes and release ADP, serotonin, and [___] (TXA2) to recruit more platelets.', answer:'thromboxane A2', aliases:['txa2','thromboxane a 2'], exp:'ADP, serotonin, and TXA2 drive a positive feedback loop of platelet aggregation.' },
+      { id:'c25', topic:'Hemostasis & DVT', prompt:'During platelet aggregation, activated platelets link together via [___] (integrin αIIbβ3) binding fibrinogen bridges.', answer:'GPIIb/IIIa', aliases:['gpiib iiia','gpiib/iiia','gpiib-iiia'], exp:'Spiked processes increase contact while GPIIb/IIIa–fibrinogen bridges lock platelets together.' },
+      { id:'c26', topic:'Hemostasis & DVT', prompt:'The extrinsic coagulation pathway is initiated by exposure to [___] (TF), present outside circulating blood on smooth muscle cells and fibroblasts.', answer:'tissue factor', aliases:['tf'], exp:'Intrinsic = negatively charged surface (collagen); Extrinsic = Tissue Factor (TF).' },
+      { id:'c27', topic:'Hemostasis & DVT', prompt:'In Phase 2 of coagulation, prothrombin activator converts prothrombin into [___], which then converts fibrinogen into fibrin.', answer:'thrombin', aliases:[], exp:'Thrombin also activates Factor XIII → XIIIa to cross-link the fibrin mesh.' },
+      { id:'c28', topic:'Hemostasis & DVT', prompt:'During fibrinolysis, the proteolytic enzyme [___] degrades fibrin strands to limit clot size and support tissue repair.', answer:'plasmin', aliases:[], exp:'Fibrinolysis starts within minutes and dissolves clots over days to weeks.' },
+      { id:'c29', topic:'Hemostasis & DVT', prompt:'Endothelial cells secrete [___] (tPA), which activates inactive plasminogen into active plasmin.', answer:'tissue plasminogen activator', aliases:['tpa'], exp:'tPA initiates physiological clot breakdown.' },
+      { id:'c30', topic:'Hemostasis & DVT', prompt:'The three primary causes of Deep Vein Thrombosis (DVT) are hypercoagulability, endothelial damage, and [___].', answer:'venous stasis', aliases:['stasis'], exp:'Virchow\'s triad: hypercoagulability, endothelial injury, and venous stasis (e.g., long-haul flight).' },
+      { id:'c31', topic:'Hemostasis & DVT', prompt:'A [___] blood test measures a fibrin degradation product; a negative result helps rule out DVT in low-probability patients.', answer:'D-dimer', aliases:['d dimer','ddimer'], exp:'A positive D-dimer is nonspecific and requires compression venous ultrasound.' },
+      { id:'c32', topic:'Hemostasis & DVT', prompt:'Anticoagulants such as warfarin or [___] prevent further clot growth, whereas catheter-directed thrombolysis delivers fibrinolytics directly to the clot.', answer:'rivaroxaban', aliases:['xarelto'], exp:'Anticoagulants prevent extension/recurrence; they do not directly dissolve established clots.' },
+
+      // Innate Immunity (33-40)
+      { id:'c33', topic:'Innate Immunity', prompt:'[___] immunity is present from birth, responds rapidly without prior exposure, and lacks immunological memory.', answer:'innate', aliases:['innate immunity','non-specific','nonspecific'], exp:'Adaptive immunity is slower (days), highly specific, and generates immunological memory.' },
+      { id:'c34', topic:'Innate Immunity', prompt:'First-line innate physical barriers include skin, mucous membranes, and hair-like airway [___] that sweep dust and microbes out.', answer:'cilia', aliases:['airway cilia'], exp:'Chemical 1st-line barriers include gastric acid and enzymes in tears, saliva, and sweat.' },
+      { id:'c35', topic:'Innate Immunity', prompt:'The first white blood cells to arrive at bacterial or fungal infection sites to perform phagocytosis are [___].', answer:'neutrophils', aliases:['neutrophil'], exp:'Neutrophils are rapid-response myeloid granulocytes.' },
+      { id:'c36', topic:'Innate Immunity', prompt:'[___] primarily defend against parasite infections, whereas basophils release histamine in allergic and inflammatory reactions.', answer:'eosinophils', aliases:['eosinophil'], exp:'Eosinophils = parasites; Basophils = histamine/allergy.' },
+      { id:'c37', topic:'Innate Immunity', prompt:'[___] (NK) cells are lymphoid-lineage innate cells that induce apoptosis in virus-infected and cancer cells.', answer:'natural killer', aliases:['nk','natural killer cells','nk cells'], exp:'NK cells belong to the lymphoid lineage but act in innate 2nd-line defense.' },
+      { id:'c38', topic:'Innate Immunity', prompt:'Tissue-specific macrophages include microglia in the CNS, alveolar macrophages in the lungs, and [___] in the liver.', answer:'Kupffer cells', aliases:['kupffer','kupffer cell'], exp:'Kupffer cells filter pathogens and clear old RBC debris in liver sinusoids.' },
+      { id:'c39', topic:'Innate Immunity', prompt:'The multi-step process allowing circulating leukocytes to exit the bloodstream and migrate into infected tissue is [___].', answer:'extravasation', aliases:['leukocyte extravasation'], exp:'Leukocytes must migrate into target tissues to eliminate pathogens.' },
+      { id:'c40', topic:'Innate Immunity', prompt:'Macrophages recognize conserved microbial patterns (like Gram-negative LPS) using [___] (PRRs), such as Toll-like receptors (TLRs).', answer:'pattern recognition receptors', aliases:['prrs','prr','toll-like receptors','tlrs'], exp:'PRRs/TLRs detect conserved microbial structures to trigger phagocytosis.' },
+
+      // Adaptive & Ig (41-44)
+      { id:'c41', topic:'Adaptive & Ig', prompt:'Helper T cells express [___] (recognizing peptide on MHC class II to release cytokines), while Cytotoxic T cells express CD8 (MHC class I, perforin/granzymes).', answer:'CD4', aliases:['cd4+','cd4 +'], exp:'CD4+ = Helper T cells (MHC II); CD8+ = Cytotoxic/Killer T cells (MHC I).' },
+      { id:'c42', topic:'Adaptive & Ig', prompt:'[___] T cells suppress the immune system after an infection is cleared to prevent overactivation and self-damage.', answer:'regulatory', aliases:['regulatory t','treg','tregs'], exp:'Tregs act as peacekeepers post-infection.' },
+      { id:'c43', topic:'Adaptive & Ig', prompt:'On a Y-shaped antibody, the two upper [___] arms contain identical antigen-binding sites, while the Fc stem activates host defense.', answer:'Fab', aliases:['fab portion','fab region'], exp:'Fab = antigen recognition; Fc = host defense activation.' },
+      { id:'c44', topic:'Adaptive & Ig', prompt:'[___] is the most abundant circulating immunoglobulin and the only antibody class that crosses the placenta.', answer:'IgG', aliases:['ig g'], exp:'IgA is in secretions (tears, saliva, breast milk); IgE triggers mast cell degranulation in allergy.' },
+
+      // Allergy & Asthma (45)
+      { id:'c45', topic:'Allergy & Asthma', prompt:'During an acute asthma attack, the short-acting β2-adrenergic receptor agonist [___] relaxes airway smooth muscle for rapid bronchodilation.', answer:'albuterol', aliases:['salbutamol'], exp:'Diagnosis uses spirometry + bronchodilator responsiveness; ongoing control requires ICS-containing therapy.' }
+    ];
+
+    // MODE 2C: 4 INTERACTIVE PATHWAY SEQUENCERS
+    const SEQUENCES = {
+      hemo: {
+        desc: 'Click the 6 steps of Hemostasis & Fibrinolysis in exact chronological order:',
+        steps: [
+          'Endothelial injury triggers immediate vascular spasm (via endothelin, 5-HT, norepinephrine)',
+          'von Willebrand factor (vWF) bridges platelets to exposed subendothelial collagen (adhesion)',
+          'Adhered platelets activate, sprout spikes, and release ADP, TXA2, and serotonin',
+          'Positive-feedback platelet aggregation forms a temporary plug via GPIIb/IIIa–fibrinogen',
+          'Coagulation cascade reinforces the plug with a cross-linked fibrin mesh (liquid → gel)',
+          'Endothelial tPA activates plasminogen into plasmin to degrade fibrin (fibrinolysis)'
+        ]
+      },
+      phago: {
+        desc: 'Click the 5 steps of Phagocytosis in exact chronological order:',
+        steps: [
+          'PRRs/TLRs on the phagocyte adhere to conserved microbial patterns on the pathogen',
+          'Phagocyte engulfs the pathogen/debris into an intracellular vesicle (phagosome)',
+          'A lysosome fuses with the phagosome to form a phagolysosome',
+          'Lysosomal acid hydrolase enzymes digest the pathogen, leaving a residual body',
+          'Exocytosis of the vesicle expels residual waste materials from the cell'
+        ]
+      },
+      coag: {
+        desc: 'Click the 5 phases of the Coagulation Cascade in exact chronological order:',
+        steps: [
+          'Intrinsic (negatively charged collagen/XII) or Extrinsic (Tissue Factor/VII) trigger initiates Phase 1',
+          'Both pathways converge to form Prothrombin Activator (Xa + Va)',
+          'Prothrombin Activator converts inactive prothrombin into active thrombin (Phase 2)',
+          'Thrombin converts soluble plasma fibrinogen into insoluble fibrin strands (Phase 3)',
+          'Activated Factor XIIIa cross-links fibrin strands into a stable, sturdy fibrin mesh'
+        ]
+      },
+      asthma: {
+        desc: 'Click the 5 steps of the Allergic Asthma & IgE Cascade in exact chronological order:',
+        steps: [
+          'Harmless environmental allergen enters the airway of a sensitized individual',
+          'Allergen cross-links IgE antibodies bound to high-affinity FcεRI receptors on mast cells',
+          'Intact mast cells degranulate and release inflammatory mediators (e.g., histamine)',
+          'Airway develops bronchospasm (tightened smooth muscle), inflammation, and thick mucus',
+          'Inhaled β2-adrenergic agonist (albuterol) relaxes airway smooth muscle for bronchodilation'
+        ]
+      }
+    };
+
+    // MODE 3: 5 RAPID-FIRE CLASSIFIERS
+    const CLASSIFIERS = {
+      blood: {
+        buckets: ['Plasma (Fluid)', 'Buffy Coat (<1%)', 'Erythrocytes (45%)', 'Bone Marrow'],
+        items: [
+          { p:'Albumin (most abundant protein; osmotic pressure)', a:'Plasma (Fluid)', e:'Synthesized by the liver and dissolved in plasma.' },
+          { p:'Globulins (transport proteins & immunoglobulins)', a:'Plasma (Fluid)', e:'7–8% of plasma is plasma proteins.' },
+          { p:'Fibrinogen (soluble clotting factor)', a:'Plasma (Fluid)', e:'Plasma protein precursor to fibrin.' },
+          { p:'90–92% Water maintaining blood volume', a:'Plasma (Fluid)', e:'Primary fluid component of plasma.' },
+          { p:'Urea (liver) & Uric acid (purine breakdown)', a:'Plasma (Fluid)', e:'Nitrogenous wastes transported in plasma to kidneys.' },
+          { p:'Neutrophils, Lymphocytes, and Monocytes', a:'Buffy Coat (<1%)', e:'Leukocytes reside in the <1% buffy coat.' },
+          { p:'Platelets (cell fragments from megakaryocytes)', a:'Buffy Coat (<1%)', e:'Buffy coat = leukocytes + platelets.' },
+          { p:'Most dense layer settling at the bottom after centrifugation', a:'Erythrocytes (45%)', e:'RBCs make up ~45% and are the densest layer.' },
+          { p:'Oxygen-carrying red blood cells', a:'Erythrocytes (45%)', e:'Erythrocytes transport oxygen.' },
+          { p:'Red marrow in ribs, pelvis, sternum, vertebrae (hematopoiesis)', a:'Bone Marrow', e:'Primary site of new blood cell production.' },
+          { p:'Yellow marrow in long-bone shafts (adipocytes for energy storage)', a:'Bone Marrow', e:'Fat-cell energy reservoir in femur/humerus.' },
+          { p:'Electrolytes (Na+, Cl-, HCO3-) regulating pH', a:'Plasma (Fluid)', e:'Absorbed in intestine and carried in plasma.' }
+        ]
+      },
+      wbc: {
+        buckets: ['Myeloid Granulocyte', 'Monocyte / Macrophage', 'Lymphoid Cell', 'Specialized Tissue Cell'],
+        items: [
+          { p:'Neutrophil (first to bacterial/fungal site; phagocytosis)', a:'Myeloid Granulocyte', e:'Myeloid granulocyte.' },
+          { p:'Eosinophil (defends against parasites)', a:'Myeloid Granulocyte', e:'Myeloid granulocyte.' },
+          { p:'Basophil (releases histamine in allergy/inflammation)', a:'Myeloid Granulocyte', e:'Myeloid granulocyte.' },
+          { p:'Circulating Monocyte (bloodstream sentinel)', a:'Monocyte / Macrophage', e:'Differentiates into tissue macrophages.' },
+          { p:'Microglia (central nervous system macrophage)', a:'Monocyte / Macrophage', e:'Resident CNS macrophage.' },
+          { p:'Kupffer cell (liver sinusoid macrophage)', a:'Monocyte / Macrophage', e:'Resident liver macrophage.' },
+          { p:'Alveolar macrophage / dust cell (lung alveoli)', a:'Monocyte / Macrophage', e:'Sweeps inhaled dust and microbes.' },
+          { p:'Natural Killer (NK) cell (virus-infected & cancer cells)', a:'Lymphoid Cell', e:'Large granular lymphocyte of lymphoid lineage.' },
+          { p:'B lymphocyte (differentiates into antibody-secreting plasma cell)', a:'Lymphoid Cell', e:'Adaptive humoral immunity.' },
+          { p:'T lymphocyte (CD4+ helper, CD8+ cytotoxic, Treg)', a:'Lymphoid Cell', e:'Adaptive cell-mediated immunity.' },
+          { p:'Osteoclast (multinucleated bone-resorbing cell)', a:'Specialized Tissue Cell', e:'Specialized bone-resorbing cell.' },
+          { p:'Langerhans cell (epidermal antigen-presenting cell)', a:'Specialized Tissue Cell', e:'Specialized epidermal APC with dendritic function.' }
+        ]
+      },
+      imm: {
+        buckets: ['Innate 1st Line', 'Innate 2nd Line', 'Adaptive Cell-Mediated', 'Adaptive Humoral'],
+        items: [
+          { p:'Intact skin physical barrier', a:'Innate 1st Line', e:'Blocks pathogen entry.' },
+          { p:'Airway cilia sweeping dust and microbes out', a:'Innate 1st Line', e:'Physical 1st-line defense.' },
+          { p:'Gastric / stomach acid eliminating dietary pathogens', a:'Innate 1st Line', e:'Chemical 1st-line barrier.' },
+          { p:'Enzymes in tears, saliva, and sweat', a:'Innate 1st Line', e:'Chemical 1st-line secretions.' },
+          { p:'Neutrophil phagocytosis of bacteria', a:'Innate 2nd Line', e:'Internal innate cellular defense.' },
+          { p:'Natural Killer (NK) cell inducing apoptosis', a:'Innate 2nd Line', e:'Innate 2nd-line elimination of infected/cancer cells.' },
+          { p:'Inflammation, cytokines, and complement proteins', a:'Innate 2nd Line', e:'Non-specific internal innate defenses.' },
+          { p:'Macrophage PRRs / TLRs binding Gram-negative LPS', a:'Innate 2nd Line', e:'Innate pattern recognition.' },
+          { p:'CD4+ Helper T cell recognizing peptide on MHC II', a:'Adaptive Cell-Mediated', e:'Coordinates immune response via cytokines.' },
+          { p:'CD8+ Cytotoxic T cell releasing perforin & granzymes', a:'Adaptive Cell-Mediated', e:'Kills infected host cells via MHC I.' },
+          { p:'Regulatory T cell suppressing post-infection immunity', a:'Adaptive Cell-Mediated', e:'T-lymphocyte regulation.' },
+          { p:'B-cell differentiation into antibody-secreting plasma cell', a:'Adaptive Humoral', e:'Antibody-mediated immunity.' },
+          { p:'Antibody neutralization and opsonization of pathogens', a:'Adaptive Humoral', e:'Humoral effector mechanisms.' },
+          { p:'Long-term antigen-specific immunological memory', a:'Adaptive Humoral', e:'Hallmark of adaptive immunity (both B and T memory).' }
+        ]
+      },
+      ig: {
+        buckets: ['IgG', 'IgA', 'IgE', 'Fab / Fc Structure'],
+        items: [
+          { p:'Most abundant immunoglobulin in circulating blood', a:'IgG', e:'Primary systemic antibody.' },
+          { p:'Only antibody class that crosses the placenta', a:'IgG', e:'Protects the developing fetus.' },
+          { p:'Opsonizes pathogens for efficient phagocytosis', a:'IgG', e:'Key IgG effector function.' },
+          { p:'Found in mucosal secretions: tears, saliva, breast milk', a:'IgA', e:'Mucosal surface defender.' },
+          { p:'Binds high-affinity FcεRI receptors on mast cells', a:'IgE', e:'Primes mast cells for allergen cross-linking.' },
+          { p:'Triggers mast cell degranulation & histamine release in allergy', a:'IgE', e:'Drives Type I allergic hypersensitivity.' },
+          { p:'Two identical upper antigen-binding arms on Y-shape', a:'Fab / Fc Structure', e:'Fab portion binds specific antigens.' },
+          { p:'Lower stem of Y-shape activating host defense', a:'Fab / Fc Structure', e:'Fc portion engages immune effectors.' },
+          { p:'Y-shaped protein composed of heavy & light chains linked by S-S bonds', a:'Fab / Fc Structure', e:'Basic immunoglobulin architecture.' },
+          { p:'Secreted by plasma cells (activated B lymphocytes)', a:'Fab / Fc Structure', e:'Origin of all 5 Ig classes (IgG, IgM, IgA, IgD, IgE).' }
+        ]
+      },
+      clin: {
+        buckets: ['Primary Hemostasis', 'Coagulation & Fibrinolysis', 'DVT Diagnosis & Therapy', 'Allergy & Asthma'],
+        items: [
+          { p:'Endothelin-mediated vascular smooth muscle spasm', a:'Primary Hemostasis', e:'Immediate temporary buffer.' },
+          { p:'vWF bridging platelets to exposed collagen', a:'Primary Hemostasis', e:'Step 1 of platelet plug formation.' },
+          { p:'ADP, TXA2, serotonin & GPIIb/IIIa positive feedback', a:'Primary Hemostasis', e:'Platelet activation & aggregation.' },
+          { p:'Tissue Factor (TF) initiating extrinsic clotting pathway', a:'Coagulation & Fibrinolysis', e:'Converges on prothrombin activator.' },
+          { p:'Endothelial tPA converting plasminogen into plasmin', a:'Coagulation & Fibrinolysis', e:'Degrades cross-linked fibrin.' },
+          { p:'D-dimer test (fibrin degradation product)', a:'DVT Diagnosis & Therapy', e:'Negative rules out DVT in low pretest probability.' },
+          { p:'Lower-extremity compression venous ultrasound', a:'DVT Diagnosis & Therapy', e:'Principal imaging test for suspected DVT.' },
+          { p:'Rivaroxaban / Warfarin blocking new fibrin & clot growth', a:'DVT Diagnosis & Therapy', e:'Anticoagulation therapy.' },
+          { p:'Catheter-directed thrombolysis for selected severe DVT', a:'DVT Diagnosis & Therapy', e:'Delivers fibrinolytic drug directly to clot.' },
+          { p:'End-expiratory wheezes & dry cough worse at night', a:'Allergy & Asthma', e:'Classic variable asthma symptoms.' },
+          { p:'Spirometry before and after bronchodilator', a:'Allergy & Asthma', e:'Objective diagnosis of variable airflow limitation.' },
+          { p:'Albuterol (β2-agonist) + ICS-containing ongoing therapy', a:'Allergy & Asthma', e:'Relieves bronchospasm & controls chronic inflammation.' }
+        ]
+      }
+    };
+
+    // MODE 4: 22 CLINICAL & APPLICATION MCQS
+    const MCQ_BANK = [
+      { id:'q1', topic:'Blood & Plasma', q:'After whole blood is centrifuged, which option correctly lists the three layers from TOP (least dense) to BOTTOM (most dense) with their approximate percentages?', opts:['Plasma (~55%) → Buffy coat (<1%, WBCs & platelets) → Erythrocytes (~45%).','Erythrocytes (~55%) → Plasma (~45%) → Buffy coat (<1%).','Buffy coat (<1%) → Plasma (~55%) → Erythrocytes (~45%).','Plasma (~45%) → Buffy coat (~10%) → Erythrocytes (~45%).'], ans:0, rat:'Plasma (55%) is least dense on top, the buffy coat (<1%) is in the middle, and erythrocytes (45%) are densest at the bottom.' },
+      { id:'q2', topic:'Blood & Plasma', q:'A patient with liver cirrhosis develops hypoalbuminemia (low serum albumin). Which statement about plasma protein synthesis is accurate?', opts:['Albumin and fibrinogen are synthesized by the liver, whereas immunoglobulins (antibodies) are produced by plasma cells; hypoalbuminemia can also result from kidney loss, inflammation, or malnutrition.','All plasma proteins, including immunoglobulins, are synthesized exclusively by the liver.','Hypoalbuminemia is strictly diagnostic of liver cirrhosis alone.','Albumin is produced by red bone marrow megakaryocytes.'], ans:0, rat:'The liver makes albumin, fibrinogen, and transport globulins, while plasma cells make immunoglobulins. Low albumin has multiple possible causes.' },
+      { id:'q3', topic:'Blood & Plasma', q:'Which pairing accurately describes the metabolic origins and excretion route of the two major nitrogenous wastes in plasma?', opts:['Urea is made chiefly in the liver (urea cycle); uric acid comes from purine breakdown; both are excreted by the kidneys.','Both urea and uric acid are produced by the lungs and exhaled.','Urea comes from purine breakdown; uric acid is synthesized by plasma cells.','Both are stored permanently in yellow bone marrow.'], ans:0, rat:'Urea (liver urea cycle) and uric acid (purine breakdown) circulate in plasma to the kidneys for excretion.' },
+      { id:'q4', topic:'Blood & Plasma', q:'Where does hematopoiesis predominantly occur in adults, compared to where adipocytes store energy in yellow bone marrow?', opts:['Red bone marrow in ribs, pelvis, sternum, and vertebrae vs. yellow bone marrow in the shafts of long bones (femur, humerus).','Yellow bone marrow in the sternum vs. red bone marrow in the femur shaft.','Both occur exclusively in the spleen in healthy adults.','Red bone marrow is only found in fingers and toes.'], ans:0, rat:'Adult red marrow (hematopoiesis) resides in flat/irregular bones (ribs, pelvis, sternum, vertebrae); yellow marrow (fat storage) fills long-bone shafts.' },
+      { id:'q5', topic:'ABO & Rh', q:'A Blood Group A recipient is accidentally transfused with Blood Group B packed RBCs. What causes the resulting acute hemolytic transfusion reaction?', opts:['The recipient\'s plasma anti-B antibodies bind to B antigens on the donor\'s RBCs, causing donor RBC lysis.','The recipient\'s A antigens destroy the donor\'s plasma.','The donor\'s B antigens convert the recipient\'s blood into Group AB.','The recipient lacks any antibodies in plasma.'], ans:0, rat:'Group A plasma contains anti-B antibodies, which lock onto donor B antigens and trigger acute hemolysis.' },
+      { id:'q6', topic:'ABO & Rh', q:'In emergency transfusion medicine, why are Group O- packed RBCs considered the universal RBC donor, yet cross-matching is still required whenever possible?', opts:['O- RBCs lack A, B, and RhD antigens, but they still carry other minor red-cell antigens that could react with unexpected recipient antibodies.','O- RBCs have no cell membrane proteins at all.','AB+ plasma contains both anti-A and anti-B antibodies.','Cross-matching only checks for bacterial infections, not antibodies.'], ans:0, rat:'O- lacks A, B, and D antigens, but recipient plasma must still be screened/cross-matched against donor RBCs for unexpected clinically significant antibodies.' },
+      { id:'q7', topic:'ABO & Rh', q:'In the historic 1939 Levine & Stetson case, a Group O mother suffered a severe transfusion reaction after receiving Group O blood from her husband following a stillbirth. What caused this reaction?', opts:['The Rh- mother was sensitized by her Rh+ fetus\'s D antigen and produced anti-D antibodies, which then lysed her Rh+ husband\'s transfused RBCs.','Group O recipients cannot receive Group O blood.','The husband\'s blood contained anti-O antibodies.','ABO matching failed because the mother was actually Group AB.'], ans:0, rat:'ABO matching alone did not prevent RhD incompatibility once the Rh- mother became sensitized to D antigen during pregnancy.' },
+      { id:'q8', topic:'Hemostasis & DVT', q:'Why do circulating platelets NOT adhere to the walls of healthy, intact blood vessels?', opts:['Healthy endothelial cells release prostacyclin (PGI2) and nitric oxide (NO) to inhibit platelet adhesion, and subendothelial collagen is not exposed.','Platelets lack surface receptors until they reach the liver.','Healthy vessels are coated with a thick layer of fibrin.','Plasmin continuously destroys all platelets near intact vessels.'], ans:0, rat:'Intact endothelium actively secretes PGI2 and NO and hides underlying collagen.' },
+      { id:'q9', topic:'Hemostasis & DVT', q:'A patient with von Willebrand disease has deficient von Willebrand factor (vWF). Which exact step of hemostasis is directly impaired?', opts:['Platelet adhesion — vWF normally forms a molecular bridge linking platelets to exposed collagen at damaged vessels.','Vascular spasm mediated by norepinephrine.','Conversion of plasminogen to plasmin by tPA.','Cross-linking of fibrin by Factor XIIIa.'], ans:0, rat:'vWF is the essential plasma bridge anchoring platelets to exposed subendothelial collagen.' },
+      { id:'q10', topic:'Hemostasis & DVT', q:'During platelet plug formation, how does positive feedback rapidly build a temporary plug?', opts:['Activated platelets release ADP (recruiting more platelets), TXA2, and serotonin (enhancing spasm & aggregation), and link via GPIIb/IIIa–fibrinogen bridges, triggering even more chemical release.','Activated platelets release tPA to dissolve neighboring platelets.','Activated platelets release PGI2 and NO to stop further recruitment.','Platelets divide by mitosis at the wound site within seconds.'], ans:0, rat:'ADP, TXA2, and serotonin amplify recruitment and aggregation in a self-reinforcing positive feedback loop.' },
+      { id:'q11', topic:'Hemostasis & DVT', q:'How do the Intrinsic and Extrinsic coagulation pathways differ in their triggers, and where do they converge?', opts:['Intrinsic is triggered by negatively charged surfaces (collagen/activated platelets) using blood factors; Extrinsic is triggered by Tissue Factor (TF) outside blood; both converge to form Prothrombin Activator.','Extrinsic uses only blood factors; Intrinsic requires Tissue Factor from smooth muscle.','Intrinsic produces thrombin while Extrinsic produces plasmin.','They never converge and form two separate types of clots.'], ans:0, rat:'Both pathways converge at Phase 1\'s end to generate Prothrombin Activator (Xa + Va), which converts prothrombin to thrombin.' },
+      { id:'q12', topic:'Hemostasis & DVT', q:'What is the physiological role of tissue plasminogen activator (tPA) secreted by endothelial cells during fibrinolysis?', opts:['It activates inactive plasminogen into active plasmin, which proteolytically degrades fibrin strands to limit clot size and clear the vessel.','It converts fibrinogen into cross-linked fibrin.','It triggers vascular spasm immediately after injury.','It stimulates megakaryocytes to release more platelets.'], ans:0, rat:'Endothelial tPA → activates plasminogen → plasmin cleaves fibrin.' },
+      { id:'q13', topic:'Hemostasis & DVT', q:'A woman taking estrogen-containing oral contraceptives develops unilateral calf swelling, warmth, redness, and pain after a 14-hour flight. Which components of Virchow\'s triad drove this DVT?', opts:['Venous stasis (prolonged immobilization on the flight) and hypercoagulability (estrogen-related clotting tendency).','Hypoalbuminemia and leukopenia.','Excessive fibrinolysis and thrombocytopenia.','Bronchospasm and airway inflammation.'], ans:0, rat:'Long-distance travel causes venous stasis, and estrogen-related factors promote hypercoagulability.' },
+      { id:'q14', topic:'Hemostasis & DVT', q:'How should a clinician interpret a D-dimer test when evaluating suspected lower-extremity DVT?', opts:['Assess clinical pretest probability first: a negative high-sensitivity D-dimer helps rule out DVT in low-probability patients, whereas a positive D-dimer is nonspecific and warrants compression venous ultrasound.','A positive D-dimer alone is 100% diagnostic of DVT without imaging.','A negative D-dimer confirms a large DVT.','D-dimer measures intact fibrinogen before clotting begins.'], ans:0, rat:'D-dimer is a fibrin degradation product; high sensitivity makes it great for ruling out DVT in low-probability patients, while compression ultrasound confirms DVT.' },
+      { id:'q15', topic:'Hemostasis & DVT', q:'How does standard anticoagulation (e.g., rivaroxaban or warfarin) differ mechanistically from catheter-directed thrombolysis in DVT treatment?', opts:['Anticoagulants prevent new fibrin deposition, clot growth, and recurrence (without directly dissolving the clot), whereas catheter-directed thrombolysis delivers a fibrinolytic drug directly into selected clots to dissolve them.','Warfarin immediately dissolves established clots within 5 minutes.','Catheter-directed thrombolysis is routine first-line therapy for every minor DVT.','Rivaroxaban enhances platelet aggregation to seal the vein.'], ans:0, rat:'Anticoagulants halt clot extension/recurrence; thrombolytics actively lyse fibrin in selected severe cases.' },
+      { id:'q16', topic:'Innate Immunity', q:'Which combination accurately contrasts Innate Immunity with Adaptive Immunity?', opts:['Innate: inborn, rapid (immediate), non-specific, no memory; Adaptive: acquired after antigen exposure, slower initial response (days), highly specific, provides immunological memory.','Innate: slow (days) with lifelong memory; Adaptive: immediate with no memory.','Innate is mediated solely by B cells; Adaptive is mediated solely by skin and cilia.','Both have identical speed and memory capacity.'], ans:0, rat:'Innate provides rapid, non-specific frontline defense; adaptive builds slower, highly specific, memory-forming immunity.' },
+      { id:'q17', topic:'Innate Immunity', q:'During phagocytosis of Gram-negative bacteria, how does a macrophage recognize the microbe, and what occurs immediately after phagosome formation?', opts:['Surface PRRs (e.g., TLRs) recognize conserved LPS on the Gram-negative outer membrane; after engulfment into a phagosome, a lysosome fuses with it to form a phagolysosome for acid hydrolase digestion.','Macrophages use IgE to dissolve bacteria outside the cell.','The phagosome is immediately expelled by exocytosis before lysosome fusion.','Macrophages recognize bacteria only via MHC class I.'], ans:0, rat:'PRR/TLR recognition → adhesion → engulfment (phagosome) → lysosome fusion (phagolysosome) → digestion → exocytosis.' },
+      { id:'q18', topic:'Innate Immunity', q:'Which pairing correctly matches tissue-resident immune cells with their anatomical location and function?', opts:['Microglia = CNS macrophages; Kupffer cells = liver macrophages; Alveolar macrophages = lung dust cells; Langerhans cells = specialized epidermal antigen-presenting cells.','Kupffer cells = brain; Microglia = liver; Osteoclasts = lung alveoli.','Langerhans cells = circulating red blood cells; Kupffer cells = platelets.','Alveolar macrophages = bone-resorbing cells.'], ans:0, rat:'Microglia (CNS), Kupffer (liver), Alveolar (lungs), Osteoclasts (bone resorption), Langerhans (epidermal APCs).' },
+      { id:'q19', topic:'Adaptive & Ig', q:'A virus infects a host epithelial cell. Which adaptive lymphocyte directly recognizes viral peptide presented on MHC class I and triggers apoptosis of the infected cell?', opts:['CD8+ Cytotoxic (killer) T cell using perforin and granzymes.','CD4+ Helper T cell binding MHC class II.','Plasma cell secreting IgE.','Basophil releasing histamine.'], ans:0, rat:'CD8+ cytotoxic T cells recognize peptide–MHC class I on infected host cells and induce apoptosis via perforin and granzymes.' },
+      { id:'q20', topic:'Adaptive & Ig', q:'A newborn receives passive immunity across the placenta from the mother before birth, and later mucosal protection from breast milk. Which two immunoglobulin classes mediate these respectively?', opts:['IgG (only class crossing the placenta) and IgA (abundant in breast milk, tears, and saliva).','IgM (placenta) and IgE (breast milk).','IgA (placenta) and IgG (breast milk).','IgE (placenta) and IgD (breast milk).'], ans:0, rat:'IgG crosses the placenta; IgA protects mucosal surfaces in secretions including breast milk.' },
+      { id:'q21', topic:'Adaptive & Ig', q:'On a Y-shaped immunoglobulin molecule, what are the distinct functional roles of the Fab portion versus the Fc portion?', opts:['The two Fab arms provide two identical antigen-binding sites, while the Fc stem activates host defense mechanisms (e.g., opsonization/receptor binding).','The Fc stem binds antigens, while the Fab arms cross the placenta.','Both Fab and Fc are cleaved off before the antibody leaves the plasma cell.','Fab is only found on IgE, while Fc is only found on IgG.'], ans:0, rat:'Fab = Fragment antigen-binding (2 identical sites); Fc = stem activating host defense.' },
+      { id:'q22', topic:'Allergy & Asthma', q:'A patient presents with recurrent night-time dry cough, chest tightness, and end-expiratory wheezes. How is asthma objectively diagnosed and properly managed?', opts:['Diagnosed via spirometry before and after a bronchodilator; managed with albuterol (β2-agonist) for rapid bronchospasm relief alongside an inhaled corticosteroid (ICS)-containing regimen for ongoing airway inflammation.','Diagnosed via D-dimer alone; managed with albuterol alone as lifelong monotherapy.','Diagnosed via cross-matching; managed with warfarin.','Diagnosed via blood centrifugation; managed with vitamin K.'], ans:0, rat:'Spirometry + bronchodilator responsiveness confirms variable airflow limitation; albuterol relieves acute bronchospasm, while ICS-containing therapy controls ongoing inflammation.' }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (localStorage key: medf1010_l12_hematology_immunology_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'medf1010_l12_hematology_immunology_v1';
+
+    const state = {
+      mode: 'typing',
+      theme: null,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      mastered: new Set(),
+      missed: new Set(),
+      mcqCorrect: 0,
+      mcqTotal: 0,
+      reviewMissedOnly: false,
+
+      // Typing
+      typingTopic: 'All',
+      typingDeck: [...TYPING_CARDS],
+      typingIdx: 0,
+      typingHintLvl: 0,
+      typingAnswered: false,
+
+      // Lab A: Transfusion
+      labSub: 'trans',
+      recType: 'A+',
+      donType: 'O-',
+      rhSensitized: false,
+
+      // Lab B: Hemostasis
+      hemoStage: 0,
+      hemoDrug: 'normal',
+
+      // Lab C: Sequencers
+      seqKey: 'hemo',
+      seqShuffled: [],
+      seqSelected: [],
+
+      // Classifiers
+      classKey: 'blood',
+      classIdx: 0,
+      classScore: 0,
+      classAttempted: 0,
+      classAnswered: false,
+
+      // MCQs
+      mcqTopic: 'All',
+      mcqDeck: [...MCQ_BANK],
+      mcqIdx: 0,
+      mcqAnswered: false,
+      mcqOpts: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 0;
+          state.bestStreak = d.bestStreak || 0;
+          state.mastered = new Set(d.mastered || []);
+          state.missed = new Set(d.missed || []);
+          state.mcqCorrect = d.mcqCorrect || 0;
+          state.mcqTotal = d.mcqTotal || 0;
+          state.theme = d.theme || null;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          mastered: [...state.mastered],
+          missed: [...state.missed],
+          mcqCorrect: state.mcqCorrect,
+          mcqTotal: state.mcqTotal,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const dark = state.theme
+        ? state.theme === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      state.theme = dark ? 'dark' : 'light';
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      saveProgress();
+    }
+
+    function updateStatsUI() {
+      const total = TYPING_CARDS.length + MCQ_BANK.length;
+      const pct = Math.min(100, Math.round((state.mastered.size / total) * 100));
+      const mcqAcc = state.mcqTotal === 0 ? 0 : Math.round((state.mcqCorrect / state.mcqTotal) * 100);
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('streak-pill').title = `Best Streak: ${state.bestStreak}`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('missed-count').textContent = state.missed.size;
+      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal} (${mcqAcc}%)`;
+      document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
+    }
+
+    function recordResult(id, ok, xpBase = 10, isMcq = false) {
+      if (isMcq) {
+        state.mcqTotal++;
+        if (ok) state.mcqCorrect++;
+      }
+      if (ok) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.xp += xpBase + Math.min(state.streak * 2, 20);
+        if (id) { state.mastered.add(id); state.missed.delete(id); }
+      } else {
+        state.streak = 0;
+        if (id) state.missed.add(id);
+      }
+      saveProgress();
+      updateStatsUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state.xp = 0; state.streak = 0; state.bestStreak = 0;
+      state.mcqCorrect = 0; state.mcqTotal = 0;
+      state.mastered.clear(); state.missed.clear();
+      state.reviewMissedOnly = false;
+      saveProgress(); updateStatsUI();
+      filterTyping(); filterMCQs();
+      closeResetModal();
+      showToast('Progress reset!');
+    }
+
+    function toggleReviewMissed() {
+      if (state.missed.size === 0 && !state.reviewMissedOnly) {
+        showToast('No missed items yet!');
+        return;
+      }
+      state.reviewMissedOnly = !state.reviewMissedOnly;
+      updateStatsUI();
+      filterTyping();
+      filterMCQs();
+    }
+
+    /* =========================================================================
+       NAVIGATION & TOPIC PILLS
+       ========================================================================= */
+    function switchMode(mode) {
+      state.mode = mode;
+      ['typing', 'lab', 'class', 'mcq'].forEach(m => {
+        document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
+      if (mode === 'lab') resizeLabCanvases();
+    }
+
+    function renderTopicPills() {
+      const build = (elId, active, cb) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        TOPICS.forEach(t => {
+          const b = document.createElement('button');
+          b.textContent = t;
+          b.className = 'pill' + (t === active ? ' active' : '');
+          b.onclick = () => cb(t);
+          el.appendChild(b);
+        });
+      };
+      build('typing-pills', state.typingTopic, t => { state.typingTopic = t; renderTopicPills(); filterTyping(); });
+      build('mcq-pills', state.mcqTopic, t => { state.mcqTopic = t; renderTopicPills(); filterMCQs(); });
+    }
+
+    /* =========================================================================
+       MODE 1: ACTIVE RECALL TYPING DRILL (45 CARDS)
+       ========================================================================= */
+    function norm(s) {
+      return s.toLowerCase().trim().replace(/['’\-–—_.,/]/g, ' ').replace(/\s+/g, ' ');
+    }
+
+    function filterTyping() {
+      let list = TYPING_CARDS.filter(c => state.typingTopic === 'All' || c.topic === state.typingTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(c => state.missed.has(c.id));
+        if (m.length) list = m;
+        else showToast('No missed typing cards in this topic.');
+      }
+      state.typingDeck = list;
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function shuffleTyping() {
+      for (let i = state.typingDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.typingDeck[i], state.typingDeck[j]] = [state.typingDeck[j], state.typingDeck[i]];
+      }
+      state.typingIdx = 0;
+      loadTypingCard();
+    }
+
+    function loadTypingCard() {
+      const c = state.typingDeck[state.typingIdx];
+      if (!c) return;
+      state.typingHintLvl = 0;
+      state.typingAnswered = false;
+
+      document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
+      document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
+      document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
+
+      document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
+      document.getElementById('typing-hint').classList.add('hidden');
+      document.getElementById('typing-feedback').classList.add('hidden');
+
+      const inp = document.getElementById('typing-input');
+      inp.value = '';
+      inp.disabled = false;
+      inp.className = 'text-input';
+      inp.focus();
+      document.getElementById('btn-typing-check').textContent = 'Check Answer';
+      updateSignal('');
+    }
+
+    function updateSignal(val) {
+      const c = state.typingDeck[state.typingIdx];
+      const fill = document.getElementById('signal-fill');
+      const txt = document.getElementById('signal-text');
+      if (!c || !val.trim()) {
+        fill.style.width = '0%';
+        fill.style.background = 'var(--text-muted)';
+        txt.textContent = '';
+        return;
+      }
+      const typed = norm(val);
+      const targets = [c.answer, ...(c.aliases || [])].map(norm);
+      let best = 0, prefix = false, exact = false;
+      targets.forEach(t => {
+        if (t === typed) exact = true;
+        if (t.startsWith(typed)) {
+          prefix = true;
+          best = Math.max(best, typed.length / t.length);
+        }
+      });
+      if (exact) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--success)';
+        txt.textContent = 'Exact match!';
+      } else if (prefix) {
+        fill.style.width = Math.min(95, Math.round(best * 100)) + '%';
+        fill.style.background = 'var(--primary)';
+        txt.textContent = 'On track...';
+      } else {
+        fill.style.width = '30%';
+        fill.style.background = 'var(--warn)';
+        txt.textContent = 'Check spelling';
+      }
+    }
+
+    function showTypingHint() {
+      if (state.typingAnswered) return;
+      const c = state.typingDeck[state.typingIdx];
+      state.typingHintLvl = Math.min(3, state.typingHintLvl + 1);
+      const box = document.getElementById('typing-hint');
+      box.classList.remove('hidden');
+
+      if (state.typingHintLvl === 1) {
+        const pattern = c.answer.split(' ').map(w => w.replace(/./g, '_')).join('   ');
+        box.textContent = `Hint 1/3 (${c.answer.split(' ').length} word${c.answer.split(' ').length > 1 ? 's' : ''}): ${pattern}`;
+      } else if (state.typingHintLvl === 2) {
+        const mask = c.answer.split(' ').map(w => w[0] + w.slice(1).replace(/./g, '_')).join('   ');
+        box.textContent = `Hint 2/3 (First Letters): ${mask}`;
+      } else {
+        const mask = c.answer.split('').map((ch, i) => (ch === ' ' || ch === '-') ? ch : (i % 2 === 0 ? ch : '_')).join(' ');
+        box.textContent = `Hint 3/3 (Half Reveal): ${mask}`;
+      }
+      document.getElementById('typing-input').focus();
+    }
+
+    function revealTyping() {
+      if (state.typingAnswered) return;
+      finishTyping(false, true, state.typingDeck[state.typingIdx]);
+    }
+
+    function handleTypingSubmit() {
+      if (state.typingAnswered) { nextTyping(); return; }
+      const inp = document.getElementById('typing-input');
+      if (!inp.value.trim()) {
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 300);
+        return;
+      }
+      const c = state.typingDeck[state.typingIdx];
+      const typed = norm(inp.value);
+      const valid = [c.answer, ...(c.aliases || [])].map(norm);
+      finishTyping(valid.includes(typed), false, c);
+    }
+
+    function finishTyping(ok, revealed, c) {
+      state.typingAnswered = true;
+      const inp = document.getElementById('typing-input');
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      const slot = document.getElementById('cloze-slot');
+      if (slot) slot.textContent = c.answer;
+
+      recordResult(c.id, ok, state.typingHintLvl === 0 ? 15 : 8, false);
+
+      const fb = document.getElementById('typing-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
+      document.getElementById('typing-fb-exp').textContent = c.exp;
+      document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
+    }
+
+    function nextTyping() {
+      state.typingIdx = (state.typingIdx + 1) % state.typingDeck.length;
+      loadTypingCard();
+    }
+
+    /* =========================================================================
+       MODE 2: INTERACTIVE LABS (LAB A: TRANSFUSION, LAB B: HEMOSTASIS, LAB C: SEQ)
+       ========================================================================= */
+    function switchLabSub(sub) {
+      state.labSub = sub;
+      ['trans', 'hemo', 'seq'].forEach(s => {
+        document.getElementById('lab-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lab-tab-' + s).className = s === sub ? 'btn btn-primary' : 'btn';
+      });
+      if (sub === 'trans' || sub === 'hemo') resizeLabCanvases();
+    }
+
+    let transCtx = null, hemoCtx = null;
+    let labW = 680, labH = 310;
+    let labTick = 0;
+
+    function resizeLabCanvases() {
+      const tc = document.getElementById('trans-canvas');
+      const hc = document.getElementById('hemo-canvas');
+      const active = state.labSub === 'hemo' ? hc : tc;
+      if (!active) return;
+      const rect = active.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      labW = rect.width; labH = rect.height;
+      [tc, hc].forEach(el => {
+        el.width = labW * dpr;
+        el.height = labH * dpr;
+      });
+      transCtx = tc.getContext('2d');
+      hemoCtx = hc.getContext('2d');
+      transCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      hemoCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // --- LAB A: BLOOD TRANSFUSION & RH SENSITIZATION ---
+    function parseBT(bt) {
+      const rh = bt.endsWith('+');
+      const abo = bt.slice(0, -1);
+      return {
+        abo,
+        hasA: abo.includes('A'),
+        hasB: abo.includes('B'),
+        hasD: rh
+      };
+    }
+
+    function renderBloodTypeButtons() {
+      const rEl = document.getElementById('rec-bt-grid');
+      const dEl = document.getElementById('don-bt-grid');
+      rEl.innerHTML = BLOOD_TYPES.map(bt => `<button class="bt-btn ${state.recType === bt ? 'active' : ''}" onclick="setRecType('${bt}')">${bt}</button>`).join('');
+      dEl.innerHTML = BLOOD_TYPES.map(bt => `<button class="bt-btn ${state.donType === bt ? 'active-donor' : ''}" onclick="setDonType('${bt}')">${bt}</button>`).join('');
+    }
+
+    function setRecType(bt) {
+      state.recType = bt;
+      if (bt.endsWith('+')) {
+        state.rhSensitized = false;
+        document.getElementById('chk-rh-sens').checked = false;
+      }
+      renderBloodTypeButtons();
+      updateTransfusionUI();
+    }
+
+    function setDonType(bt) {
+      state.donType = bt;
+      renderBloodTypeButtons();
+      updateTransfusionUI();
+    }
+
+    function applyTransPreset(p) {
+      if (p === 'levine') {
+        state.recType = 'O-'; state.donType = 'O+'; state.rhSensitized = true;
+      } else if (p === 'univo') {
+        state.recType = 'B+'; state.donType = 'O-'; state.rhSensitized = false;
+      } else if (p === 'abpos') {
+        state.recType = 'AB+'; state.donType = 'B+'; state.rhSensitized = false;
+      } else if (p === 'mismatch') {
+        state.recType = 'A+'; state.donType = 'B+'; state.rhSensitized = false;
+      }
+      document.getElementById('chk-rh-sens').checked = state.rhSensitized;
+      renderBloodTypeButtons();
+      updateTransfusionUI();
+    }
+
+    function evaluateTransfusion() {
+      const rec = parseBT(state.recType);
+      const don = parseBT(state.donType);
+      const sens = !rec.hasD && document.getElementById('chk-rh-sens').checked;
+
+      const recAbs = [];
+      if (!rec.hasA) recAbs.push('Anti-A');
+      if (!rec.hasB) recAbs.push('Anti-B');
+      if (!rec.hasD && sens) recAbs.push('Anti-D');
+
+      const attacks = [];
+      if (!rec.hasA && don.hasA) attacks.push('Anti-A binds Donor A antigen');
+      if (!rec.hasB && don.hasB) attacks.push('Anti-B binds Donor B antigen');
+      if (!rec.hasD && sens && don.hasD) attacks.push('Anti-D binds Donor RhD antigen');
+
+      if (attacks.length > 0) {
+        return { status: 'hemolysis', recAbs, attacks };
+      }
+      if (!rec.hasD && !sens && don.hasD) {
+        return { status: 'sensitization', recAbs, attacks: [] };
+      }
+      return { status: 'compatible', recAbs, attacks: [] };
+    }
+
+    function updateTransfusionUI() {
+      const rec = parseBT(state.recType);
+      const chk = document.getElementById('chk-rh-sens');
+      chk.disabled = rec.hasD;
+      state.rhSensitized = !rec.hasD && chk.checked;
+
+      document.getElementById('lbl-rec-type').textContent = state.recType;
+      document.getElementById('lbl-don-type').textContent = state.donType;
+      document.getElementById('lbl-rh-sens').textContent = rec.hasD
+        ? 'Recipient is Rh+ (has D antigen; does not form Anti-D)'
+        : (state.rhSensitized ? 'Sensitized (Anti-D Present — prior Rh+ exposure)' : 'Unsensitized (No Anti-D in plasma)');
+
+      const res = evaluateTransfusion();
+      document.getElementById('trans-ab-list').textContent = 'Recipient Plasma Antibodies: ' + (res.recAbs.length ? res.recAbs.join(', ') : 'NONE (No Anti-A/B/D)');
+
+      const badge = document.getElementById('trans-badge');
+      const banner = document.getElementById('trans-banner');
+      badge.className = 'badge';
+      banner.className = 'feedback-box';
+
+      if (res.status === 'hemolysis') {
+        badge.classList.add('err'); badge.textContent = 'ACUTE HEMOLYTIC REACTION';
+        banner.classList.add('err');
+        banner.innerHTML = `<strong>❌ ACUTE HEMOLYTIC TRANSFUSION REACTION:</strong> ${res.attacks.join(' + ')} → clumping and lysis of donor RBCs! Pretransfusion <strong>blood typing</strong> and <strong>cross-matching</strong> (mixing recipient plasma with donor RBCs) prevent this life-threatening reaction.`;
+      } else if (res.status === 'sensitization') {
+        badge.classList.add('warn'); badge.textContent = 'RH SENSITIZATION WARNING';
+        banner.classList.add('warn');
+        banner.innerHTML = `<strong>⚠️ SENSITIZATION WARNING:</strong> Unsensitized Rh- recipients do not naturally possess Anti-D, so immediate lysis may not occur on first exposure. However, donor RhD+ RBCs trigger B-cell/plasma-cell <strong>Anti-D antibody production</strong>, risking severe hemolysis on future transfusion or pregnancy!`;
+      } else {
+        badge.classList.add('ok'); badge.textContent = 'COMPATIBLE';
+        banner.classList.add('ok');
+        banner.innerHTML = `<strong>✅ COMPATIBLE TRANSFUSION:</strong> Recipient (${state.recType}) has no antibodies against donor (${state.donType}) surface antigens. Donor packed RBCs circulate safely (always confirm with cross-matching for minor antibodies).`;
+      }
+    }
+
+    function drawTransCanvas(ctx, isDark) {
+      ctx.clearRect(0, 0, labW, labH);
+      const res = evaluateTransfusion();
+      const rec = parseBT(state.recType);
+      const don = parseBT(state.donType);
+
+      // Vessel walls
+      ctx.fillStyle = isDark ? 'rgba(153,27,27,0.22)' : '#fee2e2';
+      ctx.fillRect(0, 36, labW, labH - 72);
+      ctx.fillStyle = isDark ? '#7f1d1d' : '#fca5a5';
+      ctx.fillRect(0, 24, labW, 12);
+      ctx.fillRect(0, labH - 36, labW, 12);
+
+      ctx.font = '700 11px -apple-system, sans-serif';
+      ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+      ctx.fillText(`Recipient Vessel (${state.recType})`, 14, 16);
+      ctx.fillText(`Incoming Donor Packed RBCs (${state.donType})`, labW - 220, 16);
+
+      // Helper to draw RBC with antigens
+      const drawRBC = (x, y, info, label, isDonor, bursting) => {
+        ctx.beginPath();
+        ctx.arc(x, y, 20, 0, Math.PI * 2);
+        ctx.fillStyle = bursting ? '#f43f5e' : (isDonor ? '#dc2626' : '#991b1b');
+        ctx.fill();
+        ctx.strokeStyle = isDonor ? '#fbbf24' : '#fca5a5';
+        ctx.lineWidth = isDonor ? 2.5 : 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#fff'; ctx.font = '800 11px monospace';
+        ctx.fillText(label, x - (label.length * 3.5), y + 4);
+
+        // Surface antigens
+        if (info.hasA) {
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath(); ctx.arc(x, y - 23, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        if (info.hasB) {
+          ctx.fillStyle = '#a855f7';
+          ctx.fillRect(x + 19, y - 4, 8, 8);
+        }
+        if (info.hasD) {
+          ctx.fillStyle = '#10b981';
+          ctx.beginPath(); ctx.moveTo(x - 24, y); ctx.lineTo(x - 18, y - 5); ctx.lineTo(x - 18, y + 5); ctx.closePath(); ctx.fill();
+        }
+
+        // Burst lysis particles
+        if (bursting) {
+          for (let k = 0; k < 6; k++) {
+            const ang = (k / 6) * Math.PI * 2 + labTick * 3;
+            const dist = 24 + ((labTick * 28 + k * 4) % 18);
+            ctx.beginPath();
+            ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#fb7185'; ctx.fill();
+          }
+        }
+      };
+
+      // Draw 3 Recipient RBCs
+      for (let i = 0; i < 3; i++) {
+        const x = ((labTick * 36 + i * 210) % (labW + 60)) - 30;
+        const y = 92 + (i % 2) * 110;
+        drawRBC(x, y, rec, state.recType, false, false);
+      }
+
+      // Draw 3 Donor RBCs
+      for (let i = 0; i < 3; i++) {
+        const x = res.status === 'hemolysis'
+          ? labW * 0.45 + (i - 1) * 65 + Math.sin(labTick * 4 + i) * 5
+          : ((labTick * 42 + i * 220 + 100) % (labW + 60)) - 30;
+        const y = res.status === 'hemolysis' ? labH / 2 + (i % 2 === 0 ? -24 : 24) : 148 + Math.sin(labTick + i) * 35;
+        drawRBC(x, y, don, state.donType, true, res.status === 'hemolysis');
+      }
+
+      // Draw Recipient Plasma Antibodies (Y-shapes)
+      res.recAbs.forEach((ab, idx) => {
+        const col = ab === 'Anti-A' ? '#38bdf8' : (ab === 'Anti-B' ? '#a855f7' : '#10b981');
+        for (let j = 0; j < 2; j++) {
+          const ax = res.status === 'hemolysis'
+            ? labW * 0.45 + (j === 0 ? -42 : 42) + idx * 14
+            : ((labTick * 25 + idx * 160 + j * 290) % (labW - 40)) + 20;
+          const ay = res.status === 'hemolysis' ? labH / 2 - 38 + idx * 24 : 76 + idx * 55 + j * 40;
+          ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay + 8); ctx.lineTo(ax, ay);
+          ctx.lineTo(ax - 7, ay - 7); ctx.moveTo(ax, ay); ctx.lineTo(ax + 7, ay - 7);
+          ctx.stroke();
+          ctx.fillStyle = col; ctx.font = '700 9px monospace';
+          ctx.fillText(ab, ax - 14, ay + 18);
+        }
+      });
+
+      // Legend bottom
+      ctx.font = '600 10px monospace';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('● A Antigen', 14, labH - 10);
+      ctx.fillStyle = '#a855f7'; ctx.fillText('■ B Antigen', 105, labH - 10);
+      ctx.fillStyle = '#10b981'; ctx.fillText('◀ RhD Antigen', 195, labH - 10);
+    }
+
+    // --- LAB B: HEMOSTASIS, CLOTTING & FIBRINOLYSIS ---
+    const HEMO_STAGES = [
+      { title:'Stage 0: Intact Vessel', med:'Prostacyclin (PGI2) & Nitric Oxide (NO)', desc:'Healthy endothelial cells actively release PGI2 and NO, preventing platelets from adhering to intact vessel walls.' },
+      { title:'Stage 1: Vascular Spasm', med:'Endothelin (Endothelium), Serotonin (Platelets), Norepinephrine (Pain Reflex)', desc:'Immediate smooth muscle contraction narrows the injured vessel, limiting blood loss as a temporary buffer.' },
+      { title:'Stage 2: Platelet Plug Formation', med:'vWF (Adhesion), ADP, TXA2, Serotonin & GPIIb/IIIa–Fibrinogen', desc:'vWF bridges platelets to exposed collagen. Platelets activate, sprout spikes, and aggregate via a positive feedback loop.' },
+      { title:'Stage 3: Coagulation (Fibrin Mesh)', med:'Intrinsic (Collagen/XII) + Extrinsic (TF/VII) → Thrombin → Cross-linked Fibrin (XIIIa)', desc:'Coagulation reinforces the platelet plug with insoluble fibrin strands, transforming blood from liquid to gel.' },
+      { title:'Stage 4: Fibrinolysis', med:'Endothelial tPA → Plasminogen → Active Plasmin → D-dimer', desc:'Plasmin degrades cross-linked fibrin strands to limit clot size, prevent vessel blockage, and support tissue repair.' }
+    ];
+
+    function setHemoStage(s) {
+      state.hemoStage = s;
+      for (let i = 0; i <= 4; i++) {
+        document.getElementById('hstage-' + i).classList.toggle('active', i === s);
+      }
+      updateHemoUI();
+    }
+
+    function setHemoDrug(d) {
+      state.hemoDrug = d;
+      ['normal', 'anticoag', 'tpa'].forEach(k => {
+        document.getElementById('hdrug-' + k).className = k === d ? 'btn btn-primary' : 'btn';
+      });
+      updateHemoUI();
+    }
+
+    function updateHemoUI() {
+      const st = HEMO_STAGES[state.hemoStage];
+      document.getElementById('hemo-stage-badge').textContent = st.title;
+      document.getElementById('hemo-mediators').textContent = st.med;
+      let extra = '';
+      if (state.hemoDrug === 'anticoag') {
+        extra = '<br><strong style="color:var(--warn);">Anticoagulant Active (Rivaroxaban / Warfarin):</strong> Blocks new fibrin deposition and clot extension (does not directly dissolve existing fibrin).';
+      } else if (state.hemoDrug === 'tpa') {
+        extra = '<br><strong style="color:var(--success);">Catheter-Directed Thrombolysis (tPA):</strong> Directly delivers fibrinolytic agent to accelerate plasmin generation and dissolve fibrin into D-dimer fragments.';
+      }
+      document.getElementById('hemo-readout').innerHTML = `<strong>${st.title}:</strong> ${st.desc}${extra}`;
+    }
+
+    function drawHemoCanvas(ctx, isDark) {
+      ctx.clearRect(0, 0, labW, labH);
+      const st = state.hemoStage;
+      const spasm = (st === 1 || st === 2) ? 26 : (st === 3 ? 12 : 0);
+      const topY = 48 + spasm;
+      const botY = labH - 48 - spasm;
+
+      // Vessel lumen
+      ctx.fillStyle = isDark ? 'rgba(153,27,27,0.22)' : '#fee2e2';
+      ctx.fillRect(0, topY, labW, botY - topY);
+
+      // Endothelial walls
+      ctx.fillStyle = isDark ? '#991b1b' : '#f87171';
+      ctx.fillRect(0, topY - 14, labW, 14);
+      // Bottom wall with injury gap if st >= 1
+      const gapX = labW * 0.44, gapW = 90;
+      if (st === 0) {
+        ctx.fillRect(0, botY, labW, 14);
+        ctx.fillStyle = '#10b981'; ctx.font = '700 11px monospace';
+        ctx.fillText('NO & PGI2 (Repels Platelets)', gapX - 40, botY - 12);
+      } else {
+        ctx.fillRect(0, botY, gapX, 14);
+        ctx.fillRect(gapX + gapW, botY, labW - (gapX + gapW), 14);
+        // Exposed collagen
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(gapX, botY + 10, gapW, 10);
+        ctx.font = '700 10px monospace';
+        ctx.fillText('Exposed Collagen', gapX - 2, botY + 34);
+      }
+
+      // Flowing RBCs
+      for (let i = 0; i < 6; i++) {
+        const x = ((labTick * 48 + i * 125) % (labW + 40)) - 20;
+        const y = topY + 28 + (i % 3) * ((botY - topY - 56) / 2);
+        ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2);
+        ctx.fillStyle = '#dc2626'; ctx.fill();
+      }
+
+      // Platelets at injury (st >= 2)
+      if (st >= 2) {
+        const count = st === 4 && state.hemoDrug === 'tpa' ? 2 : 6;
+        for (let i = 0; i < count; i++) {
+          const px = gapX + 14 + (i % 3) * 30;
+          const py = botY - 4 - Math.floor(i / 3) * 18;
+          ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2);
+          ctx.fillStyle = '#a855f7'; ctx.fill();
+        }
+      }
+
+      // Fibrin Mesh (st === 3 or st === 4)
+      if (st === 3 || st === 4) {
+        const reduced = (state.hemoDrug === 'anticoag') || (st === 4);
+        ctx.strokeStyle = isDark ? '#fde047' : '#ca8a04';
+        ctx.lineWidth = reduced ? 1.5 : 3;
+        ctx.setLineDash(st === 4 ? [5, 5] : []);
+        for (let i = 0; i < (reduced ? 3 : 6); i++) {
+          ctx.beginPath();
+          ctx.moveTo(gapX - 4, botY - 36 + i * 7);
+          ctx.lineTo(gapX + gapW + 4, botY - 8 - i * 4);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+
+      // Plasmin & D-dimer (st === 4 or tpa)
+      if (st === 4 || state.hemoDrug === 'tpa') {
+        ctx.fillStyle = '#10b981'; ctx.font = '800 11px monospace';
+        ctx.fillText('✂ Plasmin Cleaving Fibrin → D-dimer', gapX - 55, topY + 24);
+        for (let i = 0; i < 5; i++) {
+          const dx = gapX + 40 + ((labTick * 40 + i * 35) % 140);
+          const dy = botY - 40 - Math.sin(labTick + i) * 15;
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(dx, dy, 6, 4);
+        }
+      }
+    }
+
+    function animateLabs() {
+      requestAnimationFrame(animateLabs);
+      labTick += 0.03;
+      const isDark = document.documentElement.classList.contains('dark');
+      if (state.mode === 'lab' && state.labSub === 'trans' && transCtx) {
+        drawTransCanvas(transCtx, isDark);
+      } else if (state.mode === 'lab' && state.labSub === 'hemo' && hemoCtx) {
+        drawHemoCanvas(hemoCtx, isDark);
+      }
+    }
+
+    // --- LAB C: 4 PATHWAY SEQUENCERS ---
+    function loadSequence(key) {
+      state.seqKey = key;
+      ['hemo', 'phago', 'coag', 'asthma'].forEach(k => {
+        document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('seq-feedback').classList.add('hidden');
+      const seq = SEQUENCES[key];
+      document.getElementById('seq-desc').textContent = seq.desc;
+
+      state.seqSelected = [];
+      state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
+      for (let i = state.seqShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.seqShuffled[i], state.seqShuffled[j]] = [state.seqShuffled[j], state.seqShuffled[i]];
+      }
+      renderSequence();
+    }
+
+    function renderSequence() {
+      document.getElementById('seq-container').innerHTML = `<div class="seq-list">` + state.seqShuffled.map((item, i) => {
+        const pos = state.seqSelected.indexOf(i);
+        const sel = pos !== -1;
+        return `
+          <button class="seq-item ${sel ? 'selected' : ''}" onclick="toggleSeq(${i})">
+            <span class="seq-num">${sel ? pos + 1 : '•'}</span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function toggleSeq(i) {
+      const pos = state.seqSelected.indexOf(i);
+      if (pos !== -1) state.seqSelected.splice(pos, 1);
+      else state.seqSelected.push(i);
+      renderSequence();
+    }
+
+    function checkSequence() {
+      const fb = document.getElementById('seq-feedback');
+      if (state.seqSelected.length !== state.seqShuffled.length) {
+        fb.className = 'feedback-box err';
+        fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
+        return;
+      }
+      const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 Spot on! You sequenced every step in the exact biological order.'
+        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      recordResult(null, ok, 25, false);
+    }
+
+    /* =========================================================================
+       MODE 3: RAPID-FIRE CLASSIFIERS (5 DECKS)
+       ========================================================================= */
+    function loadClassifier(key) {
+      state.classKey = key;
+      state.classIdx = 0;
+      state.classScore = 0;
+      state.classAttempted = 0;
+      state.classAnswered = false;
+      ['blood', 'wbc', 'imm', 'ig', 'clin'].forEach(k => {
+        document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const deck = CLASSIFIERS[state.classKey];
+      const acc = state.classAttempted === 0 ? 0 : Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+      document.getElementById('class-feedback').classList.add('hidden');
+      state.classAnswered = false;
+
+      if (state.classIdx >= deck.items.length) {
+        document.getElementById('class-progress').textContent = 'Deck Complete!';
+        document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length} (${acc}%)`;
+        document.getElementById('class-buckets').innerHTML = '';
+        return;
+      }
+
+      const item = deck.items[state.classIdx];
+      document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      document.getElementById('class-prompt').textContent = item.p;
+      document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
+        <button class="bucket-btn" onclick="chooseClassifier(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseClassifier(idx) {
+      const deck = CLASSIFIERS[state.classKey];
+      if (state.classAnswered || state.classIdx >= deck.items.length || idx >= deck.buckets.length) return;
+      state.classAnswered = true;
+      state.classAttempted++;
+      const item = deck.items[state.classIdx];
+      const choice = deck.buckets[idx];
+      const ok = choice === item.a;
+      if (ok) state.classScore++;
+      recordResult(null, ok, 10, false);
+
+      const acc = Math.round((state.classScore / state.classAttempted) * 100);
+      document.getElementById('class-score').textContent = `Score: ${state.classScore}/${state.classAttempted} (${acc}%)`;
+
+      const fb = document.getElementById('class-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
+          <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 4: CLINICAL & APPLICATION MCQS (22 QUESTIONS)
+       ========================================================================= */
+    function filterMCQs() {
+      let list = MCQ_BANK.filter(q => state.mcqTopic === 'All' || q.topic === state.mcqTopic);
+      if (state.reviewMissedOnly) {
+        const m = list.filter(q => state.missed.has(q.id));
+        if (m.length) list = m;
+        else showToast('No missed MCQs in this topic.');
+      }
+      state.mcqDeck = list;
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function shuffleMCQs() {
+      for (let i = state.mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.mcqDeck[i], state.mcqDeck[j]] = [state.mcqDeck[j], state.mcqDeck[i]];
+      }
+      state.mcqIdx = 0;
+      loadMCQ();
+    }
+
+    function loadMCQ() {
+      const q = state.mcqDeck[state.mcqIdx];
+      if (!q) return;
+      state.mcqAnswered = false;
+
+      document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
+      document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
+      document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-question').textContent = q.q;
+      document.getElementById('mcq-rationale').classList.add('hidden');
+
+      const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      state.mcqOpts = opts;
+
+      document.getElementById('mcq-options').innerHTML = opts.map((o, i) => `
+        <button id="mcq-opt-${i}" class="mcq-option" onclick="selectMCQ(${i})">
+          <span class="seq-num">${i + 1}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMCQ(idx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      const q = state.mcqDeck[state.mcqIdx];
+      const ok = state.mcqOpts[idx].isCorrect;
+      recordResult(q.id, ok, 15, true);
+
+      state.mcqOpts.forEach((o, i) => {
+        const btn = document.getElementById('mcq-opt-' + i);
+        btn.disabled = true;
+        if (o.isCorrect) btn.classList.add('correct');
+        else if (i === idx) btn.classList.add('wrong');
+        else btn.classList.add('dim');
+      });
+
+      const rat = document.getElementById('mcq-rationale');
+      rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
+      document.getElementById('mcq-rat-text').textContent = q.rat;
+    }
+
+    function nextMCQ() {
+      state.mcqIdx = (state.mcqIdx + 1) % state.mcqDeck.length;
+      loadMCQ();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      initTheme();
+      updateStatsUI();
+      renderTopicPills();
+      loadTypingCard();
+      renderBloodTypeButtons();
+      updateTransfusionUI();
+      updateHemoUI();
+      resizeLabCanvases();
+      animateLabs();
+      loadSequence('hemo');
+      loadClassifier('blood');
+      loadMCQ();
+
+      document.getElementById('typing-input').addEventListener('input', e => {
+        if (!state.typingAnswered) updateSignal(e.target.value);
+      });
+      window.addEventListener('resize', () => {
+        if (state.mode === 'lab') resizeLabCanvases();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+        if (state.mode === 'typing') {
+          if (e.key === 'Enter') { e.preventDefault(); handleTypingSubmit(); }
+          else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
+          else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
+        } else if (state.mode === 'class') {
+          if (['1', '2', '3', '4', '5'].includes(e.key) && !state.classAnswered) {
+            e.preventDefault();
+            chooseClassifier(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.classAnswered) {
+            e.preventDefault();
+            state.classIdx++;
+            renderClassifier();
+          }
+        } else if (state.mode === 'mcq') {
+          if (['1', '2', '3', '4'].includes(e.key) && !state.mcqAnswered) {
+            e.preventDefault();
+            selectMCQ(parseInt(e.key) - 1);
+          } else if (e.key === 'Enter' && state.mcqAnswered) {
+            e.preventDefault();
+            nextMCQ();
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
