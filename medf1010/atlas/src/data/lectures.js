@@ -42,7 +42,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L03', mode: '2d', title: 'Biocatalysis (Enzymes)', subtitle: 'Induced fit, Lineweaver-Burk kinetics & inhibition',
+    id: 'L03', mode: '3d', labs3d: [{ key: 'L03_enzyme', label: '3D Enzyme & Inhibition' }], lab2d: 'L03', title: 'Biocatalysis (Enzymes)', subtitle: 'Induced fit, Lineweaver-Burk kinetics & inhibition',
     table: {
       title: 'Enzyme Inhibition Kinetics',
       headers: ['Type', 'Binding Site', 'Vmax', 'Apparent Km', 'Clinical Example'],

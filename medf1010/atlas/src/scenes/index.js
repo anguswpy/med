@@ -1,5 +1,6 @@
 import { createWaterHBondsSim } from './Sim_WaterHBonds.js';
 import { createHemoglobinSim } from './Sim_Hemoglobin.js';
+import { createBiocatalysisSim } from './Sim_Biocatalysis.js';
 import { createCarbohydratesSim } from './Sim_Carbohydrates.js';
 import { createMitochondriaSim } from './Sim_Mitochondria.js';
 import { createLipoproteinSim } from './Sim_Lipoprotein.js';
@@ -15,6 +16,7 @@ import { createImmuneHuntSim } from './Sim_ImmuneHunt.js';
 export const LABS_3D = {
   L01_water: createWaterHBondsSim,
   L02_hb: createHemoglobinSim,
+  L03_enzyme: createBiocatalysisSim,
   L04_carbs: createCarbohydratesSim,
   L05_mito: createMitochondriaSim,
   L06_lipo: createLipoproteinSim,
