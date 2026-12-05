@@ -83,6 +83,9 @@ export function createBloodClottingSim() {
   // 2. 75 Instanced Biconcave RBCs flowing inside curved lumen
   const rbcCount = 75;
   const rbcProto = createBiconcaveRBC(0xc81e2e);
+  rbcProto.material.transparent = true;
+  rbcProto.material.opacity = 0.42;
+  rbcProto.material.depthWrite = false;
   const rbcInst = new THREE.InstancedMesh(rbcProto.geometry, rbcProto.material, rbcCount);
   tagInfo(rbcInst, 'Red Blood Cell (7.5 µm)', 'Anucleate biconcave erythrocyte packed with Hemoglobin for O₂/CO₂ transport.', '#c81e2e');
   group.add(rbcInst);
@@ -90,7 +93,7 @@ export function createBloodClottingSim() {
   const rbcData = Array.from({ length: rbcCount }, (_, i) => ({
     x: -5.0 + (i / rbcCount) * 10.0,
     y: (Math.sin(i * 2.3) * 0.85),
-    z: (-0.25 + Math.cos(i * 1.7) * 0.65),
+    z: (Math.cos(i * 1.7) * 0.85),
     speed: 1.4 + (i % 5) * 0.28,
     rx: i * 0.7,
     ry: i * 1.1,
@@ -184,10 +187,7 @@ export function createBloodClottingSim() {
       if (r.x > 5.1) r.x = -5.1;
       r.rx += dt * 1.1;
       r.ry += dt * 0.8;
-      const windowFactor = Math.exp(-Math.pow((r.x - 0.6) / 1.5, 2));
-      const signY = r.y >= 0 ? 1 : -1;
-      const partedY = r.y + signY * windowFactor * (0.75 - Math.min(0.75, Math.abs(r.y))) * 1.15;
-      const y = partedY + Math.sin(r.x * 0.35) * 0.22;
+      const y = r.y + Math.sin(r.x * 0.35) * 0.22;
       let z = r.z;
       if (r.leaking && state.time > 40 && state.time < 750 && r.x > 0 && r.x < 1.2) {
         z = -1.75 - r.x * 0.7;
@@ -250,7 +250,7 @@ export function createBloodClottingSim() {
       { time: 620, title: '4/5 Secondary Haemostasis', body: 'Thrombin cleaves fibrinogen into insoluble fibrin strands weaving a stabilizing mesh.' },
       { time: 920, title: '5/5 Clot Sealed', body: 'The fibrin net traps RBCs and seals the breach while blood flows past.' },
     ],
-    cameraPresets: [{ position: [0, 0.8, 8.0], target: [0.2, 0, -0.2] }],
+    cameraPresets: [{ position: [0.6, 2.2, 6.2], target: [0.6, 0.0, -1.0] }],
     getTelemetry,
     applyState,
     update,
