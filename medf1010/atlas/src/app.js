@@ -25,7 +25,86 @@ let activeLabKey = 'L12_clot';
 let activeSim = null;
 let tourActive = false;
 let tourStepIdx = 0;
+let quizActive = false;
+let quizTargets = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizFeedback = '';
 let isFullscreen = false;
+
+function stopQuiz() {
+  quizActive = false;
+  quizTargets = [];
+  quizIdx = 0;
+  quizScore = 0;
+  quizFeedback = '';
+  sceneManager.setQuizMode(false);
+  sceneManager.setFocusPoint(null);
+  document.getElementById('inline-tour-banner')?.classList.add('hidden');
+  document.getElementById('fs-tour-banner')?.classList.add('hidden');
+  const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+  if (dockEl && activeSim) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive, false);
+}
+
+function renderQuizBanner() {
+  const banner = document.getElementById(isFullscreen ? 'fs-tour-banner' : 'inline-tour-banner');
+  const other = document.getElementById(isFullscreen ? 'inline-tour-banner' : 'fs-tour-banner');
+  if (other) other.classList.add('hidden');
+  if (!banner || !quizActive) return;
+  banner.classList.remove('hidden');
+
+  if (quizIdx >= quizTargets.length) {
+    banner.innerHTML = `
+      <div class="tour-banner-text">
+        <span class="tour-step-badge">Complete</span>
+        <strong>Quiz Score: ${quizScore} / ${quizTargets.length}</strong>
+      </div>
+      <div class="tour-banner-actions">
+        <button class="tour-nav-btn primary" id="quiz-retry-btn">Retry</button>
+        <button class="tour-nav-btn" id="quiz-close-btn" aria-label="Close quiz">×</button>
+      </div>
+    `;
+    banner.querySelector('#quiz-retry-btn').addEventListener('click', startQuiz);
+    banner.querySelector('#quiz-close-btn').addEventListener('click', stopQuiz);
+    return;
+  }
+
+  const target = quizTargets[quizIdx];
+  banner.innerHTML = `
+    <div class="tour-banner-text">
+      <span class="tour-step-badge">Quiz ${quizIdx + 1} / ${quizTargets.length}</span>
+      <strong>Find &amp; click: ${target.title}</strong>
+      ${quizFeedback ? `<span style="margin-left:8px;color:#fbbf24;">${quizFeedback}</span>` : ''}
+    </div>
+    <div class="tour-banner-actions">
+      <span style="font-size:11.5px;color:#94a3b8;margin-right:4px;">Score: ${quizScore}</span>
+      <button class="tour-nav-btn" id="quiz-skip-btn">Skip</button>
+      <button class="tour-nav-btn" id="quiz-close-btn" aria-label="Close quiz">×</button>
+    </div>
+  `;
+  banner.querySelector('#quiz-skip-btn').addEventListener('click', () => {
+    quizFeedback = '';
+    quizIdx += 1;
+    renderQuizBanner();
+  });
+  banner.querySelector('#quiz-close-btn').addEventListener('click', stopQuiz);
+}
+
+function startQuiz() {
+  const items = sceneManager.getTaggedStructures();
+  if (!items.length) return;
+  if (tourActive) stopTour();
+  quizTargets = [...items].sort(() => Math.random() - 0.5).slice(0, 6);
+  quizIdx = 0;
+  quizScore = 0;
+  quizFeedback = '';
+  quizActive = true;
+  sceneManager.setQuizMode(true);
+  sceneManager.setFocusPoint(null);
+  renderQuizBanner();
+  const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+  if (dockEl && activeSim) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, false, true);
+}
 
 function stopTour() {
   tourActive = false;
@@ -125,6 +204,23 @@ const sceneManager = new SceneManager(canvas, () => {
   const top = Math.min(window.innerHeight - 120, cy + 16);
   hoverTooltip.style.left = `${Math.max(8, left)}px`;
   hoverTooltip.style.top = `${Math.max(8, top)}px`;
+}, (info, center) => {
+  if (!quizActive) {
+    if (center) sceneManager.setFocusPoint([center.x, center.y, center.z]);
+    return;
+  }
+  if (quizIdx >= quizTargets.length) return;
+  const target = quizTargets[quizIdx];
+  if (info.title === target.title) {
+    quizScore += 1;
+    quizFeedback = '';
+    if (center) sceneManager.setFocusPoint([center.x, center.y, center.z]);
+    quizIdx += 1;
+    renderQuizBanner();
+  } else {
+    quizFeedback = `That's ${info.title} — try again!`;
+    renderQuizBanner();
+  }
 });
 
 function renderSyllabus() {
@@ -147,12 +243,17 @@ function getHandlers() {
   return {
     onStartTour: () => {
       if (!activeSim?.guidedTour?.length) return;
+      if (quizActive) stopQuiz();
       if (tourActive) {
         stopTour();
       } else {
         tourActive = true;
         goToTourStep(0);
       }
+    },
+    onToggleQuiz: () => {
+      if (quizActive) stopQuiz();
+      else startQuiz();
     },
     onResetView: () => {
       const cam = activeSim?.cameraPresets?.[0];
@@ -164,8 +265,9 @@ function getHandlers() {
       fsModal.classList.remove('hidden');
       fsTitle.textContent = `${activeId} • ${activeSim.contextPill}`;
       sceneManager.mountTo(fsStage);
-      renderFigureDock(fsControls, activeSim, sceneManager, getHandlers(), true, tourActive);
+      renderFigureDock(fsControls, activeSim, sceneManager, getHandlers(), true, tourActive, quizActive);
       if (tourActive) goToTourStep(tourStepIdx);
+      if (quizActive) renderQuizBanner();
     },
     onSwitch3DLab: (labKey) => {
       loadRoute(activeId, labKey);
@@ -180,12 +282,15 @@ function closeFullscreen() {
   const inlineStage = document.getElementById('inline-3d-stage');
   if (inlineStage) sceneManager.mountTo(inlineStage);
   if (tourActive) goToTourStep(tourStepIdx);
+  if (quizActive) renderQuizBanner();
 }
 
 function loadRoute(id, requestedLabKey = null) {
   closeFullscreen();
   tourActive = false;
   tourStepIdx = 0;
+  quizActive = false;
+  sceneManager.setQuizMode(false);
   activeId = id;
   window.location.hash = id;
   renderSyllabus();

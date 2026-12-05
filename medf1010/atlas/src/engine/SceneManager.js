@@ -3,10 +3,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export class SceneManager {
-  constructor(canvas, onTick, onHover = null) {
+  constructor(canvas, onTick, onHover = null, onClick = null) {
     this.canvas = canvas;
     this.onTick = onTick;
     this.onHover = onHover;
+    this.onClick = onClick;
+    this.quizMode = false;
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
 
@@ -95,13 +97,41 @@ export class SceneManager {
           m.material.emissiveIntensity = Math.min(1.0, (this._hoveredOrigEmissive || 0.1) + 0.35);
         }
       }
-      this.onHover(info, e.clientX, e.clientY);
+      this.onHover(this.quizMode ? null : info, e.clientX, e.clientY);
+    };
+    this._downPos = { x: 0, y: 0 };
+    this._onPointerDown = (e) => {
+      this._downPos = { x: e.clientX, y: e.clientY };
+    };
+    this._onPointerUp = (e) => {
+      if (!this.onClick || !this.activeModule) return;
+      const dist = Math.hypot(e.clientX - this._downPos.x, e.clientY - this._downPos.y);
+      if (dist > 5) return;
+      const rect = this.canvas.getBoundingClientRect();
+      this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      this.raycaster.setFromCamera(this.pointer, this.camera);
+      const hits = this.raycaster.intersectObjects(this.activeModule.group.children, true);
+      for (const h of hits) {
+        if (!h.object.visible) continue;
+        let cur = h.object;
+        while (cur) {
+          if (cur.userData?.info) {
+            const center = new THREE.Box3().setFromObject(cur).getCenter(new THREE.Vector3());
+            this.onClick(cur.userData.info, center);
+            return;
+          }
+          cur = cur.parent;
+        }
+      }
     };
     this._onPointerLeave = () => {
       this.canvas.style.cursor = 'grab';
       if (this.onHover) this.onHover(null, 0, 0);
     };
     this.canvas.addEventListener('pointermove', this._onPointerMove);
+    this.canvas.addEventListener('pointerdown', this._onPointerDown);
+    this.canvas.addEventListener('pointerup', this._onPointerUp);
     this.canvas.addEventListener('pointerleave', this._onPointerLeave);
   }
 
@@ -170,6 +200,22 @@ export class SceneManager {
       const cam = mod.cameraPresets?.[0];
       if (cam) this.setCameraImmediate(cam.position, cam.target);
     }
+  }
+
+  setQuizMode(enabled) {
+    this.quizMode = Boolean(enabled);
+    if (this.quizMode && this.onHover) this.onHover(null, 0, 0);
+  }
+
+  getTaggedStructures() {
+    if (!this.activeModule?.group) return [];
+    const seen = new Map();
+    this.activeModule.group.traverse((obj) => {
+      if (obj.visible && obj.userData?.info?.title && !seen.has(obj.userData.info.title)) {
+        seen.set(obj.userData.info.title, { ...obj.userData.info, object: obj });
+      }
+    });
+    return Array.from(seen.values());
   }
 
   setFocusPoint(targetArrOrNull) {

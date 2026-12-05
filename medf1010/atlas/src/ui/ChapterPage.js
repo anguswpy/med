@@ -86,7 +86,7 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers, a
   });
 }
 
-export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false, tourActive = false) {
+export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false, tourActive = false, quizActive = false) {
   const s = sceneManager.state;
   const tele = sim.getTelemetry ? sim.getTelemetry(s) : [];
   const pct = `${((s.time || 0) / 1000) * 100}%`;
@@ -104,6 +104,7 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
       <input id="dock-scrubber" class="dock-scrubber" type="range" min="0" max="1000" value="${Math.round(s.time || 0)}" style="--pct:${pct};" />
       <div class="dock-pills">
         <button id="dock-tour" class="dock-pill ${tourActive ? 'active' : ''}">${tourActive ? 'Stop Tour' : 'Guided Tour'}</button>
+        <button id="dock-quiz" class="dock-pill ${quizActive ? 'active' : ''}">${quizActive ? 'Exit Quiz' : '3D Quiz'}</button>
         <button id="dock-reset" class="dock-pill">Reset View</button>
         ${inFullscreen ? '' : '<button id="dock-fs" class="dock-pill">Expand Fullscreen</button>'}
       </div>
@@ -113,12 +114,12 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
   dockEl.querySelectorAll('[data-sc]').forEach((b) => {
     b.addEventListener('click', () => {
       sceneManager.setState({ scenario: b.dataset.sc });
-      renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive);
+      renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive);
     });
   });
   dockEl.querySelector('#dock-cta').addEventListener('click', () => {
     sim.primaryAction.onTrigger(sceneManager.state);
-    renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive);
+    renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive);
   });
   dockEl.querySelector('#dock-scrubber').addEventListener('input', (e) => {
     const val = parseFloat(e.target.value);
@@ -126,6 +127,7 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
     sceneManager.setState({ time: val, running: false });
   });
   dockEl.querySelector('#dock-tour').addEventListener('click', () => handlers.onStartTour());
+  dockEl.querySelector('#dock-quiz').addEventListener('click', () => handlers.onToggleQuiz());
   dockEl.querySelector('#dock-reset').addEventListener('click', () => handlers.onResetView());
   const fsBtn = dockEl.querySelector('#dock-fs');
   if (fsBtn) fsBtn.addEventListener('click', () => handlers.onOpenFullscreen());
