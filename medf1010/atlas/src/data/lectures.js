@@ -1,6 +1,6 @@
 export const LECTURES = [
   {
-    id: 'L01', mode: '3d', title: 'The Ingredients of Life', subtitle: 'Chemical logic, H-bonding & Grotthuss proton hopping',
+    id: 'L01', mode: '3d', labs3d: [{ key: 'L01_water', label: 'Water & H-Bonds' }], title: 'The Ingredients of Life', subtitle: 'Chemical logic, H-bonding & Grotthuss proton hopping',
     diagramTitle: 'Animated Grotthuss Proton Hopping (H₃O⁺ → H₂O)',
     diagramSvg: `
       <svg viewBox="0 0 680 150" width="100%" style="background:#080d18;border-radius:12px;">
@@ -29,7 +29,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L02', mode: '3d', title: 'Amino Acids & Proteins', subtitle: 'Chirality, 4 structural levels, folding & Sickle-Cell HbS',
+    id: 'L02', mode: '3d', labs3d: [{ key: 'L02_hb', label: 'Hemoglobin & HbS' }], title: 'Amino Acids & Proteins', subtitle: 'Chirality, 4 structural levels, folding & Sickle-Cell HbS',
     table: {
       title: 'Four Levels of Protein Structure',
       headers: ['Level', 'Stabilizing Bonds', 'Example'],
@@ -53,7 +53,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L04', mode: 'diagram', title: 'Carbohydrates', subtitle: 'α/β-Anomers, reducing sugars & polysaccharides',
+    id: 'L04', mode: '3d', labs3d: [{ key: 'L04_carbs', label: 'D-Glucose & Polysaccharides' }], title: 'Carbohydrates', subtitle: 'α/β-Anomers, reducing sugars & polysaccharides',
     diagramTitle: 'Glycogen (Branched α-1,4 / α-1,6) vs Cellulose (Linear β-1,4)',
     diagramSvg: `
       <svg viewBox="0 0 680 155" width="100%" style="background:#080d18;border-radius:12px;">
@@ -76,7 +76,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L05', mode: '3d', title: 'Bioenergetics & Metabolism', subtitle: 'ETC Complexes I–IV, chemiosmosis & ATP Synthase',
+    id: 'L05', mode: '3d', labs3d: [{ key: 'L05_mito', label: 'Mitochondria & ETC' }], title: 'Bioenergetics & Metabolism', subtitle: 'ETC Complexes I–IV, chemiosmosis & ATP Synthase',
     table: {
       title: 'Oxidative Phosphorylation Inhibitors & Uncouplers',
       headers: ['Agent', 'Target', 'O₂ Consumption', 'ATP Synthesis'],
@@ -87,7 +87,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L06', mode: '3d', title: 'Lipids & Derivatives', subtitle: 'Lipoproteins, β-oxidation & Familial Hypercholesterolemia',
+    id: 'L06', mode: '3d', labs3d: [{ key: 'L06_lipo', label: 'Lipoprotein Cutaway' }], title: 'Lipids & Derivatives', subtitle: 'Lipoproteins, β-oxidation & Familial Hypercholesterolemia',
     diagramTitle: 'Ultracentrifugation Density Gradient & Composition (%TG / %Chol / %Protein)',
     diagramSvg: `
       <svg viewBox="0 0 680 155" width="100%" style="background:#080d18;border-radius:12px;">
@@ -114,7 +114,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L07', mode: '3d', title: 'Cell Membrane & Organelles', subtitle: 'Fluid mosaic bilayer, selective permeability & organelles',
+    id: 'L07', mode: '3d', labs3d: [{ key: 'L07_cell', label: '3D Cell Explorer' }, { key: 'L07_membrane', label: 'Fluid Mosaic Bilayer' }], title: 'Cell Membrane & Organelles', subtitle: 'Fluid mosaic bilayer, selective permeability & organelles',
     table: {
       title: 'Membranous vs Non-Membranous Organelles',
       headers: ['Category', 'Examples', 'Primary Function'],
@@ -125,7 +125,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L08', mode: '3d', title: 'Cellular Transport & Cytoskeleton', subtitle: 'Kinesin motor on 13-protofilament Microtubule & M6P sorting',
+    id: 'L08', mode: '3d', labs3d: [{ key: 'L08_kinesin', label: 'Kinesin on Microtubule' }], title: 'Cellular Transport & Cytoskeleton', subtitle: 'Kinesin motor on 13-protofilament Microtubule & M6P sorting',
     table: {
       title: 'Cytoskeletal Filaments',
       headers: ['Filament', 'Diameter', 'Subunit', 'Motor / Role'],
@@ -137,7 +137,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L09', mode: '2d', title: 'DNA, Cell Cycle & Apoptosis', subtitle: 'Cyclin-CDK checkpoints, p53 & programmed cell death',
+    id: 'L09', mode: '3d', labs3d: [{ key: 'L09_dna', label: 'DNA Double Helix & Replication' }], lab2d: 'L09', title: 'DNA, Cell Cycle & Apoptosis', subtitle: 'DNA replication fork, Cyclin-CDK checkpoints & p53',
     table: {
       title: 'Cyclin vs CDK & Cell Cycle Checkpoints',
       headers: ['Component', 'Cellular Level', 'Role'],
@@ -149,7 +149,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L10', mode: 'diagram', title: 'Minerals & Vitamins', subtitle: 'Rhodopsin visual cycle, ADEK vs B/C & trace metals',
+    id: 'L10', mode: '3d', labs3d: [{ key: 'L10_visual', label: 'Rhodopsin Visual Cycle' }], title: 'Minerals & Vitamins', subtitle: 'Rhodopsin visual cycle, ADEK vs B/C & trace metals',
     diagramTitle: 'Vitamin A Visual Cycle: Photon-Triggered 11-cis → all-trans Retinal',
     diagramSvg: `
       <svg viewBox="0 0 680 140" width="100%" style="background:#080d18;border-radius:12px;">
@@ -175,7 +175,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L11', mode: '3d', title: 'Cell Signaling (Cell V)', subtitle: 'β-Adrenergic GPCR (cAMP) vs Insulin RTK cascade',
+    id: 'L11', mode: '3d', labs3d: [{ key: 'L11_signaling', label: 'GPCR vs RTK' }], title: 'Cell Signaling (Cell V)', subtitle: 'β-Adrenergic GPCR (cAMP) vs Insulin RTK cascade',
     table: {
       title: 'β-Adrenergic Receptor (GPCR) vs Insulin Receptor (RTK)',
       headers: ['Feature', 'β-Adrenergic (GPCR)', 'Insulin Receptor (RTK)'],
@@ -189,7 +189,7 @@ export const LECTURES = [
     },
   },
   {
-    id: 'L12', mode: '3d', title: 'The Biology of Blood Cells', subtitle: 'Haemostasis clotting cascade, RBCs, platelets & fibrin',
+    id: 'L12', mode: '3d', labs3d: [{ key: 'L12_clot', label: 'Blood Clotting & Haemostasis' }, { key: 'L12_immune', label: 'White Blood Cell Hunt' }], title: 'The Biology of Blood Cells', subtitle: 'Haemostasis clotting cascade, RBCs, platelets & immune hunt',
     table: {
       title: 'Haemostasis & Blood Cell Reference',
       headers: ['Component', 'Size / Type', 'Role in Haemostasis / Immunity'],

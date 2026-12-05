@@ -1,5 +1,5 @@
 import { LECTURES } from './data/lectures.js';
-import { FLAGSHIP_3D_LABS } from './scenes/index.js';
+import { LABS_3D } from './scenes/index.js';
 import { SceneManager } from './engine/SceneManager.js';
 import { renderCourseOverview, renderChapterPage, renderFigureDock } from './ui/ChapterPage.js';
 import { renderEnzymeKineticsLab } from './labs2d/EnzymeKineticsLab.js';
@@ -20,6 +20,7 @@ const fsTitle = document.getElementById('fs-title');
 const canvas = document.getElementById('three-canvas');
 
 let activeId = 'L12';
+let activeLabKey = 'L12_clot';
 let activeSim = null;
 let tourIndex = -1;
 let isFullscreen = false;
@@ -88,6 +89,9 @@ function getHandlers() {
       sceneManager.mountTo(fsStage);
       renderFigureDock(fsControls, activeSim, sceneManager, getHandlers(), true);
     },
+    onSwitch3DLab: (labKey) => {
+      loadRoute(activeId, labKey);
+    },
   };
 }
 
@@ -99,7 +103,7 @@ function closeFullscreen() {
   if (inlineStage) sceneManager.mountTo(inlineStage);
 }
 
-function loadRoute(id) {
+function loadRoute(id, requestedLabKey = null) {
   closeFullscreen();
   tourIndex = -1;
   activeId = id;
@@ -119,20 +123,22 @@ function loadRoute(id) {
   crumbCode.textContent = lec.id;
   crumbTitle.textContent = lec.title;
 
-  if (lec.mode === '3d') {
-    activeSim = FLAGSHIP_3D_LABS[lec.id].create();
+  if (lec.mode === '3d' && lec.labs3d?.length) {
+    activeLabKey = requestedLabKey || lec.labs3d[0].key;
+    activeSim = LABS_3D[activeLabKey].create();
     sceneManager.loadModule(activeSim);
-    renderChapterPage(chapterPage, lec, activeSim, sceneManager, getHandlers());
+    renderChapterPage(chapterPage, lec, activeSim, sceneManager, getHandlers(), activeLabKey);
   } else {
     activeSim = null;
     sceneManager.loadModule(null);
-    renderChapterPage(chapterPage, lec, null, sceneManager, getHandlers());
-    if (lec.mode === '2d') {
-      const host = document.getElementById('inline-2d-host');
-      if (lec.id === 'L03') renderEnzymeKineticsLab(host, lec);
-      else if (lec.id === 'L06') renderLipoproteinLab(host, lec);
-      else if (lec.id === 'L09') renderCellCycleLab(host, lec);
-    }
+    renderChapterPage(chapterPage, lec, null, sceneManager, getHandlers(), null);
+  }
+
+  if (lec.mode === '2d' || lec.lab2d) {
+    const host = document.getElementById('inline-2d-host');
+    if (lec.id === 'L03') renderEnzymeKineticsLab(host, lec);
+    else if (lec.id === 'L06') renderLipoproteinLab(host, lec);
+    else if (lec.id === 'L09') renderCellCycleLab(host, lec);
   }
 }
 

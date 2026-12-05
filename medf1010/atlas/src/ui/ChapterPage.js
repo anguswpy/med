@@ -27,16 +27,23 @@ export function renderCourseOverview(container, lectures, onSelect) {
   });
 }
 
-export function renderChapterPage(container, lec, sim, sceneManager, handlers) {
+export function renderChapterPage(container, lec, sim, sceneManager, handlers, activeLabKey) {
   const is3D = lec.mode === '3d' && sim;
-  const is2D = lec.mode === '2d';
+  const is2D = lec.mode === '2d' || !!lec.lab2d;
   const hasDiagram = !!lec.diagramSvg;
+  const labs3d = lec.labs3d || [];
 
   container.innerHTML = `
     <header class="ch-header">
       <h1>${lec.id} • ${lec.title}</h1>
       <p>${lec.subtitle}</p>
     </header>
+
+    ${labs3d.length > 1 ? `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${labs3d.map((lb) => `<button class="atlas-pill ${lb.key === activeLabKey ? 'active' : ''}" data-switch-3d="${lb.key}">${lb.label}</button>`).join('')}
+      </div>
+    ` : ''}
 
     ${is3D ? `
       <section class="figure-3d-card">
@@ -79,6 +86,9 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers) {
     sceneManager.mountTo(stage);
     renderFigureDock(container.querySelector('#inline-3d-dock'), sim, sceneManager, handlers, false);
   }
+  container.querySelectorAll('[data-switch-3d]').forEach((btn) => {
+    btn.addEventListener('click', () => handlers.onSwitch3DLab(btn.dataset.switch3d));
+  });
 }
 
 export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false) {

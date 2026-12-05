@@ -1,19 +1,29 @@
 import { createWaterHBondsSim } from './Sim_WaterHBonds.js';
-import { createLipoproteinSim } from './Sim_Lipoprotein.js';
-import { createBloodClottingSim } from './Sim_BloodClotting.js';
 import { createHemoglobinSim } from './Sim_Hemoglobin.js';
+import { createCarbohydratesSim } from './Sim_Carbohydrates.js';
 import { createMitochondriaSim } from './Sim_Mitochondria.js';
+import { createLipoproteinSim } from './Sim_Lipoprotein.js';
+import { createCellExplorerSim } from './Sim_CellExplorer.js';
 import { createMembraneSim } from './Sim_Membrane.js';
 import { createKinesinSim } from './Sim_Kinesin.js';
+import { createDNAHelixSim } from './Sim_DNAHelix.js';
+import { createVisualCycleSim } from './Sim_VisualCycle.js';
 import { createSignalingSim } from './Sim_Signaling.js';
+import { createBloodClottingSim } from './Sim_BloodClotting.js';
+import { createImmuneHuntSim } from './Sim_ImmuneHunt.js';
 
-export const FLAGSHIP_3D_LABS = {
-  L01: { id: 'L01', short: 'Water & H-Bonds', create: createWaterHBondsSim },
-  L12: { id: 'L12', short: 'Blood Clot', create: createBloodClottingSim },
-  L02: { id: 'L02', short: 'Hemoglobin', create: createHemoglobinSim },
-  L05: { id: 'L05', short: 'Mitochondria', create: createMitochondriaSim },
-  L06: { id: 'L06', short: 'Lipoproteins', create: createLipoproteinSim },
-  L07: { id: 'L07', short: 'Membrane', create: createMembraneSim },
-  L08: { id: 'L08', short: 'Kinesin', create: createKinesinSim },
-  L11: { id: 'L11', short: 'Signaling', create: createSignalingSim },
+export const LABS_3D = {
+  L01_water: createWaterHBondsSim,
+  L02_hb: createHemoglobinSim,
+  L04_carbs: createCarbohydratesSim,
+  L05_mito: createMitochondriaSim,
+  L06_lipo: createLipoproteinSim,
+  L07_cell: createCellExplorerSim,
+  L07_membrane: createMembraneSim,
+  L08_kinesin: createKinesinSim,
+  L09_dna: createDNAHelixSim,
+  L10_visual: createVisualCycleSim,
+  L11_signaling: createSignalingSim,
+  L12_clot: createBloodClottingSim,
+  L12_immune: createImmuneHuntSim,
 };
