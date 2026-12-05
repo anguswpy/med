@@ -73,6 +73,20 @@ export class SceneManager {
         if (info) break;
       }
       this.canvas.style.cursor = info ? 'pointer' : 'grab';
+      if (this._hoveredMesh && this._hoveredMesh !== hits[0]?.object) {
+        if (this._hoveredMesh.material && this._hoveredOrigEmissive !== undefined) {
+          this._hoveredMesh.material.emissiveIntensity = this._hoveredOrigEmissive;
+        }
+        this._hoveredMesh = null;
+      }
+      if (info && hits[0]?.object?.material && 'emissiveIntensity' in hits[0].object.material) {
+        const m = hits[0].object;
+        if (this._hoveredMesh !== m) {
+          this._hoveredMesh = m;
+          this._hoveredOrigEmissive = m.material.emissiveIntensity;
+          m.material.emissiveIntensity = Math.min(1.0, (this._hoveredOrigEmissive || 0.1) + 0.35);
+        }
+      }
       this.onHover(info, e.clientX, e.clientY);
     };
     this._onPointerLeave = () => {

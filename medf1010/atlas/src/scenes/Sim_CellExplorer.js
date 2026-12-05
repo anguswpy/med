@@ -184,12 +184,32 @@ export function createCellExplorerSim() {
 
   const defaultState = { scenario: 'cutaway', time: 0, running: true };
 
+  function setGroupGhost(g, isGhost) {
+    g.traverse((child) => {
+      if (child.isMesh && child.material) {
+        child.material.transparent = true;
+        if (child.material.userData.baseOpacity === undefined) {
+          child.material.userData.baseOpacity = child.material.opacity ?? 1.0;
+        }
+        child.material.opacity = isGhost ? 0.12 : child.material.userData.baseOpacity;
+      }
+    });
+  }
+
   function applyState(state) {
     const exp = state.scenario === 'exploded' ? 1.48 : 1.0;
     mitos.forEach((m) => m.position.copy(m.userData.base).multiplyScalar(exp));
     golgiGroup.position.copy(golgiGroup.userData.base).multiplyScalar(exp);
     lysoGroup.position.copy(lysoGroup.userData.base).multiplyScalar(exp);
     erGroup.position.set(state.scenario === 'exploded' ? -0.45 : 0, 0, 0);
+
+    const iso = state.scenario.startsWith('iso_') ? state.scenario : null;
+    setGroupGhost(plasma, !!iso);
+    setGroupGhost(nucleusGroup, iso && iso !== 'iso_nuc');
+    setGroupGhost(erGroup, iso && iso !== 'iso_nuc');
+    setGroupGhost(golgiGroup, iso && iso !== 'iso_golgi');
+    setGroupGhost(lysoGroup, iso && iso !== 'iso_golgi');
+    mitos.forEach((m) => setGroupGhost(m, iso && iso !== 'iso_mito'));
   }
 
   function update(dt, elapsed, state) {
@@ -210,6 +230,9 @@ export function createCellExplorerSim() {
     scenarios: [
       { id: 'cutaway', label: 'Cutaway Overview' },
       { id: 'exploded', label: 'Exploded Organelles' },
+      { id: 'iso_nuc', label: 'Isolate: Nucleus & rER' },
+      { id: 'iso_mito', label: 'Isolate: Mitochondria' },
+      { id: 'iso_golgi', label: 'Isolate: Golgi' },
     ],
     primaryAction: { labelIdle: 'Animate Cell', labelRunning: 'Pause', onTrigger: (s) => { s.running = !s.running; } },
     legend: [
