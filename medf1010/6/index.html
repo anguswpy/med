@@ -96,6 +96,12 @@
           <span>Review Missed (<span id="missed-count">0</span>)</span>
         </button>
 
+        <!-- Reset Saved Progress Button -->
+        <button id="btn-reset-progress" onclick="openResetModal()" title="Reset Saved Progress"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-rose-100 hover:text-rose-700 dark:hover:bg-rose-950/60 dark:hover:text-rose-300 hover:border-rose-300 dark:hover:border-rose-800 transition text-xs font-semibold">
+          🗑️
+        </button>
+
         <!-- Theme Toggle -->
         <button id="btn-theme" onclick="toggleTheme()" title="Toggle Dark/Light Mode"
           class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
@@ -217,6 +223,7 @@
           <span><kbd class="kbd-badge border-slate-300 dark:border-slate-700">Enter</kbd> Submit / Next</span>
           <span><kbd class="kbd-badge border-slate-300 dark:border-slate-700">Tab</kbd> or <kbd class="kbd-badge border-slate-300 dark:border-slate-700">?</kbd> Progressive Hint</span>
           <span><kbd class="kbd-badge border-slate-300 dark:border-slate-700">Esc</kbd> Reveal Answer</span>
+          <span class="ml-auto text-emerald-600 dark:text-emerald-400 font-medium">💾 Progress Auto-Saved</span>
         </div>
       </div>
     </section>
@@ -427,23 +434,23 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
             <label class="block text-xs font-semibold text-slate-500 mb-1">4 Fused Rings (A–D)</label>
-            <input id="chol-rings" type="number" placeholder="? C" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono font-bold text-sm" />
+            <input id="chol-rings" type="number" placeholder="? C" oninput="saveCholesterolInputs()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono font-bold text-sm" />
           </div>
           <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
             <label class="block text-xs font-semibold text-slate-500 mb-1">Methyls (AB & CD)</label>
-            <input id="chol-methyls" type="number" placeholder="? C" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono font-bold text-sm" />
+            <input id="chol-methyls" type="number" placeholder="? C" oninput="saveCholesterolInputs()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono font-bold text-sm" />
           </div>
           <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
             <label class="block text-xs font-semibold text-slate-500 mb-1">Hydrocarbon Side Chain</label>
-            <input id="chol-chain" type="number" placeholder="? C" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono font-bold text-sm" />
+            <input id="chol-chain" type="number" placeholder="? C" oninput="saveCholesterolInputs()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono font-bold text-sm" />
           </div>
           <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
             <label class="block text-xs font-semibold text-indigo-700 dark:text-indigo-300 mb-1">Total Carbons</label>
-            <input id="chol-total" type="number" placeholder="? C" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 font-mono font-bold text-sm" />
+            <input id="chol-total" type="number" placeholder="? C" oninput="saveCholesterolInputs()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 font-mono font-bold text-sm" />
           </div>
           <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
             <label class="block text-xs font-semibold text-amber-800 dark:text-amber-300 mb-1">Esterification Group</label>
-            <input id="chol-oh" type="text" placeholder="e.g. -OH" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 font-mono font-bold text-sm" />
+            <input id="chol-oh" type="text" placeholder="e.g. -OH" oninput="saveCholesterolInputs()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 font-mono font-bold text-sm" />
           </div>
         </div>
         <div id="chol-feedback" class="hidden p-3.5 rounded-xl text-sm font-medium border"></div>
@@ -494,7 +501,35 @@
 
   </main>
 
+  <!-- ==================== RESET CONFIRMATION MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg">
+          ⚠️
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Reset All Saved Progress?</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">This clears your XP, streak, mastery, missed items, and saved inputs.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Cancel
+        </button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    /* =========================================================================
+       LOCAL STORAGE CONFIGURATION
+       ========================================================================= */
+    const STORAGE_KEY = 'lipid_metabolism_mastery_v1';
+
     /* =========================================================================
        DATA: TOPICS, TYPING DRILL CARDS (38), PATHWAY LABS, & CLINICAL MCQS (16)
        ========================================================================= */
@@ -1002,67 +1037,221 @@
     ];
 
     /* =========================================================================
-       APP STATE
+       APP STATE (WITH PERSISTENT FIELDS)
        ========================================================================= */
-    const state = {
-      mode: 'typing',
-      theme: 'light',
-      xp: 0,
-      streak: 0,
-      totalAnswered: 0,
-      totalCorrect: 0,
-      missedIds: new Set(),
-      reviewMissedOnly: false,
+    function createDefaultState() {
+      return {
+        mode: 'typing',
+        theme: 'light',
+        xp: 0,
+        streak: 0,
+        totalAnswered: 0,
+        totalCorrect: 0,
+        missedIds: new Set(),
+        reviewMissedOnly: false,
 
-      // Typing state
-      typingTopic: 'All Topics',
-      typingDeck: [...TYPING_CARDS],
-      typingIndex: 0,
-      typingHintLevel: 0,
-      typingAnswered: false,
+        // Typing state
+        typingTopic: 'All Topics',
+        typingDeck: [...TYPING_CARDS],
+        typingIndex: 0,
+        typingHintLevel: 0,
+        typingAnswered: false,
 
-      // Lab state
-      labSub: 'fas',
-      fasStepIdx: 0,
-      fasAwaitingCofactor: false,
-      fasCompleted: [],
-      sorterDeckKey: 'fh',
-      sorterIdx: 0,
-      sorterScore: 0,
+        // Lab state
+        labSub: 'fas',
+        fasStepIdx: 0,
+        fasAwaitingCofactor: false,
+        fasCompleted: [],
+        betaSelections: {},
+        sorterDeckKey: 'fh',
+        sorterIdx: 0,
+        sorterScore: 0,
 
-      // MCQ state
-      mcqTopic: 'All Topics',
-      mcqDeck: [...MCQ_BANK],
-      mcqIndex: 0,
-      mcqAnswered: false,
-      mcqShuffledOptions: []
-    };
+        // Math simulator inputs
+        mathInputs: {},
+        cholInputs: {},
+
+        // MCQ state
+        mcqTopic: 'All Topics',
+        mcqDeck: [...MCQ_BANK],
+        mcqIndex: 0,
+        mcqAnswered: false,
+        mcqShuffledOptions: []
+      };
+    }
+
+    let state = createDefaultState();
+
+    /* =========================================================================
+       LOCAL STORAGE SAVE / LOAD / RESET HELPERS
+       ========================================================================= */
+    function saveState() {
+      try {
+        const payload = {
+          mode: state.mode,
+          theme: state.theme,
+          xp: state.xp,
+          streak: state.streak,
+          totalAnswered: state.totalAnswered,
+          totalCorrect: state.totalCorrect,
+          missedIds: Array.from(state.missedIds),
+          reviewMissedOnly: state.reviewMissedOnly,
+
+          typingTopic: state.typingTopic,
+          typingIndex: state.typingIndex,
+          typingDeckIds: state.typingDeck.map(c => c.id),
+
+          labSub: state.labSub,
+          fasStepIdx: state.fasStepIdx,
+          fasCompletedSteps: state.fasCompleted.map(s => s.step),
+          betaSelections: state.betaSelections,
+          sorterDeckKey: state.sorterDeckKey,
+          sorterIdx: state.sorterIdx,
+          sorterScore: state.sorterScore,
+
+          mathInputs: state.mathInputs,
+          cholInputs: state.cholInputs,
+
+          mcqTopic: state.mcqTopic,
+          mcqIndex: state.mcqIndex,
+          mcqDeckIds: state.mcqDeck.map(q => q.id)
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Gracefully ignore storage errors (e.g. quota exceeded or private mode)
+        console.warn('Could not save to localStorage:', err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || typeof saved !== 'object') return;
+
+        if (['typing', 'lab', 'math', 'mcq'].includes(saved.mode)) state.mode = saved.mode;
+        if (['light', 'dark'].includes(saved.theme)) state.theme = saved.theme;
+        if (typeof saved.xp === 'number') state.xp = saved.xp;
+        if (typeof saved.streak === 'number') state.streak = saved.streak;
+        if (typeof saved.totalAnswered === 'number') state.totalAnswered = saved.totalAnswered;
+        if (typeof saved.totalCorrect === 'number') state.totalCorrect = saved.totalCorrect;
+        if (Array.isArray(saved.missedIds)) state.missedIds = new Set(saved.missedIds);
+        if (typeof saved.reviewMissedOnly === 'boolean') state.reviewMissedOnly = saved.reviewMissedOnly;
+
+        // Restore Typing Drill deck & index
+        if (TOPICS.includes(saved.typingTopic)) state.typingTopic = saved.typingTopic;
+        if (Array.isArray(saved.typingDeckIds) && saved.typingDeckIds.length > 0) {
+          const cardMap = new Map(TYPING_CARDS.map(c => [c.id, c]));
+          const restored = saved.typingDeckIds.map(id => cardMap.get(id)).filter(Boolean);
+          if (restored.length > 0) state.typingDeck = restored;
+        }
+        if (typeof saved.typingIndex === 'number' && saved.typingIndex >= 0 && saved.typingIndex < state.typingDeck.length) {
+          state.typingIndex = saved.typingIndex;
+        }
+
+        // Restore Pathway Lab state
+        if (['fas', 'beta', 'sort'].includes(saved.labSub)) state.labSub = saved.labSub;
+        if (typeof saved.fasStepIdx === 'number' && saved.fasStepIdx >= 0 && saved.fasStepIdx <= FAS_STEPS.length) {
+          state.fasStepIdx = saved.fasStepIdx;
+        }
+        if (Array.isArray(saved.fasCompletedSteps)) {
+          const stepMap = new Map(FAS_STEPS.map(s => [s.step, s]));
+          state.fasCompleted = saved.fasCompletedSteps.map(num => stepMap.get(num)).filter(Boolean);
+        }
+        if (saved.betaSelections && typeof saved.betaSelections === 'object') {
+          state.betaSelections = saved.betaSelections;
+        }
+        if (SORTER_DECKS[saved.sorterDeckKey]) state.sorterDeckKey = saved.sorterDeckKey;
+        if (typeof saved.sorterIdx === 'number' && saved.sorterIdx >= 0) state.sorterIdx = saved.sorterIdx;
+        if (typeof saved.sorterScore === 'number' && saved.sorterScore >= 0) state.sorterScore = saved.sorterScore;
+
+        // Restore Math inputs
+        if (saved.mathInputs && typeof saved.mathInputs === 'object') state.mathInputs = saved.mathInputs;
+        if (saved.cholInputs && typeof saved.cholInputs === 'object') state.cholInputs = saved.cholInputs;
+
+        // Restore MCQ deck & index
+        if (TOPICS.includes(saved.mcqTopic)) state.mcqTopic = saved.mcqTopic;
+        if (Array.isArray(saved.mcqDeckIds) && saved.mcqDeckIds.length > 0) {
+          const qMap = new Map(MCQ_BANK.map(q => [q.id, q]));
+          const restoredQ = saved.mcqDeckIds.map(id => qMap.get(id)).filter(Boolean);
+          if (restoredQ.length > 0) state.mcqDeck = restoredQ;
+        }
+        if (typeof saved.mcqIndex === 'number' && saved.mcqIndex >= 0 && saved.mcqIndex < state.mcqDeck.length) {
+          state.mcqIndex = saved.mcqIndex;
+        }
+      } catch (err) {
+        console.warn('Could not load from localStorage:', err);
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        console.warn('Could not clear localStorage:', err);
+      }
+      const currentTheme = state.theme;
+      state = createDefaultState();
+      state.theme = currentTheme; // Keep user's preferred visual theme
+      applyTheme();
+      initTopicPills();
+      initMathTable();
+      restoreCholesterolInputs();
+      initBetaLab();
+      switchMode('typing');
+      loadTypingCard();
+      renderFASLab();
+      loadSorterDeck('fh', false);
+      loadMCQ();
+      updateHeaderStats();
+      saveState();
+      closeResetModal();
+      showToast('All progress has been reset.');
+    }
 
     /* =========================================================================
        INITIALIZATION & GLOBAL HELPERS
        ========================================================================= */
     window.onload = function () {
+      loadState();
+      applyTheme();
       initTopicPills();
       initMathTable();
+      restoreCholesterolInputs();
       initBetaLab();
-      switchMode('typing');
+      switchMode(state.mode, false);
       loadTypingCard();
       renderFASLab();
-      loadSorterDeck('fh');
+      renderSorterUI();
       loadMCQ();
       setupKeyboardShortcuts();
       updateHeaderStats();
     };
 
-    function toggleTheme() {
+    function applyTheme() {
       const html = document.documentElement;
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        document.getElementById('theme-icon').textContent = '🌙';
-      } else {
+      if (state.theme === 'dark') {
         html.classList.add('dark');
         document.getElementById('theme-icon').textContent = '☀️';
+      } else {
+        html.classList.remove('dark');
+        document.getElementById('theme-icon').textContent = '🌙';
       }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
     }
 
     function updateHeaderStats() {
@@ -1094,6 +1283,7 @@
         if (id) state.missedIds.add(id);
       }
       updateHeaderStats();
+      saveState();
     }
 
     function toggleReviewMissed() {
@@ -1105,6 +1295,7 @@
       updateHeaderStats();
       filterTypingDeck();
       filterMCQDeck();
+      saveState();
     }
 
     function showToast(msg) {
@@ -1120,7 +1311,7 @@
       setTimeout(() => { toast.style.opacity = '0'; }, 2400);
     }
 
-    function switchMode(mode) {
+    function switchMode(mode, shouldSave = true) {
       state.mode = mode;
       ['typing', 'lab', 'math', 'mcq'].forEach(m => {
         document.getElementById('mode-' + m).classList.toggle('hidden', m !== mode);
@@ -1136,6 +1327,7 @@
       if (mode === 'typing') {
         setTimeout(() => document.getElementById('typing-input').focus(), 50);
       }
+      if (shouldSave) saveState();
     }
 
     function initTopicPills() {
@@ -1178,6 +1370,7 @@
       state.typingDeck = cards;
       state.typingIndex = 0;
       loadTypingCard();
+      saveState();
     }
 
     function shuffleTypingDeck() {
@@ -1187,6 +1380,7 @@
       }
       state.typingIndex = 0;
       loadTypingCard();
+      saveState();
     }
 
     function normalizeStr(s) {
@@ -1214,7 +1408,7 @@
       input.value = '';
       input.disabled = false;
       input.className = 'flex-1 px-4 py-3.5 rounded-xl text-base font-medium bg-slate-50 dark:bg-slate-950 border-2 border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:outline-none transition';
-      input.focus();
+      if (state.mode === 'typing') input.focus();
 
       document.getElementById('btn-typing-submit').textContent = 'Check Answer';
       document.getElementById('typing-hint-box').classList.add('hidden');
@@ -1270,14 +1464,12 @@
 
       const ans = card.answer;
       if (state.typingHintLevel === 1) {
-        // First letter + underscores
         const pattern = ans.split('').map((ch, idx) => {
           if (ch === ' ' || ch === '-') return ch === ' ' ? '  ' : '-';
           return idx === 0 ? ch : '_';
         }).join(' ');
         box.textContent = `Hint 1/3: ${pattern}`;
       } else if (state.typingHintLevel === 2) {
-        // Reveal half of letters
         const pattern = ans.split('').map((ch, idx) => {
           if (ch === ' ' || ch === '-') return ch === ' ' ? '  ' : '-';
           return idx % 2 === 0 ? ch : '_';
@@ -1349,12 +1541,13 @@
     function nextTypingCard() {
       state.typingIndex = (state.typingIndex + 1) % state.typingDeck.length;
       loadTypingCard();
+      saveState();
     }
 
     /* =========================================================================
        MODE 2: PATHWAY & CLASSIFICATION LAB
        ========================================================================= */
-    function switchLabSub(sub) {
+    function switchLabSub(sub, shouldSave = true) {
       state.labSub = sub;
       ['fas', 'beta', 'sort'].forEach(s => {
         document.getElementById('lab-' + s).classList.toggle('hidden', s !== sub);
@@ -1367,13 +1560,23 @@
           btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-700');
         }
       });
+      if (shouldSave) saveState();
     }
 
     // 2A. FAS Complex Wheel
     function renderFASLab() {
-      switchLabSub(state.labSub);
+      switchLabSub(state.labSub, false);
       const step = FAS_STEPS[state.fasStepIdx];
       document.getElementById('fas-score-badge').textContent = `${state.fasCompleted.length} / ${FAS_STEPS.length} Completed`;
+
+      // Render log
+      const logEl = document.getElementById('fas-steps-log');
+      logEl.innerHTML = state.fasCompleted.map(c => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-xs">
+          <span class="font-semibold text-emerald-900 dark:text-emerald-200">✓ ${c.title}</span>
+          <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400">${c.domain}${c.cofactor ? ' • ' + c.cofactor : ''}</span>
+        </div>
+      `).join('');
 
       if (!step) {
         document.getElementById('fas-step-badge').textContent = '🎉 Cycle Complete!';
@@ -1387,15 +1590,6 @@
       document.getElementById('fas-step-title').textContent = step.title;
       document.getElementById('fas-step-desc').textContent = step.desc;
       document.getElementById('fas-cofactor-box').classList.toggle('hidden', !state.fasAwaitingCofactor);
-
-      // Render log
-      const logEl = document.getElementById('fas-steps-log');
-      logEl.innerHTML = state.fasCompleted.map(c => `
-        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-xs">
-          <span class="font-semibold text-emerald-900 dark:text-emerald-200">✓ ${c.title}</span>
-          <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400">${c.domain}${c.cofactor ? ' • ' + c.cofactor : ''}</span>
-        </div>
-      `).join('');
     }
 
     function selectFASDomain(domain) {
@@ -1420,9 +1614,9 @@
           });
         } else {
           fb.textContent = `✓ Correct! ${domain} catalyzes ${step.title}.`;
-          recordAttempt(null, true, 10);
           state.fasCompleted.push(step);
           state.fasStepIdx++;
+          recordAttempt(null, true, 10);
         }
       } else {
         fb.classList.add('bg-rose-50', 'text-rose-800');
@@ -1430,6 +1624,7 @@
         recordAttempt(null, false);
       }
       renderFASLab();
+      saveState();
     }
 
     function selectFASCofactor(opt) {
@@ -1439,16 +1634,17 @@
       if (opt === step.cofactor) {
         fb.classList.add('bg-emerald-50', 'text-emerald-800');
         fb.textContent = `✓ Spot on! ${step.domain} + ${opt}.`;
-        recordAttempt(null, true, 15);
         state.fasCompleted.push(step);
         state.fasStepIdx++;
         state.fasAwaitingCofactor = false;
+        recordAttempt(null, true, 15);
       } else {
         fb.classList.add('bg-rose-50', 'text-rose-800');
         fb.textContent = `✗ Not ${opt}. Try again!`;
         recordAttempt(null, false);
       }
       renderFASLab();
+      saveState();
     }
 
     function resetFASLab() {
@@ -1457,6 +1653,7 @@
       state.fasCompleted = [];
       document.getElementById('fas-feedback').classList.add('hidden');
       renderFASLab();
+      saveState();
     }
 
     // 2B. Beta-Oxidation 4-Step Matcher
@@ -1466,32 +1663,42 @@
       const enzymes = BETA_STEPS.map(s => s.enzyme);
       const products = BETA_STEPS.map(s => s.product);
 
-      grid.innerHTML = BETA_STEPS.map((s, idx) => `
+      grid.innerHTML = BETA_STEPS.map((s, idx) => {
+        const savedR = state.betaSelections[`r-${idx}`] || '';
+        const savedE = state.betaSelections[`e-${idx}`] || '';
+        const savedP = state.betaSelections[`p-${idx}`] || '';
+        return `
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3" id="beta-card-${idx}">
           <div class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Reaction ${s.num}</div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">Reaction Type</label>
-            <select id="beta-r-${idx}" class="w-full px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+            <select id="beta-r-${idx}" onchange="saveBetaSelection('r-${idx}', this.value)" class="w-full px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
               <option value="">-- Select Reaction --</option>
-              ${reactions.map(r => `<option value="${r}">${r}</option>`).join('')}
+              ${reactions.map(r => `<option value="${r}" ${savedR === r ? 'selected' : ''}>${r}</option>`).join('')}
             </select>
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">Enzyme</label>
-            <select id="beta-e-${idx}" class="w-full px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+            <select id="beta-e-${idx}" onchange="saveBetaSelection('e-${idx}', this.value)" class="w-full px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
               <option value="">-- Select Enzyme --</option>
-              ${enzymes.map(e => `<option value="${e}">${e}</option>`).join('')}
+              ${enzymes.map(e => `<option value="${e}" ${savedE === e ? 'selected' : ''}>${e}</option>`).join('')}
             </select>
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">Cofactor / Key Product</label>
-            <select id="beta-p-${idx}" class="w-full px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+            <select id="beta-p-${idx}" onchange="saveBetaSelection('p-${idx}', this.value)" class="w-full px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
               <option value="">-- Select Product --</option>
-              ${products.map(p => `<option value="${p}">${p}</option>`).join('')}
+              ${products.map(p => `<option value="${p}" ${savedP === p ? 'selected' : ''}>${p}</option>`).join('')}
             </select>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    function saveBetaSelection(key, val) {
+      state.betaSelections[key] = val;
+      saveState();
     }
 
     function checkBetaOxidation() {
@@ -1522,18 +1729,17 @@
     }
 
     function resetBetaOxidation() {
+      state.betaSelections = {};
       initBetaLab();
       document.getElementById('beta-feedback').classList.add('hidden');
+      saveState();
     }
 
     // 2C. Classification Sorter
-    function loadSorterDeck(key) {
-      state.sorterDeckKey = key;
-      state.sorterIdx = 0;
-      state.sorterScore = 0;
+    function renderSorterUI() {
       ['fh', 'ox', 'lipids'].forEach(k => {
         const b = document.getElementById('sort-deck-' + k);
-        if (k === key) {
+        if (k === state.sorterDeckKey) {
           b.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
           b.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
         } else {
@@ -1542,6 +1748,14 @@
         }
       });
       renderSorterCard();
+    }
+
+    function loadSorterDeck(key, shouldSave = true) {
+      state.sorterDeckKey = key;
+      state.sorterIdx = 0;
+      state.sorterScore = 0;
+      renderSorterUI();
+      if (shouldSave) saveState();
     }
 
     function renderSorterCard() {
@@ -1583,12 +1797,19 @@
         state.sorterScore++;
         recordAttempt(null, true, 10);
         fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
-        fb.innerHTML = `<b>✅ Correct!</b> ${card.info} <button onclick="state.sorterIdx++; renderSorterCard();" class="ml-3 underline font-bold">Next →</button>`;
+        fb.innerHTML = `<b>✅ Correct!</b> ${card.info} <button onclick="advanceSorterCard()" class="ml-3 underline font-bold">Next →</button>`;
       } else {
         recordAttempt(null, false);
         fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
-        fb.innerHTML = `<b>❌ Not quite.</b> Correct: <b>${card.answer}</b>. ${card.info} <button onclick="state.sorterIdx++; renderSorterCard();" class="ml-3 underline font-bold">Next →</button>`;
+        fb.innerHTML = `<b>❌ Not quite.</b> Correct: <b>${card.answer}</b>. ${card.info} <button onclick="advanceSorterCard()" class="ml-3 underline font-bold">Next →</button>`;
       }
+      saveState();
+    }
+
+    function advanceSorterCard() {
+      state.sorterIdx++;
+      renderSorterCard();
+      saveState();
     }
 
     /* =========================================================================
@@ -1596,16 +1817,25 @@
        ========================================================================= */
     function initMathTable() {
       const tbody = document.getElementById('math-table-body');
-      tbody.innerHTML = MATH_ROWS.map(row => `
+      tbody.innerHTML = MATH_ROWS.map(row => {
+        const savedVal = state.mathInputs[row.id] !== undefined ? state.mathInputs[row.id] : '';
+        return `
         <tr>
           <td class="p-3 font-medium text-slate-800 dark:text-slate-200">${row.label}</td>
           <td class="p-3 text-slate-500 dark:text-slate-400 font-mono text-xs">${row.glucose}</td>
           <td class="p-3">
-            <input id="${row.id}" type="number" step="any" placeholder="${row.placeholder}"
+            <input id="${row.id}" type="number" step="any" value="${savedVal}" placeholder="${row.placeholder}"
+              oninput="saveMathInput('${row.id}', this.value)"
               class="w-36 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono font-bold text-sm focus:border-indigo-500 focus:outline-none transition" />
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    function saveMathInput(id, val) {
+      state.mathInputs[id] = val;
+      saveState();
     }
 
     function checkMathTable() {
@@ -1638,8 +1868,29 @@
     }
 
     function resetMathTable() {
+      state.mathInputs = {};
       initMathTable();
       document.getElementById('math-table-feedback').classList.add('hidden');
+      saveState();
+    }
+
+    function saveCholesterolInputs() {
+      state.cholInputs = {
+        rings: document.getElementById('chol-rings').value,
+        methyls: document.getElementById('chol-methyls').value,
+        chain: document.getElementById('chol-chain').value,
+        total: document.getElementById('chol-total').value,
+        oh: document.getElementById('chol-oh').value
+      };
+      saveState();
+    }
+
+    function restoreCholesterolInputs() {
+      document.getElementById('chol-rings').value = state.cholInputs.rings || '';
+      document.getElementById('chol-methyls').value = state.cholInputs.methyls || '';
+      document.getElementById('chol-chain').value = state.cholInputs.chain || '';
+      document.getElementById('chol-total').value = state.cholInputs.total || '';
+      document.getElementById('chol-oh').value = state.cholInputs.oh || '';
     }
 
     function checkCholesterolMath() {
@@ -1682,6 +1933,7 @@
       state.mcqDeck = qs;
       state.mcqIndex = 0;
       loadMCQ();
+      saveState();
     }
 
     function shuffleMCQs() {
@@ -1691,6 +1943,7 @@
       }
       state.mcqIndex = 0;
       loadMCQ();
+      saveState();
     }
 
     function loadMCQ() {
@@ -1758,6 +2011,7 @@
     function nextMCQ() {
       state.mcqIndex = (state.mcqIndex + 1) % state.mcqDeck.length;
       loadMCQ();
+      saveState();
     }
 
     /* =========================================================================
@@ -1765,6 +2019,12 @@
        ========================================================================= */
     function setupKeyboardShortcuts() {
       document.addEventListener('keydown', (e) => {
+        // Close reset modal on Escape
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeResetModal();
+          return;
+        }
+
         // Mode 1: Typing Drill shortcuts
         if (state.mode === 'typing') {
           if (e.key === 'Enter') {
