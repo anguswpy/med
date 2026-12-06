@@ -106,11 +106,14 @@ export function createProteinFoldingSim() {
 
   // Hydrophobic core spheres (amber, buried inside)
   const coreMat = new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, roughness: 0.3 });
+  const coreSpheres = [];
   for (const pos of [[0, 0, 0], [0.22, -0.15, 0.18], [-0.2, 0.18, -0.15], [0.08, 0.22, 0.2]]) {
     const hydro = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), coreMat);
     hydro.position.set(...pos);
+    hydro.userData.basePos = new THREE.Vector3(...pos);
     tagInfo(hydro, 'Hydrophobic Core', 'Nonpolar side chains (Val, Leu, Ile, Phe) cluster away from water.', '#f59e0b');
     s3.add(hydro);
+    coreSpheres.push(hydro);
   }
 
   // Polar exterior spheres (cyan)
@@ -124,8 +127,9 @@ export function createProteinFoldingSim() {
   // Ionic salt bridge (+ blue to - red)
   const posRes = createAtom('N', 0.17, 0.3); posRes.position.set(0.75, -0.65, 0.35);
   const negRes = createAtom('O', 0.17, 0.3); negRes.position.set(0.25, -0.95, 0.55);
+  const saltBond = createDashedBond(posRes.position, negRes.position, 0xfbbf24);
   tagInfo(posRes, 'Ionic Salt Bridge', 'Electrostatic attraction between charged side chains (e.g. Lys⁺ ··· Asp⁻).', '#3b82f6');
-  s3.add(posRes, negRes, createDashedBond(posRes.position, negRes.position, 0xfbbf24));
+  s3.add(posRes, negRes, saltBond);
 
   // Covalent Disulfide Bridge (S–S) anchored to backbone
   const dis1 = createAtom('S', 0.2, 0.4); dis1.position.set(-0.35, 0.82, 0.22);
@@ -143,11 +147,27 @@ export function createProteinFoldingSim() {
   function applyState(state) {
     s1.visible = state.scenario === '1';
     s2.visible = state.scenario === '2';
-    s3.visible = state.scenario === '3';
+    s3.visible = state.scenario === '3' || state.scenario === 'denature';
   }
 
   function update(dt, _elapsed, state) {
     if (state.running) group.rotation.y += dt * 0.24;
+    if (state.scenario === 'denature') {
+      if (state.running && state.time < 1000) {
+        state.time = Math.min(1000, state.time + dt * 110);
+      }
+      const temp = 20 + (state.time / 1000) * 75;
+      const u = Math.max(0, Math.min(1, (temp - 42) / 40));
+      foldMesh.scale.set(1 + u * 0.65, 1 - u * 0.25, 1 + u * 0.45);
+      coreSpheres.forEach((c) => {
+        c.position.copy(c.userData.basePos).multiplyScalar(1 + u * 2.4);
+      });
+      saltBond.visible = u <= 0.35;
+    } else {
+      foldMesh.scale.set(1, 1, 1);
+      coreSpheres.forEach((c) => c.position.copy(c.userData.basePos));
+      saltBond.visible = true;
+    }
   }
 
   return {
@@ -158,6 +178,7 @@ export function createProteinFoldingSim() {
       { id: '1', label: '1° Chiral L-Amino Acid' },
       { id: '2', label: '2° α-Helix & β-Sheet' },
       { id: '3', label: '3° Tertiary & S–S Bridge' },
+      { id: 'denature', label: 'Heat Denaturation (20–95°C)' },
     ],
     primaryAction: { labelIdle: 'Rotate', labelRunning: 'Pause', onTrigger: (s) => { s.running = !s.running; } },
     legend: [
@@ -172,7 +193,18 @@ export function createProteinFoldingSim() {
       { scenario: '3', camera: { position: [0, 1.0, 4.6], target: [0, 0.3, 0] }, focus: [0, 0.82, 0.25], title: '3/3 Tertiary Fold', body: 'Hydrophobic core collapse, salt bridges, and covalent S–S bridges lock 3D function.' },
     ],
     cameraPresets: [{ position: [0, 1.3, 6.2], target: [0, 0, 0] }],
-    getTelemetry: (s) => [{ val: `${s.scenario}°`, lbl: 'Structure Level' }],
+    getTelemetry: (s) => {
+      if (s.scenario === 'denature') {
+        const temp = Math.round(20 + (s.time / 1000) * 75);
+        const folded = Math.max(0, Math.round(100 * (1 - Math.max(0, Math.min(1, (temp - 42) / 40)))));
+        return [
+          { val: `${temp}°C`, lbl: 'Temp' },
+          { val: `${folded}%`, lbl: 'Folded' },
+          { val: '100%', lbl: 'Peptide Bonds' },
+        ];
+      }
+      return [{ val: `${s.scenario}°`, lbl: 'Structure Level' }];
+    },
     applyState,
     update,
   };

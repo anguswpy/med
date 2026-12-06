@@ -71,9 +71,18 @@ export function createDNAHelixSim() {
   const defaultState = { scenario: 'unzip', time: 350, running: false };
 
   function applyState(state) {
-    const isUnzip = state.scenario === 'unzip';
+    const isUnzip = state.scenario === 'unzip' || state.scenario === 'conservative';
     helicase.visible = isUnzip;
     poly.visible = isUnzip;
+    const isCons = state.scenario === 'conservative';
+    rungs.forEach((r, i) => {
+      const isPrimer = !isCons && i < 2;
+      r.s2New.material.color.setHex(isPrimer ? 0xfbbf24 : isCons ? 0x5eead4 : 0x5eead4);
+      r.h2New.material.color.setHex(isPrimer ? 0xfbbf24 : 0x5eead4);
+      if (isPrimer) {
+        tagInfo(r.s2New, 'RNA Primer (Primase)', 'Short RNA starter synthesized by Primase; DNA Pol III extends 5′→3′ from its 3′-OH.', '#fbbf24');
+      }
+    });
   }
 
   function update(dt, elapsed, state) {
@@ -83,7 +92,8 @@ export function createDNAHelixSim() {
     group.rotation.y += dt * 0.22;
 
     const twist = state.scenario === 'ladder' ? 0 : 0.48;
-    const splitY = state.scenario === 'unzip' ? -3.4 + (state.time / 1000) * 6.8 : 5.0;
+    const isUnzip = state.scenario === 'unzip' || state.scenario === 'conservative';
+    const splitY = isUnzip ? -3.4 + (state.time / 1000) * 6.8 : 5.0;
     helicase.position.y = splitY;
     poly.position.set(0.65, splitY - 0.65, 0.25);
 
@@ -94,7 +104,7 @@ export function createDNAHelixSim() {
       const dir = new THREE.Vector3().subVectors(p2, p1).normalize();
       const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
 
-      const isForked = state.scenario === 'unzip' && r.y < splitY;
+      const isForked = isUnzip && r.y < splitY;
       const spread = isForked ? Math.min(1.15, (splitY - r.y) * 0.42) : 0;
 
       const curP1 = p1.clone().addScaledVector(dir, -spread);
@@ -135,6 +145,7 @@ export function createDNAHelixSim() {
     defaultState,
     scenarios: [
       { id: 'unzip', label: 'Unzip & Copy' },
+      { id: 'conservative', label: 'Conservative (Compare)' },
       { id: 'helix', label: 'Twist (Real Helix)' },
       { id: 'ladder', label: 'Flat Ladder' },
     ],
@@ -149,6 +160,7 @@ export function createDNAHelixSim() {
     legend: [
       { color: '#c7d2fe', label: 'Old Template' },
       { color: '#5eead4', label: 'New Daughter' },
+      { color: '#fbbf24', label: 'RNA Primer' },
       { color: '#f59e0b', label: 'Helicase' },
       { color: '#8b5cf6', label: 'Polymerase' },
     ],
@@ -160,7 +172,9 @@ export function createDNAHelixSim() {
     cameraPresets: [{ position: [0, 0.6, 8.2], target: [0, 0, 0] }],
     getTelemetry: (s) => [
       { val: `${bpCount}`, lbl: 'Base Pairs' },
-      { val: s.scenario === 'unzip' ? `${Math.round(s.time / 10)}%` : '0%', lbl: 'Copied' },
+      { val: (s.scenario === 'unzip' || s.scenario === 'conservative') ? `${Math.round(s.time / 10)}%` : '0%', lbl: 'Copied' },
+      { val: "5'→3'", lbl: 'Pol III Synthesis' },
+      { val: "3'→5'", lbl: 'Template Read' },
     ],
     applyState,
     update,

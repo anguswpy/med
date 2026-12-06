@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { createBiconcaveRBC, tagInfo } from '../engine/GeometryHelpers.js';
 import { getOrganicBumpTexture } from '../engine/ProceduralTextures.js';
 
-function createThickCutawayVessel() {
+function createThickCutawayVessel(withHole = false) {
   const outerR = 2.22;
   const innerR = 1.78;
   // 200-degree C-profile open toward +Z camera
@@ -49,7 +49,32 @@ function createThickCutawayVessel() {
     colors[i * 3 + 2] = tmp.b;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  geo.computeVertexNormals();
+
+  let finalGeo = geo;
+  if (withHole) {
+    const nonIdx = geo.index ? geo.toNonIndexed() : geo;
+    const pAttr = nonIdx.attributes.position;
+    const cAttr = nonIdx.attributes.color;
+    const keptPos = [];
+    const keptCol = [];
+    const wy = Math.sin(0.6 * 0.35) * 0.22;
+    for (let i = 0; i < pAttr.count; i += 3) {
+      const cx = (pAttr.getX(i) + pAttr.getX(i + 1) + pAttr.getX(i + 2)) / 3;
+      const cy = (pAttr.getY(i) + pAttr.getY(i + 1) + pAttr.getY(i + 2)) / 3;
+      const cz = (pAttr.getZ(i) + pAttr.getZ(i + 1) + pAttr.getZ(i + 2)) / 3;
+      const inHole = (((cx - 0.6) / 0.72) ** 2 + ((cy - wy) / 0.44) ** 2) < 1 && cz < -1.45;
+      if (!inHole) {
+        for (let k = 0; k < 3; k++) {
+          keptPos.push(pAttr.getX(i + k), pAttr.getY(i + k), pAttr.getZ(i + k));
+          keptCol.push(cAttr.getX(i + k), cAttr.getY(i + k), cAttr.getZ(i + k));
+        }
+      }
+    }
+    finalGeo = new THREE.BufferGeometry();
+    finalGeo.setAttribute('position', new THREE.Float32BufferAttribute(keptPos, 3));
+    finalGeo.setAttribute('color', new THREE.Float32BufferAttribute(keptCol, 3));
+  }
+  finalGeo.computeVertexNormals();
 
   const mat = new THREE.MeshPhysicalMaterial({
     vertexColors: true,
@@ -59,26 +84,31 @@ function createThickCutawayVessel() {
     clearcoat: 0.55,
     side: THREE.DoubleSide,
   });
-  return new THREE.Mesh(geo, mat);
+  return new THREE.Mesh(finalGeo, mat);
 }
 
 export function createBloodClottingSim() {
   const group = new THREE.Group();
 
-  // 1. Solid Thick-Walled Curved Blood Vessel
-  const vessel = createThickCutawayVessel();
-  tagInfo(vessel, 'Blood Vessel Wall', 'Three-layered artery: outer adventitia, crimson tunica media smooth muscle, and inner endothelium.', '#d48382');
-  group.add(vessel);
+  // 1. Solid Thick-Walled Curved Blood Vessel (intact vs through-wall breached)
+  const vesselIntact = createThickCutawayVessel(false);
+  const vesselBreached = createThickCutawayVessel(true);
+  vesselBreached.visible = false;
+  tagInfo(vesselIntact, 'Blood Vessel Wall', 'Three-layered artery: outer adventitia, crimson tunica media smooth muscle, and inner endothelium.', '#d48382');
+  tagInfo(vesselBreached, 'Blood Vessel Wall', 'Three-layered artery: outer adventitia, crimson tunica media smooth muscle, and inner endothelium.', '#d48382');
+  group.add(vesselIntact, vesselBreached);
 
-  // Flush recessed dark-crimson breach on the inner back wall (z = -1.78)
-  const wound = new THREE.Mesh(
-    new THREE.SphereGeometry(0.62, 18, 14),
-    new THREE.MeshStandardMaterial({ color: 0x1a0408, roughness: 0.9 })
+  // 3D through-wall torn crimson rim visible from both inside (+Z) and outside (-Z)
+  const woundRim = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.68, 0.68, 0.48, 28, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x6b0f1a, roughness: 0.65, side: THREE.DoubleSide })
   );
-  wound.scale.set(1.35, 0.78, 0.18);
-  wound.position.set(0.6, Math.sin(0.6 * 0.35) * 0.22, -1.74);
-  wound.visible = false;
-  group.add(wound);
+  woundRim.rotation.x = Math.PI / 2;
+  woundRim.scale.set(1.06, 1, 0.64);
+  woundRim.position.set(0.6, Math.sin(0.6 * 0.35) * 0.22, -2.0);
+  woundRim.visible = false;
+  tagInfo(woundRim, 'Endothelial Breach', 'Through-wall arterial tear exposing subendothelial collagen to platelets.', '#9e2a3b');
+  group.add(woundRim);
 
   // 2. 75 Instanced Biconcave RBCs flowing inside curved lumen
   const rbcCount = 75;
@@ -169,7 +199,10 @@ export function createBloodClottingSim() {
   }
 
   function applyState(state) {
-    wound.visible = state.time > 20;
+    const breached = state.time > 20;
+    vesselIntact.visible = !breached;
+    vesselBreached.visible = breached;
+    woundRim.visible = breached;
     const maxFib = state.scenario === 'no_factor' ? 0 : state.scenario === 'heparin' ? 18 : 55;
     const activeFib = state.time < 350 ? 0 : Math.min(maxFib, Math.floor(((state.time - 350) / 500) * maxFib));
     fibrinStrands.forEach((s, i) => { s.visible = i < activeFib; });
