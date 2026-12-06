@@ -44,6 +44,7 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers, a
       <section class="figure-3d-card">
         <div id="inline-3d-stage" class="figure-stage">
           <div class="figure-stage-badge">${sim.contextPill}</div>
+          <div id="inline-3d-labels" class="labels-overlay"></div>
           <div id="inline-tour-banner" class="figure-tour-banner hidden"></div>
         </div>
         <div id="inline-3d-dock" class="figure-dock"></div>
@@ -86,7 +87,7 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers, a
   });
 }
 
-export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false, tourActive = false, quizActive = false) {
+export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false, tourActive = false, quizActive = false, labelsActive = false) {
   const s = sceneManager.state;
   const tele = sim.getTelemetry ? sim.getTelemetry(s) : [];
   const pct = `${((s.time || 0) / 1000) * 100}%`;
@@ -105,6 +106,7 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
       <div class="dock-pills">
         <button id="dock-tour" class="dock-pill ${tourActive ? 'active' : ''}">${tourActive ? 'Stop Tour' : 'Guided Tour'}</button>
         <button id="dock-quiz" class="dock-pill ${quizActive ? 'active' : ''}">${quizActive ? 'Exit Quiz' : '3D Quiz'}</button>
+        <button id="dock-labels" class="dock-pill ${labelsActive ? 'active' : ''}">Labels</button>
         <button id="dock-reset" class="dock-pill">Reset View</button>
         ${inFullscreen ? '' : '<button id="dock-fs" class="dock-pill">Expand Fullscreen</button>'}
       </div>
@@ -117,13 +119,13 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
         handlers.onScenarioChange(b.dataset.sc);
       } else {
         sceneManager.setState({ scenario: b.dataset.sc });
-        renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive);
+        renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive, labelsActive);
       }
     });
   });
   dockEl.querySelector('#dock-cta').addEventListener('click', () => {
     sim.primaryAction.onTrigger(sceneManager.state);
-    renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive);
+    renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive, labelsActive);
   });
   dockEl.querySelector('#dock-scrubber').addEventListener('input', (e) => {
     const val = parseFloat(e.target.value);
@@ -132,6 +134,7 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
   });
   dockEl.querySelector('#dock-tour').addEventListener('click', () => handlers.onStartTour());
   dockEl.querySelector('#dock-quiz').addEventListener('click', () => handlers.onToggleQuiz());
+  dockEl.querySelector('#dock-labels').addEventListener('click', () => handlers.onToggleLabels());
   dockEl.querySelector('#dock-reset').addEventListener('click', () => handlers.onResetView());
   const fsBtn = dockEl.querySelector('#dock-fs');
   if (fsBtn) fsBtn.addEventListener('click', () => handlers.onOpenFullscreen());

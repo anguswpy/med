@@ -25,6 +25,7 @@ let activeLabKey = 'L12_clot';
 let activeSim = null;
 let tourActive = false;
 let tourStepIdx = 0;
+let labelsActive = false;
 let quizActive = false;
 let quizTargets = [];
 let quizIdx = 0;
@@ -122,14 +123,14 @@ function goToTourStep(idx) {
   tourStepIdx = Math.max(0, Math.min(steps.length - 1, idx));
   const step = steps[tourStepIdx];
 
-  const patch = { running: step.running ?? false };
+  const patch = { running: step.running ?? (step.time === undefined) };
   if (step.scenario) {
     patch.scenario = step.scenario;
   } else if (activeSim.scenarios?.length === steps.length && (step.time === 0 || step.time === 500 || step.time === 900)) {
     patch.scenario = activeSim.scenarios[tourStepIdx].id;
   }
-  if (step.time !== undefined) patch.time = step.time;
   sceneManager.setState(patch);
+  if (step.time !== undefined) sceneManager.tweenTime(step.time, 0.85);
 
   if (step.camera) {
     sceneManager.focusCamera(step.camera.position, step.camera.target);
@@ -143,7 +144,7 @@ function goToTourStep(idx) {
       );
     }
   }
-  sceneManager.setFocusPoint(step.focus || step.camera?.target || [0, 0, 0]);
+  sceneManager.setFocusPoint(step.focus || null);
 
   const banner = document.getElementById(isFullscreen ? 'fs-tour-banner' : 'inline-tour-banner');
   const other = document.getElementById(isFullscreen ? 'inline-tour-banner' : 'fs-tour-banner');
@@ -168,7 +169,53 @@ function goToTourStep(idx) {
   }
 
   const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
-  if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, true);
+  if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, true, quizActive, labelsActive);
+}
+
+function syncFloatingLabels() {
+  const host = document.getElementById(isFullscreen ? 'fs-3d-labels' : 'inline-3d-labels');
+  const other = document.getElementById(isFullscreen ? 'inline-3d-labels' : 'fs-3d-labels');
+  if (other) other.innerHTML = '';
+  if (!host) return;
+  if (!labelsActive || quizActive || !activeSim) {
+    if (host.childElementCount) host.innerHTML = '';
+    return;
+  }
+  const labels = sceneManager.getProjectedLabels();
+  host.innerHTML = labels.map((l) => `
+    <div class="label-pin" style="transform:translate(${Math.round(l.x)}px,${Math.round(l.y)}px) translate(-50%,-100%);">
+      <span class="swatch" style="background:${l.color || '#38bdf8'};"></span>
+      <span>${l.title}</span>
+    </div>
+  `).join('');
+}
+
+function bindLegendHover() {
+  document.querySelectorAll('.legend-chip').forEach((chip) => {
+    chip.addEventListener('pointerenter', (e) => {
+      if (quizActive) return;
+      const label = chip.textContent.trim();
+      const structures = sceneManager.getTaggedStructures();
+      const match =
+        structures.find((s) => s.title.toLowerCase().includes(label.toLowerCase())) ||
+        structures.find((s) => s.title.toLowerCase().startsWith(label.toLowerCase().split(' ')[0]));
+      const swatch = chip.querySelector('.swatch')?.style.background || '#38bdf8';
+      hoverTooltip.classList.remove('hidden');
+      hoverTooltip.innerHTML = `
+        <div class="hover-tooltip-head">
+          <span class="swatch" style="background:${match?.color || swatch};"></span>
+          <span>${match ? match.title : label}</span>
+        </div>
+        <div class="hover-tooltip-body">${match ? match.body : `Highlighted in the 3D scene as ${label}.`}</div>
+      `;
+      const rect = chip.getBoundingClientRect();
+      hoverTooltip.style.left = `${Math.max(8, Math.min(window.innerWidth - 285, rect.left))}px`;
+      hoverTooltip.style.top = `${Math.max(8, rect.top - 78)}px`;
+    });
+    chip.addEventListener('pointerleave', () => {
+      hoverTooltip.classList.add('hidden');
+    });
+  });
 }
 
 const sceneManager = new SceneManager(canvas, () => {
@@ -187,6 +234,7 @@ const sceneManager = new SceneManager(canvas, () => {
       teleEl.innerHTML = tele.map((x) => `<span><strong>${x.val}</strong> ${x.lbl}</span>`).join('');
     }
   }
+  syncFloatingLabels();
 }, (info, cx, cy) => {
   if (!info) {
     hoverTooltip.classList.add('hidden');
@@ -250,7 +298,16 @@ function getHandlers() {
     },
     onToggleQuiz: () => {
       if (quizActive) stopQuiz();
-      else startQuiz();
+      else {
+        labelsActive = false;
+        startQuiz();
+      }
+    },
+    onToggleLabels: () => {
+      labelsActive = !labelsActive;
+      syncFloatingLabels();
+      const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+      if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive, quizActive, labelsActive);
     },
     onScenarioChange: (scenario) => {
       sceneManager.setState({ scenario });
@@ -295,6 +352,7 @@ function loadRoute(id, requestedLabKey = null) {
   closeFullscreen();
   tourActive = false;
   tourStepIdx = 0;
+  labelsActive = false;
   quizActive = false;
   sceneManager.setQuizMode(false);
   activeId = id;
@@ -319,6 +377,7 @@ function loadRoute(id, requestedLabKey = null) {
     activeSim = LABS_3D[activeLabKey]();
     sceneManager.loadModule(activeSim);
     renderChapterPage(chapterPage, lec, activeSim, sceneManager, getHandlers(), activeLabKey);
+    bindLegendHover();
   } else {
     activeSim = null;
     sceneManager.loadModule(null);

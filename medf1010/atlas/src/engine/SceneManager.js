@@ -44,8 +44,8 @@ export class SceneManager {
     this._setupBokehParticles();
 
     this.focusBeacon = new THREE.Mesh(
-      new THREE.TorusGeometry(0.45, 0.025, 10, 32),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85, depthTest: false })
+      new THREE.TorusGeometry(0.32, 0.018, 10, 32),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65, depthTest: false })
     );
     this.focusBeacon.visible = false;
     this.focusBeacon.renderOrder = 999;
@@ -57,6 +57,7 @@ export class SceneManager {
     this.speed = 1.0;
     this.elapsed = 0;
     this.tween = null;
+    this.timeTween = null;
 
     this._resizeObserver = new ResizeObserver(() => this.resize());
     if (canvas.parentElement) this._resizeObserver.observe(canvas.parentElement);
@@ -200,6 +201,7 @@ export class SceneManager {
       this._disposeObject(this.activeModule.group);
     }
     this.setFocusPoint(null);
+    this.timeTween = null;
     this.activeModule = mod;
     this.elapsed = 0;
     this.state = { ...(mod?.defaultState || {}) };
@@ -236,6 +238,40 @@ export class SceneManager {
     return Array.from(seen.values());
   }
 
+  getProjectedLabels() {
+    if (!this.activeModule?.group) return [];
+    const w = this.canvas.clientWidth || 1;
+    const h = this.canvas.clientHeight || 1;
+    const items = this.getTaggedStructures();
+    const v = new THREE.Vector3();
+    const box = new THREE.Box3();
+    const out = [];
+    for (const item of items) {
+      const obj = item.object;
+      if (obj.isInstancedMesh) {
+        obj.getWorldPosition(v);
+      } else {
+        box.setFromObject(obj);
+        if (box.isEmpty()) obj.getWorldPosition(v);
+        else box.getCenter(v);
+      }
+      v.project(this.camera);
+      if (v.z > -1 && v.z < 1) {
+        const x = (v.x * 0.5 + 0.5) * w;
+        const y = (-v.y * 0.5 + 0.5) * h;
+        if (x >= 24 && x <= w - 24 && y >= 24 && y <= h - 24) {
+          out.push({ title: item.title, body: item.body, color: item.color, x, y });
+        }
+      }
+    }
+    return out;
+  }
+
+  tweenTime(targetTime, duration = 0.85) {
+    const startTime = this.state.time ?? 0;
+    this.timeTween = { t: 0, duration, startTime, endTime: targetTime };
+  }
+
   setFocusPoint(targetArrOrNull) {
     if (!targetArrOrNull) {
       this.focusBeacon.visible = false;
@@ -246,6 +282,7 @@ export class SceneManager {
   }
 
   setState(patch) {
+    if ('time' in patch) this.timeTween = null;
     this.state = { ...this.state, ...patch };
     if (this.activeModule?.applyState) this.activeModule.applyState(this.state);
   }
@@ -280,6 +317,15 @@ export class SceneManager {
       this.camera.position.lerpVectors(this.tween.startPos, this.tween.endPos, ease);
       this.controls.target.lerpVectors(this.tween.startTarget, this.tween.endTarget, ease);
       if (k >= 1) this.tween = null;
+    }
+
+    if (this.timeTween) {
+      this.timeTween.t += rawDt / this.timeTween.duration;
+      const k = Math.min(1, this.timeTween.t);
+      const ease = 1 - Math.pow(1 - k, 2);
+      this.state.time = this.timeTween.startTime + (this.timeTween.endTime - this.timeTween.startTime) * ease;
+      if (this.activeModule?.applyState) this.activeModule.applyState(this.state);
+      if (k >= 1) this.timeTween = null;
     }
 
     this.controls.update();
