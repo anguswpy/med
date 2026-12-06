@@ -72,3 +72,20 @@ export function getOrganicBumpTexture(key = 'default', base = '#808080') {
   _cache[`bump_${key}`] = tex;
   return tex;
 }
+
+/**
+ * Generates a soft radial ground contact shadow texture (CellNaut-style grounding).
+ */
+export function getContactShadowTexture() {
+  if (_cache.contactShadow) return _cache.contactShadow;
+  const [c, ctx] = makeCanvas(256);
+  const g = ctx.createRadialGradient(128, 128, 12, 128, 128, 124);
+  g.addColorStop(0, 'rgba(0, 0, 0, 0.58)');
+  g.addColorStop(0.55, 'rgba(0, 0, 0, 0.22)');
+  g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  _cache.contactShadow = tex;
+  return tex;
+}

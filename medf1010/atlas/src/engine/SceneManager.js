@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { getContactShadowTexture, getOrganicBumpTexture } from './ProceduralTextures.js';
 
 export class SceneManager {
   constructor(canvas, onTick, onHover = null, onClick = null) {
@@ -22,13 +23,15 @@ export class SceneManager {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.18;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     this.scene = new THREE.Scene();
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
     this.scene.environment = this.envRT.texture;
-    this.scene.environmentIntensity = 0.6;
+    this.scene.environmentIntensity = 0.78;
     pmrem.dispose();
 
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
@@ -142,14 +145,33 @@ export class SceneManager {
   }
 
   _setupLights() {
-    this.scene.add(new THREE.HemisphereLight(0xffe4e6, 0x0f172a, 0.75));
-    const key = new THREE.DirectionalLight(0xfff5f5, 2.1);
-    key.position.set(5, 10, 8);
+    this.scene.add(new THREE.HemisphereLight(0xfff1f2, 0x0b1220, 0.85));
+    const key = new THREE.DirectionalLight(0xfff8f2, 2.25);
+    key.position.set(6, 10, 8);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.bias = -0.0005;
+    key.shadow.camera.left = -6;
+    key.shadow.camera.right = 6;
+    key.shadow.camera.top = 6;
+    key.shadow.camera.bottom = -6;
     this.scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0x38bdf8, 0.85);
-    rim.position.set(-8, 3, -7);
+    const rim = new THREE.DirectionalLight(0x38bdf8, 1.15);
+    rim.position.set(-8, 4, -7);
     this.scene.add(rim);
+
+    const bounce = new THREE.DirectionalLight(0xfdba74, 0.45);
+    bounce.position.set(0, -6, 5);
+    this.scene.add(bounce);
+
+    const contactShadow = new THREE.Mesh(
+      new THREE.CircleGeometry(4.4, 48),
+      new THREE.MeshBasicMaterial({ map: getContactShadowTexture(), transparent: true, depthWrite: false })
+    );
+    contactShadow.rotation.x = -Math.PI / 2;
+    contactShadow.position.y = -2.9;
+    this.scene.add(contactShadow);
   }
 
   _setupBokehParticles() {
@@ -202,15 +224,63 @@ export class SceneManager {
     }
     this.setFocusPoint(null);
     this.timeTween = null;
+    this.xrayMode = false;
     this.activeModule = mod;
     this.elapsed = 0;
     this.state = { ...(mod?.defaultState || {}) };
     if (mod) {
+      const microBump = getOrganicBumpTexture('micro');
+      mod.group.traverse((obj) => {
+        if (!obj.isMesh || !obj.material) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const mat of mats) {
+          if (mat.isMeshPhysicalMaterial || mat.isMeshStandardMaterial) {
+            if (!mat.transparent) {
+              obj.castShadow = true;
+              obj.receiveShadow = true;
+            }
+            if (!mat.bumpMap && !mat.map) {
+              mat.bumpMap = microBump;
+              mat.bumpScale = 0.012;
+            }
+            mat.envMapIntensity = 1.15;
+          }
+        }
+      });
       this.scene.add(mod.group);
       if (typeof mod.applyState === 'function') mod.applyState(this.state);
       const cam = mod.cameraPresets?.[0];
       if (cam) this.setCameraImmediate(cam.position, cam.target);
     }
+  }
+
+  setXRayMode(enabled) {
+    this.xrayMode = Boolean(enabled);
+    if (!this.activeModule?.group) return;
+    this.activeModule.group.traverse((obj) => {
+      if (!obj.isMesh || !obj.material) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const mat of mats) {
+        if (!mat.userData._origXray) {
+          mat.userData._origXray = {
+            transparent: mat.transparent,
+            opacity: mat.opacity,
+            depthWrite: mat.depthWrite,
+          };
+        }
+        const orig = mat.userData._origXray;
+        if (this.xrayMode) {
+          mat.transparent = true;
+          mat.opacity = orig.transparent ? Math.min(orig.opacity, 0.14) : 0.32;
+          mat.depthWrite = false;
+        } else {
+          mat.transparent = orig.transparent;
+          mat.opacity = orig.opacity;
+          mat.depthWrite = orig.depthWrite;
+        }
+        mat.needsUpdate = true;
+      }
+    });
   }
 
   setQuizMode(enabled) {

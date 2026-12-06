@@ -26,6 +26,7 @@ let activeSim = null;
 let tourActive = false;
 let tourStepIdx = 0;
 let labelsActive = false;
+let xrayActive = false;
 let quizActive = false;
 let quizTargets = [];
 let quizIdx = 0;
@@ -307,7 +308,13 @@ function getHandlers() {
       labelsActive = !labelsActive;
       syncFloatingLabels();
       const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
-      if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive, quizActive, labelsActive);
+      if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive, quizActive, labelsActive, xrayActive);
+    },
+    onToggleXRay: () => {
+      xrayActive = !xrayActive;
+      sceneManager.setXRayMode(xrayActive);
+      const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+      if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive, quizActive, labelsActive, xrayActive);
     },
     onScenarioChange: (scenario) => {
       sceneManager.setState({ scenario });
@@ -353,6 +360,7 @@ function loadRoute(id, requestedLabKey = null) {
   tourActive = false;
   tourStepIdx = 0;
   labelsActive = false;
+  xrayActive = false;
   quizActive = false;
   sceneManager.setQuizMode(false);
   activeId = id;
