@@ -87,7 +87,7 @@ export function renderChapterPage(container, lec, sim, sceneManager, handlers, a
   });
 }
 
-export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false, tourActive = false, quizActive = false, labelsActive = false, xrayActive = false) {
+export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen = false, tourActive = false, quizActive = false, labelsActive = false, xrayActive = false, sliceActive = false, sliceDepth = 0.2) {
   const s = sceneManager.state;
   const tele = sim.getTelemetry ? sim.getTelemetry(s) : [];
   const pct = `${((s.time || 0) / 1000) * 100}%`;
@@ -108,10 +108,18 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
         <button id="dock-quiz" class="dock-pill ${quizActive ? 'active' : ''}">${quizActive ? 'Exit Quiz' : '3D Quiz'}</button>
         <button id="dock-labels" class="dock-pill ${labelsActive ? 'active' : ''}">Labels</button>
         <button id="dock-xray" class="dock-pill ${xrayActive ? 'active' : ''}">X-Ray</button>
+        <button id="dock-slice" class="dock-pill ${sliceActive ? 'active' : ''}">Slice</button>
         <button id="dock-reset" class="dock-pill">Reset View</button>
         ${inFullscreen ? '' : '<button id="dock-fs" class="dock-pill">Expand Fullscreen</button>'}
       </div>
     </div>
+    ${sliceActive ? `
+      <div class="dock-row" style="padding-top:4px;border-top:1px solid #1e293b;">
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">Cross-Section Plane</span>
+        <input id="dock-slice-slider" class="dock-scrubber" type="range" min="-3.2" max="3.2" step="0.05" value="${sliceDepth}" style="--pct:${((sliceDepth + 3.2) / 6.4) * 100}%;flex:1;" />
+        <span id="dock-slice-val" style="font-size:11.5px;color:#38bdf8;font-weight:700;min-width:44px;text-align:right;">${sliceDepth.toFixed(2)}</span>
+      </div>
+    ` : ''}
   `;
 
   dockEl.querySelectorAll('[data-sc]').forEach((b) => {
@@ -120,13 +128,13 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
         handlers.onScenarioChange(b.dataset.sc);
       } else {
         sceneManager.setState({ scenario: b.dataset.sc });
-        renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive, labelsActive, xrayActive);
+        renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive, labelsActive, xrayActive, sliceActive, sliceDepth);
       }
     });
   });
   dockEl.querySelector('#dock-cta').addEventListener('click', () => {
     sim.primaryAction.onTrigger(sceneManager.state);
-    renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive, labelsActive, xrayActive);
+    renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive, labelsActive, xrayActive, sliceActive, sliceDepth);
   });
   dockEl.querySelector('#dock-scrubber').addEventListener('input', (e) => {
     const val = parseFloat(e.target.value);
@@ -137,6 +145,17 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
   dockEl.querySelector('#dock-quiz').addEventListener('click', () => handlers.onToggleQuiz());
   dockEl.querySelector('#dock-labels').addEventListener('click', () => handlers.onToggleLabels());
   dockEl.querySelector('#dock-xray').addEventListener('click', () => handlers.onToggleXRay());
+  dockEl.querySelector('#dock-slice').addEventListener('click', () => handlers.onToggleSlice());
+  const sliceSlider = dockEl.querySelector('#dock-slice-slider');
+  if (sliceSlider) {
+    sliceSlider.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      e.target.style.setProperty('--pct', `${((val + 3.2) / 6.4) * 100}%`);
+      const valEl = dockEl.querySelector('#dock-slice-val');
+      if (valEl) valEl.textContent = val.toFixed(2);
+      handlers.onSliceChange(val);
+    });
+  }
   dockEl.querySelector('#dock-reset').addEventListener('click', () => handlers.onResetView());
   const fsBtn = dockEl.querySelector('#dock-fs');
   if (fsBtn) fsBtn.addEventListener('click', () => handlers.onOpenFullscreen());

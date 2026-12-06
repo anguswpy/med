@@ -1,6 +1,6 @@
 export const LECTURES = [
   {
-    id: 'L01', mode: '3d', labs3d: [{ key: 'L01_water', label: 'Water & H-Bonds' }], title: 'The Ingredients of Life', subtitle: 'Chemical logic, H-bonding & Grotthuss proton hopping',
+    id: 'L01', mode: '3d', labs3d: [{ key: 'L01_water', label: 'Water & H-Bonds' }], lab2d: 'L01', title: 'The Ingredients of Life', subtitle: 'Chemical logic, H-bonding & Grotthuss proton hopping',
     table: {
       title: 'Organic Functional Groups & Chemical Bonds',
       headers: ['Group / Bond', 'Formula / Mechanism', 'Biological Significance'],

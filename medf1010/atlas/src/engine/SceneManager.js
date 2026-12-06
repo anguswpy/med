@@ -25,6 +25,10 @@ export class SceneManager {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.localClippingEnabled = true;
+
+    this.clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 4.0);
+    this.sliceActive = false;
 
     this.scene = new THREE.Scene();
 
@@ -225,6 +229,7 @@ export class SceneManager {
     this.setFocusPoint(null);
     this.timeTween = null;
     this.xrayMode = false;
+    this.sliceActive = false;
     this.activeModule = mod;
     this.elapsed = 0;
     this.state = { ...(mod?.defaultState || {}) };
@@ -252,6 +257,21 @@ export class SceneManager {
       const cam = mod.cameraPresets?.[0];
       if (cam) this.setCameraImmediate(cam.position, cam.target);
     }
+  }
+
+  setSlice(active, depth = 0.2) {
+    this.sliceActive = Boolean(active);
+    this.clipPlane.constant = depth;
+    if (!this.activeModule?.group) return;
+    this.activeModule.group.traverse((obj) => {
+      if (!obj.isMesh || !obj.material) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const mat of mats) {
+        mat.clippingPlanes = this.sliceActive ? [this.clipPlane] : [];
+        mat.clipShadows = true;
+        mat.needsUpdate = true;
+      }
+    });
   }
 
   setXRayMode(enabled) {

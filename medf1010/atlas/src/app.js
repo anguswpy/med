@@ -5,6 +5,7 @@ import { renderCourseOverview, renderChapterPage, renderFigureDock } from './ui/
 import { renderEnzymeKineticsLab } from './labs2d/EnzymeKineticsLab.js';
 import { renderLipoproteinLab } from './labs2d/LipoproteinLab.js';
 import { renderCellCycleLab } from './labs2d/CellCycleLab.js';
+import { renderBloodBufferLab } from './labs2d/BloodBufferLab.js';
 
 const shell = document.getElementById('atlas-shell');
 const syllabusList = document.getElementById('syllabus-list');
@@ -27,6 +28,8 @@ let tourActive = false;
 let tourStepIdx = 0;
 let labelsActive = false;
 let xrayActive = false;
+let sliceActive = false;
+let sliceDepth = 0.2;
 let quizActive = false;
 let quizTargets = [];
 let quizIdx = 0;
@@ -314,7 +317,17 @@ function getHandlers() {
       xrayActive = !xrayActive;
       sceneManager.setXRayMode(xrayActive);
       const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
-      if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive, quizActive, labelsActive, xrayActive);
+      if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive, quizActive, labelsActive, xrayActive, sliceActive, sliceDepth);
+    },
+    onToggleSlice: () => {
+      sliceActive = !sliceActive;
+      sceneManager.setSlice(sliceActive, sliceDepth);
+      const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+      if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive, quizActive, labelsActive, xrayActive, sliceActive, sliceDepth);
+    },
+    onSliceChange: (val) => {
+      sliceDepth = val;
+      sceneManager.setSlice(sliceActive, sliceDepth);
     },
     onScenarioChange: (scenario) => {
       sceneManager.setState({ scenario });
@@ -361,6 +374,8 @@ function loadRoute(id, requestedLabKey = null) {
   tourStepIdx = 0;
   labelsActive = false;
   xrayActive = false;
+  sliceActive = false;
+  sliceDepth = 0.2;
   quizActive = false;
   sceneManager.setQuizMode(false);
   activeId = id;
@@ -394,7 +409,8 @@ function loadRoute(id, requestedLabKey = null) {
 
   if (lec.mode === '2d' || lec.lab2d) {
     const host = document.getElementById('inline-2d-host');
-    if (lec.id === 'L03') renderEnzymeKineticsLab(host, lec);
+    if (lec.id === 'L01') renderBloodBufferLab(host, lec);
+    else if (lec.id === 'L03') renderEnzymeKineticsLab(host, lec);
     else if (lec.id === 'L06') renderLipoproteinLab(host, lec);
     else if (lec.id === 'L09') renderCellCycleLab(host, lec);
   }
