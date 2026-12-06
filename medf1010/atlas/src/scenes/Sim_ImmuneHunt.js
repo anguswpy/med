@@ -52,12 +52,14 @@ export function createImmuneHuntSim() {
     const flagellum = new THREE.Mesh(new THREE.TubeGeometry(flagCurve, 12, 0.02, 6, false), flagMat);
     const capsule = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.44, 8, 12), capMat);
     capsule.visible = false;
+    tagInfo(capsule, 'Polysaccharide Capsule', 'Slippery outer coat that blocks phagocyte recognition in Capsule Evasion.', '#fbbf24');
 
     const a = (i / 10) * Math.PI * 2;
     const r = 2.5 + (i % 3) * 0.65;
     b.userData = { basePos: new THREE.Vector3(Math.cos(a) * r, Math.sin(i * 1.3) * 0.8, Math.sin(a) * r), idx: i, capsule };
     b.position.copy(b.userData.basePos);
     b.add(rod, flagellum, capsule, createGlowSprite('#34d399', 0.65));
+    tagInfo(b, 'Pathogenic Bacterium', 'Flagellated rod bacterium targeted by macrophages and opsonizing IgG.', '#34d399');
     group.add(b);
     bacteria.push(b);
   }
@@ -68,6 +70,7 @@ export function createImmuneHuntSim() {
     const ab = createAntibodyY(0x38bdf8);
     ab.position.set((Math.random() - 0.5) * 5.5, (Math.random() - 0.5) * 2.5, (Math.random() - 0.5) * 4);
     ab.visible = false;
+    tagInfo(ab, 'IgG Antibody (Opsonin)', 'Y-shaped immunoglobulin that coats bacteria and binds macrophage Fc receptors.', '#38bdf8');
     group.add(ab);
     antibodies.push(ab);
   }

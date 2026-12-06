@@ -17,6 +17,7 @@ export function createCarbohydratesSim() {
   pts.forEach((p, i) => {
     const atom = createAtom(i === 5 ? 'O' : 'C', i === 5 ? 0.28 : 0.25, 0.2);
     atom.position.copy(p);
+    tagInfo(atom, 'Pyranose Ring (C1–C5 & O5)', '6-membered chair ring of D-glucose formed by intramolecular hemiacetal cyclization.', '#94a3b8');
     ringGroup.add(atom, createBond(p, pts[(i + 1) % 6], 0.06));
   });
 
@@ -26,6 +27,7 @@ export function createCarbohydratesSim() {
     const dir = p.clone().setY(0).normalize().multiplyScalar(0.62);
     const oh = createAtom('O', 0.2, 0.2);
     oh.position.set(p.x + dir.x, p.y + (idx % 2 === 0 ? 0.14 : -0.14), p.z + dir.z);
+    tagInfo(oh, 'Equatorial -OH Group', 'C2–C4 hydroxyls sit in stable equatorial positions on the β/α-D-glucose chair.', '#ef4444');
     ringGroup.add(oh, createBond(p, oh.position, 0.045));
   }
 
@@ -61,6 +63,7 @@ export function createCarbohydratesSim() {
       glycGroup.add(createBond(mainPts[i - 1], p, 0.045, 0x94a3b8));
       const oBr = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), oBridgeMat);
       oBr.position.lerpVectors(mainPts[i - 1], p, 0.5);
+      tagInfo(oBr, 'α-1,4 Glycosidic Bond', 'Covalent acetal linkage between C1 and C4 of adjacent α-D-glucose residues.', '#ef4444');
       glycGroup.add(oBr);
     }
     mainPts.push(p);
@@ -71,6 +74,7 @@ export function createCarbohydratesSim() {
       const bp = new THREE.Vector3(mainPts[anchorIdx].x + j * 0.52, mainPts[anchorIdx].y + yDir * j * 0.44, 0.2);
       const bu = new THREE.Mesh(hexGeo, bMat);
       bu.position.copy(bp);
+      if (j === 1) tagInfo(bu, 'α-1,6 Branch Point', 'Occurs every ~8–12 residues in glycogen, creating multiple non-reducing ends.', '#2dd4bf');
       glycGroup.add(bu, createBond(prevB, bp, 0.045, 0x2dd4bf));
       if (j === 4) bu.add(createGlowSprite('#2dd4bf', 0.65));
       prevB = bp;

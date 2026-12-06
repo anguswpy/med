@@ -73,24 +73,25 @@ export class SceneManager {
       this.raycaster.setFromCamera(this.pointer, this.camera);
       const hits = this.raycaster.intersectObjects(this.activeModule.group.children, true);
       let info = null;
+      let hitMesh = null;
       for (const h of hits) {
-        if (!h.object.visible) continue;
+        if (!this._isObjectVisible(h.object)) continue;
         let cur = h.object;
         while (cur) {
-          if (cur.userData?.info) { info = cur.userData.info; break; }
+          if (cur.userData?.info) { info = cur.userData.info; hitMesh = h.object; break; }
           cur = cur.parent;
         }
         if (info) break;
       }
       this.canvas.style.cursor = info ? 'pointer' : 'grab';
-      if (this._hoveredMesh && this._hoveredMesh !== hits[0]?.object) {
+      if (this._hoveredMesh && this._hoveredMesh !== hitMesh) {
         if (this._hoveredMesh.material && this._hoveredOrigEmissive !== undefined) {
           this._hoveredMesh.material.emissiveIntensity = this._hoveredOrigEmissive;
         }
         this._hoveredMesh = null;
       }
-      if (info && hits[0]?.object?.material && 'emissiveIntensity' in hits[0].object.material) {
-        const m = hits[0].object;
+      if (info && hitMesh?.material && 'emissiveIntensity' in hitMesh.material) {
+        const m = hitMesh;
         if (this._hoveredMesh !== m) {
           this._hoveredMesh = m;
           this._hoveredOrigEmissive = m.material.emissiveIntensity;
@@ -113,7 +114,7 @@ export class SceneManager {
       this.raycaster.setFromCamera(this.pointer, this.camera);
       const hits = this.raycaster.intersectObjects(this.activeModule.group.children, true);
       for (const h of hits) {
-        if (!h.object.visible) continue;
+        if (!this._isObjectVisible(h.object)) continue;
         let cur = h.object;
         while (cur) {
           if (cur.userData?.info) {
@@ -127,6 +128,10 @@ export class SceneManager {
     };
     this._onPointerLeave = () => {
       this.canvas.style.cursor = 'grab';
+      if (this._hoveredMesh?.material && this._hoveredOrigEmissive !== undefined) {
+        this._hoveredMesh.material.emissiveIntensity = this._hoveredOrigEmissive;
+      }
+      this._hoveredMesh = null;
       if (this.onHover) this.onHover(null, 0, 0);
     };
     this.canvas.addEventListener('pointermove', this._onPointerMove);
@@ -186,6 +191,10 @@ export class SceneManager {
   }
 
   loadModule(mod) {
+    if (this._hoveredMesh?.material && this._hoveredOrigEmissive !== undefined) {
+      this._hoveredMesh.material.emissiveIntensity = this._hoveredOrigEmissive;
+    }
+    this._hoveredMesh = null;
     if (this.activeModule) {
       this.scene.remove(this.activeModule.group);
       this._disposeObject(this.activeModule.group);
@@ -207,11 +216,20 @@ export class SceneManager {
     if (this.quizMode && this.onHover) this.onHover(null, 0, 0);
   }
 
+  _isObjectVisible(obj) {
+    let cur = obj;
+    while (cur) {
+      if (!cur.visible) return false;
+      cur = cur.parent;
+    }
+    return true;
+  }
+
   getTaggedStructures() {
     if (!this.activeModule?.group) return [];
     const seen = new Map();
     this.activeModule.group.traverse((obj) => {
-      if (obj.visible && obj.userData?.info?.title && !seen.has(obj.userData.info.title)) {
+      if (this._isObjectVisible(obj) && obj.userData?.info?.title && !seen.has(obj.userData.info.title)) {
         seen.set(obj.userData.info.title, { ...obj.userData.info, object: obj });
       }
     });

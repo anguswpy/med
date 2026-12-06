@@ -92,10 +92,10 @@ export function createLipoproteinSim() {
     if (coreInst.instanceColor) coreInst.instanceColor.needsUpdate = true;
   }
 
-  function update(dt) {
+  function update(dt, _elapsed, state) {
     const s = THREE.MathUtils.lerp(group.scale.x, targetScale, Math.min(1, dt * 6));
     group.scale.setScalar(s);
-    group.rotation.y += dt * 0.28;
+    if (state.running) group.rotation.y += dt * 0.28;
   }
 
   return {

@@ -113,8 +113,12 @@ export function renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscre
 
   dockEl.querySelectorAll('[data-sc]').forEach((b) => {
     b.addEventListener('click', () => {
-      sceneManager.setState({ scenario: b.dataset.sc });
-      renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive);
+      if (handlers.onScenarioChange) {
+        handlers.onScenarioChange(b.dataset.sc);
+      } else {
+        sceneManager.setState({ scenario: b.dataset.sc });
+        renderFigureDock(dockEl, sim, sceneManager, handlers, inFullscreen, tourActive, quizActive);
+      }
     });
   });
   dockEl.querySelector('#dock-cta').addEventListener('click', () => {

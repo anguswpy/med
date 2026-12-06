@@ -252,6 +252,15 @@ function getHandlers() {
       if (quizActive) stopQuiz();
       else startQuiz();
     },
+    onScenarioChange: (scenario) => {
+      sceneManager.setState({ scenario });
+      if (quizActive) {
+        startQuiz();
+      } else {
+        const dockEl = isFullscreen ? fsControls : document.getElementById('inline-3d-dock');
+        if (dockEl) renderFigureDock(dockEl, activeSim, sceneManager, getHandlers(), isFullscreen, tourActive, quizActive);
+      }
+    },
     onResetView: () => {
       const cam = activeSim?.cameraPresets?.[0];
       if (cam) sceneManager.focusCamera(cam.position, cam.target);

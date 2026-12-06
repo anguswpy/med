@@ -44,6 +44,7 @@ function createDashedHBond(p1, p2, dashCount = 6, color = 0x38bdf8) {
     dash.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
     g.add(dash);
   }
+  tagInfo(g, 'Hydrogen Bond', 'Electrostatic attraction between δ+ Hydrogen and δ- Oxygen/Nitrogen (~20 kJ/mol).', '#38bdf8');
   return g;
 }
 
@@ -103,6 +104,8 @@ export function createWaterHBondsSim() {
   // 3. NaCl Hydration Shell
   const na = createAtom('Na', 0.45, 0.3); na.position.set(-1.9, 0, 0);
   const cl = createAtom('Cl', 0.55, 0.3); cl.position.set(1.9, 0, 0);
+  tagInfo(na, 'Na⁺ Cation', 'Positively charged ion surrounded by δ- Oxygen atoms of water.', '#a855f7');
+  tagInfo(cl, 'Cl⁻ Anion', 'Negatively charged ion surrounded by δ+ Hydrogen atoms of water.', '#22c55e');
   solvationGroup.add(na, cl);
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2;
