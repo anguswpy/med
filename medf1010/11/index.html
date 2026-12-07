@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minerals & Vitamins — Mastery Studio</title>
+  <title>Cell Signaling & Cellular Response — Mastery Studio</title>
   <style>
     /* =====================================================================
        DESIGN TOKENS & SYSTEM-AWARE LIGHT/DARK THEME
@@ -288,25 +288,6 @@
     .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
     .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
     .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
-    .slide-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: var(--surface-2);
-      color: var(--text-muted);
-      border: 1px solid var(--border-strong);
-    }
-    .badge-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
     .kbd {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -414,7 +395,7 @@
       color: var(--text-muted);
     }
 
-    /* Mode 2: Iron Lab & Sequencers */
+    /* Mode 2: Signaling Lab */
     .sub-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -423,7 +404,7 @@
     }
     .canvas-box {
       width: 100%;
-      height: 330px;
+      height: 320px;
       border-radius: 12px;
       background: var(--bg);
       border: 1px solid var(--border-strong);
@@ -435,9 +416,9 @@
       width: 100%;
       height: 100%;
     }
-    .iron-controls {
+    .lab-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
@@ -452,15 +433,25 @@
       display: block;
       font-weight: 700;
       margin-bottom: 8px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
-    input[type="range"] {
+    .meter-track {
       width: 100%;
-      accent-color: var(--primary);
-      cursor: pointer;
+      height: 10px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      margin-top: 6px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--primary);
+      transition: width 0.25s ease, background-color 0.25s ease;
     }
 
     /* Sequencer */
@@ -502,7 +493,7 @@
     /* Mode 3: Classifiers */
     .bucket-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       margin-top: 16px;
     }
@@ -513,7 +504,7 @@
       border: 2px solid var(--border-strong);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       text-align: left;
       display: flex;
       align-items: center;
@@ -596,13 +587,18 @@
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10.5 20.5 19 12a4.95 4.95 0 1 0-7-7L3.5 13.5a4.95 4.95 0 1 0 7 7Z"></path>
-              <line x1="8.5" y1="8.5" x2="15.5" y2="15.5"></line>
+              <circle cx="12" cy="5" r="2.5"></circle>
+              <path d="M12 7.5v4"></path>
+              <path d="M7 11.5h10"></path>
+              <path d="M7 11.5v5"></path>
+              <path d="M17 11.5v5"></path>
+              <circle cx="7" cy="18.5" r="2"></circle>
+              <circle cx="17" cy="18.5" r="2"></circle>
             </svg>
           </div>
           <div>
-            <h1>Minerals & Vitamins — Mastery Studio</h1>
-            <p>MEDF1010 Lecture 10 • 45 Typing Drills • Iron Lab • 5 Classifiers • 22 Clinical MCQs</p>
+            <h1>Cell Signaling & Cellular Response — Mastery Studio</h1>
+            <p>45 Typing Drills • GPCR & CCB Simulators • 5 Classifiers • 22 Clinical MCQs</p>
           </div>
         </div>
 
@@ -622,10 +618,10 @@
       </div>
 
       <nav class="nav-tabs" aria-label="Study Modes">
-        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Active Recall Typing Drill</button>
-        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Pathway & Iron Lab</button>
-        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Rapid-Fire Classifiers</button>
-        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical & Application MCQs</button>
+        <button id="tab-typing" class="nav-tab active" onclick="switchMode('typing')">1. Typing Drill</button>
+        <button id="tab-lab" class="nav-tab" onclick="switchMode('lab')">2. Signaling Lab</button>
+        <button id="tab-class" class="nav-tab" onclick="switchMode('class')">3. Classifiers</button>
+        <button id="tab-mcq" class="nav-tab" onclick="switchMode('mcq')">4. Clinical MCQs</button>
       </nav>
     </div>
   </header>
@@ -649,10 +645,7 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div class="badge-row">
-            <span id="typing-badge" class="badge">Topic</span>
-            <span id="typing-ref" class="slide-badge">📄 Slide 4 • Notes p.1</span>
-          </div>
+          <span id="typing-badge" class="badge">Topic</span>
           <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
         </div>
 
@@ -694,73 +687,108 @@
     </section>
 
     <!-- ==========================================================
-         MODE 2: PATHWAY & IRON HOMEOSTASIS LAB
+         MODE 2: SIGNALING & AMPLIFICATION LAB
          ========================================================== -->
     <section id="mode-lab" class="hidden">
       <div class="sub-tabs">
-        <button id="lab-tab-iron" class="btn btn-primary" onclick="switchLabSub('iron')">🧲 Iron Enterocyte & Hepcidin Simulator</button>
-        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 4 Interactive Pathway Sequencers</button>
+        <button id="lab-tab-gpcr" class="btn btn-primary" onclick="switchLabSub('gpcr')">⚡ GPCR & Amplification Cascade</button>
+        <button id="lab-tab-ccb" class="btn" onclick="switchLabSub('ccb')">❤️ Muscle Contraction & CCBs</button>
+        <button id="lab-tab-seq" class="btn" onclick="switchLabSub('seq')">🔗 4 Pathway Sequencers</button>
       </div>
 
-      <!-- PART A: INTERACTIVE IRON ENTEROCYTE & HEPCIDIN SIMULATOR -->
-      <div id="lab-sub-iron" class="card">
+      <!-- SIMULATOR 1: GPCR & AMPLIFICATION CASCADE -->
+      <div id="lab-sub-gpcr" class="card">
         <div class="toolbar" style="margin-bottom:8px;">
           <div>
-            <div class="badge-row" style="margin-bottom:4px;">
-              <h2 style="margin:0; font-size:1.1rem;">Iron Enterocyte & Hepcidin Homeostasis Simulator</h2>
-              <span class="slide-badge">📄 Slides 34–38 • Notes p.3</span>
-            </div>
-            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Toggle dietary iron form, Vitamin C, plasma iron/hepcidin levels, and hemochromatosis mutation to watch real-time absorption & ferroportin regulation.</p>
+            <h2 style="margin:0; font-size:1.1rem;">GPCR & Signal Amplification Simulator</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Test Gs, Gi, and Gq coupling with Agonist/Antagonist ligands and Protein Phosphatase (PP) reset.</p>
           </div>
-          <span id="iron-status-badge" class="badge ok">Normal Homeostasis (20–50% Transferrin Sat)</span>
+          <span id="gpcr-amp-badge" class="badge ok">Amplification: 100× (Active)</span>
         </div>
 
         <div class="canvas-box">
-          <canvas id="iron-canvas"></canvas>
+          <canvas id="gpcr-canvas"></canvas>
         </div>
 
-        <div class="iron-controls">
+        <div class="lab-controls">
           <div class="ctrl-card">
-            <label class="title">1. Dietary Iron Source</label>
+            <label class="title">1. G-Protein Subtype</label>
             <div style="display:flex; gap:6px;">
-              <button id="btn-src-heme" class="btn btn-primary" style="flex:1; font-size:0.76rem;" onclick="setIronSource('heme')">Heme-Fe²⁺ (Animal)</button>
-              <button id="btn-src-nonheme" class="btn" style="flex:1; font-size:0.76rem;" onclick="setIronSource('nonheme')">Non-Heme Fe³⁺ (Plant)</button>
+              <button id="btn-g-gs" class="btn btn-primary" style="flex:1;" onclick="setGProtein('Gs')">Gs (AC ↑)</button>
+              <button id="btn-g-gi" class="btn" style="flex:1;" onclick="setGProtein('Gi')">Gi (AC ↓)</button>
+              <button id="btn-g-gq" class="btn" style="flex:1;" onclick="setGProtein('Gq')">Gq (PLC ↑)</button>
             </div>
           </div>
 
           <div class="ctrl-card">
-            <label class="title">2. Vitamin C Coenzyme (Dcytb)</label>
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
-              <input id="chk-vitc" type="checkbox" checked onchange="updateIronReadout()" />
-              <span>Vitamin C Present (Reduces Fe³⁺ → Fe²⁺)</span>
-            </label>
+            <label class="title">2. Ligand State</label>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-lig-ag" class="btn btn-primary" style="flex:1; font-size:0.75rem;" onclick="setLigand('agonist')">Agonist (ON)</button>
+              <button id="btn-lig-ant" class="btn" style="flex:1; font-size:0.75rem;" onclick="setLigand('antagonist')">Antagonist (OFF)</button>
+              <button id="btn-lig-none" class="btn" style="flex:1; font-size:0.75rem;" onclick="setLigand('none')">None</button>
+            </div>
           </div>
 
           <div class="ctrl-card">
-            <label class="title">3. Plasma Iron / Hepcidin (<span id="iron-sat-val">35%</span> Sat)</label>
-            <input id="slider-iron" type="range" min="0" max="100" step="1" value="38" oninput="updateIronReadout()" />
+            <label class="title">3. Second Messenger (<span id="gpcr-meter-lbl">cAMP: High</span>)</label>
+            <div class="meter-track"><div id="gpcr-meter-fill" class="meter-fill" style="width:85%;"></div></div>
           </div>
 
           <div class="ctrl-card">
-            <label class="title">4. Genetic Pathology</label>
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:var(--danger);">
-              <input id="chk-hemo" type="checkbox" onchange="updateIronReadout()" />
-              <span>Hepcidin/Ferroportin Mutation (Primary Hemochromatosis)</span>
-            </label>
+            <label class="title">4. Termination / Reset</label>
+            <button class="btn" style="width:100%;" onclick="triggerPhosphatase()">🧹 Trigger Phosphatase (PP) Reset</button>
           </div>
         </div>
 
-        <div id="iron-explain" class="feedback-box" style="margin-top:12px; background:var(--surface-2); font-size:0.85rem;"></div>
+        <div id="gpcr-summary" class="feedback-box" style="margin-top:12px; background:var(--surface-2); font-size:0.85rem;"></div>
       </div>
 
-      <!-- PART B: 4 INTERACTIVE STEP SEQUENCERS -->
+      <!-- SIMULATOR 2: MUSCLE CONTRACTION & CCBs -->
+      <div id="lab-sub-ccb" class="card hidden">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">Muscle Contraction & Calcium Channel Blockers (CCBs)</h2>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Observe L-type voltage-gated Ca²⁺ influx, Sarcoplasmic Reticulum (SR) release, and antihypertensive blockade.</p>
+          </div>
+          <span id="ccb-bp-badge" class="badge ok">Blood Pressure: Normal</span>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="ccb-canvas"></canvas>
+        </div>
+
+        <div class="lab-controls">
+          <div class="ctrl-card">
+            <label class="title">Clinical Scenario Preset</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btn-ccb-norm" class="btn btn-primary" style="flex:1; font-size:0.76rem;" onclick="setCcbMode('normal')">Normal Stimulation</button>
+              <button id="btn-ccb-htn" class="btn" style="flex:1; font-size:0.76rem;" onclick="setCcbMode('htn')">Uncontrolled (HTN)</button>
+              <button id="btn-ccb-ccb" class="btn" style="flex:1; font-size:0.76rem;" onclick="setCcbMode('ccb')">Calcium Channel Blocker</button>
+            </div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">Cytosolic [Ca²⁺] Level (<span id="ccb-ca-lbl">Moderate</span>)</label>
+            <div class="meter-track"><div id="ccb-ca-fill" class="meter-fill" style="width:55%;"></div></div>
+          </div>
+
+          <div class="ctrl-card">
+            <label class="title">Arterial Tone & BP</label>
+            <div id="ccb-tone-lbl" style="font-weight:700; font-size:0.9rem; color:var(--primary);">Balanced Tone • Normal BP</div>
+          </div>
+        </div>
+
+        <div id="ccb-summary" class="feedback-box" style="margin-top:12px; background:var(--surface-2); font-size:0.85rem;"></div>
+      </div>
+
+      <!-- SECTION B: 4 INTERACTIVE PATHWAY SEQUENCERS -->
       <div id="lab-sub-seq" class="card hidden">
         <div class="toolbar">
           <div class="pill-group">
-            <button class="pill active" id="seq-pill-vitd" onclick="loadSequence('vitd')">1. Vitamin D Activation (5)</button>
-            <button class="pill" id="seq-pill-vita" onclick="loadSequence('vita')">2. Vitamin A Visual Cycle (5)</button>
-            <button class="pill" id="seq-pill-b12" onclick="loadSequence('b12')">3. Vitamin B12 Absorption (5)</button>
-            <button class="pill" id="seq-pill-vitk" onclick="loadSequence('vitk')">4. Vitamin K & Warfarin (5)</button>
+            <button class="pill active" id="seq-pill-beta" onclick="loadSequence('beta')">1. β-Adrenergic Gs (6)</button>
+            <button class="pill" id="seq-pill-ins" onclick="loadSequence('ins')">2. Insulin → GLUT4 (5)</button>
+            <button class="pill" id="seq-pill-nr1" onclick="loadSequence('nr1')">3. Class I Nuclear (4)</button>
+            <button class="pill" id="seq-pill-nr2" onclick="loadSequence('nr2')">4. Class II Nuclear (4)</button>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
@@ -768,10 +796,7 @@
           </div>
         </div>
 
-        <div class="badge-row" style="margin-bottom:10px;">
-          <span id="seq-ref" class="slide-badge">📄 Slides 12–14 • Notes p.1</span>
-          <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin:0;"></p>
-        </div>
+        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
         <div id="seq-container"></div>
         <div id="seq-feedback" class="feedback-box hidden"></div>
       </div>
@@ -784,11 +809,11 @@
       <div class="card">
         <div class="toolbar">
           <div class="pill-group">
-            <button class="pill active" id="cdeck-bcomp" onclick="loadClassifier('bcomp')">1. Vitamin B Coenzymes (10)</button>
-            <button class="pill" id="cdeck-fatsol" onclick="loadClassifier('fatsol')">2. Fat-Soluble Def vs Tox (10)</button>
-            <button class="pill" id="cdeck-anemia" onclick="loadClassifier('anemia')">3. Anemia & MCV (10)</button>
-            <button class="pill" id="cdeck-ironp" onclick="loadClassifier('ironp')">4. Iron Proteins & Enzymes (9)</button>
-            <button class="pill" id="cdeck-solub" onclick="loadClassifier('solub')">5. Solubility & Type (10)</button>
+            <button class="pill active" id="cdeck-modes" onclick="loadClassifier('modes')">1. Signaling Modes (10)</button>
+            <button class="pill" id="cdeck-rec" onclick="loadClassifier('rec')">2. Receptor Families (10)</button>
+            <button class="pill" id="cdeck-gprot" onclick="loadClassifier('gprot')">3. G-Protein Subtypes (9)</button>
+            <button class="pill" id="cdeck-nuc" onclick="loadClassifier('nuc')">4. Class I vs II Nuclear (8)</button>
+            <button class="pill" id="cdeck-pharm" onclick="loadClassifier('pharm')">5. Responses & Pharm (8)</button>
           </div>
           <div style="display:flex; gap:10px; align-items:center;">
             <span id="class-score" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--success);">Score: 0</span>
@@ -797,12 +822,9 @@
         </div>
 
         <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
-            <div class="badge-row">
-              <span id="class-progress">Item 1</span>
-              <span id="class-ref" class="slide-badge">📄 Slide 23 • Notes p.2</span>
-            </div>
-            <span>Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <span id="class-progress">Item 1</span>
+            <span>Keys <kbd class="kbd">1–6</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
           </div>
           <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
           <div id="class-buckets" class="bucket-grid"></div>
@@ -818,7 +840,7 @@
       <div class="toolbar">
         <div id="mcq-pills" class="pill-group"></div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0</span>
+          <span id="mcq-score-pill" style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--success);">MCQ Score: 0/0 (0%)</span>
           <button class="btn" onclick="shuffleMCQs()">🔀 Shuffle</button>
           <span id="mcq-counter" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); font-weight:700;">1 / 22</span>
         </div>
@@ -828,10 +850,7 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <div class="badge-row">
-            <span id="mcq-badge" class="badge">Topic</span>
-            <span id="mcq-ref" class="slide-badge">📄 Slide 8 • Notes p.1</span>
-          </div>
+          <span id="mcq-badge" class="badge">Topic</span>
           <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
         </div>
 
@@ -850,11 +869,11 @@
 
   </main>
 
-  <!-- Custom Reset Confirmation Modal (No window.confirm) -->
+  <!-- Custom Reset Confirmation Modal -->
   <div id="reset-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 style="margin:0 0 8px; font-size:1.05rem;">Reset All Progress?</h3>
-      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This will clear your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--text-muted);">This clears your saved Mastery %, XP, Streak, MCQ stats, and Missed Items from local storage.</p>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn" onclick="closeResetModal()">Cancel</button>
         <button class="btn btn-danger-active" onclick="confirmResetProgress()">Reset Progress</button>
@@ -870,226 +889,217 @@
        ========================================================================= */
     const TOPICS = [
       'All',
-      'Classifications',
-      'Vitamins A & D',
-      'Vitamin K & Warfarin',
-      'B Complex',
-      'Iron & Anemias'
+      'Signaling Modes',
+      'Ligands & Receptors',
+      'GPCR & 2nd Messengers',
+      'RTK & Nuclear',
+      'Amplification & CCBs'
     ];
 
     const TYPING_CARDS = [
-      // Classifications (1-5)
-      { id:'c1', topic:'Classifications', ref:'Slide 4 • Notes p.1', prompt:'The Latin root "vita" in vitamin means [___].', answer:'life', aliases:['life'], exp:'Vitamins are organic life-essential micronutrients.' },
-      { id:'c2', topic:'Classifications', ref:'Slide 4 • Notes p.1', prompt:'Vitamins A, D, E, and K are [___] vitamins stored in the liver and adipose tissue.', answer:'fat-soluble', aliases:['fat soluble','fat-soluble','lipid soluble','lipid-soluble'], exp:'Fat-soluble vitamins dissolve in non-polar matrices and can accumulate to toxic levels.' },
-      { id:'c3', topic:'Classifications', ref:'Slide 4 • Notes p.1', prompt:'Within the Vitamin B complex, B9 and B12 belong to the [___] functional subgroup.', answer:'hematopoietic', aliases:['hematopoietic','haematopoietic'], exp:'Folic acid (B9) and Cobalamin (B12) are essential for blood cell formation.' },
-      { id:'c4', topic:'Classifications', ref:'Slide 4 • Notes p.1', prompt:'Within the Vitamin B complex, Vitamin B6 (pyridoxine) is specifically classified under [___] metabolism.', answer:'amino acid', aliases:['amino acid','amino acid metabolism'], exp:'Vitamin B6 (PLP) drives transamination in amino acid metabolism.' },
-      { id:'c5', topic:'Classifications', ref:'Slide 4 • Notes p.1', prompt:'Vitamin C and the Vitamin B complex are [___] vitamins that are readily excreted in urine.', answer:'water-soluble', aliases:['water soluble','water-soluble'], exp:'Water-soluble vitamins generally require regular dietary intake.' },
+      // 1-8: Signaling Modes
+      { id:'c1', topic:'Signaling Modes', prompt:'Signaling molecules (e.g., local testosterone/DHT) synthesized and acting inside the same cell without extracellular release exemplify [___] signaling.', answer:'intracrine', aliases:['intracrine signaling'], exp:'Intracrine signals bind intracellular receptors (like androgen receptors) without leaving the cell.' },
+      { id:'c2', topic:'Signaling Modes', prompt:'When a cell secretes a ligand (e.g., cancer cell growth factors) that binds receptors on its own surface, it is [___] signaling.', answer:'autocrine', aliases:['autocrine signaling'], exp:'Autocrine signaling allows a cell to stimulate its own division or function.' },
+      { id:'c3', topic:'Signaling Modes', prompt:'Cardiac myocytes transfer ions directly between adjacent cells for synchronized heart contraction via juxtacrine [___].', answer:'gap junctions', aliases:['gap junction'], exp:'Gap junctions are direct physical tunnels enabling rapid ion and small-molecule transfer.' },
+      { id:'c4', topic:'Signaling Modes', prompt:'Contact-dependent juxtacrine immune activation occurs when T-cell surface [___] binds CD40 receptors on B cells or APCs.', answer:'CD40L', aliases:['cd40 ligand','cd40','cd154'], exp:'Surface-bound CD40L/CD40 interactions require direct cell-to-cell contact.' },
+      { id:'c5', topic:'Signaling Modes', prompt:'Local diffusion of VEGF to neighboring endothelial cells in the same tissue to promote capillary growth is [___] signaling.', answer:'paracrine', aliases:['paracrine signaling'], exp:'Paracrine ligands act locally on nearby target cells within the same tissue.' },
+      { id:'c6', topic:'Signaling Modes', prompt:'A specialized nervous-system paracrine mechanism where neurotransmitters like serotonin cross a synaptic cleft is [___] signaling.', answer:'synaptic', aliases:['synaptic signaling'], exp:'Synaptic signaling delivers rapid, localized messages between neurons or target tissues.' },
+      { id:'c7', topic:'Signaling Modes', prompt:'Long-distance communication where hormones like insulin travel through the bloodstream to distant tissues is [___] signaling.', answer:'endocrine', aliases:['endocrine signaling'], exp:'Endocrine hormones enter blood vessels to regulate distant organs.' },
+      { id:'c8', topic:'Signaling Modes', prompt:'Cell signaling proceeds through three core phases: Reception, [___], and Response.', answer:'transduction', aliases:['signal transduction'], exp:'Reception (ligand binding) → Transduction (biochemical relay) → Cellular Response.' },
 
-      // Vitamins A & D (6-22)
-      { id:'c6', topic:'Vitamins A & D', ref:'Slides 6–7 • Notes p.1', prompt:'Preformed Vitamin A from animal products is stored in the liver as [___] after transport via chylomicrons.', answer:'retinyl esters', aliases:['retinyl ester','retinyl esters'], exp:'Retinol is esterified with a long-chain fatty acid for hepatic storage.' },
-      { id:'c7', topic:'Vitamins A & D', ref:'Slide 7 • Notes p.1', prompt:'Plant-derived provitamin A in vegetables is [___], which enterocytes convert to retinal and then retinol.', answer:'beta-carotene', aliases:['beta-carotene','beta carotene','b-carotene','β-carotene'], exp:'Enterocytes convert β-carotene → retinal → retinol → retinyl ester.' },
-      { id:'c8', topic:'Vitamins A & D', ref:'Slide 8 • Notes p.1', prompt:'In the bloodstream, Retinol Binding Protein (RBP) binds to [___] to prevent glomerular filtration in the kidneys.', answer:'transthyretin', aliases:['transthyretin','ttr'], exp:'Both RBP and transthyretin are synthesized by the liver; complexing increases molecular mass.' },
-      { id:'c9', topic:'Vitamins A & D', ref:'Slides 6, 8 • Notes p.1', prompt:'In rod cells, 11-cis retinal combines with opsin protein to form the visual pigment [___].', answer:'rhodopsin', aliases:['rhodopsin'], exp:'Rhodopsin (11-cis retinal + opsin) is the light-sensitive visual pigment.' },
-      { id:'c10', topic:'Vitamins A & D', ref:'Slide 8 • Notes p.1', prompt:'Light triggers [___] of 11-cis retinal in rhodopsin into all-trans retinal to initiate vision.', answer:'photochemical isomerization', aliases:['photochemical isomerization','photoisomerization','isomerization'], exp:'Photochemical isomerization splits rhodopsin into all-trans retinal + opsin, firing sight impulses.' },
-      { id:'c11', topic:'Vitamins A & D', ref:'Slides 6, 9 • Notes p.1', prompt:'Retinol is oxidized to [___], which binds intracellular receptors to regulate epithelial tissue differentiation.', answer:'retinoic acid', aliases:['retinoic acid','all-trans retinoic acid'], exp:'Retinoic acid enters the nucleus bound to its receptor to activate target gene transcription.' },
-      { id:'c12', topic:'Vitamins A & D', ref:'Slide 10 • Notes p.1', prompt:'Vitamin A deficiency causes night blindness, medically termed [___], and corneal keratinization (xerophthalmia).', answer:'nyctalopia', aliases:['nyctalopia'], exp:'Inadequate rhodopsin impairs low-light vision (nyctalopia).' },
-      { id:'c13', topic:'Vitamins A & D', ref:'Slide 11 • Notes p.1', prompt:'Excessive Vitamin A supplementation during pregnancy can cause fetal developmental defects known as [___].', answer:'teratogenesis', aliases:['teratogenesis','teratogenicity'], exp:'Hypervitaminosis A also causes hair loss, dry skin, and hepatomegaly.' },
-      { id:'c14', topic:'Vitamins A & D', ref:'Slide 12 • Notes p.1', prompt:'Plant-derived Vitamin D2 is called [___].', answer:'ergocalciferol', aliases:['ergocalciferol'], exp:'Ergocalciferol (D2) is initially inactive and requires hepatic and renal hydroxylation.' },
-      { id:'c15', topic:'Vitamins A & D', ref:'Slide 12 • Notes p.1', prompt:'Animal-derived and skin-synthesized Vitamin D3 is called [___].', answer:'cholecalciferol', aliases:['cholecalciferol'], exp:'Sunlight converts 7-dehydrocholesterol in the skin into cholecalciferol (D3).' },
-      { id:'c16', topic:'Vitamins A & D', ref:'Slide 13 • Notes p.1', prompt:'In the liver, inactive Vitamin D undergoes its first hydroxylation by [___] to form 25-OH Vitamin D3.', answer:'25-hydroxylase', aliases:['25-hydroxylase','25 hydroxylase'], exp:'25-OH Vitamin D3 circulates in serum or is stored in the liver.' },
-      { id:'c17', topic:'Vitamins A & D', ref:'Slide 13 • Notes p.1', prompt:'In the kidneys, 25-OH Vitamin D3 is activated by [___] to form 1,25-(OH)2 Vitamin D3.', answer:'1-hydroxylase', aliases:['1-hydroxylase','1 hydroxylase','1-alpha-hydroxylase','1 alpha hydroxylase'], exp:'Chronic kidney disease impairs renal 1-hydroxylase, causing Hypovitaminosis D.' },
-      { id:'c18', topic:'Vitamins A & D', ref:'Slides 13–14 • Notes p.1', prompt:'The biologically active form of Vitamin D3 (1,25-OH Vitamin D3) is called [___].', answer:'calcitriol', aliases:['calcitriol'], exp:'Calcitriol increases plasma Ca2+ via the intestine, bone, and kidneys.' },
-      { id:'c19', topic:'Vitamins A & D', ref:'Slide 14 • Notes p.1', prompt:'In intestinal mucosal cells, calcitriol stimulates synthesis of the calcium-binding protein [___] to boost Ca2+ absorption.', answer:'calbindin', aliases:['calbindin'], exp:'Calbindin pulls dietary Ca2+ across intestinal mucosal cells.' },
-      { id:'c20', topic:'Vitamins A & D', ref:'Slide 14 • Notes p.1', prompt:'In bone, calcitriol facilitates bone-building cells called [___] to perform calcium mineralization.', answer:'osteoblasts', aliases:['osteoblasts','osteoblast'], exp:'Osteoblasts mineralize the collagen bone matrix with Ca2+ salts.' },
-      { id:'c21', topic:'Vitamins A & D', ref:'Slide 15 • Notes p.1', prompt:'Vitamin D deficiency in children causes [___], characterized by soft, pliable bones due to incomplete Ca2+ mineralization.', answer:'rickets', aliases:['rickets'], exp:'In adults, Vitamin D deficiency leads to osteomalacia and high fracture risk.' },
-      { id:'c22', topic:'Vitamins A & D', ref:'Slide 16 • Notes p.2', prompt:'Hypervitaminosis D causes high serum calcium ([___]), muscle weakness, hypercalciuria, and renal calculi (kidney stones).', answer:'hypercalcemia', aliases:['hypercalcemia','hypercalcaemia'], exp:'Excessive Vitamin D supplements drive dangerous calcium elevation.' },
+      // 9-16: Ligands & Receptors
+      { id:'c9', topic:'Ligands & Receptors', prompt:'A ligand that binds and activates a receptor to switch the signaling system "ON" is an [___].', answer:'agonist', aliases:['agonists'], exp:'Agonists induce a conformational change that activates downstream signaling.' },
+      { id:'c10', topic:'Ligands & Receptors', prompt:'A ligand that binds a receptor and blocks agonist activation, keeping the system "OFF", is an [___].', answer:'antagonist', aliases:['antagonists'], exp:'Antagonists occupy binding sites as inhibitors without triggering activation.' },
+      { id:'c11', topic:'Ligands & Receptors', prompt:'Specific activating or inhibitory receptor binding sites are discovered through genomics and [___].', answer:'structural biology', aliases:['structural'], exp:'Genomics and structural biology map receptor pockets for drug design.' },
+      { id:'c12', topic:'Ligands & Receptors', prompt:'Ligand-gated ion channels (also called [___] receptors) consist of 4–5 homologous subunits and respond within milliseconds.', answer:'ionotropic', aliases:['ionotropic receptors'], exp:'Direct ion flux (Na+, K+, Ca2+, Cl-) alters membrane potential in milliseconds.' },
+      { id:'c13', topic:'Ligands & Receptors', prompt:'The pentameric [___] receptor has 2 acetylcholine binding sites on its α subunits and conducts cations (Na+) to cause depolarization.', answer:'nicotinic acetylcholine', aliases:['nachr','nicotinic','nicotinic ach'], exp:'Adult muscle nAChR (2 α1, β1, δ, ε) drives rapid neuromuscular depolarization.' },
+      { id:'c14', topic:'Ligands & Receptors', prompt:'The largest receptor superfamily, composed of 7 transmembrane α-helices acting within seconds, is the [___] (metabotropic receptor).', answer:'GPCR', aliases:['g-protein-coupled receptor','g protein coupled receptor','gpcrs'], exp:'GPCRs couple to intracellular heterotrimeric G-proteins to regulate effectors.' },
+      { id:'c15', topic:'Ligands & Receptors', prompt:'Single-transmembrane receptors with an intracellular kinase domain (e.g., insulin receptor) that typically act within minutes are [___] receptors.', answer:'kinase-linked', aliases:['kinase linked','rtk','receptor tyrosine kinase'], exp:'Kinase-linked receptors phosphorylate tyrosine residues and recruit signaling proteins.' },
+      { id:'c16', topic:'Ligands & Receptors', prompt:'Intracellular [___] receptors contain LBD, DBD, and transactivation domains and regulate gene transcription over hours.', answer:'nuclear', aliases:['nuclear receptors'], exp:'Lipid-soluble ligands cross the membrane to modulate transcription via nuclear receptors.' },
 
-      // Vitamin K & Warfarin (23-28)
-      { id:'c23', topic:'Vitamin K & Warfarin', ref:'Slide 17 • Notes p.2', prompt:'Plant-derived Vitamin K1 is called [___].', answer:'phylloquinone', aliases:['phylloquinone'], exp:'Phylloquinone (K1) is abundant in kale and dark green leafy vegetables.' },
-      { id:'c24', topic:'Vitamin K & Warfarin', ref:'Slide 17 • Notes p.2', prompt:'Vitamin K2, synthesized by commensal intestinal bacteria, is called [___] (menaquinone-4).', answer:'menaquinone', aliases:['menaquinone','menaquinone-4','menaquinone 4'], exp:'Both K1 and K2 support blood clotting factor maturation.' },
-      { id:'c25', topic:'Vitamin K & Warfarin', ref:'Slide 18 • Notes p.2', prompt:'Vitamin K is an essential coenzyme for [___], which adds -COO- groups to glutamyl residues of clotting factors II, VII, IX, and X.', answer:'gamma-glutamyl carboxylase', aliases:['gamma-glutamyl carboxylase','gamma glutamyl carboxylase','γ-glutamyl carboxylase'], exp:'γ-Carboxyglutamyl residues enable clotting factors to bind calcium and form clots.' },
-      { id:'c26', topic:'Vitamin K & Warfarin', ref:'Slide 18 • Notes p.2', prompt:'Oxidized Vitamin K is recycled back to its active form by [___] (Vitamin K epoxide reductase).', answer:'VKOR', aliases:['vkor','vitamin k epoxide reductase'], exp:'VKOR continuously regenerates active Vitamin K in the liver.' },
-      { id:'c27', topic:'Vitamin K & Warfarin', ref:'Slide 19 • Notes p.2', prompt:'The anticoagulant [___] acts as a competitive inhibitor of VKOR, preventing Vitamin K recycling and clot formation.', answer:'warfarin', aliases:['warfarin'], exp:'Warfarin blocks γ-carboxylation of factors II, VII, IX, and X.' },
-      { id:'c28', topic:'Vitamin K & Warfarin', ref:'Slide 20 • Notes p.2', prompt:'Newborns receive a prophylactic intramuscular Vitamin K injection because their [___] intestines lack bacteria to synthesize Vitamin K2.', answer:'sterile', aliases:['sterile','bacteria-free','germ-free'], exp:'A single IM Vitamin K shot prevents hemorrhagic disease of the newborn.' },
+      // 17-25: GPCR & 2nd Messengers
+      { id:'c17', topic:'GPCR & 2nd Messengers', prompt:'The [___] G-protein pathway activates adenylyl cyclase, increasing cAMP and activating Protein Kinase A (PKA).', answer:'Gs', aliases:['g-s','gas','g alpha s'], exp:'Gs is the stimulatory G-protein driving cAMP–PKA phosphorylation.' },
+      { id:'c18', topic:'GPCR & 2nd Messengers', prompt:'The [___] G-protein pathway inhibits adenylyl cyclase, decreasing intracellular cAMP and PKA phosphorylation.', answer:'Gi', aliases:['g-i','gai','g alpha i'], exp:'Gi is the inhibitory G-protein opposing Gs on adenylyl cyclase.' },
+      { id:'c19', topic:'GPCR & 2nd Messengers', prompt:'The Gq pathway activates [___] (PLC), which cleaves membrane PIP2 into IP3 and DAG.', answer:'phospholipase C', aliases:['plc','plc beta','plc-beta'], exp:'PLC generates two second messengers simultaneously: IP3 and DAG.' },
+      { id:'c20', topic:'GPCR & 2nd Messengers', prompt:'In the Gq cascade, [___] (inositol trisphosphate) diffuses to the ER to trigger intracellular Ca2+ release.', answer:'IP3', aliases:['inositol trisphosphate','inositol 1,4,5-trisphosphate'], exp:'IP3 opens ER calcium channels, raising cytosolic Ca2+.' },
+      { id:'c21', topic:'GPCR & 2nd Messengers', prompt:'In the Gq cascade, diacylglycerol (DAG) together with Ca2+ activates [___] (PKC).', answer:'Protein Kinase C', aliases:['pkc'], exp:'PKC phosphorylates downstream substrates to execute Gq responses.' },
+      { id:'c22', topic:'GPCR & 2nd Messengers', prompt:'The five classic second messengers are cAMP, IP3, Ca2+, DAG, and [___].', answer:'cGMP', aliases:['cyclic gmp','cyclic guanosine monophosphate'], exp:'Second messengers are rapidly synthesized or released intracellularly.' },
+      { id:'c23', topic:'GPCR & 2nd Messengers', prompt:'Beta-adrenergic receptors bind [___] (such as epinephrine and norepinephrine) within their 7TM pocket.', answer:'catecholamines', aliases:['catecholamine','epinephrine','adrenaline','norepinephrine'], exp:'Catecholamines trigger a conformational change in β-adrenergic receptors.' },
+      { id:'c24', topic:'GPCR & 2nd Messengers', prompt:'Beta-adrenergic receptors primarily couple to the [___] G-protein to elevate cAMP and activate PKA.', answer:'Gs', aliases:['gs protein'], exp:'β-adrenergic receptor → Gs → Adenylyl Cyclase → cAMP → PKA.' },
+      { id:'c25', topic:'GPCR & 2nd Messengers', prompt:'The amplifier enzyme [___] catalyzes the conversion of ATP into cAMP + PPi.', answer:'adenylyl cyclase', aliases:['adenylate cyclase','ac'], exp:'Repeated catalytic turnovers of adenylyl cyclase amplify the cAMP signal.' },
 
-      // B Complex (29-40)
-      { id:'c29', topic:'B Complex', ref:'Slide 23 • Notes p.2', prompt:'Vitamin B1 (thiamine) is charged by ATP into [___] (thiamine pyrophosphate), a coenzyme for pyruvate dehydrogenase.', answer:'TPP', aliases:['tpp','thiamine pyrophosphate'], exp:'TPP is essential for pyruvate dehydrogenase and energy metabolism.' },
-      { id:'c30', topic:'B Complex', ref:'Slide 23 • Notes p.2', prompt:'Vitamin B1 deficiency causes limb numbness and weakness known as [___], or Wernicke-Korsakoff syndrome in chronic alcoholism.', answer:'beri-beri', aliases:['beri-beri','beriberi','beri beri'], exp:'Chronic alcohol abuse impairs intestinal Vitamin B1 absorption.' },
-      { id:'c31', topic:'B Complex', ref:'Slide 24 • Notes p.2', prompt:'Vitamin B2 (riboflavin) forms the active redox coenzymes [___].', answer:'FMN and FAD', aliases:['fmn and fad','fad and fmn','fmn, fad','fad, fmn'], exp:'FMN and FAD participate in mitochondrial oxidation-reduction pathways.' },
-      { id:'c32', topic:'B Complex', ref:'Slide 24 • Notes p.2', prompt:'Vitamin B3 ([___]) is required to generate the electron carriers NAD+ and NADP+.', answer:'niacin', aliases:['niacin','nicotinic acid'], exp:'NAD+ and NADP+ are key redox coenzymes for cellular energy production.' },
-      { id:'c33', topic:'B Complex', ref:'Slide 25 • Notes p.2', prompt:'Vitamin B5 ([___]) is a structural component of Coenzyme A (CoA) for acyl group transfer.', answer:'pantothenic acid', aliases:['pantothenic acid','pantothenate'], exp:'CoA-SH carries acyl groups (e.g., Acetyl-CoA).' },
-      { id:'c34', topic:'B Complex', ref:'Slide 25 • Notes p.2', prompt:'Vitamin B6 (pyridoxine) is the precursor of [___] (pyridoxal phosphate), required for amino acid transamination.', answer:'PLP', aliases:['plp','pyridoxal phosphate'], exp:'Transamination transfers an amino group onto a keto-acid to form a new amino acid.' },
-      { id:'c35', topic:'B Complex', ref:'Slide 25 • Notes p.2', prompt:'Vitamin B7 ([___]) serves as a coenzyme in carboxylation reactions to transfer CO2 groups.', answer:'biotin', aliases:['biotin'], exp:'Biotin carries CO2 via an amide linkage for carboxylation.' },
-      { id:'c36', topic:'B Complex', ref:'Slide 26 • Notes p.2', prompt:'Vitamin B9 (folic acid) is reduced to its active coenzyme form [___] (tetrahydrofolate) to transfer one-carbon units from serine, glycine, and histidine.', answer:'THF', aliases:['thf','tetrahydrofolate'], exp:'THF is essential for amino acid synthesis and purine/pyrimidine DNA base synthesis.' },
-      { id:'c37', topic:'B Complex', ref:'Slide 28 • Notes p.2', prompt:'Maternal Vitamin B9 deficiency increases the risk of [___] such as spina bifida and anencephaly.', answer:'neural tube defects', aliases:['neural tube defects','ntds','ntd','neural tube defect'], exp:'Adequate folate during pregnancy is critical for neural tube closure.' },
-      { id:'c38', topic:'B Complex', ref:'Slide 29 • Notes p.2', prompt:'Vitamin B12 ([___]) is found exclusively in animal-derived foods, so strict vegans require supplementation.', answer:'cobalamin', aliases:['cobalamin','cyanocobalamin'], exp:'Active coenzyme forms are methylcobalamin and 5\'-deoxyadenosylcobalamin.' },
-      { id:'c39', topic:'B Complex', ref:'Slide 31 • Notes p.2', prompt:'In the stomach, Vitamin B12 first binds to [___] (a glycoprotein) to protect it from gastric acid degradation.', answer:'R-protein', aliases:['r-protein','r protein','haptocorrin'], exp:'Pancreatic proteases later cleave R-protein in the duodenum.' },
-      { id:'c40', topic:'B Complex', ref:'Slides 30–31 • Notes p.2', prompt:'Gastric [___] secrete both gastric acid and Intrinsic Factor (IF), which binds B12 in the duodenum for absorption in the ileum.', answer:'parietal cells', aliases:['parietal cells','parietal cell','gastric parietal cells'], exp:'Autoimmune destruction of parietal cells or gastrectomy causes pernicious anemia.' },
+      // 26-35: RTK & Nuclear
+      { id:'c26', topic:'RTK & Nuclear', prompt:'Ligand binding to receptor tyrosine kinases induces dimerization and [___] on intracellular tyrosine residues.', answer:'autophosphorylation', aliases:['tyrosine autophosphorylation','phosphorylation'], exp:'Phosphotyrosines serve as docking sites for downstream signaling proteins.' },
+      { id:'c27', topic:'RTK & Nuclear', prompt:'The RTK [___] pathway is primarily involved in cell proliferation and differentiation.', answer:'MAPK/ERK', aliases:['mapk','erk','mapk erk'], exp:'MAPK/ERK drives growth, division, and differentiation.' },
+      { id:'c28', topic:'RTK & Nuclear', prompt:'The RTK [___] pathway is critical for cell survival (anti-apoptosis) and metabolism.', answer:'PI3K/Akt', aliases:['pi3k akt','pi3k','akt'], exp:'PI3K/Akt promotes cell survival and insulin-mediated glucose uptake.' },
+      { id:'c29', topic:'RTK & Nuclear', prompt:'The [___] pathway mediates rapid transcriptional responses to cytokines (often via JAK-associated receptors).', answer:'STAT', aliases:['jak-stat','jak stat','stat pathway'], exp:'Cytokine receptors activate associated JAK kinases to phosphorylate STAT proteins.' },
+      { id:'c30', topic:'RTK & Nuclear', prompt:'Autophosphorylated insulin receptors recruit and phosphorylate [___] (insulin receptor substrates).', answer:'IRS', aliases:['insulin receptor substrates','insulin receptor substrate'], exp:'Phosphorylated IRS docks PI3K to launch the Akt cascade.' },
+      { id:'c31', topic:'RTK & Nuclear', prompt:'Insulin-activated PI3K/Akt signaling promotes translocation of [___] vesicles to the plasma membrane for glucose entry.', answer:'GLUT4', aliases:['glut-4','glut 4','glucose transporter 4'], exp:'GLUT4 insertion rapidly lowers blood glucose within minutes.' },
+      { id:'c32', topic:'RTK & Nuclear', prompt:'Class I nuclear receptors reside in the cytoplasm, bind mainly endocrine steroids, and operate on DNA as [___].', answer:'homodimers', aliases:['homodimer'], exp:'Class I receptors (e.g., glucocorticoid, androgen) form homodimers after nuclear entry.' },
+      { id:'c33', topic:'RTK & Nuclear', prompt:'Unliganded Class I nuclear receptors are held inactive in the cytoplasm bound to [___] (HSPs).', answer:'heat shock proteins', aliases:['hsps','hsp','heat-shock proteins'], exp:'Ligand binding triggers HSP dissociation and nuclear translocation.' },
+      { id:'c34', topic:'RTK & Nuclear', prompt:'Class II nuclear receptors reside permanently in the nucleus, bind mainly lipid ligands, and operate as [___].', answer:'heterodimers', aliases:['heterodimer'], exp:'Class II receptors stay bound to DNA in the nucleus as heterodimers.' },
+      { id:'c35', topic:'RTK & Nuclear', prompt:'When a lipid ligand binds a Class II nuclear receptor, the [___] dissociates and a coactivator is recruited to start transcription.', answer:'corepressor', aliases:['co-repressor'], exp:'Corepressor release + coactivator & RNA polymerase recruitment turns gene expression ON.' },
 
-      // Iron & Anemias (41-45)
-      { id:'c41', topic:'Iron & Anemias', ref:'Slides 33, 37 • Notes p.3', prompt:'Approximately 90% of daily iron is recycled from old red blood cells by [___].', answer:'splenic macrophages', aliases:['splenic macrophages','splenic macrophage','macrophages'], exp:'Only ~10% of daily iron needs must come from the diet.' },
-      { id:'c42', topic:'Iron & Anemias', ref:'Slide 35 • Notes p.3', prompt:'Plant-derived non-heme Fe3+ must be reduced to Fe2+ by [___] (with Vitamin C as coenzyme) before entering via the divalent metal transporter.', answer:'duodenal cytochrome b', aliases:['duodenal cytochrome b','dcytb','cytochrome b'], exp:'DMT also transports copper (Cu2+), magnesium (Mg2+), and zinc (Zn2+).' },
-      { id:'c43', topic:'Iron & Anemias', ref:'Slide 34 • Notes p.3', prompt:'Inside enterocytes, iron is stored as Fe3+ inside ferritin, or exported into blood via the basolateral channel [___].', answer:'ferroportin', aliases:['ferroportin'], exp:'Ferroportin is the sole basolateral iron export gate, regulated by hepcidin.' },
-      { id:'c44', topic:'Iron & Anemias', ref:'Slide 34 • Notes p.3', prompt:'In the blood, Fe2+ is oxidized by ferroxidase to Fe3+ and transported bound to [___].', answer:'transferrin', aliases:['transferrin'], exp:'Transferrin saturation <20% indicates iron deficiency; >50% indicates iron overload.' },
-      { id:'c45', topic:'Iron & Anemias', ref:'Slide 37 • Notes p.3', prompt:'High plasma Fe3+ stimulates the liver to release the peptide hormone [___], which triggers lysosomal degradation of ferroportin to reduce iron absorption.', answer:'hepcidin', aliases:['hepcidin'], exp:'Hepcidin acts as the master negative-feedback regulator of iron homeostasis.' }
+      // 36-45: Amplification, Phosphatases & CCBs
+      { id:'c36', topic:'Amplification & CCBs', prompt:'A single ligand-bound GPCR activates multiple G-proteins and adenylyl cyclase turnovers, illustrating [___].', answer:'signal amplification', aliases:['amplification'], exp:'Small extracellular signals are multiplied into massive intracellular responses.' },
+      { id:'c37', topic:'Amplification & CCBs', prompt:'In a phosphorylation cascade (PK1 → PK2 → Protein B), each activated protein kinase uses [___] as the phosphate donor.', answer:'ATP', aliases:['atp'], exp:'Kinases transfer a phosphate from ATP onto substrates—they do not pass their own phosphate.' },
+      { id:'c38', topic:'Amplification & CCBs', prompt:'[___] (PP) catalyze the removal of phosphate groups (dephosphorylation) to reverse kinase cascades.', answer:'protein phosphatases', aliases:['phosphatases','pp','phosphatase','protein phosphatase'], exp:'Dephosphorylation reverses kinase action and can decrease or increase activity depending on substrate.' },
+      { id:'c39', topic:'Amplification & CCBs', prompt:'Interaction between multiple signaling pathways to fine-tune cellular outcomes based on context is called [___].', answer:'cross-talk', aliases:['crosstalk','pathway interactions','cross talk'], exp:'Pathway cross-talk integrates multiple signals into a coordinated response.' },
+      { id:'c40', topic:'Amplification & CCBs', prompt:'In cardiac and vascular smooth muscle, stimulation opens [___] Ca2+ channels (L-type) to drive extracellular Ca2+ influx.', answer:'voltage-gated', aliases:['voltage gated','l-type','l type'], exp:'L-type voltage-gated Ca2+ channels initiate trigger Ca2+ entry.' },
+      { id:'c41', topic:'Amplification & CCBs', prompt:'Incoming trigger Ca2+ stimulates the release of stored Ca2+ from the [___] (SR) to drive muscle contraction.', answer:'sarcoplasmic reticulum', aliases:['sr'], exp:'In cardiac muscle, this is calcium-induced calcium release (CICR) via RyR2.' },
+      { id:'c42', topic:'Amplification & CCBs', prompt:'Uncontrolled vascular smooth muscle contraction increases peripheral resistance and leads to [___] (high blood pressure).', answer:'hypertension', aliases:['high blood pressure','increased blood pressure'], exp:'Excessive arterial tone elevates systemic blood pressure.' },
+      { id:'c43', topic:'Amplification & CCBs', prompt:'[___] (CCBs) inhibit L-type Ca2+ channels, lowering intracellular Ca2+ to reduce muscle contraction and blood pressure.', answer:'calcium channel blockers', aliases:['ccbs','calcium channel blocker','ccb'], exp:'Blocking L-type Ca2+ entry relaxes arterial smooth muscle.' },
+      { id:'c44', topic:'Amplification & CCBs', prompt:'The dihydropyridine calcium channel blocker [___] acts mainly on vascular smooth muscle to dilate arteries.', answer:'amlodipine', aliases:['dihydropyridine'], exp:'Dihydropyridines (e.g., amlodipine) primarily lower peripheral vascular resistance.' },
+      { id:'c45', topic:'Amplification & CCBs', prompt:'Non-dihydropyridine CCBs such as [___] (or diltiazem) dilate arteries AND slow heart rate and AV conduction.', answer:'verapamil', aliases:['diltiazem','verapamil and diltiazem'], exp:'Non-dihydropyridines act on both cardiac tissue and vascular smooth muscle.' }
     ];
 
-    // MODE 2B: 4 INTERACTIVE STEP SEQUENCERS
+    // MODE 2B: 4 INTERACTIVE PATHWAY SEQUENCERS
     const SEQUENCES = {
-      vitd: {
-        ref: 'Slides 12–14 • Notes p.1',
-        desc: 'Click the 5 steps of the Vitamin D Activation Cascade in exact physiological order:',
+      beta: {
+        desc: 'Click the 6 steps of the Beta-Adrenergic (Gs) Amplification Cascade in exact order:',
         steps: [
-          'Inactive D2 (plants) or D3 (animal/skin via sunlight) enters circulation',
-          'Liver 25-hydroxylase performs 1st hydroxylation → 25-OH Vitamin D3',
-          'Kidney 1-hydroxylase performs 2nd hydroxylation → active 1,25-(OH)2 D3 (Calcitriol)',
-          'Calcitriol binds intracellular receptor and enters target cell nucleus',
-          'Activates intestinal Calbindin synthesis (↑ Ca2+ uptake) and osteoblast mineralization'
+          'Catecholamine (epinephrine) binds the extracellular pocket of the β-adrenergic receptor',
+          'Receptor undergoes conformational change and activates the stimulatory Gs protein',
+          'Activated Gs stimulates membrane-embedded adenylyl cyclase (AC)',
+          'Adenylyl cyclase converts ATP into cAMP + PPi (amplifying second messenger)',
+          'Elevated cAMP binds to and activates Protein Kinase A (PKA)',
+          'Active PKA phosphorylates multiple target proteins to generate the cellular response'
         ]
       },
-      vita: {
-        ref: 'Slide 8 • Notes p.1',
-        desc: 'Click the 5 steps of the Vitamin A Visual Cycle in exact physiological order:',
+      ins: {
+        desc: 'Click the 5 steps of the Insulin Receptor → GLUT4 Cascade in exact order:',
         steps: [
-          'Liver releases Retinol bound to RBP + Transthyretin (prevents renal filtration)',
-          'All-trans Retinol arrives at retina and converts to 11-cis Retinol then 11-cis Retinal',
-          '11-cis Retinal binds Opsin protein in rod cells to form Rhodopsin',
-          'Light triggers photochemical isomerization of Rhodopsin into All-trans Retinal + Opsin',
-          'All-trans Retinal is reduced back to All-trans Retinol to repeat the cycle'
+          'Insulin binds the extracellular ligand-binding domain of the insulin receptor',
+          'Binding induces a conformational change activating the intrinsic tyrosine kinase',
+          'Receptor undergoes autophosphorylation on intracellular tyrosine residues',
+          'Insulin Receptor Substrates (IRS) dock at phosphotyrosines and become phosphorylated',
+          'PI3K/Akt pathway promotes GLUT4 vesicle translocation to the plasma membrane for glucose entry'
         ]
       },
-      b12: {
-        ref: 'Slide 31 • Notes p.2',
-        desc: 'Click the 5 steps of Vitamin B12 GI Absorption in exact physiological order:',
+      nr1: {
+        desc: 'Click the 4 steps of the Class I (Cytoplasmic) Nuclear Receptor Pathway in exact order:',
         steps: [
-          'Dietary B12 binds R-protein in the stomach to protect against acid degradation',
-          'Gastric parietal cells secrete Intrinsic Factor (IF) into the stomach',
-          'Complex arrives in the duodenum where pancreatic proteases cleave R-protein',
-          'Free Vitamin B12 binds Intrinsic Factor to form the IF–B12 complex',
-          'IF–B12 complex travels to the ileum for receptor-mediated absorption'
+          'Lipid-soluble steroid hormone enters the cytoplasm and binds the receptor LBD',
+          'Conformational change causes the receptor to dissociate from Heat Shock Proteins (HSPs)',
+          'Activated receptor translocates into the nucleus and forms a homodimer',
+          'Homodimer binds target gene promoter/HRE and recruits coactivators or corepressors'
         ]
       },
-      vitk: {
-        ref: 'Slides 18–19 • Notes p.2',
-        desc: 'Click the 5 steps of Vitamin K Clotting & Recycling in exact physiological order:',
+      nr2: {
+        desc: 'Click the 4 steps of the Class II (Nuclear) Receptor Pathway in exact order:',
         steps: [
-          'Liver synthesizes inactive precursors of clotting factors II, VII, IX, and X',
-          'γ-Glutamyl carboxylase uses active Vitamin K, O2, and CO2 to add -COO- groups',
-          'γ-Carboxyglutamyl residues form mature clotting factors capable of blood clotting',
-          'Active Vitamin K is converted into Oxidized Vitamin K during carboxylation',
-          'VKOR recycles Oxidized Vitamin K back to active Vitamin K (competitively blocked by Warfarin)'
+          'Lipid ligand enters the nucleus and binds the DNA-bound receptor heterodimer',
+          'Ligand binding promotes dissociation of the inhibitory corepressor',
+          'A coactivator protein is recruited to the activated receptor complex',
+          'RNA polymerase is recruited to drive gene transcription and cellular response (hours)'
         ]
       }
     };
 
     // MODE 3: 5 RAPID-FIRE CLASSIFIERS
     const CLASSIFIERS = {
-      bcomp: {
-        buckets: ['Energy-Releasing (B1/B2/B3/B5/B7)', 'Hematopoietic (B9/B12)', 'AA Metabolism (B6)'],
+      modes: {
+        buckets: ['Intracrine', 'Autocrine', 'Juxtacrine', 'Paracrine', 'Synaptic', 'Endocrine'],
         items: [
-          { ref:'Slide 23 • Notes p.2', p:'Thiamine pyrophosphate (TPP) for pyruvate dehydrogenase', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B1 (Thiamine) is energy-releasing.' },
-          { ref:'Slide 24 • Notes p.2', p:'FMN and FAD redox coenzymes (Riboflavin)', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B2 (Riboflavin) powers redox reactions.' },
-          { ref:'Slide 24 • Notes p.2', p:'NAD+ and NADP+ electron carriers (Niacin)', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B3 (Niacin) drives mitochondrial electron harvesting.' },
-          { ref:'Slide 25 • Notes p.2', p:'Coenzyme A (CoA) for acyl group transfer (Pantothenic acid)', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B5 is a structural component of CoA.' },
-          { ref:'Slide 25 • Notes p.2', p:'Carboxylation CO2 carrier (Biotin)', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Vitamin B7 (Biotin) transfers CO2 groups.' },
-          { ref:'Slide 25 • Notes p.2', p:'Pyridoxal phosphate (PLP) for transamination', a:'AA Metabolism (B6)', e:'Vitamin B6 (Pyridoxine) is essential for amino acid metabolism.' },
-          { ref:'Slide 26 • Notes p.2', p:'Tetrahydrofolate (THF) one-carbon carrier', a:'Hematopoietic (B9/B12)', e:'Vitamin B9 (Folic acid) supports DNA synthesis in RBCs.' },
-          { ref:'Slide 29 • Notes p.2', p:'Methylcobalamin & 5\'-deoxyadenosylcobalamin', a:'Hematopoietic (B9/B12)', e:'Active coenzyme forms of Vitamin B12.' },
-          { ref:'Slide 23 • Notes p.2', p:'Deficiency causes Beri-beri / Wernicke-Korsakoff', a:'Energy-Releasing (B1/B2/B3/B5/B7)', e:'Classic clinical presentations of Vitamin B1 deficiency.' },
-          { ref:'Slides 27–28 • Notes p.2', p:'Deficiency causes Megaloblastic anemia & NTDs', a:'Hematopoietic (B9/B12)', e:'Impaired DNA synthesis in folate/B12 deficiency.' }
+          { p:'Local testosterone/DHT synthesized and acting inside the same cell without leaving.', a:'Intracrine', e:'Never exits the cell membrane.' },
+          { p:'Cancer cell secreting growth factors that bind its own surface receptors.', a:'Autocrine', e:'Self-stimulation via secreted ligand.' },
+          { p:'Cardiac myocytes passing ions through gap junctions for synchronized beating.', a:'Juxtacrine', e:'Contact-dependent gap junction signaling.' },
+          { p:'T-cell surface CD40L binding CD40 receptor on an adjacent B cell/APC.', a:'Juxtacrine', e:'Direct cell-to-cell surface protein contact.' },
+          { p:'Hypoxic tissue releasing VEGF to nearby endothelial cells to sprout capillaries.', a:'Paracrine', e:'Local diffusion within the same tissue.' },
+          { p:'Serotonin diffusing across a narrow synaptic cleft to a postsynaptic neuron.', a:'Synaptic', e:'Specialized nervous-system paracrine signaling.' },
+          { p:'Pancreatic insulin traveling through the bloodstream to skeletal muscle.', a:'Endocrine', e:'Long-distance bloodborne hormone signaling.' },
+          { p:'Circulating testosterone traveling in blood to act on distant target organs.', a:'Endocrine', e:'Distinguished from local intracrine androgen action.' },
+          { p:'Presynaptic neuron releasing neurotransmitter that binds postsynaptic receptors.', a:'Synaptic', e:'Classic neural synaptic cleft transmission.' },
+          { p:'Local inflammatory mediators diffusing to neighboring cells in an injured tissue.', a:'Paracrine', e:'Acts on nearby neighbors without entering systemic blood.' }
         ]
       },
-      fatsol: {
-        buckets: ['Vit A Deficiency', 'Vit A Toxicity', 'Vit D Deficiency', 'Vit D Toxicity'],
+      rec: {
+        buckets: ['Ionotropic (ms)', 'GPCR (sec)', 'Kinase-Linked (min)', 'Nuclear (hrs)'],
         items: [
-          { ref:'Slide 10 • Notes p.1', p:'Night blindness (nyctalopia)', a:'Vit A Deficiency', e:'Lack of 11-cis retinal for rhodopsin.' },
-          { ref:'Slide 10 • Notes p.1', p:'Keratinized cornea (xerophthalmia)', a:'Vit A Deficiency', e:'Loss of retinoic acid epithelial differentiation.' },
-          { ref:'Slide 11 • Notes p.1', p:'Hair loss & dry skin (↓ keratin synthesis)', a:'Vit A Toxicity', e:'Hypervitaminosis A damages hair follicles and skin.' },
-          { ref:'Slide 11 • Notes p.1', p:'Hepatomegaly & fetal teratogenesis', a:'Vit A Toxicity', e:'Excess hepatic storage and severe fetal birth defects.' },
-          { ref:'Slide 15 • Notes p.1', p:'Rickets (soft, pliable bones)', a:'Vit D Deficiency', e:'Incomplete Ca2+ mineralization of bone collagen.' },
-          { ref:'Slides 13, 15 • Notes p.1', p:'Chronic Kidney Disease impairing 1-hydroxylase', a:'Vit D Deficiency', e:'Blocks conversion of 25-OH D3 to active Calcitriol.' },
-          { ref:'Slide 16 • Notes p.2', p:'Hypercalcemia & muscle weakness', a:'Vit D Toxicity', e:'Excessive Calcitriol elevates serum Ca2+.' },
-          { ref:'Slide 16 • Notes p.2', p:'Hypercalciuria & renal calculi (kidney stones)', a:'Vit D Toxicity', e:'Excess urinary calcium precipitates into stones.' },
-          { ref:'Slide 10 • Notes p.1', p:'Lipoprotein absorption defect causing corneal vision loss', a:'Vit A Deficiency', e:'Fat-soluble vitamins require lipoproteins for absorption.' },
-          { ref:'Slide 16 • Notes p.2', p:'Excessive high-dose supplement causing elevated serum Ca2+', a:'Vit D Toxicity', e:'Hypervitaminosis D from supplement overdose.' }
+          { p:'Nicotinic acetylcholine receptor (5 subunits, Na+ influx).', a:'Ionotropic (ms)', e:'Direct channel opening in milliseconds.' },
+          { p:'7-transmembrane α-helices; largest receptor superfamily.', a:'GPCR (sec)', e:'Metabotropic receptors acting via G-proteins.' },
+          { p:'Insulin receptor (autophosphorylation on tyrosines → IRS → PI3K/Akt).', a:'Kinase-Linked (min)', e:'Single-transmembrane RTK.' },
+          { p:'Steroid hormone receptors (LBD, DBD, transactivation domain).', a:'Nuclear (hrs)', e:'Direct transcriptional regulation over hours.' },
+          { p:'GABA-A Cl- channel causing rapid hyperpolarization.', a:'Ionotropic (ms)', e:'Ligand-gated ion channel.' },
+          { p:'β-adrenergic receptor activating Gs → Adenylyl Cyclase → cAMP.', a:'GPCR (sec)', e:'Classic Gs-coupled GPCR.' },
+          { p:'EGF receptor (EGFR) driving MAPK/ERK proliferation.', a:'Kinase-Linked (min)', e:'Receptor tyrosine kinase.' },
+          { p:'Cytokine receptors signaling through associated JAK kinases → STAT.', a:'Kinase-Linked (min)', e:'Kinase-linked receptor family.' },
+          { p:'Class II heterodimers residing permanently on DNA in the nucleus.', a:'Nuclear (hrs)', e:'Intracellular lipid-ligand receptors.' },
+          { p:'Generates second messengers cAMP, IP3, and DAG within seconds.', a:'GPCR (sec)', e:'Metabotropic second-messenger cascade.' }
         ]
       },
-      anemia: {
-        buckets: ['Microcytic (MCV < normal)', 'Macrocytic (MCV > normal)'],
+      gprot: {
+        buckets: ['Gs Pathway', 'Gi Pathway', 'Gq Pathway'],
         items: [
-          { ref:'Slides 27, 38 • Notes p.3', p:'Iron deficiency', a:'Microcytic (MCV < normal)', e:'Impairs hemoglobin synthesis → smaller RBCs.' },
-          { ref:'Slide 27 • Notes p.2', p:'Vitamin B9 (folate) deficiency', a:'Macrocytic (MCV > normal)', e:'Impairs DNA synthesis → large megaloblasts.' },
-          { ref:'Slides 27, 30 • Notes p.2', p:'Vitamin B12 (cobalamin) deficiency', a:'Macrocytic (MCV > normal)', e:'Depletes active THF → macrocytic anemia.' },
-          { ref:'Slide 27 • Notes p.1, 3', p:'Vitamin B6 or Vitamin C deficiency', a:'Microcytic (MCV < normal)', e:'Causes microcytic anemia with impaired hemoglobin/iron handling.' },
-          { ref:'Slide 38 • Notes p.3', p:'Transferrin saturation < 20%', a:'Microcytic (MCV < normal)', e:'Diagnostic lab marker of iron deficiency.' },
-          { ref:'Slide 27 • Notes p.2', p:'Accumulation of immature megaloblasts unable to make DNA', a:'Macrocytic (MCV > normal)', e:'Hallmark of B9/B12 deficiency.' },
-          { ref:'Slide 30 • Notes p.2', p:'Pernicious anemia (autoimmune parietal cell destruction)', a:'Macrocytic (MCV > normal)', e:'Loss of Intrinsic Factor → B12 malabsorption.' },
-          { ref:'Slide 27 • Notes p.3', p:'Hemoglobin synthesis primarily impaired', a:'Microcytic (MCV < normal)', e:'Produces small, pale microcytic RBCs.' },
-          { ref:'Slide 30 • Notes p.2', p:'Post-gastrectomy Intrinsic Factor deficiency', a:'Macrocytic (MCV > normal)', e:'Stomach removal eliminates IF-producing parietal cells.' },
-          { ref:'Slide 29 • Notes p.2', p:'Strict vegan diet without supplementation', a:'Macrocytic (MCV > normal)', e:'B12 is exclusively animal-sourced.' }
+          { p:'Activates adenylyl cyclase (AC).', a:'Gs Pathway', e:'Gs stimulates AC.' },
+          { p:'Inhibits adenylyl cyclase (AC).', a:'Gi Pathway', e:'Gi suppresses AC.' },
+          { p:'Activates Phospholipase C (PLC).', a:'Gq Pathway', e:'Gq stimulates PLCβ.' },
+          { p:'Increases intracellular cAMP.', a:'Gs Pathway', e:'ATP → cAMP rises.' },
+          { p:'Decreases intracellular cAMP.', a:'Gi Pathway', e:'Reduces cAMP–PKA signaling.' },
+          { p:'Cleaves PIP2 into IP3 and DAG.', a:'Gq Pathway', e:'PLC generates IP3 + DAG.' },
+          { p:'Triggers ER Ca2+ release and activates PKC.', a:'Gq Pathway', e:'IP3 releases Ca2+; DAG + Ca2+ activate PKC.' },
+          { p:'Primary G-protein coupled to β-adrenergic receptors.', a:'Gs Pathway', e:'Catecholamines → β-receptor → Gs.' },
+          { p:'Activates Protein Kinase A (PKA).', a:'Gs Pathway', e:'cAMP wakes up PKA.' }
         ]
       },
-      ironp: {
-        buckets: ['Apical Uptake', 'Intracellular / Export', 'Plasma & Regulation'],
+      nuc: {
+        buckets: ['Class I Nuclear Receptor', 'Class II Nuclear Receptor'],
         items: [
-          { ref:'Slide 34 • Notes p.3', p:'Heme carrier protein', a:'Apical Uptake', e:'Imports animal Heme-Fe2+ across apical membrane.' },
-          { ref:'Slide 35 • Notes p.3', p:'Duodenal cytochrome b (Dcytb)', a:'Apical Uptake', e:'Reduces plant Fe3+ to Fe2+ using Vitamin C.' },
-          { ref:'Slide 35 • Notes p.3', p:'Divalent metal transporter (DMT)', a:'Apical Uptake', e:'Transports Fe2+ (and Cu2+, Mg2+, Zn2+) into enterocytes.' },
-          { ref:'Slide 34 • Notes p.3', p:'Heme oxygenase', a:'Intracellular / Export', e:'Frees Fe2+ from heme inside enterocytes.' },
-          { ref:'Slide 34 • Notes p.3', p:'Ferritin (stores Fe3+)', a:'Intracellular / Export', e:'Cytosolic iron storage protein in enterocytes & liver.' },
-          { ref:'Slide 34 • Notes p.3', p:'Ferroportin (basolateral exit)', a:'Intracellular / Export', e:'Exports Fe2+ from enterocytes into bloodstream.' },
-          { ref:'Slide 34 • Notes p.3', p:'Ferroxidase (oxidizes Fe2+ to Fe3+)', a:'Plasma & Regulation', e:'Converts exported Fe2+ to Fe3+ for transferrin binding.' },
-          { ref:'Slide 34 • Notes p.3', p:'Transferrin (plasma Fe3+ carrier)', a:'Plasma & Regulation', e:'Transports Fe3+ through plasma to bone marrow and liver.' },
-          { ref:'Slide 37 • Notes p.3', p:'Hepcidin (degrades ferroportin)', a:'Plasma & Regulation', e:'Liver peptide hormone controlling systemic iron homeostasis.' }
+          { p:'Resides in the cytoplasm before ligand binding.', a:'Class I Nuclear Receptor', e:'Translocates to nucleus after ligand binding.' },
+          { p:'Resides permanently inside the nucleus.', a:'Class II Nuclear Receptor', e:'Already bound to DNA in the nucleus.' },
+          { p:'Bound to Heat Shock Proteins (HSPs) when inactive.', a:'Class I Nuclear Receptor', e:'Ligand binding releases HSPs.' },
+          { p:'Bound to corepressors on DNA when inactive.', a:'Class II Nuclear Receptor', e:'Ligand binding kicks off corepressor.' },
+          { p:'Operates as homodimers.', a:'Class I Nuclear Receptor', e:'Two identical receptor subunits pair up.' },
+          { p:'Operates as heterodimers.', a:'Class II Nuclear Receptor', e:'Two different receptor subunits pair up.' },
+          { p:'Mainly binds endocrine steroid hormones (e.g., cortisol, testosterone).', a:'Class I Nuclear Receptor', e:'Classic steroid hormone receptors.' },
+          { p:'Mainly binds lipid ligands.', a:'Class II Nuclear Receptor', e:'Lipid-sensing nuclear heterodimers.' }
         ]
       },
-      solub: {
-        buckets: ['Fat-Soluble Vitamin', 'Water-Soluble Vitamin', 'Mineral'],
+      pharm: {
+        buckets: ['Agonist / Antagonist', 'Kinase / Phosphatase', 'Calcium Channel Blockers', 'Second Messenger'],
         items: [
-          { ref:'Slide 4 • Notes p.1', p:'Vitamin A (Retinol)', a:'Fat-Soluble Vitamin', e:'Stored in liver as retinyl esters.' },
-          { ref:'Slide 4 • Notes p.1', p:'Vitamin D (Calciferol)', a:'Fat-Soluble Vitamin', e:'Activated in liver and kidneys.' },
-          { ref:'Slide 4 • Notes p.1', p:'Vitamin E', a:'Fat-Soluble Vitamin', e:'One of the 4 fat-soluble vitamins (A, D, E, K).' },
-          { ref:'Slide 4 • Notes p.1', p:'Vitamin K (Phylloquinone)', a:'Fat-Soluble Vitamin', e:'Required for hepatic clotting factor carboxylation.' },
-          { ref:'Slide 4 • Notes p.1', p:'Vitamin C', a:'Water-Soluble Vitamin', e:'Coenzyme for Dcytb; excreted in urine.' },
-          { ref:'Slide 4 • Notes p.1', p:'Vitamin B1 (Thiamine)', a:'Water-Soluble Vitamin', e:'Energy-releasing B vitamin.' },
-          { ref:'Slide 4 • Notes p.1', p:'Vitamin B12 (Cobalamin)', a:'Water-Soluble Vitamin', e:'Hematopoietic B vitamin.' },
-          { ref:'Slide 4 • Notes p.1', p:'Iron (Fe)', a:'Mineral', e:'Inorganic trace metal essential for heme and ETC.' },
-          { ref:'Slides 4, 34 • Notes p.1', p:'Zinc (Zn) & Copper (Cu)', a:'Mineral', e:'Inorganic trace minerals absorbed via DMT.' },
-          { ref:'Slide 4 • Notes p.1', p:'Magnesium (Mg) & Phosphate', a:'Mineral', e:'Inorganic minerals.' }
+          { p:'Binds and activates a receptor, switching the system ON (e.g., morphine at μ-opioid).', a:'Agonist / Antagonist', e:'Definition of an agonist.' },
+          { p:'Binds and blocks agonist activation, keeping the system OFF.', a:'Agonist / Antagonist', e:'Definition of an antagonist.' },
+          { p:'Uses ATP to phosphorylate downstream substrates in a cascade.', a:'Kinase / Phosphatase', e:'Protein kinase function.' },
+          { p:'Removes phosphate groups (dephosphorylation) to reverse kinase signaling.', a:'Kinase / Phosphatase', e:'Protein phosphatase (PP) function.' },
+          { p:'Inhibits L-type voltage-gated Ca2+ channels to lower blood pressure.', a:'Calcium Channel Blockers', e:'Core mechanism of CCBs.' },
+          { p:'Dihydropyridine (e.g., amlodipine) — mainly dilates arterial smooth muscle.', a:'Calcium Channel Blockers', e:'Vascular-selective CCB subclass.' },
+          { p:'Non-dihydropyridine (verapamil/diltiazem) — also slows heart rate & AV conduction.', a:'Calcium Channel Blockers', e:'Cardiac + vascular CCB subclass.' },
+          { p:'cAMP, IP3, DAG, Ca2+, or cGMP spreading signals intracellularly.', a:'Second Messenger', e:'Intracellular relay molecules.' }
         ]
       }
     };
 
-    // MODE 4: 22 CLINICAL & APPLICATION MCQS
+    // MODE 4: 22 HIGH-YIELD CLINICAL & APPLICATION MCQS
     const MCQ_BANK = [
-      { id:'q1', topic:'Vitamins A & D', ref:'Slide 8 • Notes p.1', q:'Why does Retinol Binding Protein (RBP) circulate bound to Transthyretin in plasma?', opts:['To increase molecular mass and prevent glomerular filtration of RBP by the kidneys.','To oxidize retinol into retinoic acid inside the bloodstream.','To directly activate rhodopsin in rod cells without opsin.','To allow RBP to cross the blood-brain barrier.'], ans:0, rat:'RBP has a low molecular mass; binding to liver-synthesized transthyretin prevents it from being filtered out and lost by the kidneys.' },
-      { id:'q2', topic:'Vitamins A & D', ref:'Slides 8–10 • Notes p.1', q:'A patient with a lipoprotein/fat malabsorption defect presents with difficulty seeing at night and dry, keratinized corneas. Which deficiency explains both findings?', opts:['Hypovitaminosis A (impaired rhodopsin formation and retinoic acid epithelial differentiation).','Hypovitaminosis D (impaired calbindin synthesis).','Vitamin B1 deficiency (impaired pyruvate dehydrogenase).','Vitamin K deficiency (impaired γ-carboxylation).'], ans:0, rat:'Vitamin A is fat-soluble and requires lipoproteins for absorption; deficiency causes nyctalopia (lack of rhodopsin) and corneal keratinization (lack of retinoic acid).' },
-      { id:'q3', topic:'Vitamins A & D', ref:'Slide 11 • Notes p.1', q:'A pregnant woman taking high-dose over-the-counter Vitamin A supplements is at highest risk for which clinical complications?', opts:['Fetal teratogenesis (developmental defects) and hepatomegaly (liver toxicity).','Rickets and osteomalacia.','Megaloblastic anemia and spina bifida.','Hemorrhagic disease and prolonged bleeding.'], ans:0, rat:'Hypervitaminosis A causes teratogenesis, hepatomegaly, hair loss, and dry skin.' },
-      { id:'q4', topic:'Vitamins A & D', ref:'Slides 13, 15 • Notes p.1', q:'A patient with Chronic Kidney Disease (CKD) develops bone fractures and low serum calcium despite normal sun exposure. Which enzyme step is impaired?', opts:['Renal 1-hydroxylase converting 25-OH Vitamin D3 into active Calcitriol.','Hepatic 25-hydroxylase converting D3 into 25-OH Vitamin D3.','Intestinal duodenal cytochrome b reducing Fe3+.','Hepatic VKOR recycling Vitamin K.'], ans:0, rat:'The kidneys perform the second hydroxylation via 1-hydroxylase to produce active 1,25-(OH)2 D3 (Calcitriol).' },
-      { id:'q5', topic:'Vitamins A & D', ref:'Slide 16 • Notes p.2', q:'Why does Vitamin D toxicity (hypervitaminosis D) frequently lead to renal calculi (kidney stones)?', opts:['Excess Calcitriol causes hypercalcemia and hypercalciuria, precipitating calcium stones in the kidneys.','Vitamin D directly crystallizes inside the renal pelvis.','Vitamin D blocks calbindin, forcing calcium into the urine.','Excess Vitamin D destroys renal parietal cells.'], ans:0, rat:'High serum calcium spills into the urine (hypercalciuria), forming painful renal calculi.' },
-      { id:'q6', topic:'Vitamin K & Warfarin', ref:'Slides 18–19 • Notes p.2', q:'How does Warfarin prevent blood clots at the molecular level?', opts:['It competitively inhibits VKOR, stopping recycling of oxidized Vitamin K needed for γ-glutamyl carboxylase on factors II, VII, IX, and X.','It directly degrades fibrinogen in the bloodstream.','It destroys intestinal bacteria that produce Vitamin K2.','It chelates serum Ca2+ in the small intestine.'], ans:0, rat:'By blocking VKOR, Warfarin depletes active Vitamin K so clotting factor precursors cannot be γ-carboxylated.' },
-      { id:'q7', topic:'Vitamin K & Warfarin', ref:'Slide 20 • Notes p.2', q:'Why do all newborns receive a prophylactic intramuscular Vitamin K injection shortly after birth?', opts:['Their sterile intestinal tract lacks commensal bacteria to synthesize Vitamin K2, risking hemorrhagic disease.','Newborns lack a liver to synthesize clotting factor precursors.','Breast milk contains high levels of Warfarin.','Newborns cannot absorb fat-soluble vitamins until age 5.'], ans:0, rat:'A single IM Vitamin K shot protects newborns against hemorrhagic disease until gut flora colonize.' },
-      { id:'q8', topic:'Vitamin K & Warfarin', ref:'Slides 17, 20 • Notes p.2', q:'A hospitalized patient on long-term broad-spectrum antibiotics develops prolonged bleeding. Which micronutrient deficiency is most likely?', opts:['Vitamin K2 deficiency due to depletion of commensal gut bacteria.','Vitamin B12 deficiency due to loss of R-protein.','Vitamin A deficiency due to hepatomegaly.','Iron deficiency due to hepcidin suppression.'], ans:0, rat:'Broad-spectrum antibiotics wipe out intestinal bacteria responsible for synthesizing Vitamin K2 (menaquinone).' },
-      { id:'q9', topic:'B Complex', ref:'Slide 23 • Notes p.2', q:'A patient with chronic alcoholism presents with neurological confusion and gait ataxia (Wernicke-Korsakoff syndrome). Which enzyme complex is directly impaired by the missing coenzyme?', opts:['Pyruvate dehydrogenase complex (requires TPP derived from Vitamin B1).','γ-Glutamyl carboxylase (requires Vitamin K).','Duodenal cytochrome b (requires Vitamin C).','Heme oxygenase (requires Fe2+).'], ans:0, rat:'Chronic alcoholism impairs Vitamin B1 (thiamine) absorption, depleting TPP needed by pyruvate dehydrogenase.' },
-      { id:'q10', topic:'B Complex', ref:'Slide 24 • Notes p.2', q:'Which pair of B vitamins directly supplies the electron carriers NAD+/NADP+ and FMN/FAD for mitochondrial energy metabolism?', opts:['Vitamin B3 (Niacin) for NAD+/NADP+ and Vitamin B2 (Riboflavin) for FMN/FAD.','Vitamin B1 (Thiamine) and Vitamin B6 (Pyridoxine).','Vitamin B9 (Folate) and Vitamin B12 (Cobalamin).','Vitamin B5 (Pantothenic acid) and Vitamin B7 (Biotin).'], ans:0, rat:'B3 builds NAD+/NADP+ and B2 builds FMN/FAD.' },
-      { id:'q11', topic:'B Complex', ref:'Slide 25 • Notes p.2', q:'A researcher blocks transamination reactions (transferring amino groups to keto-acids to form new amino acids). Which vitamin-derived coenzyme was inhibited?', opts:['Pyridoxal phosphate (PLP) from Vitamin B6.','Tetrahydrofolate (THF) from Vitamin B9.','Thiamine pyrophosphate (TPP) from Vitamin B1.','Coenzyme A (CoA) from Vitamin B5.'], ans:0, rat:'PLP (from Vitamin B6 / pyridoxine) is the mandatory coenzyme for aminotransferases.' },
-      { id:'q12', topic:'B Complex', ref:'Slide 25 • Notes p.2', q:'Which B vitamin acts as a mobile CO2 carrier for carboxylation reactions, versus which forms an integral part of Coenzyme A for acyl group transfer?', opts:['Vitamin B7 (Biotin) for carboxylation; Vitamin B5 (Pantothenic acid) for CoA.','Vitamin B5 for carboxylation; Vitamin B7 for CoA.','Vitamin B6 for carboxylation; Vitamin B3 for CoA.','Vitamin B1 for carboxylation; Vitamin B2 for CoA.'], ans:0, rat:'Biotin (B7) carries CO2; Pantothenic acid (B5) is a structural component of CoA.' },
-      { id:'q13', topic:'B Complex', ref:'Slides 26, 28 • Notes p.2', q:'A pregnant woman with poor intake of dark green vegetables gives birth to an infant with spina bifida. What biochemical process was impaired?', opts:['THF-mediated one-carbon transfer (from serine, glycine, histidine) for purine and pyrimidine DNA synthesis.','Calcium mineralization of the skull via Calcitriol.','γ-Carboxylation of spinal clotting factors.','Reduction of non-heme Fe3+ to Fe2+.'], ans:0, rat:'Vitamin B9 (folate) is reduced to THF, which donates 1-carbon units for DNA base synthesis during rapid fetal neural tube closure.' },
-      { id:'q14', topic:'B Complex', ref:'Slides 29–30 • Notes p.2', q:'A strict vegan develops fatigue and an MCV of 112 fL (macrocytic anemia). Why is Vitamin B12 deficiency linked to megaloblasts?', opts:['B12 is animal-only and maintains THF bioavailability needed for DNA synthesis and RBC precursor division.','B12 is required to synthesize heme directly in the spleen.','B12 is required to reduce Fe3+ to Fe2+ in the duodenum.','B12 is a fat-soluble vitamin stored only in adipose tissue.'], ans:0, rat:'Without B12, active THF pools cannot be maintained, trapping immature RBC precursors as large megaloblasts.' },
-      { id:'q15', topic:'B Complex', ref:'Slide 30 • Notes p.2', q:'A patient undergoes total gastrectomy for stomach cancer. Years later they develop macrocytic anemia. What is the direct cause?', opts:['Loss of gastric parietal cells → lack of Intrinsic Factor (IF) → failed B12 absorption in the ileum.','Loss of pancreatic proteases → inability to cleave R-protein.','Loss of duodenal cytochrome b → iron malabsorption.','Loss of splenic macrophages → failed iron recycling.'], ans:0, rat:'Gastric parietal cells secrete Intrinsic Factor; gastrectomy or autoimmune destruction causes pernicious anemia.' },
-      { id:'q16', topic:'B Complex', ref:'Slide 31 • Notes p.2', q:'A patient with chronic pancreatitis lacks pancreatic proteases. How does this specifically block Vitamin B12 absorption?', opts:['R-protein cannot be cleaved off B12 in the duodenum, preventing B12 from binding Intrinsic Factor.','Gastric parietal cells stop secreting Intrinsic Factor.','B12 is destroyed by alkaline bile in the ileum.','B12 cannot be converted into THF in the stomach.'], ans:0, rat:'In the duodenum, pancreatic proteases must digest R-protein to free B12 so it can form the IF–B12 complex.' },
-      { id:'q17', topic:'Iron & Anemias', ref:'Slide 35 • Notes p.3', q:'Why does pairing Vitamin C (e.g., orange juice) with plant-based iron (spinach) improve iron absorption?', opts:['Vitamin C acts as a coenzyme for duodenal cytochrome b to reduce non-heme Fe3+ to absorbable Fe2+.','Vitamin C directly binds Fe3+ and carries it through the bloodstream.','Vitamin C inhibits hepatic hepcidin release.','Vitamin C converts plant iron into animal heme-Fe2+.'], ans:0, rat:'Non-heme Fe3+ must be reduced to Fe2+ by Dcytb (requiring Vitamin C) before entering enterocytes via DMT.' },
-      { id:'q18', topic:'Iron & Anemias', ref:'Slides 34–35 • Notes p.3', q:'Besides Fe2+, which other trace metals share the Divalent Metal Transporter (DMT) on the apical membrane of enterocytes?', opts:['Copper, Magnesium, and Zinc.','Sodium, Potassium, and Chloride.','Calcium, Phosphate, and Cobalt.','Selenium, Iodine, and Chromium.'], ans:0, rat:'DMT is also responsible for apical uptake of Cu2+, Mg2+, and Zn2+.' },
-      { id:'q19', topic:'Iron & Anemias', ref:'Slide 33', q:'In the mitochondrial electron transport chain, where is heme-iron versus non-heme iron-sulfur protein specifically located?', opts:['Heme-iron in Complex III; non-heme iron-sulfur (Fe-S) proteins in Complex I.','Heme-iron in Complex I; non-heme Fe-S proteins in Complex III.','Both are exclusively in Complex IV.','Iron is only used in hemoglobin and not in the ETC.'], ans:0, rat:'Heme-containing redox enzymes act in Complex III, while non-heme Fe-S proteins act in Complex I.' },
-      { id:'q20', topic:'Iron & Anemias', ref:'Slide 37 • Notes p.3', q:'A patient has markedly elevated plasma Fe3+ levels. How does the liver restore iron homeostasis?', opts:['It secretes hepcidin, triggering lysosomal degradation of enterocyte ferroportin to decrease iron absorption.','It secretes ferroxidase to destroy serum transferrin.','It increases duodenal cytochrome b expression.','It stimulates splenic macrophages to stop recycling RBCs.'], ans:0, rat:'↑ Plasma Fe3+ → ↑ hepcidin → ↑ lysosomal degradation of ferroportin → ↓ iron absorption.' },
-      { id:'q21', topic:'Iron & Anemias', ref:'Slides 27, 38 • Notes p.3', q:'Lab results show MCV < normal and Transferrin Saturation of 12%. What is the most likely diagnosis?', opts:['Iron-deficiency microcytic anemia (<20% transferrin saturation).','Vitamin B12 macrocytic pernicious anemia.','Primary hemochromatosis (>50% transferrin saturation).','Vitamin B9 folate-deficiency megaloblastic anemia.'], ans:0, rat:'Iron deficiency presents with microcytic RBCs (low MCV) and transferrin saturation <20%.' },
-      { id:'q22', topic:'Iron & Anemias', ref:'Slide 38 • Notes p.3', q:'A patient with thalassemia receives frequent blood transfusions and develops Transferrin Saturation > 60%. Which triad of organs is most vulnerable to secondary iron overload toxicity?', opts:['Liver, heart, and pancreas (endocrine organs).','Lungs, kidneys, and skin.','Cornea, hair follicles, and bone collagen.','Stomach, spleen, and ileum.'], ans:0, rat:'Excess iron deposits mainly in the liver, heart, and endocrine organs (pancreas), causing organ injury.' }
+      { id:'q1', topic:'Signaling Modes', q:'Inside a target cell, testosterone is locally converted to DHT and binds an androgen receptor in that same cell, whereas circulating testosterone travels in blood to distant tissues. What two signaling modes are these?', opts:['Intracrine (local action inside producing cell) vs. Endocrine (circulating via bloodstream).','Autocrine vs. Paracrine.','Juxtacrine vs. Synaptic.','Paracrine vs. Intracrine.'], ans:0, rat:'Intracrine acts inside the same cell without extracellular release; circulating hormones acting on distant cells are endocrine.' },
+      { id:'q2', topic:'Signaling Modes', q:'A tumor cell overexpresses both Epidermal Growth Factor (EGF) and its surface receptor (EGFR), continuously driving its own proliferation. Which signaling mode is this?', opts:['Autocrine signaling','Intracrine signaling','Paracrine signaling','Endocrine signaling'], ans:0, rat:'Autocrine signaling occurs when a cell secretes a ligand that binds receptors on its own plasma membrane.' },
+      { id:'q3', topic:'Signaling Modes', q:'A drug disrupts gap junctions between cardiac myocytes, resulting in loss of synchronized heart contraction. Which signaling mechanism was impaired?', opts:['Juxtacrine signaling via gap junctions','Endocrine signaling','Synaptic signaling','Autocrine signaling'], ans:0, rat:'Cardiac myocytes rely on juxtacrine gap junctions to rapidly transfer ions between adjacent cells.' },
+      { id:'q4', topic:'Signaling Modes', q:'Hypoxic tissue cells release Vascular Endothelial Growth Factor (VEGF) into the local extracellular space, stimulating adjacent endothelial cells to sprout new capillaries. This is an example of:', opts:['Paracrine signaling','Endocrine signaling','Intracrine signaling','Juxtacrine signaling'], ans:0, rat:'Paracrine signals diffuse locally within the same tissue to act on neighboring target cells.' },
+      { id:'q5', topic:'Signaling Modes', q:'A medication selectively blocks postsynaptic serotonin receptors within the ~20–40 nm synaptic cleft between neurons. Which signaling mode is targeted?', opts:['Synaptic signaling (a specialized form of paracrine signaling in nervous tissue).','Endocrine signaling','Intracrine signaling','Juxtacrine gap-junction signaling'], ans:0, rat:'Synaptic signaling uses neurotransmitters like serotonin across a synaptic cleft.' },
+      { id:'q6', topic:'Ligands & Receptors', q:'Drug X binds the active site of a β-adrenergic receptor with high affinity, causes NO conformational activation, and prevents epinephrine from binding. Drug X is a(n):', opts:['Antagonist (keeps the system OFF).','Agonist (turns the system ON).','Second messenger.','Protein phosphatase.'], ans:0, rat:'Antagonists bind receptors without activating them and block agonist binding.' },
+      { id:'q7', topic:'Ligands & Receptors', q:'Why are glucose and acetaminophen NOT automatically classified as classic signaling-receptor agonists?', opts:['Glucose is primarily a nutrient/GLUT-transporter substrate, and acetaminophen inhibits the COX enzyme rather than activating a "COX receptor".','Neither molecule can enter the bloodstream.','Both molecules only bind Class II nuclear receptors.','Glucose is an antagonist at the insulin receptor.'], ans:0, rat:'Agonist action requires activating a specific receptor; glucose is a transporter substrate and COX is an enzyme.' },
+      { id:'q8', topic:'Ligands & Receptors', q:'Rank the four major receptor families from FASTEST to SLOWEST typical response time scale:', opts:['Ligand-gated ion channels (ms) → GPCRs (sec) → Kinase-linked (min) → Nuclear receptors (hrs).','Nuclear (ms) → Kinase-linked (sec) → GPCRs (min) → Ion channels (hrs).','GPCRs (ms) → Ion channels (sec) → Nuclear (min) → Kinase-linked (hrs).','Ion channels (ms) → Kinase-linked (sec) → GPCRs (min) → Nuclear (hrs).'], ans:0, rat:'Direct ion flux is fastest (ms); G-protein second messengers take seconds; kinase cascades take minutes; nuclear transcription takes hours.' },
+      { id:'q9', topic:'Ligands & Receptors', q:'Which statement accurately describes the adult muscle-type nicotinic acetylcholine receptor (nAChR)?', opts:['It is a pentamer (2 α1, β1, δ, ε) with 2 ACh binding sites at α1 interfaces, permeable to cations (Na+) causing depolarization.','It is a 7-transmembrane GPCR coupled to Gs.','It is a single-transmembrane tyrosine kinase that phosphorylates IRS.','It is a Cl- channel that always causes hyperpolarization.'], ans:0, rat:'Muscle nAChR is a pentameric cation channel with 2 ACh binding sites at the α1–δ and α1–ε interfaces.' },
+      { id:'q10', topic:'Ligands & Receptors', q:'Which structural feature is the defining hallmark of G-Protein-Coupled Receptors (GPCRs)?', opts:['Seven transmembrane α-helices (7TM) forming the largest receptor superfamily.','Four to five homologous subunits forming a central ion pore.','A single transmembrane helix with an intrinsic cytosolic tyrosine kinase.','A DNA-binding domain (DBD) and heat shock protein chaperone.'], ans:0, rat:'GPCRs (metabotropic receptors) all share a 7-transmembrane α-helical architecture.' },
+      { id:'q11', topic:'GPCR & 2nd Messengers', q:'A compound selectively inhibits Gq protein activation. Which downstream changes immediately occur?', opts:['Decreased Phospholipase C (PLC) activity, lower IP3 and DAG, reduced ER Ca2+ release, and lower PKC activation.','Increased adenylyl cyclase activity and massive cAMP accumulation.','Increased tyrosine autophosphorylation of the insulin receptor.','Immediate nuclear translocation of Class I steroid receptors.'], ans:0, rat:'Gq drives the PLC → PIP2 → IP3 + DAG → ER Ca2+ & PKC cascade.' },
+      { id:'q12', topic:'GPCR & 2nd Messengers', q:'A bacterial toxin locks the Gs α-subunit in its permanently active state. What is the direct intracellular consequence?', opts:['Constitutive activation of adenylyl cyclase, causing persistently elevated cAMP and hyperactive PKA.','Complete inhibition of adenylyl cyclase and zero cAMP.','Blockade of L-type voltage-gated Ca2+ channels.','Dissociation of corepressors from Class II nuclear receptors.'], ans:0, rat:'Locked-ON Gs continuously stimulates adenylyl cyclase to convert ATP into cAMP, keeping PKA active.' },
+      { id:'q13', topic:'GPCR & 2nd Messengers', q:'Activation of a Gi-coupled GPCR primarily affects the cAMP–PKA pathway by:', opts:['Inhibiting adenylyl cyclase, thereby lowering cAMP and reducing PKA-mediated phosphorylation.','Activating adenylyl cyclase to boost cAMP.','Cleaving PIP2 into IP3 and DAG.','Directly opening Na+ ionotropic channels.'], ans:0, rat:'Gi opposes Gs by inhibiting adenylyl cyclase.' },
+      { id:'q14', topic:'Amplification & CCBs', q:'Why can a single epinephrine molecule binding one β-adrenergic receptor produce a massive cellular metabolic response?', opts:['Signal amplification: one receptor activates multiple Gs proteins, each AC catalyzes repeated ATP→cAMP turnovers, and PKA phosphorylates many substrates.','Epinephrine enters the nucleus and directly synthesizes glucose.','Each ATP molecule is converted into 100 cAMP molecules in a single step.','β-adrenergic receptors open gap junctions to import PKA from neighboring cells.'], ans:0, rat:'Each ATP yields 1 cAMP per turnover, but repeated catalytic turnovers across multiple activated enzymes create massive amplification.' },
+      { id:'q15', topic:'RTK & Nuclear', q:'A mutation in a Receptor Tyrosine Kinase (RTK) prevents two receptor monomers from dimerizing upon ligand binding. What fails next?', opts:['Trans-autophosphorylation on intracellular tyrosine residues and subsequent docking of downstream signaling proteins.','Binding of Gs to adenylyl cyclase.','Opening of the central Na+ pore.','Release of Heat Shock Proteins in the cytoplasm.'], ans:0, rat:'Dimerization brings intracellular kinase domains into proximity for tyrosine autophosphorylation.' },
+      { id:'q16', topic:'RTK & Nuclear', q:'Which pairing correctly matches kinase-linked receptor downstream pathways with their primary cellular roles?', opts:['MAPK/ERK → proliferation & differentiation; PI3K/Akt → survival & metabolism; STAT → cytokine responses.','MAPK/ERK → cytokine responses; PI3K/Akt → proliferation only; STAT → GLUT4 translocation.','STAT → muscle contraction; MAPK/ERK → Ca2+ release; PI3K/Akt → ionotropic depolarization.','All three pathways exclusively trigger apoptosis.'], ans:0, rat:'MAPK/ERK = proliferation/differentiation; PI3K/Akt = survival/metabolism; STAT = cytokine signaling.' },
+      { id:'q17', topic:'RTK & Nuclear', q:'An adipocyte has a loss-of-function defect in the PI3K/Akt pathway downstream of the insulin receptor. What is the direct clinical result?', opts:['Impaired GLUT4 vesicle translocation to the plasma membrane, reducing glucose uptake and causing hyperglycemia.','Excessive GLUT4 insertion causing severe hypoglycemia.','Failure of insulin to be released from the pancreas.','Inability of steroid hormones to bind nuclear receptors.'], ans:0, rat:'Insulin → IRS → PI3K/Akt is required to move GLUT4 vesicles to the cell surface.' },
+      { id:'q18', topic:'RTK & Nuclear', q:'A mutation prevents Heat Shock Proteins (HSPs) from dissociating from a Class I glucocorticoid receptor after cortisol binds. Where will the receptor remain?', opts:['Trapped in the cytoplasm, unable to translocate to the nucleus or regulate target gene transcription.','Permanently bound to DNA in the nucleus as a heterodimer.','Inserted into the plasma membrane as a 7TM GPCR.','Secreted out of the cell via autocrine signaling.'], ans:0, rat:'Class I nuclear receptors require HSP release to unmask nuclear translocation and homodimerization.' },
+      { id:'q19', topic:'RTK & Nuclear', q:'In the ABSENCE of its lipid ligand, how does a Class II nuclear receptor typically exist inside the cell?', opts:['Inside the nucleus bound to DNA as a heterodimer associated with a corepressor keeping transcription OFF.','In the cytoplasm bound to Heat Shock Proteins.','Embedded in the plasma membrane coupled to Gq.','Degraded immediately by protein phosphatases.'], ans:0, rat:'Class II receptors reside in the nucleus on DNA with corepressors until ligand binding swaps in coactivators.' },
+      { id:'q20', topic:'Amplification & CCBs', q:'Which statement about phosphorylation cascades and protein phosphatases (PP) is biochemically accurate?', opts:['Kinases use ATP as the phosphate donor (not passing their own phosphate), and phosphatases reverse phosphorylation—which can decrease OR increase activity depending on the substrate.','Kinases physically hand their own attached phosphate to the next kinase.','Phosphatases always switch every target protein OFF.','Phosphorylation cascades only occur inside nuclear receptors.'], ans:0, rat:'Each kinase uses fresh ATP; dephosphorylation by PP alters activity according to the specific substrate.' },
+      { id:'q21', topic:'Amplification & CCBs', q:'How does excitation-contraction coupling in cardiac muscle differ from skeletal muscle?', opts:['Cardiac muscle requires extracellular trigger Ca2+ entry via L-type channels to open RyR2 (CICR), whereas skeletal muscle uses mechanical coupling from DHPR/CaV1.1 to RyR1.','Skeletal muscle relies on extracellular Ca2+ influx while cardiac muscle does not.','Cardiac muscle lacks a sarcoplasmic reticulum.','Skeletal muscle uses cAMP instead of Ca2+ for contraction.'], ans:0, rat:'Cardiac = L-type Ca2+ influx → RyR2 CICR; Skeletal = DHPR voltage-sensor mechanical coupling to RyR1.' },
+      { id:'q22', topic:'Amplification & CCBs', q:'How do Calcium Channel Blockers (CCBs) lower blood pressure, and how do non-dihydropyridines (verapamil/diltiazem) differ from dihydropyridines (amlodipine)?', opts:['CCBs block L-type Ca2+ channels to lower cytosolic [Ca2+] and dilate arteries; non-dihydropyridines also slow heart rate and AV conduction.','CCBs open L-type Ca2+ channels to increase SR release; amlodipine slows heart rate.','CCBs inhibit adenylyl cyclase; verapamil activates β-adrenergic receptors.','CCBs block nuclear receptors in the kidney.'], ans:0, rat:'Blocking L-type Ca2+ entry relaxes vascular smooth muscle (↓ resistance & BP); verapamil/diltiazem additionally act on cardiac nodal tissue.' }
     ];
 
     /* =========================================================================
-       STATE & PERSISTENCE (localStorage key: medf1010_l10_minerals_vitamins_v1)
+       STATE & PERSISTENCE (localStorage key: medf1010_l11_cell_signaling_v1)
        ========================================================================= */
-    const STORAGE_KEY = 'medf1010_l10_minerals_vitamins_v1';
+    const STORAGE_KEY = 'medf1010_l11_cell_signaling_v1';
 
     const state = {
       mode: 'typing',
@@ -1111,14 +1121,17 @@
       typingAnswered: false,
 
       // Lab
-      labSub: 'iron',
-      ironSource: 'heme',
-      seqKey: 'vitd',
+      labSub: 'gpcr',
+      gProtein: 'Gs',
+      ligand: 'agonist',
+      ppFlash: 0,
+      ccbMode: 'normal',
+      seqKey: 'beta',
       seqShuffled: [],
       seqSelected: [],
 
       // Classifiers
-      classKey: 'bcomp',
+      classKey: 'modes',
       classIdx: 0,
       classScore: 0,
       classAnswered: false,
@@ -1181,12 +1194,13 @@
     function updateStatsUI() {
       const total = TYPING_CARDS.length + MCQ_BANK.length;
       const pct = Math.min(100, Math.round((state.mastered.size / total) * 100));
+      const mcqAcc = state.mcqTotal === 0 ? 0 : Math.round((state.mcqCorrect / state.mcqTotal) * 100);
       document.getElementById('stat-mastery').textContent = pct + '%';
       document.getElementById('stat-streak').textContent = state.streak;
       document.getElementById('streak-pill').title = `Best Streak: ${state.bestStreak}`;
       document.getElementById('stat-xp').textContent = state.xp;
       document.getElementById('missed-count').textContent = state.missed.size;
-      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal}`;
+      document.getElementById('mcq-score-pill').textContent = `MCQ Score: ${state.mcqCorrect}/${state.mcqTotal} (${mcqAcc}%)`;
       document.getElementById('btn-review-missed').classList.toggle('btn-danger-active', state.reviewMissedOnly);
     }
 
@@ -1250,7 +1264,7 @@
         document.getElementById('tab-' + m).classList.toggle('active', m === mode);
       });
       if (mode === 'typing') setTimeout(() => document.getElementById('typing-input').focus(), 40);
-      if (mode === 'lab') resizeIronCanvas();
+      if (mode === 'lab') resizeLabCanvases();
     }
 
     function renderTopicPills() {
@@ -1273,7 +1287,7 @@
        MODE 1: ACTIVE RECALL TYPING DRILL (45 CARDS)
        ========================================================================= */
     function norm(s) {
-      return s.toLowerCase().trim().replace(/['’\-–—_.,]/g, ' ').replace(/\s+/g, ' ');
+      return s.toLowerCase().trim().replace(/['’\-–—_.,/]/g, ' ').replace(/\s+/g, ' ');
     }
 
     function filterTyping() {
@@ -1306,7 +1320,6 @@
       document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
       document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
       document.getElementById('typing-badge').textContent = c.topic;
-      document.getElementById('typing-ref').textContent = `📄 ${c.ref}`;
       document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
 
       document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
@@ -1409,7 +1422,7 @@
       const fb = document.getElementById('typing-feedback');
       fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
       document.getElementById('typing-fb-title').textContent = ok ? '✅ Correct!' : (revealed ? '👁️ Revealed' : '❌ Not Quite — Added to Review Missed');
-      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer} (${c.ref})`;
+      document.getElementById('typing-fb-ans').textContent = `Answer: ${c.answer}`;
       document.getElementById('typing-fb-exp').textContent = c.exp;
       document.getElementById('btn-typing-check').textContent = 'Next Card ↵';
     }
@@ -1420,222 +1433,326 @@
     }
 
     /* =========================================================================
-       MODE 2: IRON ENTEROCYTE & HEPCIDIN SIMULATOR + 4 SEQUENCERS
+       MODE 2: SIGNALING LAB (GPCR SIMULATOR + CCB SIMULATOR + 4 SEQUENCERS)
        ========================================================================= */
     function switchLabSub(sub) {
       state.labSub = sub;
-      document.getElementById('lab-sub-iron').classList.toggle('hidden', sub !== 'iron');
-      document.getElementById('lab-sub-seq').classList.toggle('hidden', sub !== 'seq');
-      document.getElementById('lab-tab-iron').className = sub === 'iron' ? 'btn btn-primary' : 'btn';
-      document.getElementById('lab-tab-seq').className = sub === 'seq' ? 'btn btn-primary' : 'btn';
-      if (sub === 'iron') resizeIronCanvas();
+      ['gpcr', 'ccb', 'seq'].forEach(s => {
+        document.getElementById('lab-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lab-tab-' + s).className = s === sub ? 'btn btn-primary' : 'btn';
+      });
+      if (sub === 'gpcr' || sub === 'ccb') resizeLabCanvases();
     }
 
-    let ironCtx = null, ironW = 680, ironH = 330;
-    let ironTick = 0;
+    let gpcrCtx = null, ccbCtx = null;
+    let labW = 680, labH = 320;
+    let labTick = 0;
 
-    function setIronSource(src) {
-      state.ironSource = src;
-      document.getElementById('btn-src-heme').className = src === 'heme' ? 'btn btn-primary' : 'btn';
-      document.getElementById('btn-src-nonheme').className = src === 'nonheme' ? 'btn btn-primary' : 'btn';
-      updateIronReadout();
-    }
-
-    function getIronParams() {
-      const slider = parseInt(document.getElementById('slider-iron').value);
-      const sat = Math.round(5 + (slider / 100) * 80);
-      const vitC = document.getElementById('chk-vitc').checked;
-      const hemo = document.getElementById('chk-hemo').checked;
-      return { sat, vitC, hemo };
-    }
-
-    function updateIronReadout() {
-      const { sat, vitC, hemo } = getIronParams();
-      document.getElementById('iron-sat-val').textContent = sat + '%';
-
-      const badge = document.getElementById('iron-status-badge');
-      const exp = document.getElementById('iron-explain');
-      badge.className = 'badge';
-
-      if (sat < 20) {
-        badge.classList.add('warn');
-        badge.textContent = `Iron Deficiency (${sat}% Transferrin Sat → Microcytic Anemia)`;
-      } else if (sat <= 50) {
-        badge.classList.add('ok');
-        badge.textContent = `Normal Homeostasis (${sat}% Transferrin Sat)`;
-      } else {
-        badge.classList.add('err');
-        badge.textContent = hemo
-          ? `Primary Hemochromatosis (${sat}% Sat → Unchecked Iron Flooding!)`
-          : `Iron Overload (${sat}% Transferrin Sat → Hepcidin Spike)`;
-      }
-
-      let msg = '';
-      if (state.ironSource === 'heme') {
-        msg += '<strong>Apical Uptake:</strong> Animal Heme-Fe²⁺ enters directly via Heme Carrier Protein (HCP) and is freed by Heme Oxygenase. ';
-      } else {
-        msg += vitC
-          ? '<strong>Apical Uptake:</strong> Plant Non-Heme Fe³⁺ is reduced to Fe²⁺ by Duodenal Cytochrome b (with Vitamin C) and enters via DMT. '
-          : '<strong>Apical Uptake Blocked:</strong> Without Vitamin C coenzyme, Dcytb cannot efficiently reduce plant Fe³⁺ → Fe²⁺, slowing DMT entry! ';
-      }
-
-      if (sat > 50 && hemo) {
-        msg += '<strong>Mutation Active:</strong> Hepcidin fails to degrade Ferroportin, so Fe²⁺ keeps flooding into plasma transferrin and depositing in the <strong>Liver, Heart, and Pancreas</strong>!';
-      } else if (sat > 50) {
-        msg += '<strong>Hepcidin Feedback:</strong> High plasma Fe³⁺ triggers liver Hepcidin release → lysosomal degradation of Ferroportin → iron is trapped in enterocyte Ferritin.';
-      } else if (sat < 20) {
-        msg += '<strong>Low Hepcidin:</strong> Ferroportin gates stay wide open, maximizing Fe²⁺ export to Ferroxidase and plasma Transferrin.';
-      } else {
-        msg += '<strong>Balanced Export:</strong> Fe²⁺ is balanced between intracellular Ferritin (Fe³⁺) storage and Ferroportin export to Transferrin.';
-      }
-      exp.innerHTML = msg;
-    }
-
-    function resizeIronCanvas() {
-      const c = document.getElementById('iron-canvas');
-      if (!c) return;
-      const rect = c.parentElement.getBoundingClientRect();
+    function resizeLabCanvases() {
+      const g = document.getElementById('gpcr-canvas');
+      const c = document.getElementById('ccb-canvas');
+      const active = state.labSub === 'ccb' ? c : g;
+      if (!active) return;
+      const rect = active.parentElement.getBoundingClientRect();
       if (rect.width === 0) return;
       const dpr = window.devicePixelRatio || 1;
-      ironW = rect.width; ironH = rect.height;
-      c.width = ironW * dpr;
-      c.height = ironH * dpr;
-      ironCtx = c.getContext('2d');
-      ironCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      labW = rect.width; labH = rect.height;
+      [g, c].forEach(el => {
+        el.width = labW * dpr;
+        el.height = labH * dpr;
+      });
+      gpcrCtx = g.getContext('2d');
+      ccbCtx = c.getContext('2d');
+      gpcrCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ccbCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function animateIron() {
-      requestAnimationFrame(animateIron);
-      if (state.mode !== 'lab' || state.labSub !== 'iron' || !ironCtx) return;
+    // --- Simulator 1: GPCR ---
+    function setGProtein(g) {
+      state.gProtein = g;
+      ['Gs', 'Gi', 'Gq'].forEach(k => {
+        document.getElementById('btn-g-' + k.toLowerCase()).className = k === g ? 'btn btn-primary' : 'btn';
+      });
+      updateGpcrUI();
+    }
 
-      const ctx = ironCtx;
+    function setLigand(l) {
+      state.ligand = l;
+      document.getElementById('btn-lig-ag').className = l === 'agonist' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-lig-ant').className = l === 'antagonist' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-lig-none').className = l === 'none' ? 'btn btn-primary' : 'btn';
+      updateGpcrUI();
+    }
+
+    function triggerPhosphatase() {
+      state.ppFlash = 45;
+      setLigand('none');
+      showToast('Protein Phosphatase (PP) removed phosphate groups — pathway reset!');
+    }
+
+    function updateGpcrUI() {
+      const badge = document.getElementById('gpcr-amp-badge');
+      const meterLbl = document.getElementById('gpcr-meter-lbl');
+      const meterFill = document.getElementById('gpcr-meter-fill');
+      const sum = document.getElementById('gpcr-summary');
+
+      const active = state.ligand === 'agonist';
+      badge.className = 'badge';
+
+      if (!active) {
+        badge.classList.add(state.ligand === 'antagonist' ? 'err' : 'warn');
+        badge.textContent = state.ligand === 'antagonist' ? 'System OFF (Antagonist Blocked)' : 'Baseline (No Ligand)';
+        meterLbl.textContent = state.gProtein === 'Gq' ? 'IP3 / Ca²⁺: Baseline' : 'cAMP: Baseline';
+        meterFill.style.width = '20%';
+        meterFill.style.background = 'var(--text-muted)';
+        sum.innerHTML = state.ligand === 'antagonist'
+          ? '<strong>Antagonist Bound:</strong> Occupies the GPCR binding pocket without inducing conformational change, blocking agonist activation (System OFF).'
+          : '<strong>Resting State:</strong> No agonist bound. Select <strong>Agonist (ON)</strong> to activate the 7TM GPCR and observe signal amplification.';
+        return;
+      }
+
+      if (state.gProtein === 'Gs') {
+        badge.classList.add('ok');
+        badge.textContent = 'Amplification: ~100× (Gs → AC → cAMP → PKA)';
+        meterLbl.textContent = 'cAMP: High ↑↑';
+        meterFill.style.width = '92%';
+        meterFill.style.background = 'var(--success)';
+        sum.innerHTML = '<strong>Gs Pathway Active:</strong> Agonist activates Gs → stimulates <strong>Adenylyl Cyclase</strong> → repeated ATP→cAMP turnovers → activates <strong>PKA</strong> → massive target phosphorylation.';
+      } else if (state.gProtein === 'Gi') {
+        badge.classList.add('warn');
+        badge.textContent = 'Inhibition Active (Gi ⊣ AC → ↓ cAMP)';
+        meterLbl.textContent = 'cAMP: Suppressed ↓↓';
+        meterFill.style.width = '8%';
+        meterFill.style.background = 'var(--danger)';
+        sum.innerHTML = '<strong>Gi Pathway Active:</strong> Agonist activates Gi → <strong>inhibits Adenylyl Cyclase</strong> → intracellular cAMP drops → reduced PKA substrate phosphorylation.';
+      } else {
+        badge.classList.add('ok');
+        badge.textContent = 'Amplification: ~100× (Gq → PLC → IP3/DAG → Ca²⁺/PKC)';
+        meterLbl.textContent = 'IP3 / Ca²⁺: High ↑↑';
+        meterFill.style.width = '90%';
+        meterFill.style.background = 'var(--primary)';
+        sum.innerHTML = '<strong>Gq Pathway Active:</strong> Agonist activates Gq → stimulates <strong>Phospholipase C (PLC)</strong> → cleaves PIP2 into <strong>IP3</strong> (triggers ER Ca²⁺ release) and <strong>DAG</strong> (+ Ca²⁺ activates <strong>PKC</strong>).';
+      }
+    }
+
+    // --- Simulator 2: Muscle Contraction & CCBs ---
+    function setCcbMode(m) {
+      state.ccbMode = m;
+      document.getElementById('btn-ccb-norm').className = m === 'normal' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-ccb-htn').className = m === 'htn' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btn-ccb-ccb').className = m === 'ccb' ? 'btn btn-primary' : 'btn';
+
+      const badge = document.getElementById('ccb-bp-badge');
+      const caLbl = document.getElementById('ccb-ca-lbl');
+      const caFill = document.getElementById('ccb-ca-fill');
+      const toneLbl = document.getElementById('ccb-tone-lbl');
+      const sum = document.getElementById('ccb-summary');
+
+      badge.className = 'badge';
+      if (m === 'normal') {
+        badge.classList.add('ok'); badge.textContent = 'Blood Pressure: Normal';
+        caLbl.textContent = 'Physiological'; caFill.style.width = '55%'; caFill.style.background = 'var(--primary)';
+        toneLbl.textContent = 'Balanced Arterial Tone • Normal BP';
+        sum.innerHTML = '<strong>Normal Stimulation:</strong> Voltage-gated L-type Ca²⁺ channels open → trigger Ca²⁺ influx → stimulates SR Ca²⁺ release → controlled muscle contraction.';
+      } else if (m === 'htn') {
+        badge.classList.add('err'); badge.textContent = 'Blood Pressure: HYPERTENSION ↑↑';
+        caLbl.textContent = 'Excessive ↑↑'; caFill.style.width = '95%'; caFill.style.background = 'var(--danger)';
+        toneLbl.textContent = 'Excessive Vasoconstriction • High BP';
+        sum.innerHTML = '<strong>Uncontrolled Contraction:</strong> Excessive L-type Ca²⁺ influx and SR release elevate cytosolic [Ca²⁺], driving excessive vascular smooth muscle contraction and <strong>hypertension</strong>.';
+      } else {
+        badge.classList.add('ok'); badge.textContent = 'Blood Pressure: Reduced ↓ (CCB Active)';
+        caLbl.textContent = 'Reduced ↓'; caFill.style.width = '22%'; caFill.style.background = 'var(--success)';
+        toneLbl.textContent = 'Arterial Dilation • Lower Resistance & BP';
+        sum.innerHTML = '<strong>Calcium Channel Blocker (CCB):</strong> Blocks L-type Ca²⁺ channels → lowers cytosolic [Ca²⁺] → relaxes arterial smooth muscle (e.g., <strong>amlodipine</strong>) and lowers BP. Non-dihydropyridines (<strong>verapamil/diltiazem</strong>) also slow heart rate & AV conduction.';
+      }
+    }
+
+    function animateLabs() {
+      requestAnimationFrame(animateLabs);
+      labTick += 0.035;
       const isDark = document.documentElement.classList.contains('dark');
-      const { sat, vitC, hemo } = getIronParams();
-      ironTick += 0.03;
 
-      ctx.clearRect(0, 0, ironW, ironH);
+      if (state.mode === 'lab' && state.labSub === 'gpcr' && gpcrCtx) {
+        drawGpcrCanvas(gpcrCtx, isDark);
+      } else if (state.mode === 'lab' && state.labSub === 'ccb' && ccbCtx) {
+        drawCcbCanvas(ccbCtx, isDark);
+      }
+    }
 
-      const xLumenEnd = ironW * 0.24;
-      const xCellEnd = ironW * 0.68;
+    function drawGpcrCanvas(ctx, isDark) {
+      ctx.clearRect(0, 0, labW, labH);
+      const memY = 92;
+      const active = state.ligand === 'agonist';
 
-      ctx.fillStyle = isDark ? 'rgba(30,41,59,0.35)' : '#f8fafc';
-      ctx.fillRect(0, 0, xLumenEnd, ironH);
-      ctx.fillStyle = isDark ? 'rgba(99,102,241,0.10)' : '#eef2ff';
-      ctx.fillRect(xLumenEnd, 0, xCellEnd - xLumenEnd, ironH);
-      ctx.fillStyle = isDark ? 'rgba(225,29,72,0.10)' : '#fff1f2';
-      ctx.fillRect(xCellEnd, 0, ironW - xCellEnd, ironH);
-
-      ctx.strokeStyle = isDark ? '#475569' : '#94a3b8';
-      ctx.lineWidth = 4;
+      // Membrane
+      ctx.fillStyle = isDark ? 'rgba(99,102,241,0.18)' : '#e0e7ff';
+      ctx.fillRect(0, memY, labW, 24);
+      ctx.strokeStyle = isDark ? '#4f46e5' : '#818cf8';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(xLumenEnd, 0); ctx.lineTo(xLumenEnd, ironH);
-      ctx.moveTo(xCellEnd, 0); ctx.lineTo(xCellEnd, ironH);
+      ctx.moveTo(0, memY); ctx.lineTo(labW, memY);
+      ctx.moveTo(0, memY + 24); ctx.lineTo(labW, memY + 24);
       ctx.stroke();
 
       ctx.font = '700 11px -apple-system, sans-serif';
       ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
-      ctx.fillText('GUT LUMEN', 12, 20);
-      ctx.fillText('ENTEROCYTE (Duodenum)', xLumenEnd + 12, 20);
-      ctx.fillText('BLOODSTREAM & LIVER', xCellEnd + 12, 20);
+      ctx.fillText('EXTRACELLULAR SPACE', 14, 22);
+      ctx.fillText('CYTOSOL', 14, memY + 46);
 
-      const apicalY = ironH * 0.45;
-      if (state.ironSource === 'heme') {
-        ctx.fillStyle = '#ec4899';
-        ctx.fillRect(xLumenEnd - 12, apicalY - 22, 24, 44);
-        ctx.fillStyle = '#fff'; ctx.font = '700 10px monospace';
-        ctx.fillText('HCP', xLumenEnd - 9, apicalY + 4);
-        ctx.fillStyle = '#10b981';
-        ctx.fillRect(xLumenEnd + 36, apicalY - 18, 86, 36);
-        ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif';
-        ctx.fillText('Heme Ox.', xLumenEnd + 53, apicalY + 4);
-      } else {
-        ctx.fillStyle = vitC ? '#f59e0b' : '#64748b';
-        ctx.fillRect(xLumenEnd - 12, apicalY - 46, 24, 34);
-        ctx.fillStyle = '#fff'; ctx.font = '700 9px monospace';
-        ctx.fillText('CytB', xLumenEnd - 11, apicalY - 26);
-        ctx.fillStyle = '#ec4899';
-        ctx.fillRect(xLumenEnd - 12, apicalY + 4, 24, 36);
-        ctx.fillStyle = '#fff';
-        ctx.fillText('DMT', xLumenEnd - 9, apicalY + 26);
+      // 7TM GPCR (7 vertical helices)
+      const rx = labW * 0.22;
+      for (let i = 0; i < 7; i++) {
+        ctx.fillStyle = active ? '#6366f1' : '#64748b';
+        ctx.fillRect(rx - 32 + i * 10, memY - 12, 7, 48);
+      }
+      ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+      ctx.font = '700 10px monospace';
+      ctx.fillText('7TM GPCR', rx - 24, memY - 18);
+
+      // Ligand
+      if (state.ligand === 'agonist') {
+        ctx.beginPath(); ctx.arc(rx + 2, memY - 34, 11, 0, Math.PI * 2);
+        ctx.fillStyle = '#10b981'; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 9px sans-serif'; ctx.fillText('ON', rx - 5, memY - 31);
+      } else if (state.ligand === 'antagonist') {
+        ctx.fillStyle = '#e11d48';
+        ctx.fillRect(rx - 12, memY - 42, 28, 18);
+        ctx.fillStyle = '#fff'; ctx.font = '700 9px sans-serif'; ctx.fillText('OFF', rx - 8, memY - 30);
       }
 
-      const ferX = (xLumenEnd + xCellEnd) / 2;
-      const ferY = ironH * 0.25;
-      ctx.beginPath();
-      ctx.arc(ferX, ferY, 26, 0, Math.PI * 2);
-      ctx.fillStyle = '#6366f1';
+      // G-Protein
+      const gx = active ? rx + 70 + Math.sin(labTick * 2) * 8 : rx + 26;
+      ctx.beginPath(); ctx.roundRect(gx - 22, memY + 32, 44, 26, 8);
+      ctx.fillStyle = state.gProtein === 'Gi' ? '#e11d48' : (state.gProtein === 'Gq' ? '#0284c7' : '#10b981');
       ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif';
-      ctx.fillText('Ferritin', ferX - 18, ferY - 2);
-      ctx.fillText('(Fe³⁺)', ferX - 14, ferY + 12);
+      ctx.fillStyle = '#fff'; ctx.font = '800 11px monospace';
+      ctx.fillText(state.gProtein, gx - 8, memY + 49);
 
-      const lysoX = xCellEnd - 56;
-      const lysoY = ironH * 0.78;
-      ctx.beginPath();
-      ctx.arc(lysoX, lysoY, 22, 0, Math.PI * 2);
-      ctx.fillStyle = isDark ? 'rgba(245,158,11,0.28)' : '#fef3c7';
+      // Effector (AC or PLC)
+      const ex = labW * 0.54;
+      ctx.fillStyle = state.gProtein === 'Gq' ? '#0ea5e9' : '#8b5cf6';
+      ctx.fillRect(ex - 32, memY - 8, 64, 42);
+      ctx.fillStyle = '#fff'; ctx.font = '700 11px monospace';
+      ctx.fillText(state.gProtein === 'Gq' ? 'PLCβ' : 'AC', ex - 12, memY + 17);
+
+      // Downstream Kinase (PKA or PKC)
+      const kx = labW * 0.82;
+      const ky = memY + 115;
+      ctx.beginPath(); ctx.arc(kx, ky, 26, 0, Math.PI * 2);
+      const kinaseOn = active && state.gProtein !== 'Gi';
+      ctx.fillStyle = kinaseOn ? '#f59e0b' : (isDark ? '#334155' : '#cbd5e1');
       ctx.fill();
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = isDark ? '#fbbf24' : '#b45309'; ctx.font = '700 9px sans-serif';
-      ctx.fillText('Lysosome', lysoX - 20, lysoY + 3);
+      ctx.fillStyle = kinaseOn ? '#fff' : (isDark ? '#94a3b8' : '#475569');
+      ctx.font = '800 12px monospace';
+      ctx.fillText(state.gProtein === 'Gq' ? 'PKC' : 'PKA', kx - 13, ky + 4);
 
-      const fpDegraded = (sat > 50 && !hemo);
-      const fpY = ironH * 0.52;
-      ctx.fillStyle = fpDegraded ? '#64748b' : '#a855f7';
-      ctx.fillRect(xCellEnd - 12, fpY - 22, 24, 44);
-      ctx.fillStyle = '#fff'; ctx.font = '700 10px monospace';
-      ctx.fillText('FPN', xCellEnd - 9, fpY + 4);
-      if (fpDegraded) {
-        ctx.fillStyle = '#e11d48'; ctx.font = '700 10px sans-serif';
-        ctx.fillText('Degraded by Hepcidin!', xCellEnd - 110, fpY + 40);
-      }
-
-      const tfX = xCellEnd + (ironW - xCellEnd) * 0.52;
-      ctx.fillStyle = '#2563eb';
-      ctx.fillRect(tfX - 44, fpY - 20, 96, 40);
-      ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif';
-      ctx.fillText('Transferrin', tfX - 24, fpY - 3);
-      ctx.fillText(`Fe³⁺ (${sat}%)`, tfX - 22, fpY + 12);
-
-      if (sat > 50 && hemo) {
-        ctx.fillStyle = '#e11d48'; ctx.font = '700 11px sans-serif';
-        ctx.fillText('⚠ Organ Deposition:', xCellEnd + 14, ironH - 34);
-        ctx.fillText('Liver • Heart • Pancreas', xCellEnd + 14, ironH - 18);
-      } else if (sat > 50) {
-        ctx.fillStyle = '#f59e0b'; ctx.font = '700 11px sans-serif';
-        ctx.fillText('← High Liver Hepcidin', xCellEnd + 14, ironH - 22);
-      }
-
-      const apicalActive = (state.ironSource === 'heme' || vitC);
-      for (let i = 0; i < 4; i++) {
-        const phase = (ironTick + i * 0.7) % 2.8;
-        if (apicalActive && phase < 1.2) {
-          const px = 20 + (phase / 1.2) * (xLumenEnd + 24);
-          ctx.beginPath();
-          ctx.arc(px, apicalY + 14, 5.5, 0, Math.PI * 2);
-          ctx.fillStyle = state.ironSource === 'heme' ? '#e11d48' : '#0284c7';
+      // Animated Second Messenger Particles
+      if (kinaseOn) {
+        for (let i = 0; i < 8; i++) {
+          const t = (labTick * 0.45 + i * 0.14) % 1;
+          const px = ex + t * (kx - ex - 24);
+          const py = (memY + 40) + t * (ky - memY - 40) + Math.sin(t * Math.PI * 3 + i) * 14;
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = state.gProtein === 'Gq' ? '#38bdf8' : '#10b981';
           ctx.fill();
         }
-        if (!fpDegraded && phase >= 1.2) {
-          const t = (phase - 1.2) / 1.6;
-          const px = xLumenEnd + 60 + t * (tfX - xLumenEnd - 80);
-          ctx.beginPath();
-          ctx.arc(px, fpY, 5.5, 0, Math.PI * 2);
-          ctx.fillStyle = '#10b981';
-          ctx.fill();
-        }
+        ctx.fillStyle = isDark ? '#34d399' : '#059669';
+        ctx.font = '700 11px monospace';
+        ctx.fillText(state.gProtein === 'Gq' ? 'IP3 / DAG / Ca²⁺ ↑↑' : 'cAMP ↑↑ (Amplified)', ex + 10, ky + 46);
+      } else if (active && state.gProtein === 'Gi') {
+        ctx.fillStyle = '#e11d48'; ctx.font = '700 12px monospace';
+        ctx.fillText('✕ Adenylyl Cyclase Inhibited (↓ cAMP)', ex - 20, ky + 36);
+      }
+
+      // Phosphatase Flash
+      if (state.ppFlash > 0) {
+        state.ppFlash--;
+        ctx.fillStyle = isDark ? 'rgba(16,185,129,0.22)' : 'rgba(16,185,129,0.16)';
+        ctx.fillRect(0, memY + 26, labW, labH - memY - 26);
+        ctx.fillStyle = '#10b981'; ctx.font = '800 13px sans-serif';
+        ctx.fillText('Protein Phosphatase (PP) Dephosphorylating Targets...', 20, labH - 18);
       }
     }
 
-    // PART B: 4 INTERACTIVE STEP SEQUENCERS
+    function drawCcbCanvas(ctx, isDark) {
+      ctx.clearRect(0, 0, labW, labH);
+      const memY = 76;
+      const mode = state.ccbMode;
+
+      // Membrane
+      ctx.fillStyle = isDark ? 'rgba(99,102,241,0.18)' : '#e0e7ff';
+      ctx.fillRect(0, memY, labW, 20);
+      ctx.strokeStyle = isDark ? '#4f46e5' : '#818cf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, memY); ctx.lineTo(labW, memY); ctx.moveTo(0, memY + 20); ctx.lineTo(labW, memY + 20); ctx.stroke();
+
+      // L-type Ca2+ Channel
+      const chX = labW * 0.24;
+      ctx.fillStyle = mode === 'ccb' ? '#64748b' : '#2563eb';
+      ctx.fillRect(chX - 24, memY - 8, 16, 36);
+      ctx.fillRect(chX + 8, memY - 8, 16, 36);
+      ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+      ctx.font = '700 10px monospace';
+      ctx.fillText('L-type Ca²⁺ Channel', chX - 48, memY - 16);
+
+      // CCB Red X Block
+      if (mode === 'ccb') {
+        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(chX - 14, memY - 6); ctx.lineTo(chX + 14, memY + 26);
+        ctx.moveTo(chX + 14, memY - 6); ctx.lineTo(chX - 14, memY + 26);
+        ctx.stroke();
+        ctx.fillStyle = '#e11d48'; ctx.font = '800 11px sans-serif';
+        ctx.fillText('CCB BLOCKED', chX - 36, memY + 46);
+      }
+
+      // Sarcoplasmic Reticulum (SR)
+      const srX = labW * 0.48, srY = memY + 120;
+      ctx.beginPath(); ctx.ellipse(srX, srY, 56, 38, 0, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? 'rgba(16,185,129,0.22)' : '#d1fae5';
+      ctx.fill();
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = isDark ? '#34d399' : '#065f46'; ctx.font = '800 11px sans-serif';
+      ctx.fillText('Sarcoplasmic', srX - 36, srY - 4);
+      ctx.fillText('Reticulum (SR)', srX - 38, srY + 12);
+
+      // Animated Muscle Fiber (Right Side)
+      const mfX = labW * 0.78, mfY = memY + 120;
+      const squeeze = mode === 'htn' ? 24 + Math.sin(labTick * 5) * 6 : (mode === 'normal' ? 12 + Math.sin(labTick * 2.5) * 6 : 2);
+      ctx.fillStyle = mode === 'htn' ? '#e11d48' : (mode === 'ccb' ? '#10b981' : '#f59e0b');
+      ctx.beginPath();
+      ctx.roundRect(mfX - 55 + squeeze * 0.5, mfY - 26, 110 - squeeze, 52, 12);
+      ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 11px sans-serif';
+      ctx.fillText(mode === 'htn' ? 'HYPER-CONTRACT' : (mode === 'ccb' ? 'RELAXED' : 'CONTRACTING'), mfX - 38 + squeeze * 0.2, mfY + 4);
+
+      // Animated Ca2+ Ions
+      const ionCount = mode === 'htn' ? 9 : (mode === 'normal' ? 5 : 1);
+      for (let i = 0; i < ionCount; i++) {
+        const t = (labTick * (mode === 'htn' ? 0.7 : 0.4) + i * (1 / ionCount)) % 1;
+        if (mode !== 'ccb') {
+          // Entry through channel
+          const px = chX + Math.sin(i) * 3;
+          const py = 20 + t * (memY + 80);
+          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#38bdf8'; ctx.fill();
+        }
+        // SR -> Muscle
+        const px2 = srX + 45 + t * (mfX - srX - 95);
+        const py2 = srY + Math.sin(t * Math.PI * 2 + i) * 16;
+        ctx.beginPath(); ctx.arc(px2, py2, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8'; ctx.fill();
+      }
+    }
+
+    // --- Section B: 4 Pathway Sequencers ---
     function loadSequence(key) {
       state.seqKey = key;
-      ['vitd', 'vita', 'b12', 'vitk'].forEach(k => {
+      ['beta', 'ins', 'nr1', 'nr2'].forEach(k => {
         document.getElementById('seq-pill-' + k).classList.toggle('active', k === key);
       });
       document.getElementById('seq-feedback').classList.add('hidden');
       const seq = SEQUENCES[key];
-      document.getElementById('seq-ref').textContent = `📄 ${seq.ref}`;
       document.getElementById('seq-desc').textContent = seq.desc;
 
       state.seqSelected = [];
@@ -1677,7 +1794,7 @@
       const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
       fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
       fb.textContent = ok
-        ? '🎉 Spot on! You sequenced every step in the exact physiological order.'
+        ? '🎉 Spot on! You sequenced every step in the exact biological order.'
         : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
       recordResult(null, ok, 25, false);
     }
@@ -1690,7 +1807,7 @@
       state.classIdx = 0;
       state.classScore = 0;
       state.classAnswered = false;
-      ['bcomp', 'fatsol', 'anemia', 'ironp', 'solub'].forEach(k => {
+      ['modes', 'rec', 'gprot', 'nuc', 'pharm'].forEach(k => {
         document.getElementById('cdeck-' + k).classList.toggle('active', k === key);
       });
       renderClassifier();
@@ -1704,7 +1821,6 @@
 
       if (state.classIdx >= deck.items.length) {
         document.getElementById('class-progress').textContent = 'Deck Complete!';
-        document.getElementById('class-ref').classList.add('hidden');
         document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length}`;
         document.getElementById('class-buckets').innerHTML = '';
         return;
@@ -1712,9 +1828,6 @@
 
       const item = deck.items[state.classIdx];
       document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
-      const refBadge = document.getElementById('class-ref');
-      refBadge.classList.remove('hidden');
-      refBadge.textContent = `📄 ${item.ref}`;
       document.getElementById('class-prompt').textContent = item.p;
       document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
         <button class="bucket-btn" onclick="chooseClassifier(${i})">
@@ -1738,7 +1851,7 @@
       fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
       fb.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a} (${item.ref})</strong>
+          <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
           <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
         </div>
         <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
@@ -1777,7 +1890,6 @@
       document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
       document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
       document.getElementById('mcq-badge').textContent = q.topic;
-      document.getElementById('mcq-ref').textContent = `📄 ${q.ref}`;
       document.getElementById('mcq-question').textContent = q.q;
       document.getElementById('mcq-rationale').classList.add('hidden');
 
@@ -1813,7 +1925,7 @@
 
       const rat = document.getElementById('mcq-rationale');
       rat.className = 'feedback-box ' + (ok ? 'ok' : 'err');
-      document.getElementById('mcq-rat-title').textContent = (ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed') + ` (${q.ref})`;
+      document.getElementById('mcq-rat-title').textContent = ok ? '✅ Correct!' : '❌ Incorrect — Added to Review Missed';
       document.getElementById('mcq-rat-text').textContent = q.rat;
     }
 
@@ -1831,18 +1943,19 @@
       updateStatsUI();
       renderTopicPills();
       loadTypingCard();
-      updateIronReadout();
-      resizeIronCanvas();
-      animateIron();
-      loadSequence('vitd');
-      loadClassifier('bcomp');
+      updateGpcrUI();
+      setCcbMode('normal');
+      resizeLabCanvases();
+      animateLabs();
+      loadSequence('beta');
+      loadClassifier('modes');
       loadMCQ();
 
       document.getElementById('typing-input').addEventListener('input', e => {
         if (!state.typingAnswered) updateSignal(e.target.value);
       });
       window.addEventListener('resize', () => {
-        if (state.mode === 'lab' && state.labSub === 'iron') resizeIronCanvas();
+        if (state.mode === 'lab') resizeLabCanvases();
       });
 
       document.addEventListener('keydown', e => {
@@ -1855,7 +1968,7 @@
           else if (e.key === 'Tab' || e.key === '?') { e.preventDefault(); showTypingHint(); }
           else if (e.key === 'Escape') { e.preventDefault(); revealTyping(); }
         } else if (state.mode === 'class') {
-          if (['1', '2', '3', '4'].includes(e.key) && !state.classAnswered) {
+          if (['1', '2', '3', '4', '5', '6'].includes(e.key) && !state.classAnswered) {
             e.preventDefault();
             chooseClassifier(parseInt(e.key) - 1);
           } else if (e.key === 'Enter' && state.classAnswered) {
