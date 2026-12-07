@@ -288,6 +288,23 @@
     .badge.ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
     .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
     .badge.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+
+    /* Slide & Key Notes Reference Tag */
+    .ref-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      margin-top: 8px;
+    }
+
     .kbd {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -598,7 +615,7 @@
           </div>
           <div>
             <h1>Cell Signaling & Cellular Response — Mastery Studio</h1>
-            <p>45 Typing Drills • GPCR & CCB Simulators • 5 Classifiers • 22 Clinical MCQs</p>
+            <p>45 Typing Drills • GPCR & CCB Simulators • 5 Classifiers • 22 Clinical MCQs • Slide & Key Notes Referenced</p>
           </div>
         </div>
 
@@ -645,7 +662,10 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span id="typing-badge" class="badge">Topic</span>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span id="typing-badge" class="badge">Topic</span>
+            <span id="typing-ref" class="ref-tag" style="margin-top:0;">📖 Slide</span>
+          </div>
           <span id="typing-status" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Type the missing term</span>
         </div>
 
@@ -670,12 +690,12 @@
         </div>
 
         <div id="typing-feedback" class="feedback-box hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
             <strong id="typing-fb-title"></strong>
             <button class="btn btn-primary" onclick="nextTyping()">Next Card ↵</button>
           </div>
-          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:4px;"></div>
-          <div id="typing-fb-exp" style="font-size:0.88rem; opacity:0.92;"></div>
+          <div id="typing-fb-ans" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; margin-bottom:6px;"></div>
+          <div id="typing-fb-exp" style="font-size:0.88rem; line-height:1.58; opacity:0.95;"></div>
         </div>
 
         <div class="legend">
@@ -701,7 +721,7 @@
         <div class="toolbar" style="margin-bottom:8px;">
           <div>
             <h2 style="margin:0; font-size:1.1rem;">GPCR & Signal Amplification Simulator</h2>
-            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Test Gs, Gi, and Gq coupling with Agonist/Antagonist ligands and Protein Phosphatase (PP) reset.</p>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Test Gs, Gi, and Gq coupling with Agonist/Antagonist ligands and Protein Phosphatase (PP) reset. (Slides 16, 23–28, 40–42 • Key Notes §2–4)</p>
           </div>
           <span id="gpcr-amp-badge" class="badge ok">Amplification: 100× (Active)</span>
         </div>
@@ -748,7 +768,7 @@
         <div class="toolbar" style="margin-bottom:8px;">
           <div>
             <h2 style="margin:0; font-size:1.1rem;">Muscle Contraction & Calcium Channel Blockers (CCBs)</h2>
-            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Observe L-type voltage-gated Ca²⁺ influx, Sarcoplasmic Reticulum (SR) release, and antihypertensive blockade.</p>
+            <p style="margin:2px 0 0; font-size:0.8rem; color:var(--text-muted);">Observe L-type voltage-gated Ca²⁺ influx, Sarcoplasmic Reticulum (SR) release, and antihypertensive blockade. (Slides 46–47 • Key Notes §5)</p>
           </div>
           <span id="ccb-bp-badge" class="badge ok">Blood Pressure: Normal</span>
         </div>
@@ -793,10 +813,10 @@
           <div style="display:flex; gap:8px;">
             <button class="btn btn-primary" onclick="checkSequence()">✓ Check Order</button>
             <button class="btn" onclick="loadSequence(state.seqKey)">↺ Reset</button>
-          </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin:0;"></p>
+          <span id="seq-ref" class="ref-tag" style="margin-top:0;">📖 Slide</span>
         </div>
-
-        <p id="seq-desc" style="font-size:0.84rem; color:var(--text-muted); margin-top:0;"></p>
         <div id="seq-container"></div>
         <div id="seq-feedback" class="feedback-box hidden"></div>
       </div>
@@ -822,8 +842,11 @@
         </div>
 
         <div style="padding:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
-            <span id="class-progress">Item 1</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span id="class-progress">Item 1</span>
+              <span id="class-ref" class="ref-tag" style="margin-top:0;">📖 Slide</span>
+            </div>
             <span>Keys <kbd class="kbd">1–6</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
           </div>
           <div id="class-prompt" style="font-size:1.1rem; font-weight:700; min-height:50px;"></div>
@@ -850,7 +873,10 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <span id="mcq-badge" class="badge">Topic</span>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span id="mcq-badge" class="badge">Topic</span>
+            <span id="mcq-ref" class="ref-tag" style="margin-top:0;">📖 Slide</span>
+          </div>
           <span style="font-size:0.75rem; color:var(--text-muted);">Keys <kbd class="kbd">1–4</kbd> Select • <kbd class="kbd">Enter</kbd> Next</span>
         </div>
 
@@ -858,11 +884,11 @@
         <div id="mcq-options"></div>
 
         <div id="mcq-rationale" class="feedback-box hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
             <strong id="mcq-rat-title"></strong>
             <button class="btn btn-primary" onclick="nextMCQ()">Next Question ↵</button>
           </div>
-          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.55;"></div>
+          <div id="mcq-rat-text" style="font-size:0.88rem; line-height:1.6;"></div>
         </div>
       </div>
     </section>
@@ -886,6 +912,7 @@
   <script>
     /* =========================================================================
        DATA: 45 TYPING CARDS, 4 SEQUENCERS, 5 CLASSIFIERS, 22 CLINICAL MCQS
+       Every item includes exact Slide # & Key Notes §# references and rich explanations.
        ========================================================================= */
     const TOPICS = [
       'All',
@@ -898,65 +925,337 @@
 
     const TYPING_CARDS = [
       // 1-8: Signaling Modes
-      { id:'c1', topic:'Signaling Modes', prompt:'Signaling molecules (e.g., local testosterone/DHT) synthesized and acting inside the same cell without extracellular release exemplify [___] signaling.', answer:'intracrine', aliases:['intracrine signaling'], exp:'Intracrine signals bind intracellular receptors (like androgen receptors) without leaving the cell.' },
-      { id:'c2', topic:'Signaling Modes', prompt:'When a cell secretes a ligand (e.g., cancer cell growth factors) that binds receptors on its own surface, it is [___] signaling.', answer:'autocrine', aliases:['autocrine signaling'], exp:'Autocrine signaling allows a cell to stimulate its own division or function.' },
-      { id:'c3', topic:'Signaling Modes', prompt:'Cardiac myocytes transfer ions directly between adjacent cells for synchronized heart contraction via juxtacrine [___].', answer:'gap junctions', aliases:['gap junction'], exp:'Gap junctions are direct physical tunnels enabling rapid ion and small-molecule transfer.' },
-      { id:'c4', topic:'Signaling Modes', prompt:'Contact-dependent juxtacrine immune activation occurs when T-cell surface [___] binds CD40 receptors on B cells or APCs.', answer:'CD40L', aliases:['cd40 ligand','cd40','cd154'], exp:'Surface-bound CD40L/CD40 interactions require direct cell-to-cell contact.' },
-      { id:'c5', topic:'Signaling Modes', prompt:'Local diffusion of VEGF to neighboring endothelial cells in the same tissue to promote capillary growth is [___] signaling.', answer:'paracrine', aliases:['paracrine signaling'], exp:'Paracrine ligands act locally on nearby target cells within the same tissue.' },
-      { id:'c6', topic:'Signaling Modes', prompt:'A specialized nervous-system paracrine mechanism where neurotransmitters like serotonin cross a synaptic cleft is [___] signaling.', answer:'synaptic', aliases:['synaptic signaling'], exp:'Synaptic signaling delivers rapid, localized messages between neurons or target tissues.' },
-      { id:'c7', topic:'Signaling Modes', prompt:'Long-distance communication where hormones like insulin travel through the bloodstream to distant tissues is [___] signaling.', answer:'endocrine', aliases:['endocrine signaling'], exp:'Endocrine hormones enter blood vessels to regulate distant organs.' },
-      { id:'c8', topic:'Signaling Modes', prompt:'Cell signaling proceeds through three core phases: Reception, [___], and Response.', answer:'transduction', aliases:['signal transduction'], exp:'Reception (ligand binding) → Transduction (biochemical relay) → Cellular Response.' },
+      {
+        id:'c1', topic:'Signaling Modes',
+        prompt:'Signaling molecules (e.g., local testosterone/DHT) synthesized and acting inside the same cell without extracellular release exemplify [___] signaling.',
+        answer:'intracrine', aliases:['intracrine signaling'],
+        ref:'Slide 6 • Key Notes §1',
+        exp:'In intracrine signaling, a hormone or regulatory molecule is synthesized within a cell and binds intracellular receptors (such as the androgen receptor) to influence gene expression without ever being secreted into the extracellular space or bloodstream.'
+      },
+      {
+        id:'c2', topic:'Signaling Modes',
+        prompt:'When a cell secretes a ligand (e.g., cancer cell growth factors) that binds receptors on its own surface, it is [___] signaling.',
+        answer:'autocrine', aliases:['autocrine signaling'],
+        ref:'Slide 7 • Key Notes §1',
+        exp:'Autocrine signaling involves secretion of a ligand (such as growth factors) out of the cell, where it binds membrane receptors on the very same cell. Cancer cells frequently exploit autocrine growth-factor loops to drive self-sustained proliferation.'
+      },
+      {
+        id:'c3', topic:'Signaling Modes',
+        prompt:'Cardiac myocytes transfer ions directly between adjacent cells for synchronized heart contraction via juxtacrine [___].',
+        answer:'gap junctions', aliases:['gap junction'],
+        ref:'Slide 8 • Key Notes §1',
+        exp:'Gap junctions are direct physical channels connecting the cytoplasm of neighboring cells. In cardiac muscle, rapid ion and small-molecule transfer through gap junctions ensures electrical coupling and synchronized heart contractions.'
+      },
+      {
+        id:'c4', topic:'Signaling Modes',
+        prompt:'Contact-dependent juxtacrine immune activation occurs when T-cell surface [___] binds CD40 receptors on B cells or APCs.',
+        answer:'CD40L', aliases:['cd40 ligand','cd40','cd154'],
+        ref:'Slide 9 • Key Notes §1',
+        exp:'Direct cell-to-cell juxtacrine signaling relies on membrane-bound surface proteins physically touching receptors on an adjacent cell. In immune responses, T-cell CD40L (noted as CD40 in the slide diagram) engages CD40 receptors on antigen-presenting cells/B cells.'
+      },
+      {
+        id:'c5', topic:'Signaling Modes',
+        prompt:'Local diffusion of VEGF to neighboring endothelial cells in the same tissue to promote capillary growth is [___] signaling.',
+        answer:'paracrine', aliases:['paracrine signaling'],
+        ref:'Slide 10 • Key Notes §1',
+        exp:'Paracrine signals are secreted into the local extracellular space and diffuse short distances to act on nearby target cells within the same tissue. For example, hypoxic or injured tissue releases VEGF to stimulate nearby endothelial cells to sprout new capillaries.'
+      },
+      {
+        id:'c6', topic:'Signaling Modes',
+        prompt:'A specialized nervous-system paracrine mechanism where neurotransmitters like serotonin cross a synaptic cleft is [___] signaling.',
+        answer:'synaptic', aliases:['synaptic signaling'],
+        ref:'Slide 11 • Key Notes §1',
+        exp:'Synaptic signaling is a specialized local paracrine mechanism in nervous tissue. Neurons release neurotransmitters (e.g., serotonin) into a narrow synaptic cleft to act rapidly on postsynaptic receptors (and presynaptic autoreceptors).'
+      },
+      {
+        id:'c7', topic:'Signaling Modes',
+        prompt:'Long-distance communication where hormones like insulin travel through the bloodstream to distant tissues is [___] signaling.',
+        answer:'endocrine', aliases:['endocrine signaling'],
+        ref:'Slide 12 • Key Notes §1',
+        exp:'Endocrine signaling enables long-distance coordination across organs: endocrine cells (such as pancreatic β-cells) secrete hormones (such as insulin) into blood vessels so they circulate systemically to distant target tissues.'
+      },
+      {
+        id:'c8', topic:'Signaling Modes',
+        prompt:'Cell signaling proceeds through three core phases: Reception, [___], and Response.',
+        answer:'transduction', aliases:['signal transduction'],
+        ref:'Slides 4, 13, 38 • Key Notes §4',
+        exp:'Every signaling pathway follows the sequence: (1) Reception — ligand binds its specific receptor; (2) Transduction — the receptor converts the external message into an intracellular biochemical cascade; (3) Response — the cell alters metabolism, gene expression, motility, or excitability.'
+      },
 
       // 9-16: Ligands & Receptors
-      { id:'c9', topic:'Ligands & Receptors', prompt:'A ligand that binds and activates a receptor to switch the signaling system "ON" is an [___].', answer:'agonist', aliases:['agonists'], exp:'Agonists induce a conformational change that activates downstream signaling.' },
-      { id:'c10', topic:'Ligands & Receptors', prompt:'A ligand that binds a receptor and blocks agonist activation, keeping the system "OFF", is an [___].', answer:'antagonist', aliases:['antagonists'], exp:'Antagonists occupy binding sites as inhibitors without triggering activation.' },
-      { id:'c11', topic:'Ligands & Receptors', prompt:'Specific activating or inhibitory receptor binding sites are discovered through genomics and [___].', answer:'structural biology', aliases:['structural'], exp:'Genomics and structural biology map receptor pockets for drug design.' },
-      { id:'c12', topic:'Ligands & Receptors', prompt:'Ligand-gated ion channels (also called [___] receptors) consist of 4–5 homologous subunits and respond within milliseconds.', answer:'ionotropic', aliases:['ionotropic receptors'], exp:'Direct ion flux (Na+, K+, Ca2+, Cl-) alters membrane potential in milliseconds.' },
-      { id:'c13', topic:'Ligands & Receptors', prompt:'The pentameric [___] receptor has 2 acetylcholine binding sites on its α subunits and conducts cations (Na+) to cause depolarization.', answer:'nicotinic acetylcholine', aliases:['nachr','nicotinic','nicotinic ach'], exp:'Adult muscle nAChR (2 α1, β1, δ, ε) drives rapid neuromuscular depolarization.' },
-      { id:'c14', topic:'Ligands & Receptors', prompt:'The largest receptor superfamily, composed of 7 transmembrane α-helices acting within seconds, is the [___] (metabotropic receptor).', answer:'GPCR', aliases:['g-protein-coupled receptor','g protein coupled receptor','gpcrs'], exp:'GPCRs couple to intracellular heterotrimeric G-proteins to regulate effectors.' },
-      { id:'c15', topic:'Ligands & Receptors', prompt:'Single-transmembrane receptors with an intracellular kinase domain (e.g., insulin receptor) that typically act within minutes are [___] receptors.', answer:'kinase-linked', aliases:['kinase linked','rtk','receptor tyrosine kinase'], exp:'Kinase-linked receptors phosphorylate tyrosine residues and recruit signaling proteins.' },
-      { id:'c16', topic:'Ligands & Receptors', prompt:'Intracellular [___] receptors contain LBD, DBD, and transactivation domains and regulate gene transcription over hours.', answer:'nuclear', aliases:['nuclear receptors'], exp:'Lipid-soluble ligands cross the membrane to modulate transcription via nuclear receptors.' },
+      {
+        id:'c9', topic:'Ligands & Receptors',
+        prompt:'A ligand that binds and activates a receptor to switch the signaling system "ON" is an [___].',
+        answer:'agonist', aliases:['agonists'],
+        ref:'Slides 16–17 • Key Notes §2',
+        exp:'Agonists are receptor "activators" (including endogenous hormones, neurotransmitters, growth factors, cytokines, or agonist drugs) that induce a conformational change switching the receptor system ON to generate a response.'
+      },
+      {
+        id:'c10', topic:'Ligands & Receptors',
+        prompt:'A ligand that binds a receptor and blocks agonist activation, keeping the system "OFF", is an [___].',
+        answer:'antagonist', aliases:['antagonists'],
+        ref:'Slides 16–17 • Key Notes §2',
+        exp:'Antagonists are "inhibitors" that bind specifically to receptor sites without triggering conformational activation. By occupying the site, they prevent agonists from activating the receptor and keep the system OFF.'
+      },
+      {
+        id:'c11', topic:'Ligands & Receptors',
+        prompt:'Specific activating or inhibitory receptor binding sites are discovered through genomics and [___].',
+        answer:'structural biology', aliases:['structural'],
+        ref:'Slide 17',
+        exp:'Genomics identifies receptor genes and variants, while structural biology resolves 3D binding pockets (as illustrated on the GABA-A receptor with distinct sites for GABA, benzodiazepines, barbiturates, and anesthetics), enabling rational drug design.'
+      },
+      {
+        id:'c12', topic:'Ligands & Receptors',
+        prompt:'Ligand-gated ion channels (also called [___] receptors) consist of 4–5 homologous subunits and respond within milliseconds.',
+        answer:'ionotropic', aliases:['ionotropic receptors'],
+        ref:'Slides 18–21 • Key Notes §2',
+        exp:'Ionotropic receptors are transmembrane pores built from 4–5 homologous subunits (α, β, γ, δ). Direct coupling means ligand binding immediately opens the channel for Na+, K+, Ca2+, or Cl- flux, changing membrane potential in milliseconds.'
+      },
+      {
+        id:'c13', topic:'Ligands & Receptors',
+        prompt:'The pentameric [___] receptor has 2 acetylcholine binding sites on its α subunits and conducts cations (Na+) to cause depolarization.',
+        answer:'nicotinic acetylcholine', aliases:['nachr','nicotinic','nicotinic ach'],
+        ref:'Slide 22 • Key Notes §2',
+        exp:'The nicotinic acetylcholine receptor (nAChR) is the classic ionotropic example: five subunits surround a central cation pore permeable to Na+. Binding of two ACh molecules (one at each α subunit) opens the pore, driving rapid depolarization in milliseconds.'
+      },
+      {
+        id:'c14', topic:'Ligands & Receptors',
+        prompt:'The largest receptor superfamily, composed of 7 transmembrane α-helices acting within seconds, is the [___] (metabotropic receptor).',
+        answer:'GPCR', aliases:['g-protein-coupled receptor','g protein coupled receptor','gpcrs'],
+        ref:'Slides 19, 23–24 • Key Notes §2',
+        exp:'GPCRs (metabotropic receptors) feature 7 transmembrane α-helices and couple to intracellular G-proteins rather than forming an ion pore directly. Because they rely on enzyme effectors and second messengers (cAMP, IP3, DAG, Ca2+), they act over seconds.'
+      },
+      {
+        id:'c15', topic:'Ligands & Receptors',
+        prompt:'Single-transmembrane receptors with an intracellular kinase domain (e.g., insulin receptor) that typically act within minutes are [___] receptors.',
+        answer:'kinase-linked', aliases:['kinase linked','rtk','receptor tyrosine kinase'],
+        ref:'Slides 19, 29–30 • Key Notes §2',
+        exp:'Kinase-linked receptors possess an extracellular ligand-binding domain, a single transmembrane helix, and an intracellular kinase domain. Dimerization and tyrosine autophosphorylation initiate multi-step cascades acting over minutes.'
+      },
+      {
+        id:'c16', topic:'Ligands & Receptors',
+        prompt:'Intracellular [___] receptors contain LBD, DBD, and transactivation domains and regulate gene transcription over hours.',
+        answer:'nuclear', aliases:['nuclear receptors'],
+        ref:'Slides 19, 34 • Key Notes §2',
+        exp:'Nuclear (intracellular) receptors bind lipid-soluble ligands (steroids, fatty acids, vitamins) via their LBD, attach to target DNA via their DBD, and recruit coactivators/corepressors via their transactivation domain. Because new mRNA and protein synthesis is required, responses take hours.'
+      },
 
       // 17-25: GPCR & 2nd Messengers
-      { id:'c17', topic:'GPCR & 2nd Messengers', prompt:'The [___] G-protein pathway activates adenylyl cyclase, increasing cAMP and activating Protein Kinase A (PKA).', answer:'Gs', aliases:['g-s','gas','g alpha s'], exp:'Gs is the stimulatory G-protein driving cAMP–PKA phosphorylation.' },
-      { id:'c18', topic:'GPCR & 2nd Messengers', prompt:'The [___] G-protein pathway inhibits adenylyl cyclase, decreasing intracellular cAMP and PKA phosphorylation.', answer:'Gi', aliases:['g-i','gai','g alpha i'], exp:'Gi is the inhibitory G-protein opposing Gs on adenylyl cyclase.' },
-      { id:'c19', topic:'GPCR & 2nd Messengers', prompt:'The Gq pathway activates [___] (PLC), which cleaves membrane PIP2 into IP3 and DAG.', answer:'phospholipase C', aliases:['plc','plc beta','plc-beta'], exp:'PLC generates two second messengers simultaneously: IP3 and DAG.' },
-      { id:'c20', topic:'GPCR & 2nd Messengers', prompt:'In the Gq cascade, [___] (inositol trisphosphate) diffuses to the ER to trigger intracellular Ca2+ release.', answer:'IP3', aliases:['inositol trisphosphate','inositol 1,4,5-trisphosphate'], exp:'IP3 opens ER calcium channels, raising cytosolic Ca2+.' },
-      { id:'c21', topic:'GPCR & 2nd Messengers', prompt:'In the Gq cascade, diacylglycerol (DAG) together with Ca2+ activates [___] (PKC).', answer:'Protein Kinase C', aliases:['pkc'], exp:'PKC phosphorylates downstream substrates to execute Gq responses.' },
-      { id:'c22', topic:'GPCR & 2nd Messengers', prompt:'The five classic second messengers are cAMP, IP3, Ca2+, DAG, and [___].', answer:'cGMP', aliases:['cyclic gmp','cyclic guanosine monophosphate'], exp:'Second messengers are rapidly synthesized or released intracellularly.' },
-      { id:'c23', topic:'GPCR & 2nd Messengers', prompt:'Beta-adrenergic receptors bind [___] (such as epinephrine and norepinephrine) within their 7TM pocket.', answer:'catecholamines', aliases:['catecholamine','epinephrine','adrenaline','norepinephrine'], exp:'Catecholamines trigger a conformational change in β-adrenergic receptors.' },
-      { id:'c24', topic:'GPCR & 2nd Messengers', prompt:'Beta-adrenergic receptors primarily couple to the [___] G-protein to elevate cAMP and activate PKA.', answer:'Gs', aliases:['gs protein'], exp:'β-adrenergic receptor → Gs → Adenylyl Cyclase → cAMP → PKA.' },
-      { id:'c25', topic:'GPCR & 2nd Messengers', prompt:'The amplifier enzyme [___] catalyzes the conversion of ATP into cAMP + PPi.', answer:'adenylyl cyclase', aliases:['adenylate cyclase','ac'], exp:'Repeated catalytic turnovers of adenylyl cyclase amplify the cAMP signal.' },
+      {
+        id:'c17', topic:'GPCR & 2nd Messengers',
+        prompt:'The [___] G-protein pathway activates adenylyl cyclase, increasing cAMP and activating Protein Kinase A (PKA).',
+        answer:'Gs', aliases:['g-s','gas','g alpha s'],
+        ref:'Slide 25 • Key Notes §3',
+        exp:'Gs ("stimulatory" G-protein) activates membrane-bound adenylyl cyclase, which boosts intracellular cAMP production. Elevated cAMP activates Protein Kinase A (PKA), increasing downstream protein phosphorylation.'
+      },
+      {
+        id:'c18', topic:'GPCR & 2nd Messengers',
+        prompt:'The [___] G-protein pathway inhibits adenylyl cyclase, decreasing intracellular cAMP and PKA phosphorylation.',
+        answer:'Gi', aliases:['g-i','gai','g alpha i'],
+        ref:'Slide 25 • Key Notes §3',
+        exp:'Gi ("inhibitory" G-protein) directly opposes Gs by inhibiting adenylyl cyclase. This lowers intracellular cAMP levels and decreases PKA-mediated protein phosphorylation.'
+      },
+      {
+        id:'c19', topic:'GPCR & 2nd Messengers',
+        prompt:'The Gq pathway activates [___] (PLC), which cleaves membrane PIP2 into IP3 and DAG.',
+        answer:'phospholipase C', aliases:['plc','plc beta','plc-beta'],
+        ref:'Slide 25 • Key Notes §3',
+        exp:'Unlike Gs and Gi (which target adenylyl cyclase), Gq activates the membrane effector enzyme Phospholipase C (PLC). PLC cleaves membrane phospholipid PIP2 into two distinct second messengers: water-soluble IP3 and membrane-bound DAG.'
+      },
+      {
+        id:'c20', topic:'GPCR & 2nd Messengers',
+        prompt:'In the Gq cascade, [___] (inositol trisphosphate) diffuses to the ER to trigger intracellular Ca2+ release.',
+        answer:'IP3', aliases:['inositol trisphosphate','inositol 1,4,5-trisphosphate'],
+        ref:'Slides 25–26 • Key Notes §3',
+        exp:'IP3 is a water-soluble second messenger generated by PLC. It diffuses through the cytosol to open Ca2+ channels on the endoplasmic reticulum, rapidly elevating intracellular Ca2+ levels.'
+      },
+      {
+        id:'c21', topic:'GPCR & 2nd Messengers',
+        prompt:'In the Gq cascade, diacylglycerol (DAG) together with Ca2+ activates [___] (PKC).',
+        answer:'Protein Kinase C', aliases:['pkc'],
+        ref:'Slides 25–26 • Key Notes §3',
+        exp:'DAG remains in the plasma membrane while IP3 raises cytosolic Ca2+. Together, elevated Ca2+ and DAG activate Protein Kinase C (PKC), which phosphorylates downstream targets to execute the Gq cellular response.'
+      },
+      {
+        id:'c22', topic:'GPCR & 2nd Messengers',
+        prompt:'The five classic second messengers are cAMP, IP3, Ca2+, DAG, and [___].',
+        answer:'cGMP', aliases:['cyclic gmp','cyclic guanosine monophosphate'],
+        ref:'Slide 26 • Key Notes §2',
+        exp:'Second messengers (cAMP, IP3, Ca2+, DAG, and cyclic GMP) are small intracellular signaling molecules synthesized immediately or released from stores upon effector activation, spreading and amplifying the first messenger’s signal.'
+      },
+      {
+        id:'c23', topic:'GPCR & 2nd Messengers',
+        prompt:'Beta-adrenergic receptors bind [___] (such as epinephrine and norepinephrine) within their 7TM pocket.',
+        answer:'catecholamines', aliases:['catecholamine','epinephrine','adrenaline','norepinephrine'],
+        ref:'Slide 27',
+        exp:'Catecholamines (like adrenaline/epinephrine and norepinephrine) act as first-messenger agonists at the extracellular binding domain of β-adrenergic receptors, inducing the conformational change needed to activate Gs.'
+      },
+      {
+        id:'c24', topic:'GPCR & 2nd Messengers',
+        prompt:'Beta-adrenergic receptors primarily couple to the [___] G-protein to elevate cAMP and activate PKA.',
+        answer:'Gs', aliases:['gs protein'],
+        ref:'Slides 27–28 • Key Notes §2–3',
+        exp:'The β-adrenergic receptor is the textbook Gs-coupled GPCR: catecholamine binding → conformational change → Gs activation → adenylyl cyclase stimulation → ATP converted to cAMP → PKA activation within seconds.'
+      },
+      {
+        id:'c25', topic:'GPCR & 2nd Messengers',
+        prompt:'The amplifier enzyme [___] catalyzes the conversion of ATP into cAMP + PPi.',
+        answer:'adenylyl cyclase', aliases:['adenylate cyclase','ac'],
+        ref:'Slides 28, 40 • Key Notes §3–4',
+        exp:'Adenylyl cyclase (AC) is a membrane-embedded amplifier enzyme activated by Gs. A single active AC molecule catalyzes many repeated conversions of ATP into cAMP, multiplying the original extracellular signal.'
+      },
 
       // 26-35: RTK & Nuclear
-      { id:'c26', topic:'RTK & Nuclear', prompt:'Ligand binding to receptor tyrosine kinases induces dimerization and [___] on intracellular tyrosine residues.', answer:'autophosphorylation', aliases:['tyrosine autophosphorylation','phosphorylation'], exp:'Phosphotyrosines serve as docking sites for downstream signaling proteins.' },
-      { id:'c27', topic:'RTK & Nuclear', prompt:'The RTK [___] pathway is primarily involved in cell proliferation and differentiation.', answer:'MAPK/ERK', aliases:['mapk','erk','mapk erk'], exp:'MAPK/ERK drives growth, division, and differentiation.' },
-      { id:'c28', topic:'RTK & Nuclear', prompt:'The RTK [___] pathway is critical for cell survival (anti-apoptosis) and metabolism.', answer:'PI3K/Akt', aliases:['pi3k akt','pi3k','akt'], exp:'PI3K/Akt promotes cell survival and insulin-mediated glucose uptake.' },
-      { id:'c29', topic:'RTK & Nuclear', prompt:'The [___] pathway mediates rapid transcriptional responses to cytokines (often via JAK-associated receptors).', answer:'STAT', aliases:['jak-stat','jak stat','stat pathway'], exp:'Cytokine receptors activate associated JAK kinases to phosphorylate STAT proteins.' },
-      { id:'c30', topic:'RTK & Nuclear', prompt:'Autophosphorylated insulin receptors recruit and phosphorylate [___] (insulin receptor substrates).', answer:'IRS', aliases:['insulin receptor substrates','insulin receptor substrate'], exp:'Phosphorylated IRS docks PI3K to launch the Akt cascade.' },
-      { id:'c31', topic:'RTK & Nuclear', prompt:'Insulin-activated PI3K/Akt signaling promotes translocation of [___] vesicles to the plasma membrane for glucose entry.', answer:'GLUT4', aliases:['glut-4','glut 4','glucose transporter 4'], exp:'GLUT4 insertion rapidly lowers blood glucose within minutes.' },
-      { id:'c32', topic:'RTK & Nuclear', prompt:'Class I nuclear receptors reside in the cytoplasm, bind mainly endocrine steroids, and operate on DNA as [___].', answer:'homodimers', aliases:['homodimer'], exp:'Class I receptors (e.g., glucocorticoid, androgen) form homodimers after nuclear entry.' },
-      { id:'c33', topic:'RTK & Nuclear', prompt:'Unliganded Class I nuclear receptors are held inactive in the cytoplasm bound to [___] (HSPs).', answer:'heat shock proteins', aliases:['hsps','hsp','heat-shock proteins'], exp:'Ligand binding triggers HSP dissociation and nuclear translocation.' },
-      { id:'c34', topic:'RTK & Nuclear', prompt:'Class II nuclear receptors reside permanently in the nucleus, bind mainly lipid ligands, and operate as [___].', answer:'heterodimers', aliases:['heterodimer'], exp:'Class II receptors stay bound to DNA in the nucleus as heterodimers.' },
-      { id:'c35', topic:'RTK & Nuclear', prompt:'When a lipid ligand binds a Class II nuclear receptor, the [___] dissociates and a coactivator is recruited to start transcription.', answer:'corepressor', aliases:['co-repressor'], exp:'Corepressor release + coactivator & RNA polymerase recruitment turns gene expression ON.' },
+      {
+        id:'c26', topic:'RTK & Nuclear',
+        prompt:'Ligand binding to receptor tyrosine kinases induces dimerization and [___] on intracellular tyrosine residues.',
+        answer:'autophosphorylation', aliases:['tyrosine autophosphorylation','phosphorylation'],
+        ref:'Slides 29–30 • Key Notes §2–3',
+        exp:'Dimerization brings the two intracellular kinase domains into close proximity so they phosphorylate specific tyrosine residues on each other (autophosphorylation). These phosphotyrosines then act as high-affinity docking sites for downstream adaptor proteins.'
+      },
+      {
+        id:'c27', topic:'RTK & Nuclear',
+        prompt:'The RTK [___] pathway is primarily involved in cell proliferation and differentiation.',
+        answer:'MAPK/ERK', aliases:['mapk','erk','mapk erk'],
+        ref:'Slide 31',
+        exp:'Phosphorylated tyrosines on activated kinase-linked receptors recruit signaling complexes that branch into three hallmark pathways: MAPK/ERK (proliferation & differentiation), PI3K/Akt (survival & metabolism), and STAT (cytokine responses).'
+      },
+      {
+        id:'c28', topic:'RTK & Nuclear',
+        prompt:'The RTK [___] pathway is critical for cell survival (anti-apoptosis) and metabolism.',
+        answer:'PI3K/Akt', aliases:['pi3k akt','pi3k','akt'],
+        ref:'Slides 31, 33 • Key Notes §3',
+        exp:'The PI3K/Akt branch downstream of kinase-linked receptors regulates cell survival and metabolic homeostasis—most notably driving GLUT4 translocation in response to insulin.'
+      },
+      {
+        id:'c29', topic:'RTK & Nuclear',
+        prompt:'The [___] pathway mediates rapid transcriptional responses to cytokines (often via JAK-associated receptors).',
+        answer:'STAT', aliases:['jak-stat','jak stat','stat pathway'],
+        ref:'Slide 31',
+        exp:'The STAT pathway mediates cellular responses to cytokines via kinase-linked receptors, rapidly transmitting signals from the plasma membrane to the nucleus to regulate immune and inflammatory genes.'
+      },
+      {
+        id:'c30', topic:'RTK & Nuclear',
+        prompt:'Autophosphorylated insulin receptors recruit and phosphorylate [___] (insulin receptor substrates).',
+        answer:'IRS', aliases:['insulin receptor substrates','insulin receptor substrate'],
+        ref:'Slide 33 • Key Notes §3',
+        exp:'After insulin binding triggers receptor tyrosine autophosphorylation, the phosphotyrosines serve as docking sites for Insulin Receptor Substrates (IRS). Once phosphorylated, IRS recruits and activates PI3K.'
+      },
+      {
+        id:'c31', topic:'RTK & Nuclear',
+        prompt:'Insulin-activated PI3K/Akt signaling promotes translocation of [___] vesicles to the plasma membrane for glucose entry.',
+        answer:'GLUT4', aliases:['glut-4','glut 4','glucose transporter 4'],
+        ref:'Slide 33 • Key Notes §3',
+        exp:'Activation of PI3K → AKT1/2 signals intracellular vesicles containing Glucose Transporter Type 4 (GLUT4) to fuse with the plasma membrane, allowing rapid glucose uptake into muscle and fat cells within minutes.'
+      },
+      {
+        id:'c32', topic:'RTK & Nuclear',
+        prompt:'Class I nuclear receptors reside in the cytoplasm, bind mainly endocrine steroids, and operate on DNA as [___].',
+        answer:'homodimers', aliases:['homodimer'],
+        ref:'Slides 35–36 • Key Notes §3',
+        exp:'Class I nuclear receptors (e.g., cortisol, estrogen, testosterone receptors) wait in the cytoplasm, bind endocrine steroid hormones, shed HSPs, enter the nucleus, and bind target gene promoters as homodimers (two identical subunits).'
+      },
+      {
+        id:'c33', topic:'RTK & Nuclear',
+        prompt:'Unliganded Class I nuclear receptors are held inactive in the cytoplasm bound to [___] (HSPs).',
+        answer:'heat shock proteins', aliases:['hsps','hsp','heat-shock proteins'],
+        ref:'Slide 35 • Key Notes §3',
+        exp:'Heat Shock Proteins (HSPs) act as cytoplasmic chaperones that keep unliganded Class I receptors inactive. Steroid binding induces a conformational change that releases HSPs and permits nuclear translocation.'
+      },
+      {
+        id:'c34', topic:'RTK & Nuclear',
+        prompt:'Class II nuclear receptors reside permanently in the nucleus, bind mainly lipid ligands, and operate as [___].',
+        answer:'heterodimers', aliases:['heterodimer'],
+        ref:'Slide 37 • Key Notes §3',
+        exp:'Unlike Class I receptors, Class II nuclear receptors are already stationed inside the nucleus on DNA, bind primarily lipid ligands, and function as heterodimers (two different receptor subunits paired together).'
+      },
+      {
+        id:'c35', topic:'RTK & Nuclear',
+        prompt:'When a lipid ligand binds a Class II nuclear receptor, the [___] dissociates and a coactivator is recruited to start transcription.',
+        answer:'corepressor', aliases:['co-repressor'],
+        ref:'Slide 37 • Key Notes §3',
+        exp:'In the absence of ligand, DNA-bound Class II heterodimers hold a corepressor that silences transcription. Ligand binding triggers corepressor dissociation, followed by recruitment of a coactivator and RNA polymerase to drive gene expression over hours.'
+      },
 
       // 36-45: Amplification, Phosphatases & CCBs
-      { id:'c36', topic:'Amplification & CCBs', prompt:'A single ligand-bound GPCR activates multiple G-proteins and adenylyl cyclase turnovers, illustrating [___].', answer:'signal amplification', aliases:['amplification'], exp:'Small extracellular signals are multiplied into massive intracellular responses.' },
-      { id:'c37', topic:'Amplification & CCBs', prompt:'In a phosphorylation cascade (PK1 → PK2 → Protein B), each activated protein kinase uses [___] as the phosphate donor.', answer:'ATP', aliases:['atp'], exp:'Kinases transfer a phosphate from ATP onto substrates—they do not pass their own phosphate.' },
-      { id:'c38', topic:'Amplification & CCBs', prompt:'[___] (PP) catalyze the removal of phosphate groups (dephosphorylation) to reverse kinase cascades.', answer:'protein phosphatases', aliases:['phosphatases','pp','phosphatase','protein phosphatase'], exp:'Dephosphorylation reverses kinase action and can decrease or increase activity depending on substrate.' },
-      { id:'c39', topic:'Amplification & CCBs', prompt:'Interaction between multiple signaling pathways to fine-tune cellular outcomes based on context is called [___].', answer:'cross-talk', aliases:['crosstalk','pathway interactions','cross talk'], exp:'Pathway cross-talk integrates multiple signals into a coordinated response.' },
-      { id:'c40', topic:'Amplification & CCBs', prompt:'In cardiac and vascular smooth muscle, stimulation opens [___] Ca2+ channels (L-type) to drive extracellular Ca2+ influx.', answer:'voltage-gated', aliases:['voltage gated','l-type','l type'], exp:'L-type voltage-gated Ca2+ channels initiate trigger Ca2+ entry.' },
-      { id:'c41', topic:'Amplification & CCBs', prompt:'Incoming trigger Ca2+ stimulates the release of stored Ca2+ from the [___] (SR) to drive muscle contraction.', answer:'sarcoplasmic reticulum', aliases:['sr'], exp:'In cardiac muscle, this is calcium-induced calcium release (CICR) via RyR2.' },
-      { id:'c42', topic:'Amplification & CCBs', prompt:'Uncontrolled vascular smooth muscle contraction increases peripheral resistance and leads to [___] (high blood pressure).', answer:'hypertension', aliases:['high blood pressure','increased blood pressure'], exp:'Excessive arterial tone elevates systemic blood pressure.' },
-      { id:'c43', topic:'Amplification & CCBs', prompt:'[___] (CCBs) inhibit L-type Ca2+ channels, lowering intracellular Ca2+ to reduce muscle contraction and blood pressure.', answer:'calcium channel blockers', aliases:['ccbs','calcium channel blocker','ccb'], exp:'Blocking L-type Ca2+ entry relaxes arterial smooth muscle.' },
-      { id:'c44', topic:'Amplification & CCBs', prompt:'The dihydropyridine calcium channel blocker [___] acts mainly on vascular smooth muscle to dilate arteries.', answer:'amlodipine', aliases:['dihydropyridine'], exp:'Dihydropyridines (e.g., amlodipine) primarily lower peripheral vascular resistance.' },
-      { id:'c45', topic:'Amplification & CCBs', prompt:'Non-dihydropyridine CCBs such as [___] (or diltiazem) dilate arteries AND slow heart rate and AV conduction.', answer:'verapamil', aliases:['diltiazem','verapamil and diltiazem'], exp:'Non-dihydropyridines act on both cardiac tissue and vascular smooth muscle.' }
+      {
+        id:'c36', topic:'Amplification & CCBs',
+        prompt:'A single ligand-bound GPCR activates multiple G-proteins and adenylyl cyclase turnovers, illustrating [___].',
+        answer:'signal amplification', aliases:['amplification'],
+        ref:'Slides 39–40 • Key Notes §4',
+        exp:'Signal amplification converts a tiny extracellular stimulus into a massive intracellular response: one receptor activates multiple G-proteins, each AC generates many cAMP molecules from ATP, and each activated PKA phosphorylates numerous target proteins.'
+      },
+      {
+        id:'c37', topic:'Amplification & CCBs',
+        prompt:'In a phosphorylation cascade (PK1 → PK2 → Protein B), each activated protein kinase uses [___] as the phosphate donor.',
+        answer:'ATP', aliases:['atp'],
+        ref:'Slides 41–42 • Key Notes §4',
+        exp:'Protein kinases catalyze the transfer of a terminal phosphate group from ATP onto target proteins (e.g., PK1 activates PK2, which phosphorylates Protein B). Kinases do not physically hand over their own phosphate.'
+      },
+      {
+        id:'c38', topic:'Amplification & CCBs',
+        prompt:'[___] (PP) catalyze the removal of phosphate groups (dephosphorylation) to reverse kinase cascades.',
+        answer:'protein phosphatases', aliases:['phosphatases','pp','phosphatase','protein phosphatase'],
+        ref:'Slide 42 • Key Notes §4',
+        exp:'Protein phosphatases (PP) terminate or reverse phosphorylation cascades by hydrolyzing phosphate groups off PK1, PK2, and target proteins—resetting them to their inactive baseline state so the cell can respond to new signals.'
+      },
+      {
+        id:'c39', topic:'Amplification & CCBs',
+        prompt:'Interaction between multiple signaling pathways to fine-tune cellular outcomes based on context is called [___].',
+        answer:'cross-talk', aliases:['crosstalk','pathway interactions','cross talk'],
+        ref:'Slide 39',
+        exp:'Cells rarely receive one isolated signal. Pathway interactions (cross-talk) allow distinct cascades to integrate, reinforce, or dampen one another so the final cellular response matches the overall physiological context.'
+      },
+      {
+        id:'c40', topic:'Amplification & CCBs',
+        prompt:'In cardiac and vascular smooth muscle, stimulation opens [___] Ca2+ channels (L-type) to drive extracellular Ca2+ influx.',
+        answer:'voltage-gated', aliases:['voltage gated','l-type','l type'],
+        ref:'Slide 46 • Key Notes §5',
+        exp:'Step 1 of the muscle contraction case study: electrical stimulation depolarizes the membrane and opens voltage-gated (L-type) Ca2+ channels, allowing extracellular Ca2+ to rush into the cytoplasm.'
+      },
+      {
+        id:'c41', topic:'Amplification & CCBs',
+        prompt:'Incoming trigger Ca2+ stimulates the release of stored Ca2+ from the [___] (SR) to drive muscle contraction.',
+        answer:'sarcoplasmic reticulum', aliases:['sr'],
+        ref:'Slide 46 • Key Notes §5',
+        exp:'Step 2 of the muscle contraction case study: incoming Ca2+ acts as a trigger to release much larger intracellular stores of Ca2+ from the sarcoplasmic reticulum (SR), sharply elevating cytosolic [Ca2+] to initiate contraction.'
+      },
+      {
+        id:'c42', topic:'Amplification & CCBs',
+        prompt:'Uncontrolled vascular smooth muscle contraction increases peripheral resistance and leads to [___] (high blood pressure).',
+        answer:'hypertension', aliases:['high blood pressure','increased blood pressure'],
+        ref:'Slide 46 • Key Notes §5',
+        exp:'When Ca2+-driven vascular smooth muscle contraction is excessive or uncontrolled, arterial lumens narrow, systemic vascular resistance rises, and blood pressure elevates into hypertension.'
+      },
+      {
+        id:'c43', topic:'Amplification & CCBs',
+        prompt:'[___] (CCBs) inhibit L-type Ca2+ channels, lowering intracellular Ca2+ to reduce muscle contraction and blood pressure.',
+        answer:'calcium channel blockers', aliases:['ccbs','calcium channel blocker','ccb'],
+        ref:'Slide 47 • Key Notes §5',
+        exp:'Calcium channel blockers physically inhibit plasma-membrane Ca2+ channels, reducing Ca2+ entry and downstream SR release. Lower cytosolic [Ca2+] relaxes vascular smooth muscle and decreases blood pressure.'
+      },
+      {
+        id:'c44', topic:'Amplification & CCBs',
+        prompt:'The dihydropyridine calcium channel blocker [___] acts mainly on vascular smooth muscle to dilate arteries.',
+        answer:'amlodipine', aliases:['dihydropyridine'],
+        ref:'Slide 47 (Clinical Extension) • Key Notes §5',
+        exp:'Dihydropyridine CCBs (such as amlodipine) are vascular-selective: they preferentially block L-type Ca2+ channels in arterial smooth muscle to cause vasodilation and lower blood pressure with minimal direct slowing of heart rate.'
+      },
+      {
+        id:'c45', topic:'Amplification & CCBs',
+        prompt:'Non-dihydropyridine CCBs such as [___] (or diltiazem) dilate arteries AND slow heart rate and AV conduction.',
+        answer:'verapamil', aliases:['diltiazem','verapamil and diltiazem'],
+        ref:'Slide 47 (Clinical Extension) • Key Notes §5',
+        exp:'Unlike dihydropyridines, non-dihydropyridine CCBs (verapamil and diltiazem) block L-type Ca2+ channels in BOTH vascular smooth muscle and cardiac nodal/myocardial tissue—lowering blood pressure while also slowing heart rate and AV nodal conduction.'
+      }
     ];
 
     // MODE 2B: 4 INTERACTIVE PATHWAY SEQUENCERS
     const SEQUENCES = {
       beta: {
+        ref: 'Slides 27–28, 40 • Key Notes §3–4',
         desc: 'Click the 6 steps of the Beta-Adrenergic (Gs) Amplification Cascade in exact order:',
+        exp: 'This Gs-coupled GPCR cascade illustrates both metabotropic signaling (acting in seconds) and signal amplification: one activated receptor triggers multiple Gs proteins and AC turnovers, converting ATP into abundant cAMP to activate PKA.',
         steps: [
           'Catecholamine (epinephrine) binds the extracellular pocket of the β-adrenergic receptor',
           'Receptor undergoes conformational change and activates the stimulatory Gs protein',
@@ -967,7 +1266,9 @@
         ]
       },
       ins: {
+        ref: 'Slides 32–33 • Key Notes §3',
         desc: 'Click the 5 steps of the Insulin Receptor → GLUT4 Cascade in exact order:',
+        exp: 'Insulin activates a kinase-linked receptor (acting over minutes). Tyrosine autophosphorylation creates docking sites for IRS, launching the PI3K/Akt cascade that moves GLUT4 vesicles to the plasma membrane for glucose uptake.',
         steps: [
           'Insulin binds the extracellular ligand-binding domain of the insulin receptor',
           'Binding induces a conformational change activating the intrinsic tyrosine kinase',
@@ -977,7 +1278,9 @@
         ]
       },
       nr1: {
+        ref: 'Slides 35–36 • Key Notes §3',
         desc: 'Click the 4 steps of the Class I (Cytoplasmic) Nuclear Receptor Pathway in exact order:',
+        exp: 'Class I nuclear receptors (mainly endocrine steroids) start in the cytoplasm bound to HSPs. Ligand binding sheds HSPs, permitting nuclear entry, homodimerization, DNA promoter binding, and transcriptional regulation over hours.',
         steps: [
           'Lipid-soluble steroid hormone enters the cytoplasm and binds the receptor LBD',
           'Conformational change causes the receptor to dissociate from Heat Shock Proteins (HSPs)',
@@ -986,7 +1289,9 @@
         ]
       },
       nr2: {
+        ref: 'Slide 37 • Key Notes §3',
         desc: 'Click the 4 steps of the Class II (Nuclear) Receptor Pathway in exact order:',
+        exp: 'Class II nuclear receptors (mainly lipid ligands) are already stationed on DNA in the nucleus as heterodimers held OFF by a corepressor. Ligand binding swaps the corepressor for a coactivator and recruits RNA polymerase (hours).',
         steps: [
           'Lipid ligand enters the nucleus and binds the DNA-bound receptor heterodimer',
           'Ligand binding promotes dissociation of the inhibitory corepressor',
@@ -1001,99 +1306,348 @@
       modes: {
         buckets: ['Intracrine', 'Autocrine', 'Juxtacrine', 'Paracrine', 'Synaptic', 'Endocrine'],
         items: [
-          { p:'Local testosterone/DHT synthesized and acting inside the same cell without leaving.', a:'Intracrine', e:'Never exits the cell membrane.' },
-          { p:'Cancer cell secreting growth factors that bind its own surface receptors.', a:'Autocrine', e:'Self-stimulation via secreted ligand.' },
-          { p:'Cardiac myocytes passing ions through gap junctions for synchronized beating.', a:'Juxtacrine', e:'Contact-dependent gap junction signaling.' },
-          { p:'T-cell surface CD40L binding CD40 receptor on an adjacent B cell/APC.', a:'Juxtacrine', e:'Direct cell-to-cell surface protein contact.' },
-          { p:'Hypoxic tissue releasing VEGF to nearby endothelial cells to sprout capillaries.', a:'Paracrine', e:'Local diffusion within the same tissue.' },
-          { p:'Serotonin diffusing across a narrow synaptic cleft to a postsynaptic neuron.', a:'Synaptic', e:'Specialized nervous-system paracrine signaling.' },
-          { p:'Pancreatic insulin traveling through the bloodstream to skeletal muscle.', a:'Endocrine', e:'Long-distance bloodborne hormone signaling.' },
-          { p:'Circulating testosterone traveling in blood to act on distant target organs.', a:'Endocrine', e:'Distinguished from local intracrine androgen action.' },
-          { p:'Presynaptic neuron releasing neurotransmitter that binds postsynaptic receptors.', a:'Synaptic', e:'Classic neural synaptic cleft transmission.' },
-          { p:'Local inflammatory mediators diffusing to neighboring cells in an injured tissue.', a:'Paracrine', e:'Acts on nearby neighbors without entering systemic blood.' }
+          { p:'Local testosterone/DHT synthesized and acting inside the same cell without leaving.', a:'Intracrine', ref:'Slide 6 • Key Notes §1', e:'Intracrine hormones bind intracellular receptors (like androgen receptors) inside the very cell that produced them, without extracellular secretion.' },
+          { p:'Cancer cell secreting growth factors that bind its own surface receptors.', a:'Autocrine', ref:'Slide 7 • Key Notes §1', e:'Autocrine signaling requires extracellular release followed by binding to membrane receptors on the same secreting cell.' },
+          { p:'Cardiac myocytes passing ions through gap junctions for synchronized beating.', a:'Juxtacrine', ref:'Slide 8 • Key Notes §1', e:'Gap junctions are direct contact-dependent juxtacrine tunnels allowing rapid ion transfer between adjacent cardiac muscle cells.' },
+          { p:'T-cell surface CD40L binding CD40 receptor on an adjacent B cell/APC.', a:'Juxtacrine', ref:'Slide 9 • Key Notes §1', e:'Direct cell-to-cell surface protein interaction (CD40L/CD40) requires physical contact between immune cells, defining juxtacrine signaling.' },
+          { p:'Hypoxic tissue releasing VEGF to nearby endothelial cells to sprout capillaries.', a:'Paracrine', ref:'Slide 10 • Key Notes §1', e:'VEGF diffuses locally through the extracellular space to act on neighboring endothelial cells within the same tissue.' },
+          { p:'Serotonin diffusing across a narrow synaptic cleft to a postsynaptic neuron.', a:'Synaptic', ref:'Slide 11 • Key Notes §1', e:'Synaptic signaling is a specialized nervous-system paracrine mechanism using neurotransmitters across a synaptic cleft.' },
+          { p:'Pancreatic insulin traveling through the bloodstream to skeletal muscle.', a:'Endocrine', ref:'Slide 12 • Key Notes §1', e:'Endocrine hormones enter blood vessels to travel long distances and regulate distant target organs.' },
+          { p:'Circulating testosterone traveling in blood to act on distant target organs.', a:'Endocrine', ref:'Slides 6, 12 • Key Notes §1', e:'Once secreted into the bloodstream to reach distant organs, testosterone acts as an endocrine hormone (unlike local intracrine action).' },
+          { p:'Presynaptic neuron releasing neurotransmitter that binds postsynaptic receptors.', a:'Synaptic', ref:'Slide 11 • Key Notes §1', e:'Neuronal release of neurotransmitters onto adjacent neurons or target tissues defines synaptic signaling.' },
+          { p:'Local inflammatory mediators diffusing to neighboring cells in an injured tissue.', a:'Paracrine', ref:'Slide 10 • Key Notes §1', e:'Local extracellular diffusion targeting nearby cells in the same tissue without entering systemic blood is paracrine.' }
         ]
       },
       rec: {
         buckets: ['Ionotropic (ms)', 'GPCR (sec)', 'Kinase-Linked (min)', 'Nuclear (hrs)'],
         items: [
-          { p:'Nicotinic acetylcholine receptor (5 subunits, Na+ influx).', a:'Ionotropic (ms)', e:'Direct channel opening in milliseconds.' },
-          { p:'7-transmembrane α-helices; largest receptor superfamily.', a:'GPCR (sec)', e:'Metabotropic receptors acting via G-proteins.' },
-          { p:'Insulin receptor (autophosphorylation on tyrosines → IRS → PI3K/Akt).', a:'Kinase-Linked (min)', e:'Single-transmembrane RTK.' },
-          { p:'Steroid hormone receptors (LBD, DBD, transactivation domain).', a:'Nuclear (hrs)', e:'Direct transcriptional regulation over hours.' },
-          { p:'GABA-A Cl- channel causing rapid hyperpolarization.', a:'Ionotropic (ms)', e:'Ligand-gated ion channel.' },
-          { p:'β-adrenergic receptor activating Gs → Adenylyl Cyclase → cAMP.', a:'GPCR (sec)', e:'Classic Gs-coupled GPCR.' },
-          { p:'EGF receptor (EGFR) driving MAPK/ERK proliferation.', a:'Kinase-Linked (min)', e:'Receptor tyrosine kinase.' },
-          { p:'Cytokine receptors signaling through associated JAK kinases → STAT.', a:'Kinase-Linked (min)', e:'Kinase-linked receptor family.' },
-          { p:'Class II heterodimers residing permanently on DNA in the nucleus.', a:'Nuclear (hrs)', e:'Intracellular lipid-ligand receptors.' },
-          { p:'Generates second messengers cAMP, IP3, and DAG within seconds.', a:'GPCR (sec)', e:'Metabotropic second-messenger cascade.' }
+          { p:'Nicotinic acetylcholine receptor (5 subunits, Na+ influx).', a:'Ionotropic (ms)', ref:'Slides 19, 22 • Key Notes §2', e:'Pentameric ligand-gated cation channel; direct pore opening causes rapid depolarization in milliseconds.' },
+          { p:'7-transmembrane α-helices; largest receptor superfamily.', a:'GPCR (sec)', ref:'Slides 19, 23 • Key Notes §2', e:'GPCRs (metabotropic receptors) share a 7TM structure and signal via G-proteins and second messengers in seconds.' },
+          { p:'Insulin receptor (autophosphorylation on tyrosines → IRS → PI3K/Akt).', a:'Kinase-Linked (min)', ref:'Slides 19, 32–33 • Key Notes §2–3', e:'Single-transmembrane RTK that autophosphorylates tyrosines and recruits IRS/PI3K/Akt over minutes.' },
+          { p:'Steroid hormone receptors (LBD, DBD, transactivation domain).', a:'Nuclear (hrs)', ref:'Slides 19, 34–35 • Key Notes §2', e:'Intracellular receptors that directly modulate gene transcription and protein synthesis over hours.' },
+          { p:'GABA-A Cl- channel causing rapid hyperpolarization.', a:'Ionotropic (ms)', ref:'Slides 17, 20–21 • Key Notes §2', e:'Ligand-gated Cl- ion channel; direct anion influx hyperpolarizes neurons within milliseconds.' },
+          { p:'β-adrenergic receptor activating Gs → Adenylyl Cyclase → cAMP.', a:'GPCR (sec)', ref:'Slides 27–28 • Key Notes §2', e:'Classic metabotropic GPCR coupling catecholamines to the Gs–AC–cAMP–PKA cascade in seconds.' },
+          { p:'EGF receptor (EGFR) driving MAPK/ERK proliferation.', a:'Kinase-Linked (min)', ref:'Slides 29, 31 • Key Notes §2', e:'Growth-factor RTK activating the MAPK/ERK pathway for proliferation and differentiation over minutes.' },
+          { p:'Cytokine receptors signaling through associated JAK kinases → STAT.', a:'Kinase-Linked (min)', ref:'Slides 29, 31 • Key Notes §2', e:'Cytokines signal via kinase-linked receptors feeding into the STAT pathway over minutes.' },
+          { p:'Class II heterodimers residing permanently on DNA in the nucleus.', a:'Nuclear (hrs)', ref:'Slide 37 • Key Notes §3', e:'Class II nuclear receptors sit on DNA in the nucleus, swapping corepressors for coactivators to drive transcription over hours.' },
+          { p:'Generates second messengers cAMP, IP3, and DAG within seconds.', a:'GPCR (sec)', ref:'Slides 23–26 • Key Notes §2', e:'GPCR effectors (AC and PLC) rapidly synthesize/release second messengers within seconds.' }
         ]
       },
       gprot: {
         buckets: ['Gs Pathway', 'Gi Pathway', 'Gq Pathway'],
         items: [
-          { p:'Activates adenylyl cyclase (AC).', a:'Gs Pathway', e:'Gs stimulates AC.' },
-          { p:'Inhibits adenylyl cyclase (AC).', a:'Gi Pathway', e:'Gi suppresses AC.' },
-          { p:'Activates Phospholipase C (PLC).', a:'Gq Pathway', e:'Gq stimulates PLCβ.' },
-          { p:'Increases intracellular cAMP.', a:'Gs Pathway', e:'ATP → cAMP rises.' },
-          { p:'Decreases intracellular cAMP.', a:'Gi Pathway', e:'Reduces cAMP–PKA signaling.' },
-          { p:'Cleaves PIP2 into IP3 and DAG.', a:'Gq Pathway', e:'PLC generates IP3 + DAG.' },
-          { p:'Triggers ER Ca2+ release and activates PKC.', a:'Gq Pathway', e:'IP3 releases Ca2+; DAG + Ca2+ activate PKC.' },
-          { p:'Primary G-protein coupled to β-adrenergic receptors.', a:'Gs Pathway', e:'Catecholamines → β-receptor → Gs.' },
-          { p:'Activates Protein Kinase A (PKA).', a:'Gs Pathway', e:'cAMP wakes up PKA.' }
+          { p:'Activates adenylyl cyclase (AC).', a:'Gs Pathway', ref:'Slide 25 • Key Notes §3', e:'Gs is the stimulatory G-protein that turns ON adenylyl cyclase to boost cAMP.' },
+          { p:'Inhibits adenylyl cyclase (AC).', a:'Gi Pathway', ref:'Slide 25 • Key Notes §3', e:'Gi is the inhibitory G-protein that suppresses adenylyl cyclase to lower cAMP.' },
+          { p:'Activates Phospholipase C (PLC).', a:'Gq Pathway', ref:'Slide 25 • Key Notes §3', e:'Gq couples to membrane Phospholipase C (PLC) rather than adenylyl cyclase.' },
+          { p:'Increases intracellular cAMP.', a:'Gs Pathway', ref:'Slide 25 • Key Notes §3', e:'Active adenylyl cyclase converts ATP into cAMP, raising intracellular cAMP.' },
+          { p:'Decreases intracellular cAMP.', a:'Gi Pathway', ref:'Slide 25 • Key Notes §3', e:'Inhibiting adenylyl cyclase lowers cAMP and decreases downstream PKA phosphorylation.' },
+          { p:'Cleaves PIP2 into IP3 and DAG.', a:'Gq Pathway', ref:'Slides 25–26 • Key Notes §3', e:'PLC (activated by Gq) hydrolyzes PIP2 to generate both IP3 and DAG.' },
+          { p:'Triggers ER Ca2+ release and activates PKC.', a:'Gq Pathway', ref:'Slide 25 • Key Notes §3', e:'IP3 releases ER Ca2+ into the cytosol, and Ca2+ + DAG activate Protein Kinase C (PKC).' },
+          { p:'Primary G-protein coupled to β-adrenergic receptors.', a:'Gs Pathway', ref:'Slide 27 • Key Notes §3', e:'Catecholamine binding to β-adrenergic receptors primarily activates Gs.' },
+          { p:'Activates Protein Kinase A (PKA).', a:'Gs Pathway', ref:'Slides 25, 28 • Key Notes §3', e:'Elevated cAMP from the Gs–AC cascade binds and activates PKA.' }
         ]
       },
       nuc: {
         buckets: ['Class I Nuclear Receptor', 'Class II Nuclear Receptor'],
         items: [
-          { p:'Resides in the cytoplasm before ligand binding.', a:'Class I Nuclear Receptor', e:'Translocates to nucleus after ligand binding.' },
-          { p:'Resides permanently inside the nucleus.', a:'Class II Nuclear Receptor', e:'Already bound to DNA in the nucleus.' },
-          { p:'Bound to Heat Shock Proteins (HSPs) when inactive.', a:'Class I Nuclear Receptor', e:'Ligand binding releases HSPs.' },
-          { p:'Bound to corepressors on DNA when inactive.', a:'Class II Nuclear Receptor', e:'Ligand binding kicks off corepressor.' },
-          { p:'Operates as homodimers.', a:'Class I Nuclear Receptor', e:'Two identical receptor subunits pair up.' },
-          { p:'Operates as heterodimers.', a:'Class II Nuclear Receptor', e:'Two different receptor subunits pair up.' },
-          { p:'Mainly binds endocrine steroid hormones (e.g., cortisol, testosterone).', a:'Class I Nuclear Receptor', e:'Classic steroid hormone receptors.' },
-          { p:'Mainly binds lipid ligands.', a:'Class II Nuclear Receptor', e:'Lipid-sensing nuclear heterodimers.' }
+          { p:'Resides in the cytoplasm before ligand binding.', a:'Class I Nuclear Receptor', ref:'Slides 34–35 • Key Notes §3', e:'Class I receptors stay in the cytoplasm until ligand binding triggers nuclear translocation.' },
+          { p:'Resides permanently inside the nucleus.', a:'Class II Nuclear Receptor', ref:'Slides 34, 37 • Key Notes §3', e:'Class II receptors are constitutively located in the nucleus bound to DNA.' },
+          { p:'Bound to Heat Shock Proteins (HSPs) when inactive.', a:'Class I Nuclear Receptor', ref:'Slide 35 • Key Notes §3', e:'HSPs stabilize and inhibit unliganded Class I receptors in the cytoplasm; ligand binding releases HSPs.' },
+          { p:'Bound to corepressors on DNA when inactive.', a:'Class II Nuclear Receptor', ref:'Slide 37 • Key Notes §3', e:'Unliganded Class II receptors suppress transcription via a bound corepressor until ligand triggers its release.' },
+          { p:'Operates as homodimers.', a:'Class I Nuclear Receptor', ref:'Slide 35 • Key Notes §3', e:'Class I receptors pair as homodimers (two identical subunits) on target gene promoters.' },
+          { p:'Operates as heterodimers.', a:'Class II Nuclear Receptor', ref:'Slide 37 • Key Notes §3', e:'Class II receptors function as heterodimers (two different nuclear receptor subunits) on DNA.' },
+          { p:'Mainly binds endocrine steroid hormones (e.g., cortisol, testosterone).', a:'Class I Nuclear Receptor', ref:'Slides 34–35 • Key Notes §3', e:'Classic endocrine steroid hormones primarily activate cytoplasmic Class I nuclear receptors.' },
+          { p:'Mainly binds lipid ligands.', a:'Class II Nuclear Receptor', ref:'Slide 37 • Key Notes §3', e:'Lipid ligands (such as fatty acid derivatives) primarily activate nuclear Class II heterodimers.' }
         ]
       },
       pharm: {
         buckets: ['Agonist / Antagonist', 'Kinase / Phosphatase', 'Calcium Channel Blockers', 'Second Messenger'],
         items: [
-          { p:'Binds and activates a receptor, switching the system ON (e.g., morphine at μ-opioid).', a:'Agonist / Antagonist', e:'Definition of an agonist.' },
-          { p:'Binds and blocks agonist activation, keeping the system OFF.', a:'Agonist / Antagonist', e:'Definition of an antagonist.' },
-          { p:'Uses ATP to phosphorylate downstream substrates in a cascade.', a:'Kinase / Phosphatase', e:'Protein kinase function.' },
-          { p:'Removes phosphate groups (dephosphorylation) to reverse kinase signaling.', a:'Kinase / Phosphatase', e:'Protein phosphatase (PP) function.' },
-          { p:'Inhibits L-type voltage-gated Ca2+ channels to lower blood pressure.', a:'Calcium Channel Blockers', e:'Core mechanism of CCBs.' },
-          { p:'Dihydropyridine (e.g., amlodipine) — mainly dilates arterial smooth muscle.', a:'Calcium Channel Blockers', e:'Vascular-selective CCB subclass.' },
-          { p:'Non-dihydropyridine (verapamil/diltiazem) — also slows heart rate & AV conduction.', a:'Calcium Channel Blockers', e:'Cardiac + vascular CCB subclass.' },
-          { p:'cAMP, IP3, DAG, Ca2+, or cGMP spreading signals intracellularly.', a:'Second Messenger', e:'Intracellular relay molecules.' }
+          { p:'Binds and activates a receptor, switching the system ON (e.g., morphine at μ-opioid).', a:'Agonist / Antagonist', ref:'Slides 15–17 • Key Notes §2', e:'Agonists act as activators that bind receptors and switch the signaling pathway ON.' },
+          { p:'Binds and blocks agonist activation, keeping the system OFF.', a:'Agonist / Antagonist', ref:'Slides 16–17 • Key Notes §2', e:'Antagonists occupy receptor binding pockets as inhibitors to prevent agonist activation (System OFF).' },
+          { p:'Uses ATP to phosphorylate downstream substrates in a cascade.', a:'Kinase / Phosphatase', ref:'Slide 41 • Key Notes §4', e:'Protein kinases (PK1, PK2) transfer phosphate groups from ATP to propagate and amplify signals.' },
+          { p:'Removes phosphate groups (dephosphorylation) to reverse kinase signaling.', a:'Kinase / Phosphatase', ref:'Slide 42 • Key Notes §4', e:'Protein phosphatases (PP) catalyze dephosphorylation, resetting proteins back to their inactive state.' },
+          { p:'Inhibits L-type voltage-gated Ca2+ channels to lower blood pressure.', a:'Calcium Channel Blockers', ref:'Slide 47 • Key Notes §5', e:'CCBs block Ca2+ entry, reducing intracellular [Ca2+], muscle contraction, and blood pressure.' },
+          { p:'Dihydropyridine (e.g., amlodipine) — mainly dilates arterial smooth muscle.', a:'Calcium Channel Blockers', ref:'Slide 47 (Clinical) • Key Notes §5', e:'Vascular-selective CCBs lower peripheral resistance by relaxing arterial smooth muscle.' },
+          { p:'Non-dihydropyridine (verapamil/diltiazem) — also slows heart rate & AV conduction.', a:'Calcium Channel Blockers', ref:'Slide 47 (Clinical) • Key Notes §5', e:'Act on both vascular smooth muscle and cardiac nodal tissue to reduce BP and heart rate.' },
+          { p:'cAMP, IP3, DAG, Ca2+, or cGMP spreading signals intracellularly.', a:'Second Messenger', ref:'Slides 26, 39 • Key Notes §2, §4', e:'Small intracellular relay molecules that rapidly amplify and distribute signals inside the cell.' }
         ]
       }
     };
 
     // MODE 4: 22 HIGH-YIELD CLINICAL & APPLICATION MCQS
     const MCQ_BANK = [
-      { id:'q1', topic:'Signaling Modes', q:'Inside a target cell, testosterone is locally converted to DHT and binds an androgen receptor in that same cell, whereas circulating testosterone travels in blood to distant tissues. What two signaling modes are these?', opts:['Intracrine (local action inside producing cell) vs. Endocrine (circulating via bloodstream).','Autocrine vs. Paracrine.','Juxtacrine vs. Synaptic.','Paracrine vs. Intracrine.'], ans:0, rat:'Intracrine acts inside the same cell without extracellular release; circulating hormones acting on distant cells are endocrine.' },
-      { id:'q2', topic:'Signaling Modes', q:'A tumor cell overexpresses both Epidermal Growth Factor (EGF) and its surface receptor (EGFR), continuously driving its own proliferation. Which signaling mode is this?', opts:['Autocrine signaling','Intracrine signaling','Paracrine signaling','Endocrine signaling'], ans:0, rat:'Autocrine signaling occurs when a cell secretes a ligand that binds receptors on its own plasma membrane.' },
-      { id:'q3', topic:'Signaling Modes', q:'A drug disrupts gap junctions between cardiac myocytes, resulting in loss of synchronized heart contraction. Which signaling mechanism was impaired?', opts:['Juxtacrine signaling via gap junctions','Endocrine signaling','Synaptic signaling','Autocrine signaling'], ans:0, rat:'Cardiac myocytes rely on juxtacrine gap junctions to rapidly transfer ions between adjacent cells.' },
-      { id:'q4', topic:'Signaling Modes', q:'Hypoxic tissue cells release Vascular Endothelial Growth Factor (VEGF) into the local extracellular space, stimulating adjacent endothelial cells to sprout new capillaries. This is an example of:', opts:['Paracrine signaling','Endocrine signaling','Intracrine signaling','Juxtacrine signaling'], ans:0, rat:'Paracrine signals diffuse locally within the same tissue to act on neighboring target cells.' },
-      { id:'q5', topic:'Signaling Modes', q:'A medication selectively blocks postsynaptic serotonin receptors within the ~20–40 nm synaptic cleft between neurons. Which signaling mode is targeted?', opts:['Synaptic signaling (a specialized form of paracrine signaling in nervous tissue).','Endocrine signaling','Intracrine signaling','Juxtacrine gap-junction signaling'], ans:0, rat:'Synaptic signaling uses neurotransmitters like serotonin across a synaptic cleft.' },
-      { id:'q6', topic:'Ligands & Receptors', q:'Drug X binds the active site of a β-adrenergic receptor with high affinity, causes NO conformational activation, and prevents epinephrine from binding. Drug X is a(n):', opts:['Antagonist (keeps the system OFF).','Agonist (turns the system ON).','Second messenger.','Protein phosphatase.'], ans:0, rat:'Antagonists bind receptors without activating them and block agonist binding.' },
-      { id:'q7', topic:'Ligands & Receptors', q:'Why are glucose and acetaminophen NOT automatically classified as classic signaling-receptor agonists?', opts:['Glucose is primarily a nutrient/GLUT-transporter substrate, and acetaminophen inhibits the COX enzyme rather than activating a "COX receptor".','Neither molecule can enter the bloodstream.','Both molecules only bind Class II nuclear receptors.','Glucose is an antagonist at the insulin receptor.'], ans:0, rat:'Agonist action requires activating a specific receptor; glucose is a transporter substrate and COX is an enzyme.' },
-      { id:'q8', topic:'Ligands & Receptors', q:'Rank the four major receptor families from FASTEST to SLOWEST typical response time scale:', opts:['Ligand-gated ion channels (ms) → GPCRs (sec) → Kinase-linked (min) → Nuclear receptors (hrs).','Nuclear (ms) → Kinase-linked (sec) → GPCRs (min) → Ion channels (hrs).','GPCRs (ms) → Ion channels (sec) → Nuclear (min) → Kinase-linked (hrs).','Ion channels (ms) → Kinase-linked (sec) → GPCRs (min) → Nuclear (hrs).'], ans:0, rat:'Direct ion flux is fastest (ms); G-protein second messengers take seconds; kinase cascades take minutes; nuclear transcription takes hours.' },
-      { id:'q9', topic:'Ligands & Receptors', q:'Which statement accurately describes the adult muscle-type nicotinic acetylcholine receptor (nAChR)?', opts:['It is a pentamer (2 α1, β1, δ, ε) with 2 ACh binding sites at α1 interfaces, permeable to cations (Na+) causing depolarization.','It is a 7-transmembrane GPCR coupled to Gs.','It is a single-transmembrane tyrosine kinase that phosphorylates IRS.','It is a Cl- channel that always causes hyperpolarization.'], ans:0, rat:'Muscle nAChR is a pentameric cation channel with 2 ACh binding sites at the α1–δ and α1–ε interfaces.' },
-      { id:'q10', topic:'Ligands & Receptors', q:'Which structural feature is the defining hallmark of G-Protein-Coupled Receptors (GPCRs)?', opts:['Seven transmembrane α-helices (7TM) forming the largest receptor superfamily.','Four to five homologous subunits forming a central ion pore.','A single transmembrane helix with an intrinsic cytosolic tyrosine kinase.','A DNA-binding domain (DBD) and heat shock protein chaperone.'], ans:0, rat:'GPCRs (metabotropic receptors) all share a 7-transmembrane α-helical architecture.' },
-      { id:'q11', topic:'GPCR & 2nd Messengers', q:'A compound selectively inhibits Gq protein activation. Which downstream changes immediately occur?', opts:['Decreased Phospholipase C (PLC) activity, lower IP3 and DAG, reduced ER Ca2+ release, and lower PKC activation.','Increased adenylyl cyclase activity and massive cAMP accumulation.','Increased tyrosine autophosphorylation of the insulin receptor.','Immediate nuclear translocation of Class I steroid receptors.'], ans:0, rat:'Gq drives the PLC → PIP2 → IP3 + DAG → ER Ca2+ & PKC cascade.' },
-      { id:'q12', topic:'GPCR & 2nd Messengers', q:'A bacterial toxin locks the Gs α-subunit in its permanently active state. What is the direct intracellular consequence?', opts:['Constitutive activation of adenylyl cyclase, causing persistently elevated cAMP and hyperactive PKA.','Complete inhibition of adenylyl cyclase and zero cAMP.','Blockade of L-type voltage-gated Ca2+ channels.','Dissociation of corepressors from Class II nuclear receptors.'], ans:0, rat:'Locked-ON Gs continuously stimulates adenylyl cyclase to convert ATP into cAMP, keeping PKA active.' },
-      { id:'q13', topic:'GPCR & 2nd Messengers', q:'Activation of a Gi-coupled GPCR primarily affects the cAMP–PKA pathway by:', opts:['Inhibiting adenylyl cyclase, thereby lowering cAMP and reducing PKA-mediated phosphorylation.','Activating adenylyl cyclase to boost cAMP.','Cleaving PIP2 into IP3 and DAG.','Directly opening Na+ ionotropic channels.'], ans:0, rat:'Gi opposes Gs by inhibiting adenylyl cyclase.' },
-      { id:'q14', topic:'Amplification & CCBs', q:'Why can a single epinephrine molecule binding one β-adrenergic receptor produce a massive cellular metabolic response?', opts:['Signal amplification: one receptor activates multiple Gs proteins, each AC catalyzes repeated ATP→cAMP turnovers, and PKA phosphorylates many substrates.','Epinephrine enters the nucleus and directly synthesizes glucose.','Each ATP molecule is converted into 100 cAMP molecules in a single step.','β-adrenergic receptors open gap junctions to import PKA from neighboring cells.'], ans:0, rat:'Each ATP yields 1 cAMP per turnover, but repeated catalytic turnovers across multiple activated enzymes create massive amplification.' },
-      { id:'q15', topic:'RTK & Nuclear', q:'A mutation in a Receptor Tyrosine Kinase (RTK) prevents two receptor monomers from dimerizing upon ligand binding. What fails next?', opts:['Trans-autophosphorylation on intracellular tyrosine residues and subsequent docking of downstream signaling proteins.','Binding of Gs to adenylyl cyclase.','Opening of the central Na+ pore.','Release of Heat Shock Proteins in the cytoplasm.'], ans:0, rat:'Dimerization brings intracellular kinase domains into proximity for tyrosine autophosphorylation.' },
-      { id:'q16', topic:'RTK & Nuclear', q:'Which pairing correctly matches kinase-linked receptor downstream pathways with their primary cellular roles?', opts:['MAPK/ERK → proliferation & differentiation; PI3K/Akt → survival & metabolism; STAT → cytokine responses.','MAPK/ERK → cytokine responses; PI3K/Akt → proliferation only; STAT → GLUT4 translocation.','STAT → muscle contraction; MAPK/ERK → Ca2+ release; PI3K/Akt → ionotropic depolarization.','All three pathways exclusively trigger apoptosis.'], ans:0, rat:'MAPK/ERK = proliferation/differentiation; PI3K/Akt = survival/metabolism; STAT = cytokine signaling.' },
-      { id:'q17', topic:'RTK & Nuclear', q:'An adipocyte has a loss-of-function defect in the PI3K/Akt pathway downstream of the insulin receptor. What is the direct clinical result?', opts:['Impaired GLUT4 vesicle translocation to the plasma membrane, reducing glucose uptake and causing hyperglycemia.','Excessive GLUT4 insertion causing severe hypoglycemia.','Failure of insulin to be released from the pancreas.','Inability of steroid hormones to bind nuclear receptors.'], ans:0, rat:'Insulin → IRS → PI3K/Akt is required to move GLUT4 vesicles to the cell surface.' },
-      { id:'q18', topic:'RTK & Nuclear', q:'A mutation prevents Heat Shock Proteins (HSPs) from dissociating from a Class I glucocorticoid receptor after cortisol binds. Where will the receptor remain?', opts:['Trapped in the cytoplasm, unable to translocate to the nucleus or regulate target gene transcription.','Permanently bound to DNA in the nucleus as a heterodimer.','Inserted into the plasma membrane as a 7TM GPCR.','Secreted out of the cell via autocrine signaling.'], ans:0, rat:'Class I nuclear receptors require HSP release to unmask nuclear translocation and homodimerization.' },
-      { id:'q19', topic:'RTK & Nuclear', q:'In the ABSENCE of its lipid ligand, how does a Class II nuclear receptor typically exist inside the cell?', opts:['Inside the nucleus bound to DNA as a heterodimer associated with a corepressor keeping transcription OFF.','In the cytoplasm bound to Heat Shock Proteins.','Embedded in the plasma membrane coupled to Gq.','Degraded immediately by protein phosphatases.'], ans:0, rat:'Class II receptors reside in the nucleus on DNA with corepressors until ligand binding swaps in coactivators.' },
-      { id:'q20', topic:'Amplification & CCBs', q:'Which statement about phosphorylation cascades and protein phosphatases (PP) is biochemically accurate?', opts:['Kinases use ATP as the phosphate donor (not passing their own phosphate), and phosphatases reverse phosphorylation—which can decrease OR increase activity depending on the substrate.','Kinases physically hand their own attached phosphate to the next kinase.','Phosphatases always switch every target protein OFF.','Phosphorylation cascades only occur inside nuclear receptors.'], ans:0, rat:'Each kinase uses fresh ATP; dephosphorylation by PP alters activity according to the specific substrate.' },
-      { id:'q21', topic:'Amplification & CCBs', q:'How does excitation-contraction coupling in cardiac muscle differ from skeletal muscle?', opts:['Cardiac muscle requires extracellular trigger Ca2+ entry via L-type channels to open RyR2 (CICR), whereas skeletal muscle uses mechanical coupling from DHPR/CaV1.1 to RyR1.','Skeletal muscle relies on extracellular Ca2+ influx while cardiac muscle does not.','Cardiac muscle lacks a sarcoplasmic reticulum.','Skeletal muscle uses cAMP instead of Ca2+ for contraction.'], ans:0, rat:'Cardiac = L-type Ca2+ influx → RyR2 CICR; Skeletal = DHPR voltage-sensor mechanical coupling to RyR1.' },
-      { id:'q22', topic:'Amplification & CCBs', q:'How do Calcium Channel Blockers (CCBs) lower blood pressure, and how do non-dihydropyridines (verapamil/diltiazem) differ from dihydropyridines (amlodipine)?', opts:['CCBs block L-type Ca2+ channels to lower cytosolic [Ca2+] and dilate arteries; non-dihydropyridines also slow heart rate and AV conduction.','CCBs open L-type Ca2+ channels to increase SR release; amlodipine slows heart rate.','CCBs inhibit adenylyl cyclase; verapamil activates β-adrenergic receptors.','CCBs block nuclear receptors in the kidney.'], ans:0, rat:'Blocking L-type Ca2+ entry relaxes vascular smooth muscle (↓ resistance & BP); verapamil/diltiazem additionally act on cardiac nodal tissue.' }
+      {
+        id:'q1', topic:'Signaling Modes',
+        q:'Inside a target cell, testosterone is locally converted to DHT and binds an androgen receptor in that same cell, whereas circulating testosterone travels in blood to distant tissues. What two signaling modes are these?',
+        opts:[
+          'Intracrine (local action inside producing cell) vs. Endocrine (circulating via bloodstream).',
+          'Autocrine vs. Paracrine.',
+          'Juxtacrine vs. Synaptic.',
+          'Paracrine vs. Intracrine.'
+        ],
+        ans:0,
+        ref:'Slides 6 & 12 • Key Notes §1',
+        rat:'Intracrine signaling occurs when a hormone is synthesized and acts on an intracellular receptor inside the same cell without ever being secreted. By contrast, when a hormone enters blood vessels to regulate distant target organs, it operates via endocrine signaling. (Autocrine would require secretion outside the cell to bind a surface receptor.)'
+      },
+      {
+        id:'q2', topic:'Signaling Modes',
+        q:'A tumor cell overexpresses both Epidermal Growth Factor (EGF) and its surface receptor (EGFR), continuously driving its own proliferation. Which signaling mode is this?',
+        opts:['Autocrine signaling','Intracrine signaling','Paracrine signaling','Endocrine signaling'],
+        ans:0,
+        ref:'Slide 7 • Key Notes §1',
+        rat:'Autocrine signaling occurs when a cell secretes a signaling molecule (like a growth factor) that binds membrane receptors on its own surface to stimulate itself. Unlike intracrine signaling, the ligand is released extracellularly first; unlike paracrine signaling, the target is the producing cell itself.'
+      },
+      {
+        id:'q3', topic:'Signaling Modes',
+        q:'A drug disrupts gap junctions between cardiac myocytes, resulting in loss of synchronized heart contraction. Which signaling mechanism was impaired?',
+        opts:['Juxtacrine signaling via gap junctions','Endocrine signaling','Synaptic signaling','Autocrine signaling'],
+        ans:0,
+        ref:'Slide 8 • Key Notes §1',
+        rat:'Cardiac muscle cells rely on contact-dependent juxtacrine signaling through gap junctions, which form direct cytoplasmic channels enabling rapid transfer of ions and small molecules so the myocardium contracts in unison.'
+      },
+      {
+        id:'q4', topic:'Signaling Modes',
+        q:'Hypoxic tissue cells release Vascular Endothelial Growth Factor (VEGF) into the local extracellular space, stimulating adjacent endothelial cells to sprout new capillaries. This is an example of:',
+        opts:['Paracrine signaling','Endocrine signaling','Intracrine signaling','Juxtacrine signaling'],
+        ans:0,
+        ref:'Slide 10 • Key Notes §1',
+        rat:'Paracrine signaling involves secretion of a ligand (such as VEGF) into the local extracellular fluid to act on nearby target cells (endothelial cells) within the same tissue. It does not require direct physical contact (juxtacrine) or systemic blood transport (endocrine).'
+      },
+      {
+        id:'q5', topic:'Signaling Modes',
+        q:'A medication selectively blocks postsynaptic serotonin receptors within the ~20–40 nm synaptic cleft between neurons. Which signaling mode is targeted?',
+        opts:[
+          'Synaptic signaling (a specialized form of paracrine signaling in nervous tissue).',
+          'Endocrine signaling',
+          'Intracrine signaling',
+          'Juxtacrine gap-junction signaling'
+        ],
+        ans:0,
+        ref:'Slide 11 • Key Notes §1',
+        rat:'Synaptic signaling is a specialized local paracrine mechanism in the nervous system where neurotransmitters (e.g., serotonin) are released from a presynaptic neuron and diffuse across a narrow synaptic cleft to bind postsynaptic receptors.'
+      },
+      {
+        id:'q6', topic:'Ligands & Receptors',
+        q:'Drug X binds the active site of a β-adrenergic receptor with high affinity, causes NO conformational activation, and prevents epinephrine from binding. Drug X is a(n):',
+        opts:[
+          'Antagonist (keeps the system OFF).',
+          'Agonist (turns the system ON).',
+          'Second messenger.',
+          'Protein phosphatase.'
+        ],
+        ans:0,
+        ref:'Slides 16–17 • Key Notes §2',
+        rat:'An antagonist binds specifically to a receptor without triggering activation and physically blocks agonists (like epinephrine) from binding—keeping the signaling system OFF. Agonists, by contrast, induce conformational activation to switch the system ON.'
+      },
+      {
+        id:'q7', topic:'Ligands & Receptors',
+        q:'Why are glucose and acetaminophen NOT automatically classified as classic signaling-receptor agonists?',
+        opts:[
+          'Glucose is primarily a nutrient/GLUT-transporter substrate, and acetaminophen inhibits the COX enzyme rather than activating a "COX receptor".',
+          'Neither molecule can enter the bloodstream.',
+          'Both molecules only bind Class II nuclear receptors.',
+          'Glucose is an antagonist at the insulin receptor.'
+        ],
+        ans:0,
+        ref:'Slides 15–16 • Key Notes §2',
+        rat:'While Slide 15 lists nutrients (glucose) and drugs (acetaminophen) as broad examples of biological ligands, classic receptor agonism requires binding and activating a signaling receptor. Glucose mainly enters via GLUT transporters as a metabolic substrate, and acetaminophen acts as an enzyme inhibitor (COX) rather than an agonist.'
+      },
+      {
+        id:'q8', topic:'Ligands & Receptors',
+        q:'Rank the four major receptor families from FASTEST to SLOWEST typical response time scale:',
+        opts:[
+          'Ligand-gated ion channels (ms) → GPCRs (sec) → Kinase-linked (min) → Nuclear receptors (hrs).',
+          'Nuclear (ms) → Kinase-linked (sec) → GPCRs (min) → Ion channels (hrs).',
+          'GPCRs (ms) → Ion channels (sec) → Nuclear (min) → Kinase-linked (hrs).',
+          'Ion channels (ms) → Kinase-linked (sec) → GPCRs (min) → Nuclear (hrs).'
+        ],
+        ans:0,
+        ref:'Slides 18–19 • Key Notes §2',
+        rat:'Response speed reflects mechanistic complexity: ionotropic channels open directly for ion flux (milliseconds); GPCRs couple via G-proteins to second messengers (seconds); kinase-linked receptors dimerize, autophosphorylate, and recruit cascades (minutes); nuclear receptors alter DNA transcription and new protein synthesis (hours).'
+      },
+      {
+        id:'q9', topic:'Ligands & Receptors',
+        q:'Which statement accurately describes the adult muscle-type nicotinic acetylcholine receptor (nAChR)?',
+        opts:[
+          'It is a pentamer (2 α1, β1, δ, ε) with 2 ACh binding sites at α1 interfaces, permeable to cations (Na+) causing depolarization.',
+          'It is a 7-transmembrane GPCR coupled to Gs.',
+          'It is a single-transmembrane tyrosine kinase that phosphorylates IRS.',
+          'It is a Cl- channel that always causes hyperpolarization.'
+        ],
+        ans:0,
+        ref:'Slides 20–22 • Key Notes §2',
+        rat:'The nicotinic ACh receptor is a pentameric ligand-gated ion channel arranged around a central cation pore permeable to Na+. Binding two ACh molecules (at the two α subunits) opens the pore within milliseconds, causing Na+ influx and membrane depolarization. (Cl- influx causing hyperpolarization is characteristic of GABA-A, not nAChR.)'
+      },
+      {
+        id:'q10', topic:'Ligands & Receptors',
+        q:'Which structural feature is the defining hallmark of G-Protein-Coupled Receptors (GPCRs)?',
+        opts:[
+          'Seven transmembrane α-helices (7TM) forming the largest receptor superfamily.',
+          'Four to five homologous subunits forming a central ion pore.',
+          'A single transmembrane helix with an intrinsic cytosolic tyrosine kinase.',
+          'A DNA-binding domain (DBD) and heat shock protein chaperone.'
+        ],
+        ans:0,
+        ref:'Slide 23 • Key Notes §2',
+        rat:'GPCRs (metabotropic receptors) are defined by their 7-transmembrane α-helical architecture and intracellular G-protein coupling. By contrast, 4–5 subunits define ionotropic channels, a single transmembrane kinase defines RTKs, and a DBD + HSP defines Class I nuclear receptors.'
+      },
+      {
+        id:'q11', topic:'GPCR & 2nd Messengers',
+        q:'A compound selectively inhibits Gq protein activation. Which downstream changes immediately occur?',
+        opts:[
+          'Decreased Phospholipase C (PLC) activity, lower IP3 and DAG, reduced ER Ca2+ release, and lower PKC activation.',
+          'Increased adenylyl cyclase activity and massive cAMP accumulation.',
+          'Increased tyrosine autophosphorylation of the insulin receptor.',
+          'Immediate nuclear translocation of Class I steroid receptors.'
+        ],
+        ans:0,
+        ref:'Slides 25–26 • Key Notes §3',
+        rat:'Gq specifically activates Phospholipase C (PLC), which cleaves PIP2 into IP3 (triggering ER Ca2+ release) and DAG (which together with Ca2+ activates PKC). Blocking Gq shuts down this entire PLC–IP3/DAG–Ca2+–PKC axis without directly elevating cAMP (which is Gs-mediated).'
+      },
+      {
+        id:'q12', topic:'GPCR & 2nd Messengers',
+        q:'A bacterial toxin locks the Gs α-subunit in its permanently active state. What is the direct intracellular consequence?',
+        opts:[
+          'Constitutive activation of adenylyl cyclase, causing persistently elevated cAMP and hyperactive PKA.',
+          'Complete inhibition of adenylyl cyclase and zero cAMP.',
+          'Blockade of L-type voltage-gated Ca2+ channels.',
+          'Dissociation of corepressors from Class II nuclear receptors.'
+        ],
+        ans:0,
+        ref:'Slides 25, 27–28 • Key Notes §3',
+        rat:'Active Gs stimulates membrane-bound adenylyl cyclase (AC). If Gs cannot turn off, AC continuously converts ATP into cAMP, keeping intracellular cAMP abnormally high and driving persistent Protein Kinase A (PKA) phosphorylation (the classic mechanism of cholera toxin).'
+      },
+      {
+        id:'q13', topic:'GPCR & 2nd Messengers',
+        q:'Activation of a Gi-coupled GPCR primarily affects the cAMP–PKA pathway by:',
+        opts:[
+          'Inhibiting adenylyl cyclase, thereby lowering cAMP and reducing PKA-mediated phosphorylation.',
+          'Activating adenylyl cyclase to boost cAMP.',
+          'Cleaving PIP2 into IP3 and DAG.',
+          'Directly opening Na+ ionotropic channels.'
+        ],
+        ans:0,
+        ref:'Slide 25 • Key Notes §3',
+        rat:'Gi ("inhibitory" G-protein) directly inhibits adenylyl cyclase, causing intracellular cAMP levels to fall and reducing downstream PKA-mediated protein phosphorylation. (Boosting cAMP is Gs; cleaving PIP2 is Gq.)'
+      },
+      {
+        id:'q14', topic:'Amplification & CCBs',
+        q:'Why can a single epinephrine molecule binding one β-adrenergic receptor produce a massive cellular metabolic response?',
+        opts:[
+          'Signal amplification: one receptor activates multiple Gs proteins, each AC catalyzes repeated ATP→cAMP turnovers, and PKA phosphorylates many substrates.',
+          'Epinephrine enters the nucleus and directly synthesizes glucose.',
+          'Each ATP molecule is converted into 100 cAMP molecules in a single step.',
+          'β-adrenergic receptors open gap junctions to import PKA from neighboring cells.'
+        ],
+        ans:0,
+        ref:'Slides 27–28, 39–40 • Key Notes §4',
+        rat:'Signal amplification occurs through sequential catalytic multiplication: one activated GPCR activates multiple Gs proteins, each active adenylyl cyclase catalyzes many 1:1 ATP→cAMP turnovers, and each activated PKA phosphorylates numerous downstream enzymes—turning a tiny signal into a huge cellular response.'
+      },
+      {
+        id:'q15', topic:'RTK & Nuclear',
+        q:'A mutation in a Receptor Tyrosine Kinase (RTK) prevents two receptor monomers from dimerizing upon ligand binding. What fails next?',
+        opts:[
+          'Trans-autophosphorylation on intracellular tyrosine residues and subsequent docking of downstream signaling proteins.',
+          'Binding of Gs to adenylyl cyclase.',
+          'Opening of the central Na+ pore.',
+          'Release of Heat Shock Proteins in the cytoplasm.'
+        ],
+        ans:0,
+        ref:'Slides 29–31 • Key Notes §2–3',
+        rat:'Dimerization is essential for kinase-linked receptors because it brings the two intracellular kinase domains into proximity so they can cross-phosphorylate (autophosphorylate) tyrosine residues. Without phosphotyrosines, downstream adaptor proteins cannot dock to launch MAPK/ERK, PI3K/Akt, or STAT pathways.'
+      },
+      {
+        id:'q16', topic:'RTK & Nuclear',
+        q:'Which pairing correctly matches kinase-linked receptor downstream pathways with their primary cellular roles?',
+        opts:[
+          'MAPK/ERK → proliferation & differentiation; PI3K/Akt → survival & metabolism; STAT → cytokine responses.',
+          'MAPK/ERK → cytokine responses; PI3K/Akt → proliferation only; STAT → GLUT4 translocation.',
+          'STAT → muscle contraction; MAPK/ERK → Ca2+ release; PI3K/Akt → ionotropic depolarization.',
+          'All three pathways exclusively trigger apoptosis.'
+        ],
+        ans:0,
+        ref:'Slide 31 • Key Notes §3',
+        rat:'Slide 31 highlights the three signature pathways launched from phosphorylated RTK tyrosines: MAPK/ERK governs cell proliferation and differentiation, PI3K/Akt drives cell survival and metabolism (including GLUT4 uptake), and STAT mediates cytokine signaling.'
+      },
+      {
+        id:'q17', topic:'RTK & Nuclear',
+        q:'An adipocyte has a loss-of-function defect in the PI3K/Akt pathway downstream of the insulin receptor. What is the direct clinical result?',
+        opts:[
+          'Impaired GLUT4 vesicle translocation to the plasma membrane, reducing glucose uptake and causing hyperglycemia.',
+          'Excessive GLUT4 insertion causing severe hypoglycemia.',
+          'Failure of insulin to be released from the pancreas.',
+          'Inability of steroid hormones to bind nuclear receptors.'
+        ],
+        ans:0,
+        ref:'Slides 32–33 • Key Notes §3',
+        rat:'Normally, insulin → RTK autophosphorylation → IRS phosphorylation → PI3K/Akt activation → GLUT4 translocation to the plasma membrane. A defect in PI3K/Akt blocks GLUT4 trafficking (insulin resistance), preventing glucose from entering cells and leaving blood glucose elevated (hyperglycemia).'
+      },
+      {
+        id:'q18', topic:'RTK & Nuclear',
+        q:'A mutation prevents Heat Shock Proteins (HSPs) from dissociating from a Class I glucocorticoid receptor after cortisol binds. Where will the receptor remain?',
+        opts:[
+          'Trapped in the cytoplasm, unable to translocate to the nucleus or regulate target gene transcription.',
+          'Permanently bound to DNA in the nucleus as a heterodimer.',
+          'Inserted into the plasma membrane as a 7TM GPCR.',
+          'Secreted out of the cell via autocrine signaling.'
+        ],
+        ans:0,
+        ref:'Slides 35–36 • Key Notes §3',
+        rat:'Class I nuclear receptors reside in the cytoplasm complexed with Heat Shock Proteins (HSPs). Ligand binding must induce a conformational change that releases HSPs before the receptor can enter the nucleus, homodimerize, and bind target gene promoters.'
+      },
+      {
+        id:'q19', topic:'RTK & Nuclear',
+        q:'In the ABSENCE of its lipid ligand, how does a Class II nuclear receptor typically exist inside the cell?',
+        opts:[
+          'Inside the nucleus bound to DNA as a heterodimer associated with a corepressor keeping transcription OFF.',
+          'In the cytoplasm bound to Heat Shock Proteins.',
+          'Embedded in the plasma membrane coupled to Gq.',
+          'Degraded immediately by protein phosphatases.'
+        ],
+        ans:0,
+        ref:'Slide 37 • Key Notes §3',
+        rat:'Unlike Class I receptors (which wait in the cytoplasm with HSPs), Class II nuclear receptors remain permanently inside the nucleus bound to DNA as heterodimers. Without ligand, a bound corepressor keeps target gene transcription OFF until ligand binding swaps in a coactivator.'
+      },
+      {
+        id:'q20', topic:'Amplification & CCBs',
+        q:'Which statement about phosphorylation cascades and protein phosphatases (PP) is biochemically accurate?',
+        opts:[
+          'Kinases use ATP as the phosphate donor (not passing their own phosphate), and phosphatases reverse phosphorylation—which can decrease OR increase activity depending on the substrate.',
+          'Kinases physically hand their own attached phosphate to the next kinase.',
+          'Phosphatases always switch every target protein OFF.',
+          'Phosphorylation cascades only occur inside nuclear receptors.'
+        ],
+        ans:0,
+        ref:'Slides 41–42 • Key Notes §4',
+        rat:'In a kinase cascade (PK1 → PK2 → Protein B), each active kinase catalyzes phosphate transfer from fresh ATP onto its substrate. Protein phosphatases (PP) catalyze dephosphorylation to reverse kinase effects—typically resetting cascade kinases back to inactive, though on certain metabolic enzymes dephosphorylation can activate them.'
+      },
+      {
+        id:'q21', topic:'Amplification & CCBs',
+        q:'How does excitation-contraction coupling in cardiac muscle differ from skeletal muscle?',
+        opts:[
+          'Cardiac muscle requires extracellular trigger Ca2+ entry via L-type channels to open RyR2 (CICR), whereas skeletal muscle uses mechanical coupling from DHPR/CaV1.1 to RyR1.',
+          'Skeletal muscle relies on extracellular Ca2+ influx while cardiac muscle does not.',
+          'Cardiac muscle lacks a sarcoplasmic reticulum.',
+          'Skeletal muscle uses cAMP instead of Ca2+ for contraction.'
+        ],
+        ans:0,
+        ref:'Slide 46 (Physiology Extension) • Key Notes §5',
+        rat:'Slide 46 depicts voltage-gated Ca2+ entry triggering SR Ca2+ release—the hallmark of cardiac muscle (calcium-induced calcium release via L-type channels → RyR2). Skeletal muscle, by contrast, relies on direct mechanical coupling between the voltage sensor (DHPR) and SR RyR1, so it does not require extracellular Ca2+ influx.'
+      },
+      {
+        id:'q22', topic:'Amplification & CCBs',
+        q:'How do Calcium Channel Blockers (CCBs) lower blood pressure, and how do non-dihydropyridines (verapamil/diltiazem) differ from dihydropyridines (amlodipine)?',
+        opts:[
+          'CCBs block L-type Ca2+ channels to lower cytosolic [Ca2+] and dilate arteries; non-dihydropyridines also slow heart rate and AV conduction.',
+          'CCBs open L-type Ca2+ channels to increase SR release; amlodipine slows heart rate.',
+          'CCBs inhibit adenylyl cyclase; verapamil activates β-adrenergic receptors.',
+          'CCBs block nuclear receptors in the kidney.'
+        ],
+        ans:0,
+        ref:'Slides 46–47 • Key Notes §5',
+        rat:'By inhibiting voltage-gated L-type Ca2+ channels, CCBs reduce Ca2+ influx and cytosolic [Ca2+], relaxing vascular smooth muscle to lower peripheral resistance and blood pressure. Dihydropyridines (amlodipine) act mainly on arteries, whereas non-dihydropyridines (verapamil, diltiazem) additionally act on cardiac nodal tissue to slow heart rate and AV conduction.'
+      }
     ];
 
     /* =========================================================================
@@ -1320,6 +1874,7 @@
       document.getElementById('typing-counter').textContent = `${state.typingIdx + 1} / ${state.typingDeck.length}`;
       document.getElementById('typing-progress').style.width = Math.round((state.typingIdx / state.typingDeck.length) * 100) + '%';
       document.getElementById('typing-badge').textContent = c.topic;
+      document.getElementById('typing-ref').textContent = `📖 ${c.ref}`;
       document.getElementById('typing-status').textContent = state.missed.has(c.id) ? '⚠️ Previously Missed' : (state.mastered.has(c.id) ? '✅ Mastered' : 'Type the missing term');
 
       document.getElementById('typing-prompt').innerHTML = c.prompt.replace('[___]', '<span id="cloze-slot" class="cloze-blank">______</span>');
@@ -1506,7 +2061,7 @@
         meterFill.style.width = '20%';
         meterFill.style.background = 'var(--text-muted)';
         sum.innerHTML = state.ligand === 'antagonist'
-          ? '<strong>Antagonist Bound:</strong> Occupies the GPCR binding pocket without inducing conformational change, blocking agonist activation (System OFF).'
+          ? '<strong>Antagonist Bound (Slides 16–17):</strong> Occupies the GPCR binding pocket without inducing conformational change, blocking agonist activation (System OFF).'
           : '<strong>Resting State:</strong> No agonist bound. Select <strong>Agonist (ON)</strong> to activate the 7TM GPCR and observe signal amplification.';
         return;
       }
@@ -1517,21 +2072,21 @@
         meterLbl.textContent = 'cAMP: High ↑↑';
         meterFill.style.width = '92%';
         meterFill.style.background = 'var(--success)';
-        sum.innerHTML = '<strong>Gs Pathway Active:</strong> Agonist activates Gs → stimulates <strong>Adenylyl Cyclase</strong> → repeated ATP→cAMP turnovers → activates <strong>PKA</strong> → massive target phosphorylation.';
+        sum.innerHTML = '<strong>Gs Pathway Active (Slides 25, 27–28, 40):</strong> Agonist activates Gs → stimulates <strong>Adenylyl Cyclase</strong> → repeated ATP→cAMP turnovers → activates <strong>PKA</strong> → massive target phosphorylation.';
       } else if (state.gProtein === 'Gi') {
         badge.classList.add('warn');
         badge.textContent = 'Inhibition Active (Gi ⊣ AC → ↓ cAMP)';
         meterLbl.textContent = 'cAMP: Suppressed ↓↓';
         meterFill.style.width = '8%';
         meterFill.style.background = 'var(--danger)';
-        sum.innerHTML = '<strong>Gi Pathway Active:</strong> Agonist activates Gi → <strong>inhibits Adenylyl Cyclase</strong> → intracellular cAMP drops → reduced PKA substrate phosphorylation.';
+        sum.innerHTML = '<strong>Gi Pathway Active (Slide 25):</strong> Agonist activates Gi → <strong>inhibits Adenylyl Cyclase</strong> → intracellular cAMP drops → reduced PKA substrate phosphorylation.';
       } else {
         badge.classList.add('ok');
         badge.textContent = 'Amplification: ~100× (Gq → PLC → IP3/DAG → Ca²⁺/PKC)';
         meterLbl.textContent = 'IP3 / Ca²⁺: High ↑↑';
         meterFill.style.width = '90%';
         meterFill.style.background = 'var(--primary)';
-        sum.innerHTML = '<strong>Gq Pathway Active:</strong> Agonist activates Gq → stimulates <strong>Phospholipase C (PLC)</strong> → cleaves PIP2 into <strong>IP3</strong> (triggers ER Ca²⁺ release) and <strong>DAG</strong> (+ Ca²⁺ activates <strong>PKC</strong>).';
+        sum.innerHTML = '<strong>Gq Pathway Active (Slides 25–26):</strong> Agonist activates Gq → stimulates <strong>Phospholipase C (PLC)</strong> → cleaves PIP2 into <strong>IP3</strong> (triggers ER Ca²⁺ release) and <strong>DAG</strong> (+ Ca²⁺ activates <strong>PKC</strong>).';
       }
     }
 
@@ -1553,17 +2108,17 @@
         badge.classList.add('ok'); badge.textContent = 'Blood Pressure: Normal';
         caLbl.textContent = 'Physiological'; caFill.style.width = '55%'; caFill.style.background = 'var(--primary)';
         toneLbl.textContent = 'Balanced Arterial Tone • Normal BP';
-        sum.innerHTML = '<strong>Normal Stimulation:</strong> Voltage-gated L-type Ca²⁺ channels open → trigger Ca²⁺ influx → stimulates SR Ca²⁺ release → controlled muscle contraction.';
+        sum.innerHTML = '<strong>Normal Stimulation (Slide 46):</strong> Voltage-gated L-type Ca²⁺ channels open → trigger Ca²⁺ influx → stimulates SR Ca²⁺ release → controlled muscle contraction.';
       } else if (m === 'htn') {
         badge.classList.add('err'); badge.textContent = 'Blood Pressure: HYPERTENSION ↑↑';
         caLbl.textContent = 'Excessive ↑↑'; caFill.style.width = '95%'; caFill.style.background = 'var(--danger)';
         toneLbl.textContent = 'Excessive Vasoconstriction • High BP';
-        sum.innerHTML = '<strong>Uncontrolled Contraction:</strong> Excessive L-type Ca²⁺ influx and SR release elevate cytosolic [Ca²⁺], driving excessive vascular smooth muscle contraction and <strong>hypertension</strong>.';
+        sum.innerHTML = '<strong>Uncontrolled Contraction (Slide 46):</strong> Excessive L-type Ca²⁺ influx and SR release elevate cytosolic [Ca²⁺], driving excessive vascular smooth muscle contraction and <strong>hypertension</strong>.';
       } else {
         badge.classList.add('ok'); badge.textContent = 'Blood Pressure: Reduced ↓ (CCB Active)';
         caLbl.textContent = 'Reduced ↓'; caFill.style.width = '22%'; caFill.style.background = 'var(--success)';
         toneLbl.textContent = 'Arterial Dilation • Lower Resistance & BP';
-        sum.innerHTML = '<strong>Calcium Channel Blocker (CCB):</strong> Blocks L-type Ca²⁺ channels → lowers cytosolic [Ca²⁺] → relaxes arterial smooth muscle (e.g., <strong>amlodipine</strong>) and lowers BP. Non-dihydropyridines (<strong>verapamil/diltiazem</strong>) also slow heart rate & AV conduction.';
+        sum.innerHTML = '<strong>Calcium Channel Blocker (Slide 47):</strong> Blocks L-type Ca²⁺ channels → lowers cytosolic [Ca²⁺] → relaxes arterial smooth muscle (e.g., <strong>amlodipine</strong>) and lowers BP. Non-dihydropyridines (<strong>verapamil/diltiazem</strong>) also slow heart rate & AV conduction.';
       }
     }
 
@@ -1731,13 +2286,11 @@
       for (let i = 0; i < ionCount; i++) {
         const t = (labTick * (mode === 'htn' ? 0.7 : 0.4) + i * (1 / ionCount)) % 1;
         if (mode !== 'ccb') {
-          // Entry through channel
           const px = chX + Math.sin(i) * 3;
           const py = 20 + t * (memY + 80);
           ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2);
           ctx.fillStyle = '#38bdf8'; ctx.fill();
         }
-        // SR -> Muscle
         const px2 = srX + 45 + t * (mfX - srX - 95);
         const py2 = srY + Math.sin(t * Math.PI * 2 + i) * 16;
         ctx.beginPath(); ctx.arc(px2, py2, 5, 0, Math.PI * 2);
@@ -1754,6 +2307,7 @@
       document.getElementById('seq-feedback').classList.add('hidden');
       const seq = SEQUENCES[key];
       document.getElementById('seq-desc').textContent = seq.desc;
+      document.getElementById('seq-ref').textContent = `📖 ${seq.ref}`;
 
       state.seqSelected = [];
       state.seqShuffled = seq.steps.map((text, idx) => ({ text, origIdx: idx }));
@@ -1786,6 +2340,7 @@
 
     function checkSequence() {
       const fb = document.getElementById('seq-feedback');
+      const seq = SEQUENCES[state.seqKey];
       if (state.seqSelected.length !== state.seqShuffled.length) {
         fb.className = 'feedback-box err';
         fb.textContent = `Please click all ${state.seqShuffled.length} steps in order before checking.`;
@@ -1793,9 +2348,11 @@
       }
       const ok = state.seqSelected.every((shufIdx, pos) => state.seqShuffled[shufIdx].origIdx === pos);
       fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
-      fb.textContent = ok
-        ? '🎉 Spot on! You sequenced every step in the exact biological order.'
-        : '❌ Not quite in order. Click steps to unselect them or hit Reset to try again.';
+      fb.innerHTML = ok
+        ? `<div><strong>🎉 Spot on!</strong> You sequenced every step in the exact biological order.</div>
+           <div style="margin-top:6px; font-size:0.86rem;">${seq.exp}</div>`
+        : `<div><strong>❌ Not quite in order.</strong> Click steps to unselect them or hit Reset to try again.</div>
+           <div style="margin-top:6px; font-size:0.86rem;">Tip: Review the cascade order in <strong>${seq.ref}</strong>.</div>`;
       recordResult(null, ok, 25, false);
     }
 
@@ -1818,9 +2375,11 @@
       document.getElementById('class-score').textContent = `Score: ${state.classScore} / ${deck.items.length}`;
       document.getElementById('class-feedback').classList.add('hidden');
       state.classAnswered = false;
+      const refEl = document.getElementById('class-ref');
 
       if (state.classIdx >= deck.items.length) {
         document.getElementById('class-progress').textContent = 'Deck Complete!';
+        refEl.classList.add('hidden');
         document.getElementById('class-prompt').textContent = `🎉 Finished! Final Score: ${state.classScore} / ${deck.items.length}`;
         document.getElementById('class-buckets').innerHTML = '';
         return;
@@ -1828,6 +2387,8 @@
 
       const item = deck.items[state.classIdx];
       document.getElementById('class-progress').textContent = `Item ${state.classIdx + 1} of ${deck.items.length}`;
+      refEl.classList.remove('hidden');
+      refEl.textContent = `📖 ${item.ref}`;
       document.getElementById('class-prompt').textContent = item.p;
       document.getElementById('class-buckets').innerHTML = deck.buckets.map((b, i) => `
         <button class="bucket-btn" onclick="chooseClassifier(${i})">
@@ -1850,11 +2411,11 @@
       const fb = document.getElementById('class-feedback');
       fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
       fb.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <strong>${ok ? '✅ Correct!' : '❌ Correct: ' + item.a}</strong>
           <button class="btn btn-primary" onclick="state.classIdx++; renderClassifier();">Next ↵</button>
         </div>
-        <div style="margin-top:4px; font-size:0.84rem;">${item.e}</div>
+        <div style="margin-top:6px; font-size:0.86rem; line-height:1.55;">${item.e}</div>
       `;
     }
 
@@ -1890,6 +2451,7 @@
       document.getElementById('mcq-counter').textContent = `${state.mcqIdx + 1} / ${state.mcqDeck.length}`;
       document.getElementById('mcq-progress').style.width = Math.round((state.mcqIdx / state.mcqDeck.length) * 100) + '%';
       document.getElementById('mcq-badge').textContent = q.topic;
+      document.getElementById('mcq-ref').textContent = `📖 ${q.ref}`;
       document.getElementById('mcq-question').textContent = q.q;
       document.getElementById('mcq-rationale').classList.add('hidden');
 
