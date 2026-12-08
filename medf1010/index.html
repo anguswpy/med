@@ -23878,6 +23878,9 @@
     ui.mentalRevealed = false;
     ui.mentalRated = false;
     ui.mentalRatingVal = null;
+    ui.saqSelfMarks = null;
+    ui.saqSelfMarksItemId = null;
+    ui.saqUserEdited = false;
     if (typeof stopVoiceDictation === 'function') stopVoiceDictation();
     ui.lastXpEvent = null;
     ui.timedExpired = false;
@@ -24152,40 +24155,247 @@
     return Boolean(item && (item.isSaq || getSaqParts(item)));
   }
 
+  // Extract per-part marking scheme points + model excerpt for side-by-side self-marking
+  function getSaqPartScheme(item, pt, idx, allParts) {
+    const units = Array.isArray(item.conceptUnits) ? item.conceptUnits : [];
+    const kLow = String(pt.key || '').toLowerCase();
+    const numKey = String(idx + 1);
+    const matchesTag = (txt) => {
+      const s = String(txt || '').trim().toLowerCase();
+      return s.startsWith(`(${kLow})`) || s.startsWith(`${kLow})`) || s.startsWith(`(${numKey})`) || s.startsWith(`${numKey})`);
+    };
+
+    let partUnits = units.filter(u => matchesTag(u.label));
+    if (!partUnits.length && units.length) {
+      // Proportionally slice conceptUnits across parts when units aren't prefixed with (a)/(b)
+      const nParts = Math.max(1, allParts.length);
+      const start = Math.floor((idx * units.length) / nParts);
+      const end = Math.max(start + 1, Math.floor(((idx + 1) * units.length) / nParts));
+      partUnits = units.slice(start, end);
+    }
+
+    // Try to extract matching (a)/(b)/(c) slice from model.core
+    let excerpt = '';
+    const core = String((item.model && item.model.core) || '').trim();
+    if (core) {
+      const re = new RegExp(`(?:^|\\s)(?:\\(${kLow}\\)|${kLow}\\))\\s*([\\s\\S]*?)(?=(?:\\s\\([a-e]\\)|\\s[a-e]\\)|$))`, 'i');
+      const m = core.match(re);
+      if (m && m[1]) excerpt = m[1].trim();
+    }
+    return {
+      points: partUnits.map(u => String(u.label || '').replace(/^\([a-e\d]\)\s*/i, '')),
+      excerpt
+    };
+  }
+
+  function initSaqSelfMarksIfNeeded(item, saq, savedParts) {
+    if (!ui.saqSelfMarks || ui.saqSelfMarksItemId !== item.id) {
+      ui.saqSelfMarksItemId = item.id;
+      ui.saqSelfMarks = {};
+      ui.saqUserEdited = false;
+      const autoAcc = (ui.lastResult && typeof ui.lastResult.accuracy === 'number') ? ui.lastResult.accuracy : 0;
+      saq.parts.forEach((pt, idx) => {
+        const maxM = parseFloat(pt.marks) || 2;
+        const found = savedParts.find(sp => sp.key === pt.key) || savedParts[idx];
+        const txt = found ? (found.text || '').trim() : '';
+        if (!txt) {
+          ui.saqSelfMarks[pt.key] = 0;
+        } else {
+          // Estimate initial part mark from matched terms ratio or overall accuracy, rounded to 0.5
+          const est = Math.round(((autoAcc / 100) * maxM) * 2) / 2;
+          ui.saqSelfMarks[pt.key] = Math.max(0, Math.min(maxM, est));
+        }
+      });
+    }
+  }
+
+  function applySaqSelfMark(partKey, newVal) {
+    const item = getItemById(ui.currentItemId);
+    const saq = getSaqParts(item);
+    if (!item || !saq) return;
+    const pt = saq.parts.find(p => p.key === partKey);
+    if (!pt) return;
+    const maxM = parseFloat(pt.marks) || 2;
+    const clamped = Math.max(0, Math.min(maxM, Math.round(newVal * 2) / 2));
+    ui.saqSelfMarks = ui.saqSelfMarks || {};
+    ui.saqSelfMarksItemId = item.id;
+    ui.saqSelfMarks[partKey] = clamped;
+    ui.saqUserEdited = true;
+
+    let totalMax = 0;
+    let totalEarned = 0;
+    saq.parts.forEach(p => {
+      const m = parseFloat(p.marks) || 2;
+      totalMax += m;
+      totalEarned += (typeof ui.saqSelfMarks[p.key] === 'number' ? ui.saqSelfMarks[p.key] : 0);
+    });
+    const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+
+    if (ui.lastResult) {
+      ui.lastResult.accuracy = pct;
+      ui.lastResult.completeness = pct;
+      ui.lastResult.selfMarked = true;
+      ui.lastResult.selfEarned = totalEarned;
+      ui.lastResult.selfMax = totalMax;
+    }
+    if (ui.lastSubmittedAnswer) {
+      ui.lastSubmittedAnswer.partMarks = { ...ui.saqSelfMarks };
+    }
+
+    const p = store.progress[item.id];
+    if (p) {
+      p.lastAccuracy = pct;
+      p.lastCompleteness = pct;
+      if (p.lastAnswer) p.lastAnswer.partMarks = { ...ui.saqSelfMarks };
+      if (Array.isArray(p.history) && p.history.length) {
+        const last = p.history[p.history.length - 1];
+        last.accuracy = pct;
+        last.completeness = pct;
+      }
+      if (Array.isArray(p.answerHistory) && p.answerHistory.length) {
+        p.answerHistory[p.answerHistory.length - 1].accuracy = pct;
+        if (p.answerHistory[p.answerHistory.length - 1].answer) {
+          p.answerHistory[p.answerHistory.length - 1].answer.partMarks = { ...ui.saqSelfMarks };
+        }
+      }
+      saveStore();
+    }
+    render();
+  }
+
   function renderSaqPartsInputHtml(item) {
     const saq = getSaqParts(item);
     if (!saq) return null;
     const savedParts = (ui.graded && ui.lastSubmittedAnswer && !ui.mentalRevealed && Array.isArray(ui.lastSubmittedAnswer.saqParts))
       ? ui.lastSubmittedAnswer.saqParts : [];
-    const matchedTerms = (ui.graded && ui.lastSubmittedAnswer && !ui.mentalRevealed)
-      ? getMatchedMarkTerms(item, ui.lastSubmittedAnswer.text || '') : [];
+
+    // Ungraded mode: clean CUHK Part B per-part input boxes
+    if (!ui.graded || ui.mentalRevealed) {
+      return `
+        <div class="space-y-3.5">
+          ${saq.parts.map((pt) => {
+            const taId = 'saqPartInput_' + pt.key;
+            return `
+              <div class="p-3.5 sm:p-4 rounded-md border border-rule dark:border-[#252E36] bg-paper/45 dark:bg-[#0F1418] space-y-2.5">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="text-[13px] font-semibold text-ink dark:text-[#ECEFEE] leading-snug">${escapeHtml(pt.label)}</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${pt.marks ? `<span class="px-2 py-0.5 rounded bg-plum-soft/85 dark:bg-plum/25 text-plum dark:text-plum-dark text-[11px] font-semibold tabular-nums">(${escapeHtml(String(pt.marks))} ${Number(pt.marks) === 1 ? 'mark' : 'marks'})</span>` : ''}
+                    ${renderVoiceBtnHtml(taId)}
+                  </div>
+                </div>
+                <textarea id="${taId}" data-saq-part="${escapeHtml(pt.key)}" data-saq-label="${escapeHtml(pt.label)}" data-saq-marks="${escapeHtml(pt.marks || '')}" rows="3" placeholder="${escapeHtml(pt.placeholder || 'Write your answer for this part...')}"
+                  class="w-full rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] focus:border-plum dark:focus:border-plum-dark p-3 text-sm text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 leading-relaxed transition-colors"></textarea>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    // Graded mode: Side-by-Side Self-Marking Desk (Your Answer vs Marking Scheme per part + Related Traps/Info)
+    initSaqSelfMarksIfNeeded(item, saq, savedParts);
+    const matchedTerms = getMatchedMarkTerms(item, (ui.lastSubmittedAnswer && ui.lastSubmittedAnswer.text) || '');
+
+    let totalMax = 0;
+    let totalEarned = 0;
+    saq.parts.forEach(p => {
+      const m = parseFloat(p.marks) || 2;
+      totalMax += m;
+      totalEarned += (typeof ui.saqSelfMarks[p.key] === 'number' ? ui.saqSelfMarks[p.key] : 0);
+    });
+    const totalPct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+    const totalCol = totalPct >= 80 ? 'text-sage dark:text-sage-dark' : totalPct >= 60 ? 'text-ochre dark:text-ochre-dark' : 'text-plum dark:text-plum-dark';
 
     return `
-      <div class="space-y-3.5">
+      <div class="space-y-4">
+        <!-- Self-Mark Total Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-md border border-plum/30 dark:border-plum-dark/35 bg-plum-soft/45 dark:bg-plum/15">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-semibold text-ink dark:text-[#ECEFEE]">Self-Mark Desk</span>
+            <span class="text-[11px] text-muted dark:text-[#93A0AB]">Compare your answer side-by-side with the marking scheme &amp; score each part</span>
+          </div>
+          <div class="flex items-center gap-2.5 tabular-nums">
+            <span class="text-sm font-bold ${totalCol}">${totalEarned} / ${totalMax} marks (${totalPct}%)</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${ui.saqUserEdited ? 'bg-sage-soft/80 dark:bg-sage/20 text-sage dark:text-sage-dark' : 'bg-white/80 dark:bg-[#161C22] text-muted dark:text-[#93A0AB]'}">${ui.saqUserEdited ? 'Saved' : 'Auto-est.'}</span>
+          </div>
+        </div>
+
+        <!-- Per-Part Side-by-Side Cards -->
         ${saq.parts.map((pt, idx) => {
           const found = savedParts.find(sp => sp.key === pt.key) || savedParts[idx];
           const val = found ? (found.text || '') : '';
-          const taId = 'saqPartInput_' + pt.key;
-          const lockCls = ui.graded ? 'bg-paper/75 dark:bg-[#0F1418] opacity-90 cursor-default' : 'bg-white dark:bg-[#161C22] focus:border-plum dark:focus:border-plum-dark';
-          const partHasHit = ui.graded && val.trim() && getMatchedMarkTerms(item, val).length > 0;
+          const maxM = parseFloat(pt.marks) || 2;
+          const halfM = Math.round((maxM / 2) * 2) / 2;
+          const curM = typeof ui.saqSelfMarks[pt.key] === 'number' ? ui.saqSelfMarks[pt.key] : 0;
+          const scheme = getSaqPartScheme(item, pt, idx, saq.parts);
+          const partRatio = maxM > 0 ? curM / maxM : 0;
+          const borderCol = partRatio >= 0.8 ? 'border-sage/45 dark:border-sage-dark/45' : partRatio > 0 ? 'border-ochre/45 dark:border-ochre-dark/45' : 'border-rule dark:border-[#252E36]';
+
           return `
-            <div class="p-3.5 sm:p-4 rounded-md border ${ui.graded && partHasHit ? 'border-sage/45 dark:border-sage-dark/45' : 'border-rule dark:border-[#252E36]'} bg-paper/45 dark:bg-[#0F1418] space-y-2.5">
-              <div class="flex items-start justify-between gap-3">
+            <div class="rounded-md border ${borderCol} bg-paper/40 dark:bg-[#0F1418] overflow-hidden">
+              <!-- Part Header + Inline Mark Controls -->
+              <div class="px-3.5 py-2.5 bg-paper/80 dark:bg-[#131920] border-b border-rule/80 dark:border-[#252E36] flex flex-wrap items-center justify-between gap-2">
                 <div class="text-[13px] font-semibold text-ink dark:text-[#ECEFEE] leading-snug">${escapeHtml(pt.label)}</div>
-                <div class="flex items-center gap-2 shrink-0">
-                  ${pt.marks ? `<span class="px-2 py-0.5 rounded bg-plum-soft/85 dark:bg-plum/25 text-plum dark:text-plum-dark text-[11px] font-semibold tabular-nums">(${escapeHtml(String(pt.marks))} ${Number(pt.marks) === 1 ? 'mark' : 'marks'})</span>` : ''}
-                  ${!ui.graded ? renderVoiceBtnHtml(taId) : `<span class="px-1.5 py-0.5 rounded bg-sage-soft/70 dark:bg-sage/20 text-[10px] font-semibold text-sage dark:text-sage-dark">Locked</span>`}
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <span class="text-[11px] font-bold tabular-nums mr-1 ${partRatio >= 0.8 ? 'text-sage dark:text-sage-dark' : partRatio > 0 ? 'text-ochre dark:text-ochre-dark' : 'text-plum dark:text-plum-dark'}">${curM} / ${maxM}m</span>
+                  <button type="button" data-saq-mark-set="${escapeHtml(pt.key)}" data-val="0" class="px-2 py-0.5 rounded text-[11px] font-semibold border transition-colors ${curM === 0 ? 'bg-plum text-white border-plum' : 'border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-muted hover:text-ink'}">0</button>
+                  <button type="button" data-saq-mark-set="${escapeHtml(pt.key)}" data-val="${halfM}" class="px-2 py-0.5 rounded text-[11px] font-semibold border transition-colors ${curM === halfM && halfM !== 0 && halfM !== maxM ? 'bg-ochre text-white border-ochre' : 'border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-muted hover:text-ink'}">½</button>
+                  <button type="button" data-saq-mark-set="${escapeHtml(pt.key)}" data-val="${maxM}" class="px-2 py-0.5 rounded text-[11px] font-semibold border transition-colors ${curM === maxM ? 'bg-sage text-white border-sage' : 'border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-muted hover:text-ink'}">Full</button>
+                  <div class="inline-flex items-center rounded border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] divide-x divide-rule dark:divide-[#252E36] overflow-hidden ml-0.5">
+                    <button type="button" data-saq-mark-delta="${escapeHtml(pt.key)}" data-delta="-0.5" class="px-1.5 py-0.5 text-[11px] font-bold text-muted hover:text-ink hover:bg-paper dark:hover:bg-[#1E262E]">−</button>
+                    <button type="button" data-saq-mark-delta="${escapeHtml(pt.key)}" data-delta="0.5" class="px-1.5 py-0.5 text-[11px] font-bold text-muted hover:text-ink hover:bg-paper dark:hover:bg-[#1E262E]">+</button>
+                  </div>
                 </div>
               </div>
-              <textarea id="${taId}" data-saq-part="${escapeHtml(pt.key)}" data-saq-label="${escapeHtml(pt.label)}" data-saq-marks="${escapeHtml(pt.marks || '')}" rows="3" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(pt.placeholder || 'Write your answer for this part...')}"
-                class="w-full rounded-md border border-rule dark:border-[#252E36] ${lockCls} p-3 text-sm text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 leading-relaxed transition-colors">${escapeHtml(val)}</textarea>
-              ${ui.graded && !ui.mentalRevealed && val.trim() ? `
-                <div class="px-3 py-2 rounded bg-white/85 dark:bg-[#161C22] border border-rule/75 dark:border-[#252E36] text-xs leading-relaxed">
-                  <span class="text-[10px] font-semibold uppercase tracking-wider text-muted dark:text-[#93A0AB] mr-1.5">Marks hit:</span>
-                  <span class="text-ink dark:text-[#ECEFEE]">${highlightMarkedText(val, matchedTerms)}</span>
-                </div>` : ''}
+
+              <!-- Side-by-Side Comparison Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-rule/80 dark:divide-[#252E36]">
+                <!-- Left: User's Locked Answer -->
+                <div class="p-3.5 space-y-1.5 bg-white/70 dark:bg-[#161C22]/70">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-semibold text-muted dark:text-[#93A0AB]">Your answer</span>
+                    <span class="text-[10px] text-sage dark:text-sage-dark font-medium">Green = keyword hit</span>
+                  </div>
+                  ${val.trim()
+                    ? `<div class="text-[13.5px] text-ink dark:text-[#ECEFEE] leading-relaxed whitespace-pre-wrap">${highlightMarkedText(val, matchedTerms)}</div>`
+                    : `<div class="text-xs italic text-muted dark:text-[#93A0AB]">No answer written for this part.</div>`}
+                </div>
+
+                <!-- Right: Marking Scheme for This Part -->
+                <div class="p-3.5 space-y-2 bg-plum-soft/20 dark:bg-plum/10">
+                  <div class="text-[11px] font-semibold text-plum dark:text-plum-dark">Marking scheme · ${maxM} ${maxM === 1 ? 'mark' : 'marks'}</div>
+                  ${scheme.points.length ? `
+                    <ul class="space-y-1.5 text-[12.5px] text-ink/95 dark:text-[#DCE2E6] leading-snug">
+                      ${scheme.points.map(line => `
+                        <li class="flex items-start gap-1.5">
+                          <span class="text-plum dark:text-plum-dark font-bold mt-0.5">•</span>
+                          <span>${highlightKeyTerms(line)}</span>
+                        </li>`).join('')}
+                    </ul>` : ''}
+                  ${scheme.excerpt ? `
+                    <div class="pt-1.5 border-t border-plum/20 text-xs text-ink/85 dark:text-[#C5CED6] leading-relaxed">
+                      <span class="font-semibold text-plum dark:text-plum-dark">Model: </span>${escapeHtml(scheme.excerpt)}
+                    </div>` : ''}
+                </div>
+              </div>
             </div>`;
         }).join('')}
+
+        <!-- Related Exam Info (Traps + Mechanism + Clinical Hook) Right Below -->
+        ${item.model ? `
+          <div class="p-4 rounded-md border border-rule dark:border-[#252E36] bg-paper/55 dark:bg-[#0F1418] space-y-3">
+            <div class="text-xs font-semibold text-ink dark:text-[#ECEFEE]">Related exam info · Traps, pathway &amp; clinical hook</div>
+            ${renderTrapCallout(item)}
+            ${item.model.mechanism ? `
+              <div class="p-3 rounded-md bg-white dark:bg-[#161C22] border border-rule/80 dark:border-[#252E36] space-y-1.5">
+                <div class="text-[11px] font-semibold text-ink dark:text-[#ECEFEE]">Step-by-step pathway</div>
+                ${formatMechanismSteps(item.model.mechanism)}
+              </div>` : ''}
+            ${item.model.clinical ? `
+              <div class="pl-3 border-l-[3px] border-sage dark:border-sage-dark space-y-1">
+                <div class="text-[11px] font-semibold text-sage dark:text-sage-dark">Clinical hook</div>
+                ${formatSkimmableBullets(item.model.clinical)}
+              </div>` : ''}
+          </div>` : ''}
       </div>`;
   }
 
@@ -25114,6 +25324,17 @@
     // Self-grade override buttons on missed rubric points
     document.querySelectorAll('[data-override-rubric]').forEach(btn => {
       btn.addEventListener('click', () => handleRubricOverride(parseInt(btn.dataset.overrideRubric, 10)));
+    });
+    // SAQ per-part self-marking controls (0 / 1/2 / Full / -0.5 / +0.5)
+    document.querySelectorAll('[data-saq-mark-set]').forEach(btn => {
+      btn.addEventListener('click', () => applySaqSelfMark(btn.dataset.saqMarkSet, parseFloat(btn.dataset.val)));
+    });
+    document.querySelectorAll('[data-saq-mark-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.saqMarkDelta;
+        const cur = (ui.saqSelfMarks && typeof ui.saqSelfMarks[key] === 'number') ? ui.saqSelfMarks[key] : 0;
+        applySaqSelfMark(key, cur + parseFloat(btn.dataset.delta));
+      });
     });
 
     // Bank Cram Strip
@@ -29024,9 +29245,9 @@
             </div>
           ` : ''}
 
-          <!-- Attached Answer Marks & Model Points Reference (directly below locked textbox) -->
-          ${renderSubmittedAnswerSection(item, p)}
-          ${!ui.simpleExplain && item.model && item.model.core ? `
+          <!-- Attached Answer Marks & Model Points Reference (skipped when SAQ side-by-side self-marking desk is active) -->
+          ${(!getSaqParts(item) || ui.mentalRevealed) ? renderSubmittedAnswerSection(item, p) : ''}
+          ${!ui.simpleExplain && (!getSaqParts(item) || ui.mentalRevealed) && item.model && item.model.core ? `
             <div class="p-4 rounded-md bg-plum-soft/45 dark:bg-plum/15 border border-plum/25 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-semibold text-plum dark:text-plum-dark">Model answer &amp; key points</span>
