@@ -23486,20 +23486,103 @@
     return snap;
   }
 
+  // Collect exact synonym terms from passed conceptUnits that earned marks in text
+  function getMatchedMarkTerms(item, fullText) {
+    const normFull = normalizeText(fullText || '');
+    if (!normFull || !item || !Array.isArray(item.conceptUnits)) return [];
+    const hits = [];
+    item.conceptUnits.forEach(unit => {
+      if (!unit || !Array.isArray(unit.groups)) return;
+      if (!checkConceptUnit(fullText, unit)) return;
+      unit.groups.forEach(synList => {
+        const matched = synList
+          .map(s => String(s || '').trim())
+          .filter(s => s && normFull.includes(normalizeText(s)))
+          .sort((a, b) => b.length - a.length);
+        if (matched.length) {
+          hits.push({ term: matched[0], label: unit.label || 'Earned mark' });
+        }
+      });
+    });
+    return hits;
+  }
+
+  // Highlight exact mark-earning substrings safely without corrupting HTML escaping
+  function highlightMarkedText(rawText, matchedTerms) {
+    const str = String(rawText || '');
+    if (!str) return '—';
+    if (!matchedTerms || !matchedTerms.length) return escapeHtml(str);
+
+    // Lowercase char-for-char normalized copy (same length as str) for exact index mapping
+    const lower = str.toLowerCase().replace(/[’‘`]/g, "'").replace(/[–—]/g, '-');
+    const ranges = [];
+    matchedTerms.forEach(h => {
+      const needle = String(h.term || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[–—]/g, '-').trim();
+      if (!needle) return;
+      let startPos = 0;
+      while (true) {
+        const idx = lower.indexOf(needle, startPos);
+        if (idx === -1) break;
+        ranges.push({ start: idx, end: idx + needle.length, label: h.label });
+        startPos = idx + needle.length;
+      }
+    });
+    if (!ranges.length) return escapeHtml(str);
+
+    // Merge overlapping/adjacent ranges
+    ranges.sort((a, b) => a.start - b.start || b.end - a.end);
+    const merged = [];
+    for (const r of ranges) {
+      if (!merged.length || r.start > merged[merged.length - 1].end) {
+        merged.push({ start: r.start, end: r.end, labels: [r.label] });
+      } else {
+        const prev = merged[merged.length - 1];
+        if (r.end > prev.end) prev.end = r.end;
+        if (!prev.labels.includes(r.label)) prev.labels.push(r.label);
+      }
+    }
+
+    let out = '';
+    let cursor = 0;
+    for (const m of merged) {
+      if (m.start > cursor) out += escapeHtml(str.slice(cursor, m.start));
+      const tip = escapeHtml('✓ Earned mark: ' + m.labels.join(' · '));
+      out += `<mark title="${tip}" class="px-1 py-0.5 rounded bg-sage/20 dark:bg-sage-dark/25 text-ink dark:text-white border-b-2 border-sage dark:border-sage-dark font-medium">${escapeHtml(str.slice(m.start, m.end))}</mark>`;
+      cursor = m.end;
+    }
+    if (cursor < str.length) out += escapeHtml(str.slice(cursor));
+    return out;
+  }
+
   function renderAnswerSnapshotHtml(item, snap) {
     if (!snap) return '';
+    const matchedTerms = getMatchedMarkTerms(item, snap.text || '');
+
     if (snap.type === 'fill_blank' && snap.blanks && Object.keys(snap.blanks).length) {
+      const blanksMeta = Array.isArray(item.blanks) ? item.blanks : [];
       const entries = Object.entries(snap.blanks);
       return `
         <div class="flex flex-wrap gap-2 text-xs">
-          ${entries.map(([k, v], i) => `
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white dark:bg-[#161C22] border border-rule dark:border-[#252E36]">
-              <span class="text-muted dark:text-[#93A0AB] font-medium">Blank ${i + 1}:</span>
-              <span class="font-semibold text-ink dark:text-[#ECEFEE]">${escapeHtml(v || '—')}</span>
-            </span>
-          `).join('')}
+          ${entries.map(([k, v], i) => {
+            const meta = blanksMeta.find(b => b.id === k) || blanksMeta[i];
+            const userVal = normalizeText(v || '');
+            const ok = meta && Array.isArray(meta.answers) && meta.answers.some(ans => {
+              const na = normalizeText(ans);
+              return userVal === na || (na.length >= 4 && userVal.includes(na));
+            });
+            const cls = ok
+              ? 'bg-sage-soft/80 dark:bg-sage/20 border-sage/45 dark:border-sage-dark/50 text-sage dark:text-sage-dark'
+              : 'bg-white dark:bg-[#161C22] border-rule dark:border-[#252E36] text-ink dark:text-[#ECEFEE]';
+            return `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border ${cls}">
+                <span class="font-bold">${ok ? '✓' : '✗'}</span>
+                <span class="opacity-80 font-medium">Blank ${i + 1}:</span>
+                <span class="font-semibold">${escapeHtml(v || '—')}</span>
+              </span>`;
+          }).join('')}
         </div>`;
     }
+
     if (snap.type === 'compare' && Array.isArray(snap.comparePairs) && snap.comparePairs.length) {
       return `
         <div class="space-y-2 text-xs">
@@ -23507,35 +23590,46 @@
             <div class="p-2.5 rounded bg-white dark:bg-[#161C22] border border-rule dark:border-[#252E36]">
               <div class="font-semibold text-muted dark:text-[#93A0AB] mb-1">${escapeHtml(row.label || '')}</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px] text-ink dark:text-[#ECEFEE]">
-                <div><span class="font-semibold text-plum dark:text-plum-dark">${escapeHtml(row.labelA || 'A')}:</span> ${escapeHtml(row.valA || '—')}</div>
-                <div><span class="font-semibold text-sage dark:text-sage-dark">${escapeHtml(row.labelB || 'B')}:</span> ${escapeHtml(row.valB || '—')}</div>
+                <div><span class="font-semibold text-plum dark:text-plum-dark">${escapeHtml(row.labelA || 'A')}:</span> ${highlightMarkedText(row.valA || '', matchedTerms)}</div>
+                <div><span class="font-semibold text-sage dark:text-sage-dark">${escapeHtml(row.labelB || 'B')}:</span> ${highlightMarkedText(row.valB || '', matchedTerms)}</div>
               </div>
             </div>
           `).join('')}
         </div>`;
     }
+
     if (snap.type === 'sequence') {
+      const expectedSteps = Array.isArray(item.steps) ? item.steps : [];
       const stepsHtml = (snap.seqOrder || []).length ? `
-        <ol class="space-y-1 text-[13px] text-ink dark:text-[#ECEFEE]">
-          ${snap.seqOrder.map((st, idx) => `
-            <li class="flex items-start gap-2">
-              <span class="w-4 h-4 rounded-full bg-paper dark:bg-[#0F1418] border border-rule dark:border-[#252E36] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-              <span>${escapeHtml(typeof st === 'number' && item.steps ? (item.steps[st] || String(st)) : String(st))}</span>
-            </li>
-          `).join('')}
+        <ol class="space-y-1.5 text-[13px] text-ink dark:text-[#ECEFEE]">
+          ${snap.seqOrder.map((st, idx) => {
+            const label = typeof st === 'number' && expectedSteps[st] ? expectedSteps[st] : String(st);
+            const ok = expectedSteps[idx] === label;
+            return `
+              <li class="flex items-start gap-2 px-2 py-1 rounded ${ok ? 'bg-sage-soft/65 dark:bg-sage/15 border border-sage/30' : 'bg-white/60 dark:bg-[#161C22] border border-rule/70 dark:border-[#252E36]'}">
+                <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${ok ? 'bg-sage text-white dark:bg-sage-dark dark:text-[#141A1F]' : 'bg-paper dark:bg-[#0F1418] border border-rule dark:border-[#252E36] text-muted'}">${ok ? '✓' : idx + 1}</span>
+                <span>${escapeHtml(label)}</span>
+              </li>`;
+          }).join('')}
         </ol>` : '';
-      const whyHtml = snap.text ? `<div class="mt-2 pt-2 border-t border-rule/70 dark:border-[#252E36] text-[13px] text-ink/90 dark:text-[#DCE2E6] whitespace-pre-wrap">${escapeHtml(snap.text)}</div>` : '';
+      const whyHtml = snap.text ? `<div class="mt-2.5 pt-2.5 border-t border-rule/70 dark:border-[#252E36] text-[13.5px] text-ink/90 dark:text-[#DCE2E6] leading-relaxed whitespace-pre-wrap">${highlightMarkedText(snap.text, matchedTerms)}</div>` : '';
       return stepsHtml + whyHtml;
     }
+
     if (snap.type === 'spatial') {
+      const targets = new Set(item.targetIds || []);
       const chips = (snap.spatialSelected || []).length ? `
         <div class="flex flex-wrap gap-1.5 mb-2">
-          ${snap.spatialSelected.map(id => `<span class="px-2 py-0.5 rounded bg-plum-soft dark:bg-plum/25 text-plum dark:text-plum-dark text-xs font-semibold">${escapeHtml(id)}</span>`).join('')}
+          ${snap.spatialSelected.map(id => {
+            const ok = targets.has(id);
+            return `<span class="px-2 py-0.5 rounded text-xs font-semibold border ${ok ? 'bg-sage-soft/80 dark:bg-sage/20 border-sage/45 text-sage dark:text-sage-dark' : 'bg-plum-soft/60 dark:bg-plum/20 border-plum/30 text-plum dark:text-plum-dark'}">${ok ? '✓ ' : '✗ '}${escapeHtml(id)}</span>`;
+          }).join('')}
         </div>` : '';
-      const whyHtml = snap.text ? `<div class="text-[13px] text-ink/90 dark:text-[#DCE2E6] whitespace-pre-wrap">${escapeHtml(snap.text)}</div>` : '';
+      const whyHtml = snap.text ? `<div class="text-[13.5px] text-ink/90 dark:text-[#DCE2E6] leading-relaxed whitespace-pre-wrap">${highlightMarkedText(snap.text, matchedTerms)}</div>` : '';
       return chips + whyHtml;
     }
-    return `<div class="text-[14px] text-ink dark:text-[#ECEFEE] leading-relaxed whitespace-pre-wrap">${escapeHtml(snap.text || '—')}</div>`;
+
+    return `<div class="text-[14px] text-ink dark:text-[#ECEFEE] leading-relaxed whitespace-pre-wrap">${highlightMarkedText(snap.text || '', matchedTerms)}</div>`;
   }
 
   function renderSubmittedAnswerSection(item, prog) {
@@ -23546,8 +23640,14 @@
     return `
       <div class="p-4 rounded-md bg-paper/75 dark:bg-[#0F1418] border border-rule dark:border-[#252E36] space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-semibold text-ink dark:text-[#ECEFEE]">Your submitted answer</span>
-          <span class="text-[11px] tabular-nums text-muted dark:text-[#93A0AB]">Saved for future review${prog && prog.lastAnsweredAt ? ` · ${formatShortDate(prog.lastAnsweredAt)}` : ''}</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-semibold text-ink dark:text-[#ECEFEE]">Your submitted answer</span>
+            <span class="inline-flex items-center gap-1 text-[11px] text-sage dark:text-sage-dark font-medium">
+              <span class="w-2 h-2 rounded-sm bg-sage/40 border border-sage dark:border-sage-dark"></span>
+              Earned mark
+            </span>
+          </div>
+          <span class="text-[11px] tabular-nums text-muted dark:text-[#93A0AB]">Saved${prog && prog.lastAnsweredAt ? ` · ${formatShortDate(prog.lastAnsweredAt)}` : ''}</span>
         </div>
         ${renderAnswerSnapshotHtml(item, snap)}
         ${older.length ? `
