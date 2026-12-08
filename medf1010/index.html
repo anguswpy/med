@@ -24368,7 +24368,7 @@
                       ${scheme.points.map(line => `
                         <li class="flex items-start gap-1.5">
                           <span class="text-plum dark:text-plum-dark font-bold mt-0.5">•</span>
-                          <span>${highlightKeyTerms(line)}</span>
+                          <span>${escapeHtml(line)}</span>
                         </li>`).join('')}
                     </ul>` : ''}
                   ${scheme.excerpt ? `
