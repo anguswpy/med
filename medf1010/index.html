@@ -22187,6 +22187,587 @@
     };
   }
 
+  // Authentic CUHK MEDF1010 Part B Past Paper SAQs (2020-21, 2022-23, 2023-24, 2024-25)
+  const EXTRA_SAQ_ITEMS = [
+    {
+      id: 'pp_2021_q1_cori',
+      topicId: 'L5',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: false,
+      ppYears: ['20-21 Q1'],
+      source: '2020-21 Part B Q1 (10 marks) · 05 Slides (Bioenergetics)',
+      prompt: 'Explain how lactate acidosis can be developed in muscles and why it can be prevented by the Cori cycle. (10 marks)',
+      saqStem: 'Part B · Question 1 (10 marks)',
+      saqParts: [
+        { key: 'a', label: 'Mechanism of lactate acidosis in skeletal muscle', marks: 5, placeholder: 'Anaerobic glycolysis during intense exercise: O2 deficit -> ETC stalls -> NADH accumulates -> LDH reduces pyruvate to lactate to regenerate NAD+...' },
+        { key: 'b', label: 'How the Cori cycle prevents systemic lactate acidosis', marks: 5, placeholder: 'Lactate enters blood -> liver takes up lactate -> LDH oxidizes lactate to pyruvate -> hepatic gluconeogenesis -> glucose returns to muscle...' }
+      ],
+      conceptUnits: [
+        { id: 'anaerobic', label: 'O2 limitation / anaerobic glycolysis in muscle produces lactate from pyruvate via LDH', groups: [['lactate', 'lactic acid'], ['pyruvate', 'glycolysis'], ['oxygen', 'anaerobic', 'hypoxia', 'ldh', 'lactate dehydrogenase']] },
+        { id: 'nad_regen', label: 'Reduction of pyruvate to lactate regenerates NAD+ to keep glycolysis (GAPDH) running', groups: [['nad+', 'nad'], ['nadh', 'regenerate', 'oxidize']] },
+        { id: 'acidosis', label: 'Accumulation of lactic acid lowers blood/muscle pH (H+ release)', groups: [['acidosis', 'ph', 'h+', 'proton', 'acid']] },
+        { id: 'cori_liver', label: 'Cori cycle: lactate travels via blood to liver for gluconeogenesis back to glucose', groups: [['liver', 'hepatic'], ['gluconeogenesis', 'glucose'], ['blood', 'cori']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) During intense exercise, O2 delivery lags behind ATP demand so the ETC stalls and NADH accumulates; muscle LDH reduces pyruvate to lactate to regenerate NAD+ for glycolysis, and excess H+/lactate lowers pH (lactic acidosis). (b) In the Cori cycle, lactate is exported into blood to the liver, oxidized back to pyruvate, converted to glucose via gluconeogenesis (costing 6 ATP), and returned to muscle.',
+        mechanism: 'Intense contraction → O2 deficit → ETC/NADH backup → LDH converts Pyruvate + NADH + H+ → Lactate + NAD+ → Lactate exported to blood → Liver converts Lactate → Pyruvate → Glucose (gluconeogenesis) → Glucose returns to muscle.',
+        clinical: 'The Cori cycle clears circulating lactate at the energetic expense of hepatic ATP (6 ATP per glucose formed vs 2 ATP gained in muscle).'
+      }
+    },
+    {
+      id: 'pp_2021_q2_leading',
+      topicId: 'L9',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['20-21 Q2'],
+      source: '2020-21 Part B Q2 (10 marks) · 09 Slides (DNA Replication)',
+      prompt: 'Briefly describe how the leading strand can be formed in the replication of prokaryotic DNA. (10 marks)',
+      saqStem: 'Part B · Question 2 (10 marks)',
+      saqParts: [
+        { key: 'a', label: 'Origin recognition, unwinding & primer synthesis', marks: 4, placeholder: 'OriC, DnaA/helicase (DnaB), SSB proteins, topoisomerase/DNA gyrase, primase (RNA primer with free 3\'-OH)...' },
+        { key: 'b', label: 'Continuous leading-strand elongation & primer replacement', marks: 6, placeholder: 'DNA polymerase III synthesizes 5\'->3\' continuously toward fork; DNA pol I removes RNA primer (5\'->3\' exonuclease) and fills gap; DNA ligase seals nick...' }
+      ],
+      conceptUnits: [
+        { id: 'unwind', label: 'Helicase unwinds dsDNA at replication fork; SSB stabilizes ssDNA; DNA gyrase relieves supercoiling', groups: [['helicase', 'dna b', 'dnab'], ['ssb', 'single-stranded', 'gyrase', 'topoisomerase']] },
+        { id: 'primer', label: 'Primase synthesizes a short RNA primer providing a free 3\'-OH group', groups: [['primase', 'rna primer', 'primer'], ["3'-oh", "3' oh", "3' end", 'hydroxyl']] },
+        { id: 'pol3', label: 'DNA Polymerase III extends continuously in the 5\'→3\' direction toward the fork', groups: [['polymerase iii', 'pol iii', 'dna pol iii'], ["5' to 3'", "5'->3'", '5′→3′', 'continuous']] },
+        { id: 'pol1_ligase', label: 'DNA Polymerase I removes RNA primer and fills DNA; DNA ligase seals phosphodiester nick', groups: [['polymerase i', 'pol i', 'dna pol i', 'exonuclease'], ['ligase', 'nick', 'phosphodiester']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: 'At oriC, helicase unwinds the duplex (stabilized by SSB; supercoils relieved by DNA gyrase), primase lays an RNA primer with a free 3\'-OH, DNA Polymerase III synthesizes DNA continuously 5\'→3\' toward the replication fork, and DNA Polymerase I replaces the RNA primer with DNA before DNA ligase seals the nick.',
+        mechanism: 'Helicase unwinds fork + Gyrase relieves torsion + SSB coats ssDNA → Primase adds RNA primer (free 3\'-OH) → DNA Pol III adds dNTPs 5\'→3\' continuously → DNA Pol I (5\'→3\' exonuclease) replaces RNA primer → DNA ligase seals nick.',
+        clinical: 'Fluoroquinolones (e.g. ciprofloxacin) selectively inhibit bacterial DNA gyrase (topoisomerase II), blocking prokaryotic replication.'
+      }
+    },
+    {
+      id: 'pp_2021_q4_crossmatch',
+      topicId: 'L12',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['20-21 Q4'],
+      source: '2020-21 Part B Q4 (10 marks) · 12 Slides (Hematology & Immunology)',
+      prompt: 'Illustrate with specific examples how "cross matching" can prevent the occurrence of a blood transfusion reaction. (7 marks) What are the consequences of a blood transfusion reaction after receiving incompatible blood group? (3 marks)',
+      saqStem: 'Part B · Question 4 (10 marks)',
+      saqParts: [
+        { key: 'a', label: '(a) How cross-matching prevents transfusion reactions (with specific ABO/Rh examples)', marks: 7, placeholder: 'Major cross-match mixes recipient serum + donor RBCs (and minor: donor serum + recipient RBCs); agglutination/hemolysis detects incompatibility, e.g. Group A recipient (anti-B) + Group B donor RBCs...' },
+        { key: 'b', label: '(b) Consequences of receiving incompatible blood', marks: 3, placeholder: 'Intravascular hemolysis, free hemoglobin -> acute kidney injury/renal failure, fever/chills, shock/DIC...' }
+      ],
+      conceptUnits: [
+        { id: 'crossmatch_def', label: 'Major cross-match mixes recipient serum/plasma with donor RBCs to check for agglutination', groups: [['recipient serum', 'recipient plasma', 'patient serum'], ['donor rbc', 'donor red', 'agglutination', 'clump']] },
+        { id: 'abo_example', label: 'Specific ABO/Rh example (e.g. Group A recipient has anti-B antibodies that agglutinate Group B donor RBCs)', groups: [['anti-b', 'anti-a', 'anti-d', 'antibody', 'antibodies'], ['group a', 'group b', 'group o', 'rh', 'rhesus']] },
+        { id: 'hemolysis', label: 'Incompatible transfusion causes complement-mediated RBC hemolysis (intravascular lysis)', groups: [['hemolysis', 'haemolysis', 'lysis', 'complement', 'rupture']] },
+        { id: 'organ_conseq', label: 'Consequences: hemoglobinemia/hemoglobinuria, acute renal failure, hypotension/shock, DIC', groups: [['kidney', 'renal', 'shock', 'dic', 'coagulation', 'fever', 'hemoglobinuria', 'haemoglobinuria']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Major cross-matching mixes recipient serum with donor RBCs before transfusion; if recipient antibodies bind donor RBC antigens, visible agglutination/hemolysis warns of incompatibility (e.g., Group A recipient has anti-B IgM that agglutinates Group B donor RBCs, or Rh-negative sensitized recipient with anti-D agglutinates Rh+ RBCs). (b) Incompatible transfusion triggers complement-mediated intravascular hemolysis, fever/chills, hypotension/shock, DIC, and acute kidney injury from free hemoglobin.',
+        mechanism: 'Recipient IgM/IgG binds donor RBC surface antigens → Complement cascade activated (MAC) → Intravascular hemolysis → Free Hb precipitates in renal tubules + cytokine storm → Acute renal failure, shock, and DIC.',
+        clinical: 'Group O Rh-negative is the universal packed-RBC donor (lacks A, B, and D antigens), while Group AB Rh-positive is the universal RBC recipient (lacks anti-A, anti-B, and anti-D).'
+      }
+    },
+    {
+      id: 'pp_2021_q5_gibbs',
+      topicId: 'L5',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: false,
+      ppYears: ['20-21 Q5'],
+      source: '2020-21 Part B Q5 (10 marks) · 05 Slides (Bioenergetics)',
+      prompt: '(a) What is the relationship between a Gibbs free energy change and the spontaneity of a reaction? (1 mark) (b) What does it mean for a reaction to be spontaneous in biological thermodynamics? (1 mark) (c) Briefly describe four kinds of works that our body will require energy to perform. (8 marks)',
+      saqStem: 'Part B · Question 5 (10 marks)',
+      saqParts: [
+        { key: 'a', label: '(a) Relationship between ΔG and spontaneity', marks: 1, placeholder: 'ΔG < 0 (exergonic) = spontaneous; ΔG > 0 (endergonic) = non-spontaneous; ΔG = 0 = equilibrium...' },
+        { key: 'b', label: '(b) Meaning of "spontaneous" in biological thermodynamics', marks: 1, placeholder: 'Thermodynamically favorable (proceeds without net external energy input), though rate still depends on activation energy/enzymes...' },
+        { key: 'c', label: '(c) Four kinds of biological work requiring energy', marks: 8, placeholder: '1. Chemical (biosynthesis)  2. Mechanical (muscle/motility)  3. Transport (active pumps)  4. Electrical / Heat / Bioluminescence...' }
+      ],
+      conceptUnits: [
+        { id: 'dg_sign', label: 'ΔG < 0 (negative) is exergonic and spontaneous; ΔG > 0 is endergonic/non-spontaneous', groups: [['negative', '< 0', '<0', 'exergonic'], ['spontaneous', 'non-spontaneous', 'equilibrium']] },
+        { id: 'spont_meaning', label: 'Spontaneous means thermodynamically favorable (does NOT imply fast rate; enzymes control kinetics)', groups: [['favorable', 'favourable', 'free energy', 'without'], ['rate', 'speed', 'activation energy', 'kinetic', 'favorable', 'favourable']] },
+        { id: 'work_chem_mech', label: 'Chemical work (anabolic biosynthesis) and Mechanical work (muscle contraction/cytoskeletal movement)', groups: [['chemical', 'biosynthesis', 'synthesis'], ['mechanical', 'muscle', 'contraction', 'motility', 'cilia']] },
+        { id: 'work_trans_elec', label: 'Transport work (active ion pumps like Na+/K+-ATPase) and Electrical/Osmotic/Thermal work', groups: [['transport', 'pump', 'gradient', 'osmotic'], ['electrical', 'nerve', 'potential', 'heat', 'thermal']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) ΔG < 0 (exergonic) indicates a spontaneous reaction; ΔG > 0 (endergonic) is non-spontaneous; ΔG = 0 is equilibrium. (b) Spontaneous means thermodynamically favorable (releases free energy and can proceed without net energy input, though enzymes are still needed for rate). (c) Four types of biological work: (1) Chemical work (biosynthesis of macromolecules), (2) Mechanical work (muscle contraction, cilia/vesicle transport), (3) Active transport work (Na+/K+-ATPase against gradients), and (4) Electrical/Thermal work (membrane potentials, thermogenesis).',
+        mechanism: 'ATP hydrolysis (ΔG°\' = −30.5 kJ/mol) couples exergonic phosphate transfer to drive endergonic chemical, mechanical, transport, and electrical work.',
+        clinical: 'Note the exam distinction: ΔG predicts thermodynamic direction/spontaneity, NEVER reaction speed (which depends on Ea and enzyme catalysis).'
+      }
+    },
+    {
+      id: 'pp_2021_q6_glucuronide',
+      topicId: 'L4',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: false,
+      ppYears: ['20-21 Q6'],
+      source: '2020-21 Part B Q6 (10 marks) · 04 Slides (Carbohydrates)',
+      prompt: 'Explain why glucuronide formation is important in the detoxification of metabolic waste. (10 marks)',
+      saqStem: 'Part B · Question 6 (10 marks)',
+      saqParts: [
+        { key: 'a', label: 'Biochemical mechanism of glucuronidation (UDP-glucuronate + UGT)', marks: 5, placeholder: 'Liver conjugates hydrophobic waste/drugs (bilirubin, steroids, xenobiotics) with polar glucuronic acid from UDP-glucuronate via UDP-glucuronosyltransferase...' },
+        { key: 'b', label: 'Physiological importance for excretion & clinical relevance', marks: 5, placeholder: 'Dramatically increases water solubility -> excreted in bile/urine; prevents toxic accumulation (e.g. unconjugated bilirubin -> kernicterus)...' }
+      ],
+      conceptUnits: [
+        { id: 'hydrophobic_target', label: 'Targets hydrophobic/lipophilic wastes and drugs (e.g. bilirubin, steroid hormones, xenobiotics)', groups: [['hydrophobic', 'lipophilic', 'nonpolar', 'bilirubin', 'drug', 'xenobiotic', 'steroid']] },
+        { id: 'conjugation', label: 'Conjugates glucuronic acid (from UDP-glucuronate) in the liver via UGT', groups: [['glucuronic', 'glucuronate', 'udp-glucuronate', 'conjugat', 'ugt', 'transferase']] },
+        { id: 'solubility', label: 'Adds polar/ionized carboxyl & hydroxyl groups to increase water solubility', groups: [['water-soluble', 'water soluble', 'solubility', 'hydrophilic', 'polar']] },
+        { id: 'excretion', label: 'Enables excretion in bile or urine, preventing toxicity (e.g. bilirubin/kernicterus)', groups: [['excret', 'bile', 'urine', 'kidney', 'kernicterus', 'jaundice']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: 'Many metabolic wastes (unconjugated bilirubin, steroid hormones) and drugs are hydrophobic and cannot be excreted efficiently in urine or bile. Hepatic UDP-glucuronosyltransferases conjugate them to polar glucuronic acid (donated by UDP-glucuronate), converting them into water-soluble glucuronides for biliary or renal excretion.',
+        mechanism: 'Lipophilic waste (e.g. unconjugated bilirubin) + UDP-glucuronate → UGT in hepatocyte sER → Water-soluble bilirubin diglucuronide → Secreted into bile / filtered in urine.',
+        clinical: 'Impaired glucuronidation (e.g. neonatal UGT immaturity or Gilbert/Crigler-Najjar syndrome) causes unconjugated hyperbilirubinemia, risking kernicterus (brain toxicity).'
+      }
+    },
+    {
+      id: 'pp_2223_q2_chol',
+      topicId: 'L6',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['22-23 Q2'],
+      source: '2022-23 Part B Q2 (10 marks) · 06 Slides (Lipids)',
+      prompt: 'The cholesterol molecules are very hydrophobic so we need a specific shuttle system to transport them via the bloodstream.\n(a) Which enzyme is primarily responsible for esterification of cholesterol in liver? (2 marks)\n(b) Compare the properties of chylomicron and high-density lipoprotein. (4 marks)\n(c) Describe the consequences of familial hypercholesterolemia. (4 marks)',
+      saqStem: 'The cholesterol molecules are very hydrophobic so we need a specific shuttle system to transport them via the bloodstream.',
+      saqParts: [
+        { key: 'a', label: '(a) Enzyme primarily responsible for cholesterol esterification in liver', marks: 2, placeholder: 'Name ACAT (Acyl-CoA:cholesterol acyltransferase) vs plasma LCAT...' },
+        { key: 'b', label: '(b) Compare properties of chylomicron vs. HDL', marks: 4, placeholder: 'Size, density, lipid:protein ratio, main cargo (dietary TAG vs reverse cholesterol), apolipoproteins...' },
+        { key: 'c', label: '(c) Consequences of familial hypercholesterolemia', marks: 4, placeholder: 'Defective LDL receptors -> high plasma LDL-cholesterol -> xanthomas, atherosclerosis, premature CAD/MI...' }
+      ],
+      conceptUnits: [
+        { id: 'acat', label: '(a) ACAT (acyl-CoA:cholesterol acyltransferase) esterifies cholesterol inside liver/tissues', groups: [['acat', 'acyl-coa:cholesterol acyltransferase', 'acyltransferase']] },
+        { id: 'cm_vs_hdl', label: '(b) Chylomicron: largest, lowest density, TG-rich, dietary lipid transport; HDL: smallest, highest density, protein-rich, reverse cholesterol transport', groups: [['chylomicron', 'largest', 'lowest density', 'triglyceride'], ['hdl', 'smallest', 'highest density', 'protein', 'reverse']] },
+        { id: 'fh_ldlr', label: '(c) Defective/absent LDL receptors impair hepatic LDL clearance → severe elevation of plasma LDL', groups: [['ldl receptor', 'ldlr', 'receptor'], ['ldl', 'clearance', 'uptake']] },
+        { id: 'fh_path', label: '(c) Causes tendon/skin xanthomas, arterial plaque (atherosclerosis), and premature myocardial infarction/CAD', groups: [['xanthoma', 'plaque', 'atherosclerosis', 'coronary', 'infarction', 'heart']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) ACAT (acyl-CoA:cholesterol acyltransferase) esterifies intracellular cholesterol in the liver (whereas LCAT acts on HDL in plasma). (b) Chylomicrons are the largest, least dense, triglyceride-rich particles transporting dietary lipids from intestine; HDL is the smallest, densest, most protein-rich particle mediating reverse cholesterol transport to the liver. (c) Familial hypercholesterolemia (defective LDL receptors) causes extreme plasma LDL accumulation, xanthomas, accelerated atherosclerosis, and premature coronary artery disease.',
+        mechanism: 'Defective LDL receptor → Impaired hepatic endocytosis of LDL → Plasma LDL surges → Macrophages scavenge oxidized LDL into foam cells → Arterial plaques & tendon xanthomas.',
+        clinical: 'Note the distinction: ACAT esterifies cholesterol intracellularly (liver/intestine) for storage/VLDL packing, while LCAT (activated by ApoA-I) esterifies free cholesterol on HDL in plasma.'
+      }
+    },
+    {
+      id: 'pp_2223_q3_platelets',
+      topicId: 'L12',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['22-23 Q3'],
+      source: '2022-23 Part B Q3 (10 marks) · 12 Slides (Hematology & Immunology)',
+      prompt: 'A teenage girl accidentally cuts her index finger while peeling the skin of an orange with a knife. The cut causes bleeding even though the wound is not deep. How would platelets in her blood contribute to stopping this bleeding? (10 marks)',
+      saqStem: 'Part B · Question 3 (10 marks): A teenage girl accidentally cuts her index finger while peeling the skin of an orange with a knife. The cut causes bleeding even though the wound is not deep.',
+      saqParts: [
+        { key: 'a', label: '1. Platelet adhesion to exposed subendothelial collagen', marks: 3, placeholder: 'Endothelial injury exposes collagen -> von Willebrand factor (vWF) bridges collagen to platelet GPIb...' },
+        { key: 'b', label: '2. Platelet activation & granule release', marks: 4, placeholder: 'Shape change (spiky pseudopods), degranulation releasing ADP, thromboxane A2 (TXA2), serotonin (vasoconstriction)...' },
+        { key: 'c', label: '3. Platelet aggregation & secondary coagulation support', marks: 3, placeholder: 'GPIIb/IIIa activation binds fibrinogen to cross-link platelets into primary hemostatic plug; provides phospholipid surface for clotting cascade/fibrin...' }
+      ],
+      conceptUnits: [
+        { id: 'adhesion', label: 'Adhesion: platelets bind exposed subendothelial collagen via von Willebrand factor (vWF)', groups: [['collagen', 'subendothelial'], ['vwf', 'von willebrand', 'adhesion', 'gpib']] },
+        { id: 'activation', label: 'Activation: shape change (spikes/pseudopods) + release of ADP, TXA2, serotonin', groups: [['adp', 'thromboxane', 'txa2', 'serotonin', 'granule'], ['shape', 'activat', 'pseudopod', 'spike']] },
+        { id: 'aggregation', label: 'Aggregation: fibrinogen bridges activated platelets (via GPIIb/IIIa) to form platelet plug', groups: [['aggregat', 'plug', 'clump'], ['fibrinogen', 'gpiib', 'iiia']] },
+        { id: 'coag_link', label: 'Platelet phospholipid surface supports coagulation cascade to form insoluble fibrin mesh', groups: [['fibrin', 'coagulation', 'thrombin', 'clotting']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: 'Platelets stop minor bleeding via primary hemostasis: (1) Adhesion to exposed subendothelial collagen bridged by vWF, (2) Activation (spiky shape change + release of ADP, TXA2, and serotonin for vasoconstriction and recruitment), and (3) Aggregation via fibrinogen bridges to form a temporary platelet plug, stabilized by fibrin from coagulation.',
+        mechanism: 'Vascular cut exposes collagen → vWF bridges collagen to platelet → Platelet activates & releases ADP/TXA2/serotonin → Adjacent platelets recruit & cross-link via fibrinogen → Primary platelet plug → Fibrin mesh locks clot.',
+        clinical: 'Aspirin irreversibly inhibits COX-1, blocking TXA2 synthesis and impairing platelet aggregation; vWF deficiency causes mucocutaneous bleeding.'
+      }
+    },
+    {
+      id: 'pp_2223_q4_ach',
+      topicId: 'L10',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['22-23 Q4'],
+      source: '2022-23 Part B Q4 (10 marks) · 11 Slides (Cell Signaling)',
+      prompt: 'Acetylcholine is released by motor neurons to induce contraction of skeletal muscles and by parasympathetic postganglionic neurons to contract smooth muscles of internal organs. Upon activation of respective cell surface receptors by acetylcholine, a cellular response is initiated within milliseconds in skeletal muscle cells, but it requires seconds for the response to be detected in smooth muscle cells.\n(a) Name the cell signalling function of acetylcholine and describe its special features. (2 marks)\n(b) Based on the different time scales of actions, define the respective receptor family of the acetylcholine receptor in skeletal muscles and smooth muscles. (1 mark)\n(c) Describe the general properties and the signalling mechanisms of the two acetylcholine receptor subtypes defined above. (7 marks)',
+      saqStem: 'Acetylcholine is released by motor neurons to induce contraction of skeletal muscles and by parasympathetic postganglionic neurons to contract smooth muscles of internal organs. Response: milliseconds in skeletal muscle vs. seconds in smooth muscle.',
+      saqParts: [
+        { key: 'a', label: '(a) Cell signalling function of ACh & special features', marks: 2, placeholder: 'Neurotransmitter (synaptic signalling): rapid, pinpoint, short-range across synaptic cleft, high local concentration, fast termination...' },
+        { key: 'b', label: '(b) Receptor family in skeletal vs. smooth muscle (from timescales)', marks: 1, placeholder: 'Skeletal (ms) = ligand-gated ion channel (ionotropic / nicotinic); Smooth (sec) = GPCR (metabotropic / muscarinic)...' },
+        { key: 'c', label: '(c) General properties & signalling mechanisms of both subtypes', marks: 7, placeholder: 'Nicotinic: 5 subunits, 2 ACh sites, opens Na+/K+ pore -> depolarization. Muscarinic (M3): 7-TM GPCR -> Gq -> PLC -> IP3/DAG -> ER Ca2+ release...' }
+      ],
+      conceptUnits: [
+        { id: 'synaptic', label: '(a) Neurotransmitter in synaptic signalling: fast, localized/pinpoint across synaptic cleft', groups: [['neurotransmitter', 'synaptic'], ['cleft', 'pinpoint', 'local', 'short-range', 'rapid', 'neuron']] },
+        { id: 'families', label: '(b) Skeletal = Ligand-gated ion channel (nicotinic); Smooth = GPCR (muscarinic)', groups: [['ion channel', 'ionotropic', 'nicotinic'], ['gpcr', 'g-protein', 'metabotropic', 'muscarinic']] },
+        { id: 'nicotinic_mech', label: '(c) Nicotinic AChR: pentameric (5 subunits), binds 2 ACh, opens pore for Na+ influx/depolarization in ms', groups: [['5 subunit', 'five subunit', 'pentamer', '2 ach', 'two ach'], ['na+', 'sodium', 'depolariz', 'pore', 'channel']] },
+        { id: 'muscarinic_mech', label: '(c) Muscarinic AChR: 7-TM GPCR coupled to Gq → PLC → PIP2 → IP3/DAG → Ca2+ release (seconds)', groups: [['7', 'seven', 'transmembrane', 'gq', 'gi'], ['plc', 'ip3', 'ca2+', 'calcium', 'camp']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) ACh acts as a neurotransmitter in synaptic signalling—fast, high-concentration, pinpoint delivery across a narrow synaptic cleft. (b) Skeletal muscle (ms): ligand-gated ion channel (nicotinic AChR); Smooth muscle (sec): G-protein-coupled receptor (muscarinic AChR). (c) Nicotinic AChR is a 5-subunit pentamer binding 2 ACh molecules to open a central Na+/K+ pore (instant depolarization). Muscarinic AChR is a 7-transmembrane GPCR activating heterotrimeric G-proteins (e.g., Gq → PLC → IP3 → Ca2+ release) over seconds.',
+        mechanism: 'Skeletal: 2 ACh bind pentameric nAChR → Pore opens → Na+ influx → Depolarization (ms). Smooth: ACh binds 7-TM mAChR → Gq-GTP activates PLC → PIP2 → IP3 + DAG → ER Ca2+ release → Contraction (s).',
+        clinical: 'Curare blocks nicotinic AChRs (flaccid skeletal paralysis), whereas atropine blocks muscarinic AChRs (anticholinergic effects on smooth muscle/heart).'
+      }
+    },
+    {
+      id: 'pp_2223_q5_mt',
+      topicId: 'L8',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['22-23 Q5'],
+      source: '2022-23 Part B Q5 (10 marks) · 08 Slides (Cytoskeleton)',
+      prompt: 'Microtubules are cytoskeleton in the cell that is formed from addition of tubulin dimers.\n(a) Name two examples of microtubule-organizing centers (MTOCs). (2 marks)\n(b) Describe how microtubules are involved in the transport of membrane vesicles and organelles through the cytoplasm of eukaryotic cells. (4 marks)\n(c) Explain how colchicine and taxol prevent microtubular function. (4 marks)',
+      saqStem: 'Microtubules are cytoskeleton in the cell that is formed from addition of tubulin dimers.',
+      saqParts: [
+        { key: 'a', label: '(a) Two examples of MTOCs', marks: 2, placeholder: 'Centrosome (with centrioles) and basal body (of cilia/flagella)...' },
+        { key: 'b', label: '(b) How microtubules transport vesicles & organelles', marks: 4, placeholder: 'Polar tracks (- at MTOC, + at periphery); ATP-driven motor proteins: kinesin moves toward + end (anterograde), dynein moves toward - end (retrograde)...' },
+        { key: 'c', label: '(c) How colchicine and taxol prevent microtubule function', marks: 4, placeholder: 'Colchicine binds tubulin dimers to block polymerization/assembly; Taxol stabilizes microtubules and prevents depolymerization/disassembly...' }
+      ],
+      conceptUnits: [
+        { id: 'mtoc', label: '(a) Centrosome and basal body (of cilia/flagella)', groups: [['centrosome', 'centriole'], ['basal body', 'basal bodies']] },
+        { id: 'motors', label: '(b) Polar tracks with ATP-driven motors: kinesin (+ end / periphery) and dynein (− end / MTOC)', groups: [['kinesin'], ['dynein'], ['atp', 'polar', '+ end', 'plus end', '- end', 'minus end']] },
+        { id: 'colchicine', label: '(c) Colchicine binds free tubulin dimers and prevents polymerization/assembly', groups: [['colchicine'], ['dimer', 'polymeriz', 'assembl']] },
+        { id: 'taxol', label: '(c) Taxol binds/stabilizes microtubules and prevents depolymerization (arrests mitosis)', groups: [['taxol', 'paclitaxel'], ['stabiliz', 'depolymeriz', 'disassembl']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Centrosome and basal body. (b) Microtubules form polarized tracks (− end anchored at MTOC, + end toward cell periphery) along which ATP-hydrolyzing motor proteins walk: kinesin carries cargo toward the + end (anterograde), while dynein carries cargo toward the − end (retrograde). (c) Colchicine binds tubulin dimers to block polymerization; taxol binds polymerized microtubules to hyper-stabilize them and block depolymerization, freezing dynamic instability.',
+        mechanism: 'MTOC nucleates (−) → (+) microtubule tracks → Kinesin walks (+) / Dynein walks (−) using ATP; Colchicine blocks assembly while Taxol locks assembly—both arrest mitotic spindle dynamics.',
+        clinical: 'Colchicine treats acute gout (halts neutrophil chemotaxis/spindles); Taxol (paclitaxel) is a chemotherapy agent causing M-phase arrest.'
+      }
+    },
+    {
+      id: 'pp_2223_q6_lactose',
+      topicId: 'L4',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: false,
+      ppYears: ['22-23 Q6'],
+      source: '2022-23 Part B Q6 (10 marks) · 04 Slides (Carbohydrates)',
+      prompt: '(a) What is lactose? How is lactose digested in human? (3 marks)\n(b) What is lactose intolerance and what are the common symptoms? Why are aged people easier to develop lactose intolerance? (5 marks)\n(c) Suggest a treatment to infants who have congenital lactose intolerance. (2 marks)',
+      saqStem: 'Part B · Question 6 (10 marks)',
+      saqParts: [
+        { key: 'a', label: '(a) What is lactose & how is it digested?', marks: 3, placeholder: 'Disaccharide of galactose + glucose (β-1,4 glycosidic bond); hydrolyzed by small-intestinal brush-border lactase...' },
+        { key: 'b', label: '(b) Lactose intolerance, symptoms, and why common in elderly', marks: 5, placeholder: 'Lactase deficiency -> undigested lactose draws water (osmotic diarrhea) & gut bacteria ferment it (gas/bloating/cramps); lactase expression declines with age...' },
+        { key: 'c', label: '(c) Treatment for infants with congenital lactose intolerance', marks: 2, placeholder: 'Lactose-free infant formula (e.g. soy-based or glucose/sucrose formula) or lactase enzyme drops...' }
+      ],
+      conceptUnits: [
+        { id: 'lactose_def', label: '(a) Disaccharide of galactose + glucose (β-1,4 bond) cleaved by intestinal lactase', groups: [['galactose'], ['glucose'], ['lactase', 'disaccharide', 'beta-1,4', 'β-1,4']] },
+        { id: 'intol_mech', label: '(b) Undigested lactose causes osmotic water retention & bacterial fermentation (H2/CO2/acid)', groups: [['osmotic', 'water', 'ferment', 'bacteria'], ['diarrhea', 'diarrhoea', 'bloating', 'gas', 'flatulence', 'cramp', 'pain']] },
+        { id: 'aging', label: '(b) Brush-border lactase gene expression/activity naturally declines with age', groups: [['age', 'aging', 'aged', 'elderly', 'decline', 'decreas', 'downregulat']] },
+        { id: 'infant_tx', label: '(c) Feed lactose-free formula (e.g. soy-based) or supplement lactase', groups: [['lactose-free', 'lactose free', 'soy', 'formula', 'avoid milk', 'lactase']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Lactose is a disaccharide of galactose and glucose linked by a β-1,4-glycosidic bond, digested by small-intestinal brush-border lactase. (b) Lactose intolerance is lactase deficiency: unabsorbed lactose draws water into the lumen (osmotic diarrhea) and is fermented by colonic bacteria into gas/acids (bloating, cramps, flatulence). Lactase expression naturally declines after weaning/with aging. (c) Infants with congenital lactose intolerance require lactose-free formula (e.g. soy-based) to prevent severe dehydration and malnutrition.',
+        mechanism: 'Lactase ↓ → Undigested lactose reaches colon → Osmotic water influx (diarrhea) + Bacterial fermentation → H2/CO2/CH4 gas (bloating, cramps).',
+        clinical: 'Congenital lactase deficiency presents in newborns on first breast/milk feed and is life-threatening unless switched immediately to lactose-free formula.'
+      }
+    },
+    {
+      id: 'pp_2324_q1_mito',
+      topicId: 'L5',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['23-24 Q1'],
+      source: '2023-24 Part B Q1 (10 marks) · 05 & 06 Slides',
+      prompt: 'Mitochondria is critical to synthesize ATP molecules in living cells. Different biomolecules such as carbohydrates and lipids can be metabolized inside mitochondria in order to release the stored energy.\n(a) What is chemiosmosis? (2 marks)\n(b) How can the proton motive force be generated inside mitochondria? (2 marks)\n(c) What are the major products obtained after beta-oxidation of saturated fatty acids? (3 marks)\n(d) Why lipids are better storage of cellular energy than that of carbohydrates? (3 marks)',
+      saqStem: 'Mitochondria is critical to synthesize ATP molecules in living cells. Different biomolecules such as carbohydrates and lipids can be metabolized inside mitochondria in order to release the stored energy.',
+      saqParts: [
+        { key: 'a', label: '(a) What is chemiosmosis?', marks: 2, placeholder: 'Coupling of H+ electrochemical gradient across inner mitochondrial membrane to ATP synthesis via ATP synthase (Complex V)...' },
+        { key: 'b', label: '(b) How is the proton motive force generated?', marks: 2, placeholder: 'ETC Complexes I, III, IV pump H+ from matrix to intermembrane space using energy from NADH/FADH2 oxidation...' },
+        { key: 'c', label: '(c) Major products of β-oxidation of saturated fatty acids', marks: 3, placeholder: 'Acetyl-CoA, NADH, and FADH2...' },
+        { key: 'd', label: '(d) Why lipids store more energy than carbohydrates', marks: 3, placeholder: 'More reduced (-CH2- vs -CHOH-) -> more NADH/FADH2 (~9 kcal/g vs ~4 kcal/g), AND hydrophobic/anhydrous (no water weight)...' }
+      ],
+      conceptUnits: [
+        { id: 'chemio', label: '(a) Chemiosmosis: H+ flow down electrochemical gradient through ATP synthase drives ATP synthesis', groups: [['atp synthase', 'complex v'], ['gradient', 'proton', 'h+']] },
+        { id: 'pmf', label: '(b) ETC Complexes I, III, IV pump H+ from matrix to intermembrane space', groups: [['complex i', 'electron transport', 'etc', 'pump'], ['intermembrane', 'matrix', 'h+', 'proton']] },
+        { id: 'betaox_prod', label: '(c) Beta-oxidation produces Acetyl-CoA, NADH, and FADH2', groups: [['acetyl-coa', 'acetyl coa'], ['nadh'], ['fadh2']] },
+        { id: 'lipid_adv', label: '(d) Lipids are more reduced (~9 vs 4 kcal/g) AND stored anhydrously (hydrophobic, no water weight)', groups: [['reduced', 'more energy', '9 kcal', 'electrons'], ['anhydrous', 'water', 'hydrophobic', 'compact']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Chemiosmosis is the coupling of H+ flow down its electrochemical gradient across the inner mitochondrial membrane through ATP synthase to phosphorylate ADP → ATP. (b) ETC Complexes I, III, and IV pump H+ from the matrix into the intermembrane space as electrons from NADH/FADH2 pass to O2. (c) Beta-oxidation yields Acetyl-CoA, NADH, and FADH2. (d) Triglycerides are more chemically reduced (higher H:O ratio → ~9 vs 4 kcal/g) and hydrophobic/anhydrous (stored without heavy hydration water).',
+        mechanism: 'NADH/FADH2 → ETC Complexes I/III/IV pump H+ to intermembrane space → Proton motive force → H+ returns through ATP synthase → ATP; fatty acids yield far more NADH/FADH2 per gram than hydrated glycogen.',
+        clinical: 'Uncouplers (e.g. DNP, UCP1 in brown fat) dissipate the proton motive force as heat instead of ATP.'
+      }
+    },
+    {
+      id: 'pp_2324_q2_insulin_sort',
+      topicId: 'L8',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['23-24 Q2'],
+      source: '2023-24 Part B Q2 (10 marks) · 07 & 08 Slides',
+      prompt: 'The production of mature secretory proteins (e.g., insulin) from the genetic code involves multiple steps and a variety of cell organelles. Describe how mature secretory proteins are synthesized and sorted to the targeting destination. (10 marks)',
+      saqStem: 'Part B · Question 2 (10 marks): The production of mature secretory proteins (e.g., insulin) from the genetic code involves multiple steps and a variety of cell organelles.',
+      saqParts: [
+        { key: 'a', label: '1. Transcription & SRP-mediated translocation into rough ER', marks: 4, placeholder: 'mRNA -> cytosolic ribosome starts translating N-terminal signal peptide -> SRP binds -> docks on rER SRP receptor/translocon -> preproinsulin enters rER lumen...' },
+        { key: 'b', label: '2. rER folding, COPII transport & Golgi processing', marks: 3, placeholder: 'Signal peptide cleaved -> proinsulin folds with disulfide bonds -> COPII vesicles to cis-Golgi -> glycosylation/sorting in trans-Golgi...' },
+        { key: 'c', label: '3. Secretory granules, cleavage & regulated exocytosis', marks: 3, placeholder: 'Proinsulin cleaved into mature insulin + C-peptide in secretory granules -> stored until Ca2+/glucose triggers exocytosis...' }
+      ],
+      conceptUnits: [
+        { id: 'srp', label: 'N-terminal signal peptide recognized by SRP → docked onto rER translocon', groups: [['signal peptide', 'signal sequence'], ['srp'], ['rough er', 'rer', 'translocon']] },
+        { id: 'er_fold', label: 'Signal peptidase cleaves signal peptide; disulfide bonds & folding in rER lumen (preproinsulin → proinsulin)', groups: [['disulfide', 'disulphide', 'fold', 'proinsulin'], ['cleav', 'peptidase']] },
+        { id: 'golgi_cop', label: 'COPII vesicles transport to Golgi (cis → trans) for modification and sorting into secretory vesicles', groups: [['golgi'], ['copii', 'vesicle', 'secretory']] },
+        { id: 'mature_exo', label: 'Proinsulin cleaved to mature insulin + C-peptide in secretory granules; released by exocytosis', groups: [['c-peptide', 'c peptide', 'mature insulin'], ['exocytosis', 'granule']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: 'Preproinsulin translation begins on free ribosomes; the N-terminal signal peptide binds SRP, docking the ribosome onto the rough ER translocon. Inside the rER, the signal peptide is cleaved (forming proinsulin) and disulfide bonds form. COPII vesicles carry proinsulin to the Golgi for sorting into secretory granules, where proteases cleave C-peptide to yield mature insulin released by regulated exocytosis.',
+        mechanism: 'mRNA → Signal peptide + SRP → rER translocon → Preproinsulin → Proinsulin (disulfide bonds) → COPII → Golgi → Secretory granule (cleave C-peptide) → Exocytosis.',
+        clinical: 'Clinically, plasma C-peptide distinguishes endogenous insulin secretion (high C-peptide) from exogenous insulin injection (low C-peptide).'
+      }
+    },
+    {
+      id: 'pp_2324_q3_vaccine',
+      topicId: 'L12',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['23-24 Q3'],
+      source: '2023-24 Part B Q3 (10 marks) · 12 Slides (Hematology & Immunology)',
+      prompt: 'In the recent COVID-19 pandemic, vaccination was proven to be an effective method to reduce serious symptoms and limit the spread of the viruses in the community.\n(a) Describe the basic principle of vaccination. (4 marks)\n(b) Explain how antibodies can help in the eradication of microbial infection. (6 marks)',
+      saqStem: 'In the recent COVID-19 pandemic, vaccination was proven to be an effective method to reduce serious symptoms and limit the spread of the viruses in the community.',
+      saqParts: [
+        { key: 'a', label: '(a) Basic principle of vaccination', marks: 4, placeholder: 'Administer harmless antigen (attenuated, inactivated, subunit, mRNA) -> activates adaptive B/T cells -> generates memory B & T cells for rapid, stronger secondary response...' },
+        { key: 'b', label: '(b) How antibodies eradicate microbial infection', marks: 6, placeholder: '1. Neutralization (blocks viral entry/toxins)  2. Opsonization (Fc binds phagocytes)  3. Complement activation (IgM/IgG -> MAC lysis/C3b)...' }
+      ],
+      conceptUnits: [
+        { id: 'vax_ag', label: '(a) Introduces non-pathogenic/attenuated/mRNA antigen to trigger primary adaptive immune response', groups: [['antigen', 'attenuated', 'inactivated', 'mrna', 'harmless'], ['adaptive', 'b cell', 't cell', 'primary']] },
+        { id: 'vax_mem', label: '(a) Generates long-lived memory B and T cells for a faster, stronger secondary response upon re-exposure', groups: [['memory'], ['faster', 'stronger', 'rapid', 'secondary', 're-exposure', 'reinfection']] },
+        { id: 'ab_neut', label: '(b) Neutralization: antibodies bind viral surface proteins/toxins to block host cell entry', groups: [['neutraliz', 'block'], ['entry', 'bind', 'receptor', 'toxin', 'virus']] },
+        { id: 'ab_ops_comp', label: '(b) Opsonization (Fc-mediated phagocytosis) and Classical Complement activation (IgM/IgG → MAC lysis)', groups: [['opsoniz', 'phagocyt', 'macrophage', 'fc'], ['complement', 'mac', 'lysis']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Vaccination presents a safe microbial antigen (attenuated, inactivated, subunit, or mRNA) to trigger a primary adaptive response without causing disease, leaving memory B and T cells that mount a rapid, high-magnitude secondary response on real infection. (b) Antibodies eradicate microbes via (1) Neutralization (blocking viral entry/toxins), (2) Opsonization (coating microbes for Fc-receptor phagocytosis), and (3) Classical complement activation (MAC lysis + C3b opsonization).',
+        mechanism: 'Vaccine antigen → APCs activate Th & B cells → Plasma cells + Memory B/T cells → On infection: rapid IgG/IgM surge → Neutralization + Opsonization + Complement lysis.',
+        clinical: 'Secondary immune responses produce higher-affinity IgG much faster (days vs weeks), preventing severe viremia and transmission.'
+      }
+    },
+    {
+      id: 'pp_2324_q4_gray_wise',
+      topicId: 'L10',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['23-24 Q4'],
+      source: '2023-24 Part B Q4 (10 marks) · 11 Slides (Cell Signaling)',
+      prompt: 'Researchers have just discovered a new paracrine hormone named GRAY which is an agonist acting at a G protein-coupled receptor called WISE.\n(a) Describe the special features of GRAY. (2.5 marks)\n(b) Explain the general properties of WISE. (3.5 marks)\n(c) Based on the general properties of G-protein coupled receptors, the time scale of action of GRAY can be deduced. Discuss this prediction in relation to the expected time scale of action for the other three main families of receptors. (4 marks)',
+      saqStem: 'Researchers have just discovered a new paracrine hormone named GRAY which is an agonist acting at a G protein-coupled receptor called WISE.',
+      saqParts: [
+        { key: 'a', label: '(a) Special features of paracrine hormone GRAY', marks: 2.5, placeholder: 'Secreted into extracellular fluid, acts locally on nearby/neighboring target cells (not via bloodstream), rapidly degraded/taken up...' },
+        { key: 'b', label: '(b) General properties of GPCR WISE', marks: 3.5, placeholder: '7-transmembrane α-helices, extracellular ligand site, intracellular heterotrimeric G-protein (α, β, γ), GDP/GTP exchange, second messengers (cAMP or IP3/DAG)...' },
+        { key: 'c', label: '(c) Predicted timescale of GRAY vs. other 3 receptor families', marks: 4, placeholder: 'GPCR acts in seconds; faster than kinase-linked (minutes) and nuclear receptors (hours), slower than ligand-gated ion channels (milliseconds)...' }
+      ],
+      conceptUnits: [
+        { id: 'paracrine', label: '(a) Paracrine: diffuses locally in ECF to nearby target cells (not bloodstream); short-lived/rapidly cleared', groups: [['local', 'nearby', 'neighbor', 'neighbour', 'diffuse'], ['ecf', 'extracellular', 'short', 'degrad', 'blood']] },
+        { id: 'gpcr_props', label: '(b) 7-transmembrane receptor coupled to heterotrimeric G-protein (αβγ); GDP→GTP switch regulates second messengers', groups: [['7', 'seven', 'transmembrane'], ['g-protein', 'heterotrimer', 'gtp', 'gdp', 'second messenger', 'camp', 'ip3']] },
+        { id: 'gpcr_time', label: '(c) GPCR (WISE) acts in seconds via enzymatic second-messenger amplification', groups: [['second', 'seconds', 'sec']] },
+        { id: 'other_3', label: '(c) Ranked vs other 3: Ion channels (ms) < GPCR (sec) < Kinase-linked/RTKs (min) < Nuclear receptors (hours)', groups: [['ion channel', 'millisecond', 'ms'], ['kinase', 'rtk', 'minute'], ['nuclear', 'intracellular', 'hour']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) As a paracrine signal, GRAY diffuses through extracellular fluid to act locally on nearby cells (without entering blood) and is rapidly degraded/internalized. (b) As a GPCR, WISE has 7 transmembrane α-helices coupled to an intracellular heterotrimeric G-protein (Gαβγ); agonist binding triggers GDP→GTP exchange on Gα, modulating adenylyl cyclase (cAMP) or PLC (IP3/DAG). (c) GRAY acts in seconds—slower than ligand-gated ion channels (milliseconds), faster than kinase-linked receptors (minutes), and much faster than nuclear receptors (hours, requiring transcription).',
+        mechanism: 'Fastest → Slowest: Ligand-gated ion channel (ms) > GPCR WISE/GRAY (sec) > Kinase-linked receptor (min) > Nuclear receptor (hours).',
+        clinical: 'Note how CUHK exams frequently disguise known receptor rules under fictional names (GRAY/WISE)—always decode the class ("paracrine" + "GPCR") first!'
+      }
+    },
+    {
+      id: 'pp_2425_q1_b12',
+      topicId: 'L11',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['24-25 Q1'],
+      source: '2024-25 Part B Q1 (10 marks) · 10 Slides (Minerals & Vitamins)',
+      prompt: 'Describe the biological functions, synthesis, and absorption of vitamin B12 along the human gastrointestinal tract. (10 marks)',
+      saqStem: 'Part B · Question 1 (10 marks)',
+      saqParts: [
+        { key: 'a', label: 'Biological functions of Vitamin B12', marks: 3, placeholder: 'Cofactor for (1) methionine synthase (homocysteine -> methionine + THF regeneration for DNA synthesis) and (2) methylmalonyl-CoA mutase (odd-chain FA -> succinyl-CoA)...' },
+        { key: 'b', label: 'Synthesis / dietary source of Vitamin B12', marks: 2, placeholder: 'Synthesized ONLY by microorganisms/bacteria (not plants or animals); humans obtain it from animal products (meat, dairy, eggs)...' },
+        { key: 'c', label: 'Absorption pathway along the human GI tract', marks: 5, placeholder: 'Stomach acid/pepsin releases B12 -> binds salivary R-binder (haptocorrin); parietal cells secrete Intrinsic Factor (IF); duodenum pancreatic proteases cleave R-binder -> B12-IF binds cubilin in terminal ileum...' }
+      ],
+      conceptUnits: [
+        { id: 'b12_func', label: 'Cofactor for methionine synthase (DNA synthesis/folate trap) & methylmalonyl-CoA mutase (myelin/odd-chain FA)', groups: [['methionine synthase', 'folate', 'dna'], ['methylmalonyl', 'succinyl-coa', 'myelin']] },
+        { id: 'b12_synth', label: 'Synthesized only by bacteria/microorganisms (obtained from animal foods, absent in plants)', groups: [['bacteria', 'microorganism', 'microbe'], ['animal', 'meat', 'plant', 'vegan']] },
+        { id: 'b12_stomach', label: 'Stomach: acid/pepsin frees B12; binds R-binder (haptocorrin); parietal cells secrete Intrinsic Factor (IF)', groups: [['intrinsic factor', 'parietal'], ['r-binder', 'r binder', 'haptocorrin', 'pepsin', 'acid']] },
+        { id: 'b12_ileum', label: 'Duodenum: pancreatic proteases release R-binder so B12 binds IF → absorbed in terminal ileum', groups: [['pancreatic', 'protease', 'duodenum'], ['ileum', 'terminal ileum', 'cubilin']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: 'Functions: Coenzyme for methionine synthase (regenerates THF for DNA synthesis) and methylmalonyl-CoA mutase (odd-chain fatty acid/amino acid metabolism, maintaining myelin). Synthesis: Made exclusively by microorganisms (not plants/animals); humans rely on animal-derived foods. GI Absorption: Gastric acid/pepsin frees B12 → binds salivary R-binder → pancreatic proteases cleave R-binder in duodenum → B12 binds gastric parietal-cell Intrinsic Factor (IF) → B12-IF absorbed in the terminal ileum.',
+        mechanism: 'Food B12 + HCl/pepsin → Free B12 + Salivary R-binder → Duodenum (pancreatic proteases digest R-binder) → B12 + Parietal-cell IF → Terminal ileum receptor endocytosis → Transcobalamin II.',
+        clinical: 'Pernicious anemia (autoimmune loss of parietal cells/IF), chronic PPIs, pancreatic insufficiency, or ileal resection (Crohn disease) all cause B12 deficiency → megaloblastic anemia + subacute combined degeneration.'
+      }
+    },
+    {
+      id: 'pp_2425_q3_rhesus',
+      topicId: 'L12',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['24-25 Q3'],
+      source: '2024-25 Part B Q3 (10 marks) · 12 Slides (Hematology & Immunology)',
+      prompt: 'A 45-year-old woman injured in a motor car accident was admitted to the Accident and Emergency Unit. The medical officer found anaemia and decided to set up blood transfusion for her. Upon checking her haemorrhage, she was identified to have type A blood.\n(a) What blood group type(s) would be suitable for her blood transfusion, and why? (4 marks)\n(b) Define the terms "Rhesus negative" and "Rhesus positive" used in the naming of Rhesus blood groups. (2 marks)\n(c) The patient\'s blood was found to be Rhesus negative. How would this affect the selection of blood group type(s) for her blood transfusion? (4 marks)',
+      saqStem: 'A 45-year-old woman injured in a motor car accident was admitted to the A&E Unit with haemorrhage and anaemia, and was identified to have type A blood.',
+      saqParts: [
+        { key: 'a', label: '(a) Suitable ABO blood group(s) & why', marks: 4, placeholder: 'Type A or Type O packed RBCs; she has anti-B antibodies in plasma, so Type B or AB RBCs (bearing B antigen) would be agglutinated/hemolyzed...' },
+        { key: 'b', label: '(b) Define "Rhesus negative" and "Rhesus positive"', marks: 2, placeholder: 'Rh+ = RBCs express D antigen on surface; Rh− = RBCs lack D antigen on surface...' },
+        { key: 'c', label: '(c) How Rh-negative status affects blood group selection', marks: 4, placeholder: 'Must receive Rh-negative blood (A− or O−); giving Rh+ blood risks anti-D sensitization and delayed/future hemolytic transfusion reaction...' }
+      ],
+      conceptUnits: [
+        { id: 'abo_ok', label: '(a) Type A or Type O RBCs are safe (lack B antigen); she has anti-B antibodies so Type B/AB are unsafe', groups: [['type a', 'group a', 'a blood'], ['type o', 'group o', 'o blood'], ['anti-b', 'b antigen']] },
+        { id: 'rh_def', label: '(b) Rh+ has D antigen on RBCs; Rh− lacks D antigen on RBCs', groups: [['d antigen', 'rh antigen', 'surface'], ['lack', 'absent', 'without', 'express', 'present']] },
+        { id: 'rh_select', label: '(c) Restricts selection to Rh-negative units only: A− or O−', groups: [['a-', 'a negative', 'a rh-'], ['o-', 'o negative', 'o rh-']] },
+        { id: 'anti_d', label: '(c) Transfusing Rh+ blood can sensitize her to form anti-D IgG antibodies (hemolysis on re-exposure / HDN)', groups: [['anti-d', 'sensitiz', 'immune', 'hemoly', 'haemoly']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Type A or Type O RBCs are suitable because her Type A plasma contains anti-B antibodies that would agglutinate/hemolyze Type B or AB RBCs. (b) Rhesus-positive means RBCs express the D antigen; Rhesus-negative means RBCs lack the D antigen. (c) Because she is Rh-negative, she must receive only Rh-negative blood (A− or O−) to prevent anti-D sensitization and hemolytic reactions.',
+        mechanism: 'Type A, Rh− patient → Plasma has anti-B (and can form anti-D if exposed) → Safe RBCs must lack both B and D antigens → Only A− or O−.',
+        clinical: 'Avoiding Rh+ transfusion in an Rh− woman of childbearing age is critical to prevent anti-D IgG formation and future Hemolytic Disease of the Newborn.'
+      }
+    },
+    {
+      id: 'pp_2425_q4_organelles',
+      topicId: 'L7',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['24-25 Q4'],
+      source: '2024-25 Part B Q4 (10 marks) · 07 Slides (Cell Membrane & Organelles)',
+      prompt: '(a) List five different organelles of eukaryotic cell and indicate whether each is single or double membranous. (5 marks)\n(b) Describe the functions of the organelle that operates in a low pH environment. (2 marks)\n(c) Explain how the organelle in part (b) works and why a low pH is essential for its biological function. (3 marks)',
+      saqStem: 'Part B · Question 4 (10 marks)',
+      saqParts: [
+        { key: 'a', label: '(a) Five eukaryotic organelles & single vs. double membrane', marks: 5, placeholder: 'Double: Nucleus, Mitochondria. Single: ER (rER/sER), Golgi, Lysosome, Peroxisome...' },
+        { key: 'b', label: '(b) Functions of the low-pH organelle (Lysosome)', marks: 2, placeholder: 'Intracellular digestion of endocytosed/phagocytosed material, pathogens, and worn-out organelles (autophagy)...' },
+        { key: 'c', label: '(c) How lysosome maintains low pH & why essential', marks: 3, placeholder: 'V-type H+-ATPase pumps H+ into lumen (pH ~4.5–5.0); acidic pH activates acid hydrolases and denatures substrates while protecting cytosol at pH 7.2...' }
+      ],
+      conceptUnits: [
+        { id: 'org_double', label: '(a) Double-membrane organelles: Nucleus and Mitochondria', groups: [['nucleus', 'mitochondria', 'mitochondrion'], ['double']] },
+        { id: 'org_single', label: '(a) Single-membrane organelles: ER, Golgi, Lysosome, Peroxisome', groups: [['lysosome', 'golgi', 'endoplasmic', 'er', 'peroxisome'], ['single']] },
+        { id: 'lyso_func', label: '(b) Lysosome: intracellular digestion of macromolecules, phagocytosed microbes, and autophagy', groups: [['lysosome'], ['digest', 'degrad', 'autophagy', 'phagocyt', 'macromolecule', 'waste']] },
+        { id: 'lyso_ph', label: '(c) V-type H+-ATPase pumps H+ (pH ~4.5–5) to activate acid hydrolases & protect cytosol at neutral pH', groups: [['h+-atpase', 'proton pump', 'v-type', 'atpase'], ['acid hydrolase', 'hydrolase', 'ph', 'denatur', 'cytosol']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Double-membranous: Nucleus, Mitochondria. Single-membranous: Endoplasmic reticulum, Golgi apparatus, Lysosome, Peroxisome. (b) The lysosome digests endocytosed/phagocytosed material, pathogens, and worn-out organelles (autophagy). (c) Lysosomal membrane V-type H+-ATPase pumps H+ into the lumen (pH ~4.5–5.0), which activates acid hydrolases and unfolds target proteins, while neutral cytosolic pH (~7.2) protects the cell if enzymes leak.',
+        mechanism: 'V-type H+-ATPase hydrolyzes ATP → Pumps H+ into lysosome → Lumen pH drops to ~4.5–5.0 → Acid hydrolases become catalytically active.',
+        clinical: 'I-cell disease (defective M6P tagging in Golgi) prevents acid hydrolases from reaching lysosomes, causing severe cellular inclusion accumulation.'
+      }
+    },
+    {
+      id: 'pp_2021_q3_rer_golgi',
+      topicId: 'L7',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['20-21 Q3'],
+      source: '2020-21 Part B Q3 (10 marks) · 07 & 08 Slides (Organelles & Intracellular Transport)',
+      prompt: 'Compare and contrast the structure and function of the rough endoplasmic reticulum and Golgi apparatus. (10 marks)',
+      saqStem: 'Compare and contrast the structure and function of the rough endoplasmic reticulum and Golgi apparatus. (10 marks)',
+      saqParts: [
+        { key: 'a', label: '(a) Structural differences (rER vs. Golgi apparatus)', marks: 4, placeholder: 'rER: continuous with outer nuclear envelope, ribosome-studded flattened cisternae/sheets. Golgi: separate stack of 4–8 flattened curved cisternae with distinct cis (receiving) and trans (shipping) polarity, NO bound ribosomes...' },
+        { key: 'b', label: '(b) Functional differences (rER vs. Golgi apparatus)', marks: 4, placeholder: 'rER: co-translational synthesis of secretory/membrane/lysosomal proteins, folding (chaperones), disulfide bond formation, initial N-linked glycosylation, ERAD quality control. Golgi: further N-/O-linked glycosylation, sulfation/phosphorylation (M6P tag for lysosomes), proteolytic cleavage, sorting & packaging into vesicles...' },
+        { key: 'c', label: '(c) Shared features & secretory pathway connection', marks: 2, placeholder: 'Both are single-membrane organelles of the endomembrane system; COPII vesicles carry cargo anterograde from rER → cis-Golgi, while COPI recycles resident proteins retrograde Golgi → ER...' }
+      ],
+      conceptUnits: [
+        { id: 'rer_struct', label: '(a) rER has bound ribosomes on flattened cisternae continuous with the nuclear envelope', groups: [['ribosome', 'studded'], ['nuclear envelope', 'continuous', 'cisternae', 'sheet']] },
+        { id: 'golgi_struct', label: '(a) Golgi is a separate polarized stack (cis/medial/trans cisternae) without ribosomes', groups: [['cis', 'trans', 'polar', 'stack', 'pancake'], ['golgi']] },
+        { id: 'rer_func', label: '(b) rER performs protein synthesis, folding, disulfide bonds & initial N-linked glycosylation', groups: [['synthesis', 'translat', 'fold', 'chaperone', 'disulfide', 'n-linked'], ['secretory', 'membrane', 'protein']] },
+        { id: 'golgi_func', label: '(b) Golgi performs post-translational modification (O-/N-glycosylation, M6P tag) & sorting/packaging', groups: [['modif', 'glycosyl', 'm6p', 'mannose-6-phosphate', 'sulfat', 'cleav'], ['sort', 'packag', 'vesicle', 'lysosom', 'secret']] },
+        { id: 'shared_cop', label: '(c) Both are single-membrane endomembrane organelles linked by COPII (ER→Golgi) and COPI (Golgi→ER) vesicles', groups: [['single', 'endomembrane', 'copii', 'copi', 'vesicle', 'anterograde', 'retrograde']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Structure: rER consists of flattened cisternae studded with ribosomes and continuous with the outer nuclear membrane; Golgi is a separate polarized stack of flattened cisternae (cis/medial/trans) lacking ribosomes. (b) Function: rER synthesizes, folds (chaperones, disulfide bonds), and initiates N-linked glycosylation of secretory/membrane/lysosomal proteins; Golgi further modifies (N-/O-linked glycosylation, M6P tagging, proteolytic processing) and sorts/packages proteins into vesicles. (c) Shared: Both are single-membrane endomembrane organelles connected via COPII (anterograde ER→Golgi) and COPI (retrograde Golgi→ER) transport vesicles.',
+        mechanism: 'rER (co-translational translocation + folding + initial N-glycosylation) → COPII vesicles → cis-Golgi → medial/trans-Golgi (trimming, O-glycosylation, M6P tagging) → trans-Golgi network sorting to plasma membrane, secretory granules, or lysosomes.',
+        clinical: 'I-cell disease results from defective Golgi M6P tagging (GlcNAc phosphotransferase), causing lysosomal acid hydrolases to be mis-secreted extracellularly instead of sorted to lysosomes.'
+      }
+    },
+    {
+      id: 'pp_2223_q1_cyclin',
+      topicId: 'L9',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['22-23 Q1'],
+      source: '2022-23 Part B Q1 (10 marks) · 09 Slides (Cell Cycle & DNA Replication)',
+      prompt: 'a) What are cyclins and cyclin-dependent kinases? (4 marks)\nb) Briefly describe how the cyclin and its dependent kinase contribute to the central controlling system of a cell cycle in the eukaryotic cell. (6 marks)',
+      saqStem: 'Part B · Question 1 (10 marks) — Cell Cycle Control System',
+      saqParts: [
+        { key: 'a', label: '(a) What are cyclins and cyclin-dependent kinases (Cdks)?', marks: 4, placeholder: 'Cyclins: regulatory proteins whose concentrations rise and fall cyclically across cell-cycle phases (via synthesis & ubiquitin-proteasome degradation); no intrinsic kinase activity. Cdks: serine/threonine protein kinases present at relatively constant levels, inactive unless bound to a specific cyclin...' },
+        { key: 'b', label: '(b) How cyclin–Cdk complexes drive the eukaryotic cell cycle control system', marks: 6, placeholder: 'Phase-specific cyclins accumulate, bind & activate their partner Cdks (e.g., G1/S cyclin–Cdk phosphorylates Rb → releases E2F for S-phase entry; Mitotic cyclin–Cdk / MPF drives nuclear envelope breakdown, chromosome condensation, mitotic spindle assembly at G2/M); checkpoint inhibitors (p53 → p21 CKI) halt Cdks if DNA is damaged; APC/C ubiquitinates mitotic cyclin for proteasome degradation to exit mitosis irreversibly...' }
+      ],
+      conceptUnits: [
+        { id: 'cyclin_def', label: '(a) Cyclins: regulatory subunits whose levels fluctuate/oscillate across cell cycle phases', groups: [['cyclin'], ['fluctuat', 'oscillat', 'rise and fall', 'vary', 'synthesis', 'degrad', 'regulatory']] },
+        { id: 'cdk_def', label: '(a) Cdks: constitutively expressed Ser/Thr kinases that require cyclin binding to become active', groups: [['cdk', 'cyclin-dependent kinase', 'kinase'], ['constant', 'inactive', 'phosphorylat', 'bind']] },
+        { id: 'phase_drive', label: '(b) Phase-specific cyclin–Cdk complexes (G1/S-Cdk, S-Cdk, M-Cdk/MPF) phosphorylate target substrates to trigger phase transitions', groups: [['g1', 's-cdk', 'm-cdk', 'mpf', 'mitotic cyclin', 'phase'], ['phosphorylat', 'rb', 'e2f', 'nuclear envelope', 'spindle', 'condens']] },
+        { id: 'degrad_check', label: '(b) Ubiquitin-proteasome degradation of cyclins (e.g., APC/C) & Cdk inhibitors (p53/p21) enforce checkpoints and irreversible progression', groups: [['ubiquitin', 'proteasome', 'apc', 'degrad', 'p53', 'p21', 'checkpoint', 'cki', 'irreversible']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Cyclins are regulatory proteins whose concentrations rise and fall cyclically across cell-cycle phases; cyclin-dependent kinases (Cdks) are serine/threonine protein kinases present at relatively constant levels that are catalytically inactive until bound to their partner cyclin. (b) Different cyclins accumulate at specific phases and bind partner Cdks (G1/S-Cdk phosphorylates Rb to release E2F for S phase; M-Cdk/MPF drives nuclear envelope breakdown, chromatin condensation, and spindle assembly at M phase). Checkpoints (e.g., p53 inducing p21 CKI) inhibit Cdks upon DNA damage, and ubiquitin-mediated proteasomal degradation of cyclins (via APC/C) inactivates Cdks to drive irreversible exit from mitosis.',
+        mechanism: 'Growth signal → Cyclin synthesis → Cyclin binds constant Cdk → Active Cyclin–Cdk phosphorylates phase-specific substrates → Checkpoint verification (p53/p21 if DNA damaged) → APC/C ubiquitinates cyclin → Proteasomal degradation → Cdk inactivated → Next phase.',
+        clinical: 'Overexpression of Cyclin D1 or loss of p53/Rb/p21 removes G1/S checkpoint braking, driving uncontrolled proliferation in many human cancers; CDK4/6 inhibitors (palbociclib) block Rb phosphorylation in breast cancer.'
+      }
+    },
+    {
+      id: 'pp_2425_q2_beta_insulin',
+      topicId: 'L10',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['24-25 Q2'],
+      source: '2024-25 Part B Q2 (10 marks) · 10 Slides (Cell Signaling)',
+      prompt: 'Compare the differences between beta adrenergic receptor and insulin receptor. (10 marks)',
+      saqStem: 'Compare the differences between beta adrenergic receptor and insulin receptor. (10 marks)',
+      saqParts: [
+        { key: 'a', label: '(a) Receptor family & transmembrane structure', marks: 3, placeholder: 'β-adrenergic receptor: GPCR (7-transmembrane α-helices, monomeric, no intrinsic enzymatic activity, coupled to heterotrimeric Gs). Insulin receptor: Receptor Tyrosine Kinase / RTK (single-pass transmembrane α2β2 heterotetramer linked by disulfide bonds, intrinsic intracellular tyrosine kinase domain)...' },
+        { key: 'b', label: '(b) Activation mechanism & intracellular signaling pathway', marks: 4, placeholder: 'β-adrenergic: epinephrine/norepinephrine binding → Gsα exchanges GDP for GTP → activates adenylyl cyclase → ↑cAMP → activates PKA → phosphorylates Ser/Thr targets (e.g., glycogen phosphorylase kinase, HSL). Insulin: insulin binding → conformational change & trans-autophosphorylation on Tyr residues → recruits IRS-1 & SH2-domain proteins → PI3K–Akt (GLUT4 translocation, glycogen synthesis) & Ras–Raf–MEK–ERK (MAPK) pathways...' },
+        { key: 'c', label: '(c) Physiological roles, response timescale & termination', marks: 3, placeholder: 'β-adrenergic: fast (seconds) catabolic/fight-or-flight responses (glycogenolysis, lipolysis, ↑heart rate); terminated by Gsα GTPase, PDE breaking down cAMP, GRK/β-arrestin desensitization. Insulin: slower (minutes–hours) anabolic/fed-state & mitogenic responses (glucose uptake via GLUT4, glycogenesis, lipogenesis, gene transcription); terminated by protein tyrosine phosphatases & receptor endocytosis...' }
+      ],
+      conceptUnits: [
+        { id: 'struct_fam', label: '(a) β-adrenergic = 7-TM GPCR (no intrinsic enzyme); Insulin = single-pass RTK (α2β2 dimer with intrinsic Tyr kinase)', groups: [['gpcr', '7-tm', 'seven', '7 transmembrane'], ['rtk', 'tyrosine kinase', 'single-pass', 'dimer', 'tetramer', 'disulfide']] },
+        { id: 'beta_path', label: '(b) β-adrenergic activates Gs → adenylyl cyclase → cAMP → PKA (Ser/Thr phosphorylation)', groups: [['gs', 'g protein', 'adenylyl cyclase', 'adenylate cyclase'], ['camp', 'pka']] },
+        { id: 'ins_path', label: '(b) Insulin triggers Tyr autophosphorylation → IRS-1 / SH2 → PI3K–Akt (GLUT4) and Ras–MAPK pathways', groups: [['autophosphorylat', 'irs', 'sh2'], ['pi3k', 'akt', 'glut4', 'ras', 'mapk', 'erk']] },
+        { id: 'physio_term', label: '(c) Fast catabolic (seconds; PDE/GTPase/β-arrestin) vs. slower anabolic/mitogenic (min–hrs; phosphatases/endocytosis)', groups: [['catabolic', 'glycogenolysis', 'lipolysis', 'second', 'pde', 'arrestin'], ['anabolic', 'glycogenesis', 'glucose uptake', 'minute', 'phosphatase', 'endocyt']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Family & structure: β-adrenergic receptor is a 7-transmembrane GPCR lacking intrinsic enzymatic activity (coupled to heterotrimeric Gs); insulin receptor is a single-pass transmembrane RTK preformed as a disulfide-linked α2β2 heterotetramer with an intrinsic cytosolic tyrosine kinase domain. (b) Signaling: β-adrenergic receptor activates Gsα (GDP→GTP) → adenylyl cyclase → ↑cAMP → PKA (Ser/Thr phosphorylation); insulin receptor undergoes trans-autophosphorylation on Tyr → recruits IRS-1/SH2 proteins → PI3K–Akt (GLUT4 translocation, glycogen synthesis) and Ras–MAPK pathways. (c) Physiology & termination: β-adrenergic drives rapid (seconds) catabolic fight-or-flight responses (terminated by GTPase, PDE, GRK/β-arrestin); insulin drives slower (minutes–hours) anabolic and growth responses (terminated by Tyr phosphatases and receptor endocytosis).',
+        mechanism: 'β-AR: Ligand → 7-TM GPCR → Gsα-GTP → Adenylyl cyclase → cAMP → PKA. Insulin-R: Ligand → α2β2 RTK → Tyr autophosphorylation → IRS-1 → PI3K/Akt (metabolic) + Ras/MAPK (mitogenic).',
+        clinical: 'Type 2 diabetes involves insulin resistance (impaired IRS-1/PI3K–Akt signaling and GLUT4 translocation), whereas β-blockers (propranolol, metoprolol) antagonize β-adrenergic GPCRs to reduce heart rate and blood pressure.'
+      }
+    }
+  ];
+
+  BASE_ITEMS.push(...EXTRA_SAQ_ITEMS);
   BASE_ITEMS.forEach((it, idx) => { it.qNum = idx + 1; });
 
   const CLINICAL_RANKS = [
@@ -23207,18 +23788,30 @@
       items = items.filter(i => i.mode !== 'apply');
     }
     if (topicFilter !== 'ALL') items = items.filter(i => i.topicId === topicFilter);
-    if (typeFilter !== 'ALL') items = items.filter(i => i.type === typeFilter);
+    if (typeFilter === 'saq_format') items = items.filter(i => isSaqFormatItem(i));
+    else if (typeFilter !== 'ALL') items = items.filter(i => i.type === typeFilter);
     if (bloomFilter !== 'ALL') items = items.filter(i => getBloomLevel(i) === bloomFilter);
     if (highYieldOnly) items = items.filter(i => i.highYield);
-    if (saqOnly) items = items.filter(i => i.isSaq);
+    if (saqOnly) items = items.filter(i => i.isSaq || getSaqParts(i));
     if (dueOnly) items = items.filter(i => isItemDue(i));
-    if (weakOnly) {
+    const isSaqQueue = saqOnly || typeFilter === 'saq_format';
+    if (isSaqQueue) {
+      const saqRank = (it) => {
+        const y = Array.isArray(it.ppYears) && it.ppYears[0] ? String(it.ppYears[0]) : '';
+        if (y.startsWith('24-25')) return 400 - (parseInt((y.match(/Q(\d+)/)||[])[1]||'9', 10));
+        if (y.startsWith('23-24')) return 300 - (parseInt((y.match(/Q(\d+)/)||[])[1]||'9', 10));
+        if (y.startsWith('22-23')) return 200 - (parseInt((y.match(/Q(\d+)/)||[])[1]||'9', 10));
+        if (y.startsWith('20-21')) return 100 - (parseInt((y.match(/Q(\d+)/)||[])[1]||'9', 10));
+        return getSaqParts(it) ? 50 : 10;
+      };
+      items = items.sort((a, b) => saqRank(b) - saqRank(a));
+    } else if (weakOnly) {
       items = items.sort((a, b) => computeWeaknessScore(b) - computeWeaknessScore(a));
     } else {
       items = items.sort((a, b) => computeWeaknessScore(b) - computeWeaknessScore(a));
     }
 
-    if (interleave && items.length > 2) {
+    if (interleave && !isSaqQueue && items.length > 2) {
       // Interleave across topics so adjacent items force exam-style switching
       const buckets = {};
       items.forEach(it => {
@@ -23378,7 +23971,10 @@
     });
   }
 
-  function formatTypeBadge(type) {
+  function formatTypeBadge(type, item) {
+    if (item && typeof isSaqFormatItem === 'function' && isSaqFormatItem(item)) {
+      return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-ink/10 dark:bg-white/10 text-ink dark:text-[#ECEFEE] text-[11px] font-semibold">SAQ Format</span>`;
+    }
     const map = {
       free_recall: 'Free recall',
       fill_blank: 'Fill in the blank',
@@ -23509,8 +24105,95 @@
     }
   }
 
+
+  // ---- Authentic CUHK SAQ Format Parser & Per-Part Renderer ----
+  function getSaqParts(item) {
+    if (!item || item.type !== 'free_recall') return null;
+    if (Array.isArray(item.saqParts) && item.saqParts.length) {
+      return {
+        stem: item.saqStem || '',
+        parts: item.saqParts
+      };
+    }
+    const raw = String(item.prompt || '').trim();
+    // Match "(a) ... (b) ...", "a) ... b) ...", or "(1) ... (2) ..."
+    const letterParenRe = /(?:^|\s)\(([a-e])\)\s+/gi;
+    const letterBareRe = /(?:^|\n)\s*([a-e])\)\s+/gi;
+    const numRe = /(?:^|\s)\((\d)\)\s+/g;
+    let matches = [...raw.matchAll(letterParenRe)];
+    if (matches.length < 2) matches = [...raw.matchAll(letterBareRe)];
+    if (matches.length < 2) matches = [...raw.matchAll(numRe)];
+    if (matches.length < 2) return null;
+
+    const firstIdx = matches[0].index + (matches[0][0].startsWith(' ') || matches[0][0].startsWith('\n') ? 1 : 0);
+    const stem = raw.slice(0, firstIdx).trim();
+    const parts = matches.map((m, idx) => {
+      const start = m.index + m[0].length;
+      const end = idx + 1 < matches.length ? matches[idx + 1].index : raw.length;
+      let body = raw.slice(start, end).trim();
+      let marks = null;
+      const mk = body.match(/\((\d+(?:\.\d+)?)\s*marks?\)\s*$/i);
+      if (mk) {
+        marks = mk[1];
+        body = body.slice(0, mk.index).trim();
+      }
+      const key = m[1].toLowerCase();
+      return {
+        key,
+        label: `(${m[1]}) ${body}`,
+        marks,
+        placeholder: `Answer part (${m[1]}) from memory...`
+      };
+    });
+    return { stem, parts };
+  }
+
+  function isSaqFormatItem(item) {
+    return Boolean(item && (item.isSaq || getSaqParts(item)));
+  }
+
+  function renderSaqPartsInputHtml(item) {
+    const saq = getSaqParts(item);
+    if (!saq) return null;
+    const savedParts = (ui.graded && ui.lastSubmittedAnswer && !ui.mentalRevealed && Array.isArray(ui.lastSubmittedAnswer.saqParts))
+      ? ui.lastSubmittedAnswer.saqParts : [];
+    const matchedTerms = (ui.graded && ui.lastSubmittedAnswer && !ui.mentalRevealed)
+      ? getMatchedMarkTerms(item, ui.lastSubmittedAnswer.text || '') : [];
+
+    return `
+      <div class="space-y-3.5">
+        ${saq.parts.map((pt, idx) => {
+          const found = savedParts.find(sp => sp.key === pt.key) || savedParts[idx];
+          const val = found ? (found.text || '') : '';
+          const taId = 'saqPartInput_' + pt.key;
+          const lockCls = ui.graded ? 'bg-paper/75 dark:bg-[#0F1418] opacity-90 cursor-default' : 'bg-white dark:bg-[#161C22] focus:border-plum dark:focus:border-plum-dark';
+          const partHasHit = ui.graded && val.trim() && getMatchedMarkTerms(item, val).length > 0;
+          return `
+            <div class="p-3.5 sm:p-4 rounded-md border ${ui.graded && partHasHit ? 'border-sage/45 dark:border-sage-dark/45' : 'border-rule dark:border-[#252E36]'} bg-paper/45 dark:bg-[#0F1418] space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="text-[13px] font-semibold text-ink dark:text-[#ECEFEE] leading-snug">${escapeHtml(pt.label)}</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${pt.marks ? `<span class="px-2 py-0.5 rounded bg-plum-soft/85 dark:bg-plum/25 text-plum dark:text-plum-dark text-[11px] font-semibold tabular-nums">(${escapeHtml(String(pt.marks))} ${Number(pt.marks) === 1 ? 'mark' : 'marks'})</span>` : ''}
+                  ${!ui.graded ? renderVoiceBtnHtml(taId) : `<span class="px-1.5 py-0.5 rounded bg-sage-soft/70 dark:bg-sage/20 text-[10px] font-semibold text-sage dark:text-sage-dark">Locked</span>`}
+                </div>
+              </div>
+              <textarea id="${taId}" data-saq-part="${escapeHtml(pt.key)}" data-saq-label="${escapeHtml(pt.label)}" data-saq-marks="${escapeHtml(pt.marks || '')}" rows="3" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(pt.placeholder || 'Write your answer for this part...')}"
+                class="w-full rounded-md border border-rule dark:border-[#252E36] ${lockCls} p-3 text-sm text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 leading-relaxed transition-colors">${escapeHtml(val)}</textarea>
+              ${ui.graded && !ui.mentalRevealed && val.trim() ? `
+                <div class="px-3 py-2 rounded bg-white/85 dark:bg-[#161C22] border border-rule/75 dark:border-[#252E36] text-xs leading-relaxed">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-muted dark:text-[#93A0AB] mr-1.5">Marks hit:</span>
+                  <span class="text-ink dark:text-[#ECEFEE]">${highlightMarkedText(val, matchedTerms)}</span>
+                </div>` : ''}
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
   function buildAnswerSnapshot(item, payload) {
     const snap = { type: item.type, text: (payload.text || '').trim() };
+    if (Array.isArray(payload.saqParts) && payload.saqParts.length) {
+      snap.saqParts = payload.saqParts.map(p => ({ ...p }));
+    }
     if (item.type === 'fill_blank' && payload.blanks) {
       snap.blanks = { ...payload.blanks };
     } else if (item.type === 'sequence') {
@@ -23664,6 +24347,20 @@
       return chips + whyHtml;
     }
 
+    if (Array.isArray(snap.saqParts) && snap.saqParts.length) {
+      return `
+        <div class="space-y-2 text-xs">
+          ${snap.saqParts.map(pt => `
+            <div class="p-2.5 rounded bg-white dark:bg-[#161C22] border border-rule dark:border-[#252E36] space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-plum dark:text-plum-dark">
+                <span>${escapeHtml(pt.label || ('Part (' + pt.key + ')'))}</span>
+                ${pt.marks ? `<span class="tabular-nums">${escapeHtml(String(pt.marks))}m</span>` : ''}
+              </div>
+              <div class="text-[13.5px] text-ink dark:text-[#ECEFEE] leading-relaxed whitespace-pre-wrap">${highlightMarkedText(pt.text || '', matchedTerms)}</div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
     return `<div class="text-[14px] text-ink dark:text-[#ECEFEE] leading-relaxed whitespace-pre-wrap">${highlightMarkedText(snap.text || '', matchedTerms)}</div>`;
   }
 
@@ -23973,7 +24670,8 @@
     const numMatch = rawQ.match(/^#?(\d{1,3})$/);
     return all.filter(it => {
       if (ui.bankTopic !== 'ALL' && it.topicId !== ui.bankTopic) return false;
-      if (ui.bankType !== 'ALL' && it.type !== ui.bankType) return false;
+      if (ui.bankType === 'saq_format') { if (!isSaqFormatItem(it)) return false; }
+      else if (ui.bankType !== 'ALL' && it.type !== ui.bankType) return false;
       const p = getProgress(it.id);
       const flagged = !!(store.flagged && store.flagged[it.id]);
       if (ui.bankStatus === 'unanswered' && p && p.attempts > 0) return false;
@@ -24046,6 +24744,7 @@
           </select>
           <select id="bankTypeFilter" class="md:col-span-2 px-3 py-2 rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-xs text-ink dark:text-[#ECEFEE]">
             <option value="ALL" ${ui.bankType === 'ALL' ? 'selected' : ''}>All types</option>
+            <option value="saq_format" ${ui.bankType === 'saq_format' ? 'selected' : ''}>SAQ Format</option>
             <option value="free_recall" ${ui.bankType === 'free_recall' ? 'selected' : ''}>Free recall</option>
             <option value="compare" ${ui.bankType === 'compare' ? 'selected' : ''}>Compare</option>
             <option value="fill_blank" ${ui.bankType === 'fill_blank' ? 'selected' : ''}>Fill blank</option>
@@ -24071,7 +24770,7 @@
                       <div class="flex flex-wrap items-center gap-2 text-[11px]">
                         <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-plum-soft dark:bg-plum/25 text-plum dark:text-plum-dark">${formatQNum(it)}</span>
                         <span class="font-semibold text-ink dark:text-[#ECEFEE]">${tp.code}</span>
-                        ${formatTypeBadge(it.type)}
+                        ${formatTypeBadge(it.type, it)}
                         ${renderPastPaperBadge(it)}
                         ${flagged ? '<span class="font-semibold text-ochre dark:text-ochre-dark">★ Flagged</span>' : ''}
                         ${p ? `<span class="tabular-nums font-semibold ${p.lastAccuracy >= 80 ? 'text-sage dark:text-sage-dark' : p.lastAccuracy >= 60 ? 'text-ochre dark:text-ochre-dark' : 'text-plum dark:text-plum-dark'}">${p.lastAccuracy}% (${p.attempts}×)</span>` : '<span class="text-muted dark:text-[#93A0AB]">New</span>'}
@@ -24543,8 +25242,8 @@
               <button id="qsHighYieldBtn" class="px-3.5 py-2.5 rounded-md text-xs font-medium border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-ink dark:text-[#ECEFEE] hover:border-ink/40 dark:hover:border-[#93A0AB]/50 transition-colors">
                 Lectures 6–12
               </button>
-              <button id="qsSaqBtn" class="px-3.5 py-2.5 rounded-md text-xs font-medium border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-ink dark:text-[#ECEFEE] hover:border-ink/40 dark:hover:border-[#93A0AB]/50 transition-colors">
-                Past SAQs
+              <button id="qsSaqBtn" class="px-3.5 py-2.5 rounded-md text-xs font-semibold border border-ink/30 dark:border-white/25 bg-white dark:bg-[#161C22] text-ink dark:text-[#ECEFEE] hover:border-plum dark:hover:border-plum-dark hover:text-plum dark:hover:text-plum-dark transition-colors">
+                SAQ Format (20 Past Papers)
               </button>
               <button id="qsPairsBtn" class="px-3.5 py-2.5 rounded-md text-xs font-semibold border border-plum/40 bg-plum-soft/65 dark:bg-plum/20 text-plum dark:text-plum-dark hover:bg-plum hover:text-white transition-colors">
                 Don't Mix Up
@@ -28067,6 +28766,7 @@
             ${ui.mode === 'drill' ? `
               <select id="typeFilterSel" class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-rule dark:border-[#252E36] bg-paper/50 dark:bg-[#0F1418] text-ink dark:text-[#ECEFEE]">
                 <option value="ALL" ${ui.drillTypeFilter === 'ALL' ? 'selected' : ''}>All formats</option>
+                <option value="saq_format" ${ui.drillTypeFilter === 'saq_format' ? 'selected' : ''}>SAQ Format</option>
                 <option value="free_recall" ${ui.drillTypeFilter === 'free_recall' ? 'selected' : ''}>Free recall</option>
                 <option value="fill_blank" ${ui.drillTypeFilter === 'fill_blank' ? 'selected' : ''}>Fill in the blank</option>
                 <option value="sequence" ${ui.drillTypeFilter === 'sequence' ? 'selected' : ''}>Order and explain</option>
@@ -28171,6 +28871,10 @@
 
     let inputHtml = '';
     if (item.type === 'free_recall') {
+      const saqInputHtml = renderSaqPartsInputHtml(item);
+      if (saqInputHtml) {
+        inputHtml = saqInputHtml;
+      } else {
       const savedVal = (ui.graded && ui.lastSubmittedAnswer && !ui.mentalRevealed) ? (ui.lastSubmittedAnswer.text || '') : '';
       inputHtml = `
         <div class="space-y-1.5">
@@ -28180,6 +28884,7 @@
           ${!ui.graded ? `<div class="flex items-center justify-between gap-2">${renderVoiceBtnHtml('freeRecallInput')}<span id="wordCountHint" class="text-[11px] tabular-nums text-muted dark:text-[#93A0AB]">0 words</span></div>` : ''}
         </div>
       `;
+      }
     } else if (item.type === 'fill_blank') {
       inputHtml = `
         <div class="space-y-3">
@@ -28482,7 +29187,7 @@
             <div class="flex flex-wrap items-center gap-3">
               <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-plum-soft dark:bg-plum/25 text-plum dark:text-plum-dark">${formatQNum(item)}</span>
               <span class="font-semibold text-plum dark:text-plum-dark">Lecture ${topicNum}: ${escapeHtml(topic.title)}</span>
-              ${formatTypeBadge(item.type)}
+              ${formatTypeBadge(item.type, item)}
               ${formattedPrompt.tag ? `<span class="text-muted dark:text-[#93A0AB]">${escapeHtml(formattedPrompt.tag)}</span>` : ''}
               ${renderPastPaperBadge(item)}
             </div>
@@ -28504,8 +29209,28 @@
             </div>
           ` : ''}
 
-          <!-- Structured Question Prompt -->
-          <div class="mb-6">${formattedPrompt.html}</div>
+          <!-- Prompt -->
+          ${(() => {
+            const saqInfo = getSaqParts(item);
+            if (saqInfo) {
+              const totalM = saqInfo.parts.reduce((s, x) => s + (parseFloat(x.marks) || 0), 0);
+              const ppTag = Array.isArray(item.ppYears) && item.ppYears.length ? item.ppYears.join(', ') : '';
+              return `
+                <div class="mb-5 rounded-md border border-rule dark:border-[#252E36] bg-paper/60 dark:bg-[#0F1418] p-4 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-rule/80 dark:border-[#252E36] text-[11px]">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded bg-ink text-white dark:bg-white/15 dark:text-[#ECEFEE] font-semibold tracking-wide">SAQ Format</span>
+                      <span class="font-semibold text-ink dark:text-[#ECEFEE]">MEDF1010 · Part B — Short Answer Question</span>
+                      ${ppTag ? `<span class="px-1.5 py-0.5 rounded bg-ochre-soft/85 dark:bg-ochre/20 text-ochre dark:text-ochre-dark font-semibold">${escapeHtml(ppTag)}</span>` : ''}
+                    </div>
+                    <span class="font-semibold text-plum dark:text-plum-dark tabular-nums">${totalM ? `(${totalM} marks)` : `${saqInfo.parts.length} parts`}</span>
+                  </div>
+                  ${saqInfo.stem ? `<h2 class="font-display text-[19px] sm:text-[21px] font-medium text-ink dark:text-[#ECEFEE] leading-[1.42]">${escapeHtml(saqInfo.stem)}</h2>` : ''}
+                  <p class="text-[11px] text-muted dark:text-[#93A0AB]">Answer each sub-part in its dedicated box below.</p>
+                </div>`;
+            }
+            return `<div class="mb-6">${formattedPrompt.html}</div>`;
+          })()}
 
           ${ui.mentalRecallMode && !ui.graded ? `
             <div class="p-6 rounded-md border border-dashed border-plum/35 dark:border-plum-dark/40 bg-paper/55 dark:bg-[#0F1418] text-center space-y-3">
@@ -28721,7 +29446,10 @@
     const clockStr = `${String(Math.floor(elapsedS / 60)).padStart(2, '0')}:${String(elapsedS % 60).padStart(2, '0')}`;
 
     let inputHtml = '';
-    if (item.type === 'free_recall' || item.type === 'compare') {
+    const examSaqHtml = (item.type === 'free_recall') ? renderSaqPartsInputHtml(item) : null;
+    if (examSaqHtml) {
+      inputHtml = examSaqHtml;
+    } else if (item.type === 'free_recall' || item.type === 'compare') {
       inputHtml = `<textarea id="examAnswerInput" rows="5" placeholder="Write your concise exam answer from memory (no hints in mock exam)..." class="w-full rounded-md border border-rule dark:border-[#252E36] bg-paper/50 dark:bg-[#0F1418] p-4 text-[15px] text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:bg-white dark:focus:bg-[#0F1418] focus:border-plum leading-relaxed"></textarea>`;
     } else if (item.type === 'fill_blank') {
       inputHtml = `<div class="space-y-3">${item.blanks.map((b, idx) => `
@@ -28778,8 +29506,22 @@
       document.querySelectorAll('[data-blank-id]').forEach(inp => { blanks[inp.dataset.blankId] = inp.value; });
       payload = { blanks, text: Object.values(blanks).join(' ') };
     } else {
-      const ta = document.getElementById('examAnswerInput');
-      payload = { text: ta ? ta.value : '', seqOrder: item.steps ? [...item.steps] : [], spatialSelected: [] };
+      const saqEls = document.querySelectorAll('[data-saq-part]');
+      if (saqEls.length) {
+        const saqParts = [];
+        saqEls.forEach(ta => {
+          saqParts.push({
+            key: ta.dataset.saqPart,
+            label: ta.dataset.saqLabel || ('Part (' + ta.dataset.saqPart + ')'),
+            marks: ta.dataset.saqMarks || null,
+            text: ta.value || ''
+          });
+        });
+        payload = { text: saqParts.map(p => p.text).join(' '), saqParts, seqOrder: [], spatialSelected: [] };
+      } else {
+        const ta = document.getElementById('examAnswerInput');
+        payload = { text: ta ? ta.value : '', seqOrder: item.steps ? [...item.steps] : [], spatialSelected: [] };
+      }
     }
     ex.answers[item.id] = payload;
     if (ex.idx < ex.items.length - 1) {
@@ -28824,6 +29566,19 @@
 
   function collectPayload(item) {
     if (item.type === 'free_recall') {
+      const saqEls = document.querySelectorAll('[data-saq-part]');
+      if (saqEls.length) {
+        const saqParts = [];
+        saqEls.forEach(ta => {
+          saqParts.push({
+            key: ta.dataset.saqPart,
+            label: ta.dataset.saqLabel || ('Part (' + ta.dataset.saqPart + ')'),
+            marks: ta.dataset.saqMarks || null,
+            text: ta.value || ''
+          });
+        });
+        return { text: saqParts.map(p => p.text).join(' '), saqParts };
+      }
       const el = document.getElementById('freeRecallInput');
       return { text: el ? el.value : '' };
     }
