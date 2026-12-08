@@ -225,6 +225,7 @@
         <button data-mode="dashboard" class="nav-btn nav-tab">Overview</button>
         <button data-mode="learn" class="nav-btn nav-tab">Study sheets</button>
         <button data-mode="drill" class="nav-btn nav-tab">Practice</button>
+        <button data-mode="bank" class="nav-btn nav-tab">Bank</button>
         <button data-mode="review" class="nav-btn nav-tab inline-flex items-center gap-2">
           <span>Review</span>
           <span id="navDueBadge" class="px-1.5 py-0.5 rounded text-[11px] font-semibold tabular-nums bg-paper dark:bg-[#252E36] text-muted dark:text-[#93A0AB]">0</span>
@@ -254,6 +255,7 @@
         <button data-mode="dashboard" class="nav-btn py-2 text-xs font-medium">Overview</button>
         <button data-mode="learn" class="nav-btn py-2 text-xs font-medium">Study sheets</button>
         <button data-mode="drill" class="nav-btn py-2 text-xs font-medium">Practice</button>
+        <button data-mode="bank" class="nav-btn py-2 text-xs font-medium">Bank</button>
         <button data-mode="review" class="nav-btn py-2 text-xs font-medium">Review</button>
       </div>
     </div>
@@ -328,7 +330,7 @@
           <div class="flex justify-between items-center py-1"><span>Confidence</span><span class="flex items-center gap-1"><span class="kbd-chip">1</span><span class="kbd-chip">2</span><span class="kbd-chip">3</span><span class="kbd-chip">4</span></span></div>
           <div class="flex justify-between items-center py-1"><span>Next</span><span class="kbd-chip">N</span></div>
           <div class="flex justify-between items-center py-1"><span>Retry</span><span class="kbd-chip">R</span></div>
-          <div class="flex justify-between items-center py-1"><span>Switch tabs</span><span class="flex items-center gap-1"><span class="kbd-chip">D</span><span class="kbd-chip">L</span><span class="kbd-chip">Q</span><span class="kbd-chip">V</span></span></div>
+          <div class="flex justify-between items-center py-1"><span>Switch tabs</span><span class="flex items-center gap-1"><span class="kbd-chip">D</span><span class="kbd-chip">L</span><span class="kbd-chip">Q</span><span class="kbd-chip">B</span><span class="kbd-chip">V</span></span></div>
           <div class="flex justify-between items-center py-1"><span>Settings</span><span class="kbd-chip">?</span></div>
         </div>
       </div>
@@ -22185,6 +22187,8 @@
     };
   }
 
+  BASE_ITEMS.forEach((it, idx) => { it.qNum = idx + 1; });
+
   const CLINICAL_RANKS = [
     { name: 'Pre-Clinical Intern', minXp: 0 },
     { name: 'Ward Clerk', minXp: 150 },
@@ -22305,6 +22309,12 @@
     simpleExplain: false,
     filtersOpen: false,
     selectedMapNode: null,
+    lastSubmittedAnswer: null,
+    bankSearch: '',
+    bankTopic: 'ALL',
+    bankStatus: 'ALL',
+    bankType: 'ALL',
+    bankLimit: 50,
     mmCourseOverview: false,
     mmLayout: 'balanced',       // 'balanced' | 'tree'
     mmCollapsed: {},            // { [branchId]: true }
@@ -22704,7 +22714,7 @@
           return `
             <button data-mistake-launch="${it.id}" class="w-full text-left px-4 py-3 hover:bg-paper/70 dark:hover:bg-[#1C242C] transition-colors">
               <div class="flex items-center justify-between gap-2 text-xs mb-1">
-                <span class="font-semibold text-plum dark:text-plum-dark">${tp.code}: ${escapeHtml(tp.title)}</span>
+                <span class="font-semibold text-plum dark:text-plum-dark"><span class="font-mono mr-1.5">${formatQNum(it)}</span>${tp.code}: ${escapeHtml(tp.title)}</span>
                 <span class="tabular-nums font-semibold ${p.lastAccuracy < 60 ? 'text-plum dark:text-plum-dark' : 'text-ochre dark:text-ochre-dark'}">${p.lastAccuracy}% · Conf ${p.confidence || 1}/4</span>
               </div>
               <div class="text-sm text-ink dark:text-[#ECEFEE] line-clamp-2 leading-snug">${escapeHtml(cleanP)}</div>
@@ -22813,7 +22823,7 @@
     return { easeFactor: ef, intervalHours: intervalH, reps, lapses };
   }
 
-  function recordAttempt(itemId, accuracy, completeness, timeMs, confidence) {
+  function recordAttempt(itemId, accuracy, completeness, timeMs, confidence, answerSnap) {
     const now = Date.now();
     const prev = store.progress[itemId] || {
       attempts: 0, lastAccuracy: 0, lastCompleteness: 0, avgTimeMs: 0,
@@ -22832,6 +22842,10 @@
     const entry = { ts: now, accuracy, completeness, timeMs, confidence };
     const history = [...(prev.history || []).slice(-14), entry];
 
+    const prevAnsHist = Array.isArray(prev.answerHistory) ? prev.answerHistory : [];
+    const answerHistory = answerSnap
+      ? [...prevAnsHist.slice(-4), { ts: now, accuracy, answer: answerSnap }]
+      : prevAnsHist;
     store.progress[itemId] = {
       attempts, lastAccuracy: accuracy, lastCompleteness: completeness,
       avgTimeMs, confidence,
@@ -22840,7 +22854,10 @@
       reps: sched.reps,
       lapses: sched.lapses,
       prevBase,
-      dueAt, history
+      dueAt, history,
+      lastAnswer: answerSnap || prev.lastAnswer || null,
+      lastAnsweredAt: answerSnap ? now : (prev.lastAnsweredAt || null),
+      answerHistory
     };
     store.sessionLog = [...store.sessionLog.slice(-49), { itemId, ...entry }];
     store.attemptsSinceBackup = (store.attemptsSinceBackup || 0) + 1;
@@ -23259,6 +23276,7 @@
     ui.currentItemId = itemId;
     ui.graded = false;
     ui.lastResult = null;
+    ui.lastSubmittedAnswer = null;
     ui.lastXpEvent = null;
     ui.timedExpired = false;
     ui.preConf = null;
@@ -23433,6 +23451,338 @@
       </div>
     `;
   }
+
+  // =========================================================================
+  // QUESTION NUMBERING (#001-#420), SAVED ANSWERS & QUESTION BANK VIEW
+  // =========================================================================
+  function formatQNum(item) {
+    if (!item) return '#000';
+    const n = item.qNum || (BASE_ITEMS.indexOf(item) + 1) || 0;
+    return '#' + String(n).padStart(3, '0');
+  }
+
+  function formatShortDate(ts) {
+    if (!ts) return '';
+    try {
+      const d = new Date(ts);
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' · ' +
+        d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function buildAnswerSnapshot(item, payload) {
+    const snap = { type: item.type, text: (payload.text || '').trim() };
+    if (item.type === 'fill_blank' && payload.blanks) {
+      snap.blanks = { ...payload.blanks };
+    } else if (item.type === 'sequence') {
+      snap.seqOrder = Array.isArray(payload.seqOrder) ? [...payload.seqOrder] : [];
+    } else if (item.type === 'compare' && Array.isArray(payload.comparePairs)) {
+      snap.comparePairs = payload.comparePairs.map(p => ({ ...p }));
+    } else if (item.type === 'spatial') {
+      snap.spatialSelected = Array.isArray(payload.spatialSelected) ? [...payload.spatialSelected] : [];
+    }
+    return snap;
+  }
+
+  function renderAnswerSnapshotHtml(item, snap) {
+    if (!snap) return '';
+    if (snap.type === 'fill_blank' && snap.blanks && Object.keys(snap.blanks).length) {
+      const entries = Object.entries(snap.blanks);
+      return `
+        <div class="flex flex-wrap gap-2 text-xs">
+          ${entries.map(([k, v], i) => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white dark:bg-[#161C22] border border-rule dark:border-[#252E36]">
+              <span class="text-muted dark:text-[#93A0AB] font-medium">Blank ${i + 1}:</span>
+              <span class="font-semibold text-ink dark:text-[#ECEFEE]">${escapeHtml(v || '—')}</span>
+            </span>
+          `).join('')}
+        </div>`;
+    }
+    if (snap.type === 'compare' && Array.isArray(snap.comparePairs) && snap.comparePairs.length) {
+      return `
+        <div class="space-y-2 text-xs">
+          ${snap.comparePairs.map(row => `
+            <div class="p-2.5 rounded bg-white dark:bg-[#161C22] border border-rule dark:border-[#252E36]">
+              <div class="font-semibold text-muted dark:text-[#93A0AB] mb-1">${escapeHtml(row.label || '')}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px] text-ink dark:text-[#ECEFEE]">
+                <div><span class="font-semibold text-plum dark:text-plum-dark">${escapeHtml(row.labelA || 'A')}:</span> ${escapeHtml(row.valA || '—')}</div>
+                <div><span class="font-semibold text-sage dark:text-sage-dark">${escapeHtml(row.labelB || 'B')}:</span> ${escapeHtml(row.valB || '—')}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+    if (snap.type === 'sequence') {
+      const stepsHtml = (snap.seqOrder || []).length ? `
+        <ol class="space-y-1 text-[13px] text-ink dark:text-[#ECEFEE]">
+          ${snap.seqOrder.map((st, idx) => `
+            <li class="flex items-start gap-2">
+              <span class="w-4 h-4 rounded-full bg-paper dark:bg-[#0F1418] border border-rule dark:border-[#252E36] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <span>${escapeHtml(typeof st === 'number' && item.steps ? (item.steps[st] || String(st)) : String(st))}</span>
+            </li>
+          `).join('')}
+        </ol>` : '';
+      const whyHtml = snap.text ? `<div class="mt-2 pt-2 border-t border-rule/70 dark:border-[#252E36] text-[13px] text-ink/90 dark:text-[#DCE2E6] whitespace-pre-wrap">${escapeHtml(snap.text)}</div>` : '';
+      return stepsHtml + whyHtml;
+    }
+    if (snap.type === 'spatial') {
+      const chips = (snap.spatialSelected || []).length ? `
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          ${snap.spatialSelected.map(id => `<span class="px-2 py-0.5 rounded bg-plum-soft dark:bg-plum/25 text-plum dark:text-plum-dark text-xs font-semibold">${escapeHtml(id)}</span>`).join('')}
+        </div>` : '';
+      const whyHtml = snap.text ? `<div class="text-[13px] text-ink/90 dark:text-[#DCE2E6] whitespace-pre-wrap">${escapeHtml(snap.text)}</div>` : '';
+      return chips + whyHtml;
+    }
+    return `<div class="text-[14px] text-ink dark:text-[#ECEFEE] leading-relaxed whitespace-pre-wrap">${escapeHtml(snap.text || '—')}</div>`;
+  }
+
+  function renderSubmittedAnswerSection(item, prog) {
+    const snap = ui.lastSubmittedAnswer || (prog && prog.lastAnswer);
+    if (!snap) return '';
+    const hist = (prog && Array.isArray(prog.answerHistory)) ? prog.answerHistory : [];
+    const older = hist.length > 1 ? hist.slice(0, -1).reverse() : [];
+    return `
+      <div class="p-4 rounded-md bg-paper/75 dark:bg-[#0F1418] border border-rule dark:border-[#252E36] space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-ink dark:text-[#ECEFEE]">Your submitted answer</span>
+          <span class="text-[11px] tabular-nums text-muted dark:text-[#93A0AB]">Saved for future review${prog && prog.lastAnsweredAt ? ` · ${formatShortDate(prog.lastAnsweredAt)}` : ''}</span>
+        </div>
+        ${renderAnswerSnapshotHtml(item, snap)}
+        ${older.length ? `
+          <details class="pt-2 border-t border-rule/70 dark:border-[#252E36] text-xs">
+            <summary class="cursor-pointer font-medium text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white select-none">Earlier saved attempts (${older.length})</summary>
+            <div class="mt-2.5 space-y-2.5">
+              ${older.map(h => `
+                <div class="p-2.5 rounded bg-white/80 dark:bg-[#161C22] border border-rule/70 dark:border-[#252E36] space-y-1">
+                  <div class="flex items-center justify-between text-[11px] text-muted dark:text-[#93A0AB] tabular-nums">
+                    <span>${formatShortDate(h.ts)}</span>
+                    <span class="font-semibold ${h.accuracy >= 80 ? 'text-sage dark:text-sage-dark' : 'text-plum dark:text-plum-dark'}">${h.accuracy}%</span>
+                  </div>
+                  ${renderAnswerSnapshotHtml(item, h.answer)}
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        ` : ''}
+      </div>`;
+  }
+
+  function renderPreviousAnswerDrawer(item, prog) {
+    if (!prog || !prog.lastAnswer) return '';
+    const hist = Array.isArray(prog.answerHistory) ? prog.answerHistory : [];
+    const older = hist.length > 1 ? hist.slice(0, -1).reverse() : [];
+    return `
+      <details class="mb-5 rounded-md border border-rule dark:border-[#252E36] bg-paper/55 dark:bg-[#0F1418] px-3.5 py-2.5 text-xs">
+        <summary class="cursor-pointer flex items-center justify-between gap-2 select-none text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white">
+          <span class="font-medium">Previous saved answer <span class="tabular-nums text-plum dark:text-plum-dark font-semibold ml-1">${prog.lastAccuracy}%</span></span>
+          <span class="tabular-nums text-[11px]">${formatShortDate(prog.lastAnsweredAt)}</span>
+        </summary>
+        <div class="mt-3 pt-2.5 border-t border-rule/70 dark:border-[#252E36] space-y-2.5">
+          ${renderAnswerSnapshotHtml(item, prog.lastAnswer)}
+          ${older.length ? `
+            <div class="pt-2 border-t border-rule/70 dark:border-[#252E36] space-y-2">
+              <div class="text-[11px] font-semibold text-muted dark:text-[#93A0AB]">Earlier attempts (${older.length})</div>
+              ${older.map(h => `
+                <div class="p-2 rounded bg-white/80 dark:bg-[#161C22] border border-rule/70 dark:border-[#252E36] space-y-1">
+                  <div class="flex items-center justify-between text-[11px] text-muted dark:text-[#93A0AB] tabular-nums">
+                    <span>${formatShortDate(h.ts)}</span>
+                    <span class="font-semibold">${h.accuracy}%</span>
+                  </div>
+                  ${renderAnswerSnapshotHtml(item, h.answer)}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      </details>`;
+  }
+
+  function getFilteredBankItems() {
+    const all = getAllItems();
+    const rawQ = (ui.bankSearch || '').trim().toLowerCase();
+    const numMatch = rawQ.match(/^#?(\d{1,3})$/);
+    return all.filter(it => {
+      if (ui.bankTopic !== 'ALL' && it.topicId !== ui.bankTopic) return false;
+      if (ui.bankType !== 'ALL' && it.type !== ui.bankType) return false;
+      const p = getProgress(it.id);
+      const flagged = !!(store.flagged && store.flagged[it.id]);
+      if (ui.bankStatus === 'unanswered' && p && p.attempts > 0) return false;
+      if (ui.bankStatus === 'answered' && (!p || !p.attempts)) return false;
+      if (ui.bankStatus === 'saved' && (!p || !p.lastAnswer)) return false;
+      if (ui.bankStatus === 'weak' && !isItemWeak(it)) return false;
+      if (ui.bankStatus === 'mastered' && (!p || p.lastAccuracy < 80)) return false;
+      if (ui.bankStatus === 'flagged' && !flagged) return false;
+      if (rawQ) {
+        const qn = formatQNum(it).toLowerCase();
+        if (numMatch) {
+          const target = parseInt(numMatch[1], 10);
+          if (it.qNum !== target && !qn.includes(numMatch[1])) return false;
+        } else {
+          const savedTxt = (p && p.lastAnswer && p.lastAnswer.text) ? p.lastAnswer.text.toLowerCase() : '';
+          const hay = `${qn} ${it.topicId.toLowerCase()} ${(it.prompt || '').toLowerCase()} ${(it.source || '').toLowerCase()} ${((it.model && it.model.core) || '').toLowerCase()} ${savedTxt}`;
+          if (!hay.includes(rawQ)) return false;
+        }
+      }
+      return true;
+    });
+  }
+
+  function renderBank() {
+    const all = getAllItems();
+    const filtered = getFilteredBankItems();
+    const limit = ui.bankLimit || 50;
+    const shown = filtered.slice(0, limit);
+    const hasFilters = !!(ui.bankSearch || ui.bankTopic !== 'ALL' || ui.bankStatus !== 'ALL' || ui.bankType !== 'ALL');
+    const savedCount = all.filter(it => { const p = getProgress(it.id); return p && p.lastAnswer; }).length;
+
+    return `
+      <div class="space-y-6 anim-view">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-rule dark:border-[#252E36]">
+          <div>
+            <h1 class="font-display text-3xl font-medium tracking-tight text-ink dark:text-[#ECEFEE]">Question bank</h1>
+            <p class="mt-1 text-xs text-muted dark:text-[#93A0AB] tabular-nums">Showing ${filtered.length} of ${all.length} questions · ${savedCount} with saved answers</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            ${hasFilters ? `<button id="bankResetBtn" class="px-3 py-2 rounded-md text-xs font-medium border border-rule dark:border-[#252E36] text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white transition-colors">Clear filters</button>` : ''}
+            <button id="bankPracticeFilteredBtn" ${!filtered.length ? 'disabled' : ''} class="px-4 py-2 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover disabled:opacity-40 transition-colors">
+              Practice filtered (${filtered.length})
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <div class="md:col-span-5 relative">
+            <input id="bankSearchInput" type="search" value="${escapeHtml(ui.bankSearch || '')}" placeholder="Search #number (e.g. #42), keyword, slide, or your answer..." class="w-full pl-9 pr-3 py-2 rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-xs text-ink dark:text-[#ECEFEE] focus:outline-none focus:border-plum dark:focus:border-plum-dark" />
+            <svg class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+          </div>
+          <select id="bankTopicFilter" class="md:col-span-3 px-3 py-2 rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-xs text-ink dark:text-[#ECEFEE]">
+            <option value="ALL" ${ui.bankTopic === 'ALL' ? 'selected' : ''}>All lectures (L01–L12)</option>
+            ${TOPICS.map((t, idx) => `<option value="${t.id}" ${ui.bankTopic === t.id ? 'selected' : ''}>L${String(idx + 1).padStart(2, '0')} · ${escapeHtml(t.title)}</option>`).join('')}
+          </select>
+          <select id="bankStatusFilter" class="md:col-span-2 px-3 py-2 rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-xs text-ink dark:text-[#ECEFEE]">
+            <option value="ALL" ${ui.bankStatus === 'ALL' ? 'selected' : ''}>All status</option>
+            <option value="unanswered" ${ui.bankStatus === 'unanswered' ? 'selected' : ''}>Unanswered</option>
+            <option value="answered" ${ui.bankStatus === 'answered' ? 'selected' : ''}>Answered</option>
+            <option value="saved" ${ui.bankStatus === 'saved' ? 'selected' : ''}>Has saved answer</option>
+            <option value="weak" ${ui.bankStatus === 'weak' ? 'selected' : ''}>Weak (&lt;75%)</option>
+            <option value="mastered" ${ui.bankStatus === 'mastered' ? 'selected' : ''}>Mastered (≥80%)</option>
+            <option value="flagged" ${ui.bankStatus === 'flagged' ? 'selected' : ''}>Flagged</option>
+          </select>
+          <select id="bankTypeFilter" class="md:col-span-2 px-3 py-2 rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-xs text-ink dark:text-[#ECEFEE]">
+            <option value="ALL" ${ui.bankType === 'ALL' ? 'selected' : ''}>All types</option>
+            <option value="free_recall" ${ui.bankType === 'free_recall' ? 'selected' : ''}>Free recall</option>
+            <option value="compare" ${ui.bankType === 'compare' ? 'selected' : ''}>Compare</option>
+            <option value="fill_blank" ${ui.bankType === 'fill_blank' ? 'selected' : ''}>Fill blank</option>
+            <option value="sequence" ${ui.bankType === 'sequence' ? 'selected' : ''}>Sequence</option>
+            <option value="spatial" ${ui.bankType === 'spatial' ? 'selected' : ''}>Spatial</option>
+          </select>
+        </div>
+
+        <!-- Question List -->
+        ${!shown.length ? `
+          <div class="bench-sheet rounded-lg p-8 text-center text-sm text-muted dark:text-[#93A0AB]">No matching questions.</div>
+        ` : `
+          <div class="bench-sheet rounded-lg overflow-hidden divide-y divide-rule dark:divide-[#252E36]">
+            ${shown.map(it => {
+              const p = getProgress(it.id);
+              const tp = getTopicById(it.topicId);
+              const flagged = !!(store.flagged && store.flagged[it.id]);
+              const cleanPrompt = it.prompt.replace(/^(?:CLINICAL\s+)?(?:PERTURBATION|DISCRIMINATION DRILL|MECHANISTIC SAQ|INTEGRATIVE SAQ|CLINICAL SAQ|CLINICAL APPLICATION|CONCEPT CHECK|TARGETED RECALL)(?:\s*\([^)]*\))?\s*:\s*/i, '');
+              return `
+                <div class="px-4 py-3.5 hover:bg-paper/45 dark:hover:bg-[#1A222A]/60 transition-colors">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1.5 min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                        <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-plum-soft dark:bg-plum/25 text-plum dark:text-plum-dark">${formatQNum(it)}</span>
+                        <span class="font-semibold text-ink dark:text-[#ECEFEE]">${tp.code}</span>
+                        ${formatTypeBadge(it.type)}
+                        ${it.isSaq ? '<span class="font-medium text-ochre dark:text-ochre-dark">Past SAQ</span>' : ''}
+                        ${flagged ? '<span class="font-semibold text-ochre dark:text-ochre-dark">★ Flagged</span>' : ''}
+                        ${p ? `<span class="tabular-nums font-semibold ${p.lastAccuracy >= 80 ? 'text-sage dark:text-sage-dark' : p.lastAccuracy >= 60 ? 'text-ochre dark:text-ochre-dark' : 'text-plum dark:text-plum-dark'}">${p.lastAccuracy}% (${p.attempts}×)</span>` : '<span class="text-muted dark:text-[#93A0AB]">New</span>'}
+                      </div>
+                      <div class="text-sm text-ink dark:text-[#ECEFEE] leading-snug">${escapeHtml(cleanPrompt)}</div>
+                      ${it.source ? `<div class="text-[11px] text-sage dark:text-sage-dark">${escapeHtml(it.source)}</div>` : ''}
+                      ${p && p.lastAnswer ? `
+                        <details class="pt-1 text-xs">
+                          <summary class="cursor-pointer font-medium text-plum dark:text-plum-dark hover:underline select-none">Saved answer (${formatShortDate(p.lastAnsweredAt)})</summary>
+                          <div class="mt-2 p-3 rounded-md bg-paper/75 dark:bg-[#0F1418] border border-rule dark:border-[#252E36]">
+                            ${renderAnswerSnapshotHtml(it, p.lastAnswer)}
+                          </div>
+                        </details>
+                      ` : ''}
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button data-bank-open="${it.id}" class="px-3 py-1.5 rounded-md text-xs font-semibold border border-rule dark:border-[#252E36] text-ink dark:text-[#ECEFEE] hover:border-plum dark:hover:border-plum-dark hover:text-plum dark:hover:text-plum-dark transition-colors">
+                        Open
+                      </button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+          ${filtered.length > shown.length ? `
+            <div class="text-center pt-1">
+              <button id="bankLoadMoreBtn" class="px-4 py-2 rounded-md text-xs font-semibold border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-ink dark:text-[#ECEFEE] hover:border-plum dark:hover:border-plum-dark transition-colors">
+                Show more (${filtered.length - shown.length} remaining)
+              </button>
+            </div>
+          ` : ''}
+        `}
+      </div>`;
+  }
+
+  function bindBankEvents() {
+    const searchEl = document.getElementById('bankSearchInput');
+    if (searchEl) {
+      searchEl.addEventListener('input', e => {
+        ui.bankSearch = e.target.value;
+        ui.bankLimit = 50;
+        const pos = e.target.selectionStart;
+        render();
+        const next = document.getElementById('bankSearchInput');
+        if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch (_) {} }
+      });
+    }
+    const bindSel = (id, key) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', e => { ui[key] = e.target.value; ui.bankLimit = 50; render(); });
+    };
+    bindSel('bankTopicFilter', 'bankTopic');
+    bindSel('bankStatusFilter', 'bankStatus');
+    bindSel('bankTypeFilter', 'bankType');
+    const resetBtn = document.getElementById('bankResetBtn');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      ui.bankSearch = ''; ui.bankTopic = 'ALL'; ui.bankStatus = 'ALL'; ui.bankType = 'ALL'; ui.bankLimit = 50; render();
+    });
+    const moreBtn = document.getElementById('bankLoadMoreBtn');
+    if (moreBtn) moreBtn.addEventListener('click', () => { ui.bankLimit = (ui.bankLimit || 50) + 50; render(); });
+    const pracBtn = document.getElementById('bankPracticeFilteredBtn');
+    if (pracBtn) pracBtn.addEventListener('click', () => {
+      const list = getFilteredBankItems();
+      if (!list.length) return;
+      ui.mode = 'drill';
+      ui.queue = list.map(x => x.id);
+      ui.queueIdx = 0;
+      loadActiveItem(ui.queue[0]);
+      render();
+    });
+    document.querySelectorAll('[data-bank-open]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.bankOpen;
+        const list = getFilteredBankItems().map(x => x.id);
+        const idx = list.indexOf(targetId);
+        ui.mode = 'drill';
+        ui.queue = list.length ? list : [targetId];
+        ui.queueIdx = idx >= 0 ? idx : 0;
+        loadActiveItem(targetId);
+        render();
+      });
+    });
+  }
+
 
   function renderDashboard() {
     const allItems = getAllItems();
@@ -23641,7 +23991,7 @@
                     return `
                       <button data-launch-item="${it.id}" class="w-full text-left px-4 py-3.5 hover:bg-paper/70 dark:hover:bg-[#1C242C] transition-colors">
                         <div class="flex items-center justify-between gap-2 mb-1 text-xs">
-                          <span class="font-semibold text-plum dark:text-plum-dark">${tp.code}: ${escapeHtml(tp.title)}</span>
+                          <span class="font-semibold text-plum dark:text-plum-dark"><span class="font-mono mr-1.5">${formatQNum(it)}</span>${tp.code}: ${escapeHtml(tp.title)}</span>
                           ${formatTypeBadge(it.type)}
                         </div>
                         <div class="text-sm text-ink dark:text-[#ECEFEE] line-clamp-2 leading-snug">${escapeHtml(cleanP)}</div>
@@ -27277,6 +27627,9 @@
             </div>
           ` : ''}
 
+          <!-- Submitted Answer Comparison -->
+          ${renderSubmittedAnswerSection(item, p)}
+
           <!-- ADHD-Friendly Layered Explanation -->
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-rule dark:border-[#252E36]">
@@ -27388,6 +27741,7 @@
           <!-- Quiet Metadata Header -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-rule dark:border-[#252E36] text-xs">
             <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-plum-soft dark:bg-plum/25 text-plum dark:text-plum-dark">${formatQNum(item)}</span>
               <span class="font-semibold text-plum dark:text-plum-dark">Lecture ${topicNum}: ${escapeHtml(topic.title)}</span>
               ${formatTypeBadge(item.type)}
               ${formattedPrompt.tag ? `<span class="text-muted dark:text-[#93A0AB]">${escapeHtml(formattedPrompt.tag)}</span>` : ''}
@@ -27428,6 +27782,7 @@
             ` : '';
           })() : ''}
 
+          ${!ui.graded ? renderPreviousAnswerDrawer(item, p) : ''}
           <!-- Pre-Answer Confidence Bet & Action Bar -->
           ${!ui.graded ? `
             <div class="mt-5 pt-4 border-t border-rule/80 dark:border-[#252E36] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -27716,6 +28071,7 @@
     const root = document.getElementById('appRoot');
     if (ui.mode === 'dashboard') root.innerHTML = renderDashboard();
     else if (ui.mode === 'learn') root.innerHTML = renderLearn();
+    else if (ui.mode === 'bank') root.innerHTML = renderBank();
     else if (ui.mode === 'exam') root.innerHTML = renderMockExam();
     else root.innerHTML = renderActiveWorkspace();
     bindViewEvents();
@@ -27739,8 +28095,25 @@
     }
     if (item.type === 'compare') {
       const parts = [];
-      document.querySelectorAll('[data-cmp-field]').forEach(ta => parts.push(ta.value));
-      return { text: parts.join(' ') };
+      const rowMap = {};
+      document.querySelectorAll('[data-cmp-field]').forEach(ta => {
+        const key = ta.dataset.cmpField || '';
+        parts.push(ta.value);
+        const m = key.match(/^(.+)_(a|b)$/i);
+        if (m) {
+          if (!rowMap[m[1]]) rowMap[m[1]] = { id: m[1], valA: '', valB: '' };
+          if (m[2].toLowerCase() === 'a') rowMap[m[1]].valA = ta.value;
+          else rowMap[m[1]].valB = ta.value;
+        }
+      });
+      const comparePairs = (item.fields || []).map(f => ({
+        label: f.label,
+        labelA: item.entityA || 'A',
+        labelB: item.entityB || 'B',
+        valA: (rowMap[f.id] && rowMap[f.id].valA) || '',
+        valB: (rowMap[f.id] && rowMap[f.id].valB) || ''
+      }));
+      return { text: parts.join(' '), comparePairs };
     }
     if (item.type === 'spatial') {
       const el = document.getElementById('spatialWhyInput');
@@ -27766,7 +28139,9 @@
     const prevProg = getProgress(item.id);
     const prevAcc = prevProg ? prevProg.lastAccuracy : null;
     const autoConf = res.accuracy >= 85 ? 3 : res.accuracy >= 60 ? 2 : 1;
-    recordAttempt(item.id, res.accuracy, res.completeness, elapsedMs, autoConf);
+    const answerSnap = buildAnswerSnapshot(item, payload);
+    ui.lastSubmittedAnswer = answerSnap;
+    recordAttempt(item.id, res.accuracy, res.completeness, elapsedMs, autoConf, answerSnap);
     ui.graded = true;
     ui.lastResult = res;
     if (res.accuracy >= 75) {
@@ -27997,6 +28372,7 @@
       });
     });
     bindMindmapEvents();
+    bindBankEvents();
     bind('drillMapNodeBtn', () => {
       const btn = document.getElementById('drillMapNodeBtn');
       if (!btn) return;
@@ -28288,6 +28664,7 @@
     if (k === 'd') switchMode('dashboard');
     else if (k === 'l') switchMode('learn');
     else if (k === 'q') switchMode('drill');
+    else if (k === 'b') switchMode('bank');
     else if (k === 'a') switchMode('apply');
     else if (k === 'v') switchMode('review');
   });
