@@ -23470,6 +23470,34 @@
     return '#' + String(n).padStart(3, '0');
   }
 
+
+  function getPastPaperYears(item) {
+    if (!item) return [];
+    if (Array.isArray(item.ppYears)) return item.ppYears;
+    const blob = `${item.prompt || ''} ${item.source || ''} ${(item.model && item.model.clinical) || ''} ${(item.model && item.model.mechanism) || ''}`;
+    const found = [];
+    const seen = new Set();
+    // Match patterns like "24-25 Q16", "2022-23", "2025-26", "2014–2018", "26-27 Q1"
+    const re = /\b(?:20\d{2}\s*[–-]\s*(?:20)?\d{2}|\d{2}-\d{2}(?:\s+Q[\d/]+)?)\b/g;
+    let m;
+    while ((m = re.exec(blob)) !== null) {
+      const tok = m[0].replace(/\s+/g, ' ').trim();
+      if (!seen.has(tok)) { seen.add(tok); found.push(tok); }
+    }
+    return found;
+  }
+
+  function renderPastPaperBadge(item) {
+    if (!item) return '';
+    const years = getPastPaperYears(item);
+    const blob = `${item.prompt || ''} ${(item.model && item.model.clinical) || ''}`;
+    const isPP = Boolean(item.isSaq || years.length || /翻炒題|past[- ]paper|past\s+saq/i.test(blob));
+    if (!isPP) return '';
+    const prefix = item.isSaq ? 'Past SAQ' : 'Past PP';
+    const label = years.length ? `${prefix} · ${years.join(', ')}` : prefix;
+    return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-ochre-soft/80 dark:bg-ochre/20 text-ochre dark:text-ochre-dark font-semibold">${escapeHtml(label)}</span>`;
+  }
+
   function formatShortDate(ts) {
     if (!ts) return '';
     try {
@@ -24044,7 +24072,7 @@
                         <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-plum-soft dark:bg-plum/25 text-plum dark:text-plum-dark">${formatQNum(it)}</span>
                         <span class="font-semibold text-ink dark:text-[#ECEFEE]">${tp.code}</span>
                         ${formatTypeBadge(it.type)}
-                        ${it.isSaq ? '<span class="font-medium text-ochre dark:text-ochre-dark">Past SAQ</span>' : ''}
+                        ${renderPastPaperBadge(it)}
                         ${flagged ? '<span class="font-semibold text-ochre dark:text-ochre-dark">★ Flagged</span>' : ''}
                         ${p ? `<span class="tabular-nums font-semibold ${p.lastAccuracy >= 80 ? 'text-sage dark:text-sage-dark' : p.lastAccuracy >= 60 ? 'text-ochre dark:text-ochre-dark' : 'text-plum dark:text-plum-dark'}">${p.lastAccuracy}% (${p.attempts}×)</span>` : '<span class="text-muted dark:text-[#93A0AB]">New</span>'}
                       </div>
@@ -24178,10 +24206,18 @@
       <div class="p-3.5 rounded-md bg-paper/50 dark:bg-[#0F1418] border border-rule dark:border-[#252E36]">
         <div class="text-xs font-semibold text-muted dark:text-[#93A0AB] mb-2">${escapeHtml(f.label)}</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          <textarea data-cmp-field="${f.key}_a" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderA || item.pairA + '...')}"
-            class="w-full rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] p-2.5 text-sm text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:border-plum dark:focus:border-plum-dark transition-colors"></textarea>
-          <textarea data-cmp-field="${f.key}_b" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderB || item.pairB + '...')}"
-            class="w-full rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] p-2.5 text-sm text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:border-sage dark:focus:border-sage-dark transition-colors"></textarea>
+          ${(() => {
+            const pairSnap = ui.graded && ui.lastSubmittedAnswer && Array.isArray(ui.lastSubmittedAnswer.comparePairs)
+              ? ui.lastSubmittedAnswer.comparePairs.find(cp => cp.label === f.label) : null;
+            const valA = pairSnap ? (pairSnap.valA || '') : '';
+            const valB = pairSnap ? (pairSnap.valB || '') : '';
+            const lockCls = ui.graded ? 'opacity-85 cursor-default bg-paper/75 dark:bg-[#0F1418]' : 'bg-white dark:bg-[#161C22]';
+            return `
+              <textarea data-cmp-field="${f.key}_a" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderA || item.pairA + '...')}"
+                class="w-full rounded-md border border-rule dark:border-[#252E36] ${lockCls} p-2.5 text-sm text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:border-plum dark:focus:border-plum-dark transition-colors">${escapeHtml(valA)}</textarea>
+              <textarea data-cmp-field="${f.key}_b" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderB || item.pairB + '...')}"
+                class="w-full rounded-md border border-rule dark:border-[#252E36] ${lockCls} p-2.5 text-sm text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:border-sage dark:focus:border-sage-dark transition-colors">${escapeHtml(valB)}</textarea>`;
+          })()}
         </div>
       </div>
     `).join('');
@@ -24267,7 +24303,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-plum-soft dark:bg-plum/25 text-plum dark:text-plum-dark">${formatQNum(item)}</span>
               <span class="font-semibold text-plum dark:text-plum-dark">Lecture ${topicNum}: ${escapeHtml(topic.title)}</span>
-              ${item.isSaq ? '<span class="font-medium text-ochre dark:text-ochre-dark">Past SAQ</span>' : ''}
+              ${renderPastPaperBadge(item)}
             </div>
             ${item.source ? `<span class="text-sage dark:text-sage-dark font-medium">${escapeHtml(item.source)}</span>` : ''}
           </div>
@@ -24698,7 +24734,7 @@
                       <div class="flex items-center gap-2 text-xs">
                         <span class="font-semibold text-plum dark:text-plum-dark">${topic.code}</span>
                         ${formatTypeBadge(item.type)}
-                        ${item.isSaq ? '<span class="text-[11px] font-medium text-ochre dark:text-ochre-dark">Past SAQ</span>' : ''}
+                        ${renderPastPaperBadge(item)}
                       </div>
                       <span class="text-xs tabular-nums shrink-0 ${!p ? 'text-muted dark:text-[#93A0AB]' : p.lastAccuracy >= 80 ? 'text-sage dark:text-sage-dark font-semibold' : 'text-plum dark:text-plum-dark font-semibold'}">${p ? p.lastAccuracy + '%' : 'New'}</span>
                     </div>
@@ -28135,10 +28171,12 @@
 
     let inputHtml = '';
     if (item.type === 'free_recall') {
+      const savedVal = (ui.graded && ui.lastSubmittedAnswer && !ui.mentalRevealed) ? (ui.lastSubmittedAnswer.text || '') : '';
       inputHtml = `
         <div class="space-y-1.5">
+          ${ui.graded && !ui.mentalRevealed ? `<div class="flex items-center justify-between text-[11px] text-muted dark:text-[#93A0AB]"><span>Your answer (locked)</span><span class="font-semibold text-sage dark:text-sage-dark">Submitted</span></div>` : ''}
           <textarea id="freeRecallInput" rows="5" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(item.placeholder || 'Write your answer from memory...')}"
-            class="w-full rounded-md border border-rule dark:border-[#252E36] bg-paper/50 dark:bg-[#0F1418] p-4 text-[15px] text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:bg-white dark:focus:bg-[#0F1418] focus:border-plum dark:focus:border-plum-dark leading-relaxed transition-colors"></textarea>
+            class="w-full rounded-md border border-rule dark:border-[#252E36] ${ui.graded ? 'bg-paper/75 dark:bg-[#0F1418] opacity-90 cursor-default' : 'bg-paper/50 dark:bg-[#0F1418] focus:bg-white dark:focus:bg-[#0F1418]'} p-4 text-[15px] text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:border-plum dark:focus:border-plum-dark leading-relaxed transition-colors">${escapeHtml(savedVal)}</textarea>
           ${!ui.graded ? `<div class="flex items-center justify-between gap-2">${renderVoiceBtnHtml('freeRecallInput')}<span id="wordCountHint" class="text-[11px] tabular-nums text-muted dark:text-[#93A0AB]">0 words</span></div>` : ''}
         </div>
       `;
@@ -28149,8 +28187,8 @@
             <div class="p-4 rounded-md bg-paper/60 dark:bg-[#0F1418] border border-rule dark:border-[#252E36] text-[15px] leading-relaxed">
               <span class="text-xs font-semibold tabular-nums text-plum dark:text-plum-dark mr-2">${idx + 1}.</span>
               <span>${escapeHtml(b.before)}</span>
-              <input data-blank-id="${b.id}" type="text" autocomplete="off" ${ui.graded ? 'readonly' : ''} placeholder="type term"
-                class="mx-1.5 my-1 px-2.5 py-1 w-44 sm:w-52 rounded border border-plum/50 dark:border-plum-dark/50 bg-white dark:bg-[#161C22] text-sm font-semibold text-ink dark:text-[#ECEFEE]"/>
+              <input data-blank-id="${b.id}" type="text" autocomplete="off" ${ui.graded ? 'readonly' : ''} value="${escapeHtml((ui.graded && ui.lastSubmittedAnswer && ui.lastSubmittedAnswer.blanks && ui.lastSubmittedAnswer.blanks[b.id]) || '')}" placeholder="type term"
+                class="mx-1.5 my-1 px-2.5 py-1 w-44 sm:w-52 rounded border border-plum/50 dark:border-plum-dark/50 ${ui.graded ? 'bg-paper/80 dark:bg-[#0F1418] opacity-90 cursor-default' : 'bg-white dark:bg-[#161C22]'} text-sm font-semibold text-ink dark:text-[#ECEFEE]"/>
               <span>${escapeHtml(b.after)}</span>
             </div>
           `).join('')}
@@ -28176,7 +28214,7 @@
         <div>
           <div class="text-xs font-semibold text-muted dark:text-[#93A0AB] mb-2">2. Explain why each step drives the next</div>
           <textarea id="seqWhyInput" rows="3" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(item.whyPlaceholder || 'Explain the causal link...')}"
-            class="w-full rounded-md border border-rule dark:border-[#252E36] bg-paper/50 dark:bg-[#0F1418] p-3.5 text-sm text-ink dark:text-[#ECEFEE] focus:bg-white dark:focus:bg-[#0F1418] focus:border-plum transition-colors"></textarea>
+            class="w-full rounded-md border border-rule dark:border-[#252E36] ${ui.graded ? 'bg-paper/75 dark:bg-[#0F1418] opacity-90 cursor-default' : 'bg-paper/50 dark:bg-[#0F1418] focus:bg-white dark:focus:bg-[#0F1418]'} p-3.5 text-sm text-ink dark:text-[#ECEFEE] focus:border-plum transition-colors">${escapeHtml((ui.graded && ui.lastSubmittedAnswer && !ui.mentalRevealed) ? (ui.lastSubmittedAnswer.text || '') : '')}</textarea>
         </div>
       `;
     } else if (item.type === 'compare') {
@@ -28189,12 +28227,20 @@
           ${item.fields.map(f => `
             <div class="p-4 rounded-md bg-paper/50 dark:bg-[#0F1418] border border-rule dark:border-[#252E36]">
               <div class="text-xs font-semibold text-muted dark:text-[#93A0AB] mb-2">${escapeHtml(f.label)}</div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <textarea data-cmp-field="${f.key}_a" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderA)}"
-                  class="w-full rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] p-2.5 text-sm text-ink dark:text-[#ECEFEE]"></textarea>
-                <textarea data-cmp-field="${f.key}_b" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderB)}"
-                  class="w-full rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] p-2.5 text-sm text-ink dark:text-[#ECEFEE]"></textarea>
-              </div>
+              ${(() => {
+                const pairSnap = (ui.graded && ui.lastSubmittedAnswer && !ui.mentalRevealed && Array.isArray(ui.lastSubmittedAnswer.comparePairs))
+                  ? ui.lastSubmittedAnswer.comparePairs.find(cp => cp.label === f.label) : null;
+                const valA = pairSnap ? (pairSnap.valA || '') : '';
+                const valB = pairSnap ? (pairSnap.valB || '') : '';
+                const cls = ui.graded ? 'bg-paper/75 dark:bg-[#0F1418] opacity-90 cursor-default' : 'bg-white dark:bg-[#161C22]';
+                return `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <textarea data-cmp-field="${f.key}_a" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderA)}"
+                      class="w-full rounded-md border border-rule dark:border-[#252E36] ${cls} p-2.5 text-sm text-ink dark:text-[#ECEFEE]">${escapeHtml(valA)}</textarea>
+                    <textarea data-cmp-field="${f.key}_b" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderB)}"
+                      class="w-full rounded-md border border-rule dark:border-[#252E36] ${cls} p-2.5 text-sm text-ink dark:text-[#ECEFEE]">${escapeHtml(valB)}</textarea>
+                  </div>`;
+              })()}
             </div>
           `).join('')}
         </div>
@@ -28209,7 +28255,7 @@
           ${renderSpatialSvg(item.diagramId, ui.spatialSelected, item.targetIds, ui.graded)}
         </div>
         <textarea id="spatialWhyInput" rows="3" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(item.whyPlaceholder || 'Explain the structure-function link...')}"
-          class="w-full rounded-md border border-rule dark:border-[#252E36] bg-paper/50 dark:bg-[#0F1418] p-3.5 text-sm text-ink dark:text-[#ECEFEE]"></textarea>
+          class="w-full rounded-md border border-rule dark:border-[#252E36] ${ui.graded ? 'bg-paper/75 dark:bg-[#0F1418] opacity-90 cursor-default' : 'bg-paper/50 dark:bg-[#0F1418] focus:bg-white dark:focus:bg-[#0F1418]'} p-3.5 text-sm text-ink dark:text-[#ECEFEE] focus:border-plum transition-colors">${escapeHtml((ui.graded && ui.lastSubmittedAnswer && !ui.mentalRevealed) ? (ui.lastSubmittedAnswer.text || '') : '')}</textarea>
       `;
     }
 
@@ -28273,6 +28319,21 @@
             </div>
           ` : ''}
 
+          <!-- Attached Answer Marks & Model Points Reference (directly below locked textbox) -->
+          ${renderSubmittedAnswerSection(item, p)}
+          ${!ui.simpleExplain && item.model && item.model.core ? `
+            <div class="p-4 rounded-md bg-plum-soft/45 dark:bg-plum/15 border border-plum/25 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-plum dark:text-plum-dark">Model answer &amp; key points</span>
+                ${item.source ? `<span class="text-[11px] font-medium text-sage dark:text-sage-dark">${escapeHtml(item.source)}</span>` : ''}
+              </div>
+              <div class="text-sm font-medium text-ink dark:text-[#ECEFEE] leading-snug">${escapeHtml(buildOneLineTakeaway(item.model.core))}</div>
+              <div class="pt-1 border-t border-plum/15 dark:border-plum-dark/20">
+                ${formatSkimmableBullets(item.model.core)}
+              </div>
+            </div>
+          ` : ''}
+
           <!-- ADHD-Friendly Gap-First Diagnostic (Missed Points Highlighted First) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div class="p-3.5 rounded-md border ${r.missingList.length || r.inaccurateList.length ? 'border-ochre/40 bg-ochre-soft/50 dark:bg-ochre/10' : 'border-sage/35 bg-sage-soft/45 dark:bg-sage/10'} space-y-2">
@@ -28307,9 +28368,6 @@
               ` : ''}
             </div>
           ` : ''}
-
-          <!-- Submitted Answer Comparison -->
-          ${renderSubmittedAnswerSection(item, p)}
 
           <!-- ADHD-Friendly Layered Explanation -->
           <div class="space-y-4">
@@ -28426,7 +28484,7 @@
               <span class="font-semibold text-plum dark:text-plum-dark">Lecture ${topicNum}: ${escapeHtml(topic.title)}</span>
               ${formatTypeBadge(item.type)}
               ${formattedPrompt.tag ? `<span class="text-muted dark:text-[#93A0AB]">${escapeHtml(formattedPrompt.tag)}</span>` : ''}
-              ${item.isSaq ? '<span class="font-medium text-ochre dark:text-ochre-dark">Past SAQ</span>' : ''}
+              ${renderPastPaperBadge(item)}
             </div>
             <div class="flex items-center gap-3 text-muted dark:text-[#93A0AB] tabular-nums">
               <button id="flagItemBtn" type="button" title="Flag this question for pre-exam review" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border transition-colors ${store.flagged && store.flagged[item.id] ? 'border-ochre/50 bg-ochre-soft/70 dark:bg-ochre/20 text-ochre dark:text-ochre-dark font-semibold' : 'border-transparent hover:border-rule dark:hover:border-[#252E36] text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white'}">
