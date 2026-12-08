@@ -22310,6 +22310,11 @@
     filtersOpen: false,
     selectedMapNode: null,
     lastSubmittedAnswer: null,
+    mentalRecallMode: false,
+    mentalRevealed: false,
+    mentalRated: false,
+    mentalRatingVal: null,
+    pairsScope: 'hy',
     bankSearch: '',
     bankTopic: 'ALL',
     bankStatus: 'ALL',
@@ -23277,6 +23282,10 @@
     ui.graded = false;
     ui.lastResult = null;
     ui.lastSubmittedAnswer = null;
+    ui.mentalRevealed = false;
+    ui.mentalRated = false;
+    ui.mentalRatingVal = null;
+    if (typeof stopVoiceDictation === 'function') stopVoiceDictation();
     ui.lastXpEvent = null;
     ui.timedExpired = false;
     ui.preConf = null;
@@ -23453,7 +23462,7 @@
   }
 
   // =========================================================================
-  // QUESTION NUMBERING (#001-#420), SAVED ANSWERS & QUESTION BANK VIEW
+  // QUESTION NUMBERING (#001-#420), SAVED ANSWERS, BANK, VOICE, FLIP & OVERRIDE
   // =========================================================================
   function formatQNum(item) {
     if (!item) return '#000';
@@ -23513,7 +23522,6 @@
     if (!str) return '—';
     if (!matchedTerms || !matchedTerms.length) return escapeHtml(str);
 
-    // Lowercase char-for-char normalized copy (same length as str) for exact index mapping
     const lower = str.toLowerCase().replace(/[’‘`]/g, "'").replace(/[–—]/g, '-');
     const ranges = [];
     matchedTerms.forEach(h => {
@@ -23529,7 +23537,6 @@
     });
     if (!ranges.length) return escapeHtml(str);
 
-    // Merge overlapping/adjacent ranges
     ranges.sort((a, b) => a.start - b.start || b.end - a.end);
     const merged = [];
     for (const r of ranges) {
@@ -23633,6 +23640,20 @@
   }
 
   function renderSubmittedAnswerSection(item, prog) {
+    if (ui.mentalRevealed) {
+      return `
+        <div class="p-4 rounded-md bg-paper/75 dark:bg-[#0F1418] border border-plum/30 dark:border-plum-dark/35 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-ink dark:text-[#ECEFEE]">Mental recall self-check</span>
+            ${ui.mentalRated ? `<span class="text-[11px] font-semibold text-sage dark:text-sage-dark">Logged (${ui.lastResult ? ui.lastResult.accuracy : 0}%)</span>` : `<span class="text-[11px] text-muted dark:text-[#93A0AB]">Rate how well you recalled it</span>`}
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-mental-rate="95" class="px-3 py-2 rounded-md text-xs font-semibold border transition-colors ${ui.mentalRatingVal === 95 ? 'bg-sage text-white border-sage' : 'border-sage/40 bg-sage-soft/60 dark:bg-sage/15 text-sage dark:text-sage-dark hover:bg-sage hover:text-white'}">Got it (95%)</button>
+            <button data-mental-rate="65" class="px-3 py-2 rounded-md text-xs font-semibold border transition-colors ${ui.mentalRatingVal === 65 ? 'bg-ochre text-white border-ochre' : 'border-ochre/40 bg-ochre-soft/60 dark:bg-ochre/15 text-ochre dark:text-ochre-dark hover:bg-ochre hover:text-white'}">Shaky (65%)</button>
+            <button data-mental-rate="30" class="px-3 py-2 rounded-md text-xs font-semibold border transition-colors ${ui.mentalRatingVal === 30 ? 'bg-plum text-white border-plum' : 'border-plum/40 bg-plum-soft/60 dark:bg-plum/15 text-plum dark:text-plum-dark hover:bg-plum hover:text-white'}">Missed (30%)</button>
+          </div>
+        </div>`;
+    }
     const snap = ui.lastSubmittedAnswer || (prog && prog.lastAnswer);
     if (!snap) return '';
     const hist = (prog && Array.isArray(prog.answerHistory)) ? prog.answerHistory : [];
@@ -23699,6 +23720,225 @@
       </details>`;
   }
 
+  // ---- Voice-to-Text Dictation (Web Speech API) ----
+  let _voiceRec = null;
+  let _voiceTargetId = null;
+
+  function stopVoiceDictation() {
+    if (_voiceRec) {
+      try { _voiceRec.stop(); } catch (_) {}
+      _voiceRec = null;
+    }
+    _voiceTargetId = null;
+    document.querySelectorAll('[data-voice-target]').forEach(btn => {
+      btn.classList.remove('bg-plum', 'text-white', 'border-plum', 'animate-pulse');
+      const lbl = btn.querySelector('[data-voice-lbl]');
+      if (lbl) lbl.textContent = 'Dictate';
+    });
+  }
+
+  function toggleVoiceDictation(targetId) {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      showToast('Voice dictation is not supported in this browser (try Chrome or Edge).');
+      return;
+    }
+    if (_voiceRec && _voiceTargetId === targetId) {
+      stopVoiceDictation();
+      return;
+    }
+    stopVoiceDictation();
+    const ta = document.getElementById(targetId);
+    if (!ta) return;
+
+    const rec = new SpeechRec();
+    rec.lang = 'en-US';
+    rec.continuous = true;
+    rec.interimResults = true;
+    _voiceRec = rec;
+    _voiceTargetId = targetId;
+
+    const basePrefix = ta.value ? (ta.value.trimEnd() + ' ') : '';
+    let finalChunk = '';
+
+    const btn = document.querySelector(`[data-voice-target="${targetId}"]`);
+    if (btn) {
+      btn.classList.add('bg-plum', 'text-white', 'border-plum', 'animate-pulse');
+      const lbl = btn.querySelector('[data-voice-lbl]');
+      if (lbl) lbl.textContent = 'Listening…';
+    }
+
+    rec.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) finalChunk += transcript.trim() + ' ';
+        else interim += transcript;
+      }
+      ta.value = (basePrefix + finalChunk + interim).trimStart();
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    rec.onerror = (ev) => {
+      if (ev.error !== 'aborted' && ev.error !== 'no-speech') {
+        showToast('Mic error: ' + ev.error);
+      }
+      stopVoiceDictation();
+    };
+    rec.onend = () => {
+      if (_voiceRec === rec) stopVoiceDictation();
+    };
+    try {
+      rec.start();
+    } catch (_) {
+      stopVoiceDictation();
+    }
+  }
+
+  function renderVoiceBtnHtml(targetId) {
+    return `
+      <button type="button" data-voice-target="${targetId}" title="Speak your answer aloud (voice-to-text)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-rule dark:border-[#252E36] text-[11px] font-medium text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white hover:border-plum/50 transition-colors">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path stroke-linecap="round" d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/></svg>
+        <span data-voice-lbl>Dictate</span>
+      </button>`;
+  }
+
+  // ---- Mental Recall Reveal & Self-Rating ----
+  function handleMentalReveal() {
+    const item = getItemById(ui.currentItemId);
+    if (!item || ui.graded) return;
+    stopVoiceDictation();
+    stopTimer();
+    ui.mentalRevealed = true;
+    ui.mentalRated = false;
+    ui.mentalRatingVal = null;
+    ui.graded = true;
+    ui.lastResult = {
+      accuracy: 0,
+      completeness: 0,
+      passedChecks: 0,
+      totalChecks: (item.conceptUnits || []).filter(u => !u.optional).length || 1,
+      correctList: [],
+      missingList: [],
+      inaccurateList: [],
+      triggerPrereq: false,
+      mentalMode: true
+    };
+    render();
+  }
+
+  function handleMentalRate(score) {
+    const item = getItemById(ui.currentItemId);
+    if (!item) return;
+    const elapsedMs = ui.attemptStartTs ? (Date.now() - ui.attemptStartTs) : 12000;
+    const prevProg = getProgress(item.id);
+    const prevAcc = prevProg ? prevProg.lastAccuracy : null;
+    const conf = score >= 90 ? 4 : score >= 60 ? 2 : 1;
+    const label = score >= 90 ? 'Got it' : score >= 60 ? 'Shaky' : 'Missed';
+    const snap = { type: item.type, text: `[Mental recall: ${label}]` };
+
+    ui.mentalRated = true;
+    ui.mentalRatingVal = score;
+    ui.lastSubmittedAnswer = snap;
+    ui.lastResult = {
+      ...(ui.lastResult || {}),
+      accuracy: score,
+      completeness: score,
+      passedChecks: score >= 90 ? 1 : 0,
+      totalChecks: 1,
+      correctList: score >= 90 ? ['Self-rated: Got it (mental recall)'] : [],
+      missingList: score < 90 ? [`Self-rated: ${label} — review key points below`] : [],
+      inaccurateList: [],
+      mentalMode: true
+    };
+    recordAttempt(item.id, score, score, elapsedMs, conf, snap);
+    if (score >= 75) {
+      ui.sessionStreak += 1;
+      if (ui.sessionStreak > ui.bestStreak) ui.bestStreak = ui.sessionStreak;
+    } else {
+      ui.sessionStreak = 0;
+    }
+    ui.sprintResults.push({ id: item.id, accuracy: score });
+    const sprintNow = ui.sprintResults.length === 5 && !ui.sprintDone;
+    if (ui.sprintResults.length >= 5) ui.sprintDone = true;
+    ui.lastXpEvent = awardStudyXp(item, ui.lastResult, prevAcc, elapsedMs, sprintNow);
+    render();
+  }
+
+  // ---- Self-Grade Override on Missed Rubric Points ----
+  function handleRubricOverride(missedIdx) {
+    const item = getItemById(ui.currentItemId);
+    const r = ui.lastResult;
+    if (!item || !r || !Array.isArray(r.missingList) || missedIdx < 0 || missedIdx >= r.missingList.length) return;
+
+    const [credited] = r.missingList.splice(missedIdx, 1);
+    r.correctList.push(credited + ' (self-credited)');
+    r.overriddenList = r.overriddenList || [];
+    r.overriddenList.push(credited);
+    r.passedChecks = Math.min(r.totalChecks, (r.passedChecks || 0) + 1);
+    r.completeness = r.totalChecks > 0 ? Math.round((r.passedChecks / r.totalChecks) * 100) : 100;
+    const errorPenalty = (r.inaccurateList || []).length * 14;
+    r.accuracy = Math.max(0, Math.min(100, r.completeness - errorPenalty));
+
+    const p = store.progress[item.id];
+    if (p) {
+      p.lastAccuracy = r.accuracy;
+      p.lastCompleteness = r.completeness;
+      if (Array.isArray(p.history) && p.history.length) {
+        const last = p.history[p.history.length - 1];
+        last.accuracy = r.accuracy;
+        last.completeness = r.completeness;
+      }
+      if (Array.isArray(p.answerHistory) && p.answerHistory.length) {
+        p.answerHistory[p.answerHistory.length - 1].accuracy = r.accuracy;
+      }
+      saveStore();
+    }
+    showToast(`Credited! Score updated to ${r.accuracy}%.`);
+    render();
+  }
+
+  // ---- L6–L12 High-Yield Cram Strip in Bank ----
+  function renderHighYieldCramStrip() {
+    const hyIds = ['L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12'];
+    const shortLabels = {
+      L6: 'Lipids', L7: 'Membrane', L8: 'Transport', L9: 'DNA & Cycle',
+      L10: 'Signaling', L11: 'Vitamins', L12: 'Blood & Imm.'
+    };
+    const all = getAllItems();
+    return `
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-ink dark:text-[#ECEFEE]">High-yield exam strip · Lectures 6–12 (89% of marks)</span>
+          <span class="text-[11px] text-muted dark:text-[#93A0AB]">Click a chapter to filter or drill weak items</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          ${hyIds.map(tid => {
+            const list = all.filter(it => it.topicId === tid);
+            const tried = list.filter(it => { const p = getProgress(it.id); return p && p.attempts > 0; });
+            const avg = tried.length ? Math.round(tried.reduce((s, it) => s + getProgress(it.id).lastAccuracy, 0) / tried.length) : null;
+            const weakCnt = list.filter(it => isItemWeak(it)).length;
+            const active = ui.bankTopic === tid;
+            const barCol = avg === null ? 'bg-rule dark:bg-[#252E36]' : avg >= 80 ? 'bg-sage dark:bg-sage-dark' : avg >= 60 ? 'bg-ochre dark:bg-ochre-dark' : 'bg-plum dark:bg-plum-dark';
+            return `
+              <div data-cram-filter="${tid}" class="cursor-pointer rounded-md p-2.5 border transition-colors ${active ? 'border-plum dark:border-plum-dark bg-plum-soft/50 dark:bg-plum/20' : 'border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] hover:border-plum/50'}">
+                <div class="flex items-center justify-between gap-1 text-[11px]">
+                  <span class="font-bold text-plum dark:text-plum-dark">${tid.replace('L', 'L0').replace('L01', 'L1')}</span>
+                  <span class="tabular-nums font-semibold ${avg === null ? 'text-muted' : avg >= 80 ? 'text-sage dark:text-sage-dark' : 'text-ink dark:text-[#ECEFEE]'}">${avg === null ? 'New' : avg + '%'}</span>
+                </div>
+                <div class="text-xs font-medium text-ink dark:text-[#ECEFEE] truncate mt-0.5">${shortLabels[tid]}</div>
+                <div class="h-1.5 rounded-full bg-paper dark:bg-[#0F1418] overflow-hidden mt-2">
+                  <div class="h-full ${barCol}" style="width:${Math.round((tried.length / (list.length || 1)) * 100)}%"></div>
+                </div>
+                <div class="mt-1.5 flex items-center justify-between text-[10px] text-muted dark:text-[#93A0AB] tabular-nums">
+                  <span>${tried.length}/${list.length}${weakCnt ? ` · ${weakCnt}w` : ''}</span>
+                  <button type="button" data-cram-drill="${tid}" class="font-semibold text-plum dark:text-plum-dark hover:underline">Drill</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
   function getFilteredBankItems() {
     const all = getAllItems();
     const rawQ = (ui.bankSearch || '').trim().toLowerCase();
@@ -23746,11 +23986,16 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             ${hasFilters ? `<button id="bankResetBtn" class="px-3 py-2 rounded-md text-xs font-medium border border-rule dark:border-[#252E36] text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white transition-colors">Clear filters</button>` : ''}
+            <button id="bankPairsBlitzBtn" class="px-3.5 py-2 rounded-md text-xs font-semibold border border-plum/45 text-plum dark:text-plum-dark hover:bg-plum-soft/60 dark:hover:bg-plum/20 transition-colors">
+              Don't Mix Up (${all.filter(x => x.type === 'compare').length})
+            </button>
             <button id="bankPracticeFilteredBtn" ${!filtered.length ? 'disabled' : ''} class="px-4 py-2 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover disabled:opacity-40 transition-colors">
               Practice filtered (${filtered.length})
             </button>
           </div>
         </div>
+
+        ${renderHighYieldCramStrip()}
 
         <!-- Search & Filters -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
@@ -23805,14 +24050,56 @@
                       </div>
                       <div class="text-sm text-ink dark:text-[#ECEFEE] leading-snug">${escapeHtml(cleanPrompt)}</div>
                       ${it.source ? `<div class="text-[11px] text-sage dark:text-sage-dark">${escapeHtml(it.source)}</div>` : ''}
-                      ${p && p.lastAnswer ? `
-                        <details class="pt-1 text-xs">
-                          <summary class="cursor-pointer font-medium text-plum dark:text-plum-dark hover:underline select-none">Saved answer (${formatShortDate(p.lastAnsweredAt)})</summary>
-                          <div class="mt-2 p-3 rounded-md bg-paper/75 dark:bg-[#0F1418] border border-rule dark:border-[#252E36]">
-                            ${renderAnswerSnapshotHtml(it, p.lastAnswer)}
+                      <div class="pt-1 flex flex-wrap items-start gap-4 text-xs">
+                        <details class="w-full">
+                          <summary class="cursor-pointer inline-flex items-center gap-1.5 font-medium text-plum dark:text-plum-dark hover:underline select-none">
+                            <span>View detailed answer</span>
+                          </summary>
+                          <div class="mt-2.5 p-3.5 rounded-md bg-paper/65 dark:bg-[#0F1418] border border-rule dark:border-[#252E36] space-y-3">
+                            ${p && p.lastAnswer ? `
+                              <div class="p-3 rounded-md bg-white dark:bg-[#161C22] border border-rule dark:border-[#252E36] space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                  <span class="font-semibold text-ink dark:text-[#ECEFEE]">Your saved answer (${p.lastAccuracy}%)</span>
+                                  <span class="text-muted dark:text-[#93A0AB] tabular-nums">${formatShortDate(p.lastAnsweredAt)}</span>
+                                </div>
+                                ${renderAnswerSnapshotHtml(it, p.lastAnswer)}
+                              </div>
+                            ` : ''}
+                            ${it.type === 'fill_blank' && Array.isArray(it.blanks) && it.blanks.length ? `
+                              <div class="flex flex-wrap gap-1.5 text-xs">
+                                ${it.blanks.map((b, bi) => `<span class="px-2 py-0.5 rounded bg-sage-soft/75 dark:bg-sage/20 text-sage dark:text-sage-dark font-semibold">Blank ${bi + 1}: ${escapeHtml((b.answers && b.answers[0]) || '')}</span>`).join('')}
+                              </div>
+                            ` : ''}
+                            ${it.type === 'sequence' && Array.isArray(it.steps) && it.steps.length ? `
+                              <div class="p-3 rounded-md bg-white dark:bg-[#161C22] border border-rule dark:border-[#252E36] space-y-1.5">
+                                <div class="text-[11px] font-semibold text-plum dark:text-plum-dark">Correct order</div>
+                                <ol class="space-y-1 text-xs text-ink dark:text-[#ECEFEE]">
+                                  ${it.steps.map((st, si) => `<li class="flex items-start gap-2"><span class="font-bold text-plum dark:text-plum-dark tabular-nums">${si + 1}.</span><span>${escapeHtml(st)}</span></li>`).join('')}
+                                </ol>
+                              </div>
+                            ` : ''}
+                            ${it.model ? `
+                              <div class="p-3 rounded-md bg-plum-soft/50 dark:bg-plum/15 border border-plum/25">
+                                <div class="text-[11px] font-semibold text-plum dark:text-plum-dark mb-0.5">In one line</div>
+                                <div class="text-sm font-medium text-ink dark:text-[#ECEFEE] leading-snug">${escapeHtml(buildOneLineTakeaway(it.model.core))}</div>
+                              </div>
+                              <div class="pl-3 border-l-[3px] border-plum dark:border-plum-dark space-y-1">
+                                <div class="text-xs font-semibold text-plum dark:text-plum-dark">Key points</div>
+                                ${formatSkimmableBullets(it.model.core)}
+                              </div>
+                              <div class="p-3 rounded-md bg-white dark:bg-[#161C22] border border-rule/80 dark:border-[#252E36] space-y-1.5">
+                                <div class="text-xs font-semibold text-ink dark:text-[#ECEFEE]">Step by step</div>
+                                ${formatMechanismSteps(it.model.mechanism)}
+                              </div>
+                              ${renderTrapCallout(it)}
+                              <div class="pl-3 border-l-[3px] border-sage dark:border-sage-dark space-y-1">
+                                <div class="text-xs font-semibold text-sage dark:text-sage-dark">Clinical hook</div>
+                                ${formatSkimmableBullets(it.model.clinical)}
+                              </div>
+                            ` : ''}
                           </div>
                         </details>
-                      ` : ''}
+                      </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                       <button data-bank-open="${it.id}" class="px-3 py-1.5 rounded-md text-xs font-semibold border border-rule dark:border-[#252E36] text-ink dark:text-[#ECEFEE] hover:border-plum dark:hover:border-plum-dark hover:text-plum dark:hover:text-plum-dark transition-colors">
@@ -23834,7 +24121,294 @@
       </div>`;
   }
 
+
+  // ---- "Don't Mix Up" Confusable Pairs Blitz ----
+  function getPairsBlitzPool(scope) {
+    const allCompares = getAllItems().filter(it => it.type === 'compare');
+    const hySet = new Set(['L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12']);
+    let pool = allCompares;
+    if (scope === 'hy') pool = allCompares.filter(it => hySet.has(it.topicId));
+    else if (scope === 'weak') pool = allCompares.filter(it => { const p = getProgress(it.id); return !p || !p.attempts || isItemWeak(it); });
+    // Prioritize weak -> unseen -> mastered
+    return [
+      ...pool.filter(it => isItemWeak(it)),
+      ...pool.filter(it => { const p = getProgress(it.id); return !p || !p.attempts; }),
+      ...pool.filter(it => { const p = getProgress(it.id); return p && p.attempts > 0 && !isItemWeak(it); })
+    ];
+  }
+
+  function startPairsBlitz(scope = 'hy', doShuffle = false) {
+    stopVoiceDictation();
+    ui.pairsScope = scope;
+    let pool = getPairsBlitzPool(scope);
+    if (doShuffle) pool = shuffleArray(pool);
+    ui.mode = 'pairs';
+    ui.queue = pool.map(it => it.id);
+    ui.queueIdx = 0;
+    if (ui.queue.length) loadActiveItem(ui.queue[0]);
+    else { ui.currentItemId = null; ui.graded = false; }
+    render();
+  }
+
+  function renderPairsBlitz() {
+    const scope = ui.pairsScope || 'hy';
+    const allCompares = getAllItems().filter(it => it.type === 'compare');
+    const hyCount = allCompares.filter(it => ['L6','L7','L8','L9','L10','L11','L12'].includes(it.topicId)).length;
+    const weakCount = allCompares.filter(it => { const p = getProgress(it.id); return !p || !p.attempts || isItemWeak(it); }).length;
+
+    const item = ui.currentItemId ? getItemById(ui.currentItemId) : null;
+    if (!item) {
+      return `
+        <div class="space-y-6 anim-view">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rule dark:border-[#252E36]">
+            <h1 class="font-display text-3xl font-medium text-ink dark:text-[#ECEFEE]">Don't Mix Up · Confusable Pairs</h1>
+            <button data-pairs-scope="all" class="px-4 py-2 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover">Load all ${allCompares.length} pairs</button>
+          </div>
+          <div class="bench-sheet rounded-lg p-8 text-center text-sm text-muted dark:text-[#93A0AB]">No weak or unseen pairs left in this filter — switch to All ${allCompares.length} pairs to keep blitzing.</div>
+        </div>`;
+    }
+
+    const topic = getTopicById(item.topicId);
+    const topicNum = TOPICS.findIndex(t => t.id === item.topicId) + 1;
+    const p = getProgress(item.id);
+    const r = ui.lastResult;
+    const formattedPrompt = formatPromptReadable(item.prompt);
+
+    const fieldsHtml = (item.fields || []).map(f => `
+      <div class="p-3.5 rounded-md bg-paper/50 dark:bg-[#0F1418] border border-rule dark:border-[#252E36]">
+        <div class="text-xs font-semibold text-muted dark:text-[#93A0AB] mb-2">${escapeHtml(f.label)}</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <textarea data-cmp-field="${f.key}_a" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderA || item.pairA + '...')}"
+            class="w-full rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] p-2.5 text-sm text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:border-plum dark:focus:border-plum-dark transition-colors"></textarea>
+          <textarea data-cmp-field="${f.key}_b" rows="2" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(f.placeholderB || item.pairB + '...')}"
+            class="w-full rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] p-2.5 text-sm text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:border-sage dark:focus:border-sage-dark transition-colors"></textarea>
+        </div>
+      </div>
+    `).join('');
+
+    const gradedHtml = ui.graded && r ? `
+      <div class="mt-6 pt-6 border-t border-rule dark:border-[#252E36] space-y-5 anim-drawer">
+        ${!r.mentalMode ? `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-baseline gap-3">
+              <span class="font-display text-3xl font-medium tabular-nums ${r.accuracy >= 80 ? 'text-sage dark:text-sage-dark' : r.accuracy >= 60 ? 'text-ochre dark:text-ochre-dark' : 'text-plum dark:text-plum-dark'}">${r.accuracy}%</span>
+              <span class="text-xs text-muted dark:text-[#93A0AB] tabular-nums">${r.passedChecks}/${r.totalChecks} distinction points</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="pairsRetryBtn" class="px-3 py-1.5 rounded-md text-xs font-medium border border-rule dark:border-[#252E36] text-ink dark:text-[#ECEFEE] hover:bg-paper dark:hover:bg-[#1E262E]">Retry</button>
+              <button id="pairsNextBtn" class="px-4 py-1.5 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover">Next pair →</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-md border ${r.missingList.length ? 'border-ochre/40 bg-ochre-soft/50 dark:bg-ochre/10' : 'border-sage/35 bg-sage-soft/45 dark:bg-sage/10'} space-y-2">
+              <div class="font-semibold ${r.missingList.length ? 'text-ochre dark:text-ochre-dark' : 'text-sage dark:text-sage-dark'}">${r.missingList.length ? 'Missed distinctions' : 'All key distinctions hit'}</div>
+              ${r.missingList.length ? `<ul class="space-y-2 text-ink/90 dark:text-[#DCE2E6]">${r.missingList.map((m, mi) => `<li class="flex items-start justify-between gap-2"><span class="flex items-start gap-1.5"><span class="text-ochre font-bold">•</span><span>${escapeHtml(m)}</span></span><button type="button" data-override-rubric="${mi}" class="shrink-0 px-1.5 py-0.5 rounded border border-sage/45 bg-white/80 dark:bg-[#161C22] text-[10px] font-semibold text-sage dark:text-sage-dark hover:bg-sage hover:text-white">+ Credit</button></li>`).join('')}</ul>` : '<p class="text-sage dark:text-sage-dark">Clean distinction.</p>'}
+            </div>
+            <div class="p-3.5 rounded-md border border-rule dark:border-[#252E36] bg-paper/50 dark:bg-[#0F1418] space-y-2">
+              <div class="font-semibold text-sage dark:text-sage-dark">What you nailed</div>
+              ${r.correctList.length ? `<ul class="space-y-1 text-ink/90 dark:text-[#DCE2E6] list-disc pl-4">${r.correctList.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>` : '<p class="text-muted dark:text-[#93A0AB]">No rubric points matched.</p>'}
+            </div>
+          </div>
+        ` : `
+          <div class="flex justify-end">
+            <button id="pairsNextBtn" class="px-4 py-2 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover">Next pair →</button>
+          </div>
+        `}
+
+        ${renderSubmittedAnswerSection(item, p)}
+
+        <div class="space-y-3.5">
+          <div class="p-3.5 rounded-md bg-plum-soft/55 dark:bg-plum/15 border border-plum/25">
+            <div class="text-[11px] font-semibold text-plum dark:text-plum-dark mb-0.5">In one line</div>
+            <div class="text-[15px] font-medium text-ink dark:text-[#ECEFEE] leading-snug">${escapeHtml(buildOneLineTakeaway(item.model.core))}</div>
+          </div>
+          <div class="pl-4 border-l-[3px] border-plum dark:border-plum-dark space-y-1.5">
+            <div class="text-xs font-semibold text-plum dark:text-plum-dark">Side-by-side key points</div>
+            ${formatSkimmableBullets(item.model.core)}
+          </div>
+          <div class="p-3.5 rounded-md bg-paper/65 dark:bg-[#0F1418] border border-rule/80 dark:border-[#252E36] space-y-2">
+            <div class="text-xs font-semibold text-ink dark:text-[#ECEFEE]">Step by step</div>
+            ${formatMechanismSteps(item.model.mechanism)}
+          </div>
+          ${renderTrapCallout(item)}
+          <div class="pl-4 border-l-[3px] border-sage dark:border-sage-dark space-y-1.5">
+            <div class="text-xs font-semibold text-sage dark:text-sage-dark">Clinical hook</div>
+            ${formatSkimmableBullets(item.model.clinical)}
+          </div>
+        </div>
+      </div>` : '';
+
+    return `
+      <div class="space-y-5 anim-view">
+        <!-- Top Blitz Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rule dark:border-[#252E36]">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-display text-2xl font-medium text-ink dark:text-[#ECEFEE] mr-2">Don't Mix Up</h1>
+            <div class="inline-flex rounded-md border border-rule dark:border-[#252E36] overflow-hidden text-xs">
+              <button data-pairs-scope="hy" class="px-2.5 py-1.5 transition-colors ${scope === 'hy' ? 'bg-plum text-white font-semibold' : 'bg-white dark:bg-[#161C22] text-muted dark:text-[#93A0AB]'}">L6–L12 (${hyCount})</button>
+              <button data-pairs-scope="all" class="px-2.5 py-1.5 transition-colors ${scope === 'all' ? 'bg-plum text-white font-semibold' : 'bg-white dark:bg-[#161C22] text-muted dark:text-[#93A0AB]'}">All (${allCompares.length})</button>
+              <button data-pairs-scope="weak" class="px-2.5 py-1.5 transition-colors ${scope === 'weak' ? 'bg-plum text-white font-semibold' : 'bg-white dark:bg-[#161C22] text-muted dark:text-[#93A0AB]'}">Weak / New (${weakCount})</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="pairsShuffleBtn" class="px-2.5 py-1.5 rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-xs font-medium text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white">Shuffle</button>
+            <button id="flipModeToggleBtn" class="px-2.5 py-1.5 rounded-md border border-rule dark:border-[#252E36] text-xs font-medium transition-colors ${ui.mentalRecallMode ? 'bg-plum text-white border-plum font-semibold' : 'bg-white dark:bg-[#161C22] text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white'}">${ui.mentalRecallMode ? 'Flip: On' : 'Flip'}</button>
+            <div class="inline-flex items-center rounded-md border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] divide-x divide-rule dark:divide-[#252E36] overflow-hidden text-xs">
+              <button id="pairsPrevBtn" ${ui.queueIdx <= 0 ? 'disabled' : ''} class="px-2 py-1.5 text-muted hover:text-ink disabled:opacity-30">←</button>
+              <span class="px-2.5 py-1.5 font-semibold tabular-nums text-ink dark:text-[#ECEFEE]">${ui.queueIdx + 1} / ${ui.queue.length}</span>
+              <button id="pairsSkipTopBtn" ${ui.queueIdx >= ui.queue.length - 1 ? 'disabled' : ''} class="px-2 py-1.5 text-muted hover:text-ink disabled:opacity-30">→</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VS Clash Card -->
+        <article class="bench-sheet rounded-lg p-5 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono font-bold px-1.5 py-0.5 rounded bg-plum-soft dark:bg-plum/25 text-plum dark:text-plum-dark">${formatQNum(item)}</span>
+              <span class="font-semibold text-plum dark:text-plum-dark">Lecture ${topicNum}: ${escapeHtml(topic.title)}</span>
+              ${item.isSaq ? '<span class="font-medium text-ochre dark:text-ochre-dark">Past SAQ</span>' : ''}
+            </div>
+            ${item.source ? `<span class="text-sage dark:text-sage-dark font-medium">${escapeHtml(item.source)}</span>` : ''}
+          </div>
+
+          <!-- Bold Side-by-Side VS Banner -->
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2.5">
+            <div class="px-4 py-3 rounded-md bg-plum-soft/75 dark:bg-plum/20 border border-plum/30 text-center font-display text-lg font-semibold text-plum dark:text-plum-dark">${escapeHtml(item.pairA || 'Concept A')}</div>
+            <div class="text-center"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ink dark:bg-[#ECEFEE] text-white dark:text-[#141A1F] text-[11px] font-bold tracking-wider">VS</span></div>
+            <div class="px-4 py-3 rounded-md bg-sage-soft/75 dark:bg-sage/20 border border-sage/35 text-center font-display text-lg font-semibold text-sage dark:text-sage-dark">${escapeHtml(item.pairB || 'Concept B')}</div>
+          </div>
+
+          <div class="text-[15px] text-ink/90 dark:text-[#DCE2E6] leading-relaxed">${formattedPrompt.html}</div>
+
+          ${!ui.graded ? renderPreviousAnswerDrawer(item, p) : ''}
+
+          ${ui.mentalRecallMode && !ui.graded ? `
+            <div class="p-6 rounded-md border border-dashed border-plum/35 dark:border-plum-dark/40 bg-paper/55 dark:bg-[#0F1418] text-center space-y-3">
+              <div class="text-xs text-muted dark:text-[#93A0AB]">Contrast <strong>${escapeHtml(item.pairA)}</strong> vs. <strong>${escapeHtml(item.pairB)}</strong> in your head, then flip.</div>
+              <button id="mentalRevealBtn" type="button" class="px-5 py-2.5 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover transition-colors">Reveal distinction</button>
+            </div>
+          ` : `
+            <div class="space-y-3">${fieldsHtml}</div>
+          `}
+
+          ${!ui.graded ? `
+            <div class="pt-4 border-t border-rule/80 dark:border-[#252E36] flex items-center justify-end gap-2">
+              ${!ui.mentalRecallMode ? `<button id="quickMentalRevealBtn" type="button" class="px-3 py-2 rounded-md text-xs font-medium text-muted hover:text-plum dark:text-[#93A0AB] dark:hover:text-plum-dark">Flip</button>` : ''}
+              <button id="pairsSkipBtn" type="button" class="px-3 py-2 rounded-md text-xs font-medium text-muted hover:text-ink dark:text-[#93A0AB] dark:hover:text-white">Skip</button>
+              ${!ui.mentalRecallMode ? `<button id="submitAttemptBtn" type="button" class="px-5 py-2.5 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover transition-colors">Check distinction</button>` : ''}
+            </div>
+          ` : ''}
+
+          ${gradedHtml}
+        </article>
+
+        <!-- Quick Jump List of Pairs in Queue -->
+        <details class="bench-sheet rounded-lg px-4 py-3 text-xs">
+          <summary class="cursor-pointer font-semibold text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white select-none">Jump to any pair in this blitz (${ui.queue.length})</summary>
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            ${ui.queue.map((qid, qi) => {
+              const q = getItemById(qid);
+              if (!q) return '';
+              const qp = getProgress(qid);
+              const active = qi === ui.queueIdx;
+              return `
+                <button data-pairs-jump="${qi}" class="text-left px-3 py-2 rounded border transition-colors ${active ? 'border-plum bg-plum-soft/50 dark:bg-plum/20' : 'border-rule dark:border-[#252E36] hover:border-plum/50'}">
+                  <div class="flex items-center justify-between text-[10px] text-muted dark:text-[#93A0AB]">
+                    <span class="font-mono font-bold text-plum dark:text-plum-dark">${formatQNum(q)} · ${q.topicId}</span>
+                    <span class="tabular-nums font-semibold ${qp ? (qp.lastAccuracy >= 80 ? 'text-sage dark:text-sage-dark' : 'text-ochre dark:text-ochre-dark') : ''}">${qp ? qp.lastAccuracy + '%' : 'New'}</span>
+                  </div>
+                  <div class="font-medium text-ink dark:text-[#ECEFEE] truncate mt-0.5">${escapeHtml(q.pairA)} vs. ${escapeHtml(q.pairB)}</div>
+                </button>`;
+            }).join('')}
+          </div>
+        </details>
+      </div>`;
+  }
+
   function bindBankEvents() {
+    // Don't Mix Up Pairs Blitz bindings
+    const qsPairs = document.getElementById('qsPairsBtn');
+    if (qsPairs) qsPairs.addEventListener('click', () => startPairsBlitz('hy', false));
+    const bankPairs = document.getElementById('bankPairsBlitzBtn');
+    if (bankPairs) bankPairs.addEventListener('click', () => startPairsBlitz('hy', false));
+    document.querySelectorAll('[data-pairs-scope]').forEach(btn => {
+      btn.addEventListener('click', () => startPairsBlitz(btn.dataset.pairsScope, false));
+    });
+    const shufBtn = document.getElementById('pairsShuffleBtn');
+    if (shufBtn) shufBtn.addEventListener('click', () => startPairsBlitz(ui.pairsScope || 'hy', true));
+    const pPrev = document.getElementById('pairsPrevBtn');
+    if (pPrev) pPrev.addEventListener('click', () => {
+      if (ui.queueIdx > 0) { ui.queueIdx--; loadActiveItem(ui.queue[ui.queueIdx]); render(); }
+    });
+    const pNextFn = () => {
+      if (ui.queueIdx < ui.queue.length - 1) { ui.queueIdx++; loadActiveItem(ui.queue[ui.queueIdx]); render(); }
+      else { showToast('Confusable Pairs blitz complete!'); ui.mode = 'dashboard'; render(); }
+    };
+    ['pairsNextBtn', 'pairsSkipBtn', 'pairsSkipTopBtn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', pNextFn);
+    });
+    const pRetry = document.getElementById('pairsRetryBtn');
+    if (pRetry) pRetry.addEventListener('click', () => { loadActiveItem(ui.currentItemId); render(); });
+    document.querySelectorAll('[data-pairs-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.pairsJump, 10);
+        if (idx >= 0 && idx < ui.queue.length) { ui.queueIdx = idx; loadActiveItem(ui.queue[idx]); render(); }
+      });
+    });
+
+    // Voice dictation buttons (Practice)
+    document.querySelectorAll('[data-voice-target]').forEach(btn => {
+      btn.addEventListener('click', () => toggleVoiceDictation(btn.dataset.voiceTarget));
+    });
+    // Mental recall toggle & reveal & self-rating (Practice)
+    const flipToggle = document.getElementById('flipModeToggleBtn');
+    if (flipToggle) flipToggle.addEventListener('click', () => {
+      stopVoiceDictation();
+      ui.mentalRecallMode = !ui.mentalRecallMode;
+      render();
+    });
+    const revealBtn = document.getElementById('mentalRevealBtn');
+    if (revealBtn) revealBtn.addEventListener('click', handleMentalReveal);
+    const quickFlipBtn = document.getElementById('quickMentalRevealBtn');
+    if (quickFlipBtn) quickFlipBtn.addEventListener('click', handleMentalReveal);
+    document.querySelectorAll('[data-mental-rate]').forEach(btn => {
+      btn.addEventListener('click', () => handleMentalRate(parseInt(btn.dataset.mentalRate, 10)));
+    });
+    // Self-grade override buttons on missed rubric points
+    document.querySelectorAll('[data-override-rubric]').forEach(btn => {
+      btn.addEventListener('click', () => handleRubricOverride(parseInt(btn.dataset.overrideRubric, 10)));
+    });
+
+    // Bank Cram Strip
+    document.querySelectorAll('[data-cram-drill]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const tid = btn.dataset.cramDrill;
+        const list = getAllItems().filter(it => it.topicId === tid);
+        const prioritized = [
+          ...list.filter(it => isItemWeak(it)),
+          ...list.filter(it => { const p = getProgress(it.id); return !p || !p.attempts; }),
+          ...list.filter(it => { const p = getProgress(it.id); return p && p.attempts > 0 && !isItemWeak(it); })
+        ];
+        if (!prioritized.length) return;
+        ui.mode = 'drill';
+        ui.queue = prioritized.map(x => x.id);
+        ui.queueIdx = 0;
+        loadActiveItem(ui.queue[0]);
+        render();
+      });
+    });
+    document.querySelectorAll('[data-cram-filter]').forEach(card => {
+      card.addEventListener('click', () => {
+        const tid = card.dataset.cramFilter;
+        ui.bankTopic = ui.bankTopic === tid ? 'ALL' : tid;
+        ui.bankLimit = 50;
+        render();
+      });
+    });
+
     const searchEl = document.getElementById('bankSearchInput');
     if (searchEl) {
       searchEl.addEventListener('input', e => {
@@ -23935,6 +24509,9 @@
               </button>
               <button id="qsSaqBtn" class="px-3.5 py-2.5 rounded-md text-xs font-medium border border-rule dark:border-[#252E36] bg-white dark:bg-[#161C22] text-ink dark:text-[#ECEFEE] hover:border-ink/40 dark:hover:border-[#93A0AB]/50 transition-colors">
                 Past SAQs
+              </button>
+              <button id="qsPairsBtn" class="px-3.5 py-2.5 rounded-md text-xs font-semibold border border-plum/40 bg-plum-soft/65 dark:bg-plum/20 text-plum dark:text-plum-dark hover:bg-plum hover:text-white transition-colors">
+                Don't Mix Up
               </button>
               <button id="qsMockExamBtn" class="px-3.5 py-2.5 rounded-md text-xs font-semibold border border-plum/40 dark:border-plum-dark/45 bg-plum-soft/60 dark:bg-plum/15 text-plum dark:text-plum-dark hover:bg-plum-soft dark:hover:bg-plum/25 transition-colors">
                 Mock exam (10Q)
@@ -27421,6 +27998,10 @@
                 </button>
                 <span class="w-px h-3.5 bg-rule dark:bg-[#252E36] mx-0.5"></span>
               ` : ''}
+              <button id="flipModeToggleBtn" type="button" title="Toggle flashcard mental-recall mode (Type is default)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-colors ${ui.mentalRecallMode ? 'bg-plum text-white dark:bg-plum-dark dark:text-[#141A1F] font-semibold' : 'text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white'}">
+                <span>${ui.mentalRecallMode ? 'Flip: On' : 'Flip'}</span>
+              </button>
+              <span class="w-px h-3.5 bg-rule dark:bg-[#252E36] mx-0.5"></span>
               <button id="focusModeToggle" type="button" title="Hide distractions and focus only on the question" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-colors ${ui.focusMode ? 'bg-plum text-white dark:bg-plum-dark dark:text-[#141A1F] font-semibold' : 'text-muted dark:text-[#93A0AB] hover:text-ink dark:hover:text-white'}">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg>
                 <span>${ui.focusMode ? 'Exit focus' : 'Focus'}</span>
@@ -27558,7 +28139,7 @@
         <div class="space-y-1.5">
           <textarea id="freeRecallInput" rows="5" ${ui.graded ? 'readonly' : ''} placeholder="${escapeHtml(item.placeholder || 'Write your answer from memory...')}"
             class="w-full rounded-md border border-rule dark:border-[#252E36] bg-paper/50 dark:bg-[#0F1418] p-4 text-[15px] text-ink dark:text-[#ECEFEE] placeholder:text-muted/70 focus:bg-white dark:focus:bg-[#0F1418] focus:border-plum dark:focus:border-plum-dark leading-relaxed transition-colors"></textarea>
-          ${!ui.graded ? `<div class="flex justify-end"><span id="wordCountHint" class="text-[11px] tabular-nums text-muted dark:text-[#93A0AB]">0 words</span></div>` : ''}
+          ${!ui.graded ? `<div class="flex items-center justify-between gap-2">${renderVoiceBtnHtml('freeRecallInput')}<span id="wordCountHint" class="text-[11px] tabular-nums text-muted dark:text-[#93A0AB]">0 words</span></div>` : ''}
         </div>
       `;
     } else if (item.type === 'fill_blank') {
@@ -27698,7 +28279,7 @@
               <div class="font-semibold ${r.missingList.length || r.inaccurateList.length ? 'text-ochre dark:text-ochre-dark' : 'text-sage dark:text-sage-dark'}">
                 ${r.missingList.length || r.inaccurateList.length ? 'Focus here next time' : 'All key points hit'}
               </div>
-              ${r.missingList.length ? `<ul class="space-y-1.5 text-ink/90 dark:text-[#DCE2E6] list-disc pl-4 leading-relaxed">${r.missingList.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul>` : ''}
+              ${r.missingList.length ? `<ul class="space-y-2 text-ink/90 dark:text-[#DCE2E6] leading-relaxed">${r.missingList.map((m, mi) => `<li class="flex items-start justify-between gap-2"><span class="flex items-start gap-1.5"><span class="text-ochre dark:text-ochre-dark font-bold">•</span><span>${escapeHtml(m)}</span></span>${!r.mentalMode ? `<button type="button" data-override-rubric="${mi}" title="Award credit if your answer covered this point" class="shrink-0 px-1.5 py-0.5 rounded border border-sage/45 bg-white/80 dark:bg-[#161C22] text-[10px] font-semibold text-sage dark:text-sage-dark hover:bg-sage hover:text-white transition-colors">+ Credit</button>` : ''}</li>`).join('')}</ul>` : ''}
               ${r.inaccurateList.length ? `<ul class="space-y-1.5 text-ink/90 dark:text-[#DCE2E6] leading-relaxed pt-1 border-t border-rule/50 dark:border-[#252E36]">${r.inaccurateList.map(e => `<li><span class="font-semibold text-plum dark:text-plum-dark">${escapeHtml(e.issue)}:</span> ${escapeHtml(e.why)}</li>`).join('')}</ul>` : ''}
               ${!r.missingList.length && !r.inaccurateList.length ? '<p class="text-sage dark:text-sage-dark">Clean recall.</p>' : ''}
             </div>
@@ -27868,8 +28449,12 @@
           <!-- Structured Question Prompt -->
           <div class="mb-6">${formattedPrompt.html}</div>
 
-          <!-- Answer Input -->
-          <div>${inputHtml}</div>
+          ${ui.mentalRecallMode && !ui.graded ? `
+            <div class="p-6 rounded-md border border-dashed border-plum/35 dark:border-plum-dark/40 bg-paper/55 dark:bg-[#0F1418] text-center space-y-3">
+              <div class="text-xs text-muted dark:text-[#93A0AB]">Recall the answer in your head, then flip to self-grade.</div>
+              <button id="mentalRevealBtn" type="button" class="px-5 py-2.5 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover transition-colors">Reveal answer</button>
+            </div>
+          ` : `<div>${inputHtml}</div>`}
 
           <!-- Optional Retrieval Cue (Generation Effect Scaffold) -->
           ${!ui.graded && ui.cueShown ? (() => {
@@ -27898,8 +28483,9 @@
               </div>
               <div class="flex items-center gap-2">
                 ${!ui.cueShown ? `<button type="button" id="showCueBtn" class="px-3 py-2 rounded-md text-xs font-medium text-ochre dark:text-ochre-dark hover:bg-ochre-soft/60 dark:hover:bg-ochre/15 transition-colors">Need a cue?</button>` : ''}
+                ${!ui.mentalRecallMode ? `<button id="quickMentalRevealBtn" type="button" title="Skip typing and reveal answer for mental recall" class="px-3 py-2 rounded-md text-xs font-medium text-muted hover:text-plum dark:text-[#93A0AB] dark:hover:text-plum-dark transition-colors">Flip</button>` : ''}
                 <button id="skipItemBtn" class="px-3 py-2 rounded-md text-xs font-medium text-muted hover:text-ink dark:text-[#93A0AB] dark:hover:text-white transition-colors">Skip</button>
-                <button id="submitAttemptBtn" class="px-5 py-2.5 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover transition-colors">Check answer</button>
+                ${!ui.mentalRecallMode ? `<button id="submitAttemptBtn" class="px-5 py-2.5 rounded-md text-xs font-semibold bg-plum text-white hover:bg-plum-hover transition-colors">Check answer</button>` : ''}
               </div>
             </div>
           ` : ''}
@@ -28172,6 +28758,7 @@
     if (ui.mode === 'dashboard') root.innerHTML = renderDashboard();
     else if (ui.mode === 'learn') root.innerHTML = renderLearn();
     else if (ui.mode === 'bank') root.innerHTML = renderBank();
+    else if (ui.mode === 'pairs') root.innerHTML = renderPairsBlitz();
     else if (ui.mode === 'exam') root.innerHTML = renderMockExam();
     else root.innerHTML = renderActiveWorkspace();
     bindViewEvents();
@@ -28208,10 +28795,10 @@
       });
       const comparePairs = (item.fields || []).map(f => ({
         label: f.label,
-        labelA: item.entityA || 'A',
-        labelB: item.entityB || 'B',
-        valA: (rowMap[f.id] && rowMap[f.id].valA) || '',
-        valB: (rowMap[f.id] && rowMap[f.id].valB) || ''
+        labelA: item.pairA || item.entityA || 'A',
+        labelB: item.pairB || item.entityB || 'B',
+        valA: (rowMap[f.key || f.id] && rowMap[f.key || f.id].valA) || '',
+        valB: (rowMap[f.key || f.id] && rowMap[f.key || f.id].valB) || ''
       }));
       return { text: parts.join(' '), comparePairs };
     }
@@ -28225,6 +28812,7 @@
   function handleSubmitAttempt() {
     const item = getItemById(ui.currentItemId);
     if (!item || ui.graded) return;
+    if (typeof stopVoiceDictation === 'function') stopVoiceDictation();
     const payload = collectPayload(item);
     const hasInput = (payload.text && payload.text.trim().length > 0)
       || (item.type === 'sequence')
