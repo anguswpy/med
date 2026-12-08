@@ -22599,25 +22599,25 @@
       isSaq: true,
       highYield: true,
       ppYears: ['24-25 Q1'],
-      source: '2024-25 Part B Q1 (10 marks) · 10 Slides (Minerals & Vitamins)',
-      prompt: 'Describe the biological functions, synthesis, and absorption of vitamin B12 along the human gastrointestinal tract. (10 marks)',
-      saqStem: 'Part B · Question 1 (10 marks)',
+      source: '2024-25 Part B Q1 (10 marks) · L11 Slides 29–31 (Vitamins — Vitamin B12)',
+      prompt: 'Describe the biological functions, synthesis and absorption of vitamin B12 along the human gastrointestinal tract. (10 marks)',
+      saqStem: 'Describe the biological functions, synthesis and absorption of vitamin B12 along the human gastrointestinal tract. (10 marks)',
       saqParts: [
-        { key: 'a', label: 'Biological functions of Vitamin B12', marks: 3, placeholder: 'Cofactor for (1) methionine synthase (homocysteine -> methionine + THF regeneration for DNA synthesis) and (2) methylmalonyl-CoA mutase (odd-chain FA -> succinyl-CoA)...' },
-        { key: 'b', label: 'Synthesis / dietary source of Vitamin B12', marks: 2, placeholder: 'Synthesized ONLY by microorganisms/bacteria (not plants or animals); humans obtain it from animal products (meat, dairy, eggs)...' },
-        { key: 'c', label: 'Absorption pathway along the human GI tract', marks: 5, placeholder: 'Stomach acid/pepsin releases B12 -> binds salivary R-binder (haptocorrin); parietal cells secrete Intrinsic Factor (IF); duodenum pancreatic proteases cleave R-binder -> B12-IF binds cubilin in terminal ileum...' }
+        { key: 'a', label: '(a) Biological functions of Vitamin B12 (cobalamin)', marks: 3, placeholder: 'Supports active cell divisions in erythropoietic tissues of bone marrow and intestinal mucosal cells; maintains bioavailability of tetrahydrofolate (THF) for DNA synthesis...' },
+        { key: 'b', label: '(b) Synthesis & dietary sources of Vitamin B12', marks: 2, placeholder: 'Synthesized by microorganisms/bacteria (not plants or humans); only found in foods from animal sources (strict vegans need supplementation)...' },
+        { key: 'c', label: '(c) Step-by-step absorption along the GI tract (stomach → duodenum → ileum)', marks: 5, placeholder: 'Stomach: B12 binds R-protein (glycoprotein protecting B12 from degradation) while gastric parietal cells release intrinsic factor (IF) → Duodenum: pancreatic proteases release R-protein, forming IF–B12 complex → Ileum: IF–B12 complex is absorbed...' }
       ],
       conceptUnits: [
-        { id: 'b12_func', label: 'Cofactor for methionine synthase (DNA synthesis/folate trap) & methylmalonyl-CoA mutase (myelin/odd-chain FA)', groups: [['methionine synthase', 'folate', 'dna'], ['methylmalonyl', 'succinyl-coa', 'myelin']] },
-        { id: 'b12_synth', label: 'Synthesized only by bacteria/microorganisms (obtained from animal foods, absent in plants)', groups: [['bacteria', 'microorganism', 'microbe'], ['animal', 'meat', 'plant', 'vegan']] },
-        { id: 'b12_stomach', label: 'Stomach: acid/pepsin frees B12; binds R-binder (haptocorrin); parietal cells secrete Intrinsic Factor (IF)', groups: [['intrinsic factor', 'parietal'], ['r-binder', 'r binder', 'haptocorrin', 'pepsin', 'acid']] },
-        { id: 'b12_ileum', label: 'Duodenum: pancreatic proteases release R-binder so B12 binds IF → absorbed in terminal ileum', groups: [['pancreatic', 'protease', 'duodenum'], ['ileum', 'terminal ileum', 'cubilin']] }
+        { id: 'b12_func', label: '(a) Supports active cell division (bone marrow erythropoietic tissues & intestinal mucosal cells) and maintains bioavailability of tetrahydrofolate (THF)', groups: [['cell division', 'erythropoietic', 'bone marrow', 'intestinal', 'dna'], ['tetrahydrofolate', 'thf', 'folate']] },
+        { id: 'b12_synth', label: '(b) Synthesized by microorganisms; obtained only from animal-source foods (strict vegans require supplements)', groups: [['bacteria', 'microorgan', 'microb', 'animal'], ['vegan', 'plant', 'supplement', 'cannot synthesize']] },
+        { id: 'b12_stomach', label: '(c) Stomach: B12 binds R-protein (protects from degradation); gastric parietal cells secrete intrinsic factor (IF)', groups: [['r-protein', 'r protein', 'glycoprotein'], ['parietal', 'intrinsic factor', 'if']] },
+        { id: 'b12_ileum', label: '(c) Duodenum: pancreatic proteases release R-protein → IF–B12 complex forms → absorbed in the ileum', groups: [['duodenum', 'pancreatic', 'protease'], ['ileum', 'absor']] }
       ],
       misconceptions: [],
       model: {
-        core: 'Functions: Coenzyme for methionine synthase (regenerates THF for DNA synthesis) and methylmalonyl-CoA mutase (odd-chain fatty acid/amino acid metabolism, maintaining myelin). Synthesis: Made exclusively by microorganisms (not plants/animals); humans rely on animal-derived foods. GI Absorption: Gastric acid/pepsin frees B12 → binds salivary R-binder → pancreatic proteases cleave R-binder in duodenum → B12 binds gastric parietal-cell Intrinsic Factor (IF) → B12-IF absorbed in the terminal ileum.',
-        mechanism: 'Food B12 + HCl/pepsin → Free B12 + Salivary R-binder → Duodenum (pancreatic proteases digest R-binder) → B12 + Parietal-cell IF → Terminal ileum receptor endocytosis → Transcobalamin II.',
-        clinical: 'Pernicious anemia (autoimmune loss of parietal cells/IF), chronic PPIs, pancreatic insufficiency, or ileal resection (Crohn disease) all cause B12 deficiency → megaloblastic anemia + subacute combined degeneration.'
+        core: '(a) Functions: Vitamin B12 (cobalamin) supports active cell division in erythropoietic tissues of bone marrow and intestinal mucosal cells, and maintains the bioavailability of tetrahydrofolate (THF). (b) Synthesis/source: Synthesized by microorganisms (not plants or humans), so it is only found in animal-source foods; strict vegans require supplementation. (c) GI absorption: In the stomach, B12 binds R-protein (glycoprotein that protects B12 from degradation) while gastric parietal cells release intrinsic factor (IF). In the duodenum, pancreatic proteases release R-protein so the IF–B12 complex forms, which is then absorbed in the ileum.',
+        mechanism: 'Stomach: B12 + R-protein (protects from degradation) & parietal cells release IF → Duodenum: pancreatic proteases cleave R-protein → IF–B12 complex forms → Ileum: absorption into circulation.',
+        clinical: 'Vitamin B12 deficiency (e.g., pernicious anemia caused by lack of intrinsic factor / malabsorption) leads to macrocytic anemia (high MCV, immature RBC precursors unable to synthesize DNA and divide).'
       }
     },
     {
@@ -22686,26 +22686,26 @@
       isSaq: true,
       highYield: true,
       ppYears: ['20-21 Q3'],
-      source: '2020-21 Part B Q3 (10 marks) · 07 & 08 Slides (Organelles & Intracellular Transport)',
+      source: '2020-21 Part B Q3 (10 marks) · L7 Slides 32, 37–41 & L8 Slides 6–11',
       prompt: 'Compare and contrast the structure and function of the rough endoplasmic reticulum and Golgi apparatus. (10 marks)',
       saqStem: 'Compare and contrast the structure and function of the rough endoplasmic reticulum and Golgi apparatus. (10 marks)',
       saqParts: [
-        { key: 'a', label: '(a) Structural differences (rER vs. Golgi apparatus)', marks: 4, placeholder: 'rER: continuous with outer nuclear envelope, ribosome-studded flattened cisternae/sheets. Golgi: separate stack of 4–8 flattened curved cisternae with distinct cis (receiving) and trans (shipping) polarity, NO bound ribosomes...' },
-        { key: 'b', label: '(b) Functional differences (rER vs. Golgi apparatus)', marks: 4, placeholder: 'rER: co-translational synthesis of secretory/membrane/lysosomal proteins, folding (chaperones), disulfide bond formation, initial N-linked glycosylation, ERAD quality control. Golgi: further N-/O-linked glycosylation, sulfation/phosphorylation (M6P tag for lysosomes), proteolytic cleavage, sorting & packaging into vesicles...' },
-        { key: 'c', label: '(c) Shared features & secretory pathway connection', marks: 2, placeholder: 'Both are single-membrane organelles of the endomembrane system; COPII vesicles carry cargo anterograde from rER → cis-Golgi, while COPI recycles resident proteins retrograde Golgi → ER...' }
+        { key: 'a', label: '(a) Structural comparison (rER vs. Golgi apparatus)', marks: 4, placeholder: 'rER: network of interconnected flattened membranous tubules (cisternae) continuous with the outer nuclear envelope, studded with ribosomes on its surface. Golgi: stacks of flattened membranous tubules (cisternae) with distinct cis-face (receiving) and trans-face (shipping), no bound ribosomes...' },
+        { key: 'b', label: '(b) Functional comparison (rER vs. Golgi apparatus)', marks: 4, placeholder: 'rER: production & initial modification of plasma membrane proteins, lysosomal proteins, extracellular matrix proteins, and secreted proteins (e.g., insulin). Golgi: processing station for protein maturation (further modification) and sorting/targeting proteins to their appropriate subcellular destinations...' },
+        { key: 'c', label: '(c) Shared features & ER–Golgi secretory pathway connection', marks: 2, placeholder: 'Both are single-membranous organelles made of flattened cisternae; transport vesicles carry newly synthesized proteins from rER to cis-Golgi and out from trans-Golgi (constitutive or regulated exocytosis / lysosomes)...' }
       ],
       conceptUnits: [
-        { id: 'rer_struct', label: '(a) rER has bound ribosomes on flattened cisternae continuous with the nuclear envelope', groups: [['ribosome', 'studded'], ['nuclear envelope', 'continuous', 'cisternae', 'sheet']] },
-        { id: 'golgi_struct', label: '(a) Golgi is a separate polarized stack (cis/medial/trans cisternae) without ribosomes', groups: [['cis', 'trans', 'polar', 'stack', 'pancake'], ['golgi']] },
-        { id: 'rer_func', label: '(b) rER performs protein synthesis, folding, disulfide bonds & initial N-linked glycosylation', groups: [['synthesis', 'translat', 'fold', 'chaperone', 'disulfide', 'n-linked'], ['secretory', 'membrane', 'protein']] },
-        { id: 'golgi_func', label: '(b) Golgi performs post-translational modification (O-/N-glycosylation, M6P tag) & sorting/packaging', groups: [['modif', 'glycosyl', 'm6p', 'mannose-6-phosphate', 'sulfat', 'cleav'], ['sort', 'packag', 'vesicle', 'lysosom', 'secret']] },
-        { id: 'shared_cop', label: '(c) Both are single-membrane endomembrane organelles linked by COPII (ER→Golgi) and COPI (Golgi→ER) vesicles', groups: [['single', 'endomembrane', 'copii', 'copi', 'vesicle', 'anterograde', 'retrograde']] }
+        { id: 'rer_struct', label: '(a) rER: flattened membranous cisternae continuous with the outer nuclear envelope, studded with ribosomes', groups: [['ribosome', 'rough'], ['nuclear envelope', 'nuclear membrane', 'continuous', 'cisternae', 'tubule']] },
+        { id: 'golgi_struct', label: '(a) Golgi: stacks of flattened membranous cisternae with cis-face and trans-face polarity, lacking ribosomes', groups: [['cis', 'trans', 'stack', 'cisternae'], ['golgi']] },
+        { id: 'rer_func', label: '(b) rER: production & modification of membrane, lysosomal, ECM, and secreted proteins (e.g., insulin)', groups: [['synthesis', 'production', 'protein'], ['membrane', 'lysosom', 'secret', 'insulin', 'extracellular']] },
+        { id: 'golgi_func', label: '(b) Golgi: processing station for protein maturation/modification (e.g., M6P tag) & sorting/targeting to destinations', groups: [['maturation', 'modif', 'm6p', 'process'], ['sort', 'target', 'destination', 'vesicle']] },
+        { id: 'shared_path', label: '(c) Both are single-membranous organelles linked by transport vesicles in the ER → cis-Golgi → trans-Golgi secretory pathway', groups: [['single', 'membranous', 'vesicle', 'secretory', 'constitutive', 'regulated']] }
       ],
       misconceptions: [],
       model: {
-        core: '(a) Structure: rER consists of flattened cisternae studded with ribosomes and continuous with the outer nuclear membrane; Golgi is a separate polarized stack of flattened cisternae (cis/medial/trans) lacking ribosomes. (b) Function: rER synthesizes, folds (chaperones, disulfide bonds), and initiates N-linked glycosylation of secretory/membrane/lysosomal proteins; Golgi further modifies (N-/O-linked glycosylation, M6P tagging, proteolytic processing) and sorts/packages proteins into vesicles. (c) Shared: Both are single-membrane endomembrane organelles connected via COPII (anterograde ER→Golgi) and COPI (retrograde Golgi→ER) transport vesicles.',
-        mechanism: 'rER (co-translational translocation + folding + initial N-glycosylation) → COPII vesicles → cis-Golgi → medial/trans-Golgi (trimming, O-glycosylation, M6P tagging) → trans-Golgi network sorting to plasma membrane, secretory granules, or lysosomes.',
-        clinical: 'I-cell disease results from defective Golgi M6P tagging (GlcNAc phosphotransferase), causing lysosomal acid hydrolases to be mis-secreted extracellularly instead of sorted to lysosomes.'
+        core: '(a) Structure: rER is a network of flattened membranous cisternae continuous with the outer nuclear membrane and studded with ribosomes; Golgi apparatus consists of stacks of flattened membranous cisternae with distinct cis-face and trans-face polarity and no ribosomes. (b) Function: rER synthesizes and initially modifies plasma membrane, lysosomal, extracellular matrix, and secreted proteins (e.g., insulin); Golgi serves as a processing station for protein maturation (modification) and sorting/targeting to appropriate destinations. (c) Shared: Both are single-membranous organelles composed of cisternae linked by transport vesicles along the secretory pathway (rER → cis-Golgi → trans-Golgi → constitutive/regulated exocytosis or lysosomes).',
+        mechanism: 'rER (ribosomal protein synthesis & initial modification) → Transport vesicles → Cis-face Golgi → Trans-face Golgi (maturation & sorting) → Plasma membrane (constitutive or regulated secretion) or Lysosomes.',
+        clinical: 'I-cell disease occurs when defective M6P tagging in the Golgi prevents lysosomal enzymes from being sorted to lysosomes, causing cellular waste accumulation.'
       }
     },
     {
@@ -22716,24 +22716,24 @@
       isSaq: true,
       highYield: true,
       ppYears: ['22-23 Q1'],
-      source: '2022-23 Part B Q1 (10 marks) · 09 Slides (Cell Cycle & DNA Replication)',
+      source: '2022-23 Part B Q1 (10 marks) · L9 Slides 36–37 (Central Control System of the Cell Cycle)',
       prompt: 'a) What are cyclins and cyclin-dependent kinases? (4 marks)\nb) Briefly describe how the cyclin and its dependent kinase contribute to the central controlling system of a cell cycle in the eukaryotic cell. (6 marks)',
-      saqStem: 'Part B · Question 1 (10 marks) — Cell Cycle Control System',
+      saqStem: 'Part B · Question 1 (10 marks) — Central Control System of the Cell Cycle',
       saqParts: [
-        { key: 'a', label: '(a) What are cyclins and cyclin-dependent kinases (Cdks)?', marks: 4, placeholder: 'Cyclins: regulatory proteins whose concentrations rise and fall cyclically across cell-cycle phases (via synthesis & ubiquitin-proteasome degradation); no intrinsic kinase activity. Cdks: serine/threonine protein kinases present at relatively constant levels, inactive unless bound to a specific cyclin...' },
-        { key: 'b', label: '(b) How cyclin–Cdk complexes drive the eukaryotic cell cycle control system', marks: 6, placeholder: 'Phase-specific cyclins accumulate, bind & activate their partner Cdks (e.g., G1/S cyclin–Cdk phosphorylates Rb → releases E2F for S-phase entry; Mitotic cyclin–Cdk / MPF drives nuclear envelope breakdown, chromosome condensation, mitotic spindle assembly at G2/M); checkpoint inhibitors (p53 → p21 CKI) halt Cdks if DNA is damaged; APC/C ubiquitinates mitotic cyclin for proteasome degradation to exit mitosis irreversibly...' }
+        { key: 'a', label: '(a) What are cyclins and cyclin-dependent kinases (Cdks)?', marks: 4, placeholder: 'Cdks: cyclin-dependent protein kinases that trigger the cell cycle by phosphorylating selected proteins on serine and threonine residues; their levels stay roughly constant. Cyclins: regulatory proteins that bind to Cdk molecules and control their ability to phosphorylate target proteins; they undergo a cycle of synthesis and degradation so their levels vary across the cell cycle...' },
+        { key: 'b', label: '(b) How cyclins and Cdks contribute to the central controlling system of the eukaryotic cell cycle', marks: 6, placeholder: 'Cdk levels stay roughly constant while cyclin levels rise and fall through synthesis and degradation. G1 cyclins bind to Cdk during G1 and are required for entry into S phase; Mitotic cyclins bind to Cdk during G2 and are required for entry into mitosis. Binding activates Cdk to phosphorylate phase-specific target proteins on Ser/Thr residues, and cyclin degradation inactivates Cdk to advance the cycle...' }
       ],
       conceptUnits: [
-        { id: 'cyclin_def', label: '(a) Cyclins: regulatory subunits whose levels fluctuate/oscillate across cell cycle phases', groups: [['cyclin'], ['fluctuat', 'oscillat', 'rise and fall', 'vary', 'synthesis', 'degrad', 'regulatory']] },
-        { id: 'cdk_def', label: '(a) Cdks: constitutively expressed Ser/Thr kinases that require cyclin binding to become active', groups: [['cdk', 'cyclin-dependent kinase', 'kinase'], ['constant', 'inactive', 'phosphorylat', 'bind']] },
-        { id: 'phase_drive', label: '(b) Phase-specific cyclin–Cdk complexes (G1/S-Cdk, S-Cdk, M-Cdk/MPF) phosphorylate target substrates to trigger phase transitions', groups: [['g1', 's-cdk', 'm-cdk', 'mpf', 'mitotic cyclin', 'phase'], ['phosphorylat', 'rb', 'e2f', 'nuclear envelope', 'spindle', 'condens']] },
-        { id: 'degrad_check', label: '(b) Ubiquitin-proteasome degradation of cyclins (e.g., APC/C) & Cdk inhibitors (p53/p21) enforce checkpoints and irreversible progression', groups: [['ubiquitin', 'proteasome', 'apc', 'degrad', 'p53', 'p21', 'checkpoint', 'cki', 'irreversible']] }
+        { id: 'cdk_def', label: '(a) Cdks: protein kinases that trigger the cell cycle by phosphorylating selected proteins on Ser/Thr residues; levels stay roughly constant', groups: [['cdk', 'kinase'], ['serine', 'threonine', 'phosphorylat'], ['constant']] },
+        { id: 'cyclin_def', label: '(a) Cyclins: bind Cdks to control target phosphorylation; undergo a cycle of synthesis and degradation (levels vary)', groups: [['cyclin'], ['bind', 'control'], ['synthesis', 'degrad', 'vary', 'fluctuat']] },
+        { id: 'g1_cyclin', label: '(b) G1 cyclins bind Cdk during G1 and are required for entry into S phase', groups: [['g1 cyclin', 'g1'], ['s phase', 's-phase']] },
+        { id: 'mitotic_cyclin', label: '(b) Mitotic cyclins bind Cdk during G2 and are required for entry into mitosis (M phase); cyclin degradation turns off Cdk', groups: [['mitotic cyclin', 'g2'], ['mitosis', 'm phase', 'degrad']] }
       ],
       misconceptions: [],
       model: {
-        core: '(a) Cyclins are regulatory proteins whose concentrations rise and fall cyclically across cell-cycle phases; cyclin-dependent kinases (Cdks) are serine/threonine protein kinases present at relatively constant levels that are catalytically inactive until bound to their partner cyclin. (b) Different cyclins accumulate at specific phases and bind partner Cdks (G1/S-Cdk phosphorylates Rb to release E2F for S phase; M-Cdk/MPF drives nuclear envelope breakdown, chromatin condensation, and spindle assembly at M phase). Checkpoints (e.g., p53 inducing p21 CKI) inhibit Cdks upon DNA damage, and ubiquitin-mediated proteasomal degradation of cyclins (via APC/C) inactivates Cdks to drive irreversible exit from mitosis.',
-        mechanism: 'Growth signal → Cyclin synthesis → Cyclin binds constant Cdk → Active Cyclin–Cdk phosphorylates phase-specific substrates → Checkpoint verification (p53/p21 if DNA damaged) → APC/C ubiquitinates cyclin → Proteasomal degradation → Cdk inactivated → Next phase.',
-        clinical: 'Overexpression of Cyclin D1 or loss of p53/Rb/p21 removes G1/S checkpoint braking, driving uncontrolled proliferation in many human cancers; CDK4/6 inhibitors (palbociclib) block Rb phosphorylation in breast cancer.'
+        core: '(a) Cyclin-dependent protein kinases (Cdks) trigger the cell cycle by phosphorylating selected target proteins on serine and threonine residues, and their levels remain roughly constant. Cyclins bind to Cdk molecules to control their ability to phosphorylate appropriate target proteins, undergoing a cycle of synthesis and degradation so their levels vary across the cell cycle. (b) In the central control system, fluctuating cyclin levels switch constant Cdks on and off at specific phases: G1 cyclins bind Cdk during G1 to drive entry into S phase, while mitotic cyclins bind Cdk during G2 to drive entry into mitosis; subsequent cyclin degradation inactivates Cdk to allow progression.',
+        mechanism: 'Cyclin synthesis → Cyclin binds constant Cdk → Active Cyclin–Cdk phosphorylates target proteins on Ser/Thr (G1 cyclin → S phase; Mitotic cyclin in G2 → Mitosis) → Cyclin degradation → Cdk inactivated.',
+        clinical: 'Disruption of cyclin–Cdk control removes cell-cycle regulation and leads to uncontrolled cell proliferation in cancer.'
       }
     },
     {
@@ -22744,25 +22744,25 @@
       isSaq: true,
       highYield: true,
       ppYears: ['24-25 Q2'],
-      source: '2024-25 Part B Q2 (10 marks) · 10 Slides (Cell Signaling)',
+      source: '2024-25 Part B Q2 (10 marks) · L10 Slides 27–33 (GPCR vs. Kinase-Linked Receptors)',
       prompt: 'Compare the differences between beta adrenergic receptor and insulin receptor. (10 marks)',
       saqStem: 'Compare the differences between beta adrenergic receptor and insulin receptor. (10 marks)',
       saqParts: [
-        { key: 'a', label: '(a) Receptor family & transmembrane structure', marks: 3, placeholder: 'β-adrenergic receptor: GPCR (7-transmembrane α-helices, monomeric, no intrinsic enzymatic activity, coupled to heterotrimeric Gs). Insulin receptor: Receptor Tyrosine Kinase / RTK (single-pass transmembrane α2β2 heterotetramer linked by disulfide bonds, intrinsic intracellular tyrosine kinase domain)...' },
-        { key: 'b', label: '(b) Activation mechanism & intracellular signaling pathway', marks: 4, placeholder: 'β-adrenergic: epinephrine/norepinephrine binding → Gsα exchanges GDP for GTP → activates adenylyl cyclase → ↑cAMP → activates PKA → phosphorylates Ser/Thr targets (e.g., glycogen phosphorylase kinase, HSL). Insulin: insulin binding → conformational change & trans-autophosphorylation on Tyr residues → recruits IRS-1 & SH2-domain proteins → PI3K–Akt (GLUT4 translocation, glycogen synthesis) & Ras–Raf–MEK–ERK (MAPK) pathways...' },
-        { key: 'c', label: '(c) Physiological roles, response timescale & termination', marks: 3, placeholder: 'β-adrenergic: fast (seconds) catabolic/fight-or-flight responses (glycogenolysis, lipolysis, ↑heart rate); terminated by Gsα GTPase, PDE breaking down cAMP, GRK/β-arrestin desensitization. Insulin: slower (minutes–hours) anabolic/fed-state & mitogenic responses (glucose uptake via GLUT4, glycogenesis, lipogenesis, gene transcription); terminated by protein tyrosine phosphatases & receptor endocytosis...' }
+        { key: 'a', label: '(a) Receptor family & structure', marks: 3, placeholder: 'Beta-adrenergic receptor: G-protein-coupled receptor (GPCR), 7-transmembrane membrane receptor with no intrinsic kinase domain, coupled to intracellular Gs protein. Insulin receptor: Kinase-linked receptor (receptor tyrosine kinase) with extracellular ligand-binding domain, transmembrane domain, and intrinsic intracellular tyrosine kinase domain...' },
+        { key: 'b', label: '(b) Activation & intracellular signaling pathway', marks: 4, placeholder: 'Beta-adrenergic: catecholamine binding → conformational change → activates Gs → activates membrane adenylate cyclase (AC) → converts ATP to cAMP → activates protein kinases (PKA). Insulin: insulin binding → activates intrinsic kinase → autophosphorylation on tyrosine residues → docking site for IRS (insulin receptor substrates) → activates PI3K/Akt (GLUT4 translocation, metabolism) and MAPK/ERK (proliferation/differentiation)...' },
+        { key: 'c', label: '(c) Timescale of cellular response & physiological effects', marks: 3, placeholder: 'Beta-adrenergic: rapid response in seconds (e.g., glycogenolysis, increased heart rate/bronchodilation). Insulin: slower response over minutes to hours (glucose uptake via GLUT4, metabolic regulation, cell survival, proliferation & differentiation)...' }
       ],
       conceptUnits: [
-        { id: 'struct_fam', label: '(a) β-adrenergic = 7-TM GPCR (no intrinsic enzyme); Insulin = single-pass RTK (α2β2 dimer with intrinsic Tyr kinase)', groups: [['gpcr', '7-tm', 'seven', '7 transmembrane'], ['rtk', 'tyrosine kinase', 'single-pass', 'dimer', 'tetramer', 'disulfide']] },
-        { id: 'beta_path', label: '(b) β-adrenergic activates Gs → adenylyl cyclase → cAMP → PKA (Ser/Thr phosphorylation)', groups: [['gs', 'g protein', 'adenylyl cyclase', 'adenylate cyclase'], ['camp', 'pka']] },
-        { id: 'ins_path', label: '(b) Insulin triggers Tyr autophosphorylation → IRS-1 / SH2 → PI3K–Akt (GLUT4) and Ras–MAPK pathways', groups: [['autophosphorylat', 'irs', 'sh2'], ['pi3k', 'akt', 'glut4', 'ras', 'mapk', 'erk']] },
-        { id: 'physio_term', label: '(c) Fast catabolic (seconds; PDE/GTPase/β-arrestin) vs. slower anabolic/mitogenic (min–hrs; phosphatases/endocytosis)', groups: [['catabolic', 'glycogenolysis', 'lipolysis', 'second', 'pde', 'arrestin'], ['anabolic', 'glycogenesis', 'glucose uptake', 'minute', 'phosphatase', 'endocyt']] }
+        { id: 'struct_fam', label: '(a) β-adrenergic = GPCR (7-TM, coupled to Gs, no intrinsic kinase); Insulin = Kinase-linked receptor (intrinsic intracellular tyrosine kinase domain)', groups: [['gpcr', 'g-protein', '7-tm', 'seven'], ['kinase-linked', 'tyrosine kinase', 'rtk', 'intrinsic']] },
+        { id: 'beta_path', label: '(b) β-adrenergic: catecholamine → Gs → adenylate cyclase (AC) → ↑cAMP → protein kinases (PKA)', groups: [['gs', 'g-protein', 'adenylate cyclase', 'adenylyl cyclase'], ['camp', 'protein kinase', 'pka']] },
+        { id: 'ins_path', label: '(b) Insulin: autophosphorylation on tyrosine → docks IRS → activates PI3K/Akt (GLUT4 translocation) & MAPK/ERK pathways', groups: [['autophosphorylat', 'tyrosine', 'irs'], ['pi3k', 'akt', 'glut4', 'mapk', 'erk']] },
+        { id: 'timescale', label: '(c) Timescale & effects: β-adrenergic acts in seconds (rapid metabolic/fight-or-flight) vs. Insulin acts over minutes–hours (glucose uptake, metabolism, proliferation)', groups: [['second'], ['hour', 'minute', 'glut4', 'glucose', 'proliferat', 'metabol']] }
       ],
       misconceptions: [],
       model: {
-        core: '(a) Family & structure: β-adrenergic receptor is a 7-transmembrane GPCR lacking intrinsic enzymatic activity (coupled to heterotrimeric Gs); insulin receptor is a single-pass transmembrane RTK preformed as a disulfide-linked α2β2 heterotetramer with an intrinsic cytosolic tyrosine kinase domain. (b) Signaling: β-adrenergic receptor activates Gsα (GDP→GTP) → adenylyl cyclase → ↑cAMP → PKA (Ser/Thr phosphorylation); insulin receptor undergoes trans-autophosphorylation on Tyr → recruits IRS-1/SH2 proteins → PI3K–Akt (GLUT4 translocation, glycogen synthesis) and Ras–MAPK pathways. (c) Physiology & termination: β-adrenergic drives rapid (seconds) catabolic fight-or-flight responses (terminated by GTPase, PDE, GRK/β-arrestin); insulin drives slower (minutes–hours) anabolic and growth responses (terminated by Tyr phosphatases and receptor endocytosis).',
-        mechanism: 'β-AR: Ligand → 7-TM GPCR → Gsα-GTP → Adenylyl cyclase → cAMP → PKA. Insulin-R: Ligand → α2β2 RTK → Tyr autophosphorylation → IRS-1 → PI3K/Akt (metabolic) + Ras/MAPK (mitogenic).',
-        clinical: 'Type 2 diabetes involves insulin resistance (impaired IRS-1/PI3K–Akt signaling and GLUT4 translocation), whereas β-blockers (propranolol, metoprolol) antagonize β-adrenergic GPCRs to reduce heart rate and blood pressure.'
+        core: '(a) Family & structure: Beta-adrenergic receptor is a G-protein-coupled receptor (GPCR) coupled to intracellular Gs protein with no intrinsic enzyme activity; insulin receptor is a kinase-linked receptor with an extracellular ligand-binding domain, transmembrane domain, and intrinsic intracellular tyrosine kinase domain. (b) Signaling pathway: Beta-adrenergic binding activates Gs → adenylate cyclase (AC) → converts ATP to cAMP → activates protein kinases (PKA); insulin binding activates intrinsic tyrosine kinase → autophosphorylation on tyrosine residues → docks IRS → activates PI3K/Akt (GLUT4 translocation, metabolism/survival) and MAPK/ERK (proliferation/differentiation). (c) Timescale: Beta-adrenergic produces cellular responses within seconds, whereas insulin/kinase-linked signaling operates over minutes to hours.',
+        mechanism: 'β-AR (GPCR): Catecholamine → Gs → AC → cAMP → Protein kinases (seconds). Insulin-R (Kinase-linked): Insulin → Tyr autophosphorylation → IRS → PI3K/Akt (GLUT4) & MAPK/ERK (hours).',
+        clinical: 'Impaired insulin receptor → IRS → PI3K/Akt → GLUT4 signaling underlies insulin resistance in Type 2 diabetes, while beta-adrenergic agonists/blockers target GPCR–cAMP signaling in asthma and cardiovascular disease.'
       }
     }
   ];
