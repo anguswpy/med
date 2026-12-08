@@ -22988,9 +22988,15 @@
       }
     });
 
-    // 3. Misconception detectors
+    // 3. Misconception detectors (safely handle RegExp, string, or empty serialized objects)
     (item.misconceptions || []).forEach(m => {
-      if (m.regex.test(combinedText)) {
+      if (!m || !m.regex) return;
+      let re = null;
+      if (m.regex instanceof RegExp) re = m.regex;
+      else if (typeof m.regex === 'string' && m.regex.trim()) {
+        try { re = new RegExp(m.regex, 'i'); } catch (_) { re = null; }
+      }
+      if (re && re.test(combinedText)) {
         inaccurateList.push({ issue: m.warning, why: m.whyWrong });
       }
     });
@@ -23820,7 +23826,7 @@
   function renderTrapCallout(item) {
     const traps = [];
     if (Array.isArray(item.misconceptions)) {
-      item.misconceptions.forEach(m => { if (m && m.feedback) traps.push(m.feedback); });
+      item.misconceptions.forEach(m => { if (!m) return; const txt = m.feedback || (m.warning && m.whyWrong ? `${m.warning}: ${m.whyWrong}` : (m.whyWrong || m.warning)); if (txt) traps.push(txt); });
     }
     const clin = (item.model && item.model.clinical) || '';
     if (!traps.length && /(?:Trap:|Watch out|Don't confuse|Classic false|NOT\s+[a-z]|Exact tested NON-)/i.test(clin)) {
