@@ -1,0 +1,1941 @@
+/* MEDU1110 Systemic Anatomy — Exam-Authentic 5-Option (A–E) MCQ Bank (88 Questions)
+   Grounded strictly in 2026–27 Lecture Slides, Unit 03 Post-Lecture Note, and CUHK Midterm/Past-Paper Patterns */
+window.MEDU = window.MEDU || {};
+window.MEDU.mcqs = [
+  {
+    "id": "MCQ-00-01",
+    "unit": "00",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Anatomical Planes & Sections",
+    "stem": "Which anatomical plane divides the human brain into equal right and left halves, exposing the corpus callosum, hypothalamus, and midbrain in profile?",
+    "options": [
+      "Transverse (horizontal) plane",
+      "Median (mid-sagittal) plane",
+      "Coronal (frontal) plane",
+      "Oblique longitudinal plane",
+      "Parasagittal (paramedian) plane"
+    ],
+    "answer": 1,
+    "takeaway": "The median (mid-sagittal) plane passes through the midline, dividing the body into equal right and left halves.",
+    "chain": [
+      "Sagittal planes run vertically from anterior to posterior.",
+      "Only the median (mid-sagittal) plane passes exactly through the midline to expose midline structures like the corpus callosum and hypothalamus.",
+      "Parasagittal planes are parallel to the midline and produce unequal right and left parts."
+    ],
+    "cite": "[Micromodule 00 · Midterm Q16]"
+  },
+  {
+    "id": "MCQ-00-02",
+    "unit": "00",
+    "typeTag": "Directional Terms MCQ",
+    "patternTag": "Proximal vs Distal / Medial vs Lateral",
+    "stem": "In standard anatomical position, how is the position of the radius best described relative to the ulna, and the wrist relative to the elbow?",
+    "options": [
+      "Posterior to the ulna; distal to the elbow",
+      "Lateral to the ulna; proximal to the elbow",
+      "Medial to the ulna; proximal to the elbow",
+      "Medial to the ulna; distal to the elbow",
+      "Lateral to the ulna; distal to the elbow"
+    ],
+    "answer": 4,
+    "takeaway": "With palms facing anteriorly in anatomical position, the radius lies laterally (thumb side) and the wrist is distal to the elbow.",
+    "chain": [
+      "Standard anatomical position has the upper limbs at the sides with palms facing forward (supinated).",
+      "In this position the thumb and radius are lateral, while the pinky and ulna are medial.",
+      "Distal means farther from the trunk attachment of the limb, so the wrist is distal to the elbow."
+    ],
+    "cite": "[Micromodule 00]"
+  },
+  {
+    "id": "MCQ-00-03",
+    "unit": "00",
+    "typeTag": "Movement Terms MCQ",
+    "patternTag": "Joint Movements",
+    "stem": "A patient stands upright and turns the sole of the right foot inward so that it faces medially toward the opposite foot. Which movement has occurred?",
+    "options": [
+      "Plantarflexion at the ankle joint",
+      "Eversion at the subtalar joint",
+      "Dorsiflexion at the ankle joint",
+      "Pronation at the talocrural joint",
+      "Inversion at the subtalar joint"
+    ],
+    "answer": 4,
+    "takeaway": "Inversion turns the sole of the foot medially (inward), whereas eversion turns the sole laterally (outward).",
+    "chain": [
+      "Inversion and eversion occur primarily at the subtalar (talocalcaneal) and transverse tarsal joints.",
+      "Inversion lifts the medial border of the foot so the sole faces medially.",
+      "Dorsiflexion and plantarflexion occur in the sagittal plane at the talocrural (ankle) joint."
+    ],
+    "cite": "[Micromodule 00 · S05 p.22]"
+  },
+  {
+    "id": "MCQ-00-04",
+    "unit": "00",
+    "typeTag": "Body Cavities MCQ",
+    "patternTag": "Serous Membranes",
+    "stem": "Which statement accurately describes the relationship between serous membranes and the organs they invest?",
+    "options": [
+      "Both visceral and parietal layers are continuous at the organ root",
+      "The serous cavity normally contains abundant venous blood",
+      "The parietal layer adheres tightly to the organ surface",
+      "Retroperitoneal organs are completely enclosed by visceral peritoneum",
+      "The visceral layer directly lines the outer body wall"
+    ],
+    "answer": 0,
+    "takeaway": "Parietal and visceral serous layers are continuous sheets that reflect onto each other at the hilum or mesentery, enclosing a potential space with lubricating serous fluid.",
+    "chain": [
+      "Think of pushing a fist (organ) into a fluid-filled balloon (serous sac): the inner wall touching the fist is visceral; the outer wall lining the body cavity is parietal.",
+      "The two layers are continuous at the reflection point (e.g., pulmonary ligament or mesentery).",
+      "Retroperitoneal organs (like kidneys) lie behind the peritoneum and are covered by peritoneum only anteriorly."
+    ],
+    "cite": "[Micromodule 00 · S01 p.19 · S06 p.16]"
+  },
+  {
+    "id": "MCQ-01-01",
+    "unit": "01",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Midterm 2026–27 Style · Paranasal Sinuses",
+    "stem": "A 28-year-old patient with chronic maxillary sinusitis complains of progressive loss of smell (anosmia) and severe facial pressure below the orbit. Which anatomical feature explains why the maxillary sinus is most prone to fluid retention?",
+    "options": [
+      "Its floor is separated from the ethmoid air cells by bone",
+      "It lacks respiratory ciliated pseudostratified epithelium",
+      "Its drainage ostium is located high on its medial wall",
+      "Its drainage ostium opens into the inferior nasal meatus",
+      "It drains directly into the sphenoethmoidal recess"
+    ],
+    "answer": 2,
+    "takeaway": "The maxillary sinus ostium sits high on its medial wall (draining into the middle meatus via the semilunar hiatus), forcing drainage against gravity.",
+    "chain": [
+      "All paranasal sinuses are lined by ciliated respiratory epithelium that sweeps mucus toward their ostia.",
+      "The maxillary sinus opens high on its medial wall into the middle nasal meatus, so gravity works against drainage when upright.",
+      "Note: the inferior nasal meatus receives only the nasolacrimal duct, not any paranasal sinus."
+    ],
+    "cite": "[S01 p.5–6 · Midterm Q2]"
+  },
+  {
+    "id": "MCQ-01-02",
+    "unit": "01",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Nasal Cavity Drainage",
+    "stem": "Which structure opens specifically into the inferior nasal meatus beneath the inferior nasal concha?",
+    "options": [
+      "Nasolacrimal duct draining tears",
+      "Frontal sinus via the frontonasal duct",
+      "Maxillary sinus via the semilunar hiatus",
+      "Posterior ethmoidal air cells",
+      "Sphenoid sinus via the sphenoethmoidal recess"
+    ],
+    "answer": 0,
+    "takeaway": "Only the nasolacrimal duct opens into the inferior nasal meatus (which is why crying causes a runny nose).",
+    "chain": [
+      "Sphenoethmoidal recess: sphenoid sinus.",
+      "Superior meatus: posterior ethmoidal cells; Middle meatus: frontal, maxillary, anterior/middle ethmoidal sinuses.",
+      "Inferior meatus: exclusively the nasolacrimal duct."
+    ],
+    "cite": "[S01 p.5–6]"
+  },
+  {
+    "id": "MCQ-01-03",
+    "unit": "01",
+    "typeTag": "Mechanism MCQ",
+    "patternTag": "Pharynx & Swallowing",
+    "stem": "During swallowing, which anatomical structure elevates to seal off the nasopharynx and prevent food or liquid from entering the nasal cavity?",
+    "options": [
+      "Vestibular folds",
+      "Epiglottis",
+      "Palatine tonsils",
+      "Soft palate and uvula",
+      "Cricoid cartilage"
+    ],
+    "answer": 3,
+    "takeaway": "The soft palate and uvula elevate to close the nasopharynx, while the epiglottis folds backward over the laryngeal inlet.",
+    "chain": [
+      "Nasopharynx lies superiorly behind the nasal cavity and is purely an airway.",
+      "Elevation of the soft palate (and uvula) blocks regurgitation into the nasal cavity during deglutition.",
+      "The epiglottis protects the lower airway (larynx), not the nasopharynx."
+    ],
+    "cite": "[S01 p.7–8]"
+  },
+  {
+    "id": "MCQ-01-04",
+    "unit": "01",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Laryngeal Cartilages",
+    "stem": "Which laryngeal cartilage is the only one that forms a complete 360-degree signet-shaped ring around the airway?",
+    "options": [
+      "Thyroid cartilage",
+      "Corniculate cartilage",
+      "Arytenoid cartilage",
+      "Cricoid cartilage",
+      "Epiglottic cartilage"
+    ],
+    "answer": 3,
+    "takeaway": "The cricoid cartilage (at vertebral level C6) is the sole complete cartilaginous ring of the larynx and trachea.",
+    "chain": [
+      "The thyroid cartilage is open posteriorly (two laminae meeting anteriorly at the laryngeal prominence).",
+      "Tracheal rings are C-shaped hyaline cartilages completed posteriorly by the trachealis smooth muscle.",
+      "Only the cricoid cartilage forms an unbroken 360-degree ring, with a broad lamina posteriorly and narrow arch anteriorly."
+    ],
+    "cite": "[S01 p.9–10]"
+  },
+  {
+    "id": "MCQ-01-05",
+    "unit": "01",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Aspiration & Bronchial Tree",
+    "stem": "A 3-year-old child inhales a small peanut while laughing. On chest radiograph, where is the aspirated foreign body most likely to lodge?",
+    "options": [
+      "Left superior lobar bronchus",
+      "Superior nasal meatus",
+      "Left main (primary) bronchus",
+      "Lingular bronchus of left lung",
+      "Right main (primary) bronchus"
+    ],
+    "answer": 4,
+    "takeaway": "The right main bronchus is wider, shorter, and more vertical than the left, making it the primary site for aspirated foreign bodies.",
+    "chain": [
+      "The trachea bifurcates at the carina (sternal angle, T4/T5) into right and left main bronchi.",
+      "Because the heart projects toward the left, the left main bronchus is longer, narrower, and more horizontal.",
+      "Consequently, gravity directs aspirated objects into the wider, shorter, more vertical right main bronchus."
+    ],
+    "cite": "[S01 p.11–12]"
+  },
+  {
+    "id": "MCQ-01-06",
+    "unit": "01",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Conducting vs Respiratory Zone",
+    "stem": "At which level of the bronchial tree does cartilage disappear completely while smooth muscle becomes prominent, yet gas exchange has not yet begun?",
+    "options": [
+      "Segmental (tertiary) bronchi",
+      "Lobar (secondary) bronchi",
+      "Respiratory bronchioles",
+      "Terminal bronchioles",
+      "Alveolar ducts"
+    ],
+    "answer": 3,
+    "takeaway": "Bronchioles (ending at terminal bronchioles) lack cartilage and rely on smooth muscle; gas exchange begins at respiratory bronchioles.",
+    "chain": [
+      "Conducting zone runs from nasal cavity to terminal bronchioles (anatomical dead space, no alveoli).",
+      "Cartilage plates are present in bronchi (primary, secondary, tertiary) but disappear in bronchioles.",
+      "Respiratory bronchioles have scattered alveoli budding from their walls, marking the start of the respiratory zone."
+    ],
+    "cite": "[S01 p.12–14]"
+  },
+  {
+    "id": "MCQ-01-07",
+    "unit": "01",
+    "typeTag": "Cell Biology / Histology MCQ",
+    "patternTag": "Alveolar Cell Types",
+    "stem": "Premature infants often develop neonatal respiratory distress syndrome due to alveolar collapse. Deficiency of secretion from which specific cell type is directly responsible?",
+    "options": [
+      "Goblet cells of the terminal bronchiole",
+      "Type I alveolar (squamous) pneumocytes",
+      "Alveolar macrophages (dust cells)",
+      "Ciliated columnar cells of the trachea",
+      "Type II alveolar (cuboidal) pneumocytes"
+    ],
+    "answer": 4,
+    "takeaway": "Type II alveolar cells secrete pulmonary surfactant, which reduces alveolar surface tension and prevents collapse (atelectasis).",
+    "chain": [
+      "Type I pneumocytes are thin squamous cells covering ~95% of the alveolar surface for rapid gas diffusion.",
+      "Type II pneumocytes are cuboidal cells that synthesize and secrete surfactant (and regenerate Type I cells).",
+      "Without surfactant, high surface tension collapses small alveoli on expiration."
+    ],
+    "cite": "[S01 p.14]"
+  },
+  {
+    "id": "MCQ-01-08",
+    "unit": "01",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Midterm 2026–27 Style · Lung Surfaces & Hilum",
+    "stem": "On which surface of the lung is the pulmonary hilum (root of the lung) located, transmitting the main bronchus, pulmonary artery, and pulmonary veins?",
+    "options": [
+      "Apex (cervical dome)",
+      "Mediastinal (medial) surface",
+      "Inferior border",
+      "Costal surface",
+      "Diaphragmatic surface"
+    ],
+    "answer": 1,
+    "takeaway": "The hilum lies on the mediastinal (medial) surface of each lung facing the heart and great vessels.",
+    "chain": [
+      "Each lung has three surfaces: costal (lateral, against ribs), diaphragmatic (inferior, concave base), and mediastinal (medial).",
+      "Structures of the lung root enter and leave via the hilum on the mediastinal surface.",
+      "The cardiac impression is also on the mediastinal surface (deeper on the left lung)."
+    ],
+    "cite": "[S01 p.15–16 · Midterm Q5]"
+  },
+  {
+    "id": "MCQ-01-09",
+    "unit": "01",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Right vs Left Lung Anatomy",
+    "stem": "Which combination of anatomical features uniquely identifies the left lung compared with the right lung?",
+    "options": [
+      "Two lobes, horizontal fissure only, deeper groove for the azygos vein",
+      "Three lobes, horizontal and oblique fissures, shorter vertical height",
+      "Two lobes, oblique fissure only, cardiac notch and lingula",
+      "Three lobes, oblique fissure only, cardiac notch and lingula",
+      "Two lobes, horizontal and oblique fissures, wider main bronchus"
+    ],
+    "answer": 2,
+    "takeaway": "The left lung has 2 lobes separated by a single oblique fissure, plus the cardiac notch and lingula (analogous to the right middle lobe).",
+    "chain": [
+      "Right lung: 3 lobes (superior, middle, inferior), 2 fissures (horizontal + oblique), shorter/wider due to the liver below.",
+      "Left lung: 2 lobes (superior, inferior), 1 fissure (oblique), narrower due to the heart.",
+      "The anterior border of the left superior lobe is indented by the cardiac notch and projects inferiorly as the lingula."
+    ],
+    "cite": "[S01 p.16–17]"
+  },
+  {
+    "id": "MCQ-01-10",
+    "unit": "01",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Midterm 2026–27 Style · Pleural Cavity & Hemothorax",
+    "stem": "Following blunt chest trauma, blood accumulates in the right pleural cavity (hemothorax). Where does this blood collect first in an upright patient, and between which two layers does it sit?",
+    "options": [
+      "Cardiac notch; between fibrous and serous pericardium",
+      "Superior mediastinum; between endothoracic fascia and parietal pleura",
+      "Costodiaphragmatic recess; between parietal and visceral pleura",
+      "Pulmonary hilum; between visceral pleura and lung parenchyma",
+      "Costomediastinal recess; inside the alveolar sacs"
+    ],
+    "answer": 2,
+    "takeaway": "Pleural fluid or blood pools in the dependent costodiaphragmatic recess inside the pleural cavity (between parietal and visceral pleura).",
+    "chain": [
+      "The pleural cavity is the potential space between the parietal pleura (lining thoracic wall/diaphragm) and visceral pleura (adherent to lung).",
+      "The costodiaphragmatic recess is the lowest gutter where costal and diaphragmatic parietal pleura meet.",
+      "In an upright patient, gravity draws pleural effusions or hemothorax into this recess, blunting the costophrenic angle on X-ray."
+    ],
+    "cite": "[S01 p.19–20 · Midterm Q7]"
+  },
+  {
+    "id": "MCQ-01-11",
+    "unit": "01",
+    "typeTag": "Mechanism MCQ",
+    "patternTag": "Mechanics of Breathing & Innervation",
+    "stem": "During quiet inspiration, which primary muscle contracts to increase the vertical dimension of the thoracic cavity, and which nerve supplies its motor innervation?",
+    "options": [
+      "Internal intercostals; intercostal nerves (T1–T11)",
+      "Rectus abdominis; thoracoabdominal nerves (T7–T11)",
+      "Diaphragm; phrenic nerves (C3, C4, C5)",
+      "External intercostals; phrenic nerves (C3, C4, C5)",
+      "Diaphragm; vagus nerves (CN X)"
+    ],
+    "answer": 2,
+    "takeaway": "The diaphragm (innervated by the phrenic nerve, C3–C5) flattens on contraction, generating ~75% of quiet inspiratory volume.",
+    "chain": [
+      "\"C3, 4, 5 keeps the diaphragm alive\" — both right and left phrenic nerves supply motor and central sensory fibers to the diaphragm.",
+      "Contraction pulls the central tendon downward, enlarging the vertical thoracic diameter and dropping intrapulmonary pressure below atmospheric.",
+      "External intercostals assist quiet inspiration (bucket-handle/pump-handle rib elevation), while quiet expiration is passive elastic recoil."
+    ],
+    "cite": "[S01 p.21–23]"
+  },
+  {
+    "id": "MCQ-01-12",
+    "unit": "01",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Neurovascular Bundle & Thoracentesis",
+    "stem": "To drain a pleural effusion safely without injuring the intercostal vein, artery, and nerve, where should the clinician insert the needle within an intercostal space?",
+    "options": [
+      "Posterior to the angle of the rib near the vertebra",
+      "Through the middle of the costal cartilage anteriorly",
+      "Directly along the inferior border of the upper rib",
+      "Directly through the sternal angle at T4",
+      "Directly along the superior border of the lower rib"
+    ],
+    "answer": 4,
+    "takeaway": "Insert the needle just above the superior border of the lower rib to avoid the intercostal VAN neurovascular bundle tucked in the costal groove under the upper rib.",
+    "chain": [
+      "The intercostal neurovascular bundle runs in the costal groove along the inferior border of each rib.",
+      "From superior to inferior, the bundle order is Vein, Artery, Nerve (VAN).",
+      "Staying just superior to the lower rib safely clears the neurovascular bundle."
+    ],
+    "cite": "[S01 p.20, 24]"
+  },
+  {
+    "id": "MCQ-02-01",
+    "unit": "02",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Heart Borders & Surfaces",
+    "stem": "Which cardiac chamber forms the majority of the anterior (sternocostal) surface of the heart, and which chamber forms most of the posterior base?",
+    "options": [
+      "Left ventricle anteriorly; right atrium posteriorly",
+      "Right atrium anteriorly; left ventricle posteriorly",
+      "Right ventricle anteriorly; right atrium posteriorly",
+      "Right ventricle anteriorly; left atrium posteriorly",
+      "Left atrium anteriorly; right ventricle posteriorly"
+    ],
+    "answer": 3,
+    "takeaway": "The right ventricle dominates the anterior (sternocostal) surface; the left atrium forms most of the posterior base (adjacent to the esophagus).",
+    "chain": [
+      "The heart is rotated so the right ventricle sits most anteriorly behind the sternum.",
+      "The left ventricle forms the apex (5th left ICS, midclavicular line) and most of the inferior (diaphragmatic) surface.",
+      "The left atrium forms the posterior base, receiving the four pulmonary veins directly anterior to the esophagus."
+    ],
+    "cite": "[S02 p.6–8]"
+  },
+  {
+    "id": "MCQ-02-02",
+    "unit": "02",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Midterm 2026–27 Style · Heart Valve Auscultation",
+    "stem": "During cardiac auscultation, where is the best site on the chest wall to listen for a murmur caused by mitral (bicuspid) valve regurgitation?",
+    "options": [
+      "Left 2nd intercostal space at the sternal border",
+      "Right 5th intercostal space at the midclavicular line",
+      "Left 5th intercostal space at the midclavicular line",
+      "Left 4th/5th intercostal space at the sternal border",
+      "Right 2nd intercostal space at the sternal border"
+    ],
+    "answer": 2,
+    "takeaway": "Mitral valve sounds radiate to the cardiac apex: the left 5th intercostal space at the midclavicular line.",
+    "chain": [
+      "Aortic area: Right 2nd ICS, sternal border.",
+      "Pulmonary area: Left 2nd ICS, sternal border.",
+      "Tricuspid area: Left 4th/5th ICS, sternal border; Mitral area: Left 5th ICS, midclavicular line (apex)."
+    ],
+    "cite": "[S02 p.11 · Midterm Q11]"
+  },
+  {
+    "id": "MCQ-02-03",
+    "unit": "02",
+    "typeTag": "Internal Anatomy MCQ",
+    "patternTag": "Chambers & Papillary Muscles",
+    "stem": "Which internal muscular ridge is present in the right atrium separating its smooth posterior wall (sinus venarum) from its rough anterior wall lined by pectinate muscles?",
+    "options": [
+      "Trabeculae carneae",
+      "Crista terminalis",
+      "Moderator band (septomarginal trabecula)",
+      "Chordae tendineae",
+      "Fossa ovalis"
+    ],
+    "answer": 1,
+    "takeaway": "The crista terminalis is the internal vertical ridge in the right atrium separating the smooth sinus venarum from the rough pectinate muscles.",
+    "chain": [
+      "Externally, the crista terminalis corresponds to the sulcus terminalis.",
+      "Fossa ovalis is the oval depression on the interatrial septum (remnant of fetal foramen ovale).",
+      "Trabeculae carneae and the moderator band are ventricular structures, not atrial."
+    ],
+    "cite": "[S02 p.9–10]"
+  },
+  {
+    "id": "MCQ-02-04",
+    "unit": "02",
+    "typeTag": "Mechanism MCQ",
+    "patternTag": "AV vs Semilunar Valves",
+    "stem": "What is the primary mechanical function of the papillary muscles and chordae tendineae during ventricular systole?",
+    "options": [
+      "Preventing AV valve cusps from everting into the atria",
+      "Actively pulling the AV valve cusps open to admit blood",
+      "Initiating electrical depolarization of the ventricles",
+      "Closing the aortic and pulmonary semilunar valves",
+      "Propelling blood from the ventricles into the aorta"
+    ],
+    "answer": 0,
+    "takeaway": "Papillary muscles contract during ventricular systole to tense the chordae tendineae, anchoring AV valve cusps so they do not prolapse backward into the atria.",
+    "chain": [
+      "High ventricular pressure during systole passively slams the tricuspid and mitral cusps shut (producing the S1 \"lub\" sound).",
+      "Without tethering by chordae tendineae and papillary muscles, the cusps would blow backward into the atria (regurgitation).",
+      "Semilunar valves (aortic and pulmonary) have three pocket-like cusps and no chordae tendineae."
+    ],
+    "cite": "[S02 p.10–12]"
+  },
+  {
+    "id": "MCQ-02-05",
+    "unit": "02",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Coronary Artery Territory",
+    "stem": "Angiography reveals complete occlusion of the anterior interventricular (left anterior descending, LAD) artery. Which myocardial regions are most at risk of infarction?",
+    "options": [
+      "Right atrium and SA node only",
+      "Posterior wall of the right ventricle and AV node",
+      "Lateral wall of the left atrium and pulmonary trunk",
+      "Inferior diaphragmatic surface of the right ventricle only",
+      "Anterior walls of both ventricles and anterior two-thirds of the interventricular septum"
+    ],
+    "answer": 4,
+    "takeaway": "The LAD (anterior interventricular branch of the LCA) supplies the anterior ventricular walls and the anterior two-thirds of the interventricular septum.",
+    "chain": [
+      "The left coronary artery (LCA) bifurcates into the LAD (anterior interventricular) and circumflex (LCx) branches.",
+      "The LAD runs in the anterior interventricular sulcus toward the apex, supplying the anterior septum and anterior ventricles.",
+      "The RCA typically supplies the right atrium, SA/AV nodes, right ventricle, and (in right-dominant hearts) the posterior interventricular artery."
+    ],
+    "cite": "[S02 p.14–16]"
+  },
+  {
+    "id": "MCQ-02-06",
+    "unit": "02",
+    "typeTag": "Venous Drainage MCQ",
+    "patternTag": "Cardiac Veins",
+    "stem": "Where does the coronary sinus, which collects the majority of deoxygenated venous blood from the myocardium, empty directly?",
+    "options": [
+      "Right atrium",
+      "Superior vena cava",
+      "Inferior vena cava",
+      "Left atrium",
+      "Right ventricle"
+    ],
+    "answer": 0,
+    "takeaway": "The coronary sinus runs in the posterior atrioventricular (coronary) sulcus and drains directly into the right atrium.",
+    "chain": [
+      "Great, middle, and small cardiac veins converge into the coronary sinus on the posterior aspect of the heart.",
+      "The coronary sinus opens into the right atrium between the IVC orifice and the right AV (tricuspid) orifice.",
+      "Small anterior cardiac veins also drain directly into the right atrium."
+    ],
+    "cite": "[S02 p.16]"
+  },
+  {
+    "id": "MCQ-02-07",
+    "unit": "02",
+    "typeTag": "Mechanism MCQ",
+    "patternTag": "Cardiac Conduction System",
+    "stem": "Why is the physiological conduction delay at the atrioventricular (AV) node essential for normal cardiac output?",
+    "options": [
+      "It ensures complete atrial contraction and ventricular filling before ventricular systole",
+      "It synchronizes closure of the aortic and mitral valves",
+      "It prevents electrical impulses from reaching the Purkinje fibers",
+      "It allows the ventricles to contract before the atria",
+      "It slows the intrinsic pacemaker rate of the SA node"
+    ],
+    "answer": 0,
+    "takeaway": "The AV nodal delay (~0.1 s) gives the atria time to finish emptying blood into the ventricles before ventricular contraction begins.",
+    "chain": [
+      "Electrical impulse starts at the SA node (pacemaker, near SVC opening in right atrium) and spreads across both atria.",
+      "The fibrous cardiac skeleton insulates atria from ventricles, forcing the signal through the AV node and AV bundle (of His).",
+      "From the bundle branches and Purkinje fibers, ventricular contraction sweeps from the apex upward toward the outflow tracts."
+    ],
+    "cite": "[S02 p.17–18]"
+  },
+  {
+    "id": "MCQ-02-08",
+    "unit": "02",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Pericardium & Cardiac Tamponade",
+    "stem": "A stab wound to the chest causes rapid bleeding into the pericardial cavity (hemopericardium). Why does the outer fibrous pericardium worsen hemodynamic collapse in cardiac tamponade?",
+    "options": [
+      "It directly compresses the pulmonary veins inside the lung hilum",
+      "It is tough and inelastic, restricting ventricular filling as pressure rises",
+      "It secretes excess serous fluid in response to trauma",
+      "It is fused directly to the epicardium with no intervening space",
+      "It is highly elastic and expands to trap large volumes of blood"
+    ],
+    "answer": 1,
+    "takeaway": "The tough, inelastic fibrous pericardium cannot stretch acutely, so blood in the pericardial cavity compresses the heart and blocks diastolic filling.",
+    "chain": [
+      "Pericardial layers from outside in: fibrous pericardium → parietal layer of serous pericardium → pericardial cavity → visceral layer (epicardium).",
+      "Because the fibrous pericardium is inextensible, even 150–200 mL of rapid bleeding sharply elevates intrapericardial pressure.",
+      "Compressed chambers cannot fill during diastole, dropping stroke volume and blood pressure."
+    ],
+    "cite": "[S02 p.4–5]"
+  },
+  {
+    "id": "MCQ-02-09",
+    "unit": "02",
+    "typeTag": "Branching Anatomy MCQ",
+    "patternTag": "Aortic Arch Branches",
+    "stem": "In the typical anatomical pattern, what are the three branches arising from the arch of the aorta in order from right to left (proximal to distal)?",
+    "options": [
+      "Brachiocephalic trunk, left common carotid, left subclavian",
+      "Right subclavian, right common carotid, left subclavian",
+      "Brachiocephalic trunk, right common carotid, left common carotid",
+      "Right coronary, left coronary, brachiocephalic trunk",
+      "Left subclavian, left common carotid, brachiocephalic trunk"
+    ],
+    "answer": 0,
+    "takeaway": "The aortic arch gives off (1) brachiocephalic trunk, (2) left common carotid artery, and (3) left subclavian artery.",
+    "chain": [
+      "Coronary arteries arise from the ascending aorta (aortic sinuses), not the aortic arch.",
+      "The brachiocephalic trunk is the first arch branch and divides into the right common carotid and right subclavian arteries.",
+      "The left common carotid and left subclavian arteries arise directly from the arch."
+    ],
+    "cite": "[S02 p.21–22]"
+  },
+  {
+    "id": "MCQ-02-10",
+    "unit": "02",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Midterm 2026–27 Style · Central Venous Catheter",
+    "stem": "A central venous catheter is inserted into the right internal jugular vein and advanced toward the heart. Which sequence of veins does the catheter tip traverse to reach the right atrium?",
+    "options": [
+      "Right brachiocephalic vein → superior vena cava → right atrium",
+      "Left brachiocephalic vein → superior vena cava → right atrium",
+      "Right subclavian vein → azygos vein → right atrium",
+      "Right external jugular vein → inferior vena cava → right atrium",
+      "Right brachiocephalic vein → coronary sinus → right atrium"
+    ],
+    "answer": 0,
+    "takeaway": "The right internal jugular vein joins the right subclavian vein to form the right brachiocephalic vein, which merges with the left brachiocephalic vein to form the SVC.",
+    "chain": [
+      "Internal jugular vein + subclavian vein = brachiocephalic vein (at the venous angle).",
+      "Right and left brachiocephalic veins unite to form the superior vena cava (SVC).",
+      "The right IJV provides a straight, vertical path into the right brachiocephalic vein, SVC, and right atrium."
+    ],
+    "cite": "[S02 p.27–28 · Midterm Q9]"
+  },
+  {
+    "id": "MCQ-02-11",
+    "unit": "02",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Midterm 2026–27 Style · Abdominal Aorta Branches",
+    "stem": "Listing the three unpaired anterior visceral branches of the abdominal aorta from superior (proximal) to inferior (distal), which order is correct?",
+    "options": [
+      "Celiac trunk → renal arteries → superior mesenteric",
+      "Renal arteries → celiac trunk → inferior mesenteric",
+      "Celiac trunk → superior mesenteric → inferior mesenteric",
+      "Superior mesenteric → celiac trunk → inferior mesenteric",
+      "Inferior mesenteric → superior mesenteric → celiac trunk"
+    ],
+    "answer": 2,
+    "takeaway": "The three unpaired midline gut arteries descend in order: celiac trunk (foregut, T12), superior mesenteric (midgut, L1), and inferior mesenteric (hindgut, L3).",
+    "chain": [
+      "Celiac trunk arises first (T12) to supply the foregut (stomach, liver, spleen, proximal duodenum).",
+      "Superior mesenteric artery (L1) supplies the midgut; renal arteries are paired lateral branches (L1–L2).",
+      "Inferior mesenteric artery (L3) supplies the hindgut before the aorta bifurcates at L4 into common iliac arteries."
+    ],
+    "cite": "[S02 p.24 · Midterm Q18]"
+  },
+  {
+    "id": "MCQ-02-12",
+    "unit": "02",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Histology of Blood Vessels",
+    "stem": "Which structural feature best distinguishes elastic (conducting) arteries like the aorta from muscular (distributing) arteries and systemic veins?",
+    "options": [
+      "Presence of bicuspid intraluminal valves to prevent backflow",
+      "Absence of an internal elastic lamina in all arterial walls",
+      "Thin collapsed wall with tunica externa thicker than tunica media",
+      "Single endothelial layer lacking any tunica media",
+      "Thick tunica media rich in concentric elastic lamellae"
+    ],
+    "answer": 4,
+    "takeaway": "Elastic arteries (aorta, pulmonary trunk) have a tunica media packed with elastic fibers to recoil and maintain diastolic pressure; veins have valves and a thicker tunica externa.",
+    "chain": [
+      "Elastic arteries expand during systole and recoil during diastole to smooth pulsatile blood flow.",
+      "Muscular arteries have a thick smooth-muscle tunica media to regulate blood distribution via vasoconstriction.",
+      "Veins operate at low pressure, have thin walls (tunica externa thickest), and contain valves in the limbs."
+    ],
+    "cite": "[S02 p.19–20]"
+  },
+  {
+    "id": "MCQ-03-01",
+    "unit": "03",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Asymmetric Lymphatic Drainage",
+    "stem": "A patient presents with an enlarged, firm left supraclavicular lymph node (Virchow node) due to metastatic gastric cancer. Why does abdominal malignancy preferentially drain to the left venous angle?",
+    "options": [
+      "The left subclavian trunk collects all intestinal lacteal lymph",
+      "The right lymphatic duct drains the entire abdomen and pelvis",
+      "Lymph from the stomach bypasses lymph nodes to enter the spleen",
+      "The cisterna chyli empties directly into the left external jugular vein",
+      "The thoracic duct drains all regions below the diaphragm into the left venous angle"
+    ],
+    "answer": 4,
+    "takeaway": "The thoracic duct drains both lower limbs, the abdomen/pelvis, and the left side of the thorax, head, neck, and upper limb into the left venous angle.",
+    "chain": [
+      "The right lymphatic duct drains ONLY the right upper quadrant of the body (right head/neck, right upper limb, right thorax).",
+      "Everything else (~75% of the body, including the entire abdomen via the cisterna chyli) drains via the thoracic duct.",
+      "The thoracic duct empties at the junction of the left internal jugular and left subclavian veins (left venous angle)."
+    ],
+    "cite": "[L03 Post p.2–3]"
+  },
+  {
+    "id": "MCQ-03-02",
+    "unit": "03",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Lymphatic Capillaries & Edema",
+    "stem": "Which microscopic feature allows lymphatic capillaries to absorb large interstitial proteins, pathogens, and chylomicrons that cannot enter blood capillaries?",
+    "options": [
+      "Fenestrations lined by specialized podocyte foot processes",
+      "Continuous tight junctions and thick basement membrane",
+      "Direct arterial anastomoses raising capillary hydrostatic pressure",
+      "Overlapping endothelial minivalves tethered by anchoring filaments",
+      "Active pumping by tunica media smooth muscle rings"
+    ],
+    "answer": 3,
+    "takeaway": "Blind-ended lymphatic capillaries have loosely overlapping endothelial cells acting as one-way minivalves held open by anchoring filaments when interstitial fluid rises.",
+    "chain": [
+      "Lymphatic capillaries lack a continuous tight basement membrane and have overlapping endothelial flaps.",
+      "When interstitial fluid pressure rises, collagen anchoring filaments pull the flaps open so fluid and large particles enter.",
+      "Once pressure inside the capillary exceeds outside pressure, the flaps close to prevent backflow."
+    ],
+    "cite": "[L03 Post p.1]"
+  },
+  {
+    "id": "MCQ-03-03",
+    "unit": "03",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Primary vs Secondary Lymphoid Organs",
+    "stem": "Which pair consists exclusively of PRIMARY lymphoid organs where lymphocytes are produced and acquire immunocompetence?",
+    "options": [
+      "Red bone marrow and thymus",
+      "Thymus and palatine tonsils",
+      "Spleen and lymph nodes",
+      "Red bone marrow and Peyer patches",
+      "Lymph nodes and mucosa-associated lymphoid tissue"
+    ],
+    "answer": 0,
+    "takeaway": "Red bone marrow (B-cell maturation; all lymphocyte origin) and the thymus (T-cell maturation) are the two primary lymphoid organs.",
+    "chain": [
+      "Primary lymphoid organs = sites of lymphocyte maturation and antigen-independent education: red bone marrow and thymus.",
+      "Secondary lymphoid organs = sites where mature lymphocytes encounter antigens: lymph nodes, spleen, tonsils, and MALT (Peyer patches, appendix).",
+      "T-cell precursors originate in red bone marrow but migrate to the thymus to mature."
+    ],
+    "cite": "[L03 Post p.3–4]"
+  },
+  {
+    "id": "MCQ-03-04",
+    "unit": "03",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Lymph Node Flow & Architecture",
+    "stem": "Why does a lymph node possess more afferent lymphatic vessels entering its convex capsule than efferent vessels leaving at its hilum?",
+    "options": [
+      "To prevent lymph from entering the medullary sinuses",
+      "To redirect red blood cells into the cortical lymphoid follicles",
+      "To slow lymph flow, maximizing time for macrophages and lymphocytes to filter antigens",
+      "To allow lymph to exit backward through the capsule during infection",
+      "To accelerate lymph velocity directly into the venous circulation"
+    ],
+    "answer": 2,
+    "takeaway": "Having many afferent vessels and only 1–2 efferent vessels creates a bottleneck that slows lymph transit for thorough immune surveillance.",
+    "chain": [
+      "Lymph enters via multiple afferent vessels on the convex surface → subcapsular sinus → trabecular sinuses → medullary sinuses.",
+      "Fewer efferent vessels at the concave hilum slow lymph flow through the node.",
+      "Inside, B cells predominate in outer cortical follicles (germinal centers) and T cells reside in the deep cortex (paracortex)."
+    ],
+    "cite": "[L03 Post p.4–5]"
+  },
+  {
+    "id": "MCQ-03-05",
+    "unit": "03",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Spleen vs Lymph Node Function",
+    "stem": "Which functional combination uniquely distinguishes the spleen from a peripheral lymph node?",
+    "options": [
+      "Serves as the primary site of T-lymphocyte maturation before puberty",
+      "Absorbs dietary lipids directly via intestinal lacteals",
+      "Filters blood, recycles aged erythrocytes, and lacks afferent lymphatic vessels",
+      "Filters lymph and contains afferent lymphatic vessels",
+      "Contains Hassall corpuscles and secretes thymosin hormones"
+    ],
+    "answer": 2,
+    "takeaway": "The spleen is the largest lymphoid organ, filters BLOOD (not lymph), removes worn-out RBCs in its red pulp, and has no afferent lymphatics.",
+    "chain": [
+      "White pulp of the spleen contains lymphocytes around central arteries for immune surveillance of blood-borne antigens.",
+      "Red pulp contains venous sinusoids and splenic cords where macrophages phagocytose old RBCs and recycle iron.",
+      "Unlike lymph nodes, the spleen has no afferent lymphatics (it receives blood via the splenic artery)."
+    ],
+    "cite": "[L03 Post p.5–6]"
+  },
+  {
+    "id": "MCQ-03-06",
+    "unit": "03",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Breast Lymphatic Drainage",
+    "stem": "In a patient newly diagnosed with carcinoma in the upper outer quadrant of the breast, which regional lymph node group is the primary sentinel drainage site?",
+    "options": [
+      "Submental cervical lymph nodes",
+      "Axillary lymph nodes",
+      "Para-aortic lumbar lymph nodes",
+      "Popliteal lymph nodes",
+      "Deep inguinal lymph nodes"
+    ],
+    "answer": 1,
+    "takeaway": "Over 75% of breast lymph (especially from the lateral quadrants) drains to the axillary lymph nodes; medial quadrants also drain to parasternal (internal thoracic) nodes.",
+    "chain": [
+      "Axillary nodes receive lymph from the upper limb, lateral thoracic wall, and >75% of the breast.",
+      "Sentinel lymph node biopsy targets the first axillary node receiving drainage from the tumor.",
+      "Medial breast tissue can additionally drain to parasternal nodes or across the midline."
+    ],
+    "cite": "[L03 Post p.3 · L03 Updated]"
+  },
+  {
+    "id": "MCQ-03-07",
+    "unit": "03",
+    "typeTag": "Anatomy & Histology MCQ",
+    "patternTag": "Thymus Features",
+    "stem": "Which anatomical statement accurately describes the thymus?",
+    "options": [
+      "It filters circulating lymph via abundant afferent lymphatic vessels",
+      "It is located in the left upper abdominal quadrant beneath ribs 9–11",
+      "It enlarges continuously throughout old age to boost T-cell output",
+      "It lies in the superior/anterior mediastinum and undergoes fatty involution after puberty",
+      "It contains prominent B-cell germinal centers in its outer cortex"
+    ],
+    "answer": 3,
+    "takeaway": "The bilobed thymus sits in the superior/anterior mediastinum, matures T cells without directly fighting antigens (no B-cell follicles), and involutes into adipose tissue after puberty.",
+    "chain": [
+      "The thymus is most active in infancy and childhood, peaking in relative size before puberty.",
+      "Because it is a primary lymphoid organ for T-cell maturation, it lacks lymphoid follicles (no B cells) and does not filter lymph.",
+      "Its stroma consists of epithelial reticular cells (not reticular fibers), forming a blood-thymus barrier."
+    ],
+    "cite": "[L03 Post p.4]"
+  },
+  {
+    "id": "MCQ-03-08",
+    "unit": "03",
+    "typeTag": "Regional Anatomy MCQ",
+    "patternTag": "MALT & Tonsillar Ring",
+    "stem": "Which set of lymphoid aggregates forms Waldeyer ring guarding the entrance to the pharynx against inhaled and ingested pathogens?",
+    "options": [
+      "Thymus, cisterna chyli, and thoracic duct",
+      "Cervical, axillary, and inguinal lymph nodes",
+      "Peyer patches, appendix, and splenic white pulp",
+      "Pharyngeal (adenoid), palatine, lingual, and tubal tonsils",
+      "Mediastinal, hilar, and mesenteric lymph nodes"
+    ],
+    "answer": 3,
+    "takeaway": "Waldeyer ring comprises the pharyngeal (adenoid), paired palatine, lingual, and tubal tonsils encircling the nasopharynx and oropharynx.",
+    "chain": [
+      "Tonsils are partially encapsulated MALT with epithelial crypts that trap pathogens for immune sampling.",
+      "Peyer patches (in the distal ileum) and the vermiform appendix are gut-associated lymphoid tissue (GALT), not part of Waldeyer ring.",
+      "Palatine tonsils sit in the oropharynx between the palatoglossal and palatopharyngeal arches."
+    ],
+    "cite": "[L03 Post p.6 · S01 p.8]"
+  },
+  {
+    "id": "MCQ-04-01",
+    "unit": "04",
+    "typeTag": "Cell Biology / Neuroglia MCQ",
+    "patternTag": "CNS vs PNS Myelination",
+    "stem": "Which glial cell forms myelin sheaths around multiple axons simultaneously within the central nervous system (CNS)?",
+    "options": [
+      "Astrocyte",
+      "Schwann cell",
+      "Microglial cell",
+      "Ependymal cell",
+      "Oligodendrocyte"
+    ],
+    "answer": 4,
+    "takeaway": "Oligodendrocytes myelinate multiple CNS axons simultaneously, whereas Schwann cells myelinate one internode of a single PNS axon.",
+    "chain": [
+      "CNS neuroglia: astrocytes (blood-brain barrier, ion homeostasis), oligodendrocytes (CNS myelin), microglia (CNS macrophages), ependymal cells (CSF circulation).",
+      "PNS neuroglia: Schwann cells (PNS myelin) and satellite cells (support ganglion somata).",
+      "Damage to oligodendrocytes underlies CNS demyelinating diseases such as multiple sclerosis."
+    ],
+    "cite": "[S04 p.5–7]"
+  },
+  {
+    "id": "MCQ-04-02",
+    "unit": "04",
+    "typeTag": "Functional Neuroanatomy MCQ",
+    "patternTag": "Cortical Lobes & Primary Areas",
+    "stem": "A stroke selectively damages the precentral gyrus of the left frontal lobe. Which neurological deficit is most directly expected?",
+    "options": [
+      "Complete blindness in the right visual hemifield",
+      "Contralateral spastic paralysis of voluntary skeletal muscles on the right",
+      "Loss of auditory perception in the contralateral ear",
+      "Inability to comprehend spoken language despite fluent speech",
+      "Loss of tactile sensation on the right side of the body"
+    ],
+    "answer": 1,
+    "takeaway": "The precentral gyrus is the primary motor cortex (M1); a left-sided lesion causes contralateral (right-sided) voluntary motor weakness/UMN paralysis.",
+    "chain": [
+      "Precentral gyrus (frontal lobe, anterior to central sulcus) = Primary Motor Cortex (pyramidal/corticospinal origin).",
+      "Postcentral gyrus (parietal lobe, posterior to central sulcus) = Primary Somatosensory Cortex.",
+      "Because ~85–90% of corticospinal fibers decussate at the medullary pyramids, a left M1 lesion affects the right body."
+    ],
+    "cite": "[S04 p.11–13]"
+  },
+  {
+    "id": "MCQ-04-03",
+    "unit": "04",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Language Areas (Broca vs Wernicke)",
+    "stem": "Following an ischemic stroke in the left inferior frontal gyrus, a patient understands spoken questions well and can follow commands, but speaks slowly in halting, non-fluent telegraphic phrases. Which area is affected?",
+    "options": [
+      "Wernicke area in the posterior superior temporal gyrus",
+      "Primary visual cortex along the calcarine sulcus",
+      "Primary auditory cortex in the transverse temporal gyrus",
+      "Broca area in the dominant inferior frontal gyrus",
+      "Prefrontal cortex in the anterior frontal pole"
+    ],
+    "answer": 3,
+    "takeaway": "Broca area (inferior frontal gyrus, usually left hemisphere) controls motor speech production; damage causes expressive (non-fluent) aphasia with intact comprehension.",
+    "chain": [
+      "Broca aphasia = broken, effortful speech (\"expressive\"), good comprehension.",
+      "Wernicke aphasia (posterior superior temporal gyrus) = fluent \"word salad\" speech, poor comprehension (\"receptive\").",
+      "Both areas are connected by the arcuate fasciculus in the dominant (left) hemisphere."
+    ],
+    "cite": "[S04 p.13–14]"
+  },
+  {
+    "id": "MCQ-04-04",
+    "unit": "04",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Midterm 2026–27 Style · Diencephalon Relay",
+    "stem": "Which diencephalic structure acts as the major gateway and relay station for almost all sensory pathways (except olfaction) ascending to the cerebral cortex?",
+    "options": [
+      "Thalamus",
+      "Mammillary body",
+      "Basal nuclei (striatum)",
+      "Hypothalamus",
+      "Pineal gland (epithalamus)"
+    ],
+    "answer": 0,
+    "takeaway": "The thalamus is the paired egg-shaped relay hub of the diencephalon for all conscious sensory modalities EXCEPT olfaction (smell).",
+    "chain": [
+      "The diencephalon comprises the thalamus, hypothalamus, and epithalamus (pineal gland).",
+      "The thalamus flanks the third ventricle and filters/relays somatosensory, visual, auditory, and gustatory input to the cortex.",
+      "Olfactory pathways project directly to the primary olfactory cortex without first synapsing in the thalamus."
+    ],
+    "cite": "[S04 p.16–17 · Midterm Q23]"
+  },
+  {
+    "id": "MCQ-04-05",
+    "unit": "04",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Midterm 2026–27 Style · Limbic System & Papez Circuit",
+    "stem": "A patient with chronic thiamine (vitamin B1) deficiency develops severe anterograde amnesia due to hemorrhagic lesions in the mammillary bodies. Which major white-matter tract carries hippocampal output directly to the mammillary bodies?",
+    "options": [
+      "Medial lemniscus",
+      "Fornix",
+      "Corpus callosum",
+      "Internal capsule",
+      "Cerebral peduncle"
+    ],
+    "answer": 1,
+    "takeaway": "In the Papez circuit of memory consolidation, the hippocampus projects via the fornix directly to the mammillary bodies of the hypothalamus.",
+    "chain": [
+      "Papez circuit sequence: Hippocampus → Fornix → Mammillary body → Anterior thalamic nucleus → Cingulate gyrus → Hippocampus.",
+      "Mammillary body lesions (Wernicke–Korsakoff syndrome) disrupt consolidation of new declarative memories.",
+      "The corpus callosum is a commissural tract linking left and right cerebral hemispheres."
+    ],
+    "cite": "[S04 p.18 · Midterm Q20]"
+  },
+  {
+    "id": "MCQ-04-06",
+    "unit": "04",
+    "typeTag": "Functional Neuroanatomy MCQ",
+    "patternTag": "Basal Nuclei vs Cerebellum",
+    "stem": "A 68-year-old patient develops a resting \"pill-rolling\" tremor, bradykinesia, and cogwheel rigidity due to loss of dopaminergic neurons in the substantia nigra. Which motor system is primarily disrupted?",
+    "options": [
+      "Cerebellar hemispheres and vermis",
+      "Basal nuclei (basal ganglia) motor loop",
+      "Lateral corticospinal pyramidal tract",
+      "Dorsal column–medial lemniscus pathway",
+      "Spinothalamic anterolateral system"
+    ],
+    "answer": 1,
+    "takeaway": "Parkinson disease reflects dysfunction of the basal nuclei (substantia nigra → striatum), producing resting tremor and bradykinesia (unlike cerebellar intention tremor and ataxia).",
+    "chain": [
+      "Basal nuclei (caudate, putamen, globus pallidus + substantia nigra) initiate/scale voluntary movement and suppress unwanted movements.",
+      "Basal nuclei lesions cause resting tremor and rigidity; cerebellar lesions cause ipsilateral ataxia and intention tremor.",
+      "Neither basal nuclei nor cerebellum project directly to lower motor neurons — both modulate the cortex/brainstem."
+    ],
+    "cite": "[S04 p.15, 21]"
+  },
+  {
+    "id": "MCQ-04-07",
+    "unit": "04",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Brainstem Nuclei & Vital Centers",
+    "stem": "Which division of the brainstem contains the vital cardiovascular and respiratory rhythm centers, the pyramids where corticospinal tracts decussate, and the origins of cranial nerves IX–XII?",
+    "options": [
+      "Medulla oblongata",
+      "Midbrain (mesencephalon)",
+      "Cerebellar peduncle",
+      "Diencephalon",
+      "Pons"
+    ],
+    "answer": 0,
+    "takeaway": "The medulla oblongata houses vital cardiac/vasomotor/respiratory centers, the pyramidal decussation, and cranial nerves IX–XII.",
+    "chain": [
+      "Midbrain: CN III, IV; cerebral peduncles, superior/inferior colliculi (visual/auditory reflexes), substantia nigra.",
+      "Pons: CN V–VIII; pontine respiratory group, bridge to cerebellum via middle cerebellar peduncle.",
+      "Medulla oblongata: CN IX–XII; pyramids (motor decussation), autonomic vital centers."
+    ],
+    "cite": "[S04 p.19–20]"
+  },
+  {
+    "id": "MCQ-04-08",
+    "unit": "04",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "CSF Circulation & Hydrocephalus",
+    "stem": "A tumor obstructs the cerebral aqueduct (aqueduct of Sylvius) in a newborn. Which ventricles will dilate proximal to the blockage?",
+    "options": [
+      "Subarachnoid space and fourth ventricle",
+      "Lateral ventricles and third ventricle",
+      "Right lateral ventricle only",
+      "Fourth ventricle only",
+      "Central canal of the spinal cord only"
+    ],
+    "answer": 1,
+    "takeaway": "The cerebral aqueduct connects the 3rd ventricle to the 4th ventricle; obstructing it backs up CSF into the third and both lateral ventricles.",
+    "chain": [
+      "CSF is produced by choroid plexuses inside the ventricles: Lateral ventricles → interventricular foramina (of Monro) → 3rd ventricle.",
+      "From the 3rd ventricle, CSF flows through the cerebral aqueduct (in the midbrain) into the 4th ventricle.",
+      "CSF exits the 4th ventricle via median/lateral apertures into the subarachnoid space and is reabsorbed by arachnoid granulations into the superior sagittal sinus."
+    ],
+    "cite": "[S04 p.25–27]"
+  },
+  {
+    "id": "MCQ-04-09",
+    "unit": "04",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Meninges & Intracranial Hemorrhage",
+    "stem": "Following a fracture of the pterion on the lateral skull, arterial blood from the middle meningeal artery strips the periosteal dura away from the inner table of the skull. Which space contains this hematoma?",
+    "options": [
+      "Subdural space",
+      "Epidural (extradural) space",
+      "Perivascular Virchow–Robin space",
+      "Ventricular cavity",
+      "Subarachnoid space"
+    ],
+    "answer": 1,
+    "takeaway": "Rupture of the middle meningeal artery produces an epidural (extradural) hematoma between the skull bone and the outer periosteal layer of dura mater.",
+    "chain": [
+      "Meninges from outside in: Skull → Epidural space (potential in cranium) → Dura mater → Subdural space → Arachnoid mater → Subarachnoid space (CSF) → Pia mater.",
+      "Epidural hematoma = arterial (middle meningeal artery), lens-shaped (biconvex) on CT.",
+      "Subdural hematoma = venous (bridging veins tearing between dura and arachnoid), crescent-shaped on CT."
+    ],
+    "cite": "[S04 p.24–25]"
+  },
+  {
+    "id": "MCQ-04-10",
+    "unit": "04",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Spinal Cord Termination & Lumbar Puncture",
+    "stem": "Why is a diagnostic lumbar puncture (spinal tap) safely performed at the L3/L4 or L4/L5 intervertebral level in adults?",
+    "options": [
+      "The subarachnoid space terminates at the level of L1/L2",
+      "There are no meninges present inferior to the L2 vertebra",
+      "The epidural venous plexus is completely absent below L3",
+      "The spinal cord ends at L1/L2 (conus medullaris), leaving floating cauda equina roots below",
+      "CSF is exclusively secreted within the lumbar cistern below L3"
+    ],
+    "answer": 3,
+    "takeaway": "The adult spinal cord ends at L1/L2 (conus medullaris), while the dural/subarachnoid sac continues to S2 — so a needle at L3/L4 or L4/L5 enters the lumbar cistern without piercing the cord.",
+    "chain": [
+      "Because the vertebral column grows faster than the spinal cord, the cord ends at L1–L2 in adults.",
+      "Below L1–L2, lumbar and sacral nerve roots descend as the cauda equina floating freely in CSF inside the lumbar cistern (down to S2).",
+      "A needle inserted at L3/L4 or L4/L5 pushes nerve roots gently aside rather than damaging spinal cord parenchyma."
+    ],
+    "cite": "[S04 p.29–30]"
+  },
+  {
+    "id": "MCQ-04-11",
+    "unit": "04",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Midterm 2026–27 Style · UMN vs LMN Lesion",
+    "stem": "A patient presents with flaccid paralysis, severe muscle atrophy, fasciculations, and absent deep tendon reflexes in the right lower limb. Where is the lesion located?",
+    "options": [
+      "Lower motor neurons in the right anterior horn or peripheral nerve",
+      "Sensory neurons in the right dorsal root ganglion",
+      "Upper motor neurons in the left precentral gyrus",
+      "Upper motor neurons in the right internal capsule",
+      "Cerebellar Purkinje neurons in the right hemisphere"
+    ],
+    "answer": 0,
+    "takeaway": "Flaccid paralysis, marked atrophy, fasciculations, and hyporeflexia/areflexia are classic Lower Motor Neuron (LMN) signs.",
+    "chain": [
+      "LMN (anterior horn cell or peripheral motor axon) = \"everything goes DOWN\": flaccid tone, severe atrophy, absent reflexes, fasciculations.",
+      "UMN (cortex, internal capsule, corticospinal tract) = \"everything goes UP\": spastic hypertonia, hyperreflexia, Babinski sign, mild disuse atrophy only.",
+      "Because LMN lesions sever the final common pathway to muscle, the stretch reflex arc is broken."
+    ],
+    "cite": "[S04 p.33–34 · Midterm Q13]"
+  },
+  {
+    "id": "MCQ-04-12",
+    "unit": "04",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Ascending Sensory Tracts",
+    "stem": "Which ascending spinal tract carries pain and temperature sensations, and at what level do its second-order neurons decussate?",
+    "options": [
+      "Lateral corticospinal tract; decussates at the medullary pyramids",
+      "Posterior spinocerebellar tract; decussates in the pons",
+      "Spinothalamic (anterolateral) tract; decussates in the spinal cord within 1–2 segments",
+      "Dorsal column–medial lemniscus; decussates in the caudal medulla",
+      "Dorsal column–medial lemniscus; decussates in the spinal cord at entry level"
+    ],
+    "answer": 2,
+    "takeaway": "The spinothalamic tract transmits pain/temperature and crosses immediately in the spinal cord (anterior white commissure), whereas dorsal columns transmit fine touch/proprioception and cross in the medulla.",
+    "chain": [
+      "Dorsal column (gracilis/cuneatus): fine touch, vibration, conscious proprioception → ascends ipsilaterally → decussates in the medulla.",
+      "Spinothalamic tract: pain and temperature → synapses in dorsal horn → decussates in spinal cord → ascends contralaterally.",
+      "Thus in a hemisection of the spinal cord (Brown-Séquard), pain/temp is lost contralaterally while vibration/proprioception is lost ipsilaterally."
+    ],
+    "cite": "[S04 p.32–33]"
+  },
+  {
+    "id": "MCQ-04-13",
+    "unit": "04",
+    "typeTag": "Mechanism MCQ",
+    "patternTag": "Midterm 2026–27 Style · Stretch Reflex & Muscle Spindle",
+    "stem": "When a clinician taps the patellar tendon with a reflex hammer, which sensory receptor detects the sudden stretch of the quadriceps femoris muscle to initiate the monosynaptic knee-jerk reflex?",
+    "options": [
+      "Meissner corpuscle in the epidermis",
+      "Golgi tendon organ",
+      "Pacinian corpuscle in the skin",
+      "Muscle spindle (intrafusal fibers)",
+      "Free nerve endings in the joint capsule"
+    ],
+    "answer": 3,
+    "takeaway": "Muscle spindles lie in parallel with extrafusal muscle fibers and detect muscle length and rate of stretch; Golgi tendon organs detect tension.",
+    "chain": [
+      "Tapping the patellar tendon stretches the quadriceps muscle and its embedded muscle spindles.",
+      "Ia sensory afferents enter the dorsal root and synapse directly (monosynaptically) on alpha motor neurons in the ventral horn.",
+      "Alpha motor neurons fire to contract the quadriceps (extension), while an inhibitory interneuron relaxes the antagonist hamstrings (reciprocal inhibition)."
+    ],
+    "cite": "[S04 p.35–36 · Midterm Q15]"
+  },
+  {
+    "id": "MCQ-04-14",
+    "unit": "04",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Cranial Nerves",
+    "stem": "A patient cannot abduct the right eye when asked to look to the right, resulting in horizontal diplopia on rightward gaze. Which cranial nerve is most likely injured?",
+    "options": [
+      "Abducens nerve (CN VI)",
+      "Oculomotor nerve (CN III)",
+      "Trochlear nerve (CN IV)",
+      "Trigeminal nerve (CN V)",
+      "Facial nerve (CN VII)"
+    ],
+    "answer": 0,
+    "takeaway": "The abducens nerve (CN VI) innervates the lateral rectus muscle, which abducts the eye (LR6, SO4, all other extraocular muscles = CN III).",
+    "chain": [
+      "Mnemonic for extraocular muscles: LR6 (Lateral Rectus = CN VI), SO4 (Superior Oblique = CN IV), R3 (all Rest = CN III).",
+      "CN VI paralysis prevents lateral movement (abduction) of the affected eye.",
+      "CN III palsy causes a \"down-and-out\" eye with ptosis and a dilated pupil."
+    ],
+    "cite": "[S04 p.38–40]"
+  },
+  {
+    "id": "MCQ-04-15",
+    "unit": "04",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Cranial Nerves — Face & Mastication",
+    "stem": "Which pairing of cranial nerve and primary function is completely accurate?",
+    "options": [
+      "CN VIII (Vestibulocochlear) — smell; CN I (Olfactory) — hearing and equilibrium",
+      "CN V (Trigeminal) — muscles of facial expression; CN VII (Facial) — muscles of mastication",
+      "CN IX (Glossopharyngeal) — tongue protrusion; CN XII (Hypoglossal) — gag reflex sensation",
+      "CN X (Vagus) — sternocleidomastoid and trapezius; CN XI (Accessory) — thoracic/abdominal viscera",
+      "CN V (Trigeminal) — facial sensation and mastication; CN VII (Facial) — facial expression and anterior 2/3 taste"
+    ],
+    "answer": 4,
+    "takeaway": "CN V supplies general sensation to the face and motor to mastication; CN VII supplies muscles of facial expression and taste to the anterior 2/3 of the tongue.",
+    "chain": [
+      "CN V (V1, V2, V3): facial skin sensation + chewing muscles (masseter, temporalis, pterygoids).",
+      "CN VII: facial expression (smiling, blinking, frowning) + anterior 2/3 tongue taste + lacrimal/submandibular/sublingual glands.",
+      "CN X supplies parasympathetic innervation to thoracic and most abdominal viscera; CN XI supplies SCM and trapezius; CN XII moves the tongue."
+    ],
+    "cite": "[S04 p.39–41]"
+  },
+  {
+    "id": "MCQ-04-16",
+    "unit": "04",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Sympathetic vs Parasympathetic ANS",
+    "stem": "Which anatomical comparison accurately contrasts the sympathetic and parasympathetic divisions of the autonomic nervous system?",
+    "options": [
+      "Parasympathetic: thoracolumbar outflow (T1–L2); ganglia located in sympathetic chain near spine",
+      "Sympathetic: thoracolumbar outflow (T1–L2); short preganglionic and long postganglionic axons",
+      "Sympathetic: innervates organs via a single unmyelinated neuron directly from spinal cord to target",
+      "Parasympathetic: uses norepinephrine as its primary postganglionic neurotransmitter at all targets",
+      "Sympathetic: craniosacral outflow (CN III, VII, IX, X, S2–S4); long preganglionic axons"
+    ],
+    "answer": 1,
+    "takeaway": "Sympathetic = thoracolumbar (T1–L2) with short preganglionic / long postganglionic fibers; Parasympathetic = craniosacral (CN III, VII, IX, X, S2–S4) with long preganglionic / short postganglionic fibers.",
+    "chain": [
+      "Both ANS divisions use a two-neuron chain (preganglionic + postganglionic) — unlike the single-neuron somatic motor system.",
+      "Sympathetic ganglia lie close to the spinal cord (paravertebral chain/prevertebral), giving short pre- and long postganglionic fibers.",
+      "Parasympathetic ganglia lie near or within the target organ wall (terminal/intramural), giving long pre- and short postganglionic fibers (both releasing ACh)."
+    ],
+    "cite": "[S04 p.44–48]"
+  },
+  {
+    "id": "MCQ-05-01",
+    "unit": "05",
+    "typeTag": "Bone Biology MCQ",
+    "patternTag": "Bone Cells & Remodeling",
+    "stem": "Which bone cell type is a large multinucleated cell derived from the monocyte/macrophage lineage that secretes acid and enzymes to resorb mineralized bone matrix?",
+    "options": [
+      "Osteogenic (osteoprogenitor) cell",
+      "Chondroblast",
+      "Osteoblast",
+      "Osteoclast",
+      "Osteocyte"
+    ],
+    "answer": 3,
+    "takeaway": "Osteoclasts are multinucleated bone-resorbing cells (\"C = Chew/Crush\"), whereas osteoblasts build new osteoid (\"B = Build\") and osteocytes maintain matrix.",
+    "chain": [
+      "Osteogenic cells → differentiate into osteoblasts (matrix builders) → become trapped in lacunae as osteocytes (mechanosensors/maintainers).",
+      "Osteoclasts arise from hematopoietic stem cells (monocyte/macrophage lineage) and sit in resorption bays (Howship lacunae).",
+      "Balanced osteoblast and osteoclast activity maintains skeletal strength and serum calcium homeostasis."
+    ],
+    "cite": "[S05 p.4–6]"
+  },
+  {
+    "id": "MCQ-05-02",
+    "unit": "05",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Endochondral vs Intramembranous Ossification",
+    "stem": "Which bones are formed primarily by intramembranous ossification (direct conversion of mesenchymal fibrous membrane into bone) rather than endochondral ossification?",
+    "options": [
+      "Vertebrae and ribs",
+      "Phalanges and metacarpals of the hand",
+      "Carpal and tarsal short bones",
+      "Femur, tibia, and humerus",
+      "Flat bones of the cranial vault and most of the clavicle"
+    ],
+    "answer": 4,
+    "takeaway": "Flat bones of the skull (frontal, parietal, occipital, temporal) and the clavicle form via intramembranous ossification; nearly all bones below the base of the skull form via endochondral ossification.",
+    "chain": [
+      "Intramembranous ossification: mesenchyme → osteoblasts → woven bone directly (no hyaline cartilage precursor).",
+      "Endochondral ossification: hyaline cartilage model → primary ossification center in diaphysis → secondary centers in epiphyses.",
+      "Longitudinal growth continues at the epiphyseal (growth) plate until it fuses into the epiphyseal line in late adolescence."
+    ],
+    "cite": "[S05 p.8–9]"
+  },
+  {
+    "id": "MCQ-05-03",
+    "unit": "05",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Compact Bone Microanatomy",
+    "stem": "In compact (cortical) bone, which microscopic channels run perpendicular to the long axis of the bone to connect adjacent central (Haversian) canals with the periosteum?",
+    "options": [
+      "Perforating (Volkmann) canals",
+      "Sharpey collagen fibers",
+      "Lacunae",
+      "Trabecular marrow spaces",
+      "Canaliculi"
+    ],
+    "answer": 0,
+    "takeaway": "Perforating (Volkmann) canals run transversely/obliquely to deliver blood vessels and nerves from the periosteum into longitudinal central (Haversian) canals.",
+    "chain": [
+      "An osteon (Haversian system) consists of concentric lamellae around a longitudinal central canal.",
+      "Perforating (Volkmann) canals cross at right angles to link central canals and the periosteal blood supply.",
+      "Canaliculi are hair-like microchannels linking osteocytes inside lacunae to each other for nutrient exchange."
+    ],
+    "cite": "[S05 p.6–7]"
+  },
+  {
+    "id": "MCQ-05-04",
+    "unit": "05",
+    "typeTag": "Regional Anatomy MCQ",
+    "patternTag": "Vertebral Column Curvatures & Atlas/Axis",
+    "stem": "Which specialized feature of the axis (C2 vertebra) articulates with the anterior arch of the atlas (C1) to allow the \"no\" shaking rotation of the head?",
+    "options": [
+      "Bifid spinous process",
+      "Costal demifacet",
+      "Sacral promontory",
+      "Transverse foramen",
+      "Dens (odontoid process)"
+    ],
+    "answer": 4,
+    "takeaway": "The dens (odontoid process) of C2 (axis) projects upward as a pivot inside the ring of C1 (atlas) at the median atlantoaxial pivot joint.",
+    "chain": [
+      "Atlanto-occipital joint (occipital condyles + C1) = condyloid joint for nodding \"yes\" (flexion/extension).",
+      "Atlantoaxial joint (C1 + dens of C2) = pivot joint for shaking \"no\" (rotation).",
+      "All cervical vertebrae (C1–C7) have transverse foramina transmitting the vertebral arteries (C1–C6)."
+    ],
+    "cite": "[S05 p.12–14]"
+  },
+  {
+    "id": "MCQ-05-05",
+    "unit": "05",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Structural Classification of Joints",
+    "stem": "Which joint is correctly matched with its structural class and anatomical example?",
+    "options": [
+      "Primary cartilaginous (synchondrosis) — cranial coronal suture",
+      "Synovial pivot joint — intercarpal gliding joints",
+      "Fibrous suture — pubic symphysis",
+      "Synovial hinge joint — glenohumeral shoulder joint",
+      "Secondary cartilaginous (symphysis) — intervertebral disc joint"
+    ],
+    "answer": 4,
+    "takeaway": "Symphyseal joints (intervertebral discs, pubic symphysis) are secondary cartilaginous joints united by compressible fibrocartilage.",
+    "chain": [
+      "Fibrous joints: sutures (skull), syndesmoses (distal tibiofibular), gomphoses (tooth in socket).",
+      "Cartilaginous joints: synchondroses (hyaline cartilage: epiphyseal plate, 1st sternocostal) and symphyses (fibrocartilage: IV discs, pubic symphysis).",
+      "Synovial joints have a joint cavity, articular hyaline cartilage, capsule, and synovial fluid."
+    ],
+    "cite": "[S05 p.18–20]"
+  },
+  {
+    "id": "MCQ-05-06",
+    "unit": "05",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Synovial Joint Types & Shoulder vs Hip",
+    "stem": "Why is the glenohumeral (shoulder) joint far more susceptible to dislocation than the hip (acetabulofemoral) joint?",
+    "options": [
+      "The glenoid cavity is shallow and relies heavily on rotator cuff muscles rather than deep bony sockets",
+      "The head of the humerus is smaller than the glenoid cavity",
+      "The hip joint has no surrounding skeletal muscles to reinforce it",
+      "The shoulder is a uniaxial hinge joint lacking a synovial capsule",
+      "The shoulder lacks any fibrocartilaginous labrum or capsular ligaments"
+    ],
+    "answer": 0,
+    "takeaway": "The shoulder sacrifices bony stability for wide range of motion: a large humeral head sits in a shallow glenoid cavity, stabilized dynamically by the rotator cuff (SITS).",
+    "chain": [
+      "Both shoulder and hip are multiaxial ball-and-socket synovial joints.",
+      "The hip has a deep bony acetabulum and massive capsular ligaments (iliofemoral) for weight-bearing stability.",
+      "The shoulder has a shallow glenoid fossa deepened slightly by the glenoid labrum, relying primarily on the 4 rotator cuff muscles (supraspinatus, infraspinatus, teres minor, subscapularis)."
+    ],
+    "cite": "[S05 p.20–21]"
+  },
+  {
+    "id": "MCQ-05-07",
+    "unit": "05",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Knee Joint Ligaments & Menisci",
+    "stem": "During a sudden pivoting tackle in football, a player suffers a forceful lateral blow to the planted knee (\"unhappy triad\"). Which three intra-articular/capsular structures are classically torn together?",
+    "options": [
+      "Lateral collateral ligament, posterior cruciate ligament, lateral meniscus",
+      "Patellar ligament, fibular collateral ligament, lateral meniscus",
+      "Medial (tibial) collateral ligament, anterior cruciate ligament, medial meniscus",
+      "Anterior cruciate ligament, posterior cruciate ligament, patellar tendon",
+      "Medial collateral ligament, posterior cruciate ligament, lateral meniscus"
+    ],
+    "answer": 2,
+    "takeaway": "The medial (tibial) collateral ligament is firmly attached to the medial meniscus, so a valgus twisting injury tears MCL + ACL + medial meniscus.",
+    "chain": [
+      "ACL prevents anterior displacement of the tibia on the femur (tested by anterior drawer / Lachman test).",
+      "PCL prevents posterior displacement of the tibia (dashboard injury).",
+      "Because the MCL fuses to the medial meniscus (unlike the LCL, which is separate from the lateral meniscus), MCL tears commonly drag and tear the medial meniscus."
+    ],
+    "cite": "[S05 p.21–22]"
+  },
+  {
+    "id": "MCQ-05-08",
+    "unit": "05",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Three Muscle Tissue Types",
+    "stem": "Which combination of histological features uniquely identifies cardiac muscle tissue under light microscopy?",
+    "options": [
+      "Spindle-shaped non-striated cells, single central nucleus, involuntary",
+      "Non-striated multinucleated fibers, rapid fatigue, somatic innervation",
+      "Branched striated cells, 1–2 central nuclei, intercalated discs with gap junctions",
+      "Multinucleated peripheral nuclei, striated, voluntary control",
+      "Long cylindrical non-branching fibers, intercalated discs, voluntary"
+    ],
+    "answer": 2,
+    "takeaway": "Cardiac muscle is striated and involuntary, composed of branched myocytes with central nuclei joined end-to-end by intercalated discs (desmosomes + gap junctions).",
+    "chain": [
+      "Skeletal muscle: long cylindrical, striated, multinucleated (peripheral nuclei), voluntary.",
+      "Cardiac muscle: branched, striated, 1–2 central nuclei, intercalated discs (electrical + mechanical coupling), involuntary.",
+      "Smooth muscle: fusiform/spindle-shaped, non-striated, single central nucleus, involuntary (viscera, vessels)."
+    ],
+    "cite": "[S05 p.23–24]"
+  },
+  {
+    "id": "MCQ-05-09",
+    "unit": "05",
+    "typeTag": "Mechanism MCQ",
+    "patternTag": "Sarcomere & Sliding Filament Theory",
+    "stem": "During active skeletal muscle contraction (sliding filament mechanism), which sarcomere band stays constant in length while the Z discs move closer together?",
+    "options": [
+      "Distance between adjacent Z discs",
+      "A band",
+      "Distance between actin free ends",
+      "I band",
+      "H zone"
+    ],
+    "answer": 1,
+    "takeaway": "During contraction, thin (actin) filaments slide over thick (myosin) filaments: the A band (= full length of myosin) stays constant, while the I band and H zone shorten.",
+    "chain": [
+      "Sarcomere runs from Z disc to Z disc.",
+      "Myosin (thick) and actin (thin) filaments themselves do not shorten — they slide past each other.",
+      "Therefore the A band (length of thick filaments) remains constant, whereas the I band (actin only) and H zone (myosin only) narrow."
+    ],
+    "cite": "[S05 p.25–26]"
+  },
+  {
+    "id": "MCQ-05-10",
+    "unit": "05",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Connective Tissue Wrappings of Muscle",
+    "stem": "Which connective tissue sheath directly surrounds a single bundle (fascicle) of skeletal muscle fibers?",
+    "options": [
+      "Sarcolemma",
+      "Epimysium",
+      "Periosteum",
+      "Perimysium",
+      "Endomysium"
+    ],
+    "answer": 3,
+    "takeaway": "From outside to inside: Epimysium (whole muscle) → Perimysium (fascicle) → Endomysium (individual muscle fiber).",
+    "chain": [
+      "Epimysium wraps the entire skeletal muscle belly.",
+      "Perimysium divides the muscle into fascicles and carries blood vessels and nerves.",
+      "Endomysium is delicate areolar connective tissue around each individual muscle fiber (outside its sarcolemma)."
+    ],
+    "cite": "[S05 p.24]"
+  },
+  {
+    "id": "MCQ-05-11",
+    "unit": "05",
+    "typeTag": "Functional Anatomy MCQ",
+    "patternTag": "Upper & Lower Limb Muscle Compartments",
+    "stem": "Which muscle group acts as the primary extensor of the knee joint and inserts onto the tibial tuberosity via the patellar ligament?",
+    "options": [
+      "Hamstrings (posterior thigh compartment)",
+      "Gluteus maximus and medius (gluteal region)",
+      "Quadriceps femoris (anterior thigh compartment)",
+      "Gastrocnemius and soleus (posterior leg compartment)",
+      "Adductor magnus and gracilis (medial thigh compartment)"
+    ],
+    "answer": 2,
+    "takeaway": "The four quadriceps femoris muscles (rectus femoris + 3 vasti, femoral nerve) extend the knee; the hamstrings (sciatic nerve) flex the knee and extend the hip.",
+    "chain": [
+      "Anterior thigh = Quadriceps femoris (rectus femoris also flexes the hip) → innervated by femoral nerve.",
+      "Posterior thigh = Hamstrings (biceps femoris, semitendinosus, semimembranosus) → extend hip & flex knee.",
+      "Posterior superficial leg = Gastrocnemius & soleus → plantarflex ankle via calcaneal (Achilles) tendon."
+    ],
+    "cite": "[S05 p.28–29 · H03–H04]"
+  },
+  {
+    "id": "MCQ-05-12",
+    "unit": "05",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Rotator Cuff & Shoulder Abduction",
+    "stem": "A patient feels sharp shoulder pain and cannot initiate the first 15 degrees of arm abduction after a fall, though the deltoid can abduct the arm once it is lifted past 15 degrees. Which rotator cuff tendon is most likely torn?",
+    "options": [
+      "Teres minor",
+      "Biceps brachii short head",
+      "Subscapularis",
+      "Supraspinatus",
+      "Infraspinatus"
+    ],
+    "answer": 3,
+    "takeaway": "The supraspinatus initiates the first 0–15° of shoulder abduction (before the deltoid takes over) and is the most frequently torn rotator cuff tendon.",
+    "chain": [
+      "Rotator cuff (SITS): Supraspinatus (abducts first 15°), Infraspinatus & Teres minor (lateral rotation), Subscapularis (medial rotation).",
+      "The supraspinatus tendon passes beneath the acromion and coracoacromial arch, making it vulnerable to impingement.",
+      "Once the arm clears 15°, the middle fibers of the deltoid (axillary nerve) power abduction to 90°."
+    ],
+    "cite": "[S05 p.27 · H01]"
+  },
+  {
+    "id": "MCQ-06-01",
+    "unit": "06",
+    "typeTag": "Histology & Wall Layers MCQ",
+    "patternTag": "GI Tract 4-Layer Plan & ENS",
+    "stem": "Where is the myenteric (Auerbach) nerve plexus located within the wall of the gastrointestinal tract, and what is its primary role?",
+    "options": [
+      "Embedded in the outer serosa; mediates somatic voluntary swallowing",
+      "Within the submucosa; regulates local mucosal blood flow and gland secretion",
+      "Between the circular and longitudinal smooth muscle layers; regulates GI motility and peristalsis",
+      "Along the luminal surface of enterocytes; detects mechanical stretch",
+      "Inside the lamina propria of the mucosa; controls enzyme secretion"
+    ],
+    "answer": 2,
+    "takeaway": "Myenteric (Auerbach) plexus lies between circular and longitudinal muscularis externa (controls motility); submucosal (Meissner) plexus lies in submucosa (controls secretion/blood flow).",
+    "chain": [
+      "GI wall from inside out: Mucosa → Submucosa → Muscularis externa (inner circular, outer longitudinal) → Serosa/Adventitia.",
+      "Myenteric (\"muscle\") plexus sits between the two smooth muscle layers to coordinate peristalsis and segmentation.",
+      "Submucosal plexus sits in the submucosa to control epithelial secretion and local vascular tone."
+    ],
+    "cite": "[S06 p.6–8]"
+  },
+  {
+    "id": "MCQ-06-02",
+    "unit": "06",
+    "typeTag": "Regional Anatomy MCQ",
+    "patternTag": "Salivary Glands & Ducts",
+    "stem": "Which major salivary gland produces a purely serous (watery, amylase-rich) secretion and empties via its duct opposite the upper second molar tooth?",
+    "options": [
+      "Palatine mucous glands",
+      "Parotid gland",
+      "Sublingual gland",
+      "Labial minor glands",
+      "Submandibular gland"
+    ],
+    "answer": 1,
+    "takeaway": "The parotid gland is purely serous and opens into the oral vestibule opposite the upper 2nd molar via the parotid (Stensen) duct.",
+    "chain": [
+      "Parotid gland: largest salivary gland, purely serous, pierces buccinator to open opposite upper 2nd molar.",
+      "Submandibular gland: mixed (mostly serous), opens at sublingual caruncle beside the lingual frenulum (produces ~70% of resting saliva).",
+      "Sublingual gland: mixed (mostly mucous), drains via multiple small ducts along the sublingual fold."
+    ],
+    "cite": "[S06 p.10–11]"
+  },
+  {
+    "id": "MCQ-06-03",
+    "unit": "06",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Esophageal Constrictions & Muscle Transition",
+    "stem": "How does the muscle composition of the muscularis externa change along the length of the human esophagus from superior to inferior?",
+    "options": [
+      "Upper third smooth, middle third mixed, lower third skeletal",
+      "Skeletal muscle throughout the entire length",
+      "Smooth muscle throughout the entire length",
+      "Upper third skeletal, middle third mixed, lower third smooth",
+      "Upper half cardiac-like striated, lower half elastic connective tissue"
+    ],
+    "answer": 3,
+    "takeaway": "The esophagus transitions from skeletal muscle (upper 1/3) → mixed (middle 1/3) → smooth muscle (lower 1/3) as swallowing shifts from voluntary to involuntary.",
+    "chain": [
+      "The upper esophageal sphincter (cricopharyngeus) is skeletal muscle; the lower esophageal sphincter (physiological) is smooth muscle.",
+      "The esophagus passes through the diaphragm at the esophageal hiatus (T10) accompanied by the vagal trunks.",
+      "Its mucosa is non-keratinized stratified squamous epithelium to resist abrasion from food boluses."
+    ],
+    "cite": "[S06 p.12–13]"
+  },
+  {
+    "id": "MCQ-06-04",
+    "unit": "06",
+    "typeTag": "Cell Biology / Histology MCQ",
+    "patternTag": "Stomach Wall & Gastric Gland Cells",
+    "stem": "A patient undergoes total gastrectomy and subsequently develops megaloblastic (pernicious) anemia due to vitamin B12 malabsorption. Loss of which gastric cell type caused this deficiency?",
+    "options": [
+      "Surface mucous neck cells",
+      "Goblet cells of the fundus",
+      "Parietal (oxyntic) cells",
+      "Enteroendocrine G cells",
+      "Chief (zymogenic) cells"
+    ],
+    "answer": 2,
+    "takeaway": "Parietal cells secrete both hydrochloric acid (HCl) AND intrinsic factor, which is strictly required for vitamin B12 absorption in the terminal ileum.",
+    "chain": [
+      "Parietal cells = HCl (activates pepsinogen, kills microbes) + Intrinsic Factor (binds B12 for ileal absorption).",
+      "Chief cells = pepsinogen (protein digestion) + gastric lipase.",
+      "G cells (antrum) = gastrin hormone; Mucous cells = protective alkaline bicarbonate-rich mucus."
+    ],
+    "cite": "[S06 p.17–19]"
+  },
+  {
+    "id": "MCQ-06-05",
+    "unit": "06",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Peritoneal Reflections & Retroperitoneal Organs",
+    "stem": "Which group of abdominal organs is classified as RETROPERITONEAL (lying posterior to the parietal peritoneum rather than suspended by a mesentery)?",
+    "options": [
+      "Kidneys, pancreas (head/body), ascending colon, and descending colon",
+      "Stomach, spleen, and gallbladder",
+      "Jejunum, ileum, and cecum",
+      "Stomach, jejunum, and transverse colon",
+      "Liver, spleen, and sigmoid colon"
+    ],
+    "answer": 0,
+    "takeaway": "Classic retroperitoneal mnemonic SAD PUCKER: Suprarenals, Aorta/IVC, Duodenum (2nd–4th), Pancreas (except tail), Ureters, Colon (ascending/descending), Kidneys, Esophagus, Rectum.",
+    "chain": [
+      "Intraperitoneal organs are nearly completely wrapped in visceral peritoneum and suspended by mesenteries/omenta (stomach, jejunum, ileum, transverse/sigmoid colon, spleen, liver).",
+      "Primary retroperitoneal organs (kidneys, ureters, aorta, IVC) developed behind the peritoneum.",
+      "Secondarily retroperitoneal organs (pancreas except tail, most of duodenum, ascending & descending colon) fused to the posterior abdominal wall during embryogenesis."
+    ],
+    "cite": "[S06 p.16 · S07 p.4]"
+  },
+  {
+    "id": "MCQ-06-06",
+    "unit": "06",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Duodenum vs Jejunum vs Ileum",
+    "stem": "Which specialized anatomical structures uniquely identify the DUODENUM and the DISTAL ILEUM respectively on histological or gross inspection?",
+    "options": [
+      "Peyer patches in the duodenum; Brunner glands in the distal ileum",
+      "Plicae circulares in the ileum only; complete absence of villi in the duodenum",
+      "Gastric rugae in the duodenum; epiploic appendages in the distal ileum",
+      "Taeniae coli in the duodenum; haustra in the distal ileum",
+      "Brunner submucosal alkaline glands in the duodenum; Peyer patches in the distal ileum"
+    ],
+    "answer": 4,
+    "takeaway": "Duodenum has submucosal Brunner glands (alkaline mucus neutralizing gastric acid); distal ileum has aggregated lymphoid nodules called Peyer patches.",
+    "chain": [
+      "Duodenum (C-shaped around pancreatic head): receives bile + pancreatic juice at major duodenal papilla; Brunner glands neutralize acidic chyme.",
+      "Jejunum: thickest wall, tallest/densest plicae circulares, longest vasa recta, major site of nutrient absorption.",
+      "Ileum: thinner wall, abundant Peyer patches (GALT), absorbs vitamin B12 and bile salts."
+    ],
+    "cite": "[S06 p.20–23]"
+  },
+  {
+    "id": "MCQ-06-07",
+    "unit": "06",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Large Intestine Gross Features",
+    "stem": "Which triad of external gross anatomical features distinguishes the colon (large intestine) from the small intestine during abdominal surgery?",
+    "options": [
+      "Valves of Kerckring, lacteals, and microvilli",
+      "Rugae, oblique muscle layer, and lesser omentum",
+      "Taeniae coli, haustra, and epiploic (omental) appendages",
+      "Villi, plicae circulares, and Peyer patches",
+      "Brunner glands, mesentery proper, and circular folds"
+    ],
+    "answer": 2,
+    "takeaway": "The colon is identified grossly by three longitudinal muscle ribbons (taeniae coli), sacculations (haustra), and fat-filled peritoneal tags (epiploic appendages).",
+    "chain": [
+      "Taeniae coli are 3 bands of outer longitudinal smooth muscle shorter than the gut tube, puckering the wall into haustra.",
+      "Epiploic (omental) appendages are small fat-filled pouches of visceral peritoneum hanging from the colon.",
+      "Note: the rectum and anal canal lack taeniae coli, haustra, and epiploic appendages."
+    ],
+    "cite": "[S06 p.24–26]"
+  },
+  {
+    "id": "MCQ-06-08",
+    "unit": "06",
+    "typeTag": "Vascular Anatomy MCQ",
+    "patternTag": "Hepatic Portal System & Liver Dual Supply",
+    "stem": "Which two vessels unite directly posterior to the neck of the pancreas to form the hepatic portal vein, delivering ~75% of the liver’s blood flow?",
+    "options": [
+      "Inferior vena cava and renal vein",
+      "Proper hepatic artery and cystic vein",
+      "Celiac trunk and superior mesenteric artery",
+      "Right and left hepatic veins",
+      "Splenic vein and superior mesenteric vein"
+    ],
+    "answer": 4,
+    "takeaway": "The hepatic portal vein is formed by the union of the splenic vein and superior mesenteric vein (SMV), carrying nutrient-rich, oxygen-poor GI blood to the liver.",
+    "chain": [
+      "Liver dual blood supply: ~75% via hepatic portal vein (nutrient-rich venous blood from GI/spleen) + ~25% via hepatic artery proper (oxygen-rich arterial blood).",
+      "Both mix inside hepatic sinusoids before draining via central veins → hepatic veins → inferior vena cava (IVC).",
+      "Portal hypertension backs up blood into portosystemic anastomoses (esophageal varices, caput medusae, hemorrhoids)."
+    ],
+    "cite": "[S06 p.28–31]"
+  },
+  {
+    "id": "MCQ-06-09",
+    "unit": "06",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Biliary Tree & Gallstone Obstruction",
+    "stem": "A gallstone becomes impacted at the hepatopancreatic ampulla (ampulla of Vater). Which two fluids are simultaneously obstructed from entering the descending (2nd) part of the duodenum?",
+    "options": [
+      "Chyle from the thoracic duct and bile from the cystic duct",
+      "Bile from the common bile duct and exocrine pancreatic juice from the main pancreatic duct",
+      "Gastric hydrochloric acid and saliva",
+      "Insulin from pancreatic islets and portal venous blood",
+      "Brunner gland mucus and jejunal brush-border enzymes"
+    ],
+    "answer": 1,
+    "takeaway": "The common bile duct and main pancreatic duct join at the hepatopancreatic ampulla (guarded by the sphincter of Oddi) to open at the major duodenal papilla.",
+    "chain": [
+      "Right + left hepatic ducts → common hepatic duct; joins cystic duct (from gallbladder) → common bile duct.",
+      "Common bile duct merges with main pancreatic duct at the hepatopancreatic ampulla (of Vater) inside the 2nd part of the duodenum.",
+      "A gallstone lodged here causes both obstructive jaundice and acute gallstone pancreatitis."
+    ],
+    "cite": "[S06 p.32–34]"
+  },
+  {
+    "id": "MCQ-06-10",
+    "unit": "06",
+    "typeTag": "Microanatomy MCQ",
+    "patternTag": "Hepatic Lobule & Portal Triad",
+    "stem": "Within a classic hexagonal hepatic lobule, what are the three structures found together at each corner in a portal triad, and which direction does bile flow relative to blood?",
+    "options": [
+      "Splenic arteriole, portal venule, pancreatic ductule; both flow inward",
+      "Hepatic vein, hepatic artery, central vein; bile flows inward toward central vein",
+      "Central vein, Kupffer cell, bile ductule; blood flows outward toward portal triad",
+      "Portal venule, hepatic arteriole, bile ductule; bile flows outward toward portal triad",
+      "Portal venule, hepatic vein, lacteal; bile flows parallel to blood toward IVC"
+    ],
+    "answer": 3,
+    "takeaway": "Portal triad = branch of hepatic portal vein + branch of hepatic artery + bile ductule; blood flows INWARD to the central vein while bile flows OUTWARD to the portal triad.",
+    "chain": [
+      "Arterial and portal venous blood enter at the peripheral portal triads and flow inward through sinusoids (lined by phagocytic Kupffer cells) to the central vein.",
+      "Hepatocytes secrete bile into tiny bile canaliculi that flow in the OPPOSITE (outward) direction toward bile ductules in the portal triad.",
+      "Central veins merge into hepatic veins, which empty directly into the inferior vena cava."
+    ],
+    "cite": "[S06 p.29–30]"
+  },
+  {
+    "id": "MCQ-06-11",
+    "unit": "06",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Appendicitis & McBurney Point",
+    "stem": "A medical student develops periumbilical dull visceral pain that migrates over 8 hours to sharp, localized somatic pain in the right lower quadrant at McBurney point. Why does the pain localize sharply in the second phase?",
+    "options": [
+      "The vermiform appendix migrates anatomically from the umbilicus to the right iliac fossa",
+      "Rupture of the appendix immediately anesthetizes the visceral afferent fibers",
+      "Irritation spreads from visceral peritoneum to somatic pain fibers of the parietal peritoneum",
+      "Sympathetic splanchnic nerves provide pinpoint tactile localization in the cecum",
+      "The vagus nerve directly innervates the abdominal wall skin at McBurney point"
+    ],
+    "answer": 2,
+    "takeaway": "Early visceral stretch pain (midgut, T10) refers vaguely to the umbilicus; once inflammation touches the parietal peritoneum (somatic innervation), pain becomes sharp and localized at McBurney point.",
+    "chain": [
+      "The appendix is a midgut derivative (supplied by SMA), so early visceral distension refers to the T10 dermatome (umbilicus).",
+      "Parietal peritoneum is supplied by somatic intercostal/subcostal/iliohypogastric nerves, giving sharp, well-localized tenderness.",
+      "McBurney point lies one-third of the distance along a line from the right ASIS to the umbilicus."
+    ],
+    "cite": "[S06 p.25]"
+  },
+  {
+    "id": "MCQ-06-12",
+    "unit": "06",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Foregut / Midgut / Hindgut Vascular Supply",
+    "stem": "Which embryological gut division and arterial supply pairing is completely correct?",
+    "options": [
+      "Foregut (distal duodenum to proximal 2/3 transverse colon) — celiac trunk",
+      "Foregut (cecum, appendix, and ascending colon) — celiac trunk",
+      "Midgut (distal duodenum through proximal 2/3 transverse colon) — superior mesenteric artery",
+      "Hindgut (stomach, liver, pancreas, and spleen) — inferior mesenteric artery",
+      "Midgut (distal 1/3 transverse colon to upper rectum) — superior mesenteric artery"
+    ],
+    "answer": 2,
+    "takeaway": "Foregut = Celiac trunk (to major duodenal papilla); Midgut = SMA (to proximal 2/3 transverse colon); Hindgut = IMA (distal 1/3 transverse colon to upper rectum).",
+    "chain": [
+      "Foregut (celiac trunk): abdominal esophagus, stomach, proximal duodenum (to ampulla of Vater), liver, gallbladder, pancreas (also spleen).",
+      "Midgut (SMA): distal duodenum, jejunum, ileum, cecum, appendix, ascending colon, proximal 2/3 of transverse colon.",
+      "Hindgut (IMA): distal 1/3 of transverse colon, descending colon, sigmoid colon, upper rectum."
+    ],
+    "cite": "[S06 p.38–40 · S02 p.24]"
+  },
+  {
+    "id": "MCQ-07-01",
+    "unit": "07",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Kidney Position & Renal Hilum",
+    "stem": "Why does the right kidney normally sit slightly lower (T12–L3) than the left kidney (T11–L2), and what is the anterior-to-posterior order of structures at the renal hilum?",
+    "options": [
+      "Displacement by the heart; Vein → Pelvis → Artery (VPA)",
+      "Displacement by the stomach; Pelvis → Artery → Vein (PAV)",
+      "Displacement by the spleen; Artery → Vein → Pelvis (AVP)",
+      "Displacement by the liver; Vein → Artery → Pelvis (VAP)",
+      "Displacement by the liver; Artery → Pelvis → Vein (APV)"
+    ],
+    "answer": 3,
+    "takeaway": "The large right lobe of the liver pushes the right kidney slightly lower; at the renal hilum from anterior to posterior, the order is Vein → Artery → Pelvis (VAP).",
+    "chain": [
+      "Kidneys are retroperitoneal organs spanning roughly T12–L3, partially protected by ribs 11 and 12.",
+      "The right kidney is ~1–2 cm lower because of the liver superiorly.",
+      "Hilum order from anterior to posterior: Renal Vein (most anterior), Renal Artery (middle), Renal Pelvis/Ureter (most posterior)."
+    ],
+    "cite": "[S07 p.4–6]"
+  },
+  {
+    "id": "MCQ-07-02",
+    "unit": "07",
+    "typeTag": "Macroscopic Anatomy MCQ",
+    "patternTag": "Internal Kidney & Urine Collecting Path",
+    "stem": "Which structure directly caps the apex (renal papilla) of a renal pyramid to collect freshly formed urine leaving the papillary ducts?",
+    "options": [
+      "Renal column (of Bertin)",
+      "Fibrous renal capsule",
+      "Renal pelvis",
+      "Minor calyx",
+      "Bowman glomerular capsule"
+    ],
+    "answer": 3,
+    "takeaway": "Urine drips from the renal papilla of each medullary pyramid into a cup-like minor calyx → major calyx → renal pelvis → ureter.",
+    "chain": [
+      "The renal cortex arches over the medullary pyramids and dips between them as renal columns.",
+      "Collecting ducts converge at the tip of each pyramid (renal papilla).",
+      "Minor calyces collect urine from papillae and unite into 2–3 major calyces, which merge into the funnel-shaped renal pelvis."
+    ],
+    "cite": "[S07 p.7–9]"
+  },
+  {
+    "id": "MCQ-07-03",
+    "unit": "07",
+    "typeTag": "Microanatomy MCQ",
+    "patternTag": "Nephron Structure & Filtration Membrane",
+    "stem": "Which three layers compose the glomerular filtration membrane that allows water and small solutes to enter Bowman space while blocking blood cells and large plasma proteins?",
+    "options": [
+      "Vasa recta endothelium, juxtaglomerular cells, and mesangial matrix",
+      "Podocytes, macula densa cells, and transitional epithelium",
+      "Stratified squamous epithelium, lamina propria, and visceral peritoneum",
+      "Simple cuboidal epithelium, thick muscularis, and peritubular capillaries",
+      "Fenestrated glomerular endothelium, fused basement membrane, and podocyte filtration slits"
+    ],
+    "answer": 4,
+    "takeaway": "The glomerular filtration barrier consists of (1) fenestrated capillary endothelium, (2) negatively charged basement membrane, and (3) foot processes (pedicels) of visceral podocytes.",
+    "chain": [
+      "The renal corpuscle = glomerulus (capillary tuft between afferent and efferent arterioles) + Bowman capsule.",
+      "Fenestrated endothelium blocks blood cells; basement membrane repels negatively charged albumin; podocyte slit diaphragms act as the final fine sieve.",
+      "Damage to this barrier causes proteinuria and hematuria."
+    ],
+    "cite": "[S07 p.11–13]"
+  },
+  {
+    "id": "MCQ-07-04",
+    "unit": "07",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Ureteral Constrictions & Kidney Stones",
+    "stem": "A patient presents with severe colicky flank pain radiating to the groin caused by a ureteral calculus (kidney stone). Which set correctly lists the THREE anatomical sites of normal ureteral constriction where stones most commonly lodge?",
+    "options": [
+      "Ureteropelvic junction, renal vein crossing, and membranous urethra",
+      "Ureteropelvic junction, pelvic brim (crossing iliac vessels), and vesicoureteric junction (bladder wall)",
+      "Renal hilum, aortic bifurcation, and prostatic urethra",
+      "Major calyx, mid-abdominal psoas crossing, and external urethral orifice",
+      "Renal papilla, minor calyx, and bladder trigone"
+    ],
+    "answer": 1,
+    "takeaway": "Kidney stones typically snag at the 3 anatomical constrictions of the ureter: (1) ureteropelvic junction (UPJ), (2) pelvic brim over common/external iliac vessels, and (3) oblique entry through the bladder wall (UVJ).",
+    "chain": [
+      "Constriction 1: Ureteropelvic junction (where renal pelvis narrows into ureter).",
+      "Constriction 2: Pelvic brim (where the ureter crosses anterior to the bifurcation of the common iliac artery).",
+      "Constriction 3: Vesicoureteric junction (narrowest site, where the ureter pierces the detrusor wall obliquely to act as an anti-reflux valve)."
+    ],
+    "cite": "[S07 p.15–16]"
+  },
+  {
+    "id": "MCQ-07-05",
+    "unit": "07",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Urinary Bladder Trigone & Urothelium",
+    "stem": "Why does the triangular trigone on the internal floor of the urinary bladder remain smooth even when the bladder is empty, unlike the folded rugae elsewhere?",
+    "options": [
+      "It lacks any underlying detrusor smooth muscle layer",
+      "It is lined by keratinized stratified squamous epithelium",
+      "Its mucosa is firmly bound to the underlying smooth muscle between the two ureteric orifices and internal urethral orifice",
+      "It is covered externally by visceral peritoneum on its inferior surface",
+      "It is composed of hyaline cartilage rings to prevent collapse"
+    ],
+    "answer": 2,
+    "takeaway": "The trigone is bounded by the two ureteric openings and the internal urethral orifice; its tightly adherent mucosa stays smooth to funnel urine into the urethra.",
+    "chain": [
+      "The urinary bladder is lined by transitional epithelium (urothelium), which stretches as the bladder fills.",
+      "The detrusor muscle (three interwoven smooth muscle layers) contracts under parasympathetic control (S2–S4) during micturition.",
+      "The smooth trigone acts as a clinical landmark during cystoscopy and a common site for persistent bladder infections."
+    ],
+    "cite": "[S07 p.17–18]"
+  },
+  {
+    "id": "MCQ-07-06",
+    "unit": "07",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Male vs Female Urethra & UTIs",
+    "stem": "Which anatomical difference primarily accounts for the significantly higher incidence of ascending urinary tract infections (UTIs) in females compared with males?",
+    "options": [
+      "The female urethra is much shorter (~4 cm) and opens close to the anal region",
+      "The male urethra is lined exclusively by antimicrobial stratified keratinized epithelium",
+      "The male urethra bypasses the urogenital diaphragm completely",
+      "The female urethra lacks an external urethral sphincter",
+      "The female urinary bladder lacks a smooth trigone region"
+    ],
+    "answer": 0,
+    "takeaway": "The female urethra is short (~4 cm vs ~20 cm in males) and opens in the vestibule near the vagina and anus, allowing enteric bacteria easier ascent to the bladder.",
+    "chain": [
+      "Male urethra (~20 cm) has 3 named regions: prostatic, membranous (shortest, passes through pelvic floor/external sphincter), and spongy (penile) urethra.",
+      "Female urethra (~4 cm) is purely urinary and opens anterior to the vaginal orifice.",
+      "Both sexes have an involuntary internal urethral sphincter (smooth muscle) and a voluntary external urethral sphincter (skeletal muscle, pudendal nerve)."
+    ],
+    "cite": "[S07 p.19–20]"
+  },
+  {
+    "id": "MCQ-07-07",
+    "unit": "07",
+    "typeTag": "Male Reproductive MCQ",
+    "patternTag": "Spermatogenesis & Scrotal Temperature",
+    "stem": "Which two muscles work together to regulate testicular temperature (~2–3°C below core body temperature) for optimal spermatogenesis?",
+    "options": [
+      "Dartos (smooth) muscle and cremaster (skeletal) muscle",
+      "Internal oblique and rectus abdominis muscles",
+      "Psoas major and pectineus muscles",
+      "Ischiocavernosus and levator ani muscles",
+      "Detrusor and bulbospongiosus muscles"
+    ],
+    "answer": 0,
+    "takeaway": "The dartos muscle wrinkles scrotal skin and the cremaster muscle elevates the testes toward the warm body wall in cold temperatures (and both relax in heat).",
+    "chain": [
+      "Spermatogenesis in seminiferous tubules requires temperatures ~2–3°C cooler than 37°C core temperature.",
+      "Dartos (subcutaneous smooth muscle) reduces scrotal surface area; cremaster (skeletal muscle derived from internal oblique) pulls the testis upward.",
+      "The pampiniform venous plexus additionally cools arterial blood entering the testis via countercurrent heat exchange."
+    ],
+    "cite": "[S07 p.23–25]"
+  },
+  {
+    "id": "MCQ-07-08",
+    "unit": "07",
+    "typeTag": "Male Reproductive MCQ",
+    "patternTag": "Testis Cells & Epididymis",
+    "stem": "Within the testis, where does spermatogenesis occur, where do sperm gain motility and mature, and which cells secrete testosterone?",
+    "options": [
+      "Seminiferous tubules; vas deferens; Sertoli sustentacular cells",
+      "Seminiferous tubules; epididymis; interstitial Leydig cells",
+      "Seminal vesicles; epididymis; bulbo-urethral cells",
+      "Rete testis; prostate gland; Sertoli sustentacular cells",
+      "Epididymis; seminiferous tubules; interstitial Leydig cells"
+    ],
+    "answer": 1,
+    "takeaway": "Sperm are produced in seminiferous tubules (supported by Sertoli cells), mature and gain motility in the epididymis, while interstitial Leydig cells secrete testosterone.",
+    "chain": [
+      "Seminiferous tubules = site of sperm production; Sertoli cells form the blood-testis barrier and nourish developing spermatids.",
+      "Leydig cells sit in the interstitial tissue between tubules and secrete testosterone under LH stimulation.",
+      "Epididymis stores sperm and enables functional maturation (motility) before transit into the ductus (vas) deferens."
+    ],
+    "cite": "[S07 p.25–27]"
+  },
+  {
+    "id": "MCQ-07-09",
+    "unit": "07",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Male Accessory Glands & BPH",
+    "stem": "A 67-year-old man experiences urinary hesitancy, weak stream, and nocturia. Which accessory gland completely encircles the proximal urethra just inferior to the bladder neck and commonly enlarges with age?",
+    "options": [
+      "Ampulla of ductus deferens",
+      "Bulbourethral (Cowper) gland",
+      "Epididymis head",
+      "Seminal vesicle (seminal gland)",
+      "Prostate gland"
+    ],
+    "answer": 4,
+    "takeaway": "The chestnut-sized prostate gland surrounds the prostatic urethra directly beneath the bladder neck; benign prostatic hyperplasia (BPH) compresses the urethra and obstructs urine flow.",
+    "chain": [
+      "Seminal vesicles lie posterior to the bladder and produce ~60–70% of semen volume (fructose-rich alkaline fluid); their ducts join the vas deferens to form ejaculatory ducts.",
+      "Prostate gland surrounds the prostatic urethra and adds ~25–30% milky, slightly acidic/enzymatic fluid (PSA).",
+      "Bulbourethral (Cowper) glands lie in the urogenital diaphragm and secrete pre-ejaculatory alkaline mucus to neutralize acidic urine traces."
+    ],
+    "cite": "[S07 p.30–33]"
+  },
+  {
+    "id": "MCQ-07-10",
+    "unit": "07",
+    "typeTag": "Female Reproductive MCQ",
+    "patternTag": "Uterine Tube & Site of Fertilization",
+    "stem": "In which anatomical segment of the uterine (Fallopian) tube does fertilization of the secondary oocyte normally take place, and which segment is the most common site of ectopic pregnancy?",
+    "options": [
+      "Ampulla; ampulla",
+      "Infundibulum; cervical canal",
+      "Uterine cavity; fimbriae",
+      "Isthmus; uterine fundus",
+      "Cervix; isthmus"
+    ],
+    "answer": 0,
+    "takeaway": "The ampulla is the widest, longest lateral segment of the uterine tube and is both the normal site of fertilization and the most frequent site of ectopic implantation.",
+    "chain": [
+      "Uterine tube segments from lateral (ovary) to medial (uterus): Fimbriae → Infundibulum → Ampulla → Isthmus → Intramural (uterine) part.",
+      "Fimbriae sweep the ovulated oocyte into the infundibulum; cilia and smooth muscle transport it medially.",
+      "Normal implantation occurs in the functional layer of the endometrium of the uterine body/fundus."
+    ],
+    "cite": "[S07 p.43–44]"
+  },
+  {
+    "id": "MCQ-07-11",
+    "unit": "07",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Uterus Layers & Support Ligaments",
+    "stem": "Which layer of the uterine wall is composed of thick interwoven smooth muscle responsible for powerful contractions during childbirth, and which ligament transmits the ovarian vessels to the ovary?",
+    "options": [
+      "Perimetrium; ovarian ligament",
+      "Myometrium; suspensory ligament of the ovary",
+      "Endometrium; round ligament of the uterus",
+      "Endometrium; broad ligament mesometrium",
+      "Myometrium; cardinal (transverse cervical) ligament"
+    ],
+    "answer": 1,
+    "takeaway": "The myometrium is the thick middle smooth-muscle wall of the uterus; the suspensory (infundibulopelvic) ligament carries the ovarian artery and vein to the ovary.",
+    "chain": [
+      "Uterine wall layers from inside out: Endometrium (stratum functionalis sheds during menses; stratum basalis regenerates it) → Myometrium (smooth muscle) → Perimetrium (visceral peritoneum).",
+      "Suspensory ligament of ovary = carries ovarian vessels from pelvic wall to ovary (critical surgical landmark).",
+      "Round ligament runs through the inguinal canal to the labium majus; uterine (cardinal) and uterosacral ligaments prevent uterine prolapse."
+    ],
+    "cite": "[S07 p.45–48]"
+  },
+  {
+    "id": "MCQ-07-12",
+    "unit": "07",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Peritoneal Pouches & Culdocentesis",
+    "stem": "In a female patient with a ruptured ectopic pregnancy, intraperitoneal blood accumulates in the most dependent recess of the abdominopelvic cavity when upright. What is the name of this peritoneal pouch?",
+    "options": [
+      "Vesicouterine pouch",
+      "Rectouterine pouch (pouch of Douglas)",
+      "Rectovesical pouch",
+      "Lesser sac (omental bursa)",
+      "Subphrenic recess"
+    ],
+    "answer": 1,
+    "takeaway": "The rectouterine pouch (pouch of Douglas), lying between the posterior uterus/vaginal fornix and the anterior rectum, is the lowest point of the female peritoneal cavity.",
+    "chain": [
+      "In females, peritoneum reflects between bladder and uterus (vesicouterine pouch) and between uterus and rectum (rectouterine pouch of Douglas).",
+      "Because the rectouterine pouch lies directly adjacent to the posterior vaginal fornix, fluid or blood can be sampled via the posterior fornix.",
+      "In males (who lack a uterus), the lowest peritoneal recess is the rectovesical pouch."
+    ],
+    "cite": "[S07 p.46, 50]"
+  }
+];
