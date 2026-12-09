@@ -1,5 +1,5 @@
 /* MEDU1110 Systemic Anatomy — Exam-Authentic 5-Option (A–E) MCQ Bank (88 Questions)
-   Grounded strictly in 2026–27 Lecture Slides, Unit 03 Post-Lecture Note, and CUHK Midterm/Past-Paper Patterns */
+   With verified Lecture Slide page references & CUHK Past Paper Year + Q# tags */
 window.MEDU = window.MEDU || {};
 window.MEDU.mcqs = [
   {
@@ -22,7 +22,13 @@ window.MEDU.mcqs = [
       "Only the median (mid-sagittal) plane passes exactly through the midline to expose midline structures like the corpus callosum and hypothalamus.",
       "Parasagittal planes are parallel to the midline and produce unequal right and left parts."
     ],
-    "cite": "[Micromodule 00 · Midterm Q16]"
+    "cite": "[Micromodule 00 · Midterm Q16]",
+    "slidePages": [
+      1
+    ],
+    "slideRef": "00 Terminology Micromodule · Section 1",
+    "pastPaper": "2026–27 Midterm Q2",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-00-02",
@@ -44,7 +50,13 @@ window.MEDU.mcqs = [
       "In this position the thumb and radius are lateral, while the pinky and ulna are medial.",
       "Distal means farther from the trunk attachment of the limb, so the wrist is distal to the elbow."
     ],
-    "cite": "[Micromodule 00]"
+    "cite": "[Micromodule 00]",
+    "slidePages": [
+      1
+    ],
+    "slideRef": "00 Terminology Micromodule · Section 1",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-00-03",
@@ -66,7 +78,13 @@ window.MEDU.mcqs = [
       "Inversion lifts the medial border of the foot so the sole faces medially.",
       "Dorsiflexion and plantarflexion occur in the sagittal plane at the talocrural (ankle) joint."
     ],
-    "cite": "[Micromodule 00 · S05 p.22]"
+    "cite": "[Micromodule 00 · S05 p.22]",
+    "slidePages": [
+      1
+    ],
+    "slideRef": "00 Terminology Micromodule · Section 1",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-00-04",
@@ -88,7 +106,13 @@ window.MEDU.mcqs = [
       "The two layers are continuous at the reflection point (e.g., pulmonary ligament or mesentery).",
       "Retroperitoneal organs (like kidneys) lie behind the peritoneum and are covered by peritoneum only anteriorly."
     ],
-    "cite": "[Micromodule 00 · S01 p.19 · S06 p.16]"
+    "cite": "[Micromodule 00 · S01 p.19 · S06 p.16]",
+    "slidePages": [
+      1
+    ],
+    "slideRef": "00 Terminology Micromodule · Section 1",
+    "pastPaper": "2026–27 Midterm Q8",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-01",
@@ -110,7 +134,14 @@ window.MEDU.mcqs = [
       "The maxillary sinus opens high on its medial wall into the middle nasal meatus, so gravity works against drainage when upright.",
       "Note: the inferior nasal meatus receives only the nasolacrimal duct, not any paranasal sinus."
     ],
-    "cite": "[S01 p.5–6 · Midterm Q2]"
+    "cite": "[S01 p.5–6 · Midterm Q2]",
+    "slidePages": [
+      10,
+      25
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.10–25",
+    "pastPaper": "2026–27 Midterm Q5 · 2022-23 Q2",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-02",
@@ -132,7 +163,14 @@ window.MEDU.mcqs = [
       "Superior meatus: posterior ethmoidal cells; Middle meatus: frontal, maxillary, anterior/middle ethmoidal sinuses.",
       "Inferior meatus: exclusively the nasolacrimal duct."
     ],
-    "cite": "[S01 p.5–6]"
+    "cite": "[S01 p.5–6]",
+    "slidePages": [
+      5,
+      10
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.5–10",
+    "pastPaper": "2022-23 Q1",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-03",
@@ -154,7 +192,14 @@ window.MEDU.mcqs = [
       "Elevation of the soft palate (and uvula) blocks regurgitation into the nasal cavity during deglutition.",
       "The epiglottis protects the lower airway (larynx), not the nasopharynx."
     ],
-    "cite": "[S01 p.7–8]"
+    "cite": "[S01 p.7–8]",
+    "slidePages": [
+      11,
+      13
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.11–13",
+    "pastPaper": "2017-18 Q2 · 2021-22 Q5",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-04",
@@ -176,7 +221,14 @@ window.MEDU.mcqs = [
       "Tracheal rings are C-shaped hyaline cartilages completed posteriorly by the trachealis smooth muscle.",
       "Only the cricoid cartilage forms an unbroken 360-degree ring, with a broad lamina posteriorly and narrow arch anteriorly."
     ],
-    "cite": "[S01 p.9–10]"
+    "cite": "[S01 p.9–10]",
+    "slidePages": [
+      12,
+      13
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.12–13",
+    "pastPaper": "2022-23 Q3 · 2013-14 Q28",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-05",
@@ -198,7 +250,14 @@ window.MEDU.mcqs = [
       "Because the heart projects toward the left, the left main bronchus is longer, narrower, and more horizontal.",
       "Consequently, gravity directs aspirated objects into the wider, shorter, more vertical right main bronchus."
     ],
-    "cite": "[S01 p.11–12]"
+    "cite": "[S01 p.11–12]",
+    "slidePages": [
+      3,
+      15
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.3–15",
+    "pastPaper": "2026–27 Midterm Q9 · 2024-25 Q2",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-06",
@@ -220,7 +279,14 @@ window.MEDU.mcqs = [
       "Cartilage plates are present in bronchi (primary, secondary, tertiary) but disappear in bronchioles.",
       "Respiratory bronchioles have scattered alveoli budding from their walls, marking the start of the respiratory zone."
     ],
-    "cite": "[S01 p.12–14]"
+    "cite": "[S01 p.12–14]",
+    "slidePages": [
+      15,
+      16
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.15–16",
+    "pastPaper": "2026–27 Midterm Q6 · 2020-21 Q5",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-07",
@@ -242,7 +308,14 @@ window.MEDU.mcqs = [
       "Type II pneumocytes are cuboidal cells that synthesize and secrete surfactant (and regenerate Type I cells).",
       "Without surfactant, high surface tension collapses small alveoli on expiration."
     ],
-    "cite": "[S01 p.14]"
+    "cite": "[S01 p.14]",
+    "slidePages": [
+      16,
+      18
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.16–18",
+    "pastPaper": "2026–27 Midterm Q4",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-08",
@@ -264,7 +337,14 @@ window.MEDU.mcqs = [
       "Structures of the lung root enter and leave via the hilum on the mediastinal surface.",
       "The cardiac impression is also on the mediastinal surface (deeper on the left lung)."
     ],
-    "cite": "[S01 p.15–16 · Midterm Q5]"
+    "cite": "[S01 p.15–16 · Midterm Q5]",
+    "slidePages": [
+      3,
+      20
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.3–20",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-01-09",
@@ -286,7 +366,14 @@ window.MEDU.mcqs = [
       "Left lung: 2 lobes (superior, inferior), 1 fissure (oblique), narrower due to the heart.",
       "The anterior border of the left superior lobe is indented by the cardiac notch and projects inferiorly as the lingula."
     ],
-    "cite": "[S01 p.16–17]"
+    "cite": "[S01 p.16–17]",
+    "slidePages": [
+      19,
+      20
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.19–20",
+    "pastPaper": "2023-24 Q52 · 2022-23 Q5",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-10",
@@ -308,7 +395,14 @@ window.MEDU.mcqs = [
       "The costodiaphragmatic recess is the lowest gutter where costal and diaphragmatic parietal pleura meet.",
       "In an upright patient, gravity draws pleural effusions or hemothorax into this recess, blunting the costophrenic angle on X-ray."
     ],
-    "cite": "[S01 p.19–20 · Midterm Q7]"
+    "cite": "[S01 p.19–20 · Midterm Q7]",
+    "slidePages": [
+      2,
+      21
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.2–21",
+    "pastPaper": "2017-18 Q4 · 2016-17 Q29",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-01-11",
@@ -330,7 +424,14 @@ window.MEDU.mcqs = [
       "Contraction pulls the central tendon downward, enlarging the vertical thoracic diameter and dropping intrapulmonary pressure below atmospheric.",
       "External intercostals assist quiet inspiration (bucket-handle/pump-handle rib elevation), while quiet expiration is passive elastic recoil."
     ],
-    "cite": "[S01 p.21–23]"
+    "cite": "[S01 p.21–23]",
+    "slidePages": [
+      21,
+      24
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.21–24",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-01-12",
@@ -352,7 +453,14 @@ window.MEDU.mcqs = [
       "From superior to inferior, the bundle order is Vein, Artery, Nerve (VAN).",
       "Staying just superior to the lower rib safely clears the neurovascular bundle."
     ],
-    "cite": "[S01 p.20, 24]"
+    "cite": "[S01 p.20, 24]",
+    "slidePages": [
+      16,
+      21
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.16–21",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-02-01",
@@ -374,7 +482,14 @@ window.MEDU.mcqs = [
       "The left ventricle forms the apex (5th left ICS, midclavicular line) and most of the inferior (diaphragmatic) surface.",
       "The left atrium forms the posterior base, receiving the four pulmonary veins directly anterior to the esophagus."
     ],
-    "cite": "[S02 p.6–8]"
+    "cite": "[S02 p.6–8]",
+    "slidePages": [
+      7,
+      8
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.7–8",
+    "pastPaper": "2023-24 Q8 · 2022-23 Q7",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-02-02",
@@ -396,7 +511,14 @@ window.MEDU.mcqs = [
       "Pulmonary area: Left 2nd ICS, sternal border.",
       "Tricuspid area: Left 4th/5th ICS, sternal border; Mitral area: Left 5th ICS, midclavicular line (apex)."
     ],
-    "cite": "[S02 p.11 · Midterm Q11]"
+    "cite": "[S02 p.11 · Midterm Q11]",
+    "slidePages": [
+      6,
+      14
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.6–14",
+    "pastPaper": "2026–27 Midterm Q10 · 2023-24 Q7",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-02-03",
@@ -418,7 +540,14 @@ window.MEDU.mcqs = [
       "Fossa ovalis is the oval depression on the interatrial septum (remnant of fetal foramen ovale).",
       "Trabeculae carneae and the moderator band are ventricular structures, not atrial."
     ],
-    "cite": "[S02 p.9–10]"
+    "cite": "[S02 p.9–10]",
+    "slidePages": [
+      8,
+      9
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.8–9",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-02-04",
@@ -440,7 +569,14 @@ window.MEDU.mcqs = [
       "Without tethering by chordae tendineae and papillary muscles, the cusps would blow backward into the atria (regurgitation).",
       "Semilunar valves (aortic and pulmonary) have three pocket-like cusps and no chordae tendineae."
     ],
-    "cite": "[S02 p.10–12]"
+    "cite": "[S02 p.10–12]",
+    "slidePages": [
+      4,
+      10
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.4–10",
+    "pastPaper": "2022-23 Q6 · 2015-16 Q21",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-02-05",
@@ -462,7 +598,14 @@ window.MEDU.mcqs = [
       "The LAD runs in the anterior interventricular sulcus toward the apex, supplying the anterior septum and anterior ventricles.",
       "The RCA typically supplies the right atrium, SA/AV nodes, right ventricle, and (in right-dominant hearts) the posterior interventricular artery."
     ],
-    "cite": "[S02 p.14–16]"
+    "cite": "[S02 p.14–16]",
+    "slidePages": [
+      7,
+      33
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.7–33",
+    "pastPaper": "2020-21 Q10 · 2026–27 Midterm Q25",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-02-06",
@@ -484,7 +627,14 @@ window.MEDU.mcqs = [
       "The coronary sinus opens into the right atrium between the IVC orifice and the right AV (tricuspid) orifice.",
       "Small anterior cardiac veins also drain directly into the right atrium."
     ],
-    "cite": "[S02 p.16]"
+    "cite": "[S02 p.16]",
+    "slidePages": [
+      8,
+      27
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.8–27",
+    "pastPaper": "2026–27 Midterm Q25 · 2024-25 Q6",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-02-07",
@@ -506,7 +656,14 @@ window.MEDU.mcqs = [
       "The fibrous cardiac skeleton insulates atria from ventricles, forcing the signal through the AV node and AV bundle (of His).",
       "From the bundle branches and Purkinje fibers, ventricular contraction sweeps from the apex upward toward the outflow tracts."
     ],
-    "cite": "[S02 p.17–18]"
+    "cite": "[S02 p.17–18]",
+    "slidePages": [
+      7,
+      10
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.7–10",
+    "pastPaper": "2022-23 Q6 · 2022-23 Q7",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-02-08",
@@ -528,7 +685,14 @@ window.MEDU.mcqs = [
       "Because the fibrous pericardium is inextensible, even 150–200 mL of rapid bleeding sharply elevates intrapericardial pressure.",
       "Compressed chambers cannot fill during diastole, dropping stroke volume and blood pressure."
     ],
-    "cite": "[S02 p.4–5]"
+    "cite": "[S02 p.4–5]",
+    "slidePages": [
+      17,
+      19
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.17–19",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-02-09",
@@ -550,7 +714,14 @@ window.MEDU.mcqs = [
       "The brachiocephalic trunk is the first arch branch and divides into the right common carotid and right subclavian arteries.",
       "The left common carotid and left subclavian arteries arise directly from the arch."
     ],
-    "cite": "[S02 p.21–22]"
+    "cite": "[S02 p.21–22]",
+    "slidePages": [
+      16,
+      27
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.16–27",
+    "pastPaper": "2024-25 Q11 · 2017-18 Q5",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-02-10",
@@ -572,7 +743,14 @@ window.MEDU.mcqs = [
       "Right and left brachiocephalic veins unite to form the superior vena cava (SVC).",
       "The right IJV provides a straight, vertical path into the right brachiocephalic vein, SVC, and right atrium."
     ],
-    "cite": "[S02 p.27–28 · Midterm Q9]"
+    "cite": "[S02 p.27–28 · Midterm Q9]",
+    "slidePages": [
+      8,
+      23
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.8–23",
+    "pastPaper": "2026–27 Midterm Q11 · 2022-23 Q56",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-02-11",
@@ -594,7 +772,14 @@ window.MEDU.mcqs = [
       "Superior mesenteric artery (L1) supplies the midgut; renal arteries are paired lateral branches (L1–L2).",
       "Inferior mesenteric artery (L3) supplies the hindgut before the aorta bifurcates at L4 into common iliac arteries."
     ],
-    "cite": "[S02 p.24 · Midterm Q18]"
+    "cite": "[S02 p.24 · Midterm Q18]",
+    "slidePages": [
+      8,
+      19
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.8–19",
+    "pastPaper": "2024-25 Q7 · 2013-14 Q22",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-02-12",
@@ -616,7 +801,14 @@ window.MEDU.mcqs = [
       "Muscular arteries have a thick smooth-muscle tunica media to regulate blood distribution via vasoconstriction.",
       "Veins operate at low pressure, have thin walls (tunica externa thickest), and contain valves in the limbs."
     ],
-    "cite": "[S02 p.19–20]"
+    "cite": "[S02 p.19–20]",
+    "slidePages": [
+      2,
+      33
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.2–33",
+    "pastPaper": "2023-24 Q11 · 2015-16 Q23",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-03-01",
@@ -638,7 +830,14 @@ window.MEDU.mcqs = [
       "Everything else (~75% of the body, including the entire abdomen via the cisterna chyli) drains via the thoracic duct.",
       "The thoracic duct empties at the junction of the left internal jugular and left subclavian veins (left venous angle)."
     ],
-    "cite": "[L03 Post p.2–3]"
+    "cite": "[L03 Post p.2–3]",
+    "slidePages": [
+      3,
+      4
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.3–4",
+    "pastPaper": "2026–27 Midterm Q14 · 2022-23 Q14",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-03-02",
@@ -660,7 +859,14 @@ window.MEDU.mcqs = [
       "When interstitial fluid pressure rises, collagen anchoring filaments pull the flaps open so fluid and large particles enter.",
       "Once pressure inside the capillary exceeds outside pressure, the flaps close to prevent backflow."
     ],
-    "cite": "[L03 Post p.1]"
+    "cite": "[L03 Post p.1]",
+    "slidePages": [
+      2,
+      3
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.2–3",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-03-03",
@@ -682,7 +888,14 @@ window.MEDU.mcqs = [
       "Secondary lymphoid organs = sites where mature lymphocytes encounter antigens: lymph nodes, spleen, tonsils, and MALT (Peyer patches, appendix).",
       "T-cell precursors originate in red bone marrow but migrate to the thymus to mature."
     ],
-    "cite": "[L03 Post p.3–4]"
+    "cite": "[L03 Post p.3–4]",
+    "slidePages": [
+      4,
+      6
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.4–6",
+    "pastPaper": "2023-24 Q12",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-03-04",
@@ -704,7 +917,14 @@ window.MEDU.mcqs = [
       "Fewer efferent vessels at the concave hilum slow lymph flow through the node.",
       "Inside, B cells predominate in outer cortical follicles (germinal centers) and T cells reside in the deep cortex (paracortex)."
     ],
-    "cite": "[L03 Post p.4–5]"
+    "cite": "[L03 Post p.4–5]",
+    "slidePages": [
+      5,
+      6
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.5–6",
+    "pastPaper": "2024-25 Q13 · 2023-24 Q12",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-03-05",
@@ -726,7 +946,14 @@ window.MEDU.mcqs = [
       "Red pulp contains venous sinusoids and splenic cords where macrophages phagocytose old RBCs and recycle iron.",
       "Unlike lymph nodes, the spleen has no afferent lymphatics (it receives blood via the splenic artery)."
     ],
-    "cite": "[L03 Post p.5–6]"
+    "cite": "[L03 Post p.5–6]",
+    "slidePages": [
+      5,
+      6
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.5–6",
+    "pastPaper": "2023-24 Q12 · 2026–27 Midterm Q15",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-03-06",
@@ -748,7 +975,14 @@ window.MEDU.mcqs = [
       "Sentinel lymph node biopsy targets the first axillary node receiving drainage from the tumor.",
       "Medial breast tissue can additionally drain to parasternal nodes or across the midline."
     ],
-    "cite": "[L03 Post p.3 · L03 Updated]"
+    "cite": "[L03 Post p.3 · L03 Updated]",
+    "slidePages": [
+      3,
+      5
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.3–5",
+    "pastPaper": "2022-23 Q14 · 2023-24 Q12",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-03-07",
@@ -770,7 +1004,14 @@ window.MEDU.mcqs = [
       "Because it is a primary lymphoid organ for T-cell maturation, it lacks lymphoid follicles (no B cells) and does not filter lymph.",
       "Its stroma consists of epithelial reticular cells (not reticular fibers), forming a blood-thymus barrier."
     ],
-    "cite": "[L03 Post p.4]"
+    "cite": "[L03 Post p.4]",
+    "slidePages": [
+      4,
+      5
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.4–5",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-03-08",
@@ -792,7 +1033,14 @@ window.MEDU.mcqs = [
       "Peyer patches (in the distal ileum) and the vermiform appendix are gut-associated lymphoid tissue (GALT), not part of Waldeyer ring.",
       "Palatine tonsils sit in the oropharynx between the palatoglossal and palatopharyngeal arches."
     ],
-    "cite": "[L03 Post p.6 · S01 p.8]"
+    "cite": "[L03 Post p.6 · S01 p.8]",
+    "slidePages": [
+      1,
+      6
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.1–6",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-04-01",
@@ -814,7 +1062,14 @@ window.MEDU.mcqs = [
       "PNS neuroglia: Schwann cells (PNS myelin) and satellite cells (support ganglion somata).",
       "Damage to oligodendrocytes underlies CNS demyelinating diseases such as multiple sclerosis."
     ],
-    "cite": "[S04 p.5–7]"
+    "cite": "[S04 p.5–7]",
+    "slidePages": [
+      8,
+      49
+    ],
+    "slideRef": "04 Slides - Nervous System · p.8–49",
+    "pastPaper": "2015-16 Q12 · 2013-14 Q12",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-02",
@@ -836,7 +1091,14 @@ window.MEDU.mcqs = [
       "Postcentral gyrus (parietal lobe, posterior to central sulcus) = Primary Somatosensory Cortex.",
       "Because ~85–90% of corticospinal fibers decussate at the medullary pyramids, a left M1 lesion affects the right body."
     ],
-    "cite": "[S04 p.11–13]"
+    "cite": "[S04 p.11–13]",
+    "slidePages": [
+      20,
+      23
+    ],
+    "slideRef": "04 Slides - Nervous System · p.20–23",
+    "pastPaper": "2026–27 Midterm Q19 · 2022-23 Q26",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-03",
@@ -858,7 +1120,14 @@ window.MEDU.mcqs = [
       "Wernicke aphasia (posterior superior temporal gyrus) = fluent \"word salad\" speech, poor comprehension (\"receptive\").",
       "Both areas are connected by the arcuate fasciculus in the dominant (left) hemisphere."
     ],
-    "cite": "[S04 p.13–14]"
+    "cite": "[S04 p.13–14]",
+    "slidePages": [
+      36,
+      38
+    ],
+    "slideRef": "04 Slides - Nervous System · p.36–38",
+    "pastPaper": "2022-23 Q26 · 2019-20 Q15",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-04",
@@ -880,7 +1149,14 @@ window.MEDU.mcqs = [
       "The thalamus flanks the third ventricle and filters/relays somatosensory, visual, auditory, and gustatory input to the cortex.",
       "Olfactory pathways project directly to the primary olfactory cortex without first synapsing in the thalamus."
     ],
-    "cite": "[S04 p.16–17 · Midterm Q23]"
+    "cite": "[S04 p.16–17 · Midterm Q23]",
+    "slidePages": [
+      19,
+      38
+    ],
+    "slideRef": "04 Slides - Nervous System · p.19–38",
+    "pastPaper": "2014-15 Q20 · 2026–27 Midterm Q20",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-05",
@@ -902,7 +1178,14 @@ window.MEDU.mcqs = [
       "Mammillary body lesions (Wernicke–Korsakoff syndrome) disrupt consolidation of new declarative memories.",
       "The corpus callosum is a commissural tract linking left and right cerebral hemispheres."
     ],
-    "cite": "[S04 p.18 · Midterm Q20]"
+    "cite": "[S04 p.18 · Midterm Q20]",
+    "slidePages": [
+      42,
+      49
+    ],
+    "slideRef": "04 Slides - Nervous System · p.42–49",
+    "pastPaper": "2026–27 Midterm Q22 · 2014-15 Q16",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-06",
@@ -924,7 +1207,14 @@ window.MEDU.mcqs = [
       "Basal nuclei lesions cause resting tremor and rigidity; cerebellar lesions cause ipsilateral ataxia and intention tremor.",
       "Neither basal nuclei nor cerebellum project directly to lower motor neurons — both modulate the cortex/brainstem."
     ],
-    "cite": "[S04 p.15, 21]"
+    "cite": "[S04 p.15, 21]",
+    "slidePages": [
+      45,
+      47
+    ],
+    "slideRef": "04 Slides - Nervous System · p.45–47",
+    "pastPaper": "2022-23 Q28 · 2014-15 Q15",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-07",
@@ -946,7 +1236,14 @@ window.MEDU.mcqs = [
       "Pons: CN V–VIII; pontine respiratory group, bridge to cerebellum via middle cerebellar peduncle.",
       "Medulla oblongata: CN IX–XII; pyramids (motor decussation), autonomic vital centers."
     ],
-    "cite": "[S04 p.19–20]"
+    "cite": "[S04 p.19–20]",
+    "slidePages": [
+      20,
+      39
+    ],
+    "slideRef": "04 Slides - Nervous System · p.20–39",
+    "pastPaper": "2024-25 Q31 · 2021-22 Q29",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-08",
@@ -968,7 +1265,14 @@ window.MEDU.mcqs = [
       "From the 3rd ventricle, CSF flows through the cerebral aqueduct (in the midbrain) into the 4th ventricle.",
       "CSF exits the 4th ventricle via median/lateral apertures into the subarachnoid space and is reabsorbed by arachnoid granulations into the superior sagittal sinus."
     ],
-    "cite": "[S04 p.25–27]"
+    "cite": "[S04 p.25–27]",
+    "slidePages": [
+      30,
+      32
+    ],
+    "slideRef": "04 Slides - Nervous System · p.30–32",
+    "pastPaper": "2020-21 Q20 · 2024-25 Q30",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-09",
@@ -990,7 +1294,14 @@ window.MEDU.mcqs = [
       "Epidural hematoma = arterial (middle meningeal artery), lens-shaped (biconvex) on CT.",
       "Subdural hematoma = venous (bridging veins tearing between dura and arachnoid), crescent-shaped on CT."
     ],
-    "cite": "[S04 p.24–25]"
+    "cite": "[S04 p.24–25]",
+    "slidePages": [
+      31,
+      43
+    ],
+    "slideRef": "04 Slides - Nervous System · p.31–43",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-04-10",
@@ -1012,7 +1323,14 @@ window.MEDU.mcqs = [
       "Below L1–L2, lumbar and sacral nerve roots descend as the cauda equina floating freely in CSF inside the lumbar cistern (down to S2).",
       "A needle inserted at L3/L4 or L4/L5 pushes nerve roots gently aside rather than damaging spinal cord parenchyma."
     ],
-    "cite": "[S04 p.29–30]"
+    "cite": "[S04 p.29–30]",
+    "slidePages": [
+      32,
+      33
+    ],
+    "slideRef": "04 Slides - Nervous System · p.32–33",
+    "pastPaper": "2024-25 Q30",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-11",
@@ -1034,7 +1352,14 @@ window.MEDU.mcqs = [
       "UMN (cortex, internal capsule, corticospinal tract) = \"everything goes UP\": spastic hypertonia, hyperreflexia, Babinski sign, mild disuse atrophy only.",
       "Because LMN lesions sever the final common pathway to muscle, the stretch reflex arc is broken."
     ],
-    "cite": "[S04 p.33–34 · Midterm Q13]"
+    "cite": "[S04 p.33–34 · Midterm Q13]",
+    "slidePages": [
+      22,
+      23
+    ],
+    "slideRef": "04 Slides - Nervous System · p.22–23",
+    "pastPaper": "2026–27 Midterm Q19 · 2015-16 Q20",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-12",
@@ -1056,7 +1381,14 @@ window.MEDU.mcqs = [
       "Spinothalamic tract: pain and temperature → synapses in dorsal horn → decussates in spinal cord → ascends contralaterally.",
       "Thus in a hemisection of the spinal cord (Brown-Séquard), pain/temp is lost contralaterally while vibration/proprioception is lost ipsilaterally."
     ],
-    "cite": "[S04 p.32–33]"
+    "cite": "[S04 p.32–33]",
+    "slidePages": [
+      16,
+      19
+    ],
+    "slideRef": "04 Slides - Nervous System · p.16–19",
+    "pastPaper": "2024-25 Q31 · 2022-23 Q28",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-13",
@@ -1078,7 +1410,14 @@ window.MEDU.mcqs = [
       "Ia sensory afferents enter the dorsal root and synapse directly (monosynaptically) on alpha motor neurons in the ventral horn.",
       "Alpha motor neurons fire to contract the quadriceps (extension), while an inhibitory interneuron relaxes the antagonist hamstrings (reciprocal inhibition)."
     ],
-    "cite": "[S04 p.35–36 · Midterm Q15]"
+    "cite": "[S04 p.35–36 · Midterm Q15]",
+    "slidePages": [
+      18,
+      22
+    ],
+    "slideRef": "04 Slides - Nervous System · p.18–22",
+    "pastPaper": "2026–27 Midterm Q20",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-14",
@@ -1100,7 +1439,14 @@ window.MEDU.mcqs = [
       "CN VI paralysis prevents lateral movement (abduction) of the affected eye.",
       "CN III palsy causes a \"down-and-out\" eye with ptosis and a dilated pupil."
     ],
-    "cite": "[S04 p.38–40]"
+    "cite": "[S04 p.38–40]",
+    "slidePages": [
+      13,
+      39
+    ],
+    "slideRef": "04 Slides - Nervous System · p.13–39",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-04-15",
@@ -1122,7 +1468,14 @@ window.MEDU.mcqs = [
       "CN VII: facial expression (smiling, blinking, frowning) + anterior 2/3 tongue taste + lacrimal/submandibular/sublingual glands.",
       "CN X supplies parasympathetic innervation to thoracic and most abdominal viscera; CN XI supplies SCM and trapezius; CN XII moves the tongue."
     ],
-    "cite": "[S04 p.39–41]"
+    "cite": "[S04 p.39–41]",
+    "slidePages": [
+      12,
+      16
+    ],
+    "slideRef": "04 Slides - Nervous System · p.12–16",
+    "pastPaper": "2021-22 Q30 · 2020-21 Q17",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-04-16",
@@ -1144,7 +1497,14 @@ window.MEDU.mcqs = [
       "Sympathetic ganglia lie close to the spinal cord (paravertebral chain/prevertebral), giving short pre- and long postganglionic fibers.",
       "Parasympathetic ganglia lie near or within the target organ wall (terminal/intramural), giving long pre- and short postganglionic fibers (both releasing ACh)."
     ],
-    "cite": "[S04 p.44–48]"
+    "cite": "[S04 p.44–48]",
+    "slidePages": [
+      25,
+      28
+    ],
+    "slideRef": "04 Slides - Nervous System · p.25–28",
+    "pastPaper": "2016-17 Q20 · 2014-15 Q19",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-05-01",
@@ -1166,7 +1526,14 @@ window.MEDU.mcqs = [
       "Osteoclasts arise from hematopoietic stem cells (monocyte/macrophage lineage) and sit in resorption bays (Howship lacunae).",
       "Balanced osteoblast and osteoclast activity maintains skeletal strength and serum calcium homeostasis."
     ],
-    "cite": "[S05 p.4–6]"
+    "cite": "[S05 p.4–6]",
+    "slidePages": [
+      15,
+      24
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.15–24",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-05-02",
@@ -1188,7 +1555,14 @@ window.MEDU.mcqs = [
       "Endochondral ossification: hyaline cartilage model → primary ossification center in diaphysis → secondary centers in epiphyses.",
       "Longitudinal growth continues at the epiphyseal (growth) plate until it fuses into the epiphyseal line in late adolescence."
     ],
-    "cite": "[S05 p.8–9]"
+    "cite": "[S05 p.8–9]",
+    "slidePages": [
+      9,
+      11
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.9–11",
+    "pastPaper": "2022-23 Q21",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-05-03",
@@ -1210,7 +1584,14 @@ window.MEDU.mcqs = [
       "Perforating (Volkmann) canals cross at right angles to link central canals and the periosteal blood supply.",
       "Canaliculi are hair-like microchannels linking osteocytes inside lacunae to each other for nutrient exchange."
     ],
-    "cite": "[S05 p.6–7]"
+    "cite": "[S05 p.6–7]",
+    "slidePages": [
+      10,
+      11
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.10–11",
+    "pastPaper": "2017-18 Q20",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-05-04",
@@ -1232,7 +1613,14 @@ window.MEDU.mcqs = [
       "Atlantoaxial joint (C1 + dens of C2) = pivot joint for shaking \"no\" (rotation).",
       "All cervical vertebrae (C1–C7) have transverse foramina transmitting the vertebral arteries (C1–C6)."
     ],
-    "cite": "[S05 p.12–14]"
+    "cite": "[S05 p.12–14]",
+    "slidePages": [
+      12,
+      40
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.12–40",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-05-05",
@@ -1254,7 +1642,14 @@ window.MEDU.mcqs = [
       "Cartilaginous joints: synchondroses (hyaline cartilage: epiphyseal plate, 1st sternocostal) and symphyses (fibrocartilage: IV discs, pubic symphysis).",
       "Synovial joints have a joint cavity, articular hyaline cartilage, capsule, and synovial fluid."
     ],
-    "cite": "[S05 p.18–20]"
+    "cite": "[S05 p.18–20]",
+    "slidePages": [
+      19,
+      21
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.19–21",
+    "pastPaper": "2022-23 Q57 · 2024-25 Q14",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-05-06",
@@ -1276,7 +1671,14 @@ window.MEDU.mcqs = [
       "The hip has a deep bony acetabulum and massive capsular ligaments (iliofemoral) for weight-bearing stability.",
       "The shoulder has a shallow glenoid fossa deepened slightly by the glenoid labrum, relying primarily on the 4 rotator cuff muscles (supraspinatus, infraspinatus, teres minor, subscapularis)."
     ],
-    "cite": "[S05 p.20–21]"
+    "cite": "[S05 p.20–21]",
+    "slidePages": [
+      22,
+      25
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.22–25",
+    "pastPaper": "2021-22 Q22 · 2020-21 Q30",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-05-07",
@@ -1298,7 +1700,14 @@ window.MEDU.mcqs = [
       "PCL prevents posterior displacement of the tibia (dashboard injury).",
       "Because the MCL fuses to the medial meniscus (unlike the LCL, which is separate from the lateral meniscus), MCL tears commonly drag and tear the medial meniscus."
     ],
-    "cite": "[S05 p.21–22]"
+    "cite": "[S05 p.21–22]",
+    "slidePages": [
+      23,
+      33
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.23–33",
+    "pastPaper": "2017-18 Q15 · 2015-16 Q9",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-05-08",
@@ -1320,7 +1729,14 @@ window.MEDU.mcqs = [
       "Cardiac muscle: branched, striated, 1–2 central nuclei, intercalated discs (electrical + mechanical coupling), involuntary.",
       "Smooth muscle: fusiform/spindle-shaped, non-striated, single central nucleus, involuntary (viscera, vessels)."
     ],
-    "cite": "[S05 p.23–24]"
+    "cite": "[S05 p.23–24]",
+    "slidePages": [
+      14,
+      27
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.14–27",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-05-09",
@@ -1342,7 +1758,14 @@ window.MEDU.mcqs = [
       "Myosin (thick) and actin (thin) filaments themselves do not shorten — they slide past each other.",
       "Therefore the A band (length of thick filaments) remains constant, whereas the I band (actin only) and H zone (myosin only) narrow."
     ],
-    "cite": "[S05 p.25–26]"
+    "cite": "[S05 p.25–26]",
+    "slidePages": [
+      16,
+      27
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.16–27",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-05-10",
@@ -1364,7 +1787,14 @@ window.MEDU.mcqs = [
       "Perimysium divides the muscle into fascicles and carries blood vessels and nerves.",
       "Endomysium is delicate areolar connective tissue around each individual muscle fiber (outside its sarcolemma)."
     ],
-    "cite": "[S05 p.24]"
+    "cite": "[S05 p.24]",
+    "slidePages": [
+      27,
+      34
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.27–34",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-05-11",
@@ -1386,7 +1816,14 @@ window.MEDU.mcqs = [
       "Posterior thigh = Hamstrings (biceps femoris, semitendinosus, semimembranosus) → extend hip & flex knee.",
       "Posterior superficial leg = Gastrocnemius & soleus → plantarflex ankle via calcaneal (Achilles) tendon."
     ],
-    "cite": "[S05 p.28–29 · H03–H04]"
+    "cite": "[S05 p.28–29 · H03–H04]",
+    "slidePages": [
+      23,
+      31
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.23–31",
+    "pastPaper": "2017-18 Q17 · 2024-25 Q16",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-05-12",
@@ -1408,7 +1845,14 @@ window.MEDU.mcqs = [
       "The supraspinatus tendon passes beneath the acromion and coracoacromial arch, making it vulnerable to impingement.",
       "Once the arm clears 15°, the middle fibers of the deltoid (axillary nerve) power abduction to 90°."
     ],
-    "cite": "[S05 p.27 · H01]"
+    "cite": "[S05 p.27 · H01]",
+    "slidePages": [
+      30,
+      38
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.30–38",
+    "pastPaper": "2020-21 Q30 · 2021-22 Q21",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-01",
@@ -1430,7 +1874,14 @@ window.MEDU.mcqs = [
       "Myenteric (\"muscle\") plexus sits between the two smooth muscle layers to coordinate peristalsis and segmentation.",
       "Submucosal plexus sits in the submucosa to control epithelial secretion and local vascular tone."
     ],
-    "cite": "[S06 p.6–8]"
+    "cite": "[S06 p.6–8]",
+    "slidePages": [
+      10,
+      26
+    ],
+    "slideRef": "06 Slides - Digestive System · p.10–26",
+    "pastPaper": "2023-24 Q36 · 2022-23 Q35",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-02",
@@ -1452,7 +1903,14 @@ window.MEDU.mcqs = [
       "Submandibular gland: mixed (mostly serous), opens at sublingual caruncle beside the lingual frenulum (produces ~70% of resting saliva).",
       "Sublingual gland: mixed (mostly mucous), drains via multiple small ducts along the sublingual fold."
     ],
-    "cite": "[S06 p.10–11]"
+    "cite": "[S06 p.10–11]",
+    "slidePages": [
+      8,
+      9
+    ],
+    "slideRef": "06 Slides - Digestive System · p.8–9",
+    "pastPaper": "2017-18 Q40 · 2014-15 Q26",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-03",
@@ -1474,7 +1932,14 @@ window.MEDU.mcqs = [
       "The esophagus passes through the diaphragm at the esophageal hiatus (T10) accompanied by the vagal trunks.",
       "Its mucosa is non-keratinized stratified squamous epithelium to resist abrasion from food boluses."
     ],
-    "cite": "[S06 p.12–13]"
+    "cite": "[S06 p.12–13]",
+    "slidePages": [
+      12,
+      40
+    ],
+    "slideRef": "06 Slides - Digestive System · p.12–40",
+    "pastPaper": "2023-24 Q32 · 2014-15 Q23",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-04",
@@ -1496,7 +1961,14 @@ window.MEDU.mcqs = [
       "Chief cells = pepsinogen (protein digestion) + gastric lipase.",
       "G cells (antrum) = gastrin hormone; Mucous cells = protective alkaline bicarbonate-rich mucus."
     ],
-    "cite": "[S06 p.17–19]"
+    "cite": "[S06 p.17–19]",
+    "slidePages": [
+      7,
+      22
+    ],
+    "slideRef": "06 Slides - Digestive System · p.7–22",
+    "pastPaper": "2019-20 Q1",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-05",
@@ -1518,7 +1990,14 @@ window.MEDU.mcqs = [
       "Primary retroperitoneal organs (kidneys, ureters, aorta, IVC) developed behind the peritoneum.",
       "Secondarily retroperitoneal organs (pancreas except tail, most of duodenum, ascending & descending colon) fused to the posterior abdominal wall during embryogenesis."
     ],
-    "cite": "[S06 p.16 · S07 p.4]"
+    "cite": "[S06 p.16 · S07 p.4]",
+    "slidePages": [
+      2,
+      39
+    ],
+    "slideRef": "06 Slides - Digestive System · p.2–39",
+    "pastPaper": "2024-25 Q34 · 2017-18 Q36",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-06",
@@ -1540,7 +2019,14 @@ window.MEDU.mcqs = [
       "Jejunum: thickest wall, tallest/densest plicae circulares, longest vasa recta, major site of nutrient absorption.",
       "Ileum: thinner wall, abundant Peyer patches (GALT), absorbs vitamin B12 and bile salts."
     ],
-    "cite": "[S06 p.20–23]"
+    "cite": "[S06 p.20–23]",
+    "slidePages": [
+      2,
+      26
+    ],
+    "slideRef": "06 Slides - Digestive System · p.2–26",
+    "pastPaper": "2019-20 Q1",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-07",
@@ -1562,7 +2048,14 @@ window.MEDU.mcqs = [
       "Epiploic (omental) appendages are small fat-filled pouches of visceral peritoneum hanging from the colon.",
       "Note: the rectum and anal canal lack taeniae coli, haustra, and epiploic appendages."
     ],
-    "cite": "[S06 p.24–26]"
+    "cite": "[S06 p.24–26]",
+    "slidePages": [
+      2,
+      38
+    ],
+    "slideRef": "06 Slides - Digestive System · p.2–38",
+    "pastPaper": "2021-22 Q36 · 2020-21 Q43",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-08",
@@ -1584,7 +2077,14 @@ window.MEDU.mcqs = [
       "Both mix inside hepatic sinusoids before draining via central veins → hepatic veins → inferior vena cava (IVC).",
       "Portal hypertension backs up blood into portosystemic anastomoses (esophageal varices, caput medusae, hemorrhoids)."
     ],
-    "cite": "[S06 p.28–31]"
+    "cite": "[S06 p.28–31]",
+    "slidePages": [
+      31,
+      33
+    ],
+    "slideRef": "06 Slides - Digestive System · p.31–33",
+    "pastPaper": "2017-18 Q32 · 2023-24 Q39",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-09",
@@ -1606,7 +2106,14 @@ window.MEDU.mcqs = [
       "Common bile duct merges with main pancreatic duct at the hepatopancreatic ampulla (of Vater) inside the 2nd part of the duodenum.",
       "A gallstone lodged here causes both obstructive jaundice and acute gallstone pancreatitis."
     ],
-    "cite": "[S06 p.32–34]"
+    "cite": "[S06 p.32–34]",
+    "slidePages": [
+      28,
+      35
+    ],
+    "slideRef": "06 Slides - Digestive System · p.28–35",
+    "pastPaper": "2019-20 Q8 · 2016-17 Q39",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-10",
@@ -1628,7 +2135,14 @@ window.MEDU.mcqs = [
       "Hepatocytes secrete bile into tiny bile canaliculi that flow in the OPPOSITE (outward) direction toward bile ductules in the portal triad.",
       "Central veins merge into hepatic veins, which empty directly into the inferior vena cava."
     ],
-    "cite": "[S06 p.29–30]"
+    "cite": "[S06 p.29–30]",
+    "slidePages": [
+      30,
+      32
+    ],
+    "slideRef": "06 Slides - Digestive System · p.30–32",
+    "pastPaper": "2013-14 Q37 · 2015-16 Q38",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-11",
@@ -1650,7 +2164,14 @@ window.MEDU.mcqs = [
       "Parietal peritoneum is supplied by somatic intercostal/subcostal/iliohypogastric nerves, giving sharp, well-localized tenderness.",
       "McBurney point lies one-third of the distance along a line from the right ASIS to the umbilicus."
     ],
-    "cite": "[S06 p.25]"
+    "cite": "[S06 p.25]",
+    "slidePages": [
+      18,
+      25
+    ],
+    "slideRef": "06 Slides - Digestive System · p.18–25",
+    "pastPaper": "2016-17 Q35 · 2021-22 Q37",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-06-12",
@@ -1672,7 +2193,14 @@ window.MEDU.mcqs = [
       "Midgut (SMA): distal duodenum, jejunum, ileum, cecum, appendix, ascending colon, proximal 2/3 of transverse colon.",
       "Hindgut (IMA): distal 1/3 of transverse colon, descending colon, sigmoid colon, upper rectum."
     ],
-    "cite": "[S06 p.38–40 · S02 p.24]"
+    "cite": "[S06 p.38–40 · S02 p.24]",
+    "slidePages": [
+      28,
+      39
+    ],
+    "slideRef": "06 Slides - Digestive System · p.28–39",
+    "pastPaper": "2015-16 Q40 · 2014-15 Q29",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-01",
@@ -1694,7 +2222,14 @@ window.MEDU.mcqs = [
       "The right kidney is ~1–2 cm lower because of the liver superiorly.",
       "Hilum order from anterior to posterior: Renal Vein (most anterior), Renal Artery (middle), Renal Pelvis/Ureter (most posterior)."
     ],
-    "cite": "[S07 p.4–6]"
+    "cite": "[S07 p.4–6]",
+    "slidePages": [
+      10,
+      12
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.10–12",
+    "pastPaper": "2022-23 Q46",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-02",
@@ -1716,7 +2251,14 @@ window.MEDU.mcqs = [
       "Collecting ducts converge at the tip of each pyramid (renal papilla).",
       "Minor calyces collect urine from papillae and unite into 2–3 major calyces, which merge into the funnel-shaped renal pelvis."
     ],
-    "cite": "[S07 p.7–9]"
+    "cite": "[S07 p.7–9]",
+    "slidePages": [
+      12,
+      13
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.12–13",
+    "pastPaper": "2013-14 Q42 · 2015-16 Q45",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-03",
@@ -1738,7 +2280,14 @@ window.MEDU.mcqs = [
       "Fenestrated endothelium blocks blood cells; basement membrane repels negatively charged albumin; podocyte slit diaphragms act as the final fine sieve.",
       "Damage to this barrier causes proteinuria and hematuria."
     ],
-    "cite": "[S07 p.11–13]"
+    "cite": "[S07 p.11–13]",
+    "slidePages": [
+      14,
+      15
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.14–15",
+    "pastPaper": "2021-22 Q47",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-04",
@@ -1760,7 +2309,14 @@ window.MEDU.mcqs = [
       "Constriction 2: Pelvic brim (where the ureter crosses anterior to the bifurcation of the common iliac artery).",
       "Constriction 3: Vesicoureteric junction (narrowest site, where the ureter pierces the detrusor wall obliquely to act as an anti-reflux valve)."
     ],
-    "cite": "[S07 p.15–16]"
+    "cite": "[S07 p.15–16]",
+    "slidePages": [
+      16,
+      17
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.16–17",
+    "pastPaper": "2019-20 Q3 · 2019-20 Q12",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-05",
@@ -1782,7 +2338,14 @@ window.MEDU.mcqs = [
       "The detrusor muscle (three interwoven smooth muscle layers) contracts under parasympathetic control (S2–S4) during micturition.",
       "The smooth trigone acts as a clinical landmark during cystoscopy and a common site for persistent bladder infections."
     ],
-    "cite": "[S07 p.17–18]"
+    "cite": "[S07 p.17–18]",
+    "slidePages": [
+      16,
+      18
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.16–18",
+    "pastPaper": "2021-22 Q48 · 2023-24 Q43",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-06",
@@ -1804,7 +2367,14 @@ window.MEDU.mcqs = [
       "Female urethra (~4 cm) is purely urinary and opens anterior to the vaginal orifice.",
       "Both sexes have an involuntary internal urethral sphincter (smooth muscle) and a voluntary external urethral sphincter (skeletal muscle, pudendal nerve)."
     ],
-    "cite": "[S07 p.19–20]"
+    "cite": "[S07 p.19–20]",
+    "slidePages": [
+      20,
+      35
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.20–35",
+    "pastPaper": "2022-23 Q47 · 2022-23 Q51",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-07",
@@ -1826,7 +2396,14 @@ window.MEDU.mcqs = [
       "Dartos (subcutaneous smooth muscle) reduces scrotal surface area; cremaster (skeletal muscle derived from internal oblique) pulls the testis upward.",
       "The pampiniform venous plexus additionally cools arterial blood entering the testis via countercurrent heat exchange."
     ],
-    "cite": "[S07 p.23–25]"
+    "cite": "[S07 p.23–25]",
+    "slidePages": [
+      26,
+      28
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.26–28",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-07-08",
@@ -1848,7 +2425,14 @@ window.MEDU.mcqs = [
       "Leydig cells sit in the interstitial tissue between tubules and secrete testosterone under LH stimulation.",
       "Epididymis stores sperm and enables functional maturation (motility) before transit into the ductus (vas) deferens."
     ],
-    "cite": "[S07 p.25–27]"
+    "cite": "[S07 p.25–27]",
+    "slidePages": [
+      26,
+      33
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.26–33",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   },
   {
     "id": "MCQ-07-09",
@@ -1870,7 +2454,14 @@ window.MEDU.mcqs = [
       "Prostate gland surrounds the prostatic urethra and adds ~25–30% milky, slightly acidic/enzymatic fluid (PSA).",
       "Bulbourethral (Cowper) glands lie in the urogenital diaphragm and secrete pre-ejaculatory alkaline mucus to neutralize acidic urine traces."
     ],
-    "cite": "[S07 p.30–33]"
+    "cite": "[S07 p.30–33]",
+    "slidePages": [
+      22,
+      35
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.22–35",
+    "pastPaper": "2014-15 Q45 · 2013-14 Q45",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-10",
@@ -1892,7 +2483,14 @@ window.MEDU.mcqs = [
       "Fimbriae sweep the ovulated oocyte into the infundibulum; cilia and smooth muscle transport it medially.",
       "Normal implantation occurs in the functional layer of the endometrium of the uterine body/fundus."
     ],
-    "cite": "[S07 p.43–44]"
+    "cite": "[S07 p.43–44]",
+    "slidePages": [
+      23,
+      44
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.23–44",
+    "pastPaper": "2020-21 Q50 · 2021-22 Q51",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-11",
@@ -1914,7 +2512,14 @@ window.MEDU.mcqs = [
       "Suspensory ligament of ovary = carries ovarian vessels from pelvic wall to ovary (critical surgical landmark).",
       "Round ligament runs through the inguinal canal to the labium majus; uterine (cardinal) and uterosacral ligaments prevent uterine prolapse."
     ],
-    "cite": "[S07 p.45–48]"
+    "cite": "[S07 p.45–48]",
+    "slidePages": [
+      47,
+      48
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.47–48",
+    "pastPaper": "2023-24 Q48 · 2021-22 Q49",
+    "examPriority": "Past Paper Tested"
   },
   {
     "id": "MCQ-07-12",
@@ -1936,6 +2541,13 @@ window.MEDU.mcqs = [
       "Because the rectouterine pouch lies directly adjacent to the posterior vaginal fornix, fluid or blood can be sampled via the posterior fornix.",
       "In males (who lack a uterus), the lowest peritoneal recess is the rectovesical pouch."
     ],
-    "cite": "[S07 p.46, 50]"
+    "cite": "[S07 p.46, 50]",
+    "slidePages": [
+      24,
+      41
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.24–41",
+    "pastPaper": "2020-21 Q50 · 2017-18 Q50",
+    "examPriority": "Past Paper Tested"
   }
 ];

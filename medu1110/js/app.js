@@ -91,7 +91,7 @@ window.MEDUApp = (function () {
         </div>
         <div class="unit-card-actions">
           <button class="btn btn-secondary btn-sm" style="flex:1;" data-open-unit="${id}">Study</button>
-          <button class="btn btn-primary btn-sm" style="flex:1;" data-sprint-unit="${id}">Sprint</button>
+          <button class="btn btn-primary btn-sm" style="flex:1;" data-sprint-unit="${id}">Practice</button>
         </div>
       </div>
     `;
@@ -107,8 +107,8 @@ window.MEDUApp = (function () {
     const saqDone = Object.keys(st.saqScores).length;
 
     let heroTitle = `Continue Unit ${st.lastUnit}: ${window.MEDU.units[st.lastUnit]?.shortTitle || 'Respiratory'}`;
-    let heroSub = 'Start a 3-minute mixed sprint (MCQs, Pathway Sequencer & Match Pairs) with FSRS scheduling.';
-    let heroActionLabel = 'Start 3-Min Mixed Sprint';
+    let heroSub = 'Pick your exact question types (MCQ, Pathway, Match Pairs, SAQ) or browse all 120 questions with slide & past-paper citations.';
+    let heroActionLabel = 'Open Practice Builder';
     let heroMode = 'sprint';
 
     if (dueIds.length > 0) {
@@ -169,7 +169,8 @@ window.MEDUApp = (function () {
         </div>
         <div class="hero-actions">
           <button class="btn btn-primary" id="hero-primary-btn">${heroActionLabel}</button>
-          <button class="btn btn-secondary" id="hero-interleaved-btn">Interleaved All-Units Sprint</button>
+          <button class="btn btn-secondary" id="hero-bank-btn">Browse Question Bank</button>
+          <button class="btn btn-secondary" id="hero-saq-btn">SAQ Studio</button>
         </div>
       </section>
 
@@ -208,11 +209,14 @@ window.MEDUApp = (function () {
     `;
 
     document.getElementById('hero-primary-btn').addEventListener('click', () => {
-      if (heroMode === 'due') goPractice('mcq', 'all', dueIds);
-      else if (heroMode === 'mistakes') goPractice('sprint', 'all', mistakeIds);
-      else goPractice('sprint', st.lastUnit);
+      if (heroMode === 'due') goPractice({ tab: 'builder', customMcqIds: dueIds });
+      else if (heroMode === 'mistakes') goPractice({ tab: 'builder', customMcqIds: mistakeIds });
+      else goPractice({ tab: 'builder', scope: st.lastUnit });
     });
-    document.getElementById('hero-interleaved-btn').addEventListener('click', () => goPractice('sprint', 'all'));
+    const bankBtn = document.getElementById('hero-bank-btn');
+    if (bankBtn) bankBtn.addEventListener('click', () => goPractice({ tab: 'bank' }));
+    const saqBtn = document.getElementById('hero-saq-btn');
+    if (saqBtn) saqBtn.addEventListener('click', () => goPractice({ tab: 'saq' }));
     container.querySelectorAll('[data-ov-filter]').forEach(b => {
       b.addEventListener('click', () => { overviewFilter = b.dataset.ovFilter; renderOverview(container); });
     });
@@ -220,7 +224,7 @@ window.MEDUApp = (function () {
       b.addEventListener('click', () => { window.MEDUStudy.setUnit(b.dataset.openUnit); navigate('study'); });
     });
     container.querySelectorAll('[data-sprint-unit]').forEach(b => {
-      b.addEventListener('click', () => goPractice('sprint', b.dataset.sprintUnit));
+      b.addEventListener('click', () => goPractice({ tab: 'builder', unit: b.dataset.sprintUnit, startSession: true }));
     });
   }
 
@@ -235,11 +239,55 @@ window.MEDUApp = (function () {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function goPractice(mode, unit, customMcqIds) {
+  function goPractice(opts) {
     currentTab = 'practice';
     document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('is-active', b.dataset.nav === 'practice'));
-    window.MEDUPractice.render(document.getElementById('main-content'), { mode, unit, customMcqIds });
+    window.MEDUPractice.render(document.getElementById('main-content'), opts || {});
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // Global In-Site Lecture Slide Viewer Modal
+  let slideState = { unit: '01', pageIdx: 0 };
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function renderSlideModal() {
+    const deck = window.MEDU.slides && window.MEDU.slides[slideState.unit];
+    const backdrop = document.getElementById('slide-modal-backdrop');
+    if (!deck || !backdrop) return;
+    const pages = deck.pages || [];
+    slideState.pageIdx = Math.max(0, Math.min(slideState.pageIdx, pages.length - 1));
+    const pg = pages[slideState.pageIdx] || { p: 1, title: 'Slide', lines: [] };
+    document.getElementById('slide-modal-deck').textContent = deck.deck;
+    document.getElementById('slide-modal-page-ind').textContent = `Slide ${pg.p} of ${pages.length}`;
+    document.getElementById('slide-modal-body').innerHTML = `
+      <div class="slide-page-card">
+        <h3>${escHtml(pg.title)}</h3>
+        ${pg.lines && pg.lines.length
+          ? `<ul class="slide-page-lines">${pg.lines.map(l => `<li>${escHtml(l)}</li>`).join('')}</ul>`
+          : `<p class="muted" style="margin:0;">Visual / diagram slide — open the Study Sheet for full structured summary.</p>`}
+      </div>
+    `;
+    const prevBtn = document.getElementById('btn-slide-prev');
+    const nextBtn = document.getElementById('btn-slide-next');
+    if (prevBtn) prevBtn.disabled = slideState.pageIdx <= 0;
+    if (nextBtn) nextBtn.disabled = slideState.pageIdx >= pages.length - 1;
+  }
+  function openSlide(unit, pageNum) {
+    const deck = window.MEDU.slides && window.MEDU.slides[unit];
+    const backdrop = document.getElementById('slide-modal-backdrop');
+    if (!deck || !backdrop) return;
+    const idx = Math.max(0, (deck.pages || []).findIndex(p => p.p === pageNum));
+    slideState = { unit, pageIdx: idx >= 0 ? idx : 0 };
+    renderSlideModal();
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+  }
+  function closeSlide() {
+    const backdrop = document.getElementById('slide-modal-backdrop');
+    if (!backdrop) return;
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
   }
 
   function setTheme(theme) {
@@ -292,16 +340,31 @@ window.MEDUApp = (function () {
     document.getElementById('btn-close-settings').addEventListener('click', closeDrawer);
     backdrop.addEventListener('click', closeDrawer);
 
+    const slideBackdrop = document.getElementById('slide-modal-backdrop');
+    const slideClose = document.getElementById('btn-close-slide');
+    const slidePrev = document.getElementById('btn-slide-prev');
+    const slideNext = document.getElementById('btn-slide-next');
+    const slideStudy = document.getElementById('btn-slide-to-study');
+    if (slideClose) slideClose.addEventListener('click', closeSlide);
+    if (slideBackdrop) slideBackdrop.addEventListener('click', e => { if (e.target === slideBackdrop) closeSlide(); });
+    if (slidePrev) slidePrev.addEventListener('click', () => { slideState.pageIdx--; renderSlideModal(); });
+    if (slideNext) slideNext.addEventListener('click', () => { slideState.pageIdx++; renderSlideModal(); });
+    if (slideStudy) slideStudy.addEventListener('click', () => {
+      closeSlide();
+      window.MEDUStudy.setUnit(slideState.unit);
+      navigate('study');
+    });
+
     document.addEventListener('keydown', e => {
       if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
       if (e.key === 'f' || e.key === 'F') toggleFocus();
-      if (e.key === 'Escape') closeDrawer();
+      if (e.key === 'Escape') { closeDrawer(); closeSlide(); }
       if (currentTab === 'practice') {
         if (['1', '2', '3', '4', '5'].includes(e.key)) {
           const opt = document.querySelector(`.option-btn[data-opt="${parseInt(e.key, 10) - 1}"]:not(:disabled)`);
           if (opt) opt.click();
         } else if (e.key === 'Enter') {
-          const nextBtn = document.querySelector('#btn-next-item') || document.querySelector('.fsrs-btn[data-rating="3"]');
+          const nextBtn = document.querySelector('#btn-next-item') || document.querySelector('.fsrs-btn[data-fsrs="3"]');
           if (nextBtn) nextBtn.click();
         }
       }
@@ -357,5 +420,5 @@ window.MEDUApp = (function () {
   }
 
   document.addEventListener('DOMContentLoaded', init);
-  return { navigate, goPractice, updateHud, floatXP };
+  return { navigate, goPractice, updateHud, floatXP, openSlide, closeSlide };
 })();

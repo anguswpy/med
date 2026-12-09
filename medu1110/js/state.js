@@ -1,4 +1,4 @@
-/* FSRS-4.5 Spaced Repetition Engine + Duolingo XP/Streak + LocalStorage Persistence */
+/* FSRS-4.5 Spaced Repetition Engine + Practice XP/Streak + LocalStorage Persistence */
 window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blueprint: null };
 
 (function () {

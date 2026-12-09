@@ -119,7 +119,7 @@ window.MEDUStudy = (function () {
           ${sectionsHtml}
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px;flex-wrap:wrap;">
             <span class="muted" style="font-size:0.88rem;">Finished scanning Unit ${unit.id}? Lock it in with immediate retrieval.</span>
-            <button class="btn btn-primary" data-launch-sprint="${unit.id}">Start Unit ${unit.id} Duolingo Sprint</button>
+            <button class="btn btn-primary" data-launch-sprint="${unit.id}">Start Unit ${unit.id} Custom Practice</button>
           </div>
         </div>
       </div>
@@ -156,7 +156,7 @@ window.MEDUStudy = (function () {
 
     container.querySelectorAll('[data-launch-sprint]').forEach(btn => {
       btn.addEventListener('click', () => {
-        window.MEDUApp.goPractice('sprint', btn.dataset.launchSprint);
+        window.MEDUApp.goPractice({ tab: 'builder', unit: btn.dataset.launchSprint, startSession: true });
       });
     });
   }
