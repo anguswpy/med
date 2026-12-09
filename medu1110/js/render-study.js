@@ -20,7 +20,7 @@ window.MEDUStudy = (function () {
     st.lastUnit = unit.id;
     window.MEDUState.save();
 
-    const railHtml = unitIds.map(id => {
+    const renderRailItem = id => {
       const u = window.MEDU.units[id];
       const totalSec = u.sections.length;
       const doneSec = u.sections.filter((_, idx) => st.readSections[`${id}_${idx}`]).length;
@@ -29,7 +29,10 @@ window.MEDUStudy = (function () {
         <span style="flex:1">${u.shortTitle}</span>
         <span class="muted" style="font-size:0.75rem">${doneSec}/${totalSec}</span>
       </button>`;
-    }).join('');
+    };
+    const midRail = unitIds.filter(id => parseInt(id, 10) <= 4).map(renderRailItem).join('');
+    const finRail = unitIds.filter(id => parseInt(id, 10) > 4).map(renderRailItem).join('');
+    const railHtml = `<div class="rail-title">Midterm Core (00–04)</div>${midRail}<div class="rail-title">Post-Midterm (05–07)</div>${finRail}`;
 
     const radarHtml = `
       <section class="exam-radar" aria-label="Professor's Exam Radar">
@@ -95,7 +98,6 @@ window.MEDUStudy = (function () {
     container.innerHTML = `
       <div class="study-layout">
         <aside class="study-rail" aria-label="Course Units">
-          <div class="rail-title">MEDU1110 Units (00–07)</div>
           ${railHtml}
         </aside>
         <div class="study-column ${blurOn ? 'is-blur-on' : ''}" id="study-column">

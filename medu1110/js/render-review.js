@@ -111,7 +111,7 @@ window.MEDUReview = (function () {
               `).join('')}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
-              <strong id="saq-live-score">Self-score: 0 / ${saq.marks}</strong>
+              <div style="flex:1;max-width:260px;"><strong id="saq-live-score">Self-score: 0 / ${saq.marks}</strong><div class="progress-track" style="margin-top:6px;"><div id="saq-score-bar" class="progress-fill" style="width:0%"></div></div></div>
               <button class="btn btn-sage btn-sm" id="btn-save-saq" data-saq-id="${saq.id}" data-saq-max="${saq.marks}">Save Self-Score (+25 XP)</button>
             </div>
             <div class="model-answer">
@@ -148,7 +148,11 @@ window.MEDUReview = (function () {
     const scoreEl = container.querySelector('#saq-live-score');
     const calcScore = () => Array.from(checks).reduce((sum, c) => sum + (c.checked ? parseFloat(c.dataset.pts) : 0), 0);
     checks.forEach(c => c.addEventListener('change', () => {
-      if (scoreEl) scoreEl.textContent = `Self-score: ${calcScore()} / ${container.querySelector('#btn-save-saq')?.dataset.saqMax || ''}`;
+      const sc = calcScore();
+      const mx = parseFloat(container.querySelector('#btn-save-saq')?.dataset.saqMax || '1');
+      if (scoreEl) scoreEl.textContent = `Self-score: ${sc} / ${mx}`;
+      const bar = container.querySelector('#saq-score-bar');
+      if (bar) bar.style.width = `${Math.min(100, Math.round((sc / mx) * 100))}%`;
     }));
 
     const saveBtn = container.querySelector('#btn-save-saq');

@@ -1,6 +1,37 @@
-:root {
+/* MEDU1110 Design Tokens — Default Dark Mode + Light Mode + Emil Kowalski Motion Tokens */
+:root,
+[data-theme="dark"] {
+  --bg: #0B1016;
+  --topbar-bg: rgba(11, 16, 22, 0.86);
+  --surface: #131B24;
+  --surface-elevated: #18222E;
+  --surface-subtle: #1B2532;
+  --surface-tint: rgba(56, 178, 172, 0.12);
+  --border: #243242;
+  --border-strong: #35475C;
+  --ink: #EDF2F7;
+  --ink-secondary: #A6B7C9;
+  --ink-muted: #70859C;
+  --teal: #2FB5AE;
+  --teal-dark: #4CD4CD;
+  --teal-soft: rgba(47, 181, 174, 0.14);
+  --crimson: #F06565;
+  --crimson-soft: rgba(240, 101, 101, 0.14);
+  --sage: #38C98F;
+  --sage-soft: rgba(56, 201, 143, 0.14);
+  --ochre: #F2B249;
+  --ochre-soft: rgba(242, 178, 73, 0.15);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --backdrop: rgba(4, 8, 14, 0.62);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
   --bg: #F7F6F2;
+  --topbar-bg: rgba(247, 246, 242, 0.9);
   --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
   --surface-subtle: #EFECE5;
   --surface-tint: #E9F1F3;
   --border: #DDD8CE;
@@ -17,31 +48,61 @@
   --sage-soft: #E7F4EE;
   --ochre: #B87914;
   --ochre-soft: #FBF3E2;
+  --shadow-sm: 0 1px 2px rgba(19, 32, 42, 0.05);
+  --shadow-md: 0 6px 20px rgba(19, 32, 42, 0.09);
+  --backdrop: rgba(19, 32, 42, 0.38);
+  color-scheme: light;
+}
+
+:root {
   --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
   --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 7px;
+  --radius-md: 11px;
+  --radius-lg: 15px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(19, 32, 42, 0.05);
-  --shadow-md: 0 4px 16px rgba(19, 32, 42, 0.07);
   --text-base: 15.5px;
   --line-body: 1.62;
   --max-read: 72ch;
+
+  /* Emil Kowalski Motion Tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --dur-tap: 120ms;
+  --dur-fast: 160ms;
+  --dur-ui: 220ms;
+  --dur-drawer: 320ms;
 }
-body.large-text { --text-base: 17.5px; --line-body: 1.7; }
-body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
-  animation-duration: 0.01ms !important;
-  transition-duration: 0.01ms !important;
-}
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0;
   background: var(--bg); color: var(--ink);
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--line-body);
   -webkit-font-smoothing: antialiased;
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Dark mode SVG schematic adaptation so all anatomical diagrams stay razor-sharp */
+[data-theme="dark"] .svg-wrap svg {
+  filter: invert(0.89) hue-rotate(180deg) contrast(1.06);
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-theme="dark"] .schematic-card svg {
+  filter: invert(0.89) hue-rotate(180deg) contrast(1.06);
+  border-radius: var(--radius-sm);
+}

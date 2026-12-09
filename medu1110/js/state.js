@@ -18,8 +18,7 @@ window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blue
         retention: 0.90,
         dailyGoal: 120,
         sound: true,
-        largeText: false,
-        reducedMotion: false,
+        theme: 'dark',
         focusMode: false
       },
       xpTotal: 0,
@@ -157,6 +156,9 @@ window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blue
     }
     state.xpTotal += amount;
     state.xpToday += amount;
+    if (typeof window !== 'undefined' && window.MEDUApp && typeof window.MEDUApp.floatXP === 'function') {
+      window.MEDUApp.floatXP(amount);
+    }
     saveState();
   }
 

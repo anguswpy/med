@@ -1,27 +1,100 @@
-/* Main Router, Overview Hub (ADHD-Friendly Next Best Action), Settings Drawer & Keyboard Shortcuts */
+/* Main Router, Overview Hub, Categorized Unit Grid, Theme Switcher, Settings Drawer & Keyboard Shortcuts */
 window.MEDUApp = (function () {
   let currentTab = 'overview';
+  let overviewFilter = 'all'; // all | midterm | final | review
+
+  const MIDTERM_UNITS = new Set(['00', '01', '02', '03', '04']);
 
   function updateHud() {
     const st = window.MEDUState.get();
-    document.getElementById('hud-streak').textContent = `${st.streakDays || 0}d streak`;
-    document.getElementById('hud-xp').textContent = `${st.xpToday || 0}/${st.settings.dailyGoal} XP`;
+    document.getElementById('hud-streak').textContent = `${st.streakDays || 0}d`;
+    document.getElementById('hud-xp').textContent = `${st.xpToday || 0} XP`;
     const dueCount = window.MEDUState.getDueIds().length + window.MEDUState.getMistakeIds().length;
     const badge = document.getElementById('due-badge');
-    if (dueCount > 0) { badge.textContent = dueCount; badge.hidden = false; }
-    else badge.hidden = true;
+    badge.textContent = dueCount;
+    badge.hidden = dueCount === 0;
+  }
+
+  function floatXP(amount) {
+    if (!amount || typeof document === 'undefined') return;
+    const hud = document.querySelector('.hud-pill');
+    if (hud) {
+      hud.classList.remove('is-bumped');
+      void hud.offsetWidth;
+      hud.classList.add('is-bumped');
+      setTimeout(() => hud.classList.remove('is-bumped'), 260);
+      const rect = hud.getBoundingClientRect();
+      const el = document.createElement('div');
+      el.className = 'xp-float';
+      el.textContent = `+${amount} XP`;
+      el.style.left = `${Math.max(12, rect.left + rect.width / 2 - 28)}px`;
+      el.style.top = `${rect.bottom + 4}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 820);
+    }
   }
 
   function applySettingsToDom() {
     const s = window.MEDUState.get().settings;
-    document.body.classList.toggle('large-text', !!s.largeText);
-    document.body.classList.toggle('reduced-motion', !!s.reducedMotion);
+    const theme = s.theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
     document.body.classList.toggle('focus-mode', !!s.focusMode);
-    document.getElementById('setting-retention').value = String(s.retention);
-    document.getElementById('setting-goal').value = String(s.dailyGoal);
-    document.getElementById('setting-sound').checked = !!s.sound;
-    document.getElementById('setting-large-text').checked = !!s.largeText;
-    document.getElementById('setting-reduced-motion').checked = !!s.reducedMotion;
+
+    const retEl = document.getElementById('setting-retention');
+    if (retEl) retEl.value = String(s.retention || 0.90);
+    const goalEl = document.getElementById('setting-daily-goal');
+    if (goalEl) goalEl.value = String(s.dailyGoal || 120);
+    const sndEl = document.getElementById('setting-sound');
+    if (sndEl) sndEl.checked = s.sound !== false;
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.setTheme === theme);
+    });
+    const themeBtn = document.getElementById('btn-theme');
+    if (themeBtn) {
+      themeBtn.title = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+      themeBtn.innerHTML = theme === 'dark'
+        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
+        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    }
+  }
+
+  function unitReadStats(id, st) {
+    const u = window.MEDU.units[id];
+    const totalSec = (u && u.sections ? u.sections.length : 0);
+    const readSec = totalSec ? u.sections.filter((_, i) => st.readSections && st.readSections[`${id}_${i}`]).length : 0;
+    return { readSec, totalSec, reviewed: totalSec > 0 && readSec >= totalSec };
+  }
+
+  function renderUnitCard(id, idx, st) {
+    const u = window.MEDU.units[id];
+    const { readSec, totalSec, reviewed } = unitReadStats(id, st);
+    const uMcqs = window.MEDU.mcqs.filter(m => m.unit === id);
+    const mastered = uMcqs.filter(m => (st.cards[m.id]?.s || 0) >= 7).length;
+    const pct = uMcqs.length ? Math.round((mastered / uMcqs.length) * 100) : (reviewed ? 100 : 0);
+    const isMid = MIDTERM_UNITS.has(id);
+    const readLabel = reviewed ? 'Sheet complete' : (readSec > 0 ? `${readSec}/${totalSec} sections read` : 'Not started');
+    return `
+      <div class="unit-card" style="--i:${idx}">
+        <div class="unit-card-top">
+          <span class="unit-num">Unit ${id}</span>
+          <span class="unit-weight">${u.examWeight || (isMid ? 'Midterm + Final' : 'Final Exam')}</span>
+        </div>
+        <h3>${u.shortTitle}</h3>
+        <p>${u.subtitle}</p>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--ink-muted);margin-bottom:4px;">
+            <span>${readLabel}</span>
+            <span>${mastered}/${uMcqs.length} MCQs solid</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="unit-card-actions">
+          <button class="btn btn-secondary btn-sm" style="flex:1;" data-open-unit="${id}">Study</button>
+          <button class="btn btn-primary btn-sm" style="flex:1;" data-sprint-unit="${id}">Sprint</button>
+        </div>
+      </div>
+    `;
   }
 
   function renderOverview(container) {
@@ -30,90 +103,119 @@ window.MEDUApp = (function () {
     const mistakeIds = window.MEDUState.getMistakeIds();
     const unitIds = Object.keys(window.MEDU.units).sort();
     const totalMcqs = window.MEDU.mcqs.length;
-    const masteredCards = Object.values(st.cards).filter(c => c.s >= 3).length;
+    const masteredMcqs = Object.values(st.cards).filter(c => (c.s || 0) >= 7).length;
     const saqDone = Object.keys(st.saqScores).length;
 
     let heroTitle = `Continue Unit ${st.lastUnit}: ${window.MEDU.units[st.lastUnit]?.shortTitle || 'Respiratory'}`;
-    let heroDesc = 'Start with a 5-minute mixed Duolingo sprint or jump straight into your active-recall study sheet.';
-    let primaryLabel = 'Start 5-Min Sprint';
-    let primaryAction = () => goPractice('sprint', st.lastUnit || 'all');
+    let heroSub = 'Start a 3-minute mixed sprint (MCQs, Pathway Sequencer & Match Pairs) with FSRS scheduling.';
+    let heroActionLabel = 'Start 3-Min Mixed Sprint';
+    let heroMode = 'sprint';
 
-    if (mistakeIds.length >= 3) {
-      heroTitle = `Clear ${mistakeIds.length} items in your Mistake Notebook`;
-      heroDesc = 'Fastest score jump before the final: re-drill the exact questions you missed until FSRS locks them in.';
-      primaryLabel = `Drill ${mistakeIds.length} Mistakes`;
-      primaryAction = () => goPractice('sprint', 'all', mistakeIds);
-    } else if (dueIds.length > 0) {
-      heroTitle = `${dueIds.length} FSRS cards are due for review`;
-      heroDesc = 'Review right at the forgetting threshold to push memory stability into exam-week territory.';
-      primaryLabel = `Review ${dueIds.length} Due Cards`;
-      primaryAction = () => goPractice('mcq', 'all', dueIds);
+    if (dueIds.length > 0) {
+      heroTitle = `${dueIds.length} FSRS Card${dueIds.length > 1 ? 's' : ''} Due for Review`;
+      heroSub = `Targeted right at your ${Math.round(st.settings.retention * 100)}% retention threshold for maximum memory gain.`;
+      heroActionLabel = `Review ${dueIds.length} Due Now`;
+      heroMode = 'due';
+    } else if (mistakeIds.length > 0) {
+      heroTitle = `Clear ${mistakeIds.length} Item${mistakeIds.length > 1 ? 's' : ''} in Mistake Notebook`;
+      heroSub = 'Recover previously missed anatomy questions to lock them into long-term memory.';
+      heroActionLabel = 'Drill Mistakes Now';
+      heroMode = 'mistakes';
     }
 
-    const cardsHtml = unitIds.map(id => {
-      const u = window.MEDU.units[id];
-      const totalSec = u.sections.length;
-      const doneSec = u.sections.filter((_, i) => st.readSections[`${id}_${i}`]).length;
-      const uMcqs = window.MEDU.mcqs.filter(m => m.unit === id);
-      const uReviewed = uMcqs.filter(m => st.cards[m.id]).length;
-      const pct = Math.round(((doneSec + uReviewed) / Math.max(1, totalSec + uMcqs.length)) * 100);
-      return `
-        <div class="unit-card">
-          <div class="unit-card-top">
-            <span class="unit-num">Unit ${id}</span>
-            <span class="unit-weight">${uMcqs.length} MCQs · ${u.examWeight}</span>
-          </div>
-          <h3>${u.shortTitle}</h3>
-          <p>${u.tagline}</p>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-          <div class="unit-card-actions">
-            <button class="btn btn-sm btn-secondary" data-open-unit="${id}">Study Sheet</button>
-            <button class="btn btn-sm btn-primary" data-sprint-unit="${id}">Sprint</button>
-          </div>
+    const filterCheck = id => {
+      if (overviewFilter === 'midterm') return MIDTERM_UNITS.has(id);
+      if (overviewFilter === 'final') return !MIDTERM_UNITS.has(id);
+      if (overviewFilter === 'review') {
+        const uMcqs = window.MEDU.mcqs.filter(m => m.unit === id);
+        const mastered = uMcqs.filter(m => (st.cards[m.id]?.s || 0) >= 7).length;
+        const { reviewed } = unitReadStats(id, st);
+        return !reviewed || mastered < uMcqs.length;
+      }
+      return true;
+    };
+
+    const midIds = unitIds.filter(id => MIDTERM_UNITS.has(id) && filterCheck(id));
+    const finIds = unitIds.filter(id => !MIDTERM_UNITS.has(id) && filterCheck(id));
+
+    let sectionsHtml = '';
+    if (midIds.length > 0) {
+      sectionsHtml += `
+        <div class="category-group-head">
+          <h3>Midterm &amp; Final Core</h3>
+          <span class="scope-pill is-midterm">Units 00–04 · 20% Midterm + 80% Final</span>
         </div>
+        <div class="unit-grid">${midIds.map((id, i) => renderUnitCard(id, i, st)).join('')}</div>
       `;
-    }).join('');
+    }
+    if (finIds.length > 0) {
+      sectionsHtml += `
+        <div class="category-group-head">
+          <h3>Post-Midterm Systems</h3>
+          <span class="scope-pill is-final">Units 05–07 · End-of-Term Final</span>
+        </div>
+        <div class="unit-grid">${finIds.map((id, i) => renderUnitCard(id, i + midIds.length, st)).join('')}</div>
+      `;
+    }
+    if (!sectionsHtml) {
+      sectionsHtml = `<div class="question-card"><p class="muted" style="margin:0;">All units in this filter are mastered! Switch back to "All Units" to review any system.</p></div>`;
+    }
 
     container.innerHTML = `
       <section class="overview-hero">
         <div class="hero-copy">
           <h1>${heroTitle}</h1>
-          <p>${heroDesc}</p>
+          <p>${heroSub}</p>
         </div>
         <div class="hero-actions">
-          <button class="btn btn-primary" id="hero-primary-btn">${primaryLabel}</button>
-          <button class="btn btn-secondary" id="hero-interleaved-btn">Interleaved Mix</button>
+          <button class="btn btn-primary" id="hero-primary-btn">${heroActionLabel}</button>
+          <button class="btn btn-secondary" id="hero-interleaved-btn">Interleaved All-Units Sprint</button>
         </div>
       </section>
 
-      <section class="blueprint-strip" aria-label="Exam Readiness">
-        <div class="stat-tile">
+      <div class="blueprint-strip">
+        <div class="stat-tile" style="--i:0">
           <div class="stat-value">60 MCQ + 4 SAQ</div>
-          <div class="stat-label">End-of-Term Exam (2 hrs, 80%)</div>
+          <div class="stat-label">End-of-Term Final (80% · 2 hrs)</div>
         </div>
-        <div class="stat-tile">
-          <div class="stat-value">${masteredCards}/${totalMcqs}</div>
+        <div class="stat-tile" style="--i:1">
+          <div class="stat-value">${masteredMcqs}/${totalMcqs}</div>
           <div class="stat-label">FSRS High-Stability Cards</div>
         </div>
-        <div class="stat-tile">
+        <div class="stat-tile" style="--i:2">
           <div class="stat-value">${saqDone}/${window.MEDU.saqs.length}</div>
           <div class="stat-label">SAQ Rubrics Practiced</div>
         </div>
-        <div class="stat-tile">
+        <div class="stat-tile" style="--i:3">
           <div class="stat-value">${st.xpToday}/${st.settings.dailyGoal} XP</div>
-          <div class="stat-label">Today's Momentum Goal</div>
+          <div class="stat-label">Today's Goal · ${st.streakDays || 0}d Streak</div>
         </div>
-      </section>
+      </div>
 
       <div class="section-header">
-        <h2>Examinable Units (00–07)</h2>
-        <span class="muted" style="font-size:0.84rem;">Grounded in 2026–27 slides · Radiology excluded</span>
+        <div>
+          <h2>Examinable Curriculum (2026–27)</h2>
+          <span class="muted" style="font-size:0.83rem;">Grounded in lecture slides &amp; Unit 03 Post-Lecture Note · Radiology excluded</span>
+        </div>
+        <div class="mode-bar" style="margin:0;">
+          <button class="mode-chip ${overviewFilter === 'all' ? 'is-active' : ''}" data-ov-filter="all">All (8)</button>
+          <button class="mode-chip ${overviewFilter === 'midterm' ? 'is-active' : ''}" data-ov-filter="midterm">Midterm Core (00–04)</button>
+          <button class="mode-chip ${overviewFilter === 'final' ? 'is-active' : ''}" data-ov-filter="final">Post-Midterm (05–07)</button>
+          <button class="mode-chip ${overviewFilter === 'review' ? 'is-active' : ''}" data-ov-filter="review">Needs Review</button>
+        </div>
       </div>
-      <div class="unit-grid">${cardsHtml}</div>
+      ${sectionsHtml}
     `;
 
-    document.getElementById('hero-primary-btn').addEventListener('click', primaryAction);
+    document.getElementById('hero-primary-btn').addEventListener('click', () => {
+      if (heroMode === 'due') goPractice('mcq', 'all', dueIds);
+      else if (heroMode === 'mistakes') goPractice('sprint', 'all', mistakeIds);
+      else goPractice('sprint', st.lastUnit);
+    });
     document.getElementById('hero-interleaved-btn').addEventListener('click', () => goPractice('sprint', 'all'));
+    container.querySelectorAll('[data-ov-filter]').forEach(b => {
+      b.addEventListener('click', () => { overviewFilter = b.dataset.ovFilter; renderOverview(container); });
+    });
     container.querySelectorAll('[data-open-unit]').forEach(b => {
       b.addEventListener('click', () => { window.MEDUStudy.setUnit(b.dataset.openUnit); navigate('study'); });
     });
@@ -140,6 +242,12 @@ window.MEDUApp = (function () {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  function setTheme(theme) {
+    window.MEDUState.get().settings.theme = theme === 'light' ? 'light' : 'dark';
+    window.MEDUState.save();
+    applySettingsToDom();
+  }
+
   function init() {
     applySettingsToDom();
     updateHud();
@@ -148,33 +256,62 @@ window.MEDUApp = (function () {
       btn.addEventListener('click', () => navigate(btn.dataset.nav));
     });
 
+    const themeBtn = document.getElementById('btn-theme');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const cur = window.MEDUState.get().settings.theme === 'light' ? 'light' : 'dark';
+        setTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
+    });
+
     const toggleFocus = () => {
       const st = window.MEDUState.get();
       st.settings.focusMode = !st.settings.focusMode;
       window.MEDUState.save();
       applySettingsToDom();
     };
-    document.getElementById('focus-toggle-btn').addEventListener('click', toggleFocus);
+    document.getElementById('btn-focus').addEventListener('click', toggleFocus);
+
+    const drawer = document.getElementById('settings-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const openDrawer = () => {
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    };
+    const closeDrawer = () => {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    };
+    document.getElementById('btn-settings').addEventListener('click', openDrawer);
+    document.getElementById('btn-close-settings').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
     document.addEventListener('keydown', e => {
-      if (e.key.toLowerCase() === 'f' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
-        toggleFocus();
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'f' || e.key === 'F') toggleFocus();
+      if (e.key === 'Escape') closeDrawer();
+      if (currentTab === 'practice') {
+        if (['1', '2', '3', '4', '5'].includes(e.key)) {
+          const opt = document.querySelector(`.option-btn[data-opt="${parseInt(e.key, 10) - 1}"]:not(:disabled)`);
+          if (opt) opt.click();
+        } else if (e.key === 'Enter') {
+          const nextBtn = document.querySelector('#btn-next-item') || document.querySelector('.fsrs-btn[data-rating="3"]');
+          if (nextBtn) nextBtn.click();
+        }
       }
     });
-
-    // Settings Drawer
-    const drawer = document.getElementById('settings-drawer');
-    const backdrop = document.getElementById('settings-backdrop');
-    const openDrawer = () => { drawer.hidden = false; backdrop.hidden = false; };
-    const closeDrawer = () => { drawer.hidden = true; backdrop.hidden = true; };
-    document.getElementById('settings-open-btn').addEventListener('click', openDrawer);
-    document.getElementById('settings-close-btn').addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
 
     document.getElementById('setting-retention').addEventListener('change', e => {
       window.MEDUState.get().settings.retention = parseFloat(e.target.value);
       window.MEDUState.save();
     });
-    document.getElementById('setting-goal').addEventListener('change', e => {
+    document.getElementById('setting-daily-goal').addEventListener('change', e => {
       window.MEDUState.get().settings.dailyGoal = parseInt(e.target.value, 10);
       window.MEDUState.save();
       updateHud();
@@ -182,16 +319,6 @@ window.MEDUApp = (function () {
     document.getElementById('setting-sound').addEventListener('change', e => {
       window.MEDUState.get().settings.sound = e.target.checked;
       window.MEDUState.save();
-    });
-    document.getElementById('setting-large-text').addEventListener('change', e => {
-      window.MEDUState.get().settings.largeText = e.target.checked;
-      window.MEDUState.save();
-      applySettingsToDom();
-    });
-    document.getElementById('setting-reduced-motion').addEventListener('change', e => {
-      window.MEDUState.get().settings.reducedMotion = e.target.checked;
-      window.MEDUState.save();
-      applySettingsToDom();
     });
 
     document.getElementById('btn-export-json').addEventListener('click', () => {
@@ -230,5 +357,5 @@ window.MEDUApp = (function () {
   }
 
   document.addEventListener('DOMContentLoaded', init);
-  return { navigate, goPractice, updateHud };
+  return { navigate, goPractice, updateHud, floatXP };
 })();
