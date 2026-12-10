@@ -26,13 +26,13 @@ window.MEDUStudy = (function () {
       const doneSec = u.sections.filter((_, idx) => st.readSections[`${id}_${idx}`]).length;
       return `<button class="rail-item ${id === unit.id ? 'is-active' : ''}" data-unit-select="${id}">
         <span class="unit-num">${id}</span>
-        <span style="flex:1">${u.shortTitle}</span>
-        <span class="muted" style="font-size:0.75rem">${doneSec}/${totalSec}</span>
+        <span>${u.shortTitle}</span>
+        <span class="rail-frac">${doneSec}/${totalSec}</span>
       </button>`;
     };
     const midRail = unitIds.filter(id => parseInt(id, 10) <= 4).map(renderRailItem).join('');
     const finRail = unitIds.filter(id => parseInt(id, 10) > 4).map(renderRailItem).join('');
-    const railHtml = `<div class="rail-title">Midterm Core (00–04)</div>${midRail}<div class="rail-title">Post-Midterm (05–07)</div>${finRail}`;
+    const railHtml = `<div class="rail-group"><span class="rail-title">Midterm</span>${midRail}</div><div class="rail-group"><span class="rail-title">Post-Midterm</span>${finRail}</div>`;
 
     const radarHtml = `
       <section class="exam-radar" aria-label="Professor's Exam Radar">

@@ -264,9 +264,10 @@ window.MEDUPractice = (function () {
       `;
     }
 
+    const subTag = (q.typeTag || '').replace(/\s*MCQ$/i, '').trim();
     return `
       <div class="question-card q-pop-in">
-        ${renderMetaBadges(q, `Unit ${q.unit} · ${q.typeTag || 'MCQ'}`)}
+        ${renderMetaBadges(q, subTag)}
         <div class="question-stem">${esc(q.stem)}</div>
         <div class="options-list">${optsHtml}</div>
         ${feedbackHtml}
@@ -308,7 +309,7 @@ window.MEDUPractice = (function () {
 
     return `
       <div class="question-card q-pop-in">
-        ${renderMetaBadges(p, `Unit ${p.unit} · Pathway Sequencer`)}
+        ${renderMetaBadges(p, `Unit ${p.unit}`)}
         <div class="question-stem">${esc(p.prompt)}</div>
         <div class="pathway-slots">${slotsHtml}</div>
         <div class="pathway-bank">${bankHtml}</div>
@@ -371,7 +372,7 @@ window.MEDUPractice = (function () {
 
     return `
       <div class="question-card q-pop-in">
-        ${renderMetaBadges(saq, `Unit ${saq.unit} · SAQ (${saq.marks} marks)`)}
+        ${renderMetaBadges(saq, `Unit ${saq.unit} · ${saq.marks}m`)}
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
           <h3 style="margin:0;">${esc(saq.title)}</h3>
           ${saved ? `<span class="muted" style="font-size:0.8rem;">Previous best: ${saved.score}/${saved.max}</span>` : ''}
@@ -528,7 +529,7 @@ window.MEDUPractice = (function () {
           const d = it.data;
           const optsOpen = !!bankState.showOpts[it.id];
           const ansOpen = !!bankState.showAns[it.id];
-          const typeLbl = it.kind === 'mcq' ? `Unit ${it.unit} · MCQ` : (it.kind === 'pathway' ? `Unit ${it.unit} · Pathway` : `Unit ${it.unit} · SAQ (${d.marks}m)`);
+          const typeLbl = it.kind === 'mcq' ? '' : (it.kind === 'pathway' ? `Unit ${it.unit}` : `Unit ${it.unit} · ${d.marks}m`);
 
           let optsHtml = '';
           if (optsOpen && !ansOpen) {

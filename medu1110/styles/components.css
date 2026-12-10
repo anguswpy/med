@@ -112,16 +112,20 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .unit-card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
 
 /* === Study Sheets === */
-.rail-title { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); padding: 10px 8px 6px; }
-.rail-title:first-child { padding-top: 4px; }
-.rail-item {
-  width: 100%; text-align: left; border: none; background: transparent;
-  padding: 8px 10px; border-radius: var(--radius-sm);
-  display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--ink-secondary);
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-tap) var(--ease-out);
+.rail-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rail-title {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-muted); padding: 0 4px 0 0;
 }
-.rail-item:active { transform: scale(0.98); }
-.rail-item.is-active { background: var(--teal-soft); color: var(--teal-dark); font-weight: 600; }
+.rail-item {
+  width: auto; text-align: left; border: 1px solid var(--border); background: var(--surface-subtle);
+  padding: 5px 10px; border-radius: var(--radius-pill);
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--ink-secondary);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-tap) var(--ease-out);
+}
+.rail-item:active { transform: scale(0.96); }
+.rail-item.is-active { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); font-weight: 600; }
+.rail-frac { font-size: 0.72rem; color: var(--ink-muted); font-family: var(--font-mono); }
 
 .study-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
 .study-controls { display: flex; gap: 8px; flex-wrap: wrap; }
