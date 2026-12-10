@@ -41,7 +41,7 @@ window.MEDUApp = (function () {
     document.body.classList.toggle('focus-mode', !!s.focusMode);
 
     const retEl = document.getElementById('setting-retention');
-    if (retEl) retEl.value = String(s.retention || 0.90);
+    if (retEl) retEl.value = Number(s.retention || 0.90).toFixed(2);
     const goalEl = document.getElementById('setting-daily-goal');
     if (goalEl) goalEl.value = String(s.dailyGoal || 120);
     const sndEl = document.getElementById('setting-sound');

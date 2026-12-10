@@ -717,3 +717,66 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
   from { opacity: 0; transform: translateY(8px) scale(0.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+
+/* === QA Visual Fixes: FSRS Review Grid, Disabled Buttons, Table Pill & Active Dot === */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.stat-card .stat-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.stat-card .stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 4px 0 2px;
+}
+.stat-card .stat-sub {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-sage:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: none;
+}
+[data-theme="dark"] .btn-primary:disabled {
+  color: #EDF2F7;
+  background: #234E52;
+  border-color: #2D6368;
+}
+.atlas-table .slide-ref-btn {
+  white-space: nowrap;
+}
+.type-pill.is-selected {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal-dark);
+}
+[data-theme="dark"] .type-pill.is-selected {
+  color: #E6FFFA;
+}
+.type-pill.is-selected .pill-dot {
+  background: var(--teal);
+  box-shadow: 0 0 0 2px var(--teal-soft);
+}

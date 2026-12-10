@@ -67,7 +67,7 @@ window.MEDUPractice = (function () {
     const pool = [];
     Object.values(window.MEDU.units).forEach(u => {
       if (!matchesScope(u.id, scope)) return;
-      (u.matchPairs || []).forEach(pair => pool.push({ left: pair[0], right: pair[1], unit: u.id }));
+      (u.matchPairs || []).forEach(pair => pool.push({ left: Array.isArray(pair) ? pair[0] : pair.left, right: Array.isArray(pair) ? pair[1] : pair.right, unit: u.id }));
     });
     const picked = shuffle(pool).slice(0, 5);
     return {
@@ -201,12 +201,14 @@ window.MEDUPractice = (function () {
   function renderFsrsBar(cardId) {
     const fmt = r => window.MEDUState.formatInterval(window.MEDUState.previewFSRS(cardId, r).intervalDays);
     return `
-      <div class="fsrs-prompt">Rate recall confidence to schedule next FSRS review:</div>
       <div class="fsrs-bar">
-        <button class="fsrs-btn" data-fsrs="1"><strong>Again</strong><span>${fmt(1)}</span></button>
-        <button class="fsrs-btn" data-fsrs="2"><strong>Hard</strong><span>${fmt(2)}</span></button>
-        <button class="fsrs-btn" data-fsrs="3"><strong>Good</strong><span>${fmt(3)}</span></button>
-        <button class="fsrs-btn" data-fsrs="4"><strong>Easy</strong><span>${fmt(4)}</span></button>
+        <div class="fsrs-prompt"><span>Rate recall confidence to schedule next FSRS review:</span></div>
+        <div class="fsrs-buttons">
+          <button class="fsrs-btn" data-fsrs="1"><strong>Again</strong><span>${fmt(1)}</span></button>
+          <button class="fsrs-btn" data-fsrs="2"><strong>Hard</strong><span>${fmt(2)}</span></button>
+          <button class="fsrs-btn" data-fsrs="3"><strong>Good</strong><span>${fmt(3)}</span></button>
+          <button class="fsrs-btn" data-fsrs="4"><strong>Easy</strong><span>${fmt(4)}</span></button>
+        </div>
       </div>
     `;
   }

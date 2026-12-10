@@ -19,7 +19,7 @@ window.MEDUReview = (function () {
       const dueStr = dueIn <= 0 ? 'Due now' : (dueIn < 24 ? `in ${dueIn}h` : `in ${Math.round(dueIn / 24)}d`);
       const firstPage = (q && q.slidePages && q.slidePages.length) ? q.slidePages[0] : 1;
       const slideBtn = q
-        ? `<button type="button" class="slide-ref-btn" data-open-slide-unit="${q.unit}" data-open-slide-page="${firstPage}">${esc(q.slideRef || ('p.' + firstPage))}</button>`
+        ? `<button type="button" class="slide-ref-btn" data-open-slide-unit="${q.unit}" data-open-slide-page="${firstPage}">Slide p.${firstPage}</button>`
         : '—';
       const ppBadge = q && q.pastPaper ? `<div style="margin-top:4px;"><span class="pp-badge">★ ${esc(q.pastPaper)}</span></div>` : '';
       return `

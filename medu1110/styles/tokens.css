@@ -15,6 +15,9 @@
   --teal: #2FB5AE;
   --teal-dark: #4CD4CD;
   --teal-soft: rgba(47, 181, 174, 0.14);
+  --accent: var(--teal);
+  --accent-soft: var(--teal-soft);
+  --surface-alt: var(--surface-subtle);
   --crimson: #F06565;
   --crimson-soft: rgba(240, 101, 101, 0.14);
   --sage: #38C98F;
@@ -42,6 +45,9 @@
   --teal: #1B5E6F;
   --teal-dark: #134552;
   --teal-soft: #E5F1F4;
+  --accent: var(--teal);
+  --accent-soft: var(--teal-soft);
+  --surface-alt: var(--surface-subtle);
   --crimson: #B83232;
   --crimson-soft: #FBEAEA;
   --sage: #2A6F55;
