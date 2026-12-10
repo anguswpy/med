@@ -70,9 +70,6 @@
 .icon-btn svg { transition: transform var(--dur-ui) var(--ease-spring); }
 
 .main-content { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24px 68px; }
-body.focus-mode .topbar-left, body.focus-mode .hud-pill, body.focus-mode .study-rail { display: none; }
-body.focus-mode .study-layout { grid-template-columns: 1fr; }
-body.focus-mode .main-content { max-width: 840px; }
 
 .overview-hero {
   background: linear-gradient(135deg, var(--surface) 0%, var(--surface-elevated) 100%);

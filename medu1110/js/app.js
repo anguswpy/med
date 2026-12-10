@@ -38,7 +38,6 @@ window.MEDUApp = (function () {
     const s = window.MEDUState.get().settings;
     const theme = s.theme === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
-    document.body.classList.toggle('focus-mode', !!s.focusMode);
 
     const retEl = document.getElementById('setting-retention');
     if (retEl) retEl.value = Number(s.retention || 0.90).toFixed(2);
@@ -46,8 +45,6 @@ window.MEDUApp = (function () {
     if (goalEl) goalEl.value = String(s.dailyGoal || 120);
     const sndEl = document.getElementById('setting-sound');
     if (sndEl) sndEl.checked = s.sound !== false;
-    const fChk = document.getElementById('setting-focus');
-    if (fChk) fChk.checked = !!s.focusMode;
 
     document.querySelectorAll('[data-set-theme]').forEach(btn => {
       btn.classList.toggle('is-active', btn.dataset.setTheme === theme);
@@ -301,20 +298,6 @@ window.MEDUApp = (function () {
     document.querySelectorAll('[data-set-theme]').forEach(btn => {
       btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
     });
-
-    const toggleFocus = () => {
-      const st = window.MEDUState.get();
-      st.settings.focusMode = !st.settings.focusMode;
-      window.MEDUState.save();
-      applySettingsToDom();
-    };
-    const focusChk = document.getElementById('setting-focus');
-    if (focusChk) focusChk.addEventListener('change', e => {
-      window.MEDUState.get().settings.focusMode = e.target.checked;
-      window.MEDUState.save();
-      applySettingsToDom();
-    });
-
     const drawer = document.getElementById('settings-drawer');
     const backdrop = document.getElementById('drawer-backdrop');
     const openDrawer = () => {
@@ -348,7 +331,6 @@ window.MEDUApp = (function () {
 
     document.addEventListener('keydown', e => {
       if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-      if (e.key === 'f' || e.key === 'F') toggleFocus();
       if (e.key === 'Escape') { closeDrawer(); closeSlide(); }
       if (currentTab === 'practice') {
         if (['1', '2', '3', '4', '5'].includes(e.key)) {

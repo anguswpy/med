@@ -18,8 +18,7 @@ window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blue
         retention: 0.90,
         dailyGoal: 120,
         sound: true,
-        theme: 'dark',
-        focusMode: false
+        theme: 'dark'
       },
       xpTotal: 0,
       xpToday: 0,

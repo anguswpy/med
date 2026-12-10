@@ -1,24 +1,23 @@
-/* Practice Lab: Instant-Start Practice Stream (MCQ, Pathway, Match, SAQ merged) & Searchable Question Bank */
+/* Practice Lab: Instant-Start Practice (MCQ, Pathway, Match, SAQ) & Searchable Question Bank */
 window.MEDUPractice = (function () {
   const MIDTERM_UNITS = new Set(['00', '01', '02', '03', '04']);
 
   let subTab = 'practice'; // practice | bank
   let session = null;
 
-  // Live filter config — toggling any control immediately refreshes and pops out a question
   let cfg = {
     types: { mcq: true, pathway: true, match: false, saq: true },
     scope: 'all',    // all | midterm | final | 00..07
     source: 'all'    // all | pastpaper | highyield | mistakes
   };
 
-  // Question Bank Browser state
   let bankState = {
     query: '',
     type: 'all',     // all | mcq | pathway | saq
     scope: 'all',
     source: 'all',
-    expanded: {}
+    showOpts: {},    // id -> true (expand options WITHOUT revealing answer)
+    showAns: {}      // id -> true (reveal answer & explanation)
   };
 
   function shuffle(arr) {
@@ -50,6 +49,7 @@ window.MEDUPractice = (function () {
   }
 
   function renderMetaBadges(item, typeLabel) {
+    const idHtml = item.id ? `<span class="q-id-badge" title="Unique Question ID — searchable in Question Bank">#${esc(item.id)}</span>` : '';
     const ppHtml = item.pastPaper
       ? `<span class="pp-badge" title="Previously tested in CUHK MEDU1110 exam">★ Tested: ${esc(item.pastPaper)}</span>`
       : `<span class="yield-badge" title="High-yield final exam pattern">High-Yield Final</span>`;
@@ -60,24 +60,49 @@ window.MEDUPractice = (function () {
       ${esc(slideLabel)}
     </button>`;
     const typePill = typeLabel ? `<span class="unit-num">${esc(typeLabel)}</span>` : '';
-    return `<div class="q-meta-badges">${typePill}${ppHtml}${slideBtn}</div>`;
+    return `<div class="q-meta-badges">${idHtml}${typePill}${ppHtml}${slideBtn}</div>`;
+  }
+
+  function formatSkimmableModel(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return '';
+    // Split on (a), (b), (c), (d) markers if present
+    const parts = raw.split(/(?=\([a-d]\)\s)/i).map(s => s.trim()).filter(Boolean);
+    if (parts.length > 1) {
+      return `<ul class="saq-model-bullets">${parts.map(p => {
+        const m = p.match(/^(\([a-d]\))\s*([\s\S]+)$/i);
+        const tag = m ? m[1] : '•';
+        const body = m ? m[2] : p;
+        return `<li><span class="saq-part-tag">${esc(tag)}</span><span>${esc(body)}</span></li>`;
+      }).join('')}</ul>`;
+    }
+    // Otherwise split cleanly by sentence for easy skimming
+    const sents = raw.split(/(?<=\.)\s+/).filter(Boolean);
+    return `<ul class="saq-model-bullets">${sents.map((s, i) => `<li><span class="saq-part-tag">${i + 1}</span><span>${esc(s)}</span></li>`).join('')}</ul>`;
   }
 
   function buildMatchRound(scope) {
     const pool = [];
     Object.values(window.MEDU.units).forEach(u => {
       if (!matchesScope(u.id, scope)) return;
-      (u.matchPairs || []).forEach(pair => pool.push({ left: Array.isArray(pair) ? pair[0] : pair.left, right: Array.isArray(pair) ? pair[1] : pair.right, unit: u.id }));
+      (u.matchPairs || []).forEach(pair => {
+        const left = Array.isArray(pair) ? pair[0] : (pair && pair.left);
+        const right = Array.isArray(pair) ? pair[1] : (pair && pair.right);
+        if (left && right) pool.push({ left, right, unit: u.id });
+      });
     });
     const picked = shuffle(pool).slice(0, 5);
+    const scopeTag = scope === 'all' ? 'MIX' : `U${scope.toUpperCase()}`;
     return {
       type: 'match',
+      id: `MP-${scopeTag}`,
       unit: picked[0]?.unit || '01',
       pairs: picked,
       leftOrder: shuffle(picked.map((p, i) => ({ idx: i, text: p.left }))),
       rightOrder: shuffle(picked.map((p, i) => ({ idx: i, text: p.right }))),
       matched: {},
-      selectedLeft: null
+      selectedLeft: null,
+      selectedRight: null
     };
   }
 
@@ -86,12 +111,8 @@ window.MEDUPractice = (function () {
       const idSet = new Set(opts.customMcqIds);
       return shuffle(window.MEDU.mcqs.filter(m => idSet.has(m.id))).map(q => ({ type: 'mcq', data: q }));
     }
-    if (opts && opts.singleItem) {
-      return [opts.singleItem];
-    }
-    if (opts && opts.customQueue && opts.customQueue.length) {
-      return opts.customQueue;
-    }
+    if (opts && opts.singleItem) return [opts.singleItem];
+    if (opts && opts.customQueue && opts.customQueue.length) return opts.customQueue;
 
     const mistakeSet = new Set(window.MEDUState.getMistakeIds());
     const candidates = [];
@@ -139,8 +160,10 @@ window.MEDUPractice = (function () {
       selectedOpt: null,
       pathwayPicked: [],
       pathwayResult: null,
+      saqDraft: '',
       saqRevealed: false,
       saqChecked: {},
+      saqQuality: {},   // ridx -> awarded pts (0, partial, full)
       saqSaved: false,
       completed: queue.length === 0
     };
@@ -295,28 +318,57 @@ window.MEDUPractice = (function () {
   }
 
   function renderMatchCard(m) {
-    const done = Object.keys(m.matched).length === m.pairs.length;
+    const matchedCount = Object.keys(m.matched).length;
+    const done = matchedCount === m.pairs.length;
     return `
       <div class="question-card q-pop-in">
-        <div class="q-meta-badges"><span class="unit-num">Match Pairs</span><span class="yield-badge">Active Recall Association</span></div>
-        <div class="question-stem">Tap a structure on the left, then tap its matching anatomical fact on the right.</div>
+        <div class="q-meta-badges">
+          <span class="q-id-badge">#${esc(m.id || 'MP-MIX')}</span>
+          <span class="unit-num">Match Pairs</span>
+          <span class="yield-badge">Matched ${matchedCount} / ${m.pairs.length}</span>
+        </div>
+        <div class="question-stem">Tap any structure and its matching anatomical fact (either side first).</div>
         <div class="match-grid">
           <div class="match-col">
-            ${m.leftOrder.map(item => `<button class="match-tile ${m.matched[item.idx] ? 'is-matched' : ''} ${m.selectedLeft === item.idx ? 'is-selected' : ''}" data-match-left="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`).join('')}
+            ${m.leftOrder.map(item => `<button type="button" class="match-tile ${m.matched[item.idx] ? 'is-matched' : ''} ${m.selectedLeft === item.idx ? 'is-selected' : ''}" data-match-left="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`).join('')}
           </div>
           <div class="match-col">
-            ${m.rightOrder.map(item => `<button class="match-tile ${m.matched[item.idx] ? 'is-matched' : ''}" data-match-right="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`).join('')}
+            ${m.rightOrder.map(item => `<button type="button" class="match-tile ${m.matched[item.idx] ? 'is-matched' : ''} ${m.selectedRight === item.idx ? 'is-selected' : ''}" data-match-right="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`).join('')}
           </div>
         </div>
-        ${done ? `<div style="margin-top:16px;"><button class="btn btn-primary" id="btn-next-item">All Matched — Next Question →</button></div>` : ''}
+        ${done ? `<div style="margin-top:16px;"><button class="btn btn-primary" id="btn-next-item">All Matched (+15 XP) — Next Question →</button></div>` : ''}
       </div>
     `;
   }
 
+  function computeSaqScores(saq) {
+    let contentScore = 0, contentMax = 0, qualityScore = 0, qualityMax = 0;
+    saq.rubric.forEach((r, i) => {
+      const isQuality = (r.criterion || '').toLowerCase() === 'organization';
+      if (isQuality) {
+        qualityMax += r.pts;
+        const val = session.saqQuality[i];
+        if (typeof val === 'number') qualityScore += val;
+      } else {
+        contentMax += r.pts;
+        if (session.saqChecked[i]) contentScore += r.pts;
+      }
+    });
+    return { contentScore, contentMax, qualityScore, qualityMax, total: contentScore + qualityScore, max: saq.marks };
+  }
+
   function renderSaqCard(saq) {
-    const score = saq.rubric.reduce((sum, r, i) => sum + (session.saqChecked[i] ? r.pts : 0), 0);
-    const pct = Math.round((score / Math.max(1, saq.marks)) * 100);
+    const scores = computeSaqScores(saq);
+    const pct = Math.round((scores.total / Math.max(1, scores.max)) * 100);
     const saved = window.MEDUState.get().saqScores[saq.id];
+
+    const contentItems = [];
+    const qualityItems = [];
+    saq.rubric.forEach((r, i) => {
+      if ((r.criterion || '').toLowerCase() === 'organization') qualityItems.push({ r, i });
+      else contentItems.push({ r, i });
+    });
+
     return `
       <div class="question-card q-pop-in">
         ${renderMetaBadges(saq, `Unit ${saq.unit} · SAQ (${saq.marks} marks)`)}
@@ -325,28 +377,63 @@ window.MEDUPractice = (function () {
           ${saved ? `<span class="muted" style="font-size:0.8rem;">Previous best: ${saved.score}/${saved.max}</span>` : ''}
         </div>
         <div class="question-stem" style="font-weight:500;">${esc(saq.prompt)}</div>
-        <textarea class="saq-textarea" placeholder="Structure your answer clearly (bullet points, anatomical relations, clinical justification)..."></textarea>
+
+        <textarea id="saq-draft-input" class="saq-textarea" placeholder="Write bullet points or key anatomical terms here — your answer stays saved when you check the model answer below...">${esc(session.saqDraft)}</textarea>
+
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
           ${!session.saqRevealed
-            ? `<button class="btn btn-primary btn-sm" id="btn-inline-saq-reveal">Reveal Rubric &amp; Model Answer</button>`
-            : `<button class="btn btn-sage btn-sm" id="btn-saq-save-next">${session.saqSaved ? 'Next Question →' : 'Save Score (+25 XP) & Next →'}</button>`}
+            ? `<button class="btn btn-primary btn-sm" id="btn-inline-saq-reveal">Check My Answer &amp; Reveal Checklist</button>`
+            : `<button class="btn btn-sage btn-sm" id="btn-saq-save-next">${session.saqSaved ? 'Next Question →' : `Save Score (${scores.total}/${scores.max} · +25 XP) & Next →`}</button>`}
         </div>
+
         ${session.saqRevealed ? `
           <div class="saq-rubric-box">
-            <h4 style="margin:0 0 8px;font-size:0.88rem;color:var(--ink-muted);">CUHK Grading Rubric (Accuracy · Understanding · Organization)</h4>
+            <div class="model-answer" style="margin-top:0;">
+              <strong>Key-Point Model Answer (Quick Skim)</strong>
+              ${formatSkimmableModel(saq.modelAnswer)}
+            </div>
+
+            <div class="saq-grade-section-title">1. Content Points — Check what you included (${scores.contentScore} / ${scores.contentMax}m)</div>
             <div class="rubric-checklist">
-              ${saq.rubric.map((r, i) => `
-                <label class="rubric-item">
-                  <input type="checkbox" class="inline-saq-chk" data-ridx="${i}" data-pts="${r.pts}" ${session.saqChecked[i] ? 'checked' : ''} />
-                  <div><strong>${esc(r.criterion)} (${r.pts}m):</strong> ${esc(r.text)}</div>
-                </label>
-              `).join('')}
+              ${contentItems.map(({ r, i }) => {
+                const checked = !!session.saqChecked[i];
+                return `
+                  <label class="saq-rubric-card ${checked ? 'is-checked' : ''}">
+                    <input type="checkbox" class="inline-saq-chk" data-ridx="${i}" ${checked ? 'checked' : ''} />
+                    <div style="font-size:0.88rem;line-height:1.45;"><strong>${esc(r.criterion)}:</strong> ${esc(r.text)}</div>
+                    <span class="saq-pts-pill">+${r.pts}m</span>
+                  </label>
+                `;
+              }).join('')}
             </div>
-            <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-              <strong>Self-score: ${score} / ${saq.marks}</strong>
-              <div class="progress-track" style="flex:1;max-width:240px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+            ${qualityItems.length ? `
+              <div class="saq-grade-section-title">2. Structure &amp; Clarity — Quick 1-Tap Rating (${scores.qualityScore} / ${scores.qualityMax}m)</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${qualityItems.map(({ r, i }) => {
+                  const cur = typeof session.saqQuality[i] === 'number' ? session.saqQuality[i] : null;
+                  const mid = r.pts >= 2 ? Math.floor(r.pts / 2) : null;
+                  return `
+                    <div class="saq-quality-row">
+                      <div style="font-size:0.86rem;color:var(--ink-secondary);"><strong>${esc(r.criterion)}:</strong> ${esc(r.text)}</div>
+                      <div class="saq-quality-pills">
+                        <button type="button" class="quality-pill ${cur === 0 ? 'is-active' : ''}" data-qidx="${i}" data-qpts="0">Needs Work (0m)</button>
+                        ${mid !== null ? `<button type="button" class="quality-pill ${cur === mid ? 'is-active' : ''}" data-qidx="${i}" data-qpts="${mid}">Clear (+${mid}m)</button>` : ''}
+                        <button type="button" class="quality-pill ${cur === r.pts ? 'is-active' : ''}" data-qidx="${i}" data-qpts="${r.pts}">Exam-Ready (+${r.pts}m)</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div style="flex:1;min-width:200px;">
+                <strong style="font-size:0.95rem;">Total Self-Score: ${scores.total} / ${scores.max} (${pct}%)</strong>
+                <div class="progress-track" style="margin-top:6px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>
+              <button class="btn btn-sage btn-sm" id="btn-saq-save-next-bottom">${session.saqSaved ? 'Next Question →' : 'Save & Next →'}</button>
             </div>
-            <div class="model-answer"><strong>Model Answer:</strong><p style="margin:6px 0 0;">${esc(saq.modelAnswer)}</p></div>
           </div>
         ` : ''}
       </div>
@@ -408,7 +495,7 @@ window.MEDUPractice = (function () {
   }
 
   function filterBankItems() {
-    const qLower = bankState.query.trim().toLowerCase();
+    const qLower = bankState.query.trim().toLowerCase().replace(/^#/, '');
     return getUnifiedBank().filter(it => {
       if (bankState.type !== 'all' && it.kind !== bankState.type) return false;
       if (!matchesScope(it.unit, bankState.scope)) return false;
@@ -439,15 +526,43 @@ window.MEDUPractice = (function () {
       ? `<div class="question-card"><p class="muted" style="margin:0;">No questions match your current search and filters.</p></div>`
       : filtered.map((it, idx) => {
           const d = it.data;
-          const isOpen = !!bankState.expanded[it.id];
+          const optsOpen = !!bankState.showOpts[it.id];
+          const ansOpen = !!bankState.showAns[it.id];
           const typeLbl = it.kind === 'mcq' ? `Unit ${it.unit} · MCQ` : (it.kind === 'pathway' ? `Unit ${it.unit} · Pathway` : `Unit ${it.unit} · SAQ (${d.marks}m)`);
+
+          let optsHtml = '';
+          if (optsOpen && !ansOpen) {
+            if (it.kind === 'mcq') {
+              optsHtml = `
+                <div class="bank-options-box">
+                  ${d.options.map((o, oi) => `<div class="bank-opt-row"><strong>${letters[oi]}.</strong><span>${esc(o)}</span></div>`).join('')}
+                </div>
+              `;
+            } else if (it.kind === 'pathway') {
+              optsHtml = `
+                <div class="bank-options-box">
+                  <div style="font-size:0.84rem;color:var(--ink-secondary);"><strong>Start:</strong> ${esc(d.startGiven)}</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+                    ${d.bank.map(step => `<span class="pathway-chip" style="cursor:default;">${esc(step)}</span>`).join('')}
+                  </div>
+                </div>
+              `;
+            } else {
+              optsHtml = `
+                <div class="bank-options-box">
+                  <div style="font-size:0.86rem;color:var(--ink-secondary);"><strong>Rubric Breakdown (${d.marks} marks total):</strong> ${d.rubric.map(r => `${esc(r.criterion)} (${r.pts}m)`).join(' · ')}</div>
+                </div>
+              `;
+            }
+          }
+
           let revealHtml = '';
-          if (isOpen) {
+          if (ansOpen) {
             if (it.kind === 'mcq') {
               revealHtml = `
                 <div class="bank-reveal-box">
                   <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;">
-                    ${d.options.map((o, oi) => `<div style="font-size:0.88rem;${oi === d.answer ? 'color:var(--sage);font-weight:700;' : 'color:var(--ink-muted);'}">${letters[oi]}. ${esc(o)}${oi === d.answer ? ' ✓' : ''}</div>`).join('')}
+                    ${d.options.map((o, oi) => `<div class="bank-opt-row ${oi === d.answer ? 'is-correct' : ''}"><strong>${letters[oi]}.</strong><span>${esc(o)}${oi === d.answer ? ' ✓' : ''}</span></div>`).join('')}
                   </div>
                   <div style="font-size:0.88rem;"><strong>Takeaway:</strong> ${esc(d.takeaway)}</div>
                   <ul class="reasoning-chain">${(d.chain || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
@@ -463,21 +578,26 @@ window.MEDUPractice = (function () {
             } else {
               revealHtml = `
                 <div class="bank-reveal-box">
-                  <div style="font-size:0.88rem;margin-bottom:8px;"><strong>Model Answer:</strong> ${esc(d.modelAnswer)}</div>
-                  <ul class="reasoning-chain">${d.rubric.map(r => `<li><strong>${esc(r.criterion)} (${r.pts}m):</strong> ${esc(r.text)}</li>`).join('')}</ul>
+                  <strong style="font-size:0.88rem;">Key-Point Model Answer:</strong>
+                  ${formatSkimmableModel(d.modelAnswer)}
+                  <ul class="reasoning-chain" style="margin-top:10px;">${d.rubric.map(r => `<li><strong>${esc(r.criterion)} (${r.pts}m):</strong> ${esc(r.text)}</li>`).join('')}</ul>
                 </div>
               `;
             }
           }
+
+          const optBtnLabel = it.kind === 'mcq' ? (optsOpen ? 'Hide Options' : 'Show Options') : (it.kind === 'pathway' ? (optsOpen ? 'Hide Steps' : 'Show Steps') : (optsOpen ? 'Hide Marks' : 'Show Marks'));
 
           return `
             <div class="bank-item" style="--i:${idx}">
               ${renderMetaBadges(d, typeLbl)}
               <div class="bank-item-stem">${esc(it.kind === 'saq' ? d.title + ': ' + d.prompt : it.title)}</div>
               <div class="bank-item-actions">
-                <button class="btn btn-secondary btn-sm" data-bank-toggle="${it.id}">${isOpen ? 'Hide Answer' : 'Reveal Answer'}</button>
+                <button class="btn btn-secondary btn-sm" data-bank-opts="${it.id}">${optBtnLabel}</button>
+                <button class="btn btn-secondary btn-sm" data-bank-ans="${it.id}">${ansOpen ? 'Hide Answer' : 'Reveal Answer'}</button>
                 <button class="btn btn-ghost btn-sm" data-bank-practice-kind="${it.kind}" data-bank-practice-id="${it.id}">Practice This →</button>
               </div>
+              ${optsHtml}
               ${revealHtml}
             </div>
           `;
@@ -485,7 +605,7 @@ window.MEDUPractice = (function () {
 
     return `
       <div class="bank-toolbar">
-        <input type="search" id="bank-search-input" class="bank-search" placeholder="Search anatomy terms, past paper year (e.g. 2024-25, Midterm), or slide..." value="${esc(bankState.query)}" />
+        <input type="search" id="bank-search-input" class="bank-search" placeholder="Search by ID (#MCQ-01-05, #PW-01, #SAQ-02), anatomy term, or year (2024-25)..." value="${esc(bankState.query)}" />
         <select id="bank-type-filter" class="select-input">
           <option value="all" ${bankState.type === 'all' ? 'selected' : ''}>All Types</option>
           <option value="mcq" ${bankState.type === 'mcq' ? 'selected' : ''}>MCQs (${window.MEDU.mcqs.length})</option>
@@ -513,8 +633,10 @@ window.MEDUPractice = (function () {
     session.selectedOpt = null;
     session.pathwayPicked = [];
     session.pathwayResult = null;
+    session.saqDraft = '';
     session.saqRevealed = false;
     session.saqChecked = {};
+    session.saqQuality = {};
     session.saqSaved = false;
     session.idx++;
     if (session.idx >= session.queue.length) {
@@ -543,6 +665,36 @@ window.MEDUPractice = (function () {
     bindEvents(container);
   }
 
+  function tryResolveMatch(m, container) {
+    if (m.selectedLeft === null || m.selectedRight === null) {
+      render(container);
+      return;
+    }
+    if (m.selectedLeft === m.selectedRight) {
+      m.matched[m.selectedLeft] = true;
+      m.selectedLeft = null;
+      m.selectedRight = null;
+      window.MEDUState.playTone('correct');
+      if (Object.keys(m.matched).length === m.pairs.length) {
+        session.xpEarned += 15;
+        window.MEDUState.awardXP(15);
+        window.MEDUApp.updateHud();
+      }
+      render(container);
+    } else {
+      window.MEDUState.playTone('wrong');
+      const lEl = container.querySelector(`[data-match-left="${m.selectedLeft}"]`);
+      const rEl = container.querySelector(`[data-match-right="${m.selectedRight}"]`);
+      if (lEl) lEl.classList.add('is-wrong');
+      if (rEl) rEl.classList.add('is-wrong');
+      setTimeout(() => {
+        m.selectedLeft = null;
+        m.selectedRight = null;
+        render(container);
+      }, 300);
+    }
+  }
+
   function bindEvents(container) {
     container.querySelectorAll('[data-prac-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -562,12 +714,12 @@ window.MEDUPractice = (function () {
       });
     });
 
-    // Live Practice Dock controls (immediately updates & pops out a matching question!)
+    // Live Practice Dock controls
     container.querySelectorAll('[data-toggle-type]').forEach(btn => {
       btn.addEventListener('click', () => {
         const t = btn.dataset.toggleType;
         const activeCount = Object.values(cfg.types).filter(Boolean).length;
-        if (cfg.types[t] && activeCount <= 1) return; // keep at least 1 type active
+        if (cfg.types[t] && activeCount <= 1) return;
         cfg.types[t] = !cfg.types[t];
         startSession();
         render(container);
@@ -605,7 +757,7 @@ window.MEDUPractice = (function () {
           const gain = 10 + (session.combo >= 3 ? 5 : 0);
           session.xpEarned += gain;
           window.MEDUState.awardXP(gain);
-          window.MEDUState.playTone(session && session.combo >= 3 ? 'combo' : 'correct');
+          window.MEDUState.playTone(session.combo >= 3 ? 'combo' : 'correct');
         } else {
           session.combo = 0;
           window.MEDUState.markMistake(q.id);
@@ -621,7 +773,6 @@ window.MEDUPractice = (function () {
         const rating = parseInt(btn.dataset.fsrs, 10);
         const q = session.queue[session.idx].data;
         window.MEDUState.reviewCard(q.id, rating);
-        // reviewCard clears mistake automatically when rating >= 3
         advanceItem();
       });
     });
@@ -654,7 +805,7 @@ window.MEDUPractice = (function () {
           session.combo++;
           session.xpEarned += 20;
           window.MEDUState.awardXP(20);
-          window.MEDUState.playTone(session && session.combo >= 3 ? 'combo' : 'correct');
+          window.MEDUState.playTone(session.combo >= 3 ? 'combo' : 'correct');
         } else {
           session.combo = 0;
           window.MEDUState.playTone('wrong');
@@ -664,38 +815,29 @@ window.MEDUPractice = (function () {
       });
     }
 
-    // Active Match Pairs
+    // Active Match Pairs (Bidirectional: Left->Right OR Right->Left)
     container.querySelectorAll('[data-match-left]').forEach(btn => {
       btn.addEventListener('click', () => {
         const m = session.queue[session.idx];
-        m.selectedLeft = parseInt(btn.dataset.matchLeft, 10);
-        render(container);
+        const lIdx = parseInt(btn.dataset.matchLeft, 10);
+        m.selectedLeft = (m.selectedLeft === lIdx) ? null : lIdx;
+        tryResolveMatch(m, container);
       });
     });
     container.querySelectorAll('[data-match-right]').forEach(btn => {
       btn.addEventListener('click', () => {
         const m = session.queue[session.idx];
-        if (m.selectedLeft === null) return;
         const rIdx = parseInt(btn.dataset.matchRight, 10);
-        if (rIdx === m.selectedLeft) {
-          m.matched[rIdx] = true;
-          m.selectedLeft = null;
-          window.MEDUState.playTone(session && session.combo >= 3 ? 'combo' : 'correct');
-          if (Object.keys(m.matched).length === m.pairs.length) {
-            session.xpEarned += 15;
-            window.MEDUState.awardXP(15);
-            window.MEDUApp.updateHud();
-          }
-          render(container);
-        } else {
-          btn.classList.add('is-wrong');
-          window.MEDUState.playTone('wrong');
-          setTimeout(() => { m.selectedLeft = null; render(container); }, 320);
-        }
+        m.selectedRight = (m.selectedRight === rIdx) ? null : rIdx;
+        tryResolveMatch(m, container);
       });
     });
 
-    // Active SAQ (merged cleanly into Practice)
+    // Active SAQ — preserves typed draft in textarea, auto-calculates content + 1-tap quality pills
+    const saqDraftEl = container.querySelector('#saq-draft-input');
+    if (saqDraftEl) {
+      saqDraftEl.addEventListener('input', () => { session.saqDraft = saqDraftEl.value; });
+    }
     const inlineSaqRev = container.querySelector('#btn-inline-saq-reveal');
     if (inlineSaqRev) inlineSaqRev.addEventListener('click', () => { session.saqRevealed = true; render(container); });
     container.querySelectorAll('.inline-saq-chk').forEach(chk => {
@@ -704,22 +846,29 @@ window.MEDUPractice = (function () {
         render(container);
       });
     });
-    const saqSaveNext = container.querySelector('#btn-saq-save-next');
-    if (saqSaveNext) {
-      saqSaveNext.addEventListener('click', () => {
-        if (!session.saqSaved) {
-          const saq = session.queue[session.idx].data;
-          const score = saq.rubric.reduce((sum, r, i) => sum + (session.saqChecked[i] ? r.pts : 0), 0);
-          window.MEDUState.saveSaqScore(saq.id, score, saq.marks);
-          session.xpEarned += 25;
-          window.MEDUState.awardXP(25);
-          window.MEDUState.playTone(session && session.combo >= 3 ? 'combo' : 'correct');
-          window.MEDUApp.updateHud();
-          session.saqSaved = true;
-        }
-        advanceItem();
+    container.querySelectorAll('[data-qidx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        session.saqQuality[btn.dataset.qidx] = parseInt(btn.dataset.qpts, 10);
+        render(container);
       });
-    }
+    });
+    const saveSaqHandler = () => {
+      if (!session.saqSaved) {
+        const saq = session.queue[session.idx].data;
+        const scores = computeSaqScores(saq);
+        window.MEDUState.saveSaqScore(saq.id, scores.total, scores.max);
+        session.xpEarned += 25;
+        window.MEDUState.awardXP(25);
+        window.MEDUState.playTone('correct');
+        window.MEDUApp.updateHud();
+        session.saqSaved = true;
+      }
+      advanceItem();
+    };
+    const saqSaveNext = container.querySelector('#btn-saq-save-next');
+    if (saqSaveNext) saqSaveNext.addEventListener('click', saveSaqHandler);
+    const saqSaveBottom = container.querySelector('#btn-saq-save-next-bottom');
+    if (saqSaveBottom) saqSaveBottom.addEventListener('click', saveSaqHandler);
 
     const nextBtn = container.querySelector('#btn-next-item');
     if (nextBtn) nextBtn.addEventListener('click', advanceItem);
@@ -742,10 +891,18 @@ window.MEDUPractice = (function () {
     const bsrc = container.querySelector('#bank-source-filter');
     if (bsrc) bsrc.addEventListener('change', () => { bankState.source = bsrc.value; render(container); });
 
-    container.querySelectorAll('[data-bank-toggle]').forEach(btn => {
+    container.querySelectorAll('[data-bank-opts]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const id = btn.dataset.bankToggle;
-        bankState.expanded[id] = !bankState.expanded[id];
+        const id = btn.dataset.bankOpts;
+        bankState.showOpts[id] = !bankState.showOpts[id];
+        if (bankState.showOpts[id]) bankState.showAns[id] = false;
+        render(container);
+      });
+    });
+    container.querySelectorAll('[data-bank-ans]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.bankAns;
+        bankState.showAns[id] = !bankState.showAns[id];
         render(container);
       });
     });
