@@ -199,15 +199,14 @@ window.MEDUPractice = (function () {
   }
 
   function renderFsrsBar(cardId) {
-    const ivls = window.MEDUState.previewIntervals(cardId);
-    const fmt = d => d < 1 ? `${Math.round(d * 24)}h` : `${Math.round(d)}d`;
+    const fmt = r => window.MEDUState.formatInterval(window.MEDUState.previewFSRS(cardId, r).intervalDays);
     return `
       <div class="fsrs-prompt">Rate recall confidence to schedule next FSRS review:</div>
       <div class="fsrs-bar">
-        <button class="fsrs-btn" data-fsrs="1"><strong>Again</strong><span>${fmt(ivls[1])}</span></button>
-        <button class="fsrs-btn" data-fsrs="2"><strong>Hard</strong><span>${fmt(ivls[2])}</span></button>
-        <button class="fsrs-btn" data-fsrs="3"><strong>Good</strong><span>${fmt(ivls[3])}</span></button>
-        <button class="fsrs-btn" data-fsrs="4"><strong>Easy</strong><span>${fmt(ivls[4])}</span></button>
+        <button class="fsrs-btn" data-fsrs="1"><strong>Again</strong><span>${fmt(1)}</span></button>
+        <button class="fsrs-btn" data-fsrs="2"><strong>Hard</strong><span>${fmt(2)}</span></button>
+        <button class="fsrs-btn" data-fsrs="3"><strong>Good</strong><span>${fmt(3)}</span></button>
+        <button class="fsrs-btn" data-fsrs="4"><strong>Easy</strong><span>${fmt(4)}</span></button>
       </div>
     `;
   }
@@ -604,11 +603,11 @@ window.MEDUPractice = (function () {
           const gain = 10 + (session.combo >= 3 ? 5 : 0);
           session.xpEarned += gain;
           window.MEDUState.awardXP(gain);
-          window.MEDUState.playTone('good');
+          window.MEDUState.playTone(session && session.combo >= 3 ? 'combo' : 'correct');
         } else {
           session.combo = 0;
-          window.MEDUState.recordMistake(q.id);
-          window.MEDUState.playTone('bad');
+          window.MEDUState.markMistake(q.id);
+          window.MEDUState.playTone('wrong');
         }
         window.MEDUApp.updateHud();
         render(container);
@@ -620,7 +619,7 @@ window.MEDUPractice = (function () {
         const rating = parseInt(btn.dataset.fsrs, 10);
         const q = session.queue[session.idx].data;
         window.MEDUState.reviewCard(q.id, rating);
-        if (rating >= 3) window.MEDUState.clearMistake(q.id);
+        // reviewCard clears mistake automatically when rating >= 3
         advanceItem();
       });
     });
@@ -653,10 +652,10 @@ window.MEDUPractice = (function () {
           session.combo++;
           session.xpEarned += 20;
           window.MEDUState.awardXP(20);
-          window.MEDUState.playTone('good');
+          window.MEDUState.playTone(session && session.combo >= 3 ? 'combo' : 'correct');
         } else {
           session.combo = 0;
-          window.MEDUState.playTone('bad');
+          window.MEDUState.playTone('wrong');
         }
         window.MEDUApp.updateHud();
         render(container);
@@ -679,7 +678,7 @@ window.MEDUPractice = (function () {
         if (rIdx === m.selectedLeft) {
           m.matched[rIdx] = true;
           m.selectedLeft = null;
-          window.MEDUState.playTone('good');
+          window.MEDUState.playTone(session && session.combo >= 3 ? 'combo' : 'correct');
           if (Object.keys(m.matched).length === m.pairs.length) {
             session.xpEarned += 15;
             window.MEDUState.awardXP(15);
@@ -688,7 +687,7 @@ window.MEDUPractice = (function () {
           render(container);
         } else {
           btn.classList.add('is-wrong');
-          window.MEDUState.playTone('bad');
+          window.MEDUState.playTone('wrong');
           setTimeout(() => { m.selectedLeft = null; render(container); }, 320);
         }
       });
@@ -712,7 +711,7 @@ window.MEDUPractice = (function () {
           window.MEDUState.saveSaqScore(saq.id, score, saq.marks);
           session.xpEarned += 25;
           window.MEDUState.awardXP(25);
-          window.MEDUState.playTone('good');
+          window.MEDUState.playTone(session && session.combo >= 3 ? 'combo' : 'correct');
           window.MEDUApp.updateHud();
           session.saqSaved = true;
         }
