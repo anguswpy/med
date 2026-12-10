@@ -46,17 +46,13 @@ window.MEDUApp = (function () {
     if (goalEl) goalEl.value = String(s.dailyGoal || 120);
     const sndEl = document.getElementById('setting-sound');
     if (sndEl) sndEl.checked = s.sound !== false;
+    const fChk = document.getElementById('setting-focus');
+    if (fChk) fChk.checked = !!s.focusMode;
 
     document.querySelectorAll('[data-set-theme]').forEach(btn => {
       btn.classList.toggle('is-active', btn.dataset.setTheme === theme);
     });
-    const themeBtn = document.getElementById('btn-theme');
-    if (themeBtn) {
-      themeBtn.title = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
-      themeBtn.innerHTML = theme === 'dark'
-        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
-        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-    }
+    
   }
 
   function unitReadStats(id, st) {
@@ -108,7 +104,7 @@ window.MEDUApp = (function () {
 
     let heroTitle = `Continue Unit ${st.lastUnit}: ${window.MEDU.units[st.lastUnit]?.shortTitle || 'Respiratory'}`;
     let heroSub = 'Pick your exact question types (MCQ, Pathway, Match Pairs, SAQ) or browse all 120 questions with slide & past-paper citations.';
-    let heroActionLabel = 'Open Practice Builder';
+    let heroActionLabel = 'Start Practicing';
     let heroMode = 'sprint';
 
     if (dueIds.length > 0) {
@@ -170,7 +166,6 @@ window.MEDUApp = (function () {
         <div class="hero-actions">
           <button class="btn btn-primary" id="hero-primary-btn">${heroActionLabel}</button>
           <button class="btn btn-secondary" id="hero-bank-btn">Browse Question Bank</button>
-          <button class="btn btn-secondary" id="hero-saq-btn">SAQ Studio</button>
         </div>
       </section>
 
@@ -209,14 +204,12 @@ window.MEDUApp = (function () {
     `;
 
     document.getElementById('hero-primary-btn').addEventListener('click', () => {
-      if (heroMode === 'due') goPractice({ tab: 'builder', customMcqIds: dueIds });
-      else if (heroMode === 'mistakes') goPractice({ tab: 'builder', customMcqIds: mistakeIds });
-      else goPractice({ tab: 'builder', scope: st.lastUnit });
+      if (heroMode === 'due') goPractice({ tab: 'practice', customMcqIds: dueIds });
+      else if (heroMode === 'mistakes') goPractice({ tab: 'practice', customMcqIds: mistakeIds });
+      else goPractice({ tab: 'practice', scope: st.lastUnit, startSession: true });
     });
     const bankBtn = document.getElementById('hero-bank-btn');
     if (bankBtn) bankBtn.addEventListener('click', () => goPractice({ tab: 'bank' }));
-    const saqBtn = document.getElementById('hero-saq-btn');
-    if (saqBtn) saqBtn.addEventListener('click', () => goPractice({ tab: 'saq' }));
     container.querySelectorAll('[data-ov-filter]').forEach(b => {
       b.addEventListener('click', () => { overviewFilter = b.dataset.ovFilter; renderOverview(container); });
     });
@@ -224,7 +217,7 @@ window.MEDUApp = (function () {
       b.addEventListener('click', () => { window.MEDUStudy.setUnit(b.dataset.openUnit); navigate('study'); });
     });
     container.querySelectorAll('[data-sprint-unit]').forEach(b => {
-      b.addEventListener('click', () => goPractice({ tab: 'builder', unit: b.dataset.sprintUnit, startSession: true }));
+      b.addEventListener('click', () => goPractice({ tab: 'practice', unit: b.dataset.sprintUnit, startSession: true }));
     });
   }
 
@@ -304,13 +297,6 @@ window.MEDUApp = (function () {
       btn.addEventListener('click', () => navigate(btn.dataset.nav));
     });
 
-    const themeBtn = document.getElementById('btn-theme');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const cur = window.MEDUState.get().settings.theme === 'light' ? 'light' : 'dark';
-        setTheme(cur === 'dark' ? 'light' : 'dark');
-      });
-    }
 
     document.querySelectorAll('[data-set-theme]').forEach(btn => {
       btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
@@ -322,7 +308,12 @@ window.MEDUApp = (function () {
       window.MEDUState.save();
       applySettingsToDom();
     };
-    document.getElementById('btn-focus').addEventListener('click', toggleFocus);
+    const focusChk = document.getElementById('setting-focus');
+    if (focusChk) focusChk.addEventListener('change', e => {
+      window.MEDUState.get().settings.focusMode = e.target.checked;
+      window.MEDUState.save();
+      applySettingsToDom();
+    });
 
     const drawer = document.getElementById('settings-drawer');
     const backdrop = document.getElementById('drawer-backdrop');
@@ -363,6 +354,9 @@ window.MEDUApp = (function () {
         if (['1', '2', '3', '4', '5'].includes(e.key)) {
           const opt = document.querySelector(`.option-btn[data-opt="${parseInt(e.key, 10) - 1}"]:not(:disabled)`);
           if (opt) opt.click();
+        } else if (e.key === 'ArrowRight') {
+          const skip = document.querySelector('#btn-next-item') || document.querySelector('#btn-skip-item');
+          if (skip) skip.click();
         } else if (e.key === 'Enter') {
           const nextBtn = document.querySelector('#btn-next-item') || document.querySelector('.fsrs-btn[data-fsrs="3"]');
           if (nextBtn) nextBtn.click();
