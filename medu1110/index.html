@@ -207,7 +207,8 @@ button { cursor: pointer; }
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
   padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
 }
-.study-column { min-width: 0; width: 100%; max-width: 960px; margin: 0 auto; animation: riseIn var(--dur-ui) var(--ease-out) both; }
+.study-column { min-width: 0; width: 100%; max-width: 960px; margin: 0 auto; }
+.study-column.is-unit-enter { animation: riseIn var(--dur-ui) var(--ease-out) both; }
 .practice-shell, .review-shell { max-width: 820px; margin: 0 auto; }
 
 /* Interruptible iOS-style Settings Drawer (Emil Kowalski --ease-drawer) */
@@ -406,7 +407,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .exam-radar {
   background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--crimson);
   border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 20px;
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
 }
 .exam-radar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .exam-radar h3 { color: var(--crimson); font-size: 1.05rem; }
@@ -416,8 +416,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .study-section {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
   padding: 20px 22px; margin-bottom: 18px;
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
 }
 .study-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .chunk-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
@@ -450,7 +448,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .schematic-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
   padding: 16px 18px; margin-bottom: 18px;
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
 }
 .schematic-card svg { width: 100%; height: auto; display: block; margin-top: 10px; }
 
@@ -489,7 +486,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .question-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
   padding: 24px 26px; box-shadow: var(--shadow-sm);
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
 }
 .question-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 0.82rem; color: var(--ink-muted); }
 .question-stem { font-size: 1.06rem; font-weight: 600; color: var(--ink); margin-bottom: 18px; max-width: var(--max-read); }
@@ -522,8 +518,22 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 
 .feedback-panel {
   margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
 }
+.feedback-box {
+  margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--border); background: var(--surface-subtle);
+  font-size: 0.92rem; line-height: 1.5; color: var(--ink);
+}
+.feedback-box.is-correct {
+  border-color: var(--sage); background: var(--sage-soft);
+}
+.feedback-box.is-wrong {
+  border-color: var(--crimson); background: var(--crimson-soft);
+}
+.feedback-box strong { color: var(--ink); }
+.feedback-box.is-correct strong { color: var(--sage); }
+.feedback-box.is-wrong strong { color: var(--crimson); }
+.reasoning-chain { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; color: var(--ink-secondary); }
 .feedback-takeaway { font-weight: 600; margin-bottom: 8px; }
 .feedback-chain { margin: 0 0 10px; padding-left: 18px; font-size: 0.9rem; color: var(--ink-secondary); }
 
@@ -552,8 +562,9 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-tap) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 .pathway-chip:active:not(:disabled) { transform: scale(0.95); }
-.pathway-slots .pathway-chip:not(.is-given) { animation: popSpring var(--dur-fast) var(--ease-spring) both; }
 .pathway-chip.is-given { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); font-weight: 600; }
+.pathway-chip.is-correct { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); font-weight: 700; }
+.pathway-chip.is-wrong { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); font-weight: 700; animation: microShake 240ms var(--ease-out) both; }
 .pathway-chip.is-used { opacity: 0.3; pointer-events: none; transform: scale(0.96); }
 .pathway-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
@@ -569,12 +580,18 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .match-tile.is-matched {
   border-color: var(--sage); background: var(--sage-soft); color: var(--sage);
   opacity: 0.65; pointer-events: none;
-  animation: pulseCorrect 220ms var(--ease-spring) both;
 }
-.match-tile.is-error {
-  border-color: var(--crimson); background: var(--crimson-soft);
-  animation: microShake 240ms var(--ease-out) both;
+.match-tile.is-error,
+.match-tile.is-wrong {
+  border-color: var(--crimson); background: var(--crimson-soft); color: var(--crimson);
+  animation: microShake 260ms var(--ease-out) both;
 }
+.match-status-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+  border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+}
+.match-status-pill.is-wrong { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson); }
+.match-status-pill.is-correct { background: var(--sage-soft); color: var(--sage); border: 1px solid var(--sage); }
 
 /* === SAQ Studio & Settings === */
 .saq-textarea {
@@ -820,8 +837,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 15px 18px;
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
-  animation-delay: calc(min(var(--i, 0), 12) * 24ms);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
 .bank-item-stem {
@@ -2484,8 +2499,8 @@ window.MEDU.mcqs = [
     "stem": "During swallowing, which anatomical structure elevates to seal off the nasopharynx and prevent food or liquid from entering the nasal cavity?",
     "options": [
       "Vestibular folds",
-      "Epiglottis",
-      "Palatine tonsils",
+      "Epiglottic cartilage",
+      "Palatine tonsillar folds",
       "Soft palate and uvula",
       "Cricoid cartilage"
     ],
@@ -2628,11 +2643,11 @@ window.MEDU.mcqs = [
     "patternTag": "Midterm 2026–27 Style · Lung Surfaces & Hilum",
     "stem": "On which surface of the lung is the pulmonary hilum (root of the lung) located, transmitting the main bronchus, pulmonary artery, and pulmonary veins?",
     "options": [
-      "Apex (cervical dome)",
-      "Mediastinal (medial) surface",
+      "Cervical apex dome",
+      "Mediastinal surface",
       "Inferior border",
       "Costal surface",
-      "Diaphragmatic surface"
+      "Diaphragmatic (inferior) surface"
     ],
     "answer": 1,
     "takeaway": "The hilum lies on the mediastinal (medial) surface of each lung facing the heart and great vessels.",
@@ -2889,11 +2904,11 @@ window.MEDU.mcqs = [
     "patternTag": "Coronary Artery Territory",
     "stem": "Angiography reveals complete occlusion of the anterior interventricular (left anterior descending, LAD) artery. Which myocardial regions are most at risk of infarction?",
     "options": [
-      "Right atrium and SA node only",
+      "Right atrium, SA node, and anterior right ventricular wall",
       "Posterior wall of the right ventricle and AV node",
       "Lateral wall of the left atrium and pulmonary trunk",
       "Inferior diaphragmatic surface of the right ventricle only",
-      "Anterior walls of both ventricles and anterior two-thirds of the interventricular septum"
+      "Anterior ventricular walls and anterior interventricular septum"
     ],
     "answer": 4,
     "takeaway": "The LAD (anterior interventricular branch of the LCA) supplies the anterior ventricular walls and the anterior two-thirds of the interventricular septum.",
@@ -2947,9 +2962,9 @@ window.MEDU.mcqs = [
     "patternTag": "Cardiac Conduction System",
     "stem": "Why is the physiological conduction delay at the atrioventricular (AV) node essential for normal cardiac output?",
     "options": [
-      "It ensures complete atrial contraction and ventricular filling before ventricular systole",
+      "It lets the atria finish contracting before ventricular systole",
       "It synchronizes closure of the aortic and mitral valves",
-      "It prevents electrical impulses from reaching the Purkinje fibers",
+      "It prevents electrical impulses from reaching Purkinje fibers too early",
       "It allows the ventricles to contract before the atria",
       "It slows the intrinsic pacemaker rate of the SA node"
     ],
@@ -2976,8 +2991,8 @@ window.MEDU.mcqs = [
     "patternTag": "Pericardium & Cardiac Tamponade",
     "stem": "A stab wound to the chest causes rapid bleeding into the pericardial cavity (hemopericardium). Why does the outer fibrous pericardium worsen hemodynamic collapse in cardiac tamponade?",
     "options": [
-      "It directly compresses the pulmonary veins inside the lung hilum",
-      "It is tough and inelastic, restricting ventricular filling as pressure rises",
+      "It directly compresses both pulmonary veins inside the lung hilum",
+      "It is inelastic and limits ventricular filling as pressure rises",
       "It secretes excess serous fluid in response to trauma",
       "It is fused directly to the epicardium with no intervening space",
       "It is highly elastic and expands to trap large volumes of blood"
@@ -3125,7 +3140,7 @@ window.MEDU.mcqs = [
       "The right lymphatic duct drains the entire abdomen and pelvis",
       "Lymph from the stomach bypasses lymph nodes to enter the spleen",
       "The cisterna chyli empties directly into the left external jugular vein",
-      "The thoracic duct drains all regions below the diaphragm into the left venous angle"
+      "The thoracic duct drains subdiaphragmatic lymph to the left venous angle"
     ],
     "answer": 4,
     "takeaway": "The thoracic duct drains both lower limbs, the abdomen/pelvis, and the left side of the thorax, head, neck, and upper limb into the left venous angle.",
@@ -3210,8 +3225,8 @@ window.MEDU.mcqs = [
     "options": [
       "To prevent lymph from entering the medullary sinuses",
       "To redirect red blood cells into the cortical lymphoid follicles",
-      "To slow lymph flow, maximizing time for macrophages and lymphocytes to filter antigens",
-      "To allow lymph to exit backward through the capsule during infection",
+      "To slow lymph flow so immune cells have time to filter antigens",
+      "To allow lymph to exit backward through the capsule during acute infection",
       "To accelerate lymph velocity directly into the venous circulation"
     ],
     "answer": 2,
@@ -3239,7 +3254,7 @@ window.MEDU.mcqs = [
     "options": [
       "Serves as the primary site of T-lymphocyte maturation before puberty",
       "Absorbs dietary lipids directly via intestinal lacteals",
-      "Filters blood, recycles aged erythrocytes, and lacks afferent lymphatic vessels",
+      "Filters blood, recycles aged RBCs, and has no afferent lymphatics",
       "Filters lymph and contains afferent lymphatic vessels",
       "Contains Hassall corpuscles and secretes thymosin hormones"
     ],
@@ -3298,7 +3313,7 @@ window.MEDU.mcqs = [
       "It filters circulating lymph via abundant afferent lymphatic vessels",
       "It is located in the left upper abdominal quadrant beneath ribs 9–11",
       "It enlarges continuously throughout old age to boost T-cell output",
-      "It lies in the superior/anterior mediastinum and undergoes fatty involution after puberty",
+      "It sits in the superior mediastinum and involutes after puberty",
       "It contains prominent B-cell germinal centers in its outer cortex"
     ],
     "answer": 3,
@@ -3326,8 +3341,8 @@ window.MEDU.mcqs = [
     "options": [
       "Thymus, cisterna chyli, and thoracic duct",
       "Cervical, axillary, and inguinal lymph nodes",
-      "Peyer patches, appendix, and splenic white pulp",
-      "Pharyngeal (adenoid), palatine, lingual, and tubal tonsils",
+      "Peyer patches, vermiform appendix, and splenic white pulp",
+      "Pharyngeal, palatine, lingual, and tubal tonsils",
       "Mediastinal, hilar, and mesenteric lymph nodes"
     ],
     "answer": 3,
@@ -3383,9 +3398,9 @@ window.MEDU.mcqs = [
     "stem": "A stroke selectively damages the precentral gyrus of the left frontal lobe. Which neurological deficit is most directly expected?",
     "options": [
       "Complete blindness in the right visual hemifield",
-      "Contralateral spastic paralysis of voluntary skeletal muscles on the right",
+      "Contralateral spastic paralysis of right skeletal muscles",
       "Loss of auditory perception in the contralateral ear",
-      "Inability to comprehend spoken language despite fluent speech",
+      "Inability to comprehend spoken language despite fluent speech output",
       "Loss of tactile sensation on the right side of the body"
     ],
     "answer": 1,
@@ -3617,8 +3632,8 @@ window.MEDU.mcqs = [
       "The subarachnoid space terminates at the level of L1/L2",
       "There are no meninges present inferior to the L2 vertebra",
       "The epidural venous plexus is completely absent below L3",
-      "The spinal cord ends at L1/L2 (conus medullaris), leaving floating cauda equina roots below",
-      "CSF is exclusively secreted within the lumbar cistern below L3"
+      "The cord ends at L1/L2, leaving floating cauda equina roots below",
+      "CSF is exclusively secreted and reabsorbed within the lumbar cistern below L3"
     ],
     "answer": 3,
     "takeaway": "The adult spinal cord ends at L1/L2 (conus medullaris), while the dural/subarachnoid sac continues to S2 — so a needle at L3/L4 or L4/L5 enters the lumbar cistern without piercing the cord.",
@@ -3643,10 +3658,10 @@ window.MEDU.mcqs = [
     "patternTag": "Midterm 2026–27 Style · UMN vs LMN Lesion",
     "stem": "A patient presents with flaccid paralysis, severe muscle atrophy, fasciculations, and absent deep tendon reflexes in the right lower limb. Where is the lesion located?",
     "options": [
-      "Lower motor neurons in the right anterior horn or peripheral nerve",
+      "Lower motor neurons in the right anterior horn",
       "Sensory neurons in the right dorsal root ganglion",
       "Upper motor neurons in the left precentral gyrus",
-      "Upper motor neurons in the right internal capsule",
+      "Upper motor neurons descending through the right internal capsule",
       "Cerebellar Purkinje neurons in the right hemisphere"
     ],
     "answer": 0,
@@ -3674,7 +3689,7 @@ window.MEDU.mcqs = [
     "options": [
       "Lateral corticospinal tract; decussates at the medullary pyramids",
       "Posterior spinocerebellar tract; decussates in the pons",
-      "Spinothalamic (anterolateral) tract; decussates in the spinal cord within 1–2 segments",
+      "Spinothalamic tract; decussates in the cord within 1–2 segments",
       "Dorsal column–medial lemniscus; decussates in the caudal medulla",
       "Dorsal column–medial lemniscus; decussates in the spinal cord at entry level"
     ],
@@ -3763,7 +3778,7 @@ window.MEDU.mcqs = [
       "CN V (Trigeminal) — muscles of facial expression; CN VII (Facial) — muscles of mastication",
       "CN IX (Glossopharyngeal) — tongue protrusion; CN XII (Hypoglossal) — gag reflex sensation",
       "CN X (Vagus) — sternocleidomastoid and trapezius; CN XI (Accessory) — thoracic/abdominal viscera",
-      "CN V (Trigeminal) — facial sensation and mastication; CN VII (Facial) — facial expression and anterior 2/3 taste"
+      "CN V — facial sensation & mastication; CN VII — facial expression & taste"
     ],
     "answer": 4,
     "takeaway": "CN V supplies general sensation to the face and motor to mastication; CN VII supplies muscles of facial expression and taste to the anterior 2/3 of the tongue.",
@@ -3850,7 +3865,7 @@ window.MEDU.mcqs = [
       "Phalanges and metacarpals of the hand",
       "Carpal and tarsal short bones",
       "Femur, tibia, and humerus",
-      "Flat bones of the cranial vault and most of the clavicle"
+      "Cranial vault flat bones and clavicle"
     ],
     "answer": 4,
     "takeaway": "Flat bones of the skull (frontal, parietal, occipital, temporal) and the clavicle form via intramembranous ossification; nearly all bones below the base of the skull form via endochondral ossification.",
@@ -3875,10 +3890,10 @@ window.MEDU.mcqs = [
     "patternTag": "Compact Bone Microanatomy",
     "stem": "In compact (cortical) bone, which microscopic channels run perpendicular to the long axis of the bone to connect adjacent central (Haversian) canals with the periosteum?",
     "options": [
-      "Perforating (Volkmann) canals",
+      "Volkmann (perforating) canals",
       "Sharpey collagen fibers",
       "Lacunae",
-      "Trabecular marrow spaces",
+      "Trabecular cancellous marrow spaces",
       "Canaliculi"
     ],
     "answer": 0,
@@ -3904,11 +3919,11 @@ window.MEDU.mcqs = [
     "patternTag": "Vertebral Column Curvatures & Atlas/Axis",
     "stem": "Which specialized feature of the axis (C2 vertebra) articulates with the anterior arch of the atlas (C1) to allow the \"no\" shaking rotation of the head?",
     "options": [
-      "Bifid spinous process",
+      "Bifid cervical spinous process",
       "Costal demifacet",
       "Sacral promontory",
       "Transverse foramen",
-      "Dens (odontoid process)"
+      "Odontoid process (dens)"
     ],
     "answer": 4,
     "takeaway": "The dens (odontoid process) of C2 (axis) projects upward as a pivot inside the ring of C1 (atlas) at the median atlantoaxial pivot joint.",
@@ -3962,11 +3977,11 @@ window.MEDU.mcqs = [
     "patternTag": "Synovial Joint Types & Shoulder vs Hip",
     "stem": "Why is the glenohumeral (shoulder) joint far more susceptible to dislocation than the hip (acetabulofemoral) joint?",
     "options": [
-      "The glenoid cavity is shallow and relies heavily on rotator cuff muscles rather than deep bony sockets",
+      "Its shallow glenoid cavity relies on rotator cuff muscles for stability",
       "The head of the humerus is smaller than the glenoid cavity",
       "The hip joint has no surrounding skeletal muscles to reinforce it",
       "The shoulder is a uniaxial hinge joint lacking a synovial capsule",
-      "The shoulder lacks any fibrocartilaginous labrum or capsular ligaments"
+      "The shoulder lacks any fibrocartilaginous labrum or reinforcing capsular ligaments"
     ],
     "answer": 0,
     "takeaway": "The shoulder sacrifices bony stability for wide range of motion: a large humeral head sits in a shallow glenoid cavity, stabilized dynamically by the rotator cuff (SITS).",
@@ -3993,7 +4008,7 @@ window.MEDU.mcqs = [
     "options": [
       "Lateral collateral ligament, posterior cruciate ligament, lateral meniscus",
       "Patellar ligament, fibular collateral ligament, lateral meniscus",
-      "Medial (tibial) collateral ligament, anterior cruciate ligament, medial meniscus",
+      "Medial collateral ligament, anterior cruciate ligament, medial meniscus",
       "Anterior cruciate ligament, posterior cruciate ligament, patellar tendon",
       "Medial collateral ligament, posterior cruciate ligament, lateral meniscus"
     ],
@@ -4020,9 +4035,9 @@ window.MEDU.mcqs = [
     "patternTag": "Three Muscle Tissue Types",
     "stem": "Which combination of histological features uniquely identifies cardiac muscle tissue under light microscopy?",
     "options": [
-      "Spindle-shaped non-striated cells, single central nucleus, involuntary",
+      "Spindle-shaped non-striated cells, single central nucleus, involuntary control",
       "Non-striated multinucleated fibers, rapid fatigue, somatic innervation",
-      "Branched striated cells, 1–2 central nuclei, intercalated discs with gap junctions",
+      "Branched striated cells, 1–2 central nuclei, intercalated discs",
       "Multinucleated peripheral nuclei, striated, voluntary control",
       "Long cylindrical non-branching fibers, intercalated discs, voluntary"
     ],
@@ -4167,7 +4182,7 @@ window.MEDU.mcqs = [
     "options": [
       "Embedded in the outer serosa; mediates somatic voluntary swallowing",
       "Within the submucosa; regulates local mucosal blood flow and gland secretion",
-      "Between the circular and longitudinal smooth muscle layers; regulates GI motility and peristalsis",
+      "Between circular and longitudinal muscle layers; regulates GI motility",
       "Along the luminal surface of enterocytes; detects mechanical stretch",
       "Inside the lamina propria of the mucosa; controls enzyme secretion"
     ],
@@ -4281,10 +4296,10 @@ window.MEDU.mcqs = [
     "patternTag": "Peritoneal Reflections & Retroperitoneal Organs",
     "stem": "Which group of abdominal organs is classified as RETROPERITONEAL (lying posterior to the parietal peritoneum rather than suspended by a mesentery)?",
     "options": [
-      "Kidneys, pancreas (head/body), ascending colon, and descending colon",
+      "Kidneys, pancreas, ascending and descending colon",
       "Stomach, spleen, and gallbladder",
       "Jejunum, ileum, and cecum",
-      "Stomach, jejunum, and transverse colon",
+      "Stomach, jejunum, ileum, and transverse colon",
       "Liver, spleen, and sigmoid colon"
     ],
     "answer": 0,
@@ -4314,7 +4329,7 @@ window.MEDU.mcqs = [
       "Plicae circulares in the ileum only; complete absence of villi in the duodenum",
       "Gastric rugae in the duodenum; epiploic appendages in the distal ileum",
       "Taeniae coli in the duodenum; haustra in the distal ileum",
-      "Brunner submucosal alkaline glands in the duodenum; Peyer patches in the distal ileum"
+      "Brunner glands in the duodenum; Peyer patches in the distal ileum"
     ],
     "answer": 4,
     "takeaway": "Duodenum has submucosal Brunner glands (alkaline mucus neutralizing gastric acid); distal ileum has aggregated lymphoid nodules called Peyer patches.",
@@ -4341,9 +4356,9 @@ window.MEDU.mcqs = [
     "options": [
       "Valves of Kerckring, lacteals, and microvilli",
       "Rugae, oblique muscle layer, and lesser omentum",
-      "Taeniae coli, haustra, and epiploic (omental) appendages",
+      "Taeniae coli, haustra, and epiploic appendages",
       "Villi, plicae circulares, and Peyer patches",
-      "Brunner glands, mesentery proper, and circular folds"
+      "Brunner glands, mesentery proper, and circular mucosal folds"
     ],
     "answer": 2,
     "takeaway": "The colon is identified grossly by three longitudinal muscle ribbons (taeniae coli), sacculations (haustra), and fat-filled peritoneal tags (epiploic appendages).",
@@ -4398,7 +4413,7 @@ window.MEDU.mcqs = [
     "stem": "A gallstone becomes impacted at the hepatopancreatic ampulla (ampulla of Vater). Which two fluids are simultaneously obstructed from entering the descending (2nd) part of the duodenum?",
     "options": [
       "Chyle from the thoracic duct and bile from the cystic duct",
-      "Bile from the common bile duct and exocrine pancreatic juice from the main pancreatic duct",
+      "Bile from the common bile duct and pancreatic juice",
       "Gastric hydrochloric acid and saliva",
       "Insulin from pancreatic islets and portal venous blood",
       "Brunner gland mucus and jejunal brush-border enzymes"
@@ -4429,7 +4444,7 @@ window.MEDU.mcqs = [
       "Splenic arteriole, portal venule, pancreatic ductule; both flow inward",
       "Hepatic vein, hepatic artery, central vein; bile flows inward toward central vein",
       "Central vein, Kupffer cell, bile ductule; blood flows outward toward portal triad",
-      "Portal venule, hepatic arteriole, bile ductule; bile flows outward toward portal triad",
+      "Portal venule, hepatic arteriole, bile ductule; bile flows outward",
       "Portal venule, hepatic vein, lacteal; bile flows parallel to blood toward IVC"
     ],
     "answer": 3,
@@ -4457,7 +4472,7 @@ window.MEDU.mcqs = [
     "options": [
       "The vermiform appendix migrates anatomically from the umbilicus to the right iliac fossa",
       "Rupture of the appendix immediately anesthetizes the visceral afferent fibers",
-      "Irritation spreads from visceral peritoneum to somatic pain fibers of the parietal peritoneum",
+      "Inflammation reaches somatic pain fibers of the parietal peritoneum",
       "Sympathetic splanchnic nerves provide pinpoint tactile localization in the cecum",
       "The vagus nerve directly innervates the abdominal wall skin at McBurney point"
     ],
@@ -4486,7 +4501,7 @@ window.MEDU.mcqs = [
     "options": [
       "Foregut (distal duodenum to proximal 2/3 transverse colon) — celiac trunk",
       "Foregut (cecum, appendix, and ascending colon) — celiac trunk",
-      "Midgut (distal duodenum through proximal 2/3 transverse colon) — superior mesenteric artery",
+      "Midgut (distal duodenum to 2/3 transverse colon) — SMA",
       "Hindgut (stomach, liver, pancreas, and spleen) — inferior mesenteric artery",
       "Midgut (distal 1/3 transverse colon to upper rectum) — superior mesenteric artery"
     ],
@@ -4575,7 +4590,7 @@ window.MEDU.mcqs = [
       "Podocytes, macula densa cells, and transitional epithelium",
       "Stratified squamous epithelium, lamina propria, and visceral peritoneum",
       "Simple cuboidal epithelium, thick muscularis, and peritubular capillaries",
-      "Fenestrated glomerular endothelium, fused basement membrane, and podocyte filtration slits"
+      "Fenestrated endothelium, basement membrane, podocyte slits"
     ],
     "answer": 4,
     "takeaway": "The glomerular filtration barrier consists of (1) fenestrated capillary endothelium, (2) negatively charged basement membrane, and (3) foot processes (pedicels) of visceral podocytes.",
@@ -4601,7 +4616,7 @@ window.MEDU.mcqs = [
     "stem": "A patient presents with severe colicky flank pain radiating to the groin caused by a ureteral calculus (kidney stone). Which set correctly lists the THREE anatomical sites of normal ureteral constriction where stones most commonly lodge?",
     "options": [
       "Ureteropelvic junction, renal vein crossing, and membranous urethra",
-      "Ureteropelvic junction, pelvic brim (crossing iliac vessels), and vesicoureteric junction (bladder wall)",
+      "Ureteropelvic junction, pelvic brim, and vesicoureteric junction",
       "Renal hilum, aortic bifurcation, and prostatic urethra",
       "Major calyx, mid-abdominal psoas crossing, and external urethral orifice",
       "Renal papilla, minor calyx, and bladder trigone"
@@ -4631,7 +4646,7 @@ window.MEDU.mcqs = [
     "options": [
       "It lacks any underlying detrusor smooth muscle layer",
       "It is lined by keratinized stratified squamous epithelium",
-      "Its mucosa is firmly bound to the underlying smooth muscle between the two ureteric orifices and internal urethral orifice",
+      "Its mucosa is tightly bound to the underlying detrusor muscle",
       "It is covered externally by visceral peritoneum on its inferior surface",
       "It is composed of hyaline cartilage rings to prevent collapse"
     ],
@@ -4687,7 +4702,7 @@ window.MEDU.mcqs = [
     "patternTag": "Spermatogenesis & Scrotal Temperature",
     "stem": "Which two muscles work together to regulate testicular temperature (~2–3°C below core body temperature) for optimal spermatogenesis?",
     "options": [
-      "Dartos (smooth) muscle and cremaster (skeletal) muscle",
+      "Dartos and cremaster muscles",
       "Internal oblique and rectus abdominis muscles",
       "Psoas major and pectineus muscles",
       "Ischiocavernosus and levator ani muscles",
@@ -4833,7 +4848,7 @@ window.MEDU.mcqs = [
     "stem": "In a female patient with a ruptured ectopic pregnancy, intraperitoneal blood accumulates in the most dependent recess of the abdominopelvic cavity when upright. What is the name of this peritoneal pouch?",
     "options": [
       "Vesicouterine pouch",
-      "Rectouterine pouch (pouch of Douglas)",
+      "Rectouterine pouch",
       "Rectovesical pouch",
       "Lesser sac (omental bursa)",
       "Subphrenic recess"
@@ -5364,34 +5379,54 @@ window.MEDU.saqs = [
     "id": "SAQ-01",
     "unit": "01",
     "title": "Pleural Cavity, Hemothorax & Safe Thoracentesis",
-    "marks": 10,
+    "marks": 9,
     "cite": "[S01 p.19–24 · Midterm Q7]",
     "prompt": "A 34-year-old motorcyclist suffers a blunt chest injury causing a right-sided hemothorax. (a) Describe the two layers of the pleura and explain why blood pools in the costodiaphragmatic recess when upright (4 marks). (b) State the exact anatomical site within an intercostal space where a chest drain should be inserted and justify why (4 marks). (c) Briefly explain how quiet inspiration expands the lungs (2 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Names parietal pleura (lines thoracic wall, mediastinum, diaphragm) and visceral pleura (adherent to lung surface), with the pleural cavity between them."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Parietal pleura lines the thoracic wall, mediastinum, and diaphragm"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Identifies the costodiaphragmatic recess as the most inferior/dependent gutter where costal and diaphragmatic parietal pleura meet, so gravity pools blood there first."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Visceral pleura tightly covers the lung surface (pleural cavity lies between them)"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Specifies inserting the needle/drain just superior to the upper border of the lower rib."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Costodiaphragmatic recess is the lowest/most dependent pleural gutter"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Explains that the intercostal neurovascular bundle (Vein, Artery, Nerve — VAN) runs in the costal groove along the inferior border of the upper rib and would be injured if inserted too high."
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Gravity pools pleural blood into this recess first when upright"
       },
       {
-        "criterion": "Organization",
-        "pts": 2,
-        "text": "Clearly links diaphragm contraction (phrenic nerve C3–C5) + external intercostals → increased thoracic volume → negative intrapulmonary pressure drawing air in."
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Insert chest drain immediately superior to the upper border of the lower rib"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Avoids the intercostal neurovascular bundle (V-A-N, superior to inferior)"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Bundle runs in the costal groove along the inferior border of the upper rib"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(c) Diaphragm (phrenic nerve C3–C5) and external intercostals contract to expand thoracic volume"
+      },
+      {
+        "criterion": "Point 9",
+        "pts": 1,
+        "text": "(c) Expanded volume lowers intrapulmonary pressure below atmospheric pressure, drawing air in"
       }
     ],
     "modelAnswer": "(a) The visceral pleura tightly covers the lung surface, whereas the parietal pleura lines the inner thoracic wall, mediastinum, and superior diaphragm; the potential space between them is the pleural cavity. The costodiaphragmatic recess is the lowest reflection between costal and diaphragmatic parietal pleura, so gravity draws pleural blood there first in an upright patient. (b) Insert the drain immediately superior to the upper border of the lower rib in the intercostal space to avoid the intercostal neurovascular bundle (V-A-N, superior to inferior) protected inside the costal groove along the inferior margin of the upper rib. (c) During quiet inspiration, the diaphragm (phrenic nerve, C3–C5) flattens downward and external intercostals elevate the ribs, expanding thoracic volume and lowering alveolar pressure below atmospheric pressure.",
@@ -5407,34 +5442,44 @@ window.MEDU.saqs = [
     "id": "SAQ-02",
     "unit": "01",
     "title": "Conducting vs. Respiratory Zones & Alveolar Surfactant",
-    "marks": 8,
+    "marks": 7,
     "cite": "[S01 p.11–14]",
     "prompt": "(a) Distinguish the conducting zone from the respiratory zone of the lower respiratory tract, naming the structural boundary between them and two histological changes that occur along the bronchial tree (5 marks). (b) Compare the structure and function of Type I and Type II alveolar pneumocytes (3 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Defines conducting zone (trachea through terminal bronchioles — air transport/warming/humidifying, no gas exchange) vs respiratory zone (respiratory bronchioles, alveolar ducts, alveolar sacs/alveoli — gas exchange)."
-      },
-      {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Describes progressive loss of hyaline cartilage (absent in bronchioles), increased relative smooth muscle, and transition from ciliated pseudostratified columnar to simple cuboidal/squamous epithelium."
-      },
-      {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Type I pneumocytes: thin simple squamous cells (~95% surface area) forming the blood-air barrier for rapid gas diffusion."
-      },
-      {
-        "criterion": "Understanding",
+        "criterion": "Point 1",
         "pts": 1,
-        "text": "Type II pneumocytes: cuboidal cells that secrete pulmonary surfactant to reduce alveolar surface tension and prevent collapse (atelectasis)."
+        "text": "(a) Conducting zone: nasal cavity/trachea down to terminal bronchioles (air transport, no gas exchange)"
       },
       {
-        "criterion": "Organization",
+        "criterion": "Point 2",
         "pts": 1,
-        "text": "Presents clear, structured contrast between zones and cell types."
+        "text": "(a) Respiratory zone: starts at respiratory bronchioles → alveolar ducts → alveoli (gas exchange)"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Hyaline cartilage plates progressively decrease and disappear in bronchioles"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Relative smooth muscle increases distally to regulate airway diameter"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(a) Epithelium thins from ciliated pseudostratified columnar to cuboidal/squamous"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Type I pneumocytes: thin simple squamous cells (~95% surface area) for rapid gas diffusion"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Type II pneumocytes: cuboidal cells secreting surfactant to lower surface tension and prevent collapse"
       }
     ],
     "modelAnswer": "(a) The conducting zone extends from the nasal cavity and trachea down to the terminal bronchioles (anatomical dead space; conducts, filters, warms, and humidifies air). The respiratory zone begins at the respiratory bronchioles (where scattered alveoli first appear) and continues to alveolar ducts and alveoli for gas exchange. Distally along the tree, cartilage plates disappear in bronchioles, relative smooth muscle increases (controlling airway resistance), and epithelium thins from ciliated pseudostratified columnar to cuboidal and finally squamous. (b) Type I pneumocytes are ultra-thin squamous cells covering ~95% of alveolar walls to permit rapid O2/CO2 diffusion across the respiratory membrane; Type II pneumocytes are cuboidal cells secreting surfactant, which lowers surface tension to prevent alveolar collapse.",
@@ -5455,24 +5500,54 @@ window.MEDU.saqs = [
     "prompt": "(a) Compare the anatomical structure and closure mechanism of atrioventricular (AV) valves versus semilunar valves, explaining the role of papillary muscles and chordae tendineae (5 marks). (b) List the four surface auscultation sites on the anterior chest wall corresponding to each heart valve (4 marks). (c) State which valve closures produce the S1 and S2 heart sounds (1 mark).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Names tricuspid (right AV, 3 cusps) and mitral/bicuspid (left AV, 2 cusps) vs pulmonary and aortic semilunar valves (3 pocket-like cusps each, no chordae)."
-      },
-      {
-        "criterion": "Understanding",
-        "pts": 3,
-        "text": "Explains that rising ventricular systolic pressure passively closes AV valves while papillary muscles contract to tense chordae tendineae, preventing cusp prolapse/regurgitation into atria; semilunar valves close passively during ventricular diastole when arterial back-pressure fills their cusps."
-      },
-      {
-        "criterion": "Accuracy",
-        "pts": 4,
-        "text": "Gives all 4 auscultation landmarks: Aortic (R 2nd ICS sternal border), Pulmonary (L 2nd ICS sternal border), Tricuspid (L 4th/5th ICS sternal border), Mitral (L 5th ICS midclavicular line / apex)."
-      },
-      {
-        "criterion": "Organization",
+        "criterion": "Point 1",
         "pts": 1,
-        "text": "States S1 (\"lub\") = AV valve closure at start of systole; S2 (\"dub\") = semilunar valve closure at start of diastole."
+        "text": "(a) AV valves: tricuspid (right, 3 cusps) and mitral/bicuspid (left, 2 cusps)"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Semilunar valves: pulmonary and aortic (3 pocket-like cusps each, no chordae)"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Rising ventricular systolic pressure passively shuts AV valves"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Papillary muscles contract to tense chordae tendineae and prevent AV cusp prolapse"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(a) Semilunar valves close passively during diastole when arterial backflow fills cusps"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Aortic site: right 2nd ICS at sternal border"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Pulmonary site: left 2nd ICS at sternal border"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(b) Tricuspid site: left 4th/5th ICS at sternal border"
+      },
+      {
+        "criterion": "Point 9",
+        "pts": 1,
+        "text": "(b) Mitral site: left 5th ICS at midclavicular line (cardiac apex)"
+      },
+      {
+        "criterion": "Point 10",
+        "pts": 1,
+        "text": "(c) S1 (\"lub\") = AV valve closure; S2 (\"dub\") = semilunar valve closure"
       }
     ],
     "modelAnswer": "(a) The AV valves (tricuspid on right, mitral/bicuspid on left) guard the atrioventricular orifices and are tethered by chordae tendineae to ventricular papillary muscles. During ventricular systole, rising ventricular pressure forces AV cusps shut while papillary muscles contract to prevent eversion into the atria. Semilunar valves (aortic and pulmonary) have three pocket-like cusps with no chordae; they open during ventricular ejection and snap shut when arterial backflow fills their cusps at the start of diastole. (b) Auscultation sites: Aortic — right 2nd ICS at sternal border; Pulmonary — left 2nd ICS at sternal border; Tricuspid — left 4th/5th ICS at sternal border; Mitral — left 5th ICS at midclavicular line (cardiac apex). (c) S1 is produced by AV valve closure; S2 is produced by semilunar valve closure.",
@@ -5488,34 +5563,54 @@ window.MEDU.saqs = [
     "id": "SAQ-04",
     "unit": "02",
     "title": "Coronary Circulation, Cardiac Conduction & Tamponade",
-    "marks": 10,
+    "marks": 9,
     "cite": "[S02 p.4–5, 14–18]",
     "prompt": "(a) Name the two main branches of the left coronary artery and state the key myocardial territories supplied by the anterior interventricular (LAD) branch (3 marks). (b) Trace the cardiac electrical conduction pathway from SA node to ventricular myocardium and explain the functional importance of the AV nodal delay (4 marks). (c) Explain anatomically why rapid bleeding into the pericardial cavity causes cardiac tamponade (3 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Names anterior interventricular (LAD) and circumflex (LCx) branches of LCA; states LAD supplies anterior ventricular walls and anterior 2/3 of the interventricular septum."
-      },
-      {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Orders SA node → AV node → AV bundle (of His) → R/L bundle branches → Purkinje fibers."
-      },
-      {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Explains that the fibrous skeleton insulates atria from ventricles and the AV nodal delay (~0.1 s) allows complete atrial contraction and ventricular filling before ventricular systole."
-      },
-      {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Explains that the tough, inelastic fibrous pericardium cannot acutely stretch, so blood accumulating in the pericardial cavity compresses the heart chambers and restricts diastolic filling."
-      },
-      {
-        "criterion": "Organization",
+        "criterion": "Point 1",
         "pts": 1,
-        "text": "Structured clearly into parts (a), (b), and (c) with accurate terminology."
+        "text": "(a) Left coronary artery branches into anterior interventricular (LAD) and circumflex (LCx)"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) LAD supplies anterior walls of both ventricles"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) LAD supplies the anterior two-thirds of the interventricular septum"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(b) Conduction order: SA node → AV node → AV bundle (of His)"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Continues via right & left bundle branches → subendocardial Purkinje fibers"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Fibrous skeleton insulates atria from ventricles so impulse must pass through AV node/bundle"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) AV nodal delay (~0.1 s) allows complete atrial contraction before ventricular systole"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(c) Outer fibrous pericardium is tough and inelastic, unable to stretch acutely"
+      },
+      {
+        "criterion": "Point 9",
+        "pts": 1,
+        "text": "(c) Blood in the pericardial cavity raises pressure, compressing chambers and blocking diastolic filling"
       }
     ],
     "modelAnswer": "(a) The left coronary artery divides into the anterior interventricular artery (LAD) and circumflex artery (LCx). The LAD runs in the anterior interventricular sulcus and supplies the anterior walls of both ventricles and the anterior two-thirds of the interventricular septum. (b) Electrical impulses originate at the SA node (right atrium), pause briefly at the AV node, pass across the insulating fibrous skeleton via the AV bundle (of His), descend the right and left bundle branches, and activate ventricular myocardium from the apex upward via Purkinje fibers. The AV nodal delay ensures the atria finish emptying into the ventricles before ventricular contraction begins. (c) Because the outer fibrous pericardium is dense and inelastic, acute bleeding into the serous pericardial cavity sharply increases intrapericardial pressure, compressing the thin-walled atria and ventricles and preventing diastolic filling (cardiac tamponade).",
@@ -5536,24 +5631,44 @@ window.MEDU.saqs = [
     "prompt": "(a) Contrast the body territories drained by the right lymphatic duct versus the thoracic duct, stating the exact venous termination of each (4 marks). (b) Explain two anatomical features of a peripheral lymph node that optimize immune surveillance of lymph (4 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Right lymphatic duct drains ONLY the right upper quadrant (right head/neck, right upper limb, right thorax) into the right venous angle (R IJV + R subclavian vein)."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Right lymphatic duct drains ONLY right head/neck, right upper limb, and right thorax"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Thoracic duct (beginning at the cisterna chyli) drains the remaining ~75% of the body (both lower limbs, abdomen/pelvis, left thorax, left upper limb, left head/neck) into the left venous angle (L IJV + L subclavian vein)."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Right lymphatic duct empties into the right venous angle (R IJV + R subclavian vein)"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Explains the bottleneck: multiple afferent vessels enter the convex capsule while only 1–2 efferent vessels leave the concave hilum, slowing lymph flow to maximize antigen contact."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Thoracic duct (from cisterna chyli) drains both lower limbs, abdomen/pelvis, and left upper body"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Describes internal filtration architecture: reticular network of subcapsular/trabecular/medullary sinuses lined by macrophages, plus organized B-cell follicles (outer cortex) and T-cell zones (deep cortex/paracortex)."
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Thoracic duct empties into the left venous angle (L IJV + L subclavian vein)"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Many afferent vessels enter the convex capsule while only 1–2 efferent vessels exit the hilum"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) This bottleneck slows lymph flow to maximize antigen inspection time"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Reticular meshwork of subcapsular/trabecular/medullary sinuses lined by macrophages filters debris"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(b) Organized B-cell lymphoid follicles (outer cortex) and T-cell zones (deep cortex/paracortex)"
       }
     ],
     "modelAnswer": "(a) The right lymphatic duct drains only the right side of the head and neck, right upper limb, and right thorax, emptying into the right venous angle (junction of right internal jugular and right subclavian veins). The thoracic duct begins at the abdominal cisterna chyli and drains both lower limbs, the entire abdomen/pelvis, and the left side of the thorax, upper limb, and head/neck into the left venous angle (left IJV + left subclavian vein). (b) First, many afferent lymphatic vessels enter the convex surface of a lymph node whereas only 1–2 efferent vessels exit at the hilum; this bottleneck slows lymph flow, giving immune cells time to inspect antigens. Second, lymph percolates through a meshwork of reticular fibers and sinuses lined by phagocytic macrophages, passing B-cell lymphoid follicles in the outer cortex and T-cell areas in the deep cortex.",
@@ -5574,24 +5689,44 @@ window.MEDU.saqs = [
     "prompt": "Compare and contrast the thymus and the spleen across four anatomical and functional dimensions: (1) classification (primary vs secondary lymphoid organ), (2) anatomical location, (3) histological/structural organization, and (4) primary immunological and physiological roles.",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Classifies thymus as a primary lymphoid organ (T-cell maturation, antigen-independent) and spleen as the largest secondary lymphoid organ (antigen encounter)."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(1) Thymus is a primary lymphoid organ (antigen-independent T-cell maturation)"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Locates thymus in the superior/anterior mediastinum (undergoes post-pubertal fatty involution) vs spleen in the left upper quadrant (LUQ) beneath ribs 9–11."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(1) Spleen is the largest secondary lymphoid organ (antigen encounter)"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Contrasts histology: thymus has epithelial reticular stroma, blood-thymus barrier, and NO B-cell follicles; spleen has white pulp (lymphocytes around central arteries) and red pulp (venous sinusoids/splenic cords)."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(2) Thymus sits in the superior/anterior mediastinum and undergoes fatty involution after puberty"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Contrasts functions: thymus educates immunocompetent T lymphocytes without fighting pathogens directly; spleen filters BLOOD (no afferent lymphatics), mounts immune responses to blood-borne antigens, and recycles aged RBCs/iron."
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(2) Spleen lies intraperitoneally in the left upper quadrant beneath ribs 9–11"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(3) Thymus has epithelial reticular stroma, blood-thymus barrier, and NO B-cell follicles"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(3) Spleen has white pulp (lymphocytes around central arteries) and red pulp (venous sinusoids/cords)"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(4) Thymus educates immunocompetent T cells without fighting pathogens directly"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(4) Spleen has no afferent lymphatics — filters BLOOD for pathogens and recycles aged RBCs/iron"
       }
     ],
     "modelAnswer": "1. Classification: The thymus is a primary lymphoid organ (site of T-lymphocyte maturation), whereas the spleen is the largest secondary lymphoid organ. 2. Location: The bilobed thymus sits in the superior/anterior mediastinum and involutes into adipose tissue after puberty; the spleen lies intraperitoneally in the left upper quadrant beneath ribs 9–11. 3. Structure: The thymus lacks B-cell lymphoid follicles and uses epithelial reticular cells forming a blood-thymus barrier; the spleen is organized into white pulp (lymphocyte sleeves around central arteries) and red pulp (blood-filled venous sinusoids and splenic cords). 4. Function: The thymus matures T cells without directly combating antigens; the spleen has no afferent lymphatics — it filters blood to remove blood-borne pathogens (white pulp) and destroys worn-out erythrocytes to recycle iron (red pulp).",
@@ -5612,24 +5747,54 @@ window.MEDU.saqs = [
     "prompt": "(a) Compare the clinical neurological signs of an Upper Motor Neuron (UMN) lesion versus a Lower Motor Neuron (LMN) lesion across muscle tone, deep tendon reflexes, muscle atrophy, and pathological reflexes/fasciculations (6 marks). (b) Explain why a right-sided hemisection of the thoracic spinal cord causes ipsilateral loss of vibration/proprioception but contralateral loss of pain and temperature below the lesion (4 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "UMN signs: spastic paralysis (hypertonia), hyperreflexia, mild disuse atrophy, positive Babinski sign, no fasciculations."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) UMN: spastic paralysis (hypertonia) and hyperreflexia"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "LMN signs: flaccid paralysis (hypotonia), hyporeflexia/areflexia, severe rapid muscle atrophy, fasciculations, absent Babinski sign."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) UMN: positive Babinski sign (extensor plantar response)"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Explains dorsal column–medial lemniscus pathway (fine touch, vibration, proprioception) ascends ipsilaterally in the cord and decussates in the medulla → hemisection causes ipsilateral deficit."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) UMN: mild disuse atrophy only, with no fasciculations"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Explains spinothalamic tract (pain, temperature) decussates immediately within 1–2 segments in the spinal cord → hemisection interrupts already-crossed fibers from the opposite side → contralateral deficit."
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) LMN: flaccid paralysis (hypotonia) and hyporeflexia/areflexia"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(a) LMN: severe, rapid muscle atrophy"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(a) LMN: visible fasciculations and absent Babinski sign"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Dorsal column–medial lemniscus (vibration/proprioception) ascends ipsilaterally in the cord"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(b) Dorsal column decussates in the medulla → thoracic hemisection causes IPSILATERAL deficit"
+      },
+      {
+        "criterion": "Point 9",
+        "pts": 1,
+        "text": "(b) Spinothalamic tract (pain/temperature) decussates within 1–2 segments in the spinal cord"
+      },
+      {
+        "criterion": "Point 10",
+        "pts": 1,
+        "text": "(b) Hemisection cuts already-crossed spinothalamic fibers → CONTRALATERAL deficit"
       }
     ],
     "modelAnswer": "(a) UMN lesions (cortex, internal capsule, corticospinal tract) remove descending inhibition from spinal reflexes, causing spastic hypertonia, hyperreflexia, a positive Babinski sign, and only mild disuse atrophy without fasciculations. LMN lesions (anterior horn cells or peripheral motor axons) sever the final common pathway to muscle, producing flaccid paralysis, absent/diminished reflexes, severe muscle atrophy, and fasciculations. (b) In a right thoracic spinal cord hemisection, dorsal column fibers (vibration, proprioception, fine touch) ascend ipsilaterally before crossing in the medulla, so cutting the right cord causes right-sided (ipsilateral) loss. Conversely, spinothalamic fibers (pain and temperature) cross to the opposite side within 1–2 segments of entering the cord, so cutting the right cord interrupts fibers that originated from the left (contralateral) side.",
@@ -5645,29 +5810,54 @@ window.MEDU.saqs = [
     "id": "SAQ-08",
     "unit": "04",
     "title": "CSF Circulation, Meningeal Hematomas & Lumbar Puncture",
-    "marks": 10,
+    "marks": 9,
     "cite": "[S04 p.24–30]",
     "prompt": "(a) Trace the complete circulation pathway of cerebrospinal fluid (CSF) from production to venous reabsorption (4 marks). (b) Differentiate an epidural hematoma from a subdural hematoma in terms of anatomical space and injured vessel (3 marks). (c) Explain anatomically why an adult lumbar puncture is performed at L3/L4 or L4/L5 (3 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 4,
-        "text": "Choroid plexus (lateral ventricles) → interventricular foramina (Monro) → 3rd ventricle → cerebral aqueduct (Sylvius) → 4th ventricle → median/lateral apertures → subarachnoid space → arachnoid granulations → dural venous sinuses (superior sagittal sinus)."
-      },
-      {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Epidural = between skull and outer periosteal dura, arterial (middle meningeal artery, biconvex); Subdural = between dura and arachnoid, venous (bridging veins, crescent-shaped)."
-      },
-      {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "States adult spinal cord terminates at L1/L2 (conus medullaris), while the dural/subarachnoid sac extends down to S2."
-      },
-      {
-        "criterion": "Organization",
+        "criterion": "Point 1",
         "pts": 1,
-        "text": "Explains that below L2, cauda equina nerve roots float freely in CSF inside the lumbar cistern and move aside safely from the needle."
+        "text": "(a) CSF produced by choroid plexus in lateral ventricles → interventricular foramina (Monro) → 3rd ventricle"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Flows through cerebral aqueduct (Sylvius) → 4th ventricle"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Exits via median & lateral apertures into subarachnoid space"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Reabsorbed via arachnoid granulations into dural venous sinuses (superior sagittal sinus)"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Epidural hematoma: between skull and periosteal dura; arterial (middle meningeal artery, biconvex)"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Subdural hematoma: between dura and arachnoid; venous (bridging veins, crescent-shaped)"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(c) Adult spinal cord ends at L1/L2 (conus medullaris)"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(c) Dural/subarachnoid sac continues down to S2 (lumbar cistern)"
+      },
+      {
+        "criterion": "Point 9",
+        "pts": 1,
+        "text": "(c) Below L2, cauda equina roots float in CSF and move aside safely from the needle"
       }
     ],
     "modelAnswer": "(a) CSF is secreted by choroid plexuses in the lateral ventricles, passes through the interventricular foramina (of Monro) into the 3rd ventricle, descends the cerebral aqueduct into the 4th ventricle, exits via median and lateral apertures into the subarachnoid space, and is reabsorbed through arachnoid granulations into the superior sagittal sinus. (b) An epidural hematoma collects between the skull bone and periosteal dura mater due to arterial bleeding (typically the middle meningeal artery), whereas a subdural hematoma collects between dura and arachnoid mater due to torn bridging veins. (c) In adults, the spinal cord terminates at L1/L2 (conus medullaris), while the subarachnoid space continues to S2 as the lumbar cistern containing floating cauda equina nerve roots; inserting a needle at L3/L4 or L4/L5 safely samples CSF without injuring the spinal cord.",
@@ -5683,29 +5873,54 @@ window.MEDU.saqs = [
     "id": "SAQ-09",
     "unit": "05",
     "title": "Synovial Joint Stability: Shoulder vs. Hip & Knee Unhappy Triad",
-    "marks": 10,
+    "marks": 9,
     "cite": "[S05 p.18–22]",
     "prompt": "(a) Both the glenohumeral (shoulder) and hip joints are ball-and-socket synovial joints. Explain the anatomical trade-off between mobility and stability in these two joints, naming the key stabilizing structures of each (5 marks). (b) Name the three structures torn in the \"unhappy triad\" of the knee and explain the anatomical reason why two of them tear together (5 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Shoulder: shallow glenoid cavity + large humeral head + loose capsule → wide range of motion but lower bony stability; stabilized dynamically by the 4 rotator cuff muscles (supraspinatus, infraspinatus, teres minor, subscapularis) and glenoid labrum."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Shoulder: shallow glenoid cavity + large humeral head + loose capsule → high mobility, lower bony stability"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Hip: deep bony acetabulum (+ acetabular labrum) enclosing femoral head + strong capsular ligaments (iliofemoral, pubofemoral, ischiofemoral) → superior weight-bearing stability at the cost of reduced mobility."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Shoulder stabilized dynamically by 4 rotator cuff muscles (SITS) and glenoid labrum"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Names the 3 structures of the unhappy triad: Medial (tibial) collateral ligament (MCL), Anterior cruciate ligament (ACL), and Medial meniscus."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Hip: deep bony acetabulum (+ acetabular labrum) enclosing femoral head for weight-bearing stability"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Explains that the MCL is firmly attached to the joint capsule and medial meniscus (unlike the LCL), so a lateral blow/valgus twist tearing the MCL pulls and tears the medial meniscus alongside the ACL."
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Hip reinforced by strong capsular ligaments (iliofemoral, pubofemoral, ischiofemoral)"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Unhappy triad structure 1: Medial (tibial) collateral ligament (MCL)"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Unhappy triad structure 2: Anterior cruciate ligament (ACL)"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Unhappy triad structure 3: Medial meniscus"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(b) MCL is firmly fused to the joint capsule and medial meniscus (unlike LCL)"
+      },
+      {
+        "criterion": "Point 9",
+        "pts": 1,
+        "text": "(b) Lateral blow / valgus twist tearing MCL pulls and tears the attached medial meniscus alongside ACL"
       }
     ],
     "modelAnswer": "(a) The glenohumeral joint prioritizes mobility over bony stability: its large humeral head articulates with a shallow glenoid cavity within a loose capsule, relying primarily on dynamic stabilization from the rotator cuff muscles (supraspinatus, infraspinatus, teres minor, subscapularis) and glenoid labrum. Conversely, the hip joint prioritizes weight-bearing stability via a deep bony acetabulum (deepened by the acetabular labrum) and thick capsular ligaments (especially the Y-shaped iliofemoral ligament). (b) The unhappy triad of the knee involves tears of the medial (tibial) collateral ligament (MCL), anterior cruciate ligament (ACL), and medial meniscus. Because the MCL is directly fused to the medial meniscus (whereas the lateral collateral ligament is separate from the lateral meniscus), a forceful lateral blow/valgus stress that tears the MCL simultaneously drags and tears the medial meniscus, while anterior tibial translation/rotation tears the ACL.",
@@ -5721,29 +5936,44 @@ window.MEDU.saqs = [
     "id": "SAQ-10",
     "unit": "05",
     "title": "Bone Remodeling, Ossification & Muscle Tissue Comparison",
-    "marks": 8,
+    "marks": 7,
     "cite": "[S05 p.4–9, 23–26]",
     "prompt": "(a) Compare intramembranous and endochondral ossification, giving one anatomical example of each (4 marks). (b) Contrast skeletal, cardiac, and smooth muscle tissues across striations, nuclear arrangement, presence of intercalated discs, and voluntary/involuntary control (4 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Intramembranous ossification forms bone directly from mesenchymal fibrous membrane (no cartilage model) — e.g., flat bones of cranial vault, clavicle."
-      },
-      {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Endochondral ossification replaces a hyaline cartilage model via primary (diaphysis) and secondary (epiphysis) ossification centers — e.g., femur, humerus, vertebrae."
-      },
-      {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Accurately contrasts all 3 muscle types: Skeletal (striated, multinucleated peripheral, no discs, voluntary); Cardiac (striated, branched, 1–2 central nuclei, intercalated discs, involuntary); Smooth (non-striated, spindle-shaped, single central nucleus, no discs, involuntary)."
-      },
-      {
-        "criterion": "Organization",
+        "criterion": "Point 1",
         "pts": 1,
-        "text": "Organized clearly in parallel structure or concise comparative table."
+        "text": "(a) Intramembranous ossification: bone forms directly from fibrous mesenchyme (no cartilage model)"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Intramembranous example: flat bones of cranial vault or clavicle"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Endochondral ossification: replaces a hyaline cartilage model via primary & secondary centers"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Endochondral example: long bones (femur, humerus) or vertebrae"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Skeletal muscle: striated, multinucleated peripheral nuclei, no intercalated discs, voluntary"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Cardiac muscle: striated, branched, 1–2 central nuclei, intercalated discs, involuntary"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Smooth muscle: non-striated, spindle-shaped, single central nucleus, no discs, involuntary"
       }
     ],
     "modelAnswer": "(a) Intramembranous ossification converts embryonic fibrous mesenchyme directly into bone without a cartilage template (forming flat skull bones and most of the clavicle). Endochondral ossification uses a hyaline cartilage model that is gradually replaced by bone from primary (diaphysis) and secondary (epiphyses) ossification centers, leaving an epiphyseal growth plate for longitudinal growth (forming long bones like the femur and humerus). (b) Skeletal muscle: long cylindrical striated fibers, multiple peripheral nuclei, no intercalated discs, voluntary. Cardiac muscle: branched striated cells, 1–2 central nuclei, joined by intercalated discs (gap junctions + desmosomes), involuntary. Smooth muscle: spindle-shaped non-striated cells, single central nucleus, no intercalated discs, involuntary.",
@@ -5759,29 +5989,54 @@ window.MEDU.saqs = [
     "id": "SAQ-11",
     "unit": "06",
     "title": "Hepatic Portal Circulation, Liver Dual Supply & Biliary Tree",
-    "marks": 10,
+    "marks": 9,
     "cite": "[S06 p.28–34]",
     "prompt": "(a) Explain the dual blood supply of the liver, stating how the hepatic portal vein is formed and tracing blood through a hepatic lobule into the IVC (5 marks). (b) Trace bile from the right and left hepatic ducts to the duodenum, and explain why a gallstone impacted at the hepatopancreatic ampulla causes both jaundice and pancreatitis (5 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Dual supply: ~75% hepatic portal vein (nutrient-rich, oxygen-poor GI/splenic blood; formed by splenic vein + SMV) and ~25% hepatic artery proper (oxygen-rich arterial blood)."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) ~75% blood from hepatic portal vein (nutrient-rich, O2-poor; formed by splenic vein + SMV)"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Lobule flow: portal triad (portal venule + hepatic arteriole) → hepatic sinusoids (inward, past hepatocytes & Kupffer cells) → central vein → hepatic veins → IVC."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) ~25% blood from hepatic artery proper (oxygen-rich arterial blood)"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Biliary path: R & L hepatic ducts → common hepatic duct + cystic duct (gallbladder) → common bile duct → joins main pancreatic duct at hepatopancreatic ampulla (of Vater) → major duodenal papilla (2nd part of duodenum)."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Lobule inflow: portal triad (portal venule + hepatic arteriole) → hepatic sinusoids (Kupffer cells)"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Explains that obstruction at the shared ampulla blocks both bile outflow (obstructive jaundice) and pancreatic enzyme outflow (premature activation causing acute pancreatitis)."
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Lobule outflow: sinusoids drain inward → central vein → hepatic veins → IVC"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) R & L hepatic ducts → common hepatic duct + cystic duct → common bile duct"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Common bile duct joins main pancreatic duct at hepatopancreatic ampulla (of Vater)"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Opens at major duodenal papilla in the 2nd (descending) part of the duodenum"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(b) Impacted stone blocks bile outflow → obstructive jaundice"
+      },
+      {
+        "criterion": "Point 9",
+        "pts": 1,
+        "text": "(b) Simultaneously blocks pancreatic juice outflow → acute gallstone pancreatitis"
       }
     ],
     "modelAnswer": "(a) The liver receives ~75% of its blood from the hepatic portal vein (formed by the union of the splenic vein and superior mesenteric vein behind the pancreatic neck, carrying absorbed nutrients from the GI tract) and ~25% oxygen-rich blood from the hepatic artery proper. Inside each hepatic lobule, blood from peripheral portal triads mixes in hepatic sinusoids (lined by Kupffer cells), flows inward to the central vein, and exits via hepatic veins into the IVC. (b) Right and left hepatic ducts unite into the common hepatic duct, which joins the cystic duct from the gallbladder to form the common bile duct. This merges with the main pancreatic duct at the hepatopancreatic ampulla (of Vater), opening at the major duodenal papilla in the 2nd part of the duodenum. A stone impacted here blocks both ducts simultaneously, backing up bile (obstructive jaundice) and pancreatic juice (gallstone pancreatitis).",
@@ -5797,24 +6052,44 @@ window.MEDU.saqs = [
     "id": "SAQ-12",
     "unit": "06",
     "title": "GI Tract Regional Specializations & Gut Arterial Territories",
-    "marks": 8,
+    "marks": 7,
     "cite": "[S06 p.17–26, 38–40]",
     "prompt": "(a) Name the three unpaired anterior branches of the abdominal aorta supplying the GI tract and state the exact embryological gut division and anatomical boundaries supplied by each (4 marks). (b) State one unique histological or gross identifying feature of the stomach, duodenum, distal ileum, and colon (4 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 4,
-        "text": "Celiac trunk (foregut: abdominal esophagus to major duodenal papilla + liver/gallbladder/pancreas/spleen); SMA (midgut: distal duodenum through proximal 2/3 transverse colon); IMA (hindgut: distal 1/3 transverse colon to upper rectum)."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Celiac trunk (T12) supplies foregut: abdominal esophagus to major duodenal papilla (+ liver/GB/pancreas/spleen)"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Stomach: 3 smooth muscle layers (extra inner oblique layer) + gastric rugae/parietal cells; Duodenum: submucosal Brunner (alkaline mucous) glands."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) SMA (L1) supplies midgut: distal duodenum through proximal 2/3 of transverse colon"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Distal ileum: Peyer patches (aggregated GALT lymphoid nodules); Colon: taeniae coli, haustra, and epiploic appendages."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) IMA (L3) supplies hindgut: distal 1/3 of transverse colon to upper rectum"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(b) Stomach: extra inner oblique smooth muscle layer (or gastric rugae / parietal cells)"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Duodenum: submucosal Brunner (alkaline mucous) glands"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Distal ileum: Peyer patches (aggregated GALT lymphoid nodules)"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Colon: taeniae coli, haustra, and epiploic (omental) appendages"
       }
     ],
     "modelAnswer": "(a) Foregut (abdominal esophagus, stomach, proximal duodenum to major duodenal papilla, liver, gallbladder, pancreas) is supplied by the celiac trunk (T12). Midgut (distal duodenum, jejunum, ileum, cecum, appendix, ascending colon, proximal 2/3 of transverse colon) is supplied by the superior mesenteric artery (L1). Hindgut (distal 1/3 of transverse colon, descending colon, sigmoid colon, upper rectum) is supplied by the inferior mesenteric artery (L3). (b) Identifying features: Stomach — extra inner oblique layer in the muscularis externa (and parietal cells secreting HCl/intrinsic factor); Duodenum — submucosal Brunner glands secreting alkaline mucus; Distal ileum — aggregated lymphoid nodules (Peyer patches); Colon — three longitudinal muscle ribbons (taeniae coli), haustra, and fat-filled epiploic appendages.",
@@ -5830,24 +6105,49 @@ window.MEDU.saqs = [
     "id": "SAQ-13",
     "unit": "07",
     "title": "Renal Anatomy, Filtration Barrier & Ureteral Constrictions",
-    "marks": 10,
+    "marks": 8,
     "cite": "[S07 p.4–16]",
     "prompt": "(a) State the anterior-to-posterior arrangement of structures at the renal hilum and explain why the right kidney sits lower than the left (3 marks). (b) List the three structural layers of the glomerular filtration barrier and explain what each prevents from entering the filtrate (4 marks). (c) Name the three anatomical sites of ureteral constriction where kidney stones commonly lodge (3 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Hilum order anterior-to-posterior: Renal Vein → Renal Artery → Renal Pelvis (VAP); right kidney sits lower (~T12–L3 vs T11–L2) due to the large right lobe of the liver."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Renal hilum anterior-to-posterior order: Renal Vein → Renal Artery → Renal Pelvis (V-A-P)"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 4,
-        "text": "Three layers: (1) fenestrated glomerular capillary endothelium (blocks blood cells), (2) fused negatively charged basement membrane (repels large/anionic plasma proteins like albumin), (3) podocyte foot processes / filtration slits (fine molecular sieve)."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Right kidney sits lower (~T12–L3 vs T11–L2) due to the large right lobe of the liver"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Three ureteral constrictions: (1) Ureteropelvic junction (UPJ), (2) Pelvic brim crossing the iliac vessels, (3) Vesicoureteric junction (oblique entry through bladder wall)."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(b) Layer 1: fenestrated glomerular capillary endothelium (blocks blood cells)"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(b) Layer 2: fused negatively charged basement membrane (blocks large/anionic proteins like albumin)"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Layer 3: podocyte foot processes / slit diaphragms (final size-selective molecular sieve)"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(c) Constriction 1: Ureteropelvic junction (UPJ)"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(c) Constriction 2: Pelvic brim (crossing common/external iliac vessels)"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(c) Constriction 3: Vesicoureteric junction (oblique entry through bladder wall)"
       }
     ],
     "modelAnswer": "(a) At the renal hilum from anterior to posterior, the order is Renal Vein, Renal Artery, and Renal Pelvis (V-A-P). The right kidney sits 1–2 cm lower than the left because it is displaced inferiorly by the large right lobe of the liver. (b) The glomerular filtration barrier comprises: (1) fenestrated capillary endothelium (retains blood cells), (2) fused basement membrane (negatively charged barrier repelling large plasma proteins such as albumin), and (3) visceral podocyte foot processes with slit diaphragms (final size-selective sieve). (c) Kidney stones classically lodge at the three physiological narrowings of the ureter: the ureteropelvic junction (UPJ), the pelvic brim where the ureter crosses the common/external iliac vessels, and the vesicoureteric junction (narrowest point, where the ureter enters the bladder wall obliquely).",
@@ -5863,29 +6163,54 @@ window.MEDU.saqs = [
     "id": "SAQ-14",
     "unit": "07",
     "title": "Male vs. Female Reproductive Pathways & Clinical Landmarks",
-    "marks": 10,
+    "marks": 9,
     "cite": "[S07 p.23–33, 43–50]",
     "prompt": "(a) Trace spermatozoa from production in the testis to ejaculation, naming the three male accessory glands and one key contribution of each (5 marks). (b) Name the segments of the uterine tube from lateral to medial, identify the normal site of fertilization/ectopic pregnancy, and explain the clinical significance of the rectouterine pouch (pouch of Douglas) (5 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Path: Seminiferous tubules → epididymis (maturation) → ductus (vas) deferens → ejaculatory duct → prostatic, membranous, and spongy urethra."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Sperm path: seminiferous tubules → epididymis (maturation) → ductus (vas) deferens"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Accessory glands: Seminal vesicles (~60–70% volume, fructose/alkaline), Prostate (~25–30%, milky/enzymatic, encircles prostatic urethra), Bulbourethral/Cowper glands (pre-ejaculatory alkaline mucus)."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Continues via ejaculatory duct → prostatic, membranous, and spongy urethra"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Uterine tube lateral-to-medial: fimbriae → infundibulum → ampulla (normal fertilization + most common ectopic site) → isthmus → intramural part."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Seminal vesicles: ~60–70% semen volume, fructose-rich alkaline fluid"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Rectouterine pouch (between posterior uterus/vaginal fornix and anterior rectum) is the lowest peritoneal recess in upright females, where intraperitoneal blood/fluid from a ruptured ectopic pregnancy collects."
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Prostate: encircles prostatic urethra, adds ~25–30% milky enzymatic fluid"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(a) Bulbourethral (Cowper) glands: pre-ejaculatory alkaline mucus neutralizing urine traces"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Uterine tube lateral-to-medial: fimbriae → infundibulum → ampulla → isthmus → intramural"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Ampulla is both the normal site of fertilization and commonest site of ectopic pregnancy"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(b) Rectouterine pouch (of Douglas) lies between posterior uterus/vaginal fornix and anterior rectum"
+      },
+      {
+        "criterion": "Point 9",
+        "pts": 1,
+        "text": "(b) Most dependent female peritoneal recess when upright — blood from ruptured ectopic pools here"
       }
     ],
     "modelAnswer": "(a) Sperm are formed in seminiferous tubules, mature in the epididymis, ascend the ductus (vas) deferens, pass through the ejaculatory duct, and exit via the prostatic, membranous, and spongy urethra. Accessory glands: seminal vesicles secrete ~60–70% of semen (fructose-rich alkaline fluid); the prostate surrounds the prostatic urethra and adds ~25–30% milky enzymatic fluid; bulbourethral (Cowper) glands secrete pre-ejaculatory alkaline mucus to neutralize urine traces. (b) From lateral to medial, the uterine tube segments are fimbriae, infundibulum, ampulla, isthmus, and intramural part. The wide ampulla is both the normal site of fertilization and the commonest site of ectopic pregnancy. The rectouterine pouch (pouch of Douglas) lies between the posterior uterus/vaginal fornix and rectum; as the most dependent female peritoneal recess, blood from a ruptured ectopic pregnancy pools here.",
@@ -5901,24 +6226,44 @@ window.MEDU.saqs = [
     "id": "SAQ-15",
     "unit": "04",
     "title": "Integrated Cross-System SAQ: Autonomic Control of Thoracic & Pelvic Viscera",
-    "marks": 8,
+    "marks": 7,
     "cite": "[S04 p.44–48 · S02 p.17 · S07 p.18]",
     "prompt": "(a) Compare the anatomical origin (outflow levels), preganglionic vs. postganglionic fiber lengths, and ganglion locations of the sympathetic and parasympathetic nervous systems (5 marks). (b) State the specific autonomic nerves regulating heart rate deceleration and urinary bladder detrusor contraction during micturition (3 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Sympathetic: thoracolumbar (T1–L2), short preganglionic / long postganglionic fibers, paravertebral sympathetic chain or prevertebral ganglia close to spine."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Sympathetic outflow: thoracolumbar (T1–L2)"
       },
       {
-        "criterion": "Accuracy",
-        "pts": 2,
-        "text": "Parasympathetic: craniosacral (CN III, VII, IX, X and S2–S4), long preganglionic / short postganglionic fibers, terminal/intramural ganglia near or inside target organ wall."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Sympathetic fibers: short preganglionic, long postganglionic; paravertebral/prevertebral ganglia near spine"
       },
       {
-        "criterion": "Understanding",
-        "pts": 3,
-        "text": "Vagus nerve (CN X) provides parasympathetic slowing of SA/AV nodes (heart rate deceleration); pelvic splanchnic nerves (S2–S4) provide parasympathetic stimulation of the detrusor muscle and relaxation of the internal urethral sphincter."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Parasympathetic outflow: craniosacral (CN III, VII, IX, X and S2–S4)"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Parasympathetic fibers: long preganglionic, short postganglionic; terminal/intramural ganglia near/in organ"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Vagus nerve (CN X) mediates parasympathetic slowing of SA/AV nodes (heart rate deceleration)"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Pelvic splanchnic nerves (S2–S4) stimulate bladder detrusor contraction"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(b) Pelvic splanchnic nerves also relax the internal urethral sphincter for micturition"
       }
     ],
     "modelAnswer": "(a) The sympathetic division arises from thoracolumbar segments (T1–L2), synapsing in nearby paravertebral (sympathetic chain) or prevertebral ganglia, resulting in short preganglionic and long postganglionic fibers. The parasympathetic division arises from craniosacral levels (CN III, VII, IX, X and S2–S4), synapsing in terminal/intramural ganglia near or inside the target organ, giving long preganglionic and short postganglionic fibers. (b) Heart rate deceleration is mediated by parasympathetic fibers of the vagus nerve (CN X) acting on the SA and AV nodes; micturition is driven by parasympathetic pelvic splanchnic nerves (S2–S4) contracting the bladder detrusor muscle and relaxing the internal urethral sphincter.",
@@ -5934,24 +6279,39 @@ window.MEDU.saqs = [
     "id": "SAQ-16",
     "unit": "02",
     "title": "Integrated Cross-System SAQ: Central Venous Line & Thoracic Duct Anatomy",
-    "marks": 8,
+    "marks": 6,
     "cite": "[Midterm Q9 · S02 p.27 · L03 Post p.2–3]",
     "prompt": "A clinician must insert a central venous catheter into either the right or left internal jugular vein (IJV). (a) Trace the venous pathway from the right IJV to the right atrium (3 marks). (b) Give two anatomical reasons why the RIGHT IJV is preferred over the LEFT IJV for central venous cannulation (5 marks).",
     "rubric": [
       {
-        "criterion": "Accuracy",
-        "pts": 3,
-        "text": "Right internal jugular vein → joins right subclavian vein to form right brachiocephalic vein → superior vena cava (SVC) → right atrium."
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Right IJV joins right subclavian vein to form the right brachiocephalic vein"
       },
       {
-        "criterion": "Understanding",
-        "pts": 3,
-        "text": "Reason 1: The thoracic duct enters the LEFT venous angle (L IJV + L subclavian vein), so left-sided cannulation risks thoracic duct injury and chylothorax."
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Drains into the superior vena cava (SVC) → right atrium"
       },
       {
-        "criterion": "Understanding",
-        "pts": 2,
-        "text": "Reason 2: The right IJV provides a shorter, straighter, more vertical path directly into the right brachiocephalic vein and SVC (and the right lung apex/cupula sits slightly lower)."
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(b) Reason 1: Thoracic duct enters the LEFT venous angle (L IJV + L subclavian vein)"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(b) Left-sided cannulation risks thoracic duct injury and chylothorax"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Reason 2: Right IJV offers a shorter, straighter, vertical path directly into the SVC"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Left brachiocephalic vein must cross obliquely across midline (and right lung apex sits slightly lower)"
       }
     ],
     "modelAnswer": "(a) From the right internal jugular vein, the catheter enters the right brachiocephalic vein (at the junction with the right subclavian vein), descends straight through the superior vena cava (SVC), and terminates near the cavoatrial junction / right atrium. (b) First, the thoracic duct drains into the left venous angle (junction of left IJV and left subclavian vein), so left-sided access carries a significant risk of puncturing the thoracic duct and causing a chylothorax. Second, the right IJV follows a shorter, nearly straight vertical course directly into the SVC, whereas the left brachiocephalic vein must cross obliquely across the midline anterior to the aortic arch branches.",
@@ -5969,6 +6329,7 @@ window.MEDU.saqs = [
 /* Study Sheets Renderer: Exam Radar, Cloze Blur, Dual-Coding SVG Schematics, Micro-Chunks */
 window.MEDUStudy = (function () {
   let activeUnitId = '01';
+  let lastRenderedUnitId = null;
   let blurOn = false;
 
   function formatCloze(text) {
@@ -6063,12 +6424,14 @@ window.MEDUStudy = (function () {
       `;
     }).join('');
 
+    const isNewUnit = lastRenderedUnitId !== unit.id;
+    lastRenderedUnitId = unit.id;
     container.innerHTML = `
       <div class="study-layout">
         <aside class="study-rail" aria-label="Course Units">
           ${railHtml}
         </aside>
-        <div class="study-column ${blurOn ? 'is-blur-on' : ''}" id="study-column">
+        <div class="study-column ${blurOn ? 'is-blur-on' : ''} ${isNewUnit ? 'is-unit-enter' : ''}" id="study-column">
           <div class="study-toolbar">
             <div>
               <span class="unit-num">Unit ${unit.id}</span>
@@ -6139,6 +6502,8 @@ window.MEDUPractice = (function () {
 
   let subTab = 'practice'; // practice | bank
   let session = null;
+  let lastAnimatedKey = '';
+  let matchErrorTimer = null;
 
   let cfg = {
     types: { mcq: true, pathway: true, match: false, saq: true },
@@ -6237,7 +6602,10 @@ window.MEDUPractice = (function () {
       rightOrder: shuffle(picked.map((p, i) => ({ idx: i, text: p.right }))),
       matched: {},
       selectedLeft: null,
-      selectedRight: null
+      selectedRight: null,
+      errorPair: null,
+      statusMsg: '',
+      statusType: ''
     };
   }
 
@@ -6371,7 +6739,7 @@ window.MEDUPractice = (function () {
     `;
   }
 
-  function renderMcqCard(q) {
+  function renderMcqCard(q, popCls) {
     const letters = ['A', 'B', 'C', 'D', 'E'];
     const optsHtml = q.options.map((opt, i) => {
       let cls = 'option-btn';
@@ -6392,7 +6760,7 @@ window.MEDUPractice = (function () {
       const ok = session.selectedOpt === q.answer;
       feedbackHtml = `
         <div class="feedback-box ${ok ? 'is-correct' : 'is-wrong'}">
-          <strong>${ok ? 'Correct!' : `Correct Answer: ${letters[q.answer]}`}</strong> — ${esc(q.takeaway)}
+          <strong>${ok ? '✓ Correct!' : `✗ Correct Answer: ${letters[q.answer]}`}</strong> — ${esc(q.takeaway)}
           <ul class="reasoning-chain">${(q.chain || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
         </div>
         ${renderFsrsBar(q.id)}
@@ -6401,7 +6769,7 @@ window.MEDUPractice = (function () {
 
     const subTag = (q.typeTag || '').replace(/\s*MCQ$/i, '').trim();
     return `
-      <div class="question-card q-pop-in">
+      <div class="question-card ${popCls}">
         ${renderMetaBadges(q, subTag)}
         <div class="question-stem">${esc(q.stem)}</div>
         <div class="options-list">${optsHtml}</div>
@@ -6410,28 +6778,42 @@ window.MEDUPractice = (function () {
     `;
   }
 
-  function renderPathwayCard(p) {
+  function renderPathwayCard(p, popCls) {
+    const checked = !!session.pathwayResult;
     const slotsHtml = `
       <div class="pathway-chip is-given">${esc(p.startGiven)}</div>
-      ${session.pathwayPicked.map((step, i) => `<button class="pathway-chip is-picked" data-unpick="${i}" title="Remove">${i + 1}. ${esc(step)} ×</button>`).join('')}
-      ${session.pathwayPicked.length < p.correctOrder.length ? `<span class="muted" style="font-size:0.84rem;">Pick ${p.correctOrder.length - session.pathwayPicked.length} more…</span>` : ''}
+      ${session.pathwayPicked.map((step, i) => {
+        let chipCls = 'pathway-chip is-picked';
+        let suffix = ' ×';
+        if (checked) {
+          const rightSpot = step === p.correctOrder[i];
+          chipCls = `pathway-chip ${rightSpot ? 'is-correct' : 'is-wrong'}`;
+          suffix = rightSpot ? ' ✓' : ' ✗';
+        }
+        return `<button class="${chipCls}" data-unpick="${i}" ${checked ? 'disabled' : 'title="Remove"'}>${i + 1}. ${esc(step)}${suffix}</button>`;
+      }).join('')}
+      ${!checked && session.pathwayPicked.length < p.correctOrder.length ? `<span class="muted" style="font-size:0.84rem;">Pick ${p.correctOrder.length - session.pathwayPicked.length} more…</span>` : ''}
     `;
 
     const bankHtml = p.bank.map(step => {
       const used = session.pathwayPicked.includes(step);
-      return `<button class="pathway-chip ${used ? 'is-used' : ''}" data-pick="${esc(step)}" ${used || session.pathwayResult ? 'disabled' : ''}>${esc(step)}</button>`;
+      return `<button class="pathway-chip ${used ? 'is-used' : ''}" data-pick="${esc(step)}" ${used || checked ? 'disabled' : ''}>${esc(step)}</button>`;
     }).join('');
 
     let resHtml = '';
-    if (session.pathwayResult) {
+    if (checked) {
       const ok = session.pathwayResult === 'correct';
+      const rightCount = session.pathwayPicked.filter((s, i) => s === p.correctOrder[i]).length;
       resHtml = `
         <div class="feedback-box ${ok ? 'is-correct' : 'is-wrong'}">
-          <strong>${ok ? 'Exact anatomical sequence!' : 'Correct Sequence:'}</strong>
-          ${!ok ? `<p style="margin:6px 0;">${esc(p.startGiven)} → ${p.correctOrder.map(esc).join(' → ')}</p>` : ''}
+          <strong>${ok ? '✓ Correct! Exact anatomical sequence (+20 XP)' : `✗ Incorrect — ${rightCount} / ${p.correctOrder.length} steps in the right position`}</strong>
+          ${!ok ? `<p style="margin:8px 0 4px;"><strong>Correct Order:</strong> ${esc(p.startGiven)} → ${p.correctOrder.map(esc).join(' → ')}</p>` : ''}
           <p style="margin:6px 0 0;">${esc(p.explanation)}</p>
         </div>
-        <div style="margin-top:14px;"><button class="btn btn-primary" id="btn-next-item">Next Question →</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          ${!ok ? `<button class="btn btn-secondary" id="btn-retry-pathway">Try Again</button>` : ''}
+          <button class="btn btn-primary" id="btn-next-item">Next Question →</button>
+        </div>
       `;
     } else {
       resHtml = `
@@ -6443,7 +6825,7 @@ window.MEDUPractice = (function () {
     }
 
     return `
-      <div class="question-card q-pop-in">
+      <div class="question-card ${popCls}">
         ${renderMetaBadges(p, `Unit ${p.unit}`)}
         <div class="question-stem">${esc(p.prompt)}</div>
         <div class="pathway-slots">${slotsHtml}</div>
@@ -6453,23 +6835,43 @@ window.MEDUPractice = (function () {
     `;
   }
 
-  function renderMatchCard(m) {
+  function renderMatchCard(m, popCls) {
     const matchedCount = Object.keys(m.matched).length;
     const done = matchedCount === m.pairs.length;
+    const errL = m.errorPair ? m.errorPair[0] : null;
+    const errR = m.errorPair ? m.errorPair[1] : null;
+    const statusPill = m.statusMsg
+      ? `<span class="match-status-pill ${m.statusType === 'wrong' ? 'is-wrong' : 'is-correct'}">${esc(m.statusMsg)}</span>`
+      : '';
     return `
-      <div class="question-card q-pop-in">
+      <div class="question-card ${popCls}">
         <div class="q-meta-badges">
           <span class="q-id-badge">#${esc(m.id || 'MP-MIX')}</span>
           <span class="unit-num">Match Pairs</span>
           <span class="yield-badge">Matched ${matchedCount} / ${m.pairs.length}</span>
+          ${statusPill}
         </div>
         <div class="question-stem">Tap any structure and its matching anatomical fact (either side first).</div>
         <div class="match-grid">
           <div class="match-col">
-            ${m.leftOrder.map(item => `<button type="button" class="match-tile ${m.matched[item.idx] ? 'is-matched' : ''} ${m.selectedLeft === item.idx ? 'is-selected' : ''}" data-match-left="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`).join('')}
+            ${m.leftOrder.map(item => {
+              const cls = [
+                'match-tile',
+                m.matched[item.idx] ? 'is-matched' : '',
+                errL === item.idx ? 'is-wrong' : (m.selectedLeft === item.idx ? 'is-selected' : '')
+              ].filter(Boolean).join(' ');
+              return `<button type="button" class="${cls}" data-match-left="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`;
+            }).join('')}
           </div>
           <div class="match-col">
-            ${m.rightOrder.map(item => `<button type="button" class="match-tile ${m.matched[item.idx] ? 'is-matched' : ''} ${m.selectedRight === item.idx ? 'is-selected' : ''}" data-match-right="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`).join('')}
+            ${m.rightOrder.map(item => {
+              const cls = [
+                'match-tile',
+                m.matched[item.idx] ? 'is-matched' : '',
+                errR === item.idx ? 'is-wrong' : (m.selectedRight === item.idx ? 'is-selected' : '')
+              ].filter(Boolean).join(' ');
+              return `<button type="button" class="${cls}" data-match-right="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`;
+            }).join('')}
           </div>
         </div>
         ${done ? `<div style="margin-top:16px;"><button class="btn btn-primary" id="btn-next-item">All Matched (+15 XP) — Next Question →</button></div>` : ''}
@@ -6478,36 +6880,24 @@ window.MEDUPractice = (function () {
   }
 
   function computeSaqScores(saq) {
-    let contentScore = 0, contentMax = 0, qualityScore = 0, qualityMax = 0;
+    let total = 0;
+    let max = 0;
     saq.rubric.forEach((r, i) => {
-      const isQuality = (r.criterion || '').toLowerCase() === 'organization';
-      if (isQuality) {
-        qualityMax += r.pts;
-        const val = session.saqQuality[i];
-        if (typeof val === 'number') qualityScore += val;
-      } else {
-        contentMax += r.pts;
-        if (session.saqChecked[i]) contentScore += r.pts;
-      }
+      const pts = r.pts || 1;
+      max += pts;
+      if (session.saqChecked[i]) total += pts;
     });
-    return { contentScore, contentMax, qualityScore, qualityMax, total: contentScore + qualityScore, max: saq.marks };
+    return { total, max };
   }
 
-  function renderSaqCard(saq) {
+  function renderSaqCard(saq, popCls) {
     const scores = computeSaqScores(saq);
     const pct = Math.round((scores.total / Math.max(1, scores.max)) * 100);
     const saved = window.MEDUState.get().saqScores[saq.id];
 
-    const contentItems = [];
-    const qualityItems = [];
-    saq.rubric.forEach((r, i) => {
-      if ((r.criterion || '').toLowerCase() === 'organization') qualityItems.push({ r, i });
-      else contentItems.push({ r, i });
-    });
-
     return `
-      <div class="question-card q-pop-in">
-        ${renderMetaBadges(saq, `Unit ${saq.unit} · ${saq.marks}m`)}
+      <div class="question-card ${popCls}">
+        ${renderMetaBadges(saq, `Unit ${saq.unit} · ${scores.max}m`)}
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
           <h3 style="margin:0;">${esc(saq.title)}</h3>
           ${saved ? `<span class="muted" style="font-size:0.8rem;">Previous best: ${saved.score}/${saved.max}</span>` : ''}
@@ -6529,39 +6919,19 @@ window.MEDUPractice = (function () {
               ${formatSkimmableModel(saq.modelAnswer)}
             </div>
 
-            <div class="saq-grade-section-title">1. Content Points — Check what you included (${scores.contentScore} / ${scores.contentMax}m)</div>
+            <div class="saq-grade-section-title">Content Points — Check each point you included (${scores.total} / ${scores.max})</div>
             <div class="rubric-checklist">
-              ${contentItems.map(({ r, i }) => {
+              ${saq.rubric.map((r, i) => {
                 const checked = !!session.saqChecked[i];
                 return `
                   <label class="saq-rubric-card ${checked ? 'is-checked' : ''}">
                     <input type="checkbox" class="inline-saq-chk" data-ridx="${i}" ${checked ? 'checked' : ''} />
-                    <div style="font-size:0.88rem;line-height:1.45;"><strong>${esc(r.criterion)}:</strong> ${esc(r.text)}</div>
-                    <span class="saq-pts-pill">+${r.pts}m</span>
+                    <div style="font-size:0.88rem;line-height:1.45;">${esc(r.text)}</div>
+                    <span class="saq-pts-pill">+${r.pts || 1}m</span>
                   </label>
                 `;
               }).join('')}
             </div>
-
-            ${qualityItems.length ? `
-              <div class="saq-grade-section-title">2. Structure &amp; Clarity — Quick 1-Tap Rating (${scores.qualityScore} / ${scores.qualityMax}m)</div>
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                ${qualityItems.map(({ r, i }) => {
-                  const cur = typeof session.saqQuality[i] === 'number' ? session.saqQuality[i] : null;
-                  const mid = r.pts >= 2 ? Math.floor(r.pts / 2) : null;
-                  return `
-                    <div class="saq-quality-row">
-                      <div style="font-size:0.86rem;color:var(--ink-secondary);"><strong>${esc(r.criterion)}:</strong> ${esc(r.text)}</div>
-                      <div class="saq-quality-pills">
-                        <button type="button" class="quality-pill ${cur === 0 ? 'is-active' : ''}" data-qidx="${i}" data-qpts="0">Needs Work (0m)</button>
-                        ${mid !== null ? `<button type="button" class="quality-pill ${cur === mid ? 'is-active' : ''}" data-qidx="${i}" data-qpts="${mid}">Clear (+${mid}m)</button>` : ''}
-                        <button type="button" class="quality-pill ${cur === r.pts ? 'is-active' : ''}" data-qidx="${i}" data-qpts="${r.pts}">Exam-Ready (+${r.pts}m)</button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            ` : ''}
 
             <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
               <div style="flex:1;min-width:200px;">
@@ -6580,8 +6950,11 @@ window.MEDUPractice = (function () {
     if (!session) startSession();
 
     if (session.queue.length === 0) {
+      const key = 'empty';
+      const popCls = lastAnimatedKey !== key ? 'q-pop-in' : '';
+      lastAnimatedKey = key;
       return `
-        <div class="question-card q-pop-in" style="text-align:center;padding:32px 20px;">
+        <div class="question-card ${popCls}" style="text-align:center;padding:32px 20px;">
           <h3 style="margin-bottom:6px;">No Matching Questions</h3>
           <p class="muted" style="margin:0 0 16px;">Try switching the exam pattern filter back to "All Patterns" or enabling another question type above.</p>
           <button class="btn btn-primary btn-sm" id="btn-reset-filters">Reset Filters</button>
@@ -6590,8 +6963,11 @@ window.MEDUPractice = (function () {
     }
 
     if (session.completed) {
+      const key = `done:${session.queue.length}`;
+      const popCls = lastAnimatedKey !== key ? 'q-pop-in' : '';
+      lastAnimatedKey = key;
       return `
-        <div class="question-card q-pop-in" style="text-align:center;padding:36px 24px;">
+        <div class="question-card ${popCls}" style="text-align:center;padding:36px 24px;">
           <h2 style="margin-bottom:8px;">Set Complete</h2>
           <p class="muted">You earned <strong>+${session.xpEarned} XP</strong> across ${session.queue.length} item${session.queue.length === 1 ? '' : 's'}.</p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
@@ -6603,6 +6979,10 @@ window.MEDUPractice = (function () {
     }
 
     const item = session.queue[session.idx];
+    const itemKey = `${session.idx}:${item.type}:${item.data ? item.data.id : item.id}`;
+    const popCls = lastAnimatedKey !== itemKey ? 'q-pop-in' : '';
+    lastAnimatedKey = itemKey;
+
     const pct = Math.round(((session.idx + 1) / session.queue.length) * 100);
     const hud = `
       <div class="sprint-hud">
@@ -6614,10 +6994,10 @@ window.MEDUPractice = (function () {
     `;
 
     let cardHtml = '';
-    if (item.type === 'mcq') cardHtml = renderMcqCard(item.data);
-    else if (item.type === 'pathway') cardHtml = renderPathwayCard(item.data);
-    else if (item.type === 'match') cardHtml = renderMatchCard(item);
-    else if (item.type === 'saq') cardHtml = renderSaqCard(item.data);
+    if (item.type === 'mcq') cardHtml = renderMcqCard(item.data, popCls);
+    else if (item.type === 'pathway') cardHtml = renderPathwayCard(item.data, popCls);
+    else if (item.type === 'match') cardHtml = renderMatchCard(item, popCls);
+    else if (item.type === 'saq') cardHtml = renderSaqCard(item.data, popCls);
 
     return hud + cardHtml;
   }
@@ -6686,7 +7066,7 @@ window.MEDUPractice = (function () {
             } else {
               optsHtml = `
                 <div class="bank-options-box">
-                  <div style="font-size:0.86rem;color:var(--ink-secondary);"><strong>Rubric Breakdown (${d.marks} marks total):</strong> ${d.rubric.map(r => `${esc(r.criterion)} (${r.pts}m)`).join(' · ')}</div>
+                  <div style="font-size:0.86rem;color:var(--ink-secondary);"><strong>Content Checklist:</strong> ${d.rubric.length} atomic points (1 mark each)</div>
                 </div>
               `;
             }
@@ -6802,7 +7182,10 @@ window.MEDUPractice = (function () {
   }
 
   function tryResolveMatch(m, container) {
+    if (matchErrorTimer) { clearTimeout(matchErrorTimer); matchErrorTimer = null; m.errorPair = null; }
     if (m.selectedLeft === null || m.selectedRight === null) {
+      m.statusMsg = '';
+      m.statusType = '';
       render(container);
       return;
     }
@@ -6810,8 +7193,12 @@ window.MEDUPractice = (function () {
       m.matched[m.selectedLeft] = true;
       m.selectedLeft = null;
       m.selectedRight = null;
+      m.errorPair = null;
+      m.statusMsg = '✓ Matched!';
+      m.statusType = 'correct';
       window.MEDUState.playTone('correct');
       if (Object.keys(m.matched).length === m.pairs.length) {
+        m.statusMsg = '✓ All pairs matched!';
         session.xpEarned += 15;
         window.MEDUState.awardXP(15);
         window.MEDUApp.updateHud();
@@ -6819,15 +7206,17 @@ window.MEDUPractice = (function () {
       render(container);
     } else {
       window.MEDUState.playTone('wrong');
-      const lEl = container.querySelector(`[data-match-left="${m.selectedLeft}"]`);
-      const rEl = container.querySelector(`[data-match-right="${m.selectedRight}"]`);
-      if (lEl) lEl.classList.add('is-wrong');
-      if (rEl) rEl.classList.add('is-wrong');
-      setTimeout(() => {
+      m.errorPair = [m.selectedLeft, m.selectedRight];
+      m.statusMsg = '✗ Not a match — try again';
+      m.statusType = 'wrong';
+      render(container);
+      matchErrorTimer = setTimeout(() => {
         m.selectedLeft = null;
         m.selectedRight = null;
+        m.errorPair = null;
+        matchErrorTimer = null;
         render(container);
-      }, 300);
+      }, 550);
     }
   }
 
@@ -6931,6 +7320,8 @@ window.MEDUPractice = (function () {
     });
     const clearP = container.querySelector('#btn-clear-pathway');
     if (clearP) clearP.addEventListener('click', () => { session.pathwayPicked = []; render(container); });
+    const retryP = container.querySelector('#btn-retry-pathway');
+    if (retryP) retryP.addEventListener('click', () => { session.pathwayPicked = []; session.pathwayResult = null; render(container); });
     const checkP = container.querySelector('#btn-check-pathway');
     if (checkP) {
       checkP.addEventListener('click', () => {

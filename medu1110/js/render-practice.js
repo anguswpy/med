@@ -4,6 +4,8 @@ window.MEDUPractice = (function () {
 
   let subTab = 'practice'; // practice | bank
   let session = null;
+  let lastAnimatedKey = '';
+  let matchErrorTimer = null;
 
   let cfg = {
     types: { mcq: true, pathway: true, match: false, saq: true },
@@ -102,7 +104,10 @@ window.MEDUPractice = (function () {
       rightOrder: shuffle(picked.map((p, i) => ({ idx: i, text: p.right }))),
       matched: {},
       selectedLeft: null,
-      selectedRight: null
+      selectedRight: null,
+      errorPair: null,
+      statusMsg: '',
+      statusType: ''
     };
   }
 
@@ -236,7 +241,7 @@ window.MEDUPractice = (function () {
     `;
   }
 
-  function renderMcqCard(q) {
+  function renderMcqCard(q, popCls) {
     const letters = ['A', 'B', 'C', 'D', 'E'];
     const optsHtml = q.options.map((opt, i) => {
       let cls = 'option-btn';
@@ -257,7 +262,7 @@ window.MEDUPractice = (function () {
       const ok = session.selectedOpt === q.answer;
       feedbackHtml = `
         <div class="feedback-box ${ok ? 'is-correct' : 'is-wrong'}">
-          <strong>${ok ? 'Correct!' : `Correct Answer: ${letters[q.answer]}`}</strong> — ${esc(q.takeaway)}
+          <strong>${ok ? '✓ Correct!' : `✗ Correct Answer: ${letters[q.answer]}`}</strong> — ${esc(q.takeaway)}
           <ul class="reasoning-chain">${(q.chain || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
         </div>
         ${renderFsrsBar(q.id)}
@@ -266,7 +271,7 @@ window.MEDUPractice = (function () {
 
     const subTag = (q.typeTag || '').replace(/\s*MCQ$/i, '').trim();
     return `
-      <div class="question-card q-pop-in">
+      <div class="question-card ${popCls}">
         ${renderMetaBadges(q, subTag)}
         <div class="question-stem">${esc(q.stem)}</div>
         <div class="options-list">${optsHtml}</div>
@@ -275,28 +280,42 @@ window.MEDUPractice = (function () {
     `;
   }
 
-  function renderPathwayCard(p) {
+  function renderPathwayCard(p, popCls) {
+    const checked = !!session.pathwayResult;
     const slotsHtml = `
       <div class="pathway-chip is-given">${esc(p.startGiven)}</div>
-      ${session.pathwayPicked.map((step, i) => `<button class="pathway-chip is-picked" data-unpick="${i}" title="Remove">${i + 1}. ${esc(step)} ×</button>`).join('')}
-      ${session.pathwayPicked.length < p.correctOrder.length ? `<span class="muted" style="font-size:0.84rem;">Pick ${p.correctOrder.length - session.pathwayPicked.length} more…</span>` : ''}
+      ${session.pathwayPicked.map((step, i) => {
+        let chipCls = 'pathway-chip is-picked';
+        let suffix = ' ×';
+        if (checked) {
+          const rightSpot = step === p.correctOrder[i];
+          chipCls = `pathway-chip ${rightSpot ? 'is-correct' : 'is-wrong'}`;
+          suffix = rightSpot ? ' ✓' : ' ✗';
+        }
+        return `<button class="${chipCls}" data-unpick="${i}" ${checked ? 'disabled' : 'title="Remove"'}>${i + 1}. ${esc(step)}${suffix}</button>`;
+      }).join('')}
+      ${!checked && session.pathwayPicked.length < p.correctOrder.length ? `<span class="muted" style="font-size:0.84rem;">Pick ${p.correctOrder.length - session.pathwayPicked.length} more…</span>` : ''}
     `;
 
     const bankHtml = p.bank.map(step => {
       const used = session.pathwayPicked.includes(step);
-      return `<button class="pathway-chip ${used ? 'is-used' : ''}" data-pick="${esc(step)}" ${used || session.pathwayResult ? 'disabled' : ''}>${esc(step)}</button>`;
+      return `<button class="pathway-chip ${used ? 'is-used' : ''}" data-pick="${esc(step)}" ${used || checked ? 'disabled' : ''}>${esc(step)}</button>`;
     }).join('');
 
     let resHtml = '';
-    if (session.pathwayResult) {
+    if (checked) {
       const ok = session.pathwayResult === 'correct';
+      const rightCount = session.pathwayPicked.filter((s, i) => s === p.correctOrder[i]).length;
       resHtml = `
         <div class="feedback-box ${ok ? 'is-correct' : 'is-wrong'}">
-          <strong>${ok ? 'Exact anatomical sequence!' : 'Correct Sequence:'}</strong>
-          ${!ok ? `<p style="margin:6px 0;">${esc(p.startGiven)} → ${p.correctOrder.map(esc).join(' → ')}</p>` : ''}
+          <strong>${ok ? '✓ Correct! Exact anatomical sequence (+20 XP)' : `✗ Incorrect — ${rightCount} / ${p.correctOrder.length} steps in the right position`}</strong>
+          ${!ok ? `<p style="margin:8px 0 4px;"><strong>Correct Order:</strong> ${esc(p.startGiven)} → ${p.correctOrder.map(esc).join(' → ')}</p>` : ''}
           <p style="margin:6px 0 0;">${esc(p.explanation)}</p>
         </div>
-        <div style="margin-top:14px;"><button class="btn btn-primary" id="btn-next-item">Next Question →</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          ${!ok ? `<button class="btn btn-secondary" id="btn-retry-pathway">Try Again</button>` : ''}
+          <button class="btn btn-primary" id="btn-next-item">Next Question →</button>
+        </div>
       `;
     } else {
       resHtml = `
@@ -308,7 +327,7 @@ window.MEDUPractice = (function () {
     }
 
     return `
-      <div class="question-card q-pop-in">
+      <div class="question-card ${popCls}">
         ${renderMetaBadges(p, `Unit ${p.unit}`)}
         <div class="question-stem">${esc(p.prompt)}</div>
         <div class="pathway-slots">${slotsHtml}</div>
@@ -318,23 +337,43 @@ window.MEDUPractice = (function () {
     `;
   }
 
-  function renderMatchCard(m) {
+  function renderMatchCard(m, popCls) {
     const matchedCount = Object.keys(m.matched).length;
     const done = matchedCount === m.pairs.length;
+    const errL = m.errorPair ? m.errorPair[0] : null;
+    const errR = m.errorPair ? m.errorPair[1] : null;
+    const statusPill = m.statusMsg
+      ? `<span class="match-status-pill ${m.statusType === 'wrong' ? 'is-wrong' : 'is-correct'}">${esc(m.statusMsg)}</span>`
+      : '';
     return `
-      <div class="question-card q-pop-in">
+      <div class="question-card ${popCls}">
         <div class="q-meta-badges">
           <span class="q-id-badge">#${esc(m.id || 'MP-MIX')}</span>
           <span class="unit-num">Match Pairs</span>
           <span class="yield-badge">Matched ${matchedCount} / ${m.pairs.length}</span>
+          ${statusPill}
         </div>
         <div class="question-stem">Tap any structure and its matching anatomical fact (either side first).</div>
         <div class="match-grid">
           <div class="match-col">
-            ${m.leftOrder.map(item => `<button type="button" class="match-tile ${m.matched[item.idx] ? 'is-matched' : ''} ${m.selectedLeft === item.idx ? 'is-selected' : ''}" data-match-left="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`).join('')}
+            ${m.leftOrder.map(item => {
+              const cls = [
+                'match-tile',
+                m.matched[item.idx] ? 'is-matched' : '',
+                errL === item.idx ? 'is-wrong' : (m.selectedLeft === item.idx ? 'is-selected' : '')
+              ].filter(Boolean).join(' ');
+              return `<button type="button" class="${cls}" data-match-left="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`;
+            }).join('')}
           </div>
           <div class="match-col">
-            ${m.rightOrder.map(item => `<button type="button" class="match-tile ${m.matched[item.idx] ? 'is-matched' : ''} ${m.selectedRight === item.idx ? 'is-selected' : ''}" data-match-right="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`).join('')}
+            ${m.rightOrder.map(item => {
+              const cls = [
+                'match-tile',
+                m.matched[item.idx] ? 'is-matched' : '',
+                errR === item.idx ? 'is-wrong' : (m.selectedRight === item.idx ? 'is-selected' : '')
+              ].filter(Boolean).join(' ');
+              return `<button type="button" class="${cls}" data-match-right="${item.idx}" ${m.matched[item.idx] ? 'disabled' : ''}>${esc(item.text)}</button>`;
+            }).join('')}
           </div>
         </div>
         ${done ? `<div style="margin-top:16px;"><button class="btn btn-primary" id="btn-next-item">All Matched (+15 XP) — Next Question →</button></div>` : ''}
@@ -343,36 +382,24 @@ window.MEDUPractice = (function () {
   }
 
   function computeSaqScores(saq) {
-    let contentScore = 0, contentMax = 0, qualityScore = 0, qualityMax = 0;
+    let total = 0;
+    let max = 0;
     saq.rubric.forEach((r, i) => {
-      const isQuality = (r.criterion || '').toLowerCase() === 'organization';
-      if (isQuality) {
-        qualityMax += r.pts;
-        const val = session.saqQuality[i];
-        if (typeof val === 'number') qualityScore += val;
-      } else {
-        contentMax += r.pts;
-        if (session.saqChecked[i]) contentScore += r.pts;
-      }
+      const pts = r.pts || 1;
+      max += pts;
+      if (session.saqChecked[i]) total += pts;
     });
-    return { contentScore, contentMax, qualityScore, qualityMax, total: contentScore + qualityScore, max: saq.marks };
+    return { total, max };
   }
 
-  function renderSaqCard(saq) {
+  function renderSaqCard(saq, popCls) {
     const scores = computeSaqScores(saq);
     const pct = Math.round((scores.total / Math.max(1, scores.max)) * 100);
     const saved = window.MEDUState.get().saqScores[saq.id];
 
-    const contentItems = [];
-    const qualityItems = [];
-    saq.rubric.forEach((r, i) => {
-      if ((r.criterion || '').toLowerCase() === 'organization') qualityItems.push({ r, i });
-      else contentItems.push({ r, i });
-    });
-
     return `
-      <div class="question-card q-pop-in">
-        ${renderMetaBadges(saq, `Unit ${saq.unit} · ${saq.marks}m`)}
+      <div class="question-card ${popCls}">
+        ${renderMetaBadges(saq, `Unit ${saq.unit} · ${scores.max}m`)}
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
           <h3 style="margin:0;">${esc(saq.title)}</h3>
           ${saved ? `<span class="muted" style="font-size:0.8rem;">Previous best: ${saved.score}/${saved.max}</span>` : ''}
@@ -394,39 +421,19 @@ window.MEDUPractice = (function () {
               ${formatSkimmableModel(saq.modelAnswer)}
             </div>
 
-            <div class="saq-grade-section-title">1. Content Points — Check what you included (${scores.contentScore} / ${scores.contentMax}m)</div>
+            <div class="saq-grade-section-title">Content Points — Check each point you included (${scores.total} / ${scores.max})</div>
             <div class="rubric-checklist">
-              ${contentItems.map(({ r, i }) => {
+              ${saq.rubric.map((r, i) => {
                 const checked = !!session.saqChecked[i];
                 return `
                   <label class="saq-rubric-card ${checked ? 'is-checked' : ''}">
                     <input type="checkbox" class="inline-saq-chk" data-ridx="${i}" ${checked ? 'checked' : ''} />
-                    <div style="font-size:0.88rem;line-height:1.45;"><strong>${esc(r.criterion)}:</strong> ${esc(r.text)}</div>
-                    <span class="saq-pts-pill">+${r.pts}m</span>
+                    <div style="font-size:0.88rem;line-height:1.45;">${esc(r.text)}</div>
+                    <span class="saq-pts-pill">+${r.pts || 1}m</span>
                   </label>
                 `;
               }).join('')}
             </div>
-
-            ${qualityItems.length ? `
-              <div class="saq-grade-section-title">2. Structure &amp; Clarity — Quick 1-Tap Rating (${scores.qualityScore} / ${scores.qualityMax}m)</div>
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                ${qualityItems.map(({ r, i }) => {
-                  const cur = typeof session.saqQuality[i] === 'number' ? session.saqQuality[i] : null;
-                  const mid = r.pts >= 2 ? Math.floor(r.pts / 2) : null;
-                  return `
-                    <div class="saq-quality-row">
-                      <div style="font-size:0.86rem;color:var(--ink-secondary);"><strong>${esc(r.criterion)}:</strong> ${esc(r.text)}</div>
-                      <div class="saq-quality-pills">
-                        <button type="button" class="quality-pill ${cur === 0 ? 'is-active' : ''}" data-qidx="${i}" data-qpts="0">Needs Work (0m)</button>
-                        ${mid !== null ? `<button type="button" class="quality-pill ${cur === mid ? 'is-active' : ''}" data-qidx="${i}" data-qpts="${mid}">Clear (+${mid}m)</button>` : ''}
-                        <button type="button" class="quality-pill ${cur === r.pts ? 'is-active' : ''}" data-qidx="${i}" data-qpts="${r.pts}">Exam-Ready (+${r.pts}m)</button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            ` : ''}
 
             <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
               <div style="flex:1;min-width:200px;">
@@ -445,8 +452,11 @@ window.MEDUPractice = (function () {
     if (!session) startSession();
 
     if (session.queue.length === 0) {
+      const key = 'empty';
+      const popCls = lastAnimatedKey !== key ? 'q-pop-in' : '';
+      lastAnimatedKey = key;
       return `
-        <div class="question-card q-pop-in" style="text-align:center;padding:32px 20px;">
+        <div class="question-card ${popCls}" style="text-align:center;padding:32px 20px;">
           <h3 style="margin-bottom:6px;">No Matching Questions</h3>
           <p class="muted" style="margin:0 0 16px;">Try switching the exam pattern filter back to "All Patterns" or enabling another question type above.</p>
           <button class="btn btn-primary btn-sm" id="btn-reset-filters">Reset Filters</button>
@@ -455,8 +465,11 @@ window.MEDUPractice = (function () {
     }
 
     if (session.completed) {
+      const key = `done:${session.queue.length}`;
+      const popCls = lastAnimatedKey !== key ? 'q-pop-in' : '';
+      lastAnimatedKey = key;
       return `
-        <div class="question-card q-pop-in" style="text-align:center;padding:36px 24px;">
+        <div class="question-card ${popCls}" style="text-align:center;padding:36px 24px;">
           <h2 style="margin-bottom:8px;">Set Complete</h2>
           <p class="muted">You earned <strong>+${session.xpEarned} XP</strong> across ${session.queue.length} item${session.queue.length === 1 ? '' : 's'}.</p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
@@ -468,6 +481,10 @@ window.MEDUPractice = (function () {
     }
 
     const item = session.queue[session.idx];
+    const itemKey = `${session.idx}:${item.type}:${item.data ? item.data.id : item.id}`;
+    const popCls = lastAnimatedKey !== itemKey ? 'q-pop-in' : '';
+    lastAnimatedKey = itemKey;
+
     const pct = Math.round(((session.idx + 1) / session.queue.length) * 100);
     const hud = `
       <div class="sprint-hud">
@@ -479,10 +496,10 @@ window.MEDUPractice = (function () {
     `;
 
     let cardHtml = '';
-    if (item.type === 'mcq') cardHtml = renderMcqCard(item.data);
-    else if (item.type === 'pathway') cardHtml = renderPathwayCard(item.data);
-    else if (item.type === 'match') cardHtml = renderMatchCard(item);
-    else if (item.type === 'saq') cardHtml = renderSaqCard(item.data);
+    if (item.type === 'mcq') cardHtml = renderMcqCard(item.data, popCls);
+    else if (item.type === 'pathway') cardHtml = renderPathwayCard(item.data, popCls);
+    else if (item.type === 'match') cardHtml = renderMatchCard(item, popCls);
+    else if (item.type === 'saq') cardHtml = renderSaqCard(item.data, popCls);
 
     return hud + cardHtml;
   }
@@ -551,7 +568,7 @@ window.MEDUPractice = (function () {
             } else {
               optsHtml = `
                 <div class="bank-options-box">
-                  <div style="font-size:0.86rem;color:var(--ink-secondary);"><strong>Rubric Breakdown (${d.marks} marks total):</strong> ${d.rubric.map(r => `${esc(r.criterion)} (${r.pts}m)`).join(' · ')}</div>
+                  <div style="font-size:0.86rem;color:var(--ink-secondary);"><strong>Content Checklist:</strong> ${d.rubric.length} atomic points (1 mark each)</div>
                 </div>
               `;
             }
@@ -667,7 +684,10 @@ window.MEDUPractice = (function () {
   }
 
   function tryResolveMatch(m, container) {
+    if (matchErrorTimer) { clearTimeout(matchErrorTimer); matchErrorTimer = null; m.errorPair = null; }
     if (m.selectedLeft === null || m.selectedRight === null) {
+      m.statusMsg = '';
+      m.statusType = '';
       render(container);
       return;
     }
@@ -675,8 +695,12 @@ window.MEDUPractice = (function () {
       m.matched[m.selectedLeft] = true;
       m.selectedLeft = null;
       m.selectedRight = null;
+      m.errorPair = null;
+      m.statusMsg = '✓ Matched!';
+      m.statusType = 'correct';
       window.MEDUState.playTone('correct');
       if (Object.keys(m.matched).length === m.pairs.length) {
+        m.statusMsg = '✓ All pairs matched!';
         session.xpEarned += 15;
         window.MEDUState.awardXP(15);
         window.MEDUApp.updateHud();
@@ -684,15 +708,17 @@ window.MEDUPractice = (function () {
       render(container);
     } else {
       window.MEDUState.playTone('wrong');
-      const lEl = container.querySelector(`[data-match-left="${m.selectedLeft}"]`);
-      const rEl = container.querySelector(`[data-match-right="${m.selectedRight}"]`);
-      if (lEl) lEl.classList.add('is-wrong');
-      if (rEl) rEl.classList.add('is-wrong');
-      setTimeout(() => {
+      m.errorPair = [m.selectedLeft, m.selectedRight];
+      m.statusMsg = '✗ Not a match — try again';
+      m.statusType = 'wrong';
+      render(container);
+      matchErrorTimer = setTimeout(() => {
         m.selectedLeft = null;
         m.selectedRight = null;
+        m.errorPair = null;
+        matchErrorTimer = null;
         render(container);
-      }, 300);
+      }, 550);
     }
   }
 
@@ -796,6 +822,8 @@ window.MEDUPractice = (function () {
     });
     const clearP = container.querySelector('#btn-clear-pathway');
     if (clearP) clearP.addEventListener('click', () => { session.pathwayPicked = []; render(container); });
+    const retryP = container.querySelector('#btn-retry-pathway');
+    if (retryP) retryP.addEventListener('click', () => { session.pathwayPicked = []; session.pathwayResult = null; render(container); });
     const checkP = container.querySelector('#btn-check-pathway');
     if (checkP) {
       checkP.addEventListener('click', () => {

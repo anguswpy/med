@@ -85,7 +85,8 @@
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
   padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
 }
-.study-column { min-width: 0; width: 100%; max-width: 960px; margin: 0 auto; animation: riseIn var(--dur-ui) var(--ease-out) both; }
+.study-column { min-width: 0; width: 100%; max-width: 960px; margin: 0 auto; }
+.study-column.is-unit-enter { animation: riseIn var(--dur-ui) var(--ease-out) both; }
 .practice-shell, .review-shell { max-width: 820px; margin: 0 auto; }
 
 /* Interruptible iOS-style Settings Drawer (Emil Kowalski --ease-drawer) */

@@ -133,7 +133,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .exam-radar {
   background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--crimson);
   border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 20px;
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
 }
 .exam-radar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .exam-radar h3 { color: var(--crimson); font-size: 1.05rem; }
@@ -143,8 +142,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .study-section {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
   padding: 20px 22px; margin-bottom: 18px;
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
 }
 .study-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .chunk-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
@@ -177,7 +174,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .schematic-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
   padding: 16px 18px; margin-bottom: 18px;
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
 }
 .schematic-card svg { width: 100%; height: auto; display: block; margin-top: 10px; }
 
@@ -216,7 +212,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .question-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
   padding: 24px 26px; box-shadow: var(--shadow-sm);
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
 }
 .question-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 0.82rem; color: var(--ink-muted); }
 .question-stem { font-size: 1.06rem; font-weight: 600; color: var(--ink); margin-bottom: 18px; max-width: var(--max-read); }
@@ -249,8 +244,22 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 
 .feedback-panel {
   margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
 }
+.feedback-box {
+  margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--border); background: var(--surface-subtle);
+  font-size: 0.92rem; line-height: 1.5; color: var(--ink);
+}
+.feedback-box.is-correct {
+  border-color: var(--sage); background: var(--sage-soft);
+}
+.feedback-box.is-wrong {
+  border-color: var(--crimson); background: var(--crimson-soft);
+}
+.feedback-box strong { color: var(--ink); }
+.feedback-box.is-correct strong { color: var(--sage); }
+.feedback-box.is-wrong strong { color: var(--crimson); }
+.reasoning-chain { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; color: var(--ink-secondary); }
 .feedback-takeaway { font-weight: 600; margin-bottom: 8px; }
 .feedback-chain { margin: 0 0 10px; padding-left: 18px; font-size: 0.9rem; color: var(--ink-secondary); }
 
@@ -279,8 +288,9 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-tap) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 .pathway-chip:active:not(:disabled) { transform: scale(0.95); }
-.pathway-slots .pathway-chip:not(.is-given) { animation: popSpring var(--dur-fast) var(--ease-spring) both; }
 .pathway-chip.is-given { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); font-weight: 600; }
+.pathway-chip.is-correct { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); font-weight: 700; }
+.pathway-chip.is-wrong { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); font-weight: 700; animation: microShake 240ms var(--ease-out) both; }
 .pathway-chip.is-used { opacity: 0.3; pointer-events: none; transform: scale(0.96); }
 .pathway-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
@@ -296,12 +306,18 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .match-tile.is-matched {
   border-color: var(--sage); background: var(--sage-soft); color: var(--sage);
   opacity: 0.65; pointer-events: none;
-  animation: pulseCorrect 220ms var(--ease-spring) both;
 }
-.match-tile.is-error {
-  border-color: var(--crimson); background: var(--crimson-soft);
-  animation: microShake 240ms var(--ease-out) both;
+.match-tile.is-error,
+.match-tile.is-wrong {
+  border-color: var(--crimson); background: var(--crimson-soft); color: var(--crimson);
+  animation: microShake 260ms var(--ease-out) both;
 }
+.match-status-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+  border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+}
+.match-status-pill.is-wrong { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson); }
+.match-status-pill.is-correct { background: var(--sage-soft); color: var(--sage); border: 1px solid var(--sage); }
 
 /* === SAQ Studio & Settings === */
 .saq-textarea {
@@ -547,8 +563,6 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 15px 18px;
-  animation: riseIn var(--dur-ui) var(--ease-out) both;
-  animation-delay: calc(min(var(--i, 0), 12) * 24ms);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
 .bank-item-stem {

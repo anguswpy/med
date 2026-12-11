@@ -1,6 +1,7 @@
 /* Study Sheets Renderer: Exam Radar, Cloze Blur, Dual-Coding SVG Schematics, Micro-Chunks */
 window.MEDUStudy = (function () {
   let activeUnitId = '01';
+  let lastRenderedUnitId = null;
   let blurOn = false;
 
   function formatCloze(text) {
@@ -95,12 +96,14 @@ window.MEDUStudy = (function () {
       `;
     }).join('');
 
+    const isNewUnit = lastRenderedUnitId !== unit.id;
+    lastRenderedUnitId = unit.id;
     container.innerHTML = `
       <div class="study-layout">
         <aside class="study-rail" aria-label="Course Units">
           ${railHtml}
         </aside>
-        <div class="study-column ${blurOn ? 'is-blur-on' : ''}" id="study-column">
+        <div class="study-column ${blurOn ? 'is-blur-on' : ''} ${isNewUnit ? 'is-unit-enter' : ''}" id="study-column">
           <div class="study-toolbar">
             <div>
               <span class="unit-num">Unit ${unit.id}</span>

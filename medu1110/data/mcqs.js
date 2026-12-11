@@ -180,8 +180,8 @@ window.MEDU.mcqs = [
     "stem": "During swallowing, which anatomical structure elevates to seal off the nasopharynx and prevent food or liquid from entering the nasal cavity?",
     "options": [
       "Vestibular folds",
-      "Epiglottis",
-      "Palatine tonsils",
+      "Epiglottic cartilage",
+      "Palatine tonsillar folds",
       "Soft palate and uvula",
       "Cricoid cartilage"
     ],
@@ -324,11 +324,11 @@ window.MEDU.mcqs = [
     "patternTag": "Midterm 2026–27 Style · Lung Surfaces & Hilum",
     "stem": "On which surface of the lung is the pulmonary hilum (root of the lung) located, transmitting the main bronchus, pulmonary artery, and pulmonary veins?",
     "options": [
-      "Apex (cervical dome)",
-      "Mediastinal (medial) surface",
+      "Cervical apex dome",
+      "Mediastinal surface",
       "Inferior border",
       "Costal surface",
-      "Diaphragmatic surface"
+      "Diaphragmatic (inferior) surface"
     ],
     "answer": 1,
     "takeaway": "The hilum lies on the mediastinal (medial) surface of each lung facing the heart and great vessels.",
@@ -585,11 +585,11 @@ window.MEDU.mcqs = [
     "patternTag": "Coronary Artery Territory",
     "stem": "Angiography reveals complete occlusion of the anterior interventricular (left anterior descending, LAD) artery. Which myocardial regions are most at risk of infarction?",
     "options": [
-      "Right atrium and SA node only",
+      "Right atrium, SA node, and anterior right ventricular wall",
       "Posterior wall of the right ventricle and AV node",
       "Lateral wall of the left atrium and pulmonary trunk",
       "Inferior diaphragmatic surface of the right ventricle only",
-      "Anterior walls of both ventricles and anterior two-thirds of the interventricular septum"
+      "Anterior ventricular walls and anterior interventricular septum"
     ],
     "answer": 4,
     "takeaway": "The LAD (anterior interventricular branch of the LCA) supplies the anterior ventricular walls and the anterior two-thirds of the interventricular septum.",
@@ -643,9 +643,9 @@ window.MEDU.mcqs = [
     "patternTag": "Cardiac Conduction System",
     "stem": "Why is the physiological conduction delay at the atrioventricular (AV) node essential for normal cardiac output?",
     "options": [
-      "It ensures complete atrial contraction and ventricular filling before ventricular systole",
+      "It lets the atria finish contracting before ventricular systole",
       "It synchronizes closure of the aortic and mitral valves",
-      "It prevents electrical impulses from reaching the Purkinje fibers",
+      "It prevents electrical impulses from reaching Purkinje fibers too early",
       "It allows the ventricles to contract before the atria",
       "It slows the intrinsic pacemaker rate of the SA node"
     ],
@@ -672,8 +672,8 @@ window.MEDU.mcqs = [
     "patternTag": "Pericardium & Cardiac Tamponade",
     "stem": "A stab wound to the chest causes rapid bleeding into the pericardial cavity (hemopericardium). Why does the outer fibrous pericardium worsen hemodynamic collapse in cardiac tamponade?",
     "options": [
-      "It directly compresses the pulmonary veins inside the lung hilum",
-      "It is tough and inelastic, restricting ventricular filling as pressure rises",
+      "It directly compresses both pulmonary veins inside the lung hilum",
+      "It is inelastic and limits ventricular filling as pressure rises",
       "It secretes excess serous fluid in response to trauma",
       "It is fused directly to the epicardium with no intervening space",
       "It is highly elastic and expands to trap large volumes of blood"
@@ -821,7 +821,7 @@ window.MEDU.mcqs = [
       "The right lymphatic duct drains the entire abdomen and pelvis",
       "Lymph from the stomach bypasses lymph nodes to enter the spleen",
       "The cisterna chyli empties directly into the left external jugular vein",
-      "The thoracic duct drains all regions below the diaphragm into the left venous angle"
+      "The thoracic duct drains subdiaphragmatic lymph to the left venous angle"
     ],
     "answer": 4,
     "takeaway": "The thoracic duct drains both lower limbs, the abdomen/pelvis, and the left side of the thorax, head, neck, and upper limb into the left venous angle.",
@@ -906,8 +906,8 @@ window.MEDU.mcqs = [
     "options": [
       "To prevent lymph from entering the medullary sinuses",
       "To redirect red blood cells into the cortical lymphoid follicles",
-      "To slow lymph flow, maximizing time for macrophages and lymphocytes to filter antigens",
-      "To allow lymph to exit backward through the capsule during infection",
+      "To slow lymph flow so immune cells have time to filter antigens",
+      "To allow lymph to exit backward through the capsule during acute infection",
       "To accelerate lymph velocity directly into the venous circulation"
     ],
     "answer": 2,
@@ -935,7 +935,7 @@ window.MEDU.mcqs = [
     "options": [
       "Serves as the primary site of T-lymphocyte maturation before puberty",
       "Absorbs dietary lipids directly via intestinal lacteals",
-      "Filters blood, recycles aged erythrocytes, and lacks afferent lymphatic vessels",
+      "Filters blood, recycles aged RBCs, and has no afferent lymphatics",
       "Filters lymph and contains afferent lymphatic vessels",
       "Contains Hassall corpuscles and secretes thymosin hormones"
     ],
@@ -994,7 +994,7 @@ window.MEDU.mcqs = [
       "It filters circulating lymph via abundant afferent lymphatic vessels",
       "It is located in the left upper abdominal quadrant beneath ribs 9–11",
       "It enlarges continuously throughout old age to boost T-cell output",
-      "It lies in the superior/anterior mediastinum and undergoes fatty involution after puberty",
+      "It sits in the superior mediastinum and involutes after puberty",
       "It contains prominent B-cell germinal centers in its outer cortex"
     ],
     "answer": 3,
@@ -1022,8 +1022,8 @@ window.MEDU.mcqs = [
     "options": [
       "Thymus, cisterna chyli, and thoracic duct",
       "Cervical, axillary, and inguinal lymph nodes",
-      "Peyer patches, appendix, and splenic white pulp",
-      "Pharyngeal (adenoid), palatine, lingual, and tubal tonsils",
+      "Peyer patches, vermiform appendix, and splenic white pulp",
+      "Pharyngeal, palatine, lingual, and tubal tonsils",
       "Mediastinal, hilar, and mesenteric lymph nodes"
     ],
     "answer": 3,
@@ -1079,9 +1079,9 @@ window.MEDU.mcqs = [
     "stem": "A stroke selectively damages the precentral gyrus of the left frontal lobe. Which neurological deficit is most directly expected?",
     "options": [
       "Complete blindness in the right visual hemifield",
-      "Contralateral spastic paralysis of voluntary skeletal muscles on the right",
+      "Contralateral spastic paralysis of right skeletal muscles",
       "Loss of auditory perception in the contralateral ear",
-      "Inability to comprehend spoken language despite fluent speech",
+      "Inability to comprehend spoken language despite fluent speech output",
       "Loss of tactile sensation on the right side of the body"
     ],
     "answer": 1,
@@ -1313,8 +1313,8 @@ window.MEDU.mcqs = [
       "The subarachnoid space terminates at the level of L1/L2",
       "There are no meninges present inferior to the L2 vertebra",
       "The epidural venous plexus is completely absent below L3",
-      "The spinal cord ends at L1/L2 (conus medullaris), leaving floating cauda equina roots below",
-      "CSF is exclusively secreted within the lumbar cistern below L3"
+      "The cord ends at L1/L2, leaving floating cauda equina roots below",
+      "CSF is exclusively secreted and reabsorbed within the lumbar cistern below L3"
     ],
     "answer": 3,
     "takeaway": "The adult spinal cord ends at L1/L2 (conus medullaris), while the dural/subarachnoid sac continues to S2 — so a needle at L3/L4 or L4/L5 enters the lumbar cistern without piercing the cord.",
@@ -1339,10 +1339,10 @@ window.MEDU.mcqs = [
     "patternTag": "Midterm 2026–27 Style · UMN vs LMN Lesion",
     "stem": "A patient presents with flaccid paralysis, severe muscle atrophy, fasciculations, and absent deep tendon reflexes in the right lower limb. Where is the lesion located?",
     "options": [
-      "Lower motor neurons in the right anterior horn or peripheral nerve",
+      "Lower motor neurons in the right anterior horn",
       "Sensory neurons in the right dorsal root ganglion",
       "Upper motor neurons in the left precentral gyrus",
-      "Upper motor neurons in the right internal capsule",
+      "Upper motor neurons descending through the right internal capsule",
       "Cerebellar Purkinje neurons in the right hemisphere"
     ],
     "answer": 0,
@@ -1370,7 +1370,7 @@ window.MEDU.mcqs = [
     "options": [
       "Lateral corticospinal tract; decussates at the medullary pyramids",
       "Posterior spinocerebellar tract; decussates in the pons",
-      "Spinothalamic (anterolateral) tract; decussates in the spinal cord within 1–2 segments",
+      "Spinothalamic tract; decussates in the cord within 1–2 segments",
       "Dorsal column–medial lemniscus; decussates in the caudal medulla",
       "Dorsal column–medial lemniscus; decussates in the spinal cord at entry level"
     ],
@@ -1459,7 +1459,7 @@ window.MEDU.mcqs = [
       "CN V (Trigeminal) — muscles of facial expression; CN VII (Facial) — muscles of mastication",
       "CN IX (Glossopharyngeal) — tongue protrusion; CN XII (Hypoglossal) — gag reflex sensation",
       "CN X (Vagus) — sternocleidomastoid and trapezius; CN XI (Accessory) — thoracic/abdominal viscera",
-      "CN V (Trigeminal) — facial sensation and mastication; CN VII (Facial) — facial expression and anterior 2/3 taste"
+      "CN V — facial sensation & mastication; CN VII — facial expression & taste"
     ],
     "answer": 4,
     "takeaway": "CN V supplies general sensation to the face and motor to mastication; CN VII supplies muscles of facial expression and taste to the anterior 2/3 of the tongue.",
@@ -1546,7 +1546,7 @@ window.MEDU.mcqs = [
       "Phalanges and metacarpals of the hand",
       "Carpal and tarsal short bones",
       "Femur, tibia, and humerus",
-      "Flat bones of the cranial vault and most of the clavicle"
+      "Cranial vault flat bones and clavicle"
     ],
     "answer": 4,
     "takeaway": "Flat bones of the skull (frontal, parietal, occipital, temporal) and the clavicle form via intramembranous ossification; nearly all bones below the base of the skull form via endochondral ossification.",
@@ -1571,10 +1571,10 @@ window.MEDU.mcqs = [
     "patternTag": "Compact Bone Microanatomy",
     "stem": "In compact (cortical) bone, which microscopic channels run perpendicular to the long axis of the bone to connect adjacent central (Haversian) canals with the periosteum?",
     "options": [
-      "Perforating (Volkmann) canals",
+      "Volkmann (perforating) canals",
       "Sharpey collagen fibers",
       "Lacunae",
-      "Trabecular marrow spaces",
+      "Trabecular cancellous marrow spaces",
       "Canaliculi"
     ],
     "answer": 0,
@@ -1600,11 +1600,11 @@ window.MEDU.mcqs = [
     "patternTag": "Vertebral Column Curvatures & Atlas/Axis",
     "stem": "Which specialized feature of the axis (C2 vertebra) articulates with the anterior arch of the atlas (C1) to allow the \"no\" shaking rotation of the head?",
     "options": [
-      "Bifid spinous process",
+      "Bifid cervical spinous process",
       "Costal demifacet",
       "Sacral promontory",
       "Transverse foramen",
-      "Dens (odontoid process)"
+      "Odontoid process (dens)"
     ],
     "answer": 4,
     "takeaway": "The dens (odontoid process) of C2 (axis) projects upward as a pivot inside the ring of C1 (atlas) at the median atlantoaxial pivot joint.",
@@ -1658,11 +1658,11 @@ window.MEDU.mcqs = [
     "patternTag": "Synovial Joint Types & Shoulder vs Hip",
     "stem": "Why is the glenohumeral (shoulder) joint far more susceptible to dislocation than the hip (acetabulofemoral) joint?",
     "options": [
-      "The glenoid cavity is shallow and relies heavily on rotator cuff muscles rather than deep bony sockets",
+      "Its shallow glenoid cavity relies on rotator cuff muscles for stability",
       "The head of the humerus is smaller than the glenoid cavity",
       "The hip joint has no surrounding skeletal muscles to reinforce it",
       "The shoulder is a uniaxial hinge joint lacking a synovial capsule",
-      "The shoulder lacks any fibrocartilaginous labrum or capsular ligaments"
+      "The shoulder lacks any fibrocartilaginous labrum or reinforcing capsular ligaments"
     ],
     "answer": 0,
     "takeaway": "The shoulder sacrifices bony stability for wide range of motion: a large humeral head sits in a shallow glenoid cavity, stabilized dynamically by the rotator cuff (SITS).",
@@ -1689,7 +1689,7 @@ window.MEDU.mcqs = [
     "options": [
       "Lateral collateral ligament, posterior cruciate ligament, lateral meniscus",
       "Patellar ligament, fibular collateral ligament, lateral meniscus",
-      "Medial (tibial) collateral ligament, anterior cruciate ligament, medial meniscus",
+      "Medial collateral ligament, anterior cruciate ligament, medial meniscus",
       "Anterior cruciate ligament, posterior cruciate ligament, patellar tendon",
       "Medial collateral ligament, posterior cruciate ligament, lateral meniscus"
     ],
@@ -1716,9 +1716,9 @@ window.MEDU.mcqs = [
     "patternTag": "Three Muscle Tissue Types",
     "stem": "Which combination of histological features uniquely identifies cardiac muscle tissue under light microscopy?",
     "options": [
-      "Spindle-shaped non-striated cells, single central nucleus, involuntary",
+      "Spindle-shaped non-striated cells, single central nucleus, involuntary control",
       "Non-striated multinucleated fibers, rapid fatigue, somatic innervation",
-      "Branched striated cells, 1–2 central nuclei, intercalated discs with gap junctions",
+      "Branched striated cells, 1–2 central nuclei, intercalated discs",
       "Multinucleated peripheral nuclei, striated, voluntary control",
       "Long cylindrical non-branching fibers, intercalated discs, voluntary"
     ],
@@ -1863,7 +1863,7 @@ window.MEDU.mcqs = [
     "options": [
       "Embedded in the outer serosa; mediates somatic voluntary swallowing",
       "Within the submucosa; regulates local mucosal blood flow and gland secretion",
-      "Between the circular and longitudinal smooth muscle layers; regulates GI motility and peristalsis",
+      "Between circular and longitudinal muscle layers; regulates GI motility",
       "Along the luminal surface of enterocytes; detects mechanical stretch",
       "Inside the lamina propria of the mucosa; controls enzyme secretion"
     ],
@@ -1977,10 +1977,10 @@ window.MEDU.mcqs = [
     "patternTag": "Peritoneal Reflections & Retroperitoneal Organs",
     "stem": "Which group of abdominal organs is classified as RETROPERITONEAL (lying posterior to the parietal peritoneum rather than suspended by a mesentery)?",
     "options": [
-      "Kidneys, pancreas (head/body), ascending colon, and descending colon",
+      "Kidneys, pancreas, ascending and descending colon",
       "Stomach, spleen, and gallbladder",
       "Jejunum, ileum, and cecum",
-      "Stomach, jejunum, and transverse colon",
+      "Stomach, jejunum, ileum, and transverse colon",
       "Liver, spleen, and sigmoid colon"
     ],
     "answer": 0,
@@ -2010,7 +2010,7 @@ window.MEDU.mcqs = [
       "Plicae circulares in the ileum only; complete absence of villi in the duodenum",
       "Gastric rugae in the duodenum; epiploic appendages in the distal ileum",
       "Taeniae coli in the duodenum; haustra in the distal ileum",
-      "Brunner submucosal alkaline glands in the duodenum; Peyer patches in the distal ileum"
+      "Brunner glands in the duodenum; Peyer patches in the distal ileum"
     ],
     "answer": 4,
     "takeaway": "Duodenum has submucosal Brunner glands (alkaline mucus neutralizing gastric acid); distal ileum has aggregated lymphoid nodules called Peyer patches.",
@@ -2037,9 +2037,9 @@ window.MEDU.mcqs = [
     "options": [
       "Valves of Kerckring, lacteals, and microvilli",
       "Rugae, oblique muscle layer, and lesser omentum",
-      "Taeniae coli, haustra, and epiploic (omental) appendages",
+      "Taeniae coli, haustra, and epiploic appendages",
       "Villi, plicae circulares, and Peyer patches",
-      "Brunner glands, mesentery proper, and circular folds"
+      "Brunner glands, mesentery proper, and circular mucosal folds"
     ],
     "answer": 2,
     "takeaway": "The colon is identified grossly by three longitudinal muscle ribbons (taeniae coli), sacculations (haustra), and fat-filled peritoneal tags (epiploic appendages).",
@@ -2094,7 +2094,7 @@ window.MEDU.mcqs = [
     "stem": "A gallstone becomes impacted at the hepatopancreatic ampulla (ampulla of Vater). Which two fluids are simultaneously obstructed from entering the descending (2nd) part of the duodenum?",
     "options": [
       "Chyle from the thoracic duct and bile from the cystic duct",
-      "Bile from the common bile duct and exocrine pancreatic juice from the main pancreatic duct",
+      "Bile from the common bile duct and pancreatic juice",
       "Gastric hydrochloric acid and saliva",
       "Insulin from pancreatic islets and portal venous blood",
       "Brunner gland mucus and jejunal brush-border enzymes"
@@ -2125,7 +2125,7 @@ window.MEDU.mcqs = [
       "Splenic arteriole, portal venule, pancreatic ductule; both flow inward",
       "Hepatic vein, hepatic artery, central vein; bile flows inward toward central vein",
       "Central vein, Kupffer cell, bile ductule; blood flows outward toward portal triad",
-      "Portal venule, hepatic arteriole, bile ductule; bile flows outward toward portal triad",
+      "Portal venule, hepatic arteriole, bile ductule; bile flows outward",
       "Portal venule, hepatic vein, lacteal; bile flows parallel to blood toward IVC"
     ],
     "answer": 3,
@@ -2153,7 +2153,7 @@ window.MEDU.mcqs = [
     "options": [
       "The vermiform appendix migrates anatomically from the umbilicus to the right iliac fossa",
       "Rupture of the appendix immediately anesthetizes the visceral afferent fibers",
-      "Irritation spreads from visceral peritoneum to somatic pain fibers of the parietal peritoneum",
+      "Inflammation reaches somatic pain fibers of the parietal peritoneum",
       "Sympathetic splanchnic nerves provide pinpoint tactile localization in the cecum",
       "The vagus nerve directly innervates the abdominal wall skin at McBurney point"
     ],
@@ -2182,7 +2182,7 @@ window.MEDU.mcqs = [
     "options": [
       "Foregut (distal duodenum to proximal 2/3 transverse colon) — celiac trunk",
       "Foregut (cecum, appendix, and ascending colon) — celiac trunk",
-      "Midgut (distal duodenum through proximal 2/3 transverse colon) — superior mesenteric artery",
+      "Midgut (distal duodenum to 2/3 transverse colon) — SMA",
       "Hindgut (stomach, liver, pancreas, and spleen) — inferior mesenteric artery",
       "Midgut (distal 1/3 transverse colon to upper rectum) — superior mesenteric artery"
     ],
@@ -2271,7 +2271,7 @@ window.MEDU.mcqs = [
       "Podocytes, macula densa cells, and transitional epithelium",
       "Stratified squamous epithelium, lamina propria, and visceral peritoneum",
       "Simple cuboidal epithelium, thick muscularis, and peritubular capillaries",
-      "Fenestrated glomerular endothelium, fused basement membrane, and podocyte filtration slits"
+      "Fenestrated endothelium, basement membrane, podocyte slits"
     ],
     "answer": 4,
     "takeaway": "The glomerular filtration barrier consists of (1) fenestrated capillary endothelium, (2) negatively charged basement membrane, and (3) foot processes (pedicels) of visceral podocytes.",
@@ -2297,7 +2297,7 @@ window.MEDU.mcqs = [
     "stem": "A patient presents with severe colicky flank pain radiating to the groin caused by a ureteral calculus (kidney stone). Which set correctly lists the THREE anatomical sites of normal ureteral constriction where stones most commonly lodge?",
     "options": [
       "Ureteropelvic junction, renal vein crossing, and membranous urethra",
-      "Ureteropelvic junction, pelvic brim (crossing iliac vessels), and vesicoureteric junction (bladder wall)",
+      "Ureteropelvic junction, pelvic brim, and vesicoureteric junction",
       "Renal hilum, aortic bifurcation, and prostatic urethra",
       "Major calyx, mid-abdominal psoas crossing, and external urethral orifice",
       "Renal papilla, minor calyx, and bladder trigone"
@@ -2327,7 +2327,7 @@ window.MEDU.mcqs = [
     "options": [
       "It lacks any underlying detrusor smooth muscle layer",
       "It is lined by keratinized stratified squamous epithelium",
-      "Its mucosa is firmly bound to the underlying smooth muscle between the two ureteric orifices and internal urethral orifice",
+      "Its mucosa is tightly bound to the underlying detrusor muscle",
       "It is covered externally by visceral peritoneum on its inferior surface",
       "It is composed of hyaline cartilage rings to prevent collapse"
     ],
@@ -2383,7 +2383,7 @@ window.MEDU.mcqs = [
     "patternTag": "Spermatogenesis & Scrotal Temperature",
     "stem": "Which two muscles work together to regulate testicular temperature (~2–3°C below core body temperature) for optimal spermatogenesis?",
     "options": [
-      "Dartos (smooth) muscle and cremaster (skeletal) muscle",
+      "Dartos and cremaster muscles",
       "Internal oblique and rectus abdominis muscles",
       "Psoas major and pectineus muscles",
       "Ischiocavernosus and levator ani muscles",
@@ -2529,7 +2529,7 @@ window.MEDU.mcqs = [
     "stem": "In a female patient with a ruptured ectopic pregnancy, intraperitoneal blood accumulates in the most dependent recess of the abdominopelvic cavity when upright. What is the name of this peritoneal pouch?",
     "options": [
       "Vesicouterine pouch",
-      "Rectouterine pouch (pouch of Douglas)",
+      "Rectouterine pouch",
       "Rectovesical pouch",
       "Lesser sac (omental bursa)",
       "Subphrenic recess"
