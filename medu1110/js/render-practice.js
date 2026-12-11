@@ -779,6 +779,7 @@ window.MEDUPractice = (function () {
         session.answered = true;
         session.selectedOpt = idx;
         const ok = idx === q.answer;
+        if (window.MEDUState.recordMcqAttempt) window.MEDUState.recordMcqAttempt(q.id, ok);
         if (ok) {
           session.combo++;
           const gain = 10 + (session.combo >= 3 ? 5 : 0);

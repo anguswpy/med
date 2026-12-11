@@ -109,6 +109,31 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .unit-card p { font-size: 0.85rem; color: var(--ink-secondary); margin: 0; }
 .progress-track { width: 100%; height: 6px; background: var(--surface-subtle); border-radius: var(--radius-pill); overflow: hidden; }
 .progress-fill { height: 100%; background: var(--sage); border-radius: var(--radius-pill); transition: width 320ms var(--ease-in-out); }
+.unit-stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 8px; border-radius: var(--radius-sm); background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+.unit-stat-cell { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.unit-stat-val { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unit-stat-val.is-warn { color: var(--crimson); }
+.unit-stat-val.is-good { color: var(--sage); }
+.unit-stat-val.is-gold { color: var(--ochre); }
+.unit-stat-lbl { font-size: 0.68rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+
+.chapter-stats-strip {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+}
+.chapter-stat-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+  border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border);
+  font-size: 0.8rem; color: var(--ink-secondary);
+}
+.chapter-stat-pill strong { color: var(--ink); font-family: var(--font-mono); font-size: 0.82rem; }
+.chapter-stat-pill.is-clickable { cursor: pointer; transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+.chapter-stat-pill.is-clickable:hover { border-color: var(--teal); background: var(--teal-soft); }
+.chapter-stat-pill.is-warn strong { color: var(--crimson); }
+.chapter-stat-pill.is-good strong { color: var(--sage); }
 .unit-card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
 
 /* === Study Sheets === */

@@ -37,6 +37,31 @@ window.MEDUReview = (function () {
       `;
     }).join('');
 
+    const unitIds = Object.keys(window.MEDU.units).sort();
+    const chapterRows = unitIds.map(id => {
+      const u = window.MEDU.units[id];
+      const s = window.MEDUState.getUnitStats(id);
+      const accStr = s.accuracyPct !== null ? `${s.accuracyPct}% <span class="muted">(${s.attCorrect}/${s.attTotal})</span>` : '<span class="muted">—</span>';
+      const retStr = s.avgRetentionPct !== null ? `${s.avgRetentionPct}%` : '<span class="muted">—</span>';
+      const saqStr = s.saqCount ? (s.saqDone > 0 ? `${s.saqEarned}/${s.saqMax} (${s.saqPct}%)` : `<span class="muted">0/${s.saqCount}</span>`) : '<span class="muted">—</span>';
+      const alertStr = (s.dueCount + s.mistakeCount) > 0
+        ? `<strong style="color:var(--crimson)">${s.dueCount} due · ${s.mistakeCount} miss</strong>`
+        : '<span style="color:var(--sage)">Clear</span>';
+      return `
+        <tr>
+          <td><strong>Unit ${id}</strong> · ${esc(u.shortTitle)}</td>
+          <td>${s.readSec}/${s.totalSec}</td>
+          <td>★ ${s.pastPaperCount}/${s.totalQuestions}</td>
+          <td>${accStr}</td>
+          <td>${s.mastered}/${s.mcqCount}</td>
+          <td>${saqStr}</td>
+          <td>${retStr}</td>
+          <td>${alertStr}</td>
+          <td><button type="button" class="btn btn-secondary btn-sm" data-drill-unit="${id}">Practice →</button></td>
+        </tr>
+      `;
+    }).join('');
+
     container.innerHTML = `
       <div class="practice-shell">
         <div class="stat-grid" style="margin-bottom:20px;">
@@ -66,6 +91,28 @@ window.MEDUReview = (function () {
           </div>
         </div>
 
+        <div class="question-card" style="margin-bottom:20px;">
+          <h3>Chapter-by-Chapter Readiness</h3>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table class="atlas-table">
+              <thead>
+                <tr>
+                  <th>Chapter</th>
+                  <th>Sheet</th>
+                  <th>Past Paper</th>
+                  <th>Accuracy</th>
+                  <th>MCQs Solid</th>
+                  <th>SAQ Score</th>
+                  <th>Avg R</th>
+                  <th>Due / Miss</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>${chapterRows}</tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="question-card">
           <h3>Tracked Cards Memory Stability</h3>
           ${cards.length === 0
@@ -79,11 +126,14 @@ window.MEDUReview = (function () {
     `;
 
     const dueBtn = container.querySelector('#btn-run-due');
-    if (dueBtn) dueBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'builder', customMcqIds: dueIds }));
+    if (dueBtn) dueBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'practice', customMcqIds: dueIds }));
     const misBtn = container.querySelector('#btn-run-mistakes');
-    if (misBtn) misBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'builder', customMcqIds: mistakeIds }));
+    if (misBtn) misBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'practice', customMcqIds: mistakeIds }));
     const bankBtn = container.querySelector('#btn-jump-bank');
     if (bankBtn) bankBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'bank' }));
+    container.querySelectorAll('[data-drill-unit]').forEach(btn => {
+      btn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'practice', unit: btn.dataset.drillUnit, startSession: true }));
+    });
 
     container.querySelectorAll('[data-open-slide-unit]').forEach(btn => {
       btn.addEventListener('click', () => {

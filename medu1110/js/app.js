@@ -61,12 +61,18 @@ window.MEDUApp = (function () {
 
   function renderUnitCard(id, idx, st) {
     const u = window.MEDU.units[id];
-    const { readSec, totalSec, reviewed } = unitReadStats(id, st);
-    const uMcqs = window.MEDU.mcqs.filter(m => m.unit === id);
-    const mastered = uMcqs.filter(m => (st.cards[m.id]?.s || 0) >= 7).length;
-    const pct = uMcqs.length ? Math.round((mastered / uMcqs.length) * 100) : (reviewed ? 100 : 0);
+    const s = window.MEDUState.getUnitStats(id);
     const isMid = MIDTERM_UNITS.has(id);
-    const readLabel = reviewed ? 'Sheet complete' : (readSec > 0 ? `${readSec}/${totalSec} sections read` : 'Not started');
+    const readLabel = s.reviewed ? 'Sheet complete' : (s.readSec > 0 ? `${s.readSec}/${s.totalSec} sections read` : 'Not started');
+    const accVal = s.accuracyPct !== null ? `${s.accuracyPct}%` : '—';
+    const accCls = s.accuracyPct === null ? '' : (s.accuracyPct >= 80 ? 'is-good' : (s.accuracyPct < 60 ? 'is-warn' : ''));
+    const alertVal = (s.dueCount + s.mistakeCount) > 0
+      ? `${s.dueCount}d · ${s.mistakeCount}m`
+      : (s.trackedCount > 0 ? `R ${s.avgRetentionPct}%` : `${s.slideCount}p`);
+    const alertLbl = (s.dueCount + s.mistakeCount) > 0
+      ? 'Due / Miss'
+      : (s.trackedCount > 0 ? 'Retention' : 'Slides');
+    const alertCls = (s.dueCount + s.mistakeCount) > 0 ? 'is-warn' : (s.trackedCount > 0 ? 'is-good' : '');
     return `
       <div class="unit-card" style="--i:${idx}">
         <div class="unit-card-top">
@@ -75,12 +81,26 @@ window.MEDUApp = (function () {
         </div>
         <h3>${u.shortTitle}</h3>
         <p>${u.subtitle}</p>
+        <div class="unit-stats-grid">
+          <div class="unit-stat-cell">
+            <span class="unit-stat-val is-gold">★ ${s.pastPaperCount}/${s.totalQuestions}</span>
+            <span class="unit-stat-lbl">Past Paper</span>
+          </div>
+          <div class="unit-stat-cell">
+            <span class="unit-stat-val ${accCls}">${accVal}</span>
+            <span class="unit-stat-lbl">Accuracy</span>
+          </div>
+          <div class="unit-stat-cell">
+            <span class="unit-stat-val ${alertCls}">${alertVal}</span>
+            <span class="unit-stat-lbl">${alertLbl}</span>
+          </div>
+        </div>
         <div>
           <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--ink-muted);margin-bottom:4px;">
             <span>${readLabel}</span>
-            <span>${mastered}/${uMcqs.length} MCQs solid</span>
+            <span>${s.mastered}/${s.mcqCount} MCQs solid${s.saqCount ? ` · ${s.saqDone}/${s.saqCount} SAQ` : ''}</span>
           </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${s.masteryPct}%"></div></div>
         </div>
         <div class="unit-card-actions">
           <button class="btn btn-secondary btn-sm" style="flex:1;" data-open-unit="${id}">Study</button>

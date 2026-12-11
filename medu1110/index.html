@@ -383,6 +383,31 @@ p { margin: 0 0 12px; max-width: var(--max-read); }
 .unit-card p { font-size: 0.85rem; color: var(--ink-secondary); margin: 0; }
 .progress-track { width: 100%; height: 6px; background: var(--surface-subtle); border-radius: var(--radius-pill); overflow: hidden; }
 .progress-fill { height: 100%; background: var(--sage); border-radius: var(--radius-pill); transition: width 320ms var(--ease-in-out); }
+.unit-stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 8px; border-radius: var(--radius-sm); background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+.unit-stat-cell { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.unit-stat-val { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unit-stat-val.is-warn { color: var(--crimson); }
+.unit-stat-val.is-good { color: var(--sage); }
+.unit-stat-val.is-gold { color: var(--ochre); }
+.unit-stat-lbl { font-size: 0.68rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+
+.chapter-stats-strip {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+}
+.chapter-stat-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+  border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border);
+  font-size: 0.8rem; color: var(--ink-secondary);
+}
+.chapter-stat-pill strong { color: var(--ink); font-family: var(--font-mono); font-size: 0.82rem; }
+.chapter-stat-pill.is-clickable { cursor: pointer; transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+.chapter-stat-pill.is-clickable:hover { border-color: var(--teal); background: var(--teal-soft); }
+.chapter-stat-pill.is-warn strong { color: var(--crimson); }
+.chapter-stat-pill.is-good strong { color: var(--sage); }
 .unit-card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
 
 /* === Study Sheets === */
@@ -1382,6 +1407,7 @@ window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blue
       readSections: {},
       cards: {},      // id -> { s, d, reps, lapses, lastReview, due, state }
       mistakes: {},   // id -> { count, lastMissed }
+      mcqAttempts: {},// id -> { correct, total }
       saqScores: {}   // id -> { score, max, updatedAt }
     };
   }
@@ -1552,6 +1578,73 @@ window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blue
     } catch {}
   }
 
+  function recordMcqAttempt(id, isCorrect) {
+    if (!state.mcqAttempts) state.mcqAttempts = {};
+    const prev = state.mcqAttempts[id] || { correct: 0, total: 0 };
+    state.mcqAttempts[id] = { correct: prev.correct + (isCorrect ? 1 : 0), total: prev.total + 1 };
+    saveState();
+  }
+
+  function getUnitStats(unitId) {
+    const u = window.MEDU.units && window.MEDU.units[unitId];
+    const mcqs = (window.MEDU.mcqs || []).filter(m => m.unit === unitId);
+    const pathways = (window.MEDU.pathways || []).filter(p => p.unit === unitId);
+    const saqs = (window.MEDU.saqs || []).filter(s => s.unit === unitId);
+    const slidesDeck = window.MEDU.slides && window.MEDU.slides[unitId];
+    const slideCount = slidesDeck && slidesDeck.pages ? slidesDeck.pages.length : 0;
+
+    const totalSec = u && u.sections ? u.sections.length : 0;
+    const readSec = totalSec ? u.sections.filter((_, i) => state.readSections && state.readSections[`${unitId}_${i}`]).length : 0;
+
+    const now = Date.now();
+    let mastered = 0, dueCount = 0, mistakeCount = 0, trackedCount = 0, retSum = 0;
+    let attCorrect = 0, attTotal = 0, uniqueAttempted = 0;
+
+    mcqs.forEach(m => {
+      const c = state.cards && state.cards[m.id];
+      if (c && c.s) {
+        trackedCount++;
+        if (c.s >= 7) mastered++;
+        if (c.due <= now) dueCount++;
+        const elapsed = Math.max(0, (now - c.lastReview) / 86400000);
+        retSum += retrievability(elapsed, c.s);
+      }
+      if (state.mistakes && state.mistakes[m.id]) mistakeCount++;
+      const a = state.mcqAttempts && state.mcqAttempts[m.id];
+      if (a && a.total > 0) {
+        uniqueAttempted++;
+        attCorrect += a.correct;
+        attTotal += a.total;
+      }
+    });
+
+    let saqDone = 0, saqEarned = 0, saqMax = 0;
+    saqs.forEach(s => {
+      const sc = state.saqScores && state.saqScores[s.id];
+      if (sc) {
+        saqDone++;
+        saqEarned += sc.score;
+        saqMax += sc.max;
+      }
+    });
+
+    const pastPaperCount = [...mcqs, ...pathways, ...saqs].filter(x => x.pastPaper && x.pastPaper.trim()).length;
+    const totalQuestions = mcqs.length + pathways.length + saqs.length;
+    const accuracyPct = attTotal > 0 ? Math.round((attCorrect / attTotal) * 100) : null;
+    const avgRetentionPct = trackedCount > 0 ? Math.round((retSum / trackedCount) * 100) : null;
+    const saqPct = saqMax > 0 ? Math.round((saqEarned / saqMax) * 100) : null;
+    const masteryPct = mcqs.length ? Math.round((mastered / mcqs.length) * 100) : (totalSec > 0 && readSec >= totalSec ? 100 : 0);
+
+    return {
+      unitId, slideCount, totalSec, readSec, reviewed: totalSec > 0 && readSec >= totalSec,
+      mcqCount: mcqs.length, pathwayCount: pathways.length, saqCount: saqs.length,
+      totalQuestions, pastPaperCount,
+      mastered, trackedCount, dueCount, mistakeCount,
+      uniqueAttempted, attCorrect, attTotal, accuracyPct, avgRetentionPct,
+      saqDone, saqEarned, saqMax, saqPct, masteryPct
+    };
+  }
+
   window.MEDUState = {
     get: () => state,
     save: saveState,
@@ -1563,6 +1656,8 @@ window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blue
     retrievability,
     awardXP,
     playTone,
+    recordMcqAttempt,
+    getUnitStats,
     getDueIds: () => {
       const now = Date.now();
       return Object.entries(state.cards)
@@ -6426,6 +6521,26 @@ window.MEDUStudy = (function () {
 
     const isNewUnit = lastRenderedUnitId !== unit.id;
     lastRenderedUnitId = unit.id;
+    const us = window.MEDUState.getUnitStats(unit.id);
+    const chapterStatsHtml = `
+      <div class="chapter-stats-strip" aria-label="Chapter Statistics">
+        <button type="button" class="chapter-stat-pill is-clickable" id="btn-chapter-slides" title="Open lecture slides for Unit ${unit.id}">
+          <span>Slides</span><strong>${us.slideCount}p</strong>
+        </button>
+        <div class="chapter-stat-pill">
+          <span>Questions</span><strong>${us.mcqCount} MCQ · ${us.pathwayCount} PW · ${us.saqCount} SAQ</strong>
+        </div>
+        <div class="chapter-stat-pill">
+          <span>Past-Paper</span><strong>★ ${us.pastPaperCount}/${us.totalQuestions}</strong>
+        </div>
+        <div class="chapter-stat-pill ${us.accuracyPct !== null ? (us.accuracyPct >= 80 ? 'is-good' : (us.accuracyPct < 60 ? 'is-warn' : '')) : ''}">
+          <span>Accuracy</span><strong>${us.accuracyPct !== null ? `${us.accuracyPct}% (${us.attCorrect}/${us.attTotal})` : 'Not tried'}</strong>
+        </div>
+        <div class="chapter-stat-pill ${(us.dueCount + us.mistakeCount) > 0 ? 'is-warn' : (us.trackedCount > 0 ? 'is-good' : '')}">
+          <span>FSRS</span><strong>${us.dueCount} due · ${us.mistakeCount} miss${us.avgRetentionPct !== null ? ` · R ${us.avgRetentionPct}%` : ''}</strong>
+        </div>
+      </div>
+    `;
     container.innerHTML = `
       <div class="study-layout">
         <aside class="study-rail" aria-label="Course Units">
@@ -6442,9 +6557,10 @@ window.MEDUStudy = (function () {
               <button class="btn btn-sm ${blurOn ? 'btn-primary' : 'btn-secondary'}" id="btn-toggle-blur">
                 ${blurOn ? 'Active-Recall Blur: ON' : 'Active-Recall Blur: OFF'}
               </button>
-              <button class="btn btn-sm btn-primary" data-launch-sprint="${unit.id}">5-Min Unit Sprint</button>
+              <button class="btn btn-sm btn-primary" data-launch-sprint="${unit.id}">Practice Unit ${unit.id}</button>
             </div>
           </div>
+          ${chapterStatsHtml}
           ${radarHtml}
           ${schematicHtml}
           ${sectionsHtml}
@@ -6485,9 +6601,16 @@ window.MEDUStudy = (function () {
       });
     });
 
+    const slideStatBtn = container.querySelector('#btn-chapter-slides');
+    if (slideStatBtn) {
+      slideStatBtn.addEventListener('click', () => {
+        if (window.MEDUApp && window.MEDUApp.openSlide) window.MEDUApp.openSlide(unit.id, 1);
+      });
+    }
+
     container.querySelectorAll('[data-launch-sprint]').forEach(btn => {
       btn.addEventListener('click', () => {
-        window.MEDUApp.goPractice({ tab: 'builder', unit: btn.dataset.launchSprint, startSession: true });
+        window.MEDUApp.goPractice({ tab: 'practice', unit: btn.dataset.launchSprint, startSession: true });
       });
     });
   }
@@ -7277,6 +7400,7 @@ window.MEDUPractice = (function () {
         session.answered = true;
         session.selectedOpt = idx;
         const ok = idx === q.answer;
+        if (window.MEDUState.recordMcqAttempt) window.MEDUState.recordMcqAttempt(q.id, ok);
         if (ok) {
           session.combo++;
           const gain = 10 + (session.combo >= 3 ? 5 : 0);
@@ -7502,6 +7626,31 @@ window.MEDUReview = (function () {
       `;
     }).join('');
 
+    const unitIds = Object.keys(window.MEDU.units).sort();
+    const chapterRows = unitIds.map(id => {
+      const u = window.MEDU.units[id];
+      const s = window.MEDUState.getUnitStats(id);
+      const accStr = s.accuracyPct !== null ? `${s.accuracyPct}% <span class="muted">(${s.attCorrect}/${s.attTotal})</span>` : '<span class="muted">—</span>';
+      const retStr = s.avgRetentionPct !== null ? `${s.avgRetentionPct}%` : '<span class="muted">—</span>';
+      const saqStr = s.saqCount ? (s.saqDone > 0 ? `${s.saqEarned}/${s.saqMax} (${s.saqPct}%)` : `<span class="muted">0/${s.saqCount}</span>`) : '<span class="muted">—</span>';
+      const alertStr = (s.dueCount + s.mistakeCount) > 0
+        ? `<strong style="color:var(--crimson)">${s.dueCount} due · ${s.mistakeCount} miss</strong>`
+        : '<span style="color:var(--sage)">Clear</span>';
+      return `
+        <tr>
+          <td><strong>Unit ${id}</strong> · ${esc(u.shortTitle)}</td>
+          <td>${s.readSec}/${s.totalSec}</td>
+          <td>★ ${s.pastPaperCount}/${s.totalQuestions}</td>
+          <td>${accStr}</td>
+          <td>${s.mastered}/${s.mcqCount}</td>
+          <td>${saqStr}</td>
+          <td>${retStr}</td>
+          <td>${alertStr}</td>
+          <td><button type="button" class="btn btn-secondary btn-sm" data-drill-unit="${id}">Practice →</button></td>
+        </tr>
+      `;
+    }).join('');
+
     container.innerHTML = `
       <div class="practice-shell">
         <div class="stat-grid" style="margin-bottom:20px;">
@@ -7531,6 +7680,28 @@ window.MEDUReview = (function () {
           </div>
         </div>
 
+        <div class="question-card" style="margin-bottom:20px;">
+          <h3>Chapter-by-Chapter Readiness</h3>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table class="atlas-table">
+              <thead>
+                <tr>
+                  <th>Chapter</th>
+                  <th>Sheet</th>
+                  <th>Past Paper</th>
+                  <th>Accuracy</th>
+                  <th>MCQs Solid</th>
+                  <th>SAQ Score</th>
+                  <th>Avg R</th>
+                  <th>Due / Miss</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>${chapterRows}</tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="question-card">
           <h3>Tracked Cards Memory Stability</h3>
           ${cards.length === 0
@@ -7544,11 +7715,14 @@ window.MEDUReview = (function () {
     `;
 
     const dueBtn = container.querySelector('#btn-run-due');
-    if (dueBtn) dueBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'builder', customMcqIds: dueIds }));
+    if (dueBtn) dueBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'practice', customMcqIds: dueIds }));
     const misBtn = container.querySelector('#btn-run-mistakes');
-    if (misBtn) misBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'builder', customMcqIds: mistakeIds }));
+    if (misBtn) misBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'practice', customMcqIds: mistakeIds }));
     const bankBtn = container.querySelector('#btn-jump-bank');
     if (bankBtn) bankBtn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'bank' }));
+    container.querySelectorAll('[data-drill-unit]').forEach(btn => {
+      btn.addEventListener('click', () => window.MEDUApp.goPractice({ tab: 'practice', unit: btn.dataset.drillUnit, startSession: true }));
+    });
 
     container.querySelectorAll('[data-open-slide-unit]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -7626,12 +7800,18 @@ window.MEDUApp = (function () {
 
   function renderUnitCard(id, idx, st) {
     const u = window.MEDU.units[id];
-    const { readSec, totalSec, reviewed } = unitReadStats(id, st);
-    const uMcqs = window.MEDU.mcqs.filter(m => m.unit === id);
-    const mastered = uMcqs.filter(m => (st.cards[m.id]?.s || 0) >= 7).length;
-    const pct = uMcqs.length ? Math.round((mastered / uMcqs.length) * 100) : (reviewed ? 100 : 0);
+    const s = window.MEDUState.getUnitStats(id);
     const isMid = MIDTERM_UNITS.has(id);
-    const readLabel = reviewed ? 'Sheet complete' : (readSec > 0 ? `${readSec}/${totalSec} sections read` : 'Not started');
+    const readLabel = s.reviewed ? 'Sheet complete' : (s.readSec > 0 ? `${s.readSec}/${s.totalSec} sections read` : 'Not started');
+    const accVal = s.accuracyPct !== null ? `${s.accuracyPct}%` : '—';
+    const accCls = s.accuracyPct === null ? '' : (s.accuracyPct >= 80 ? 'is-good' : (s.accuracyPct < 60 ? 'is-warn' : ''));
+    const alertVal = (s.dueCount + s.mistakeCount) > 0
+      ? `${s.dueCount}d · ${s.mistakeCount}m`
+      : (s.trackedCount > 0 ? `R ${s.avgRetentionPct}%` : `${s.slideCount}p`);
+    const alertLbl = (s.dueCount + s.mistakeCount) > 0
+      ? 'Due / Miss'
+      : (s.trackedCount > 0 ? 'Retention' : 'Slides');
+    const alertCls = (s.dueCount + s.mistakeCount) > 0 ? 'is-warn' : (s.trackedCount > 0 ? 'is-good' : '');
     return `
       <div class="unit-card" style="--i:${idx}">
         <div class="unit-card-top">
@@ -7640,12 +7820,26 @@ window.MEDUApp = (function () {
         </div>
         <h3>${u.shortTitle}</h3>
         <p>${u.subtitle}</p>
+        <div class="unit-stats-grid">
+          <div class="unit-stat-cell">
+            <span class="unit-stat-val is-gold">★ ${s.pastPaperCount}/${s.totalQuestions}</span>
+            <span class="unit-stat-lbl">Past Paper</span>
+          </div>
+          <div class="unit-stat-cell">
+            <span class="unit-stat-val ${accCls}">${accVal}</span>
+            <span class="unit-stat-lbl">Accuracy</span>
+          </div>
+          <div class="unit-stat-cell">
+            <span class="unit-stat-val ${alertCls}">${alertVal}</span>
+            <span class="unit-stat-lbl">${alertLbl}</span>
+          </div>
+        </div>
         <div>
           <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--ink-muted);margin-bottom:4px;">
             <span>${readLabel}</span>
-            <span>${mastered}/${uMcqs.length} MCQs solid</span>
+            <span>${s.mastered}/${s.mcqCount} MCQs solid${s.saqCount ? ` · ${s.saqDone}/${s.saqCount} SAQ` : ''}</span>
           </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${s.masteryPct}%"></div></div>
         </div>
         <div class="unit-card-actions">
           <button class="btn btn-secondary btn-sm" style="flex:1;" data-open-unit="${id}">Study</button>

@@ -28,6 +28,7 @@ window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blue
       readSections: {},
       cards: {},      // id -> { s, d, reps, lapses, lastReview, due, state }
       mistakes: {},   // id -> { count, lastMissed }
+      mcqAttempts: {},// id -> { correct, total }
       saqScores: {}   // id -> { score, max, updatedAt }
     };
   }
@@ -198,6 +199,73 @@ window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blue
     } catch {}
   }
 
+  function recordMcqAttempt(id, isCorrect) {
+    if (!state.mcqAttempts) state.mcqAttempts = {};
+    const prev = state.mcqAttempts[id] || { correct: 0, total: 0 };
+    state.mcqAttempts[id] = { correct: prev.correct + (isCorrect ? 1 : 0), total: prev.total + 1 };
+    saveState();
+  }
+
+  function getUnitStats(unitId) {
+    const u = window.MEDU.units && window.MEDU.units[unitId];
+    const mcqs = (window.MEDU.mcqs || []).filter(m => m.unit === unitId);
+    const pathways = (window.MEDU.pathways || []).filter(p => p.unit === unitId);
+    const saqs = (window.MEDU.saqs || []).filter(s => s.unit === unitId);
+    const slidesDeck = window.MEDU.slides && window.MEDU.slides[unitId];
+    const slideCount = slidesDeck && slidesDeck.pages ? slidesDeck.pages.length : 0;
+
+    const totalSec = u && u.sections ? u.sections.length : 0;
+    const readSec = totalSec ? u.sections.filter((_, i) => state.readSections && state.readSections[`${unitId}_${i}`]).length : 0;
+
+    const now = Date.now();
+    let mastered = 0, dueCount = 0, mistakeCount = 0, trackedCount = 0, retSum = 0;
+    let attCorrect = 0, attTotal = 0, uniqueAttempted = 0;
+
+    mcqs.forEach(m => {
+      const c = state.cards && state.cards[m.id];
+      if (c && c.s) {
+        trackedCount++;
+        if (c.s >= 7) mastered++;
+        if (c.due <= now) dueCount++;
+        const elapsed = Math.max(0, (now - c.lastReview) / 86400000);
+        retSum += retrievability(elapsed, c.s);
+      }
+      if (state.mistakes && state.mistakes[m.id]) mistakeCount++;
+      const a = state.mcqAttempts && state.mcqAttempts[m.id];
+      if (a && a.total > 0) {
+        uniqueAttempted++;
+        attCorrect += a.correct;
+        attTotal += a.total;
+      }
+    });
+
+    let saqDone = 0, saqEarned = 0, saqMax = 0;
+    saqs.forEach(s => {
+      const sc = state.saqScores && state.saqScores[s.id];
+      if (sc) {
+        saqDone++;
+        saqEarned += sc.score;
+        saqMax += sc.max;
+      }
+    });
+
+    const pastPaperCount = [...mcqs, ...pathways, ...saqs].filter(x => x.pastPaper && x.pastPaper.trim()).length;
+    const totalQuestions = mcqs.length + pathways.length + saqs.length;
+    const accuracyPct = attTotal > 0 ? Math.round((attCorrect / attTotal) * 100) : null;
+    const avgRetentionPct = trackedCount > 0 ? Math.round((retSum / trackedCount) * 100) : null;
+    const saqPct = saqMax > 0 ? Math.round((saqEarned / saqMax) * 100) : null;
+    const masteryPct = mcqs.length ? Math.round((mastered / mcqs.length) * 100) : (totalSec > 0 && readSec >= totalSec ? 100 : 0);
+
+    return {
+      unitId, slideCount, totalSec, readSec, reviewed: totalSec > 0 && readSec >= totalSec,
+      mcqCount: mcqs.length, pathwayCount: pathways.length, saqCount: saqs.length,
+      totalQuestions, pastPaperCount,
+      mastered, trackedCount, dueCount, mistakeCount,
+      uniqueAttempted, attCorrect, attTotal, accuracyPct, avgRetentionPct,
+      saqDone, saqEarned, saqMax, saqPct, masteryPct
+    };
+  }
+
   window.MEDUState = {
     get: () => state,
     save: saveState,
@@ -209,6 +277,8 @@ window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blue
     retrievability,
     awardXP,
     playTone,
+    recordMcqAttempt,
+    getUnitStats,
     getDueIds: () => {
       const now = Date.now();
       return Object.entries(state.cards)

@@ -98,6 +98,26 @@ window.MEDUStudy = (function () {
 
     const isNewUnit = lastRenderedUnitId !== unit.id;
     lastRenderedUnitId = unit.id;
+    const us = window.MEDUState.getUnitStats(unit.id);
+    const chapterStatsHtml = `
+      <div class="chapter-stats-strip" aria-label="Chapter Statistics">
+        <button type="button" class="chapter-stat-pill is-clickable" id="btn-chapter-slides" title="Open lecture slides for Unit ${unit.id}">
+          <span>Slides</span><strong>${us.slideCount}p</strong>
+        </button>
+        <div class="chapter-stat-pill">
+          <span>Questions</span><strong>${us.mcqCount} MCQ · ${us.pathwayCount} PW · ${us.saqCount} SAQ</strong>
+        </div>
+        <div class="chapter-stat-pill">
+          <span>Past-Paper</span><strong>★ ${us.pastPaperCount}/${us.totalQuestions}</strong>
+        </div>
+        <div class="chapter-stat-pill ${us.accuracyPct !== null ? (us.accuracyPct >= 80 ? 'is-good' : (us.accuracyPct < 60 ? 'is-warn' : '')) : ''}">
+          <span>Accuracy</span><strong>${us.accuracyPct !== null ? `${us.accuracyPct}% (${us.attCorrect}/${us.attTotal})` : 'Not tried'}</strong>
+        </div>
+        <div class="chapter-stat-pill ${(us.dueCount + us.mistakeCount) > 0 ? 'is-warn' : (us.trackedCount > 0 ? 'is-good' : '')}">
+          <span>FSRS</span><strong>${us.dueCount} due · ${us.mistakeCount} miss${us.avgRetentionPct !== null ? ` · R ${us.avgRetentionPct}%` : ''}</strong>
+        </div>
+      </div>
+    `;
     container.innerHTML = `
       <div class="study-layout">
         <aside class="study-rail" aria-label="Course Units">
@@ -114,9 +134,10 @@ window.MEDUStudy = (function () {
               <button class="btn btn-sm ${blurOn ? 'btn-primary' : 'btn-secondary'}" id="btn-toggle-blur">
                 ${blurOn ? 'Active-Recall Blur: ON' : 'Active-Recall Blur: OFF'}
               </button>
-              <button class="btn btn-sm btn-primary" data-launch-sprint="${unit.id}">5-Min Unit Sprint</button>
+              <button class="btn btn-sm btn-primary" data-launch-sprint="${unit.id}">Practice Unit ${unit.id}</button>
             </div>
           </div>
+          ${chapterStatsHtml}
           ${radarHtml}
           ${schematicHtml}
           ${sectionsHtml}
@@ -157,9 +178,16 @@ window.MEDUStudy = (function () {
       });
     });
 
+    const slideStatBtn = container.querySelector('#btn-chapter-slides');
+    if (slideStatBtn) {
+      slideStatBtn.addEventListener('click', () => {
+        if (window.MEDUApp && window.MEDUApp.openSlide) window.MEDUApp.openSlide(unit.id, 1);
+      });
+    }
+
     container.querySelectorAll('[data-launch-sprint]').forEach(btn => {
       btn.addEventListener('click', () => {
-        window.MEDUApp.goPractice({ tab: 'builder', unit: btn.dataset.launchSprint, startSession: true });
+        window.MEDUApp.goPractice({ tab: 'practice', unit: btn.dataset.launchSprint, startSession: true });
       });
     });
   }
