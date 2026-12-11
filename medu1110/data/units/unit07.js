@@ -76,6 +76,7 @@ window.MEDU.units['07'] = {
     { left: 'Pampiniform plexus', right: 'Venous network cooling testicular artery via countercurrent' },
     { left: 'Suspensory ligament of ovary', right: 'Peritoneal fold transmitting ovarian artery and vein' },
     { left: 'Rectouterine pouch (Douglas)', right: 'Lowest female pelvic peritoneal recess behind posterior fornix' },
-    { left: 'Internal oblique muscle', right: 'Abdominal wall layer giving rise to cremaster muscle' }
+    { left: 'Internal oblique muscle', right: 'Abdominal wall layer giving rise to cremaster muscle' },
+    { left: "Internal pudendal artery", right: "Internal iliac branch supplying dorsal and deep arteries of penis" }
   ]
 };

@@ -2549,5 +2549,941 @@ window.MEDU.mcqs = [
     "slideRef": "07 Slides - Urogenital System · p.24–41",
     "pastPaper": "2020-21 Q50 · 2017-18 Q50",
     "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-00-05",
+    "unit": "00",
+    "typeTag": "EXCEPT / False Statement MCQ",
+    "patternTag": "Directional Relations Trap",
+    "stem": "Using standard anatomical position, all of the following directional statements are anatomically accurate EXCEPT:",
+    "options": [
+      "The pulmonary hilum lies on the medial surface of each lung",
+      "The celiac trunk arises proximal to the superior mesenteric artery",
+      "The thumb lies on the medial side of the forearm and hand",
+      "The sternum is positioned anterior to the thoracic vertebral column",
+      "The diaphragm forms the inferior boundary of the thoracic cavity"
+    ],
+    "answer": 2,
+    "takeaway": "In standard anatomical position (palms facing anteriorly), the thumb and radius lie on the LATERAL side of the forearm and hand, not the medial side.",
+    "chain": [
+      "Standard anatomical position places the forearms supinated with palms facing forward.",
+      "Therefore, the thumb (pollex) and radius are lateral, while the little finger and ulna are medial.",
+      "All other statements accurately reflect anatomical position and vessel origin rules (Midterm Q1, Q3)."
+    ],
+    "cite": "[Micromodule 00 · Midterm Q1, Q3]",
+    "slidePages": [
+      1
+    ],
+    "slideRef": "00 Terminology Micromodule · Section 1",
+    "pastPaper": "2026–27 Midterm Q1, Q3",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-00-06",
+    "unit": "00",
+    "typeTag": "Cross-Section / Plane MCQ",
+    "patternTag": "Choosing Optimal Imaging Planes",
+    "stem": "A radiologist wants a single section that simultaneously displays the right and left nasal cavities, the nasal septum between them, and all three pairs of nasal conchae. Which plane is required?",
+    "options": [
+      "Transverse (axial) plane through the hard palate",
+      "Coronal (frontal) plane through the facial skeleton",
+      "Median (mid-sagittal) plane through the nasal septum",
+      "Parasagittal plane through the maxillary sinus",
+      "Oblique horizontal plane through the external nares"
+    ],
+    "answer": 1,
+    "takeaway": "A coronal (frontal) section cuts left-to-right and top-to-bottom, displaying the midline nasal septum flanked bilaterally by superior, middle, and inferior conchae.",
+    "chain": [
+      "A mid-sagittal cut runs right along the septum and cannot display both nasal cavities side by side.",
+      "A transverse (axial) cut only captures one horizontal level at a time, missing the vertical stack of superior, middle, and inferior conchae.",
+      "Coronal sections uniquely show bilateral symmetry along the vertical axis."
+    ],
+    "cite": "[Micromodule 00 · S01 p.8]",
+    "slidePages": [
+      1
+    ],
+    "slideRef": "00 Terminology Micromodule · Section 1",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-01-13",
+    "unit": "01",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Do You Know · Root of Neck Pneumothorax",
+    "stem": "A patient sustains a deep penetrating stab wound at the root of the neck just superior to the medial third of the right clavicle and rapidly develops a right-sided pneumothorax. What anatomical feature explains this complication?",
+    "options": [
+      "The right main bronchus bifurcates superior to the first rib",
+      "The right costodiaphragmatic recess extends above the clavicle",
+      "The lung apex and cervical pleura rise above the first rib",
+      "The horizontal fissure opens directly into the posterior neck",
+      "The trachea lacks cartilaginous rings at the thoracic inlet"
+    ],
+    "answer": 2,
+    "takeaway": "The apex of each lung (covered by cervical pleura) projects ~1 inch superior to the medial third of the clavicle into the root of the neck.",
+    "chain": [
+      "Because the first rib slopes obliquely downward, the lung apex and pleural cupola rise into the lower neck.",
+      "A deep puncture above the medial clavicle can breach the parietal and visceral pleurae, admitting air into the pleural cavity.",
+      "Loss of negative intrapleural pressure causes the elastic lung to collapse (pneumothorax)."
+    ],
+    "cite": "[S01 p.3, 19, 21]",
+    "slidePages": [
+      3,
+      19,
+      21
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.3, 19, 21",
+    "pastPaper": "2023-24 Q6",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-01-14",
+    "unit": "01",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Do You Know · Emphysema Pathology",
+    "stem": "A heavy smoker develops emphysema with severe shortness of breath and trapped air in the lungs. Which specific respiratory structures are progressively destroyed in emphysema?",
+    "options": [
+      "Hyaline C-shaped cartilaginous rings of the trachea",
+      "Ciliated pseudostratified columnar cells of the nasopharynx",
+      "Alveolar walls and surrounding elastic fibers",
+      "Smooth muscle bands of the primary lobar bronchi",
+      "Visceral pleural mesothelial cells of the oblique fissure"
+    ],
+    "answer": 2,
+    "takeaway": "Emphysema destroys alveolar walls (septa) and elastic fibers, coalescing alveoli into enlarged air spaces with reduced gas-exchange surface area and poor elastic recoil.",
+    "chain": [
+      "Healthy alveoli rely on thin walls for maximal surface area and elastic fibers for passive expiration.",
+      "Destruction of alveolar septa decreases total diffusion surface area and collapses small airways during exhalation.",
+      "This directly answers Dr Wai's Slide 3 'Do You Know?' prompt referencing Slide 16."
+    ],
+    "cite": "[S01 p.3, 16]",
+    "slidePages": [
+      3,
+      16
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.3, 16",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-01-15",
+    "unit": "01",
+    "typeTag": "Mechanism MCQ",
+    "patternTag": "Larynx Phonation & Cricothyroid Membrane",
+    "stem": "During phonation (voice production), which paired laryngeal cartilages rotate medially to adduct the vocal folds and narrow the glottis?",
+    "options": [
+      "Cricoid cartilages",
+      "Thyroid laminae",
+      "Epiglottic cartilages",
+      "Arytenoid cartilages",
+      "Tracheal cartilages"
+    ],
+    "answer": 3,
+    "takeaway": "The paired arytenoid cartilages rotate medially on the cricoid cartilage to close (adduct) the glottis for sound production, and laterally to open it for breathing.",
+    "chain": [
+      "True vocal folds stretch anteriorly from the thyroid cartilage to the vocal processes of the paired arytenoid cartilages posteriorly.",
+      "Medial rotation of the arytenoids brings the vocal folds together so expired air vibrates them.",
+      "Thyroid, cricoid, and epiglottis are unpaired cartilages."
+    ],
+    "cite": "[S01 p.13–14]",
+    "slidePages": [
+      13,
+      14
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.13–14",
+    "pastPaper": "2020-21 Q3",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-01-16",
+    "unit": "01",
+    "typeTag": "EXCEPT / False Statement MCQ",
+    "patternTag": "Muscles of Quiet vs Forced Breathing",
+    "stem": "Regarding the muscles of respiration, all of the following statements are correct EXCEPT:",
+    "options": [
+      "Quiet inspiration depends mainly on the diaphragm and external intercostals",
+      "Quiet expiration is normally passive via elastic recoil of the lungs",
+      "Forced expiration recruits internal intercostals and abdominal muscles",
+      "Forced inspiration recruits scalenes and sternocleidomastoid muscles",
+      "Quiet expiration requires active contraction of rectus abdominis"
+    ],
+    "answer": 4,
+    "takeaway": "Quiet expiration is a passive process driven by elastic recoil of the lungs and chest wall; abdominal muscles (rectus abdominis, obliques, transversus) are recruited only in FORCED expiration.",
+    "chain": [
+      "During quiet breathing at rest, only inspiration is active (diaphragm flattens + external intercostals elevate ribs).",
+      "Relaxation of inspiratory muscles lets elastic recoil decrease thoracic volume passively.",
+      "Forced expiration actively contracts internal intercostals and abdominal wall muscles to push the diaphragm upward."
+    ],
+    "cite": "[S01 p.24]",
+    "slidePages": [
+      24
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.24",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-02-13",
+    "unit": "02",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Do You Know · Varicose Veins & Venous Pumps",
+    "stem": "A 55-year-old teacher who stands for long hours develops tortuous, dilated superficial veins along the medial aspect of her lower limb. Which vessel is most commonly affected, and what is the primary anatomical cause?",
+    "options": [
+      "Femoral vein; compression by paired deep arterial venae comitantes",
+      "Great saphenous vein; incompetent venous valves allowing blood pooling",
+      "Popliteal vein; congenital absence of tunica externa collagen",
+      "Internal iliac vein; high arterial pressure via arteriovenous shunts",
+      "Small saphenous vein; excessive contraction of the musculovenous pump"
+    ],
+    "answer": 1,
+    "takeaway": "Varicose veins most commonly affect the superficial great saphenous vein when its venous valves weaken, allowing gravity-driven retrograde pooling without deep muscular/fascial support.",
+    "chain": [
+      "Superficial veins run in subcutaneous tissue independent of named arteries and lack the tight external support of deep fascia and skeletal muscle.",
+      "When venous valves become incompetent, gravity causes blood to pool and distend the thin venous walls.",
+      "Note: varicose dilation of the scrotal pampiniform plexus is called a varicocele (S02 p.26)."
+    ],
+    "cite": "[S02 p.4, 24–26]",
+    "slidePages": [
+      4,
+      24,
+      25,
+      26
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.4, 24–26",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-02-14",
+    "unit": "02",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Anastomoses vs End Arteries & Berry Aneurysm",
+    "stem": "Why does occlusion of a renal segmental artery almost invariably cause localized kidney infarction, whereas gradual narrowing of one internal carotid artery may sometimes be partially compensated?",
+    "options": [
+      "Renal arteries contain venous valves that trap circulating emboli",
+      "Kidneys receive blood solely via a low-pressure portal venous system",
+      "Renal segmental branches are end arteries; brain has the Circle of Willis",
+      "Cerebral arteries lack smooth muscle and cannot undergo vasoconstriction",
+      "Internal carotid arteries drain directly into the dural venous sinuses"
+    ],
+    "answer": 2,
+    "takeaway": "Renal segmental arteries are functional end (terminal) arteries with negligible collateral anastomosis, whereas the Circle of Willis provides collateral arterial anastomoses at the base of the brain.",
+    "chain": [
+      "An arterial anastomosis connects two arteries to offer alternative perfusion routes if one vessel is narrowed.",
+      "The cerebral arterial circle (Circle of Willis) links anterior, middle, and posterior cerebral territories.",
+      "End arteries (e.g., renal segmental arteries) lack effective collaterals, so occlusion leads directly to tissue necrosis (Midterm Q13)."
+    ],
+    "cite": "[S02 p.19, 27, 31 · Midterm Q13]",
+    "slidePages": [
+      19,
+      27,
+      31
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.19, 27, 31",
+    "pastPaper": "2026–27 Midterm Q13",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-02-15",
+    "unit": "02",
+    "typeTag": "EXCEPT / False Statement MCQ",
+    "patternTag": "Direct vs Indirect IVC Tributaries",
+    "stem": "All of the following veins drain DIRECTLY into the inferior vena cava (IVC) EXCEPT:",
+    "options": [
+      "Right gonadal (testicular or ovarian) vein",
+      "Right and left hepatic veins",
+      "Right and left renal veins",
+      "Right suprarenal (adrenal) vein",
+      "Left gonadal (testicular or ovarian) vein"
+    ],
+    "answer": 4,
+    "takeaway": "The LEFT gonadal (and left suprarenal) vein drains into the LEFT RENAL VEIN rather than directly into the IVC.",
+    "chain": [
+      "Because the IVC lies to the right of the midline, right-sided paired veins (right renal, right gonadal, right suprarenal) enter the IVC directly.",
+      "On the left side, the left gonadal and left suprarenal veins drain into the left renal vein, which crosses anterior to the aorta to reach the IVC.",
+      "This classic asymmetry is tested in both CVS (Midterm Q12) and Urogenital (left varicocele)."
+    ],
+    "cite": "[S02 p.23 · S07 p.11 · Midterm Q12]",
+    "slidePages": [
+      23
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.23",
+    "pastPaper": "2026–27 Midterm Q12 · 2023-24 MT Q1",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-02-16",
+    "unit": "02",
+    "typeTag": "Mechanism MCQ",
+    "patternTag": "Heart Sounds & Semilunar Auscultation",
+    "stem": "The second heart sound ('dup' / S2) is produced by closure of which valves, and where is the pulmonary component best auscultated?",
+    "options": [
+      "AV valves; 5th left intercostal space at the midclavicular line",
+      "Semilunar valves; 2nd left intercostal space beside the sternum",
+      "AV valves; 2nd right intercostal space beside the sternum",
+      "Semilunar valves; 4th left intercostal space beside the sternum",
+      "Tricuspid and mitral valves; 2nd left intercostal space"
+    ],
+    "answer": 1,
+    "takeaway": "S2 ('dup') results from closure of the aortic and pulmonary semilunar valves at the end of systole; the pulmonary valve is best heard at the 2nd left ICS at the sternal border.",
+    "chain": [
+      "S1 ('lub') = closure of AV (tricuspid and mitral) valves at the start of ventricular systole.",
+      "S2 ('dup') = closure of semilunar (aortic and pulmonary) valves at the start of ventricular diastole.",
+      "Auscultation: Aortic = 2nd R ICS; Pulmonary = 2nd L ICS; Tricuspid = 4th/5th L sternal border; Mitral = 5th L ICS midclavicular."
+    ],
+    "cite": "[S02 p.13–14]",
+    "slidePages": [
+      13,
+      14
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.13–14",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-03-09",
+    "unit": "03",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Thymectomy & Lymph Node Zones",
+    "stem": "If the thymus is surgically removed in early infancy (neonatal thymectomy), which histological region of a peripheral lymph node will become markedly depleted?",
+    "options": [
+      "Outer cortical lymphoid follicles and germinal centers",
+      "Deep cortex (paracortex) populated mainly by T-cells",
+      "Subcapsular sinus immediately beneath the fibrous capsule",
+      "Dense fibrous trabeculae extending from the outer capsule",
+      "Medullary cords rich in antibody-secreting plasma cells"
+    ],
+    "answer": 1,
+    "takeaway": "The deep cortex (paracortex) of a lymph node is the thymus-dependent T-cell zone; early thymectomy depletes mature T cells and causes an underdeveloped paracortex.",
+    "chain": [
+      "T-cell precursors require the thymus to mature into immunocompetent T lymphocytes.",
+      "Inside a lymph node, B cells populate the outer cortical follicles (germinal centers) and medullary cords, while T cells populate the deep cortex (paracortex).",
+      "Loss of the thymus early in life selectively depletes the T-cell paracortex (L03 Post p.4–5)."
+    ],
+    "cite": "[L03 Post p.4–5]",
+    "slidePages": [
+      4,
+      5
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.4–5",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-03-10",
+    "unit": "03",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Cisterna Chyli & Thoracic Duct Course",
+    "stem": "At vertebral level L1–L2, the enlarged sac called the cisterna chyli collects lymph from which tributaries before continuing upward as the thoracic duct?",
+    "options": [
+      "Right and left jugular trunks plus the right subclavian trunk",
+      "Right and left bronchomediastinal trunks plus coronary lymphatics",
+      "Intestinal trunk plus the right and left lumbar trunks",
+      "Left subclavian trunk plus the left internal thoracic vessels",
+      "Hepatic portal vein plus the splenic venous sinusoids"
+    ],
+    "answer": 2,
+    "takeaway": "The cisterna chyli (at L1–L2) receives the intestinal trunk (GI fat/chyle) and the paired right and left lumbar trunks (lower limbs and pelvis).",
+    "chain": [
+      "Both lower limbs and pelvic viscera drain via right and left lumbar trunks into the cisterna chyli.",
+      "Intestinal lacteals drain lipid-rich chyle via the intestinal trunk into the cisterna chyli.",
+      "From L1–L2, the thoracic duct ascends ~40 cm between the thoracic aorta and azygos vein to the left venous angle (Midterm Q14)."
+    ],
+    "cite": "[L03 Post p.3 · Midterm Q14]",
+    "slidePages": [
+      3
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.3",
+    "pastPaper": "2026–27 Midterm Q14",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-03-11",
+    "unit": "03",
+    "typeTag": "EXCEPT / False Statement MCQ",
+    "patternTag": "Unidirectional Lymph Propulsion",
+    "stem": "All of the following mechanisms help maintain unidirectional lymph flow back toward the subclavian veins EXCEPT:",
+    "options": [
+      "Overlapping endothelial minivalves in lymphatic capillaries",
+      "Abundant internal semilunar valves inside collecting vessels",
+      "Milking compression from surrounding skeletal muscle contraction",
+      "Pulsations of adjacent arteries running alongside lymphatics",
+      "Direct high-pressure systolic pumping from a lymphatic heart"
+    ],
+    "answer": 4,
+    "takeaway": "Unlike the cardiovascular system, the human lymphatic system has NO central pumping heart; lymph moves at low pressure via valves, skeletal muscle contraction, and arterial pulsations.",
+    "chain": [
+      "Lymphatic capillaries admit interstitial fluid through one-way overlapping endothelial minivalves.",
+      "Larger lymphatic vessels contain even more semilunar valves than veins to prevent backflow.",
+      "External compression by skeletal muscles and neighboring pulsating arteries propels lymph centrally."
+    ],
+    "cite": "[L03 Post p.1–2]",
+    "slidePages": [
+      1,
+      2
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.1–2",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-03-12",
+    "unit": "03",
+    "typeTag": "Cross-System Integration MCQ",
+    "patternTag": "Lacteals & Peyer's Patches in GI Tract",
+    "stem": "Which specialized lymphatic structures inside small-intestinal villi absorb dietary chylomicrons, and which segment of the small intestine contains prominent aggregated Peyer's patches?",
+    "options": [
+      "Sinusoids; proximal duodenum",
+      "Lacteals; distal ileum",
+      "Trabecular sinuses; middle jejunum",
+      "Brunner's glands; ascending colon",
+      "Hassall corpuscles; descending duodenum"
+    ],
+    "answer": 1,
+    "takeaway": "Blind-ended lymphatic capillaries called lacteals absorb dietary lipids inside intestinal villi (forming milky chyle), while Peyer's patches are concentrated in the ileum.",
+    "chain": [
+      "Large lipid droplets (chylomicrons) cannot enter blood capillaries and instead enter villous lacteals.",
+      "Peyer's patches are unencapsulated MALT aggregates abundant in the distal ileum (and appendix) to monitor gut flora.",
+      "This links Unit 03 (Lymphatic) directly with Unit 06 (Digestive) — a classic CUHK final integration."
+    ],
+    "cite": "[L03 Post p.2, 6 · S06 p.26]",
+    "slidePages": [
+      2,
+      6
+    ],
+    "slideRef": "03 Postlecture Note - Lymphatic System · p.2, 6",
+    "pastPaper": "2022-23 Q41",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-04-17",
+    "unit": "04",
+    "typeTag": "Spatial Relation MCQ",
+    "patternTag": "Spinal Cord Horns & Nerve Plexuses",
+    "stem": "In a transverse section of the thoracic spinal cord, where are the cell bodies of preganglionic autonomic neurons located, and which plexus arises from spinal nerves C5–T1?",
+    "options": [
+      "Dorsal gray horn; cervical plexus",
+      "Ventral gray horn; lumbosacral plexus",
+      "Lateral gray horn; brachial plexus",
+      "Dorsal root ganglion; brachial plexus",
+      "Lateral white column; cervical plexus"
+    ],
+    "answer": 2,
+    "takeaway": "Autonomic preganglionic neurons reside in the lateral gray horn (T1–L2/3), and the brachial plexus (C5–T1) innervates the upper limb.",
+    "chain": [
+      "Spinal cord gray matter: Dorsal horn = sensory interneurons; Ventral horn = somatic motor neurons; Lateral horn = autonomic neurons.",
+      "Major peripheral plexuses: Cervical (C1–C4, incl. diaphragm), Brachial (C5–T1, upper limb), Lumbosacral (L1–S4, lower limb).",
+      "Sensory neuron cell bodies lie outside the cord in the dorsal root ganglion (DRG)."
+    ],
+    "cite": "[S04 p.11, 13, 26]",
+    "slidePages": [
+      11,
+      13,
+      26
+    ],
+    "slideRef": "04 Slides - Nervous System · p.11, 13, 26",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-04-18",
+    "unit": "04",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "General Sensory Receptors",
+    "stem": "A neurologist places a vibrating 128-Hz tuning fork against a patient's ankle to test deep vibration sense. Which cutaneous/deep sensory receptor is specifically specialized to detect vibration?",
+    "options": [
+      "Free nerve endings",
+      "Merkel disk",
+      "Muscle spindle",
+      "Pacinian corpuscle",
+      "Taste bud receptor"
+    ],
+    "answer": 3,
+    "takeaway": "Pacinian corpuscles detect vibration (carried via the DC-ML pathway), whereas Merkel disks detect fine touch and free nerve endings detect pain/temperature.",
+    "chain": [
+      "Slide 18 receptor map: Free nerve endings = pain, temperature, crude touch; Merkel disk = fine touch.",
+      "Meissner's corpuscle = crude & fine touch; Muscle spindle = muscle length & speed of change (proprioception).",
+      "Pacinian corpuscle = vibration; Hair cells in inner ear = hearing & equilibrium."
+    ],
+    "cite": "[S04 p.18]",
+    "slidePages": [
+      18
+    ],
+    "slideRef": "04 Slides - Nervous System · p.18",
+    "pastPaper": "2026–27 Midterm Q20",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-04-19",
+    "unit": "04",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Parkinson's Disease & Basal Ganglia",
+    "stem": "A 68-year-old man presents with slowed movement (bradykinesia), a pill-rolling resting tremor, and cogwheel rigidity. Post-mortem examination of his midbrain typically reveals depigmentation of which structure?",
+    "options": [
+      "Hippocampus in the medial temporal lobe",
+      "Substantia nigra in the midbrain",
+      "Cerebellar Purkinje cell layer",
+      "Primary motor cortex in the precentral gyrus",
+      "Mammillary body of the hypothalamus"
+    ],
+    "answer": 1,
+    "takeaway": "Parkinson's disease is caused by degeneration of dopaminergic neurons in the substantia nigra (loss of neuromelanin → depigmentation + Lewy bodies).",
+    "chain": [
+      "The substantia nigra regulates both the direct (excitatory/facilitates movement) and indirect (inhibitory/suppresses movement) basal ganglia pathways.",
+      "Loss of dopaminergic input shifts balance toward excessive movement suppression → bradykinesia, rigidity, and resting tremor.",
+      "Healthy substantia nigra appears dark due to neuromelanin; Parkinson's causes visible depigmentation (S04 p.47–48)."
+    ],
+    "cite": "[S04 p.45–48]",
+    "slidePages": [
+      45,
+      46,
+      47,
+      48
+    ],
+    "slideRef": "04 Slides - Nervous System · p.45–48",
+    "pastPaper": "2022-23 Q28",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-04-20",
+    "unit": "04",
+    "typeTag": "Regional Anatomy MCQ",
+    "patternTag": "Cranial Nerves Functional Grouping",
+    "stem": "Which group of cranial nerves is exclusively responsible for controlling extraocular eye movements?",
+    "options": [
+      "CN II, III, and V",
+      "CN III, IV, and VI",
+      "CN V, VII, and IX",
+      "CN VII, VIII, and X",
+      "CN IX, XI, and XII"
+    ],
+    "answer": 1,
+    "takeaway": "Cranial nerves III (oculomotor), IV (trochlear), and VI (abducens) control all extraocular eye movements; CN II carries vision.",
+    "chain": [
+      "Slide 12 cranial nerve overview: I = smell, II = vision, III/IV/VI = eye movement.",
+      "V = facial sensation & chewing; VII = facial expression & taste; VIII = hearing & balance.",
+      "IX = swallowing & taste; X = visceral organs; XI = head turning; XII = tongue movement."
+    ],
+    "cite": "[S04 p.12]",
+    "slidePages": [
+      12
+    ],
+    "slideRef": "04 Slides - Nervous System · p.12",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-04-21",
+    "unit": "04",
+    "typeTag": "Mechanism MCQ",
+    "patternTag": "CSF Reabsorption & Dural Venous Drainage",
+    "stem": "After circulating through the ventricles and subarachnoid space, through which specialized structures is cerebrospinal fluid (CSF) returned into the superior sagittal dural venous sinus?",
+    "options": [
+      "Choroid plexus epithelial tufts",
+      "Cerebral aqueductal villi",
+      "Arachnoid granulations (villi)",
+      "Pia mater fenestrations",
+      "Central canal ependymal pores"
+    ],
+    "answer": 2,
+    "takeaway": "CSF is produced by the choroid plexus and reabsorbed into the dural venous sinuses (primarily the superior sagittal sinus) via arachnoid granulations (villi).",
+    "chain": [
+      "Choroid plexus PRODUCES CSF inside the ventricles (lateral → 3rd → 4th → subarachnoid space).",
+      "Arachnoid granulations protrude through the dura into the superior sagittal sinus to DRAIN CSF into venous blood.",
+      "From dural sinuses, venous blood drains via internal jugular vein → brachiocephalic vein → SVC → right atrium (S04 p.33–34)."
+    ],
+    "cite": "[S04 p.31–34]",
+    "slidePages": [
+      31,
+      33,
+      34
+    ],
+    "slideRef": "04 Slides - Nervous System · p.31–34",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-05-13",
+    "unit": "05",
+    "typeTag": "EXCEPT / False Statement MCQ",
+    "patternTag": "Bone Morphology Classification Trap",
+    "stem": "According to morphological bone classification, which pairing of bone and class is INCORRECT?",
+    "options": [
+      "Patella — sesamoid bone",
+      "Sternum and scapula — flat bones",
+      "Carpals and tarsals — short bones",
+      "Clavicle — flat bone",
+      "Vertebrae — irregular bones"
+    ],
+    "answer": 3,
+    "takeaway": "The clavicle is classified as a LONG bone (classic exam trap: it is NOT a flat bone!), whereas the scapula, sternum, ribs, and cranial vault are flat bones.",
+    "chain": [
+      "Long bones are longer than they are wide and act as levers: femur, humerus, clavicle, phalanges.",
+      "Flat bones protect organs and give broad muscle attachment: sternum, ribs, scapula, hip bone, cranial bones.",
+      "Patella = sesamoid (embedded in quadriceps tendon); carpals/tarsals = short; vertebrae = irregular (PP 22-23 Q16, Q21)."
+    ],
+    "cite": "[S05 p.7–9]",
+    "slidePages": [
+      7,
+      8,
+      9
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.7–9",
+    "pastPaper": "2022-23 Q16, Q21",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-05-14",
+    "unit": "05",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Rheumatoid Arthritis vs Gout Pathogenesis",
+    "stem": "How does the underlying pathogenesis of rheumatoid arthritis fundamentally differ from that of gout?",
+    "options": [
+      "Rheumatoid arthritis is autoimmune synovial inflammation; gout is urate crystal deposition",
+      "Rheumatoid arthritis is caused by high dietary purines; gout is bacterial infection",
+      "Rheumatoid arthritis affects only fibrous sutures; gout affects only fibrocartilage",
+      "Rheumatoid arthritis destroys only hyaline cartilage; gout spares the joint cavity",
+      "Rheumatoid arthritis is mechanical wear-and-tear; gout is autoimmune synovitis"
+    ],
+    "answer": 0,
+    "takeaway": "Rheumatoid arthritis is an autoimmune reaction causing uncontrolled synovial membrane inflammation, whereas gout is caused by uric acid (urate) crystal accumulation in joints.",
+    "chain": [
+      "In rheumatoid arthritis, autoimmune synovitis triggers excessive cellular/enzyme activity that erodes bone and cartilage and displaces joints.",
+      "In gout, high dietary nucleotide/purine intake, metabolic errors, or renal insufficiency raises blood uric acid, precipitating urate crystals in joints.",
+      "Both are explicitly contrasted on Slide 24 (Musculoskeletal System p.20)."
+    ],
+    "cite": "[S05 p.24]",
+    "slidePages": [
+      24
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.24",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-05-15",
+    "unit": "05",
+    "typeTag": "Regional Anatomy MCQ",
+    "patternTag": "Deep Fascia Absence & Retinaculum",
+    "stem": "Deep fascia forms intermuscular septa and tendon-retaining retinacula across the limbs, yet it is anatomically ABSENT in which pair of body regions?",
+    "options": [
+      "Anterior thigh and posterior forearm",
+      "Face (except lower jaw) and anterior abdominal wall",
+      "Palmar aspect of the hand and plantar aspect of the foot",
+      "Posterior neck and gluteal compartment",
+      "Thoracic intercostal spaces and anterior leg"
+    ],
+    "answer": 1,
+    "takeaway": "Deep fascia is absent in the face (except over the lower jaw, allowing facial expression muscles to insert into skin) and in the anterior abdominal wall (allowing abdominal expansion).",
+    "chain": [
+      "Superficial fascia (subcutaneous tissue with fat) lies immediately beneath the skin everywhere.",
+      "Deep fascia is a dense fibrous sheet below superficial fascia that compartmentalizes limb muscles and thickens into retinacula to prevent tendon bowstringing.",
+      "Slide 35 explicitly highlights its absence in the face (except lower jaw) and anterior abdominal wall."
+    ],
+    "cite": "[S05 p.34–36]",
+    "slidePages": [
+      34,
+      35,
+      36
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.34–36",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-05-16",
+    "unit": "05",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Home Reading · Special Movements & Bursae",
+    "stem": "Opposition of the thumb across the palm to touch the little finger is made possible by which specific synovial joint?",
+    "options": [
+      "Hinge joint between the proximal and distal phalanges",
+      "Plane gliding joint between the radius and scaphoid",
+      "Saddle joint between the trapezium and 1st metacarpal",
+      "Pivot joint between the proximal radius and ulna",
+      "Ellipsoid joint between the ulna and triquetrum"
+    ],
+    "answer": 2,
+    "takeaway": "The 1st carpometacarpal joint (between the trapezium carpal bone and the 1st metacarpal) is a saddle synovial joint that uniquely enables thumb opposition.",
+    "chain": [
+      "Home-reading slide H04 (S05 p.42) highlights thumb abduction, adduction, flexion, extension, and opposition at the trapezium–1st metacarpal joint.",
+      "Saddle joints have reciprocally concave-convex articular surfaces allowing biaxial movement plus circumduction/opposition.",
+      "Home-reading slides H01–H04 are examinable in MEDU1110."
+    ],
+    "cite": "[S05 p.42 (H04)]",
+    "slidePages": [
+      41,
+      42
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.41–42 (H04)",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-06-13",
+    "unit": "06",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Do You Know · Greater Omentum",
+    "stem": "Why is the greater omentum clinically nicknamed the 'abdominal policeman'?",
+    "options": [
+      "It secretes pancreatic digestive enzymes into the peritoneal cavity",
+      "It filters portal venous blood before it enters hepatic sinusoids",
+      "It migrates to wrap around inflamed organs and limit infection spread",
+      "It contracts rhythmically to propel chyme across the pyloric sphincter",
+      "It suspends the retroperitoneal kidneys against the posterior wall"
+    ],
+    "answer": 2,
+    "takeaway": "The greater omentum shifts with intestinal peristalsis to adhere over inflamed or perforated viscera (e.g., acute appendicitis), walling off intraperitoneal infection.",
+    "chain": [
+      "The greater omentum is a fat-laden double-folded peritoneal apron draping from the greater curvature of the stomach over the intestines.",
+      "In response to local peritoneal irritation, it moves to cover the infected area and prevent generalized peritonitis.",
+      "Directly answers Dr Lau's Slide 4 & Slide 17 'Do You Know?' prompt."
+    ],
+    "cite": "[S06 p.4, 17]",
+    "slidePages": [
+      4,
+      17
+    ],
+    "slideRef": "06 Slides - Digestive System · p.4, 17",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-06-14",
+    "unit": "06",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Portal Hypertension & Portosystemic Shunts",
+    "stem": "A patient with severe liver cirrhosis develops portal hypertension. Dilated radiating veins around the umbilicus (caput medusae) and life-threatening lower esophageal varices result from back-pressure through which mechanism?",
+    "options": [
+      "Obstruction of the hepatic artery reducing oxygen to the liver",
+      "Reversal of portal blood into portosystemic venous anastomoses",
+      "Blockage of the thoracic duct causing chyle backflow into the spleen",
+      "Rupture of the common bile duct into the lesser omentum",
+      "Weakness of valves inside the superior vena cava"
+    ],
+    "answer": 1,
+    "takeaway": "Fibrotic liver cirrhosis raises resistance in the hepatic portal vein, forcing blood backward through portosystemic anastomoses (esophageal, paraumbilical, and rectal veins) and causing splenomegaly.",
+    "chain": [
+      "Three key portosystemic shunt sites: (1) left gastric ↔ esophageal veins (esophageal varices), (2) paraumbilical ↔ superficial epigastric veins (caput medusae), (3) superior ↔ middle/inferior rectal veins (hemorrhoids).",
+      "Portal back-pressure into the splenic vein also causes splenic enlargement (splenomegaly).",
+      "Tested heavily in CUHK finals (PP 22-23 Q42; S06 p.33–34)."
+    ],
+    "cite": "[S06 p.33–34]",
+    "slidePages": [
+      33,
+      34
+    ],
+    "slideRef": "06 Slides - Digestive System · p.33–34",
+    "pastPaper": "2022-23 Q42",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-06-15",
+    "unit": "06",
+    "typeTag": "Structural Anatomy MCQ",
+    "patternTag": "Pyloric Stenosis & Pancreas Relations",
+    "stem": "Which statement accurately describes BOTH the pyloric sphincter and the anatomical relations of the pancreas?",
+    "options": [
+      "Pyloric sphincter is skeletal muscle; pancreas is fully intraperitoneal",
+      "Pyloric sphincter is thickened circular smooth muscle; pancreas tail reaches splenic hilum",
+      "Pyloric sphincter is longitudinal muscle; pancreas head touches the left kidney",
+      "Pyloric sphincter prevents reflux into esophagus; pancreas is purely endocrine",
+      "Pyloric sphincter is voluntary muscle; pancreas body lies anterior to the stomach"
+    ],
+    "answer": 1,
+    "takeaway": "The pyloric sphincter is a thickening of circular smooth muscle (hypertrophy → pyloric stenosis), and the retroperitoneal pancreas has its head in the duodenal C-curve and its tail reaching the splenic hilum.",
+    "chain": [
+      "Pyloric sphincter regulates chyme discharge from stomach into duodenum; abnormal thickening causes pyloric stenosis (S06 p.21).",
+      "The pancreas is a mixed gland (exocrine acini + endocrine Islets of Langerhans) lying posterior to the stomach.",
+      "Its head nestles in the duodenal curve while its tail projects laterally toward the hilum of the spleen (S06 p.28–29)."
+    ],
+    "cite": "[S06 p.21, 28–29]",
+    "slidePages": [
+      21,
+      28,
+      29
+    ],
+    "slideRef": "06 Slides - Digestive System · p.21, 28–29",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-06-16",
+    "unit": "06",
+    "typeTag": "Compare & Contrast MCQ",
+    "patternTag": "Tongue Papillae & Anal Sphincters",
+    "stem": "Which type of lingual papillae is the most numerous on the dorsum of the tongue yet contains NO taste buds, and what type of muscle forms the internal anal sphincter?",
+    "options": [
+      "Circumvallate papillae; voluntary skeletal muscle",
+      "Fungiform papillae; involuntary smooth muscle",
+      "Filiform papillae; involuntary smooth muscle",
+      "Foliate papillae; voluntary skeletal muscle",
+      "Filiform papillae; voluntary skeletal muscle"
+    ],
+    "answer": 2,
+    "takeaway": "Filiform papillae provide abrasive texture without taste buds, and the internal anal sphincter is involuntary smooth muscle continuous with the circular muscle of the rectum.",
+    "chain": [
+      "Fungiform, foliate, and circumvallate papillae all house taste buds; filiform papillae do NOT.",
+      "Internal anal sphincter = involuntary smooth muscle (circular layer continuation).",
+      "External anal sphincter = voluntary skeletal muscle (S06 p.40)."
+    ],
+    "cite": "[S06 p.7, 40]",
+    "slidePages": [
+      7,
+      40
+    ],
+    "slideRef": "06 Slides - Digestive System · p.7, 40",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-07-13",
+    "unit": "07",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Do You Know · Floating Kidney & Renal Layers",
+    "stem": "After rapid, extreme weight loss, a patient develops inferior displacement of the kidney ('floating kidney' / nephroptosis). Depletion of which specific layer immediately external to the fibrous renal capsule is responsible?",
+    "options": [
+      "Parietal peritoneum covering the anterior kidney",
+      "Perirenal fat cushioning the kidney within renal fascia",
+      "Renal medulla containing the medullary pyramids",
+      "Psoas major fascia on the posterior abdominal wall",
+      "Fibrous renal capsule adherent to the cortex"
+    ],
+    "answer": 1,
+    "takeaway": "The perirenal fat capsule cushions and anchors the kidney inside the renal fascia; severe fat loss reduces this support and allows the kidney to drop (floating kidney).",
+    "chain": [
+      "Protective kidney layers from inside out: (1) Renal capsule → (2) Perirenal fat → (3) Renal fascia → (4) Pararenal fat (S07 p.8).",
+      "Perirenal fat acts as a shock-absorbing cushion that helps hold the kidney in place at T12–L3.",
+      "Directly answers Dr Wai's Slide 3 'Do You Know?' prompt referencing Page 8."
+    ],
+    "cite": "[S07 p.3, 8]",
+    "slidePages": [
+      3,
+      8
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.3, 8",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-07-14",
+    "unit": "07",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Do You Know · Left Varicocele & Nutcracker",
+    "stem": "Why is a varicocele (abnormal dilation of the testicular pampiniform venous plexus) far more common on the LEFT side than on the right?",
+    "options": [
+      "The left testicular artery arises from the inferior mesenteric artery",
+      "The left gonadal vein drains at a right angle into the left renal vein",
+      "The left testis lacks a cremaster muscle inside the spermatic cord",
+      "The right gonadal vein has twice as many valves as the left",
+      "The left kidney sits lower than the right due to the spleen"
+    ],
+    "answer": 1,
+    "takeaway": "The left gonadal vein joins the left renal vein at a 90° right angle (increasing outflow resistance), and the left renal vein crosses anterior to the aorta where it can be compressed by the SMA.",
+    "chain": [
+      "The right gonadal vein enters the IVC directly at an acute oblique angle with lower resistance.",
+      "The left gonadal vein enters the left renal vein at a 90° angle, increasing venous resistance and predisposing to varicocele.",
+      "Additionally, an aneurysm or tight angle of the proximal SMA can compress the left renal vein (S07 p.9, 11; PP 22-23 Q54)."
+    ],
+    "cite": "[S07 p.3, 9, 11]",
+    "slidePages": [
+      3,
+      9,
+      11
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.3, 9, 11",
+    "pastPaper": "2022-23 Q54",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-07-15",
+    "unit": "07",
+    "typeTag": "EXCEPT / False Statement MCQ",
+    "patternTag": "Inguinal Canal & Spermatic Cord Coverings",
+    "stem": "During trans-inguinal testicular descent, layers of the anterior abdominal wall form the coverings of the spermatic cord. Which abdominal wall layer contributes NO covering to the spermatic cord?",
+    "options": [
+      "External oblique aponeurosis",
+      "Internal oblique muscle",
+      "Transversus abdominis muscle",
+      "Transversalis fascia",
+      "Superficial fascia / dartos layer of scrotum"
+    ],
+    "answer": 2,
+    "takeaway": "Transversus abdominis arches over the inguinal canal and contributes NO layer to the spermatic cord: external oblique → external spermatic fascia; internal oblique → cremaster; transversalis fascia → internal spermatic fascia.",
+    "chain": [
+      "Exact Slide 29 mapping: External oblique aponeurosis → external spermatic fascia (forms superficial inguinal ring).",
+      "Internal oblique muscle → cremaster muscle (raises/lowers testis to maintain 34–35 °C).",
+      "Transversalis fascia → internal spermatic fascia (forms deep inguinal ring). Transversus abdominis contributes none."
+    ],
+    "cite": "[S07 p.29–31]",
+    "slidePages": [
+      29,
+      30,
+      31
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.29–31",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-07-16",
+    "unit": "07",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Do You Know · Erectile Vascularity & Torsion",
+    "stem": "Penile erection depends on arterial engorgement of vascular sinusoids within the corpora cavernosa. From which parent artery do the dorsal and deep arteries of the penis arise?",
+    "options": [
+      "External iliac artery via the femoral artery",
+      "Internal pudendal artery from the internal iliac artery",
+      "Testicular artery directly from the abdominal aorta",
+      "Inferior mesenteric artery via the superior rectal artery",
+      "Obturator artery from the external iliac trunk"
+    ],
+    "answer": 1,
+    "takeaway": "The dorsal and deep arteries of the penis are branches of the internal pudendal artery (a branch of the internal iliac artery); sinusoid engorgement compresses venous outflow to maintain erection.",
+    "chain": [
+      "Arterial blood fills the vascular sinusoids of the paired corpora cavernosa (and corpus spongiosum).",
+      "Engorged spongy tissue restricts venous return, sustaining erection (S07 p.38).",
+      "Vascular disease narrowing internal iliac/internal pudendal flow is therefore a major cause of erectile dysfunction (S07 p.25, 38)."
+    ],
+    "cite": "[S07 p.25, 37–38]",
+    "slidePages": [
+      25,
+      37,
+      38
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.25, 37–38",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-07-17",
+    "unit": "07",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Do You Know · Salpingitis & Ectopic Bleeding",
+    "stem": "Why can an untreated bacterial infection of the female uterine tube (salpingitis) spread directly into the peritoneal cavity to cause peritonitis, and why does a ruptured tubal ectopic pregnancy cause severe bleeding?",
+    "options": [
+      "The uterine tube opens into the peritoneal cavity; dual ovarian and uterine arteries supply it",
+      "The uterine tube pierces the rectum; the inferior vena cava runs in the broad ligament",
+      "The ovary is retroperitoneal; only the vaginal artery supplies the uterine tube",
+      "The endometrium lacks blood vessels; the round ligament transmits the ovarian artery",
+      "The vesicouterine pouch drains into the vagina; the tube has no peritoneal covering"
+    ],
+    "answer": 0,
+    "takeaway": "The distal ostium (infundibulum/fimbriae) of the uterine tube opens directly into the peritoneal cavity (allowing infection spread), and the tube receives rich dual blood supply from anastomosing ovarian and uterine arteries.",
+    "chain": [
+      "Unlike the closed male peritoneal sac, the female peritoneal cavity communicates with the exterior via the uterine tube → uterus → vagina (S07 p.44).",
+      "The uterine tube and ovary sit along a rich arterial anastomosis between the ovarian artery (in the suspensory ligament) and the uterine artery (S07 p.47–48).",
+      "Tubal implantation erodes these rich vessels, causing rapid, life-threatening intraperitoneal hemorrhage (S07 p.41, 48)."
+    ],
+    "cite": "[S07 p.41, 44, 47–48]",
+    "slidePages": [
+      41,
+      44,
+      47,
+      48
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.41, 44, 47–48",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   }
 ];

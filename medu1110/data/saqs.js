@@ -949,5 +949,370 @@ window.MEDU.saqs = [
     "slideRef": "02 Slides - Cardiovascular System · p.23–27",
     "pastPaper": "2026–27 Midterm Q9 · 2021-22 Q6",
     "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "SAQ-17",
+    "unit": "01",
+    "title": "Larynx, Phonation & Root-of-Neck Pneumothorax",
+    "marks": 8,
+    "cite": "[S01 p.12–14, 19, 21]",
+    "prompt": "A trauma patient arrives with a deep puncture wound just above the medial third of the right clavicle and hoarseness.\n(a) Name the three unpaired laryngeal cartilages and explain how the paired arytenoid cartilages produce sound. (4 marks)\n(b) State the cartilage type of the epiglottis and identify the emergency airway landmark located immediately inferior to the thyroid cartilage. (2 marks)\n(c) Explain anatomically why a stab wound at the root of the neck can cause a pneumothorax. (2 marks)",
+    "rubric": [
+      {
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Names thyroid cartilage as unpaired"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Names cricoid cartilage as unpaired (complete ring)"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Names epiglottis as unpaired"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Arytenoid cartilages rotate medially to close/adduct the glottis (vocal folds) for phonation"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Epiglottis is composed of elastic cartilage (unlike hyaline airway cartilages)"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Cricothyroid membrane / ligament lies immediately inferior to the thyroid cartilage"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(c) Lung apex and cervical pleura project ~1 inch above the medial third of the clavicle into the root of the neck"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(c) Puncturing the pleura admits air into the pleural cavity, collapsing the lung (pneumothorax)"
+      }
+    ],
+    "modelAnswer": "(a) The three unpaired laryngeal cartilages are the thyroid cartilage, cricoid cartilage (complete ring), and epiglottis. During phonation, the paired arytenoid cartilages rotate medially to adduct the true vocal folds and close the glottis so expired air vibrates them.\n(b) The epiglottis is made of elastic cartilage (allowing flexible folding over the laryngeal inlet during swallowing). The emergency airway opening is made through the cricothyroid membrane/ligament, located immediately inferior to the thyroid cartilage and superior to the cricoid cartilage.\n(c) The apex of each lung (covered by cervical pleura) rises roughly 1 inch above the medial third of the clavicle into the root of the neck. Deep trauma here can puncture the pleura, letting air enter the pleural cavity and causing lung collapse (pneumothorax).",
+    "slidePages": [
+      13,
+      14,
+      19,
+      21
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.13–14, 19, 21",
+    "pastPaper": "2020-21 Q3 · 2023-24 Q6",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "SAQ-18",
+    "unit": "02",
+    "title": "Venous Return Mechanisms, Varicose Veins & Arterial Anastomoses",
+    "marks": 7,
+    "cite": "[S02 p.24–27, 31]",
+    "prompt": "(a) Explain three anatomical mechanisms that assist venous return from the lower limbs against gravity. (3 marks)\n(b) Explain why varicose veins develop most commonly in the great saphenous vein rather than deep limb veins. (2 marks)\n(c) Contrast the clinical significance of an arterial anastomosis (giving one brain example) versus an end/terminal artery. (2 marks)",
+    "rubric": [
+      {
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Venous valves prevent retrograde backflow of blood"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Musculovenous pump: skeletal muscle contraction squeezes veins toward the heart"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Arteriovenous pump: arterial pulsation stretches/flattens paired deep veins (venae comitantes)"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(b) Great saphenous vein is superficial (runs in subcutaneous tissue without deep fascial/muscular support)"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Weak/incompetent venous valves allow gravity-driven pooling and irregular wall dilation"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(c) Arterial anastomoses (e.g., Circle of Willis) provide collateral routes if one vessel is obstructed"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(c) End/terminal arteries (e.g., renal segmental/coronary) lack effective collaterals → ischemia/necrosis on occlusion"
+      }
+    ],
+    "modelAnswer": "(a) Lower-limb venous return against gravity relies on: (1) venous valves that prevent backflow, (2) the musculovenous pump where contracting skeletal muscles compress veins, and (3) the arteriovenous pump where expansion of accompanying deep arteries flattens paired venae comitantes.\n(b) The great saphenous vein is a superficial vein running independently in loose subcutaneous tissue without surrounding deep muscle/fascial support. When its venous valves weaken, blood pools under gravity, causing irregular varicose dilations.\n(c) An arterial anastomosis—such as the cerebral arterial circle (Circle of Willis) at the base of the brain—connects vessels to provide collateral perfusion if one branch narrows. In contrast, end/terminal arteries (e.g., renal segmental arteries) have little effective collateral supply, so occlusion rapidly causes tissue ischemia and necrosis.",
+    "slidePages": [
+      24,
+      25,
+      26,
+      27,
+      31
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.24–27, 31",
+    "pastPaper": "2026–27 Midterm Q13",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "SAQ-19",
+    "unit": "04",
+    "title": "Parkinson's Disease, Basal Ganglia & Papez Limbic Circuit",
+    "marks": 8,
+    "cite": "[S04 p.41–42, 45–48]",
+    "prompt": "(a) Identify the specific midbrain structure that degenerates in Parkinson's disease, name the neurotransmitter lost, and list three cardinal early motor symptoms. (3 marks)\n(b) Contrast the functional roles of the direct versus indirect pathways of the basal ganglia. (2 marks)\n(c) State the distinct memory roles of the hippocampus and amygdala, and list the Papez circuit connections from hippocampus to anterior thalamus. (3 marks)",
+    "rubric": [
+      {
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Degeneration of substantia nigra (loss of neuromelanin / depigmentation)"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Loss of dopaminergic neurons (dopamine)"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Lists early motor triad: bradykinesia, resting tremor, and body rigidity"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(b) Direct pathway facilitates / initiates movement"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Indirect pathway suppresses / inhibits unwanted movement"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(c) Hippocampus: formation of long-term (declarative) memory"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(c) Amygdala: emotional memory and fear/anxiety regulation"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(c) Papez sequence: Hippocampus → fornix → mammillary body → anterior thalamus"
+      }
+    ],
+    "modelAnswer": "(a) Parkinson's disease results from degeneration of dopaminergic neurons in the midbrain substantia nigra (causing visible loss of neuromelanin depigmentation and Lewy bodies). The three cardinal early motor symptoms are bradykinesia (slowed movement), resting tremor, and body rigidity.\n(b) Within the basal ganglia, the direct pathway facilitates movement whereas the indirect pathway suppresses unwanted movement (major output travels from GPi to VA/VL of the thalamus).\n(c) The hippocampus is essential for forming long-term memory, while the amygdala forms emotional memory and regulates fear and anxiety. In the Papez circuit, signals project from the hippocampus → fornix → mammillary body → anterior thalamus (continuing via cingulate/parahippocampal gyri and entorhinal cortex back to hippocampus).",
+    "slidePages": [
+      41,
+      42,
+      45,
+      46,
+      47
+    ],
+    "slideRef": "04 Slides - Nervous System · p.41–42, 45–47",
+    "pastPaper": "2022-23 Q28 · 2026–27 Midterm Q22",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "SAQ-20",
+    "unit": "05",
+    "title": "Cartilage Types, Deep Fascia & Joint Pathology",
+    "marks": 8,
+    "cite": "[S05 p.14–16, 24, 34–36]",
+    "prompt": "(a) Name the three types of cartilage and give one specific anatomical location for each. (3 marks)\n(b) Explain the functional role of a fascial retinaculum and state two body regions where deep fascia is anatomically absent. (3 marks)\n(c) Briefly distinguish the pathogenesis of rheumatoid arthritis from that of gout. (2 marks)",
+    "rubric": [
+      {
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Hyaline cartilage — e.g., articular surfaces, costal cartilages, or trachea/bronchi"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Elastic cartilage — e.g., epiglottis or external ear"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Fibrocartilage — e.g., intervertebral discs, menisci, labrum, or pubic symphysis"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(b) Retinaculum is a band of deep fascia that holds tendons in place / prevents bowstringing"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Deep fascia absent in the face (except lower jaw)"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Deep fascia absent in the anterior abdominal wall"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(c) Rheumatoid arthritis: autoimmune uncontrolled inflammation of synovial membrane eroding bone/cartilage"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(c) Gout: high blood uric acid causing urate crystal accumulation in joints"
+      }
+    ],
+    "modelAnswer": "(a) The three cartilage types are: (1) hyaline cartilage (articular surfaces, costal cartilages, trachea), (2) elastic cartilage (epiglottis, external ear), and (3) fibrocartilage (intervertebral discs, knee menisci, pubic symphysis, glenoid labrum).\n(b) A retinaculum is a thickened band of deep fascia (e.g., at the wrist or ankle) that retains tendons close to bone and prevents tendon bowstringing during muscle contraction. Deep fascia is absent in the face (except the lower jaw) and the anterior abdominal wall.\n(c) Rheumatoid arthritis is an autoimmune disease causing uncontrolled inflammation of the synovial membrane that destroys cartilage and bone. Gout results from elevated blood uric acid (from high dietary purines/nucleotides, metabolic abnormalities, or renal insufficiency) depositing urate crystals inside joints.",
+    "slidePages": [
+      14,
+      16,
+      24,
+      35,
+      36
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.14–16, 24, 35–36",
+    "pastPaper": "2022-23 Q17",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "SAQ-21",
+    "unit": "06",
+    "title": "Esophageal Constrictions, Portal Hypertension & Greater Omentum",
+    "marks": 8,
+    "cite": "[S06 p.4, 13, 17, 33–34]",
+    "prompt": "(a) A patient accidentally swallows a sharp fishbone. Name the three anatomical constrictions of the esophagus where it is most likely to become lodged. (3 marks)\n(b) In liver cirrhosis with portal hypertension, identify three portosystemic anastomosis sites and the resulting clinical complication at each site. (3 marks)\n(c) Explain why the greater omentum is referred to as the 'abdominal policeman'. (2 marks)",
+    "rubric": [
+      {
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) Upper constriction: pharyngoesophageal junction (beginning of esophagus in neck)"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Middle constriction: crossed anteriorly by aortic arch and left main bronchus"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Lower constriction: esophageal hiatus where esophagus pierces the diaphragm"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(b) Left gastric ↔ esophageal veins → esophageal varices"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Paraumbilical ↔ superficial epigastric veins → caput medusae (dilated paraumbilical veins)"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Superior ↔ middle/inferior rectal veins → hemorrhoids (plus splenomegaly)"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(c) Greater omentum moves in response to intestinal peristalsis"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(c) Covers/adheres to inflamed or infected areas (e.g., appendix) to limit spread of intraperitoneal infection"
+      }
+    ],
+    "modelAnswer": "(a) A swallowed fishbone tends to lodge at the three esophageal constrictions: (1) upper constriction at the pharyngoesophageal junction in the neck, (2) middle constriction where the aortic arch and left main bronchus cross anteriorly, and (3) lower constriction where the esophagus pierces the esophageal hiatus of the diaphragm.\n(b) Cirrhosis raises hepatic portal vein pressure, diverting blood into three portosystemic anastomoses: (1) left gastric–esophageal veins causing esophageal varices, (2) paraumbilical–epigastric veins causing dilated paraumbilical veins (caput medusae), and (3) superior–middle/inferior rectal veins causing hemorrhoids (alongside splenomegaly).\n(c) The greater omentum shifts with intestinal movements to migrate over inflamed or infected abdominal organs (such as an inflamed appendix), walling off the site to limit the spread of intraperitoneal infection.",
+    "slidePages": [
+      4,
+      13,
+      17,
+      33,
+      34
+    ],
+    "slideRef": "06 Slides - Digestive System · p.4, 13, 17, 33–34",
+    "pastPaper": "2022-23 Q42",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "SAQ-22",
+    "unit": "07",
+    "title": "Inguinal Canal Coverings, Left Varicocele & Female Pelvic Peritonitis",
+    "marks": 9,
+    "cite": "[S07 p.11, 29–31, 41, 44, 48]",
+    "prompt": "(a) List the three fascial/muscular coverings of the spermatic cord, state the exact anterior abdominal wall layer that forms each, and note which abdominal wall muscle contributes NO covering. (4 marks)\n(b) Explain anatomically why a varicocele occurs far more frequently on the left side. (2 marks)\n(c) Explain (i) why a female uterine tube infection (salpingitis) can cause peritonitis, and (ii) why a tubal ectopic pregnancy causes heavy bleeding. (3 marks)",
+    "rubric": [
+      {
+        "criterion": "Point 1",
+        "pts": 1,
+        "text": "(a) External oblique aponeurosis → external spermatic fascia"
+      },
+      {
+        "criterion": "Point 2",
+        "pts": 1,
+        "text": "(a) Internal oblique muscle → cremaster muscle"
+      },
+      {
+        "criterion": "Point 3",
+        "pts": 1,
+        "text": "(a) Transversalis fascia → internal spermatic fascia"
+      },
+      {
+        "criterion": "Point 4",
+        "pts": 1,
+        "text": "(a) Transversus abdominis muscle contributes NO layer"
+      },
+      {
+        "criterion": "Point 5",
+        "pts": 1,
+        "text": "(b) Left gonadal (testicular) vein drains into the left renal vein at a 90° right angle"
+      },
+      {
+        "criterion": "Point 6",
+        "pts": 1,
+        "text": "(b) Right-angle entry increases venous flow resistance (and left renal vein can be compressed by SMA)"
+      },
+      {
+        "criterion": "Point 7",
+        "pts": 1,
+        "text": "(c)(i) Distal end of uterine tube opens directly into the peritoneal cavity"
+      },
+      {
+        "criterion": "Point 8",
+        "pts": 1,
+        "text": "(c)(i) Pathogens from salpingitis can therefore spread directly into the peritoneal cavity"
+      },
+      {
+        "criterion": "Point 9",
+        "pts": 1,
+        "text": "(c)(ii) Uterine tube has a rich dual arterial anastomosis from ovarian and uterine arteries"
+      }
+    ],
+    "modelAnswer": "(a) Spermatic cord coverings and their origins: external oblique aponeurosis → external spermatic fascia; internal oblique muscle → cremaster muscle; transversalis fascia → internal spermatic fascia. The transversus abdominis muscle contributes NO covering.\n(b) Unlike the right gonadal vein (which enters the IVC directly at an acute angle), the left gonadal vein drains into the left renal vein at a 90° right angle, increasing resistance to venous outflow (and the left renal vein crosses anterior to the aorta where it may be compressed by the SMA), predisposing to left varicocele.\n(c) (i) The distal opening of the uterine tube (infundibulum/fimbriae) opens directly into the peritoneal cavity to capture the ovum, allowing tubal infection (salpingitis) to spread directly into the peritoneum and cause peritonitis. (ii) The uterine tube is supplied by a rich dual arterial anastomosis between the ovarian artery and uterine artery, so erosion by an ectopic pregnancy causes heavy bleeding.",
+    "slidePages": [
+      11,
+      29,
+      31,
+      44,
+      48
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.11, 29–31, 44, 48",
+    "pastPaper": "2022-23 Q54",
+    "examPriority": "Past Paper Tested"
   }
 ];

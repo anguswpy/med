@@ -62,6 +62,7 @@ window.MEDU.units['03'] = {
     { left: 'Splenic red pulp', right: 'Filters aged RBCs and acts as a blood/platelet reservoir' },
     { left: 'Lymph node paracortex', right: 'Deep cortical zone populated predominantly by T-cells' },
     { left: 'Lacteals', right: 'Blind-ended intestinal villus lymphatics absorbing chylomicrons' },
-    { left: 'Peyer\'s patches', right: 'Aggregated mucosal lymphoid nodules concentrated in ileum' }
+    { left: 'Peyer\'s patches', right: 'Aggregated mucosal lymphoid nodules concentrated in ileum' },
+    { left: "Splenic white pulp", right: "Lymphocytes around central arteries mounting blood-borne immunity" }
   ]
 };

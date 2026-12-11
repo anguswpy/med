@@ -59,6 +59,8 @@ window.MEDU.units['00'] = {
     { left: 'Mid-sagittal plane', right: 'Divides body into equal left and right halves' },
     { left: 'Coronal (frontal) plane', right: 'Divides body into anterior and posterior parts' },
     { left: 'Transverse (axial) plane', right: 'Divides body into superior and inferior parts' },
-    { left: 'Proximal vs. Distal', right: 'Closer to vs. farther from origin or trunk attachment' }
+    { left: 'Proximal vs. Distal', right: 'Closer to vs. farther from origin or trunk attachment' },
+    { left: "Parasagittal plane", right: "Vertical off-midline cut yielding unequal left and right parts" },
+    { left: "Visceral vs. Parietal layer", right: "Covers organ surface directly vs. lines cavity wall" }
   ]
 };

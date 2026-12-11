@@ -79,6 +79,7 @@ window.MEDU.units['05'] = {
     { left: 'Fibrocartilage', right: 'Resists shear/compression in IV discs, menisci, and labrum' },
     { left: 'Retinaculum', right: 'Deep fascial band preventing tendon bowstringing at wrist/ankle' },
     { left: 'Femoral nerve', right: 'Innervates anterior thigh compartment (knee extensors)' },
-    { left: 'Thumb CMC joint', right: 'Saddle synovial joint enabling opposition' }
+    { left: 'Thumb CMC joint', right: 'Saddle synovial joint enabling opposition' },
+    { left: "Anterior abdominal wall & face", right: "Two body regions where deep fascia is anatomically absent" }
   ]
 };

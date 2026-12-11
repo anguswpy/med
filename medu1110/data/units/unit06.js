@@ -83,6 +83,7 @@ window.MEDU.units['06'] = {
     { left: 'Parietal cells', right: 'Gastric gland cells secreting HCl' },
     { left: 'Brunner\'s glands', right: 'Submucosal glands characteristic of duodenum' },
     { left: 'Kupffer cells', right: 'Phagocytic macrophages lining hepatic sinusoids' },
-    { left: 'Teniae coli & haustra', right: 'Distinctive gross features of the large intestine' }
+    { left: 'Teniae coli & haustra', right: 'Distinctive gross features of the large intestine' },
+    { left: "Filiform papillae", right: "Most abundant tongue papillae; provide friction with NO taste buds" }
   ]
 };

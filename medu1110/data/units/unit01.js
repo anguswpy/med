@@ -110,6 +110,8 @@ window.MEDU.units['01'] = {
     { left: 'Costodiaphragmatic recess', right: 'Lowest pleural space where effusion pools when standing' },
     { left: 'Arytenoid cartilages', right: 'Rotate medially/laterally to close or open rima glottidis' },
     { left: 'Terminal bronchiole', right: 'Last segment of conducting zone; supported by smooth muscle, no cartilage' },
-    { left: 'Lingula & cardiac notch', right: 'Distinguishing features on superior lobe of left lung' }
+    { left: 'Lingula & cardiac notch', right: 'Distinguishing features on superior lobe of left lung' },
+    { left: "Cricothyroid membrane", right: "Emergency airway site immediately inferior to thyroid cartilage" },
+    { left: "Phrenic nerve (C3–C5)", right: "Motor innervation of the diaphragm for quiet inspiration" }
   ]
 };

@@ -99,6 +99,7 @@ window.MEDU.units['04'] = {
     { left: 'Muscle spindle', right: 'Detects muscle length changes for proprioception' },
     { left: 'Calcarine sulcus', right: 'Occipital landmark surrounding primary visual cortex' },
     { left: 'Substantia nigra', right: 'Dopaminergic midbrain nucleus degenerated in Parkinson\'s' },
-    { left: 'Mammillary body', right: 'Papez circuit relay projecting to anterior thalamic nucleus' }
+    { left: 'Mammillary body', right: 'Papez circuit relay projecting to anterior thalamic nucleus' },
+    { left: "Arachnoid granulations", right: "Villi reabsorbing CSF into the superior sagittal venous sinus" }
   ]
 };

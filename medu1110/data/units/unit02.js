@@ -90,6 +90,7 @@ window.MEDU.units['02'] = {
     { left: 'Coronary sinus', right: 'Posterior cardiac vein emptying directly into right atrium' },
     { left: 'Great saphenous vein', right: 'Superficial lower-limb vein prone to varicose dilation' },
     { left: 'Circle of Willis', right: 'Arterial anastomosis at brain base providing collateral perfusion' },
-    { left: 'Right gonadal vein', right: 'Drains directly into the inferior vena cava (unlike left)' }
+    { left: 'Right gonadal vein', right: 'Drains directly into the inferior vena cava (unlike left)' },
+    { left: "Mitral auscultation site", right: "5th left intercostal space along the midclavicular line" }
   ]
 };

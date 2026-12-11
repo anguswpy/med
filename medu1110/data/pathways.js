@@ -493,5 +493,239 @@ window.MEDU.pathways = [
     "slideRef": "07 Slides - Urogenital System · p.43–44",
     "pastPaper": "2021-22 Q51",
     "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "PW-17",
+    "unit": "01",
+    "prompt": "Trace olfactory (smell) sensory signals from odor molecules in the superior nasal cavity to the brain.",
+    "startGiven": "Odor molecules in superior nasal cavity",
+    "correctOrder": [
+      "Olfactory epithelium receptors",
+      "Olfactory nerves (CN I)",
+      "Olfactory bulb",
+      "Olfactory tract",
+      "Cerebral cortex (olfactory area)"
+    ],
+    "bank": [
+      "Olfactory epithelium receptors",
+      "Olfactory nerves (CN I)",
+      "Olfactory bulb",
+      "Olfactory tract",
+      "Cerebral cortex (olfactory area)",
+      "Thalamic relay nucleus"
+    ],
+    "explanation": "Smell is the only special sense transmitted from olfactory receptors → olfactory nerves → olfactory bulb → olfactory tract directly to cortex without a mandatory thalamic relay (S01 p.9).",
+    "cite": "[S01 p.9]",
+    "slidePages": [
+      9
+    ],
+    "slideRef": "01 Slides - Respiratory System · p.9",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "PW-18",
+    "unit": "02",
+    "prompt": "Trace venous blood draining from the cerebral hemispheres through the dural venous sinuses back to the right atrium.",
+    "startGiven": "Superficial & deep cerebral veins",
+    "correctOrder": [
+      "Superior sagittal sinus",
+      "Transverse sinus",
+      "Sigmoid sinus",
+      "Internal jugular vein",
+      "Brachiocephalic vein",
+      "Superior vena cava → Right atrium"
+    ],
+    "bank": [
+      "Superior sagittal sinus",
+      "Transverse sinus",
+      "Sigmoid sinus",
+      "Internal jugular vein",
+      "Brachiocephalic vein",
+      "Superior vena cava → Right atrium",
+      "Azygos vein"
+    ],
+    "explanation": "Cerebral veins drain into rigid dural venous sinuses (superior sagittal → transverse → sigmoid) which exit the skull as the internal jugular vein → brachiocephalic vein → SVC → right atrium (S02 p.32; S04 p.34).",
+    "cite": "[S02 p.32 · S04 p.34]",
+    "slidePages": [
+      32
+    ],
+    "slideRef": "02 Slides - Cardiovascular System · p.32",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "PW-19",
+    "unit": "04",
+    "prompt": "Trace fine (discriminative) touch and proprioception along the Dorsal Column–Medial Lemniscal (DC-ML) ascending pathway.",
+    "startGiven": "Merkel disk / Muscle spindle",
+    "correctOrder": [
+      "Dorsal root ganglion (1st-order neuron)",
+      "Dorsal white column (ipsilateral ascent)",
+      "Brainstem decussation (2nd-order neuron)",
+      "Thalamus (3rd-order neuron)",
+      "Primary somatosensory cortex"
+    ],
+    "bank": [
+      "Dorsal root ganglion (1st-order neuron)",
+      "Dorsal white column (ipsilateral ascent)",
+      "Brainstem decussation (2nd-order neuron)",
+      "Thalamus (3rd-order neuron)",
+      "Primary somatosensory cortex",
+      "Spinal cord decussation"
+    ],
+    "explanation": "DC-ML fibers ascend ipsilaterally in the dorsal white column and decussate in the BRAINSTEM before synapsing in the thalamus and reaching primary somatosensory cortex (S04 p.16, 19).",
+    "cite": "[S04 p.16, 19]",
+    "slidePages": [
+      16,
+      19
+    ],
+    "slideRef": "04 Slides - Nervous System · p.16, 19",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "PW-20",
+    "unit": "04",
+    "prompt": "Trace pain and temperature sensation along the Anterolateral System (Spinothalamic) ascending pathway.",
+    "startGiven": "Free nerve endings (pain/temp)",
+    "correctOrder": [
+      "Dorsal root ganglion (1st-order neuron)",
+      "Dorsal gray horn synapse",
+      "Spinal cord decussation (2nd-order neuron)",
+      "Thalamus (3rd-order neuron)",
+      "Primary somatosensory cortex"
+    ],
+    "bank": [
+      "Dorsal root ganglion (1st-order neuron)",
+      "Dorsal gray horn synapse",
+      "Spinal cord decussation (2nd-order neuron)",
+      "Thalamus (3rd-order neuron)",
+      "Primary somatosensory cortex",
+      "Dorsal white column"
+    ],
+    "explanation": "Unlike DC-ML, the anterolateral (spinothalamic) system synapses in the dorsal gray horn and decussates immediately within the SPINAL CORD before ascending to thalamus and S1 cortex (S04 p.16, 18–19).",
+    "cite": "[S04 p.16, 18–19]",
+    "slidePages": [
+      16,
+      18,
+      19
+    ],
+    "slideRef": "04 Slides - Nervous System · p.16, 18–19",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "PW-21",
+    "unit": "05",
+    "prompt": "Order the structural layers of a typical long bone shaft (diaphysis) from outermost surface to innermost core.",
+    "startGiven": "Surrounded by skeletal muscle / fascia",
+    "correctOrder": [
+      "Periosteum (outer bone-forming membrane)",
+      "Compact (cortical) bone shell",
+      "Spongy (trabecular) bone layer",
+      "Medullary (marrow) cavity"
+    ],
+    "bank": [
+      "Periosteum (outer bone-forming membrane)",
+      "Compact (cortical) bone shell",
+      "Spongy (trabecular) bone layer",
+      "Medullary (marrow) cavity",
+      "Articular hyaline cartilage"
+    ],
+    "explanation": "The diaphysis is wrapped externally by periosteum, beneath which lies dense compact bone, inner spongy bone trabeculae, and the central medullary cavity (articular cartilage covers epiphyses, not the shaft) (S05 p.10).",
+    "cite": "[S05 p.10]",
+    "slidePages": [
+      10
+    ],
+    "slideRef": "05 Slides - Musculoskeletal System · p.10",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "PW-22",
+    "unit": "06",
+    "prompt": "Order the four universal histological layers of the digestive tract wall from the INNERMOST lumen outward.",
+    "startGiven": "GI Tract Lumen (food / chyme)",
+    "correctOrder": [
+      "Mucosa (epithelium & lamina propria)",
+      "Submucosa (vessels, nerves & glands)",
+      "Muscularis externa (circular & longitudinal)",
+      "Serosa / Adventitia (outermost coat)"
+    ],
+    "bank": [
+      "Mucosa (epithelium & lamina propria)",
+      "Submucosa (vessels, nerves & glands)",
+      "Muscularis externa (circular & longitudinal)",
+      "Serosa / Adventitia (outermost coat)",
+      "Greater omentum"
+    ],
+    "explanation": "From the esophagus to the anal canal, the GI tract follows a conserved 4-layer wall plan from lumen outward: Mucosa → Submucosa → Muscularis externa → Serosa/Adventitia (S06 p.10, 22).",
+    "cite": "[S06 p.10, 22]",
+    "slidePages": [
+      10,
+      22
+    ],
+    "slideRef": "06 Slides - Digestive System · p.10, 22",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "PW-23",
+    "unit": "07",
+    "prompt": "Order the four protective layers surrounding the kidney from INNERMOST (touching renal cortex) to OUTERMOST.",
+    "startGiven": "Renal cortex (kidney parenchyma)",
+    "correctOrder": [
+      "Renal capsule (fibrous coat)",
+      "Perirenal fat (cushioning support)",
+      "Renal fascia (connective sheath)",
+      "Pararenal fat (outermost fat)"
+    ],
+    "bank": [
+      "Renal capsule (fibrous coat)",
+      "Perirenal fat (cushioning support)",
+      "Renal fascia (connective sheath)",
+      "Pararenal fat (outermost fat)",
+      "Visceral peritoneum"
+    ],
+    "explanation": "Inside-out kidney investments: Renal capsule → Perirenal fat (loss causes floating kidney) → Renal fascia → Pararenal fat. Kidneys are retroperitoneal, so they lack visceral peritoneum (S07 p.6, 8).",
+    "cite": "[S07 p.6, 8]",
+    "slidePages": [
+      6,
+      8
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.6, 8",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "PW-24",
+    "unit": "07",
+    "prompt": "Trace the developmental descent of the testis from its fetal origin through the anterior abdominal wall into the scrotum.",
+    "startGiven": "Lumbar retroperitoneum (8 wks gestation)",
+    "correctOrder": [
+      "Deep inguinal ring (transversalis fascia)",
+      "Inguinal canal (3–4 cm oblique passage)",
+      "Superficial inguinal ring (external oblique aponeurosis)",
+      "Scrotal compartment (34–35 °C)"
+    ],
+    "bank": [
+      "Deep inguinal ring (transversalis fascia)",
+      "Inguinal canal (3–4 cm oblique passage)",
+      "Superficial inguinal ring (external oblique aponeurosis)",
+      "Scrotal compartment (34–35 °C)",
+      "Prostatic urethra"
+    ],
+    "explanation": "The testis descends from the lumbar retroperitoneum via the deep inguinal ring (picking up internal spermatic fascia) → inguinal canal (cremaster from internal oblique) → superficial ring (external spermatic fascia) → scrotum (S07 p.27–31).",
+    "cite": "[S07 p.27–31]",
+    "slidePages": [
+      27,
+      29,
+      30,
+      31
+    ],
+    "slideRef": "07 Slides - Urogenital System · p.27–31",
+    "pastPaper": "",
+    "examPriority": "High-Yield Final Pattern"
   }
 ];
