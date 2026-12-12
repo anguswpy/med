@@ -1,8 +1,43 @@
-/* Study Sheets Renderer: Exam Radar, Cloze Blur, Dual-Coding SVG Schematics, Interactive Learning Lab, Micro-Chunks */
+/* Study Sheets Renderer: Exam Radar, Cloze Blur, Anatomical Visual Gallery, Dual-Coding SVG Schematics, Interactive Learning Lab, Micro-Chunks */
 window.MEDUStudy = (function () {
   let activeUnitId = '01';
   let lastRenderedUnitId = null;
   let blurOn = false;
+
+  // High-yield anatomical graphics extracted directly from MEDU1110 slides & course atlas
+  const UNIT_FIGURES = {
+    '00': [
+      { src: '/medu1110/assets/figures/u00_planes.jpg', title: 'Orthogonal Anatomical Planes (Fig. 1.11)', caption: 'Frontal/coronal, midsagittal, and transverse sections in standard anatomical position', slide: 1 }
+    ],
+    '01': [
+      { src: '/medu1110/assets/figures/u01_p15.jpg', title: 'Trachea, Carina & Main Bronchi', caption: 'Right main bronchus is shorter, wider & more vertical (foreign body aspiration)', slide: 15 },
+      { src: '/medu1110/assets/figures/u01_p21.jpg', title: 'Pleural Cavity & Costodiaphragmatic Recess', caption: 'Lung apex above medial clavicle + dependent recess where hemothorax pools', slide: 21 }
+    ],
+    '02': [
+      { src: '/medu1110/assets/figures/u02_p14.jpg', title: 'Heart Valve Auscultation Landmarks', caption: 'Aortic (2R), Pulmonary (2L), Tricuspid (4–5L) & Mitral (5L MCL)', slide: 14 },
+      { src: '/medu1110/assets/figures/u02_p22.jpg', title: 'Coronary Circulation & Venous Drainage', caption: 'Ascending aorta coronary origins and posterior coronary sinus into RA', slide: 22 }
+    ],
+    '03': [
+      { src: '/medu1110/assets/figures/u03_p03.jpg', title: 'Thoracic Duct vs. Right Lymphatic Duct', caption: 'Asymmetric 3/4 vs. 1/4 drainage territories & cisterna chyli (L1–L2)', slide: 3 },
+      { src: '/medu1110/assets/figures/u03_p05.jpg', title: 'Lymph Node Micro-Architecture', caption: 'Multiple convex afferents, outer B-cell follicles, paracortex T-cell zone & hilum', slide: 5 }
+    ],
+    '04': [
+      { src: '/medu1110/assets/figures/u04_p21.jpg', title: 'Spinal Cord Ascending & Descending Tracts', caption: 'Dorsal columns (DC-ML), anterolateral spinothalamic tract & corticospinal tracts', slide: 21 },
+      { src: '/medu1110/assets/figures/u04_p33.jpg', title: 'Cerebrospinal Fluid (CSF) Circulation', caption: 'Choroid plexus production → ventricles → subarachnoid space → arachnoid granulations', slide: 33 }
+    ],
+    '05': [
+      { src: '/medu1110/assets/figures/u05_p11.jpg', title: 'Long Bone Architecture & Epiphyseal Plate', caption: 'Diaphysis, epiphyses, epiphyseal growth plate & medullary cavity', slide: 11 },
+      { src: '/medu1110/assets/figures/u05_p23.jpg', title: 'Typical Synovial Joint Anatomy', caption: 'Articular hyaline cartilage, joint cavity, synovial membrane & fibrous capsule', slide: 23 }
+    ],
+    '06': [
+      { src: '/medu1110/assets/figures/u06_p31.jpg', title: 'Liver Dual Blood Supply (75% / 25%)', caption: 'Hepatic portal vein + hepatic artery proper → sinusoids → hepatic veins → IVC', slide: 31 },
+      { src: '/medu1110/assets/figures/u06_p33.jpg', title: 'Hepatic Portal System & Portosystemic Shunts', caption: 'Esophageal, paraumbilical (caput medusae) & rectal collateral anastomoses', slide: 33 }
+    ],
+    '07': [
+      { src: '/medu1110/assets/figures/u07_p11.jpg', title: 'Renal & Gonadal Venous Asymmetry', caption: 'Left gonadal vein enters left renal vein at 90° → left-sided varicocele', slide: 11 },
+      { src: '/medu1110/assets/figures/u07_p24.jpg', title: 'Pelvic Peritoneal Pouches (Male vs. Female)', caption: 'Rectovesical pouch vs. vesicouterine & rectouterine (Douglas) pouches', slide: 24 }
+    ]
+  };
 
   // Per-unit interactive Learning Lab state (preserved across clicks, zero full-page refresh)
   const labStateByUnit = {};
@@ -25,6 +60,7 @@ window.MEDUStudy = (function () {
         matrixMode: 'table', // 'table' | 'sort'
         maskedCells: {},
         allMasked: false,
+        sortOrder: [],
         sortIdx: 0,
         sortAnswered: null, // { chosenCol, isCorrect }
         sortScore: 0,
@@ -67,6 +103,54 @@ window.MEDUStudy = (function () {
     ls.quizWrongId = null;
     ls.quizMistakes = 0;
     ls.quizDone = false;
+  }
+
+  function startSortChallenge(ls, clues) {
+    ls.sortOrder = shuffleIds(clues.map((_, i) => i));
+    ls.sortIdx = 0;
+    ls.sortAnswered = null;
+    ls.sortScore = 0;
+    ls.sortDone = false;
+  }
+
+  function openFigureLightbox(fig, unitId) {
+    const existing = document.getElementById('fig-lightbox');
+    if (existing) existing.remove();
+    const wrap = document.createElement('div');
+    wrap.id = 'fig-lightbox';
+    wrap.className = 'fig-lightbox-backdrop';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.innerHTML = `
+      <div class="fig-lightbox-dialog">
+        <div class="fig-lightbox-head">
+          <div>
+            <strong style="font-size:0.96rem;">${escHtml(fig.title)}</strong>
+            <div class="muted" style="font-size:0.78rem;">${escHtml(fig.caption)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="btn btn-sm btn-secondary" id="fig-open-slide">Slide p.${fig.slide}</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="fig-close-btn">Close</button>
+          </div>
+        </div>
+        <div class="fig-lightbox-body">
+          <img src="${escHtml(fig.src)}" alt="${escHtml(fig.title)}" />
+        </div>
+      </div>
+    `;
+    const close = () => {
+      wrap.remove();
+      document.removeEventListener('keydown', onKey);
+    };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+    wrap.querySelector('#fig-close-btn').addEventListener('click', close);
+    wrap.querySelector('#fig-open-slide').addEventListener('click', () => {
+      close();
+      if (window.MEDUApp && window.MEDUApp.openSlide) window.MEDUApp.openSlide(unitId, fig.slide);
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(wrap);
   }
 
   function renderDiagramTool(unitId, toolData, ls) {
@@ -226,6 +310,9 @@ window.MEDUStudy = (function () {
         </div>
       `;
     } else {
+      if (!ls.sortOrder.length && clues.length) {
+        ls.sortOrder = shuffleIds(clues.map((_, i) => i));
+      }
       if (ls.sortDone) {
         bodyHtml = `
           <div class="tool-quiz-banner is-complete">
@@ -237,7 +324,8 @@ window.MEDUStudy = (function () {
           </div>
         `;
       } else {
-        const clue = clues[ls.sortIdx] || clues[0];
+        const clueIndex = ls.sortOrder[ls.sortIdx] != null ? ls.sortOrder[ls.sortIdx] : 0;
+        const clue = clues[clueIndex] || clues[0];
         const ans = ls.sortAnswered;
         bodyHtml = `
           <div class="sort-card">
@@ -510,7 +598,11 @@ window.MEDUStudy = (function () {
       // 2. Confusion-Buster Matrix events
       labEl.querySelectorAll('[data-matrix-mode]').forEach(btn => {
         btn.addEventListener('click', () => {
-          ls.matrixMode = btn.dataset.matrixMode;
+          const nextMode = btn.dataset.matrixMode;
+          if (nextMode === 'sort' && !ls.sortOrder.length) {
+            startSortChallenge(ls, toolData.matrix.sortClues || []);
+          }
+          ls.matrixMode = nextMode;
           redraw();
         });
       });
@@ -534,10 +626,7 @@ window.MEDUStudy = (function () {
             ls.maskedCells = {};
             ls.allMasked = false;
           } else if (act === 'restart-sort') {
-            ls.sortIdx = 0;
-            ls.sortAnswered = null;
-            ls.sortScore = 0;
-            ls.sortDone = false;
+            startSortChallenge(ls, m.sortClues || []);
           } else if (act === 'next-sort') {
             if (ls.sortIdx + 1 >= m.sortClues.length) {
               ls.sortDone = true;
@@ -560,7 +649,8 @@ window.MEDUStudy = (function () {
         btn.addEventListener('click', () => {
           if (ls.sortAnswered) return;
           const chosenCol = parseInt(btn.dataset.sortPick, 10);
-          const clue = toolData.matrix.sortClues[ls.sortIdx];
+          const clueIndex = ls.sortOrder[ls.sortIdx] != null ? ls.sortOrder[ls.sortIdx] : 0;
+          const clue = toolData.matrix.sortClues[clueIndex];
           const isCorrect = chosenCol === clue.col;
           ls.sortAnswered = { chosenCol, isCorrect };
           if (isCorrect) {
@@ -640,6 +730,30 @@ window.MEDUStudy = (function () {
         ${unit.examRadar.cutWatch ? `<div class="syllabus-note"><strong>2026–27 Syllabus Check:</strong> ${unit.examRadar.cutWatch}</div>` : ''}
       </section>
     `;
+
+    const figs = UNIT_FIGURES[unit.id] || [];
+    const figuresHtml = figs.length ? `
+      <section class="study-figures-card" aria-label="Anatomical Slide Figures">
+        <div class="study-section-head" style="margin-bottom:4px;">
+          <h3>High-Yield Anatomical Figures</h3>
+          <span class="muted" style="font-size:0.8rem;">Tap any figure to zoom</span>
+        </div>
+        <div class="figures-grid">
+          ${figs.map((f, i) => `
+            <button type="button" class="figure-tile" data-fig-idx="${i}">
+              <div class="figure-img-wrap">
+                <img src="${escHtml(f.src)}" alt="${escHtml(f.title)}" loading="lazy" />
+                <span class="figure-zoom-badge">Zoom · p.${f.slide}</span>
+              </div>
+              <div class="figure-meta">
+                <strong>${escHtml(f.title)}</strong>
+                <span>${escHtml(f.caption)}</span>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+    ` : '';
 
     const schematicHtml = unit.schematicSvg ? `
       <section class="schematic-card">
@@ -735,6 +849,7 @@ window.MEDUStudy = (function () {
           </div>
           ${chapterStatsHtml}
           ${radarHtml}
+          ${figuresHtml}
           ${schematicHtml}
           ${learningLabShell}
           ${sectionsHtml}
@@ -749,6 +864,14 @@ window.MEDUStudy = (function () {
     // Mount interactive Learning Lab independently (re-renders only itself)
     const labEl = container.querySelector('#chapter-tools-lab');
     if (labEl) mountLearningLab(labEl, unit);
+
+    // Bind figure zoom lightbox
+    container.querySelectorAll('[data-fig-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fig = figs[parseInt(btn.dataset.figIdx, 10)];
+        if (fig) openFigureLightbox(fig, unit.id);
+      });
+    });
 
     // Bind events
     container.querySelectorAll('[data-unit-select]').forEach(btn => {
@@ -793,5 +916,5 @@ window.MEDUStudy = (function () {
     });
   }
 
-  return { render, setUnit: (id) => { activeUnitId = id; } };
+  return { render, setUnit: (id) => { activeUnitId = id; }, figures: UNIT_FIGURES };
 })();

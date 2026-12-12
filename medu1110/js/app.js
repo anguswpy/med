@@ -120,7 +120,7 @@ window.MEDUApp = (function () {
     const saqDone = Object.keys(st.saqScores).length;
 
     let heroTitle = `Continue Unit ${st.lastUnit}: ${window.MEDU.units[st.lastUnit]?.shortTitle || 'Respiratory'}`;
-    let heroSub = 'Pick your exact question types (MCQ, Pathway, Match Pairs, SAQ) or browse all 120 questions with slide & past-paper citations.';
+    let heroSub = 'Pick your exact question types (MCQ, Pathway, SAQ) or browse all 166 questions with slide & past-paper citations.';
     let heroActionLabel = 'Start Practicing';
     let heroMode = 'sprint';
 

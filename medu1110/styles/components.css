@@ -1029,3 +1029,73 @@ p { margin: 0 0 12px; max-width: var(--max-read); text-wrap: pretty; }
   .match-grid { grid-template-columns: 1fr; }
   .tools-lab { padding: 14px 14px; }
 }
+
+/* === SAQ Sub-Question Line Formatting & Study Sheet Visual Atlas === */
+.saq-prompt-parts { display: flex; flex-direction: column; gap: 8px; }
+.saq-prompt-intro { line-height: 1.54; }
+.saq-prompt-line {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding-left: 2px; line-height: 1.52;
+}
+
+.study-figures-card {
+  background: var(--surface); border: none; border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); padding: 16px 18px; margin-bottom: 18px;
+}
+.figures-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px; margin-top: 10px;
+}
+.figure-tile {
+  display: flex; flex-direction: column; text-align: left; padding: 0; border: none;
+  border-radius: var(--radius-sm); overflow: hidden; cursor: pointer;
+  background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: transform var(--dur-tap) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.figure-tile:active { transform: scale(0.985); }
+.figure-img-wrap {
+  position: relative; width: 100%; aspect-ratio: 16 / 10;
+  background: #ffffff; overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.figure-img-wrap img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+.figure-zoom-badge {
+  position: absolute; right: 8px; bottom: 8px;
+  padding: 3px 8px; border-radius: var(--radius-pill);
+  background: rgba(11, 17, 25, 0.76); color: #fff;
+  font-size: 0.7rem; font-weight: 600; backdrop-filter: blur(4px);
+}
+.figure-meta {
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 3px;
+}
+.figure-meta strong { font-size: 0.86rem; color: var(--ink); line-height: 1.35; }
+.figure-meta span { font-size: 0.76rem; color: var(--ink-muted); }
+
+.fig-lightbox-backdrop {
+  position: fixed; inset: 0; z-index: 140;
+  background: rgba(6, 10, 16, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.fig-lightbox-dialog {
+  width: 100%; max-width: 960px; max-height: 90vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+}
+.fig-lightbox-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 18px; border-bottom: 1px solid var(--hairline); background: var(--surface-alt);
+}
+.fig-lightbox-body {
+  padding: 14px; overflow: auto; background: #ffffff;
+  display: flex; align-items: center; justify-content: center;
+}
+.fig-lightbox-body img { max-width: 100%; max-height: 74vh; height: auto; display: block; border-radius: 6px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .figure-tile:hover { box-shadow: var(--shadow-sm), 0 0 0 1.5px var(--teal-ring); }
+}
+
+@media (max-width: 640px) {
+  .figures-grid { grid-template-columns: 1fr; }
+}
