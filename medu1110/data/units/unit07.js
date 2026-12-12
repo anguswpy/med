@@ -19,25 +19,25 @@ window.MEDU.units['07'] = {
   },
   schematicTitle: 'Kidney Layers, Spermatic Cord Derivatives & Pelvic Pouches',
   schematicSvg: `<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Urogenital Landmarks">
-    <rect x="12" y="14" width="198" height="132" rx="10" fill="#E5F1F4" stroke="#1B5E6F" stroke-width="1.5"/>
-    <text x="24" y="36" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#134552">Kidney Layers (In → Out)</text>
-    <text x="24" y="60" font-size="11.5" fill="#13202A">1. Renal capsule</text>
-    <text x="24" y="80" font-size="11.5" font-weight="600" fill="#B83232">2. Perirenal fat (support)</text>
-    <text x="24" y="100" font-size="11.5" fill="#13202A">3. Renal fascia</text>
-    <text x="24" y="120" font-size="11.5" fill="#13202A">4. Pararenal fat</text>
-    <text x="24" y="138" font-size="10.8" fill="#485864">Hilum ant→post: V - A - U</text>
-    <rect x="222" y="14" width="204" height="132" rx="10" fill="#FBF3E2" stroke="#B87914" stroke-width="1.5"/>
-    <text x="234" y="36" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#8C5909">Spermatic Cord Layers</text>
-    <text x="234" y="60" font-size="11.3" fill="#13202A">Ext. oblique apon. → Ext. fascia</text>
-    <text x="234" y="82" font-size="11.3" fill="#13202A">Int. oblique m. → Cremaster m.</text>
-    <text x="234" y="104" font-size="11.3" fill="#13202A">Transversalis f. → Int. fascia</text>
-    <text x="234" y="128" font-size="11" font-weight="600" fill="#B83232">Transversus abdominis: NONE</text>
-    <rect x="438" y="14" width="190" height="132" rx="10" fill="#E7F4EE" stroke="#2A6F55" stroke-width="1.5"/>
-    <text x="450" y="36" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#2A6F55">Pelvic Peritoneal Pouches</text>
-    <text x="450" y="62" font-size="11.5" fill="#13202A">Male (1): Rectovesical</text>
-    <text x="450" y="86" font-size="11.5" fill="#13202A">Female (2): Vesicouterine</text>
-    <text x="450" y="108" font-size="11.5" font-weight="600" fill="#2A6F55">&amp; Rectouterine (Douglas)</text>
-    <text x="450" y="130" font-size="10.8" fill="#485864">Lowest point → Post. fornix</text>
+    <rect x="12" y="14" width="198" height="132" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+    <text x="24" y="36" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--teal-dark)">Kidney Layers (In → Out)</text>
+    <text x="24" y="60" font-size="11.5" fill="var(--ink)">1. Renal capsule</text>
+    <text x="24" y="80" font-size="11.5" font-weight="600" fill="var(--crimson)">2. Perirenal fat (support)</text>
+    <text x="24" y="100" font-size="11.5" fill="var(--ink)">3. Renal fascia</text>
+    <text x="24" y="120" font-size="11.5" fill="var(--ink)">4. Pararenal fat</text>
+    <text x="24" y="138" font-size="10.8" fill="var(--ink-secondary)">Hilum ant→post: V - A - U</text>
+    <rect x="222" y="14" width="204" height="132" rx="10" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.5"/>
+    <text x="234" y="36" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--ochre)">Spermatic Cord Layers</text>
+    <text x="234" y="60" font-size="11.3" fill="var(--ink)">Ext. oblique apon. → Ext. fascia</text>
+    <text x="234" y="82" font-size="11.3" fill="var(--ink)">Int. oblique m. → Cremaster m.</text>
+    <text x="234" y="104" font-size="11.3" fill="var(--ink)">Transversalis f. → Int. fascia</text>
+    <text x="234" y="128" font-size="11" font-weight="600" fill="var(--crimson)">Transversus abdominis: NONE</text>
+    <rect x="438" y="14" width="190" height="132" rx="10" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.5"/>
+    <text x="450" y="36" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--sage)">Pelvic Peritoneal Pouches</text>
+    <text x="450" y="62" font-size="11.5" fill="var(--ink)">Male (1): Rectovesical</text>
+    <text x="450" y="86" font-size="11.5" fill="var(--ink)">Female (2): Vesicouterine</text>
+    <text x="450" y="108" font-size="11.5" font-weight="600" fill="var(--sage)">&amp; Rectouterine (Douglas)</text>
+    <text x="450" y="130" font-size="10.8" fill="var(--ink-secondary)">Lowest point → Post. fornix</text>
   </svg>`,
   sections: [
     {

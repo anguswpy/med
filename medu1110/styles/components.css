@@ -1099,3 +1099,4 @@ p { margin: 0 0 12px; max-width: var(--max-read); text-wrap: pretty; }
 @media (max-width: 640px) {
   .figures-grid { grid-template-columns: 1fr; }
 }
+.diag-svg text, .schematic-card svg text { font-family: var(--font-sans); }

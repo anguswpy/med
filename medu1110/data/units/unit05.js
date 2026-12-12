@@ -18,18 +18,18 @@ window.MEDU.units['05'] = {
   },
   schematicTitle: 'Joint Classification & Muscle Connective Tissue Layers',
   schematicSvg: `<svg viewBox="0 0 640 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Joints and Muscle Wrappings">
-    <rect x="12" y="14" width="360" height="126" rx="10" fill="#EFECE5" stroke="#1B5E6F" stroke-width="1.5"/>
-    <text x="26" y="36" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#134552">Three Structural Joint Classes</text>
-    <text x="26" y="60" font-size="11.8" fill="#13202A">• Fibrous (immovable): skull sutures, tooth gomphosis,</text>
-    <text x="36" y="76" font-size="11.2" fill="#485864">interosseous membrane (radius-ulna / tibia-fibula)</text>
-    <text x="26" y="98" font-size="11.8" fill="#13202A">• Fibrocartilaginous (slightly movable): IV disc, pubic symphysis</text>
-    <text x="26" y="122" font-size="11.8" fill="#13202A">• Synovial (freely movable): cavity + synovial fluid + capsule</text>
-    <rect x="386" y="14" width="242" height="126" rx="10" fill="#E5F1F4" stroke="#1B5E6F" stroke-width="1.5"/>
-    <text x="400" y="36" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#134552">Muscle Wrapping (In → Out)</text>
-    <text x="400" y="62" font-size="12" fill="#13202A">1. Muscle fiber → Endomysium</text>
-    <text x="400" y="84" font-size="12" fill="#13202A">2. Fascicle → Perimysium</text>
-    <text x="400" y="106" font-size="12" fill="#13202A">3. Whole muscle → Epimysium</text>
-    <text x="400" y="128" font-size="11.5" font-weight="600" fill="#B83232">4. Compartment → Deep Fascia</text>
+    <rect x="12" y="14" width="360" height="126" rx="10" fill="var(--surface-subtle)" stroke="var(--teal)" stroke-width="1.5"/>
+    <text x="26" y="36" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--teal-dark)">Three Structural Joint Classes</text>
+    <text x="26" y="60" font-size="11.8" fill="var(--ink)">• Fibrous (immovable): skull sutures, tooth gomphosis,</text>
+    <text x="36" y="76" font-size="11.2" fill="var(--ink-secondary)">interosseous membrane (radius-ulna / tibia-fibula)</text>
+    <text x="26" y="98" font-size="11.8" fill="var(--ink)">• Fibrocartilaginous (slightly movable): IV disc, pubic symphysis</text>
+    <text x="26" y="122" font-size="11.8" fill="var(--ink)">• Synovial (freely movable): cavity + synovial fluid + capsule</text>
+    <rect x="386" y="14" width="242" height="126" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+    <text x="400" y="36" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--teal-dark)">Muscle Wrapping (In → Out)</text>
+    <text x="400" y="62" font-size="12" fill="var(--ink)">1. Muscle fiber → Endomysium</text>
+    <text x="400" y="84" font-size="12" fill="var(--ink)">2. Fascicle → Perimysium</text>
+    <text x="400" y="106" font-size="12" fill="var(--ink)">3. Whole muscle → Epimysium</text>
+    <text x="400" y="128" font-size="11.5" font-weight="600" fill="var(--crimson)">4. Compartment → Deep Fascia</text>
   </svg>`,
   sections: [
     {

@@ -18,26 +18,26 @@ window.MEDU.units['02'] = {
   },
   schematicTitle: 'Dual Circulation & Heart Valve Auscultation Map',
   schematicSvg: `<svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heart Circulation and Auscultation">
-    <rect x="12" y="14" width="365" height="136" rx="10" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
-    <text x="26" y="36" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#13202A">Blood Flow Circuit (Unidirectional Valves)</text>
-    <rect x="26" y="50" width="90" height="34" rx="6" fill="#E5F1F4" stroke="#1B5E6F"/>
-    <text x="71" y="71" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134552">RA → Tricuspid</text>
-    <rect x="132" y="50" width="98" height="34" rx="6" fill="#E5F1F4" stroke="#1B5E6F"/>
-    <text x="181" y="71" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134552">RV → Pulm. v.</text>
-    <rect x="246" y="50" width="116" height="34" rx="6" fill="#E7F4EE" stroke="#2A6F55"/>
-    <text x="304" y="71" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2A6F55">Lungs (O2 Swap)</text>
-    <rect x="26" y="100" width="95" height="34" rx="6" fill="#FBEAEA" stroke="#B83232"/>
-    <text x="73" y="121" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B83232">LA → Mitral v.</text>
-    <rect x="137" y="100" width="95" height="34" rx="6" fill="#FBEAEA" stroke="#B83232"/>
-    <text x="184" y="121" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B83232">LV → Aortic v.</text>
-    <rect x="248" y="100" width="114" height="34" rx="6" fill="#FBEAEA" stroke="#B83232"/>
-    <text x="305" y="121" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B83232">Aorta → Body</text>
-    <rect x="392" y="14" width="236" height="136" rx="10" fill="#FBF3E2" stroke="#B87914" stroke-width="1.5"/>
-    <text x="406" y="36" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#8C5909">Auscultation Sites</text>
-    <text x="406" y="60" font-size="11.5" fill="#13202A">Aortic: 2nd R ICS, sternal border</text>
-    <text x="406" y="82" font-size="11.5" fill="#13202A">Pulmonary: 2nd L ICS, sternal border</text>
-    <text x="406" y="104" font-size="11.5" fill="#13202A">Tricuspid: 4th/5th L sternal border</text>
-    <text x="406" y="126" font-size="11.5" font-weight="700" fill="#B83232">Mitral: 5th L ICS, midclavicular</text>
+    <rect x="12" y="14" width="365" height="136" rx="10" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.5"/>
+    <text x="26" y="36" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--ink)">Blood Flow Circuit (Unidirectional Valves)</text>
+    <rect x="26" y="50" width="90" height="34" rx="6" fill="var(--teal-soft)" stroke="var(--teal)"/>
+    <text x="71" y="71" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--teal-dark)">RA → Tricuspid</text>
+    <rect x="132" y="50" width="98" height="34" rx="6" fill="var(--teal-soft)" stroke="var(--teal)"/>
+    <text x="181" y="71" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--teal-dark)">RV → Pulm. v.</text>
+    <rect x="246" y="50" width="116" height="34" rx="6" fill="var(--sage-soft)" stroke="var(--sage)"/>
+    <text x="304" y="71" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--sage)">Lungs (O2 Swap)</text>
+    <rect x="26" y="100" width="95" height="34" rx="6" fill="var(--crimson-soft)" stroke="var(--crimson)"/>
+    <text x="73" y="121" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--crimson)">LA → Mitral v.</text>
+    <rect x="137" y="100" width="95" height="34" rx="6" fill="var(--crimson-soft)" stroke="var(--crimson)"/>
+    <text x="184" y="121" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--crimson)">LV → Aortic v.</text>
+    <rect x="248" y="100" width="114" height="34" rx="6" fill="var(--crimson-soft)" stroke="var(--crimson)"/>
+    <text x="305" y="121" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--crimson)">Aorta → Body</text>
+    <rect x="392" y="14" width="236" height="136" rx="10" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.5"/>
+    <text x="406" y="36" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--ochre)">Auscultation Sites</text>
+    <text x="406" y="60" font-size="11.5" fill="var(--ink)">Aortic: 2nd R ICS, sternal border</text>
+    <text x="406" y="82" font-size="11.5" fill="var(--ink)">Pulmonary: 2nd L ICS, sternal border</text>
+    <text x="406" y="104" font-size="11.5" fill="var(--ink)">Tricuspid: 4th/5th L sternal border</text>
+    <text x="406" y="126" font-size="11.5" font-weight="700" fill="var(--crimson)">Mitral: 5th L ICS, midclavicular</text>
   </svg>`,
   sections: [
     {

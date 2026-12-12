@@ -18,18 +18,18 @@ window.MEDU.units['06'] = {
   },
   schematicTitle: 'Liver Dual Supply & Portosystemic Anastomoses',
   schematicSvg: `<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Liver and Portal Hypertension">
-    <rect x="12" y="14" width="296" height="132" rx="10" fill="#E7F4EE" stroke="#2A6F55" stroke-width="1.5"/>
-    <text x="26" y="36" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#2A6F55">Liver Dual Inflow → IVC</text>
-    <text x="26" y="60" font-size="11.8" fill="#13202A">• Hepatic portal vein (~75%): nutrient-rich,</text>
-    <text x="36" y="76" font-size="11.2" fill="#485864">deoxygenated blood from GI, spleen, pancreas</text>
-    <text x="26" y="98" font-size="11.8" fill="#13202A">• Hepatic artery (~25%): O2-rich (celiac trunk)</text>
-    <text x="26" y="124" font-size="11.5" font-weight="600" fill="#2A6F55">Sinusoids → Central v. → Hepatic vv. → IVC</text>
-    <rect x="322" y="14" width="306" height="132" rx="10" fill="#FBEAEA" stroke="#B83232" stroke-width="1.5"/>
-    <text x="336" y="36" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#B83232">Portal Hypertension (3 Shunt Sites)</text>
-    <text x="336" y="62" font-size="11.8" fill="#13202A">1. Left gastric ↔ Esophageal vv. → Varices</text>
-    <text x="336" y="88" font-size="11.8" fill="#13202A">2. Paraumbilical ↔ Epigastric vv. → Caput medusae</text>
-    <text x="336" y="114" font-size="11.8" fill="#13202A">3. Sup. rectal ↔ Inf./mid rectal vv. → Hemorrhoids</text>
-    <text x="336" y="136" font-size="11" fill="#485864">+ Splenomegaly from splenic vein back-pressure</text>
+    <rect x="12" y="14" width="296" height="132" rx="10" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.5"/>
+    <text x="26" y="36" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--sage)">Liver Dual Inflow → IVC</text>
+    <text x="26" y="60" font-size="11.8" fill="var(--ink)">• Hepatic portal vein (~75%): nutrient-rich,</text>
+    <text x="36" y="76" font-size="11.2" fill="var(--ink-secondary)">deoxygenated blood from GI, spleen, pancreas</text>
+    <text x="26" y="98" font-size="11.8" fill="var(--ink)">• Hepatic artery (~25%): O2-rich (celiac trunk)</text>
+    <text x="26" y="124" font-size="11.5" font-weight="600" fill="var(--sage)">Sinusoids → Central v. → Hepatic vv. → IVC</text>
+    <rect x="322" y="14" width="306" height="132" rx="10" fill="var(--crimson-soft)" stroke="var(--crimson)" stroke-width="1.5"/>
+    <text x="336" y="36" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--crimson)">Portal Hypertension (3 Shunt Sites)</text>
+    <text x="336" y="62" font-size="11.8" fill="var(--ink)">1. Left gastric ↔ Esophageal vv. → Varices</text>
+    <text x="336" y="88" font-size="11.8" fill="var(--ink)">2. Paraumbilical ↔ Epigastric vv. → Caput medusae</text>
+    <text x="336" y="114" font-size="11.8" fill="var(--ink)">3. Sup. rectal ↔ Inf./mid rectal vv. → Hemorrhoids</text>
+    <text x="336" y="136" font-size="11" fill="var(--ink-secondary)">+ Splenomegaly from splenic vein back-pressure</text>
   </svg>`,
   sections: [
     {

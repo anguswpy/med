@@ -18,18 +18,18 @@ window.MEDU.units['01'] = {
   },
   schematicTitle: 'Airway Division: Structural vs. Functional Zones',
   schematicSvg: `<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Respiratory Divisions">
-    <rect x="12" y="14" width="210" height="58" rx="8" fill="#E5F1F4" stroke="#1B5E6F" stroke-width="1.5"/>
-    <text x="117" y="38" text-anchor="middle" font-weight="700" font-size="13" fill="#134552">Upper Respiratory Tract</text>
-    <text x="117" y="56" text-anchor="middle" font-size="11.5" fill="#485864">Nostrils → Nasal cavity → Pharynx</text>
-    <rect x="234" y="14" width="394" height="58" rx="8" fill="#EFECE5" stroke="#1B5E6F" stroke-width="1.5"/>
-    <text x="431" y="38" text-anchor="middle" font-weight="700" font-size="13" fill="#134552">Lower Respiratory Tract</text>
-    <text x="431" y="56" text-anchor="middle" font-size="11.5" fill="#485864">Larynx → Trachea → Bronchi → Bronchioles → Alveoli</text>
-    <rect x="12" y="88" width="420" height="58" rx="8" fill="#FBF3E2" stroke="#B87914" stroke-width="1.5"/>
-    <text x="222" y="112" text-anchor="middle" font-weight="700" font-size="13" fill="#8C5909">Conducting Zone (No Gas Exchange)</text>
-    <text x="222" y="130" text-anchor="middle" font-size="11.5" fill="#485864">Nostrils → ... → Terminal Bronchioles (Cartilage ends before bronchioles)</text>
-    <rect x="444" y="88" width="184" height="58" rx="8" fill="#E7F4EE" stroke="#2A6F55" stroke-width="1.5"/>
-    <text x="536" y="112" text-anchor="middle" font-weight="700" font-size="13" fill="#2A6F55">Respiratory Zone</text>
-    <text x="536" y="130" text-anchor="middle" font-size="11.5" fill="#485864">Resp. bronchioles → Alveoli</text>
+    <rect x="12" y="14" width="210" height="58" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+    <text x="117" y="38" text-anchor="middle" font-weight="700" font-size="13" fill="var(--teal-dark)">Upper Respiratory Tract</text>
+    <text x="117" y="56" text-anchor="middle" font-size="11.5" fill="var(--ink-secondary)">Nostrils → Nasal cavity → Pharynx</text>
+    <rect x="234" y="14" width="394" height="58" rx="8" fill="var(--surface-subtle)" stroke="var(--teal)" stroke-width="1.5"/>
+    <text x="431" y="38" text-anchor="middle" font-weight="700" font-size="13" fill="var(--teal-dark)">Lower Respiratory Tract</text>
+    <text x="431" y="56" text-anchor="middle" font-size="11.5" fill="var(--ink-secondary)">Larynx → Trachea → Bronchi → Bronchioles → Alveoli</text>
+    <rect x="12" y="88" width="420" height="58" rx="8" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.5"/>
+    <text x="222" y="112" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ochre)">Conducting Zone (No Gas Exchange)</text>
+    <text x="222" y="130" text-anchor="middle" font-size="11.5" fill="var(--ink-secondary)">Nostrils → ... → Terminal Bronchioles (Cartilage ends before bronchioles)</text>
+    <rect x="444" y="88" width="184" height="58" rx="8" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.5"/>
+    <text x="536" y="112" text-anchor="middle" font-weight="700" font-size="13" fill="var(--sage)">Respiratory Zone</text>
+    <text x="536" y="130" text-anchor="middle" font-size="11.5" fill="var(--ink-secondary)">Resp. bronchioles → Alveoli</text>
   </svg>`,
   sections: [
     {

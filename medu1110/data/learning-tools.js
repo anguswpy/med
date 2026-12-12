@@ -39,9 +39,9 @@ window.MEDU.tools = {
         <text x="527" y="196" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5">Thumb &amp; Radius = Lateral</text>
       `,
       pins: [
-        { id: "p1", x: 112, y: 66, label: "Mid-sagittal (Median) Plane", detail: "Divides body into equal right & left halves; exposes corpus callosum, hypothalamus & midbrain in one cut (Midterm Q2).", cite: "Micromodule 00", slide: 1 },
+        { id: "p1", x: 112, y: 58, label: "Mid-sagittal (Median) Plane", detail: "Divides body into equal right & left halves; exposes corpus callosum, hypothalamus & midbrain in one cut (Midterm Q2).", cite: "Micromodule 00", slide: 1 },
         { id: "p2", x: 162, y: 142, label: "Transverse (Axial) Plane", detail: "Horizontal cut dividing superior vs. inferior parts; ideal for CT cross-sections and renal fascia layers.", cite: "Micromodule 00", slide: 1 },
-        { id: "p3", x: 320, y: 74, label: "Coronal (Frontal) Plane", detail: "Divides anterior vs. posterior; shows bilateral nasal cavities, nasal septum & all 3 pairs of conchae simultaneously.", cite: "Micromodule 00", slide: 1 },
+        { id: "p3", x: 374, y: 74, label: "Coronal (Frontal) Plane", detail: "Divides anterior vs. posterior; shows bilateral nasal cavities, nasal septum & all 3 pairs of conchae simultaneously.", cite: "Micromodule 00", slide: 1 },
         { id: "p4", x: 372, y: 194, label: "Parietal Serous Layer", detail: "Outer serous sheet lining the body cavity wall (continuous with the inner visceral layer at the organ root).", cite: "Micromodule 00", slide: 1 },
         { id: "p5", x: 585, y: 92, label: "Distal (Limb Axis)", detail: "Farther from trunk attachment or vessel origin (e.g., wrist is distal to elbow; SMA is distal to celiac trunk).", cite: "Micromodule 00", slide: 1 }
       ]
@@ -126,7 +126,7 @@ window.MEDU.tools = {
         <rect x="435" y="72" width="160" height="36" rx="7" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.3"/>
         <text x="515" y="94" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Bronchus (Cartilage)</text>
         <rect x="435" y="124" width="160" height="36" rx="7" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.3"/>
-        <text x="515" y="146" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Terminal Bronchiole</text>
+        <text x="528" y="146" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="600">Terminal Bronchiole</text>
         <rect x="435" y="176" width="160" height="40" rx="7" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.3"/>
         <text x="515" y="200" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Resp. Bronchiole → Alveoli</text>
       `,
@@ -136,7 +136,7 @@ window.MEDU.tools = {
         { id: "p3", x: 250, y: 112, label: "Carina", detail: "Lowest tracheal bifurcation ridge; highly sensitive cough-reflex trigger.", cite: "S01 p.15, 22", slide: 15 },
         { id: "p4", x: 218, y: 146, label: "Right Main Bronchus", detail: "Shorter, wider, and more vertical than left — #1 site for aspirated foreign bodies (Midterm Q9).", cite: "S01 p.15", slide: 15 },
         { id: "p5", x: 142, y: 224, label: "Costodiaphragmatic Recess", detail: "Lowest dependent pleural gutter where hemothorax or pleural effusion pools first when standing (Midterm Q8).", cite: "S01 p.21", slide: 21 },
-        { id: "p6", x: 515, y: 142, label: "Terminal Bronchiole", detail: "End of conducting zone; NO cartilage — smooth muscle maintains patency (spasm closes airway in asthma).", cite: "S01 p.16", slide: 16 }
+        { id: "p6", x: 452, y: 142, label: "Terminal Bronchiole", detail: "End of conducting zone; NO cartilage — smooth muscle maintains patency (spasm closes airway in asthma).", cite: "S01 p.16", slide: 16 }
       ]
     },
     matrix: {
@@ -235,17 +235,17 @@ window.MEDU.tools = {
         <rect x="398" y="62" width="200" height="44" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.3"/>
         <text x="498" y="88" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Right Atrium (3 Venous Inlets)</text>
         <rect x="398" y="124" width="200" height="44" rx="8" fill="var(--crimson-soft)" stroke="var(--crimson)" stroke-width="1.3"/>
-        <text x="498" y="150" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Ascending Aorta → Coronaries</text>
+        <text x="516" y="150" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="600">Ascending Aorta → Coronaries</text>
         <rect x="398" y="186" width="200" height="44" rx="8" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.3"/>
-        <text x="498" y="212" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Posterior Coronary Sinus</text>
+        <text x="516" y="212" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="600">Posterior Coronary Sinus</text>
       `,
       pins: [
         { id: "p1", x: 148, y: 88, label: "Aortic Valve Site", detail: "2nd RIGHT intercostal space at right sternal border (semilunar valve; contributes to S2 'dup').", cite: "S02 p.14", slide: 14 },
         { id: "p2", x: 230, y: 88, label: "Pulmonary Valve Site", detail: "2nd LEFT intercostal space at left sternal border (semilunar valve; contributes to S2 'dup').", cite: "S02 p.14", slide: 14 },
         { id: "p3", x: 226, y: 164, label: "Tricuspid Valve Site", detail: "4th–5th LEFT intercostal space at lower left sternal border (right AV valve; S1 'lub').", cite: "S02 p.14", slide: 14 },
         { id: "p4", x: 286, y: 196, label: "Mitral (Bicuspid) Valve Site", detail: "5th LEFT intercostal space at the midclavicular line (cardiac apex; Midterm Q10).", cite: "S02 p.14", slide: 14 },
-        { id: "p5", x: 498, y: 146, label: "Coronary Artery Origin", detail: "Arise directly from the ascending aorta just above the aortic valve (NOT from the aortic arch).", cite: "S02 p.20", slide: 20 },
-        { id: "p6", x: 498, y: 208, label: "Coronary Sinus", detail: "Drains cardiac veins on the posterior heart directly into the right atrium (with SVC & IVC).", cite: "S02 p.8, 22", slide: 22 }
+        { id: "p5", x: 416, y: 146, label: "Coronary Artery Origin", detail: "Arise directly from the ascending aorta just above the aortic valve (NOT from the aortic arch).", cite: "S02 p.20", slide: 20 },
+        { id: "p6", x: 416, y: 208, label: "Coronary Sinus", detail: "Drains cardiac veins on the posterior heart directly into the right atrium (with SVC & IVC).", cite: "S02 p.8, 22", slide: 22 }
       ]
     },
     matrix: {
@@ -340,17 +340,17 @@ window.MEDU.tools = {
         <circle cx="406" cy="106" r="14" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.3"/>
         <circle cx="394" cy="148" r="14" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.3"/>
         <rect x="428" y="110" width="54" height="62" rx="12" fill="var(--crimson-soft)" stroke="var(--crimson)" stroke-width="1.4"/>
-        <text x="455" y="144" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="600">Paracortex</text>
+        <text x="455" y="160" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="600">Paracortex</text>
         <line x1="340" y1="112" x2="372" y2="122" stroke="var(--sage)" stroke-width="2"/>
         <line x1="340" y1="168" x2="372" y2="158" stroke="var(--sage)" stroke-width="2"/>
         <line x1="548" y1="142" x2="594" y2="142" stroke="var(--teal-dark)" stroke-width="2.5"/>
       `,
       pins: [
-        { id: "p1", x: 103, y: 68, label: "Right Lymphatic Duct (~1 cm)", detail: "Drains ONLY the right upper 1/4 of the body into the right IJV–subclavian venous junction.", cite: "L03 Post p.3", slide: 3 },
+        { id: "p1", x: 138, y: 70, label: "Right Lymphatic Duct (~1 cm)", detail: "Drains ONLY the right upper 1/4 of the body into the right IJV–subclavian venous junction.", cite: "L03 Post p.3", slide: 3 },
         { id: "p2", x: 212, y: 74, label: "Thoracic Duct (~40 cm)", detail: "Ascends between thoracic aorta & azygos vein; drains 3/4 of body into left IJV–subclavian junction.", cite: "L03 Post p.3", slide: 3 },
         { id: "p3", x: 158, y: 184, label: "Cisterna Chyli (L1–L2)", detail: "Enlarged sac receiving intestinal trunk + right & left lumbar trunks before forming the thoracic duct (Midterm Q14).", cite: "L03 Post p.3", slide: 3 },
         { id: "p4", x: 356, y: 118, label: "Afferent Lymphatic Vessels", detail: "Several afferent vessels enter the convex surface (more afferents than efferents slows lymph for thorough filtration).", cite: "L03 Post p.5", slide: 5 },
-        { id: "p5", x: 455, y: 142, label: "Deep Cortex (Paracortex)", detail: "Thymus-dependent T-cell zone — becomes depleted after early thymectomy (outer follicles = B cells).", cite: "L03 Post p.5", slide: 5 },
+        { id: "p5", x: 455, y: 130, label: "Deep Cortex (Paracortex)", detail: "Thymus-dependent T-cell zone — becomes depleted after early thymectomy (outer follicles = B cells).", cite: "L03 Post p.5", slide: 5 },
         { id: "p6", x: 562, y: 142, label: "Hilum & Efferent Vessel", detail: "Depressed concave exit transmitting 1–2 efferent lymphatic vessels plus blood vessels.", cite: "L03 Post p.5", slide: 5 }
       ]
     },
@@ -617,19 +617,19 @@ window.MEDU.tools = {
         <text x="316" y="106" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">LIVER (Sinusoids)</text>
         <line x1="316" y1="24" x2="316" y2="66" stroke="var(--teal)" stroke-width="4"/>
         <text x="366" y="40" fill="var(--ink-muted)" font-size="10">Hepatic vv. → IVC</text>
-        <path d="M274 226 L274 138" stroke="var(--teal-dark)" stroke-width="5"/>
-        <text x="274" y="244" text-anchor="middle" fill="var(--teal-dark)" font-size="10" font-weight="700">Portal Vein (~75%)</text>
-        <path d="M356 226 L356 134" stroke="var(--crimson)" stroke-width="3.2"/>
-        <text x="356" y="244" text-anchor="middle" fill="var(--crimson)" font-size="10" font-weight="700">Hepatic Art. (~25%)</text>
-        <rect x="24" y="34" width="166" height="54" rx="9" fill="var(--crimson-soft)" stroke="var(--crimson)" stroke-width="1.4"/>
-        <text x="107" y="58" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">1. Lower Esophagus</text>
-        <text x="107" y="74" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">Left gastric ↔ Esophageal</text>
-        <rect x="24" y="106" width="166" height="54" rx="9" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.4"/>
-        <text x="107" y="130" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">2. Umbilicus</text>
-        <text x="107" y="146" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">Paraumbilical ↔ Epigastric</text>
-        <rect x="24" y="178" width="166" height="54" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.4"/>
-        <text x="107" y="202" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">3. Rectum / Anus</text>
-        <text x="107" y="218" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">Sup. ↔ Mid/Inf. Rectal</text>
+        <path d="M262 222 L262 138" stroke="var(--teal-dark)" stroke-width="5"/>
+        <text x="256" y="244" text-anchor="middle" fill="var(--teal-dark)" font-size="9.8" font-weight="700">Portal Vein (~75%)</text>
+        <path d="M372 222 L372 132" stroke="var(--crimson)" stroke-width="3.2"/>
+        <text x="378" y="244" text-anchor="middle" fill="var(--crimson)" font-size="9.8" font-weight="700">Hepatic Art. (~25%)</text>
+        <rect x="18" y="34" width="174" height="54" rx="9" fill="var(--crimson-soft)" stroke="var(--crimson)" stroke-width="1.4"/>
+        <text x="92" y="58" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">Lower Esophagus</text>
+        <text x="92" y="74" text-anchor="middle" fill="var(--ink-secondary)" font-size="9">Left gastric ↔ Esophageal</text>
+        <rect x="18" y="106" width="174" height="54" rx="9" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.4"/>
+        <text x="92" y="130" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">Umbilicus</text>
+        <text x="92" y="146" text-anchor="middle" fill="var(--ink-secondary)" font-size="9">Paraumbilical ↔ Epigastric</text>
+        <rect x="18" y="178" width="174" height="54" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.4"/>
+        <text x="92" y="202" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">Rectum / Anus</text>
+        <text x="92" y="218" text-anchor="middle" fill="var(--ink-secondary)" font-size="9">Sup. ↔ Mid/Inf. Rectal</text>
         <rect x="448" y="48" width="170" height="170" rx="12" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.2"/>
         <text x="533" y="72" text-anchor="middle" fill="var(--ink-muted)" font-size="10" font-weight="700">DUODENAL AMPULLA</text>
         <line x1="490" y1="88" x2="533" y2="144" stroke="var(--sage)" stroke-width="2.5"/>
@@ -639,11 +639,11 @@ window.MEDU.tools = {
         <text x="533" y="196" text-anchor="middle" fill="var(--ink-muted)" font-size="9">→ Major Duodenal Papilla</text>
       `,
       pins: [
-        { id: "p1", x: 274, y: 184, label: "Hepatic Portal Vein (~75%)", detail: "Formed by SMV + splenic vein (IMV joins splenic); delivers nutrient-rich, O2-poor GI blood to liver sinusoids.", cite: "S06 p.31, 33", slide: 31 },
-        { id: "p2", x: 356, y: 184, label: "Hepatic Artery (~25%)", detail: "Celiac trunk branch delivering O2-rich arterial blood to hepatocytes.", cite: "S06 p.31", slide: 31 },
-        { id: "p3", x: 107, y: 61, label: "Esophageal Varices Shunt", detail: "Portal hypertension forces left gastric blood into esophageal veins → fragile varices prone to severe GI bleeding.", cite: "S06 p.33–34", slide: 34 },
-        { id: "p4", x: 107, y: 133, label: "Caput Medusae Shunt", detail: "Dilated paraumbilical veins radiating around the umbilicus in cirrhosis.", cite: "S06 p.34", slide: 34 },
-        { id: "p5", x: 107, y: 205, label: "Hemorrhoidal Shunt", detail: "Superior rectal (portal) anastomoses with middle/inferior rectal (systemic) veins → internal/external hemorrhoids.", cite: "S06 p.33, 41", slide: 41 },
+        { id: "p1", x: 262, y: 182, label: "Hepatic Portal Vein (~75%)", detail: "Formed by SMV + splenic vein (IMV joins splenic); delivers nutrient-rich, O2-poor GI blood to liver sinusoids.", cite: "S06 p.31, 33", slide: 31 },
+        { id: "p2", x: 372, y: 182, label: "Hepatic Artery (~25%)", detail: "Celiac trunk branch delivering O2-rich arterial blood to hepatocytes.", cite: "S06 p.31", slide: 31 },
+        { id: "p3", x: 174, y: 61, label: "Esophageal Varices Shunt", detail: "Portal hypertension forces left gastric blood into esophageal veins → fragile varices prone to severe GI bleeding.", cite: "S06 p.33–34", slide: 34 },
+        { id: "p4", x: 174, y: 133, label: "Caput Medusae Shunt", detail: "Dilated paraumbilical veins radiating around the umbilicus in cirrhosis.", cite: "S06 p.34", slide: 34 },
+        { id: "p5", x: 174, y: 205, label: "Hemorrhoidal Shunt", detail: "Superior rectal (portal) anastomoses with middle/inferior rectal (systemic) veins → internal/external hemorrhoids.", cite: "S06 p.33, 41", slide: 41 },
         { id: "p6", x: 533, y: 144, label: "Hepatopancreatic Ampulla", detail: "Union of common bile duct + main pancreatic duct opening at the major duodenal papilla (controlled by sphincter of Oddi).", cite: "S06 p.28, 35", slide: 28 }
       ]
     },
@@ -729,10 +729,10 @@ window.MEDU.tools = {
         <line x1="378" y1="78" x2="564" y2="136" stroke="var(--ochre)" stroke-width="12" stroke-linecap="round" opacity="0.28"/>
         <circle cx="386" cy="80" r="11" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.8"/>
         <circle cx="556" cy="134" r="11" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.8"/>
-        <text x="472" y="94" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">Inguinal Canal (3–4 cm)</text>
+        <text x="488" y="84" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">Inguinal Canal (3–4 cm)</text>
         <rect x="362" y="170" width="232" height="58" rx="9" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.3"/>
-        <text x="478" y="194" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">Rectouterine Pouch (Douglas)</text>
-        <text x="478" y="212" text-anchor="middle" fill="var(--ink-muted)" font-size="9.5">Lowest pelvic point → Post. vaginal fornix</text>
+        <text x="496" y="194" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">Rectouterine Pouch (Douglas)</text>
+        <text x="496" y="212" text-anchor="middle" fill="var(--ink-muted)" font-size="9">Lowest pelvic point → Post. vaginal fornix</text>
       `,
       pins: [
         { id: "p1", x: 78, y: 88, label: "Perirenal Fat Capsule", detail: "Cushions the retroperitoneal kidney inside renal fascia; severe weight loss depletes it → floating kidney (S07 p.8).", cite: "S07 p.8", slide: 8 },
@@ -740,7 +740,7 @@ window.MEDU.tools = {
         { id: "p3", x: 212, y: 158, label: "Left Gonadal Vein (90° Entry)", detail: "Enters left renal vein at a right angle → higher resistance → left-sided varicocele (PP 22-23 Q54).", cite: "S07 p.11", slide: 11 },
         { id: "p4", x: 386, y: 80, label: "Deep Inguinal Ring", detail: "Opening in transversalis fascia (which gives rise to internal spermatic fascia).", cite: "S07 p.29, 31", slide: 31 },
         { id: "p5", x: 556, y: 134, label: "Superficial Inguinal Ring", detail: "Opening in external oblique aponeurosis (which gives rise to external spermatic fascia).", cite: "S07 p.29, 31", slide: 31 },
-        { id: "p6", x: 478, y: 198, label: "Rectouterine Pouch (Douglas)", detail: "Lowest peritoneal recess in female pelvis between rectum & uterus; fluid sampled via posterior vaginal fornix.", cite: "S07 p.24, 42", slide: 24 }
+        { id: "p6", x: 382, y: 199, label: "Rectouterine Pouch (Douglas)", detail: "Lowest peritoneal recess in female pelvis between rectum & uterus; fluid sampled via posterior vaginal fornix.", cite: "S07 p.24, 42", slide: 24 }
       ]
     },
     matrix: {

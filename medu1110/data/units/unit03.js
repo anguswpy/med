@@ -18,17 +18,17 @@ window.MEDU.units['03'] = {
   },
   schematicTitle: 'Asymmetric Lymphatic Duct Drainage & Node Flow',
   schematicSvg: `<svg viewBox="0 0 640 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lymphatic Drainage">
-    <rect x="12" y="14" width="290" height="126" rx="10" fill="#E5F1F4" stroke="#1B5E6F" stroke-width="1.5"/>
-    <text x="26" y="38" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#134552">Right Lymphatic Duct (1/4 body)</text>
-    <text x="26" y="62" font-size="12" fill="#13202A">• Short (~1 cm): R head/neck, R arm, R thorax</text>
-    <text x="26" y="84" font-size="12" fill="#13202A">• Empties at R IJV + R subclavian vein junction</text>
-    <text x="26" y="114" font-size="11.5" font-weight="600" fill="#1B5E6F">Unidirectional: overlapping endothelial minivalves</text>
-    <rect x="320" y="14" width="308" height="126" rx="10" fill="#E7F4EE" stroke="#2A6F55" stroke-width="1.5"/>
-    <text x="334" y="38" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#2A6F55">Thoracic Duct (3/4 body)</text>
-    <text x="334" y="62" font-size="12" fill="#13202A">• Begins at Cisterna Chyli (L1–L2) ~40 cm long</text>
-    <text x="334" y="84" font-size="12" fill="#13202A">• Runs between thoracic aorta &amp; azygos vein</text>
-    <text x="334" y="106" font-size="12" fill="#13202A">• Drains both lower limbs + entire left side</text>
-    <text x="334" y="126" font-size="11.5" font-weight="600" fill="#2A6F55">Empties at L IJV + L subclavian vein junction</text>
+    <rect x="12" y="14" width="290" height="126" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+    <text x="26" y="38" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--teal-dark)">Right Lymphatic Duct (1/4 body)</text>
+    <text x="26" y="62" font-size="12" fill="var(--ink)">• Short (~1 cm): R head/neck, R arm, R thorax</text>
+    <text x="26" y="84" font-size="12" fill="var(--ink)">• Empties at R IJV + R subclavian vein junction</text>
+    <text x="26" y="114" font-size="11.5" font-weight="600" fill="var(--teal)">Unidirectional: overlapping endothelial minivalves</text>
+    <rect x="320" y="14" width="308" height="126" rx="10" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.5"/>
+    <text x="334" y="38" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--sage)">Thoracic Duct (3/4 body)</text>
+    <text x="334" y="62" font-size="12" fill="var(--ink)">• Begins at Cisterna Chyli (L1–L2) ~40 cm long</text>
+    <text x="334" y="84" font-size="12" fill="var(--ink)">• Runs between thoracic aorta &amp; azygos vein</text>
+    <text x="334" y="106" font-size="12" fill="var(--ink)">• Drains both lower limbs + entire left side</text>
+    <text x="334" y="126" font-size="11.5" font-weight="600" fill="var(--sage)">Empties at L IJV + L subclavian vein junction</text>
   </svg>`,
   sections: [
     {

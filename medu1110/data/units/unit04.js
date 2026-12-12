@@ -18,20 +18,20 @@ window.MEDU.units['04'] = {
   },
   schematicTitle: 'CNS Sensory/Motor Decussation & CSF Flow',
   schematicSvg: `<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neural Pathways and CSF Flow">
-    <rect x="12" y="14" width="302" height="132" rx="10" fill="#E5F1F4" stroke="#1B5E6F" stroke-width="1.5"/>
-    <text x="26" y="36" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#134552">Major Tracts &amp; Decussation Level</text>
-    <text x="26" y="60" font-size="11.8" fill="#13202A">• DC-ML (Fine touch, proprioception, vibration)</text>
-    <text x="36" y="76" font-size="11.2" font-weight="600" fill="#1B5E6F">Decussates in Brainstem → Thalamus → S1</text>
-    <text x="26" y="98" font-size="11.8" fill="#13202A">• ALS / Spinothalamic (Pain, temp, crude touch)</text>
-    <text x="36" y="114" font-size="11.2" font-weight="600" fill="#B83232">Decussates in Spinal Cord → Thalamus → S1</text>
-    <text x="26" y="135" font-size="11.5" fill="#485864">• Corticospinal (80% decussate in brainstem)</text>
-    <rect x="328" y="14" width="300" height="132" rx="10" fill="#E7F4EE" stroke="#2A6F55" stroke-width="1.5"/>
-    <text x="342" y="36" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#2A6F55">CSF Circulation Pathway</text>
-    <text x="342" y="60" font-size="11.8" fill="#13202A">1. Choroid plexus → Lateral ventricles</text>
-    <text x="342" y="80" font-size="11.8" fill="#13202A">2. Interventricular foramen → 3rd ventricle</text>
-    <text x="342" y="100" font-size="11.8" fill="#13202A">3. Cerebral aqueduct → 4th ventricle</text>
-    <text x="342" y="120" font-size="11.8" fill="#13202A">4. Median/lat. apertures → Subarachnoid space</text>
-    <text x="342" y="138" font-size="11.2" font-weight="600" fill="#2A6F55">→ Arachnoid villi → Superior sagittal sinus</text>
+    <rect x="12" y="14" width="302" height="132" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+    <text x="26" y="36" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--teal-dark)">Major Tracts &amp; Decussation Level</text>
+    <text x="26" y="60" font-size="11.8" fill="var(--ink)">• DC-ML (Fine touch, proprioception, vibration)</text>
+    <text x="36" y="76" font-size="11.2" font-weight="600" fill="var(--teal)">Decussates in Brainstem → Thalamus → S1</text>
+    <text x="26" y="98" font-size="11.8" fill="var(--ink)">• ALS / Spinothalamic (Pain, temp, crude touch)</text>
+    <text x="36" y="114" font-size="11.2" font-weight="600" fill="var(--crimson)">Decussates in Spinal Cord → Thalamus → S1</text>
+    <text x="26" y="135" font-size="11.5" fill="var(--ink-secondary)">• Corticospinal (80% decussate in brainstem)</text>
+    <rect x="328" y="14" width="300" height="132" rx="10" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.5"/>
+    <text x="342" y="36" font-family="var(--font-sans)" font-size="13.5" font-weight="700" fill="var(--sage)">CSF Circulation Pathway</text>
+    <text x="342" y="60" font-size="11.8" fill="var(--ink)">1. Choroid plexus → Lateral ventricles</text>
+    <text x="342" y="80" font-size="11.8" fill="var(--ink)">2. Interventricular foramen → 3rd ventricle</text>
+    <text x="342" y="100" font-size="11.8" fill="var(--ink)">3. Cerebral aqueduct → 4th ventricle</text>
+    <text x="342" y="120" font-size="11.8" fill="var(--ink)">4. Median/lat. apertures → Subarachnoid space</text>
+    <text x="342" y="138" font-size="11.2" font-weight="600" fill="var(--sage)">→ Arachnoid villi → Superior sagittal sinus</text>
   </svg>`,
   sections: [
     {

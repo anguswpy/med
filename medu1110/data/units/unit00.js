@@ -17,18 +17,18 @@ window.MEDU.units['00'] = {
   },
   schematicTitle: 'Three Orthogonal Anatomical Planes',
   schematicSvg: `<svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomical Planes">
-    <rect x="10" y="10" width="195" height="145" rx="10" fill="#E5F1F4" stroke="#1B5E6F" stroke-width="1.5"/>
-    <text x="107" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#134552">Sagittal / Mid-sagittal</text>
-    <line x1="107" y1="48" x2="107" y2="120" stroke="#B83232" stroke-width="2.5" stroke-dasharray="5,3"/>
-    <text x="107" y="138" text-anchor="middle" font-size="12" fill="#485864">Left &amp; Right halves (midline)</text>
-    <rect x="222" y="10" width="195" height="145" rx="10" fill="#EFECE5" stroke="#1B5E6F" stroke-width="1.5"/>
-    <text x="320" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#134552">Coronal (Frontal)</text>
-    <rect x="285" y="52" width="70" height="65" rx="6" fill="none" stroke="#1B5E6F" stroke-width="2"/>
-    <text x="320" y="138" text-anchor="middle" font-size="12" fill="#485864">Anterior &amp; Posterior parts</text>
-    <rect x="434" y="10" width="195" height="145" rx="10" fill="#E7F4EE" stroke="#2A6F55" stroke-width="1.5"/>
-    <text x="531" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2A6F55">Transverse (Axial)</text>
-    <line x1="464" y1="84" x2="598" y2="84" stroke="#2A6F55" stroke-width="2.5"/>
-    <text x="531" y="138" text-anchor="middle" font-size="12" fill="#485864">Superior &amp; Inferior parts</text>
+    <rect x="10" y="10" width="195" height="145" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+    <text x="107" y="36" text-anchor="middle" font-family="var(--font-sans)" font-size="14" font-weight="700" fill="var(--teal-dark)">Sagittal / Mid-sagittal</text>
+    <line x1="107" y1="48" x2="107" y2="120" stroke="var(--crimson)" stroke-width="2.5" stroke-dasharray="5,3"/>
+    <text x="107" y="138" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">Left &amp; Right halves (midline)</text>
+    <rect x="222" y="10" width="195" height="145" rx="10" fill="var(--surface-subtle)" stroke="var(--teal)" stroke-width="1.5"/>
+    <text x="320" y="36" text-anchor="middle" font-family="var(--font-sans)" font-size="14" font-weight="700" fill="var(--teal-dark)">Coronal (Frontal)</text>
+    <rect x="285" y="52" width="70" height="65" rx="6" fill="none" stroke="var(--teal)" stroke-width="2"/>
+    <text x="320" y="138" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">Anterior &amp; Posterior parts</text>
+    <rect x="434" y="10" width="195" height="145" rx="10" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="1.5"/>
+    <text x="531" y="36" text-anchor="middle" font-family="var(--font-sans)" font-size="14" font-weight="700" fill="var(--sage)">Transverse (Axial)</text>
+    <line x1="464" y1="84" x2="598" y2="84" stroke="var(--sage)" stroke-width="2.5"/>
+    <text x="531" y="138" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">Superior &amp; Inferior parts</text>
   </svg>`,
   sections: [
     {
