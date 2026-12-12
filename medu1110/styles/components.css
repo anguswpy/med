@@ -785,7 +785,247 @@ p { margin: 0 0 12px; max-width: var(--max-read); text-wrap: pretty; }
   .study-column.is-blur-on .cloze-term:not(.is-revealed):hover { background: var(--teal); }
 }
 
+/* === Chapter Interactive Learning Lab (4 Tools Inside Study Sheet) === */
+.tools-lab {
+  background: var(--surface); border: none; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); padding: 18px 20px; margin-bottom: 18px;
+}
+.tools-lab-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); margin-bottom: 16px;
+}
+.tool-kicker {
+  display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--teal-dark); margin-bottom: 2px;
+}
+.tools-tabs {
+  display: flex; flex-wrap: wrap; gap: 5px; padding: 3px;
+  background: var(--surface-subtle); border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.tool-tab {
+  border: none; background: transparent; padding: 6px 12px; border-radius: var(--radius-pill);
+  font-size: 0.8rem; font-weight: 600; color: var(--ink-secondary); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-tap) var(--ease-out);
+}
+.tool-tab:active { transform: scale(0.96); }
+.tool-tab.is-active {
+  background: var(--surface-elevated); color: var(--ink); box-shadow: var(--shadow-sm);
+}
+[data-theme="light"] .tool-tab.is-active { color: var(--teal-dark); }
+
+.tool-pane-head {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 10px; margin-bottom: 12px;
+}
+.tool-pane-head h4 {
+  margin: 0; font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+  color: var(--ink); letter-spacing: -0.012em;
+}
+.tool-pane-sub { margin: 2px 0 0; font-size: 0.82rem; }
+
+.tool-seg {
+  display: inline-flex; padding: 3px; background: var(--surface-subtle);
+  border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.tool-seg-btn {
+  border: none; background: transparent; padding: 5px 11px; border-radius: var(--radius-pill);
+  font-size: 0.78rem; font-weight: 600; color: var(--ink-secondary); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.tool-seg-btn.is-active { background: var(--teal); color: #061316; }
+[data-theme="light"] .tool-seg-btn.is-active { color: #fff; }
+
+/* 1. Diagram Pin-Drop Lab */
+.diag-stage {
+  background: var(--bg); border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--hairline); padding: 10px; overflow: hidden;
+}
+.diag-svg { width: 100%; height: auto; display: block; user-select: none; }
+.diag-pin { cursor: pointer; outline: none; }
+.diag-pin-hit { fill: transparent; }
+.diag-pin-halo {
+  fill: var(--teal-soft); opacity: 0.45;
+  transition: opacity var(--dur-fast) var(--ease-out), fill var(--dur-fast) var(--ease-out);
+}
+.diag-pin-dot {
+  fill: var(--surface-elevated); stroke: var(--teal); stroke-width: 2;
+  transition: fill var(--dur-fast) var(--ease-out), stroke var(--dur-fast) var(--ease-out);
+}
+.diag-pin-num {
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+  fill: var(--ink); pointer-events: none;
+}
+.diag-pin.is-selected .diag-pin-halo { fill: var(--teal); opacity: 0.28; }
+.diag-pin.is-selected .diag-pin-dot { fill: var(--teal); stroke: var(--teal); }
+.diag-pin.is-selected .diag-pin-num { fill: #061316; }
+[data-theme="light"] .diag-pin.is-selected .diag-pin-num { fill: #fff; }
+.diag-pin.is-solved .diag-pin-halo { fill: var(--sage); opacity: 0.25; }
+.diag-pin.is-solved .diag-pin-dot { fill: var(--sage); stroke: var(--sage); }
+.diag-pin.is-solved .diag-pin-num { fill: #06140E; }
+[data-theme="light"] .diag-pin.is-solved .diag-pin-num { fill: #fff; }
+.diag-pin.is-wrong .diag-pin-halo { fill: var(--crimson); opacity: 0.3; }
+.diag-pin.is-wrong .diag-pin-dot { fill: var(--crimson); stroke: var(--crimson); }
+.diag-pin.is-wrong .diag-pin-num { fill: #fff; }
+
+.tool-quiz-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 14px; margin-bottom: 12px; border-radius: var(--radius-sm);
+  background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--teal-ring);
+}
+.tool-quiz-banner.is-complete {
+  background: var(--sage-soft); box-shadow: inset 0 0 0 1.5px var(--sage);
+}
+.tool-quiz-banner > div { display: flex; flex-direction: column; gap: 2px; }
+.tool-quiz-target { font-size: 0.96rem; color: var(--ink); }
+.tool-wrong-hint { font-size: 0.8rem; color: var(--crimson); font-weight: 600; }
+
+.tool-detail-card {
+  margin-top: 12px; padding: 13px 15px; border-radius: var(--radius-sm);
+  background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.tool-detail-card.is-solved-note {
+  background: var(--sage-soft); box-shadow: inset 0 0 0 1px var(--sage);
+}
+.tool-detail-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 6px;
+}
+.tool-pin-badge {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+  padding: 2px 7px; border-radius: var(--radius-xs);
+  background: var(--teal); color: #061316; font-variant-numeric: tabular-nums;
+}
+[data-theme="light"] .tool-pin-badge { color: #fff; }
+.tool-detail-body { margin: 0; font-size: 0.87rem; color: var(--ink-secondary); line-height: 1.52; }
+
+/* 2. Confusion-Buster Comparison Trainer */
+.matrix-controls {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px;
+}
+.matrix-feature-cell {
+  font-weight: 600; color: var(--ink) !important; text-transform: none !important;
+  letter-spacing: 0 !important; font-size: 0.84rem !important; white-space: nowrap;
+}
+.matrix-cell-btn {
+  width: 100%; text-align: left; border: none; background: transparent;
+  padding: 4px 6px; border-radius: var(--radius-xs); color: var(--ink);
+  font-size: 0.85rem; line-height: 1.45; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.matrix-cell-btn.is-masked {
+  background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: transparent; user-select: none; position: relative;
+}
+.matrix-cell-btn.is-masked::after {
+  content: "Tap to reveal"; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.74rem; font-weight: 600; color: var(--ink-muted);
+}
+
+.sort-card {
+  padding: 16px 18px; border-radius: var(--radius-md);
+  background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.sort-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sort-clue { font-size: 0.96rem; font-weight: 600; color: var(--ink); margin: 0 0 14px; line-height: 1.5; }
+.sort-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.sort-choice-btn {
+  padding: 10px 13px; border-radius: var(--radius-sm); border: none;
+  background: var(--surface-elevated); box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--ink); font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: center;
+  transition: transform var(--dur-tap) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.sort-choice-btn:active:not(:disabled) { transform: scale(0.97); }
+.sort-choice-btn.is-correct { background: var(--sage-soft); box-shadow: inset 0 0 0 1.5px var(--sage); color: var(--sage); }
+.sort-choice-btn.is-wrong { background: var(--crimson-soft); box-shadow: inset 0 0 0 1.5px var(--crimson); color: var(--crimson); }
+.sort-feedback {
+  margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 0.86rem; font-weight: 600;
+}
+.sort-feedback.is-correct { background: var(--sage-soft); color: var(--sage); }
+.sort-feedback.is-wrong { background: var(--crimson-soft); color: var(--crimson); }
+
+/* 3. Clinical Lesion & Cause-Effect Simulator */
+.lesion-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.lesion-pill {
+  border: none; padding: 6px 12px; border-radius: var(--radius-pill);
+  background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-tap) var(--ease-out);
+}
+.lesion-pill:active { transform: scale(0.96); }
+.lesion-pill.is-active {
+  background: var(--teal-soft); box-shadow: inset 0 0 0 1px var(--teal-ring); color: var(--teal-dark);
+}
+.lesion-trigger {
+  display: flex; flex-direction: column; gap: 2px; padding: 11px 14px;
+  border-radius: var(--radius-sm); background: var(--ochre-soft);
+  box-shadow: inset 0 0 0 1px rgba(245, 184, 75, 0.28); margin-bottom: 12px;
+}
+.lesion-trigger strong { font-size: 0.92rem; color: var(--ink); }
+.lesion-chain {
+  margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;
+}
+.lesion-step {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+  border-radius: var(--radius-sm); font-size: 0.87rem; line-height: 1.48;
+  background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.lesion-step.is-locked { opacity: 0.55; font-style: italic; color: var(--ink-muted); }
+.lesion-step-num {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
+  background: var(--teal-soft); color: var(--teal-dark);
+}
+.lesion-step.is-locked .lesion-step-num { background: var(--surface-elevated); color: var(--ink-muted); }
+.lesion-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lesion-outcome {
+  margin-top: 12px; display: flex; flex-direction: column; gap: 2px;
+  padding: 12px 14px; border-radius: var(--radius-sm);
+  background: var(--sage-soft); box-shadow: inset 0 0 0 1.5px var(--sage);
+}
+.lesion-outcome strong { font-size: 0.92rem; color: var(--ink); }
+
+/* 4. Mnemonics, Root-Word & Exam-Trap Vault */
+.vault-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.vault-card {
+  padding: 14px 16px; border-radius: var(--radius-md);
+  background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.vault-card h5, .vault-traps h5 {
+  margin: 0 0 10px; font-size: 0.76rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted);
+}
+.vault-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.vault-item { display: flex; flex-direction: column; gap: 3px; font-size: 0.86rem; line-height: 1.46; }
+.vault-hook {
+  align-self: flex-start; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+  padding: 2px 8px; border-radius: var(--radius-xs);
+  background: var(--teal-soft); color: var(--teal-dark);
+}
+.vault-etym-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vault-meaning { color: var(--ink-secondary); }
+.vault-traps {
+  padding: 13px 16px; border-radius: var(--radius-md);
+  background: var(--crimson-soft); box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.25);
+}
+.vault-traps h5 { color: var(--crimson); }
+.vault-traps ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.87rem; color: var(--ink); }
+
+@media (hover: hover) and (pointer: fine) {
+  .tool-tab:hover:not(.is-active) { color: var(--ink); }
+  .diag-pin:hover .diag-pin-halo { opacity: 0.75; }
+  .matrix-cell-btn:hover { background: var(--surface-hover); }
+  .sort-choice-btn:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--teal-ring); }
+  .lesion-pill:hover:not(.is-active) { background: var(--surface-hover); color: var(--ink); }
+}
+
 @media (max-width: 640px) {
   .fsrs-buttons { grid-template-columns: repeat(2, 1fr); }
   .match-grid { grid-template-columns: 1fr; }
+  .tools-lab { padding: 14px 14px; }
 }
