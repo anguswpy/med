@@ -1,1 +1,22 @@
-# med
+# CUHK MED Study Hub
+
+Unified, lecture-notes-first & exam-oriented medical study platform for **CUHK MBChB** courses, combining structured study sheets, FSRS-4.5 active recall, past-paper & SAQ studios, interactive 3D anatomy/molecular models, and physiological simulators.
+
+## Courses
+- **`/medu1110/` — MEDU1110 Systemic Anatomy**: 8 units (00–07), Exam Radar & Cut Watch, 110+ exam-authentic MCQs, 16 SAQs, 16 Pathway Sequencers, Practical Checklists, Z-Anatomy 3D Atlas with clipping slicer & CT slab, 8 Organ Simulators, and 3D Recall.
+- **`/medf1010/` — MEDF1010 Health Sciences I**: 12 lectures (L01–L12), Exam Breakdown (L01–L05 Pre-Midterm Core vs L06–L12 High-Yield SAQ Pool), Tutorial Cases, ~991+ FSRS Drill & SAQ items, 16 procedural 3D molecular/cellular scenes, 4 interactive 2D labs, and 12 Chapter Mastery Studios.
+
+## Launch Locally
+Double-click `Launch MED Hub.command` or run:
+```bash
+python3 server.py 8100
+```
+Open `http://127.0.0.1:8100/`.
+
+## Vercel Deployment
+`vercel.json` enables `trailingSlash: true` and `.wasm` MIME headers so `/medu1110/` and `/medf1010/` resolve relative imports cleanly with zero build step.
+
+## How to Add a Future Course
+1. **Register the course** in `shared/js/registry.js` under `COURSES` (set `id`, `code`, `title`, `term`, `path`, `accent`, `status: 'active'`, `examSummary`) and add any Macro ↔ Micro links in `CROSS_LINKS`.
+2. **Create the course folder** (`/<course-id>/`) with `index.html`, `data/` (ES modules for `blueprint.js`, `lectures.js`, `search-index.js`, and question banks), and `js/` importing `../shared/js/shell.js`, `../shared/js/fsrs.js`, and `../shared/css/tokens.css`.
+3. **Add `data/search-index.js`** exporting `SEARCH_ITEMS` so the global `⌘K` Command Palette indexes the new course automatically.

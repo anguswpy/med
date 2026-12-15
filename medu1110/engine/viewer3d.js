@@ -1,0 +1,1346 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { buildSupplementalGroups } from './supplemental-3d.js';
+
+export const LAYER_DEFS = [
+  { id: 'skeleton', label: 'Skeleton', url: './assets/models/skeleton.glb', defaultOn: true },
+  { id: 'visceral', label: 'Visceral', url: './assets/models/visceral.glb', defaultOn: true },
+  { id: 'cardiovascular', label: 'Cardiovascular', url: './assets/models/cardiovascular.glb', defaultOn: true },
+  { id: 'nervous', label: 'Nervous', url: './assets/models/nervous.glb', defaultOn: false },
+  { id: 'muscular', label: 'Muscular', url: './assets/models/muscular.glb', defaultOn: false }
+];
+
+const MALE_REPRO_KEYS = new Set([
+  'prostate', 'testis', 'epididymis', 'ductus deferens', 'seminal gland',
+  'ejaculatory duct', 'corpus cavernosum of penis', 'corpus spongiosum of penis', 'glans penis'
+]);
+
+const JUNK_TEXT_KEYS = new Set([
+  'skeletal system', 'visceral systems', 'muscular system',
+  'nervous system', 'nervous system & sense organs'
+]);
+
+const LAYER_TO_SUBS = {
+  skeleton: ['skel_axial', 'skel_appendicular', 'skel_cartilage'],
+  muscular: ['musc_superficial', 'musc_deep_trunk', 'musc_head_neck', 'musc_limbs'],
+  nervous: ['nerv_cns', 'nerv_pns'],
+  cardiovascular: ['heart', 'arteries_major', 'arteries_periph', 'veins_major', 'veins_periph'],
+  visceral: ['respiratory', 'digestive', 'urogenital']
+};
+
+function matchesLayerAllow(allowSet, key) {
+  if (!allowSet) return true;
+  if (!key) return false;
+  if (allowSet.has(key)) return true;
+  for (const pat of allowSet) {
+    if (pat.startsWith('*') && pat.endsWith('*') && key.includes(pat.slice(1, -1))) return true;
+  }
+  return false;
+}
+
+const MAJOR_RE = {
+  skeleton: /frontal|parietal|temporal|occipital|sphenoid|ethmoid|maxilla|mandible|zygomatic|nasal|lacrimal|palatine|vomer|concha|hyoid|malleus|incus|stapes|atlas|axis|vertebra|sacrum|coccyx|intervertebral disc|sternum|manubrium|xiphoid|\brib\b|costal cartilage|clavicle|scapula|humerus|radius|ulna|scaphoid|lunate|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|metacarpal|phalanx|hip bone|ilium|ischium|pubis|pubic symphysis|femur|patella|tibia|fibula|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal|cruciate|collateral ligament of knee|patellar ligament|inguinal ligament|sacrotuberous|sacrospinous|coracoacromial|flexor retinaculum|extensor retinaculum/,
+  muscular: /orbicularis|zygomaticus|buccinator|masseter|temporalis|pterygoid|sternocleidomastoid|digastric|mylohyoid|omohyoid|sternohyoid|thyrohyoid|scalene|splenius|platysma|trapezius|latissimus dorsi|rhomboid|levator scapulae|pectoralis major|pectoralis minor|serratus anterior|subclavius|diaphragm|intercostal|rectus abdominis|external oblique|internal oblique|transversus abdominis|quadratus lumborum|erector spinae|iliocostalis|longissimus|spinalis|psoas|iliacus|levator ani|deltoid|supraspinatus|infraspinatus|teres minor|teres major|subscapularis|biceps brachii|brachialis|coracobrachialis|triceps brachii|anconeus|pronator|supinator|brachioradialis|flexor carpi|palmaris longus|flexor digitorum|flexor pollicis|extensor carpi|extensor digitorum|extensor pollicis|abductor pollicis|gluteus maximus|gluteus medius|gluteus minimus|tensor fasciae latae|piriformis|sartorius|rectus femoris|vastus lateralis|vastus medialis|vastus intermedius|pectineus|gracilis|adductor longus|adductor brevis|adductor magnus|biceps femoris|semitendinosus|semimembranosus|tibialis anterior|extensor hallucis|fibularis|gastrocnemius|soleus|popliteus|tibialis posterior|flexor hallucis/,
+  cardiovascular: /heart|atrium|auricle|ventricle|papillary|valve|leaflet|coronary|interventricular artery|circumflex artery of heart|cardiac vein|aorta|aortic|brachiocephalic|common carotid|internal carotid|external carotid|facial artery|lingual artery|maxillary artery|superficial temporal|vertebral artery|basilar|cerebral artery|communicating artery|cerebellar artery|subclavian|axillary|brachial|profunda brachii|radial artery|ulnar artery|palmar arch|celiac|coeliac|left gastric|right gastric|gastro-omental|gastroduodenal|splenic|hepatic|cystic artery|mesenteric|colic|sigmoidal|rectal|suprarenal|renal|gonadal|testicular|ovarian|iliac|femoral|profunda femoris|popliteal|tibial|fibular artery|dorsalis pedis|plantar arch|pulmonary trunk|pulmonary artery|pulmonary vein|vena cava|jugular|transverse sinus|sigmoid sinus|superior sagittal sinus|cavernous sinus|cephalic vein|basilic vein|median cubital|azygos|hemiazygos|portal vein|great saphenous|small saphenous/,
+  visceral: /nasal|concha|sinus of|pharynx|nasopharynx|oropharynx|laryngopharynx|epiglottis|thyroid cartilage|cricoid|arytenoid|vocal|trachea|carina|bronchus|lung|lobe of|pleura|tongue|palate|uvula|parotid|submandibular|sublingual|oesophagus|esophagus|stomach|duodenum|jejunum|ileum|caecum|cecum|appendix|colon|rectum|anal canal|liver|gallbladder|hepatic duct|cystic duct|bile duct|pancreas|pancreatic duct|thyroid gland|parathyroid|thymus|spleen|suprarenal|adrenal|kidney|renal|ureter|urinary bladder|urethra|prostate|seminal|testis|epididymis|ductus deferens|spermatic cord|penis|uterus|ovary|uterine tube|vagina|clitoris|labium/,
+  nervous: /gyrus|sulcus|lobe|cortex|cerebr|corpus callosum|fornix|cingulate|thalamus|hypothalamus|pineal|pituitary|hypophysis|hippocampus|amygdal|caudate|putamen|globus pallidus|internal capsule|midbrain|cerebral peduncle|colliculus|pons|medulla oblongata|olive|pyramid|cerebell|ventricle|spinal cord|cauda equina|conus medullaris|olfactory|optic|chiasm|oculomotor|trochlear|trigeminal|ophthalmic|maxillary nerve|mandibular nerve|abducens|facial nerve|vestibulocochlear|glossopharyngeal|vagus|recurrent laryngeal|accessory nerve|hypoglossal|phrenic|brachial plexus|trunk of brachial|cord of brachial|axillary nerve|musculocutaneous|median nerve|ulnar nerve|radial nerve|intercostal nerve|femoral nerve|saphenous nerve|obturator nerve|lumbosacral|superior gluteal|inferior gluteal|sciatic|tibial nerve|common fibular|deep fibular|superficial fibular|sural|pudendal|sympathetic trunk/
+};
+
+function isMajorStructure(key, layerId, lectureKeySet) {
+  if (!key) return false;
+  if (/fascia|aponeurosis|bursa|fat body|synovial|articular capsule|perforating|nutrient|venous plexus|interosseous ligament|palmar ligament|plantar ligament|annular part|cruciform part/.test(key)) {
+    return false;
+  }
+  if (lectureKeySet?.size && matchesLayerAllow(lectureKeySet, key)) return true;
+  const re = MAJOR_RE[layerId];
+  return re ? re.test(key) : true;
+}
+
+function classifySubLayer(layerId, k) {
+  if (layerId === 'muscular') {
+    if (/fascia|aponeurosis|retinaculum|pectoralis major|latissimus dorsi|trapezius|deltoid|rectus abdominis|external oblique|gluteus maximus|platysma/.test(k)) return 'musc_superficial';
+    if (/diaphragm|intercostal|transversus abdominis|internal oblique|erector|iliocostalis|longissimus|spinalis|multifidus|psoas|iliacus|quadratus lumborum|levator ani|pelvic|serratus|pectoralis minor|rhomboid|subcostalis|transversus thoracis/.test(k)) return 'musc_deep_trunk';
+    if (/sternocleidomastoid|temporalis|masseter|pterygoid|scalene|hyoid|orbicularis|buccinator|zygomaticus|frontalis|occipitalis|pharyn|laryn|tongue|glossus|mylohyoid|digastric|splenius|longus colli|longus capitis/.test(k)) return 'musc_head_neck';
+    return 'musc_limbs';
+  }
+  if (layerId === 'skeleton') {
+    if (/cartilage|costal/.test(k)) return 'skel_cartilage';
+    if (/clavicle|scapula|humerus|radius|ulna|carpal|scaphoid|lunate|trapez|triquetrum|pisiform|hamate|capitate|metacarpal|phalanx|hip bone|femur|patella|tibia|fibula|tarsal|calcaneus|talus|navicular|cuboid|cuneiform|metatarsal|sesamoid/.test(k)) {
+      return 'skel_appendicular';
+    }
+    return 'skel_axial';
+  }
+  if (layerId === 'nervous') {
+    if (/gyrus|sulcus|cerebell|cortex|corpus callosum|thalamus|hypothalamus|hippocampus|caudate|putamen|globus|midbrain|pons|medulla|ventricle|aqueduct|spinal cord|spinal dura|white matter|horn of spinal/.test(k)) {
+      return 'nerv_cns';
+    }
+    return 'nerv_pns';
+  }
+  if (layerId === 'cardiovascular') {
+    if (/atrium|ventricle|papillary|leaflet|valve|coronary|pericardium|heart/.test(k)) return 'heart';
+    if (/vena cava|brachiocephalic vein|internal jugular|subclavian vein|azygos|portal vein|hepatic vein|splenic vein|mesenteric vein|renal vein|common iliac vein|pulmonary vein/.test(k)) return 'veins_major';
+    if (/vein|venous|sinus|saphenous/.test(k)) return 'veins_periph';
+    if (/aorta|aortic arch|brachiocephalic trunk|common carotid|subclavian artery|coeliac|celiac|mesenteric artery|renal artery|common iliac artery|pulmonary trunk|pulmonary artery/.test(k)) return 'arteries_major';
+    return 'arteries_periph';
+  }
+  if (layerId === 'visceral') {
+    if (/lung|bronch|trachea|larynx|epiglottis|pleura|nasal|pharynx|palate|uvula/.test(k)) return 'respiratory';
+    if (/kidney|renal|ureter|bladder|urethra|prostate|testis|epididymis|ductus deferens|seminal|ejaculatory|penis|corpus cavernosum|corpus spongiosum/.test(k)) return 'urogenital';
+    return 'digestive';
+  }
+  return layerId;
+}
+
+function getAnatomicalColor(subLayer, k) {
+  let hex = '#D8CFC2';
+  if (subLayer === 'skel_cartilage') {
+    hex = '#8ECAE6';
+  } else if (subLayer === 'skel_axial' || subLayer === 'skel_appendicular') {
+    hex = '#E8E0D2';
+  } else if (subLayer === 'muscular') {
+    hex = '#A8463E';
+  } else if (subLayer === 'heart') {
+    hex = '#B8334A';
+  } else if (subLayer === 'arteries_major' || subLayer === 'arteries_periph') {
+    hex = '#C92A3E';
+  } else if (subLayer === 'veins_major' || subLayer === 'veins_periph') {
+    hex = '#2B5EA8';
+  } else if (subLayer === 'nerv_cns') {
+    if (/gyrus|sulcus|cerebell|cortex/.test(k)) hex = '#D8B4A0';
+    else hex = '#C88A32';
+  } else if (subLayer === 'nerv_pns') {
+    hex = '#D99B26';
+  } else if (subLayer === 'respiratory') {
+    if (/trachea|bronch|epiglottis|larynx/.test(k)) hex = '#7FB8D8';
+    else if (/lung/.test(k)) hex = '#D98A8C';
+    else hex = '#C97B7D';
+  } else if (subLayer === 'digestive') {
+    if (/gallbladder|bile/.test(k)) hex = '#2D8A4E';
+    else if (/liver|segment of liver/.test(k)) hex = '#7D3434';
+    else if (/pancreas/.test(k)) hex = '#E0B354';
+    else if (/stomach|oesophagus/.test(k)) hex = '#C97B63';
+    else if (/duodenum|jejunum/.test(k)) hex = '#D69A82';
+    else if (/colon|appendix|taenia/.test(k)) hex = '#B57A6A';
+    else hex = '#C48470';
+  } else if (subLayer === 'urogenital') {
+    if (/kidney|renal/.test(k)) hex = '#8F3D4C';
+    else hex = '#D49A5A';
+  }
+  const col = new THREE.Color(hex);
+  let h = 0;
+  for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0;
+  const shift = ((h % 9) - 4) * 0.01;
+  col.offsetHSL(0, 0, shift);
+  return col;
+}
+
+const SELECT_COLOR = new THREE.Color('#E11D48');
+const SELECT_EMISSIVE = new THREE.Color('#FF3B5C');
+const HOVER_EMISSIVE = new THREE.Color('#F59E0B');
+
+export class AnatomyViewer {
+  constructor(canvas, lookup, callbacks = {}) {
+    this.canvas = canvas;
+    this.lookup = lookup;
+    this.cb = callbacks;
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color('#E6EBF1');
+
+    this.camera = new THREE.PerspectiveCamera(40, 1, 0.02, 40);
+    this.camera.position.set(0, 0.08, 2.35);
+
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.localClippingEnabled = true;
+
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+
+    // 3-point clinical studio lighting
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.65);
+    this.scene.add(hemi);
+    const key = new THREE.DirectionalLight(0xfffbf5, 1.35);
+    key.position.set(2.2, 3.2, 2.8);
+    this.scene.add(key);
+    const rim = new THREE.DirectionalLight(0xdbeafe, 0.75);
+    rim.position.set(-2.5, 1.8, -2.2);
+    this.scene.add(rim);
+
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.07;
+    this.controls.minDistance = 0.12;
+    this.controls.maxDistance = 6.0;
+    this.controls.target.set(0, 0, 0);
+
+    this._needsRender = true;
+    this._isDragging = false;
+    this._lastHoverTime = 0;
+    this.controls.addEventListener('start', () => { this._isDragging = true; });
+    this.controls.addEventListener('end', () => { this._isDragging = false; });
+    this.controls.addEventListener('change', () => { this._needsRender = true; });
+
+    this.rootGroup = new THREE.Group();
+    this.scene.add(this.rootGroup);
+
+    this.layerGroups = new Map();
+    this.supplementalGroups = {};
+    this.allMeshes = [];
+    this.meshIndex = new Map(); // lowercase resolved key -> Mesh[]
+    this.activeLayers = new Set(['skeleton', 'visceral', 'cardiovascular']);
+    this.activeSubLayers = new Set(['skel_axial', 'skel_appendicular', 'skel_cartilage', 'respiratory', 'heart', 'arteries_major', 'arteries_periph', 'veins_major', 'veins_periph', 'digestive', 'urogenital']);
+    this.ghostLayers = new Set();
+    this.activeSupplemental = new Set();
+
+    this.selectedMeshes = new Set();
+    this.hoveredMesh = null;
+    this.hiddenStack = [];
+    this.isolateMode = false;
+    this.spotlightMode = false;
+    this.strictSpotlight = false;
+    this.spotlightSubLayers = new Set();
+    this.guidedHideKeys = new Set();
+    this.showOnlyFromLayer = null;
+    this.femalePelvisMode = false;
+
+    this.clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+    this.clipState = { axis: 'none', pos: 0, flip: false };
+    this.clipExcludedMeshes = new Set();
+    this.guidedFocusMeshes = new Set();
+    this.activePlaneId = null;
+
+    this.raycaster = new THREE.Raycaster();
+    this.pointer = new THREE.Vector2();
+    this.pointerDownPos = { x: 0, y: 0 };
+
+    this.animCam = null;
+    this.pins = []; // { id, label, pos: Vector3 }
+    this.pinsEnabled = true;
+
+    this._bindEvents();
+    this._startLoop();
+  }
+
+  _bindEvents() {
+    this.canvas.addEventListener('pointerdown', (e) => {
+      this.pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    this.canvas.addEventListener('pointermove', (e) => {
+      if (this._isDragging) return;
+      const now = performance.now();
+      if (now - this._lastHoverTime < 40) return;
+      this._lastHoverTime = now;
+      const rect = this.canvas.getBoundingClientRect();
+      this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      this._updateHover(e.clientX, e.clientY);
+    });
+
+    this.canvas.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - this.pointerDownPos.x;
+      const dy = e.clientY - this.pointerDownPos.y;
+      if (Math.hypot(dx, dy) < 5) {
+        this._handleClick();
+      }
+    });
+
+    this.canvas.addEventListener('pointerleave', () => {
+      this._clearHover();
+      this.cb.onHover?.(null);
+    });
+  }
+
+  _getPickableMeshes() {
+    return this.allMeshes.filter((m) => {
+      if (!m.visible || m.userData.isPlane) return false;
+      if (m.material && m.material.transparent && m.material.opacity < 0.35) return false;
+      let p = m.parent;
+      while (p && p !== this.scene) {
+        if (!p.visible) return false;
+        p = p.parent;
+      }
+      return true;
+    });
+  }
+
+  _raycastPickable() {
+    this.raycaster.setFromCamera(this.pointer, this.camera);
+    const hits = this.raycaster.intersectObjects(this._getPickableMeshes(), false);
+    if (this.clipState.axis === 'none') return hits;
+    return hits.filter((h) => {
+      const planes = h.object.material?.clippingPlanes;
+      if (!planes || !planes.length) return true;
+      return this.clipPlane.distanceToPoint(h.point) >= 0;
+    });
+  }
+
+  _updateHover(clientX, clientY) {
+    const hits = this._raycastPickable();
+    const hitMesh = hits.length ? hits[0].object : null;
+
+    if (hitMesh !== this.hoveredMesh) {
+      this._clearHover();
+      if (hitMesh) {
+        this.hoveredMesh = hitMesh;
+        const mat = hitMesh.material;
+        if (mat && mat.emissive) {
+          mat.emissive.copy(HOVER_EMISSIVE);
+          mat.emissiveIntensity = 0.45;
+        }
+        this.canvas.style.cursor = 'pointer';
+      }
+    }
+
+    if (hitMesh) {
+      const info = this.lookup.lookupMesh(hitMesh);
+      this.cb.onHover?.(info, clientX, clientY);
+    } else {
+      this.cb.onHover?.(null);
+    }
+  }
+
+  _clearHover() {
+    if (this.hoveredMesh) {
+      const mat = this.hoveredMesh.material;
+      if (mat && mat.emissive) {
+        mat.emissive.setHex(0x000000);
+        mat.emissiveIntensity = 1;
+      }
+      this.hoveredMesh = null;
+      this.canvas.style.cursor = 'grab';
+    }
+  }
+
+  _handleClick() {
+    const hits = this._raycastPickable();
+    if (!hits.length) {
+      this.clearSelection();
+      this.cb.onSelect?.(null);
+      return;
+    }
+    const mesh = hits[0].object;
+    this.selectMeshes([mesh]);
+    this._computeProximity();
+    const info = this.lookup.lookupMesh(mesh);
+    this.cb.onSelect?.(info, mesh);
+  }
+
+  async loadAll(onProgress) {
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('./assets/draco/');
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
+
+    let loadedCount = 0;
+    const total = LAYER_DEFS.length;
+
+    // Load skeleton first to compute centering offset
+    for (const def of LAYER_DEFS) {
+      const gltf = await gltfLoader.loadAsync(def.url);
+      const group = gltf.scene;
+      group.name = def.id;
+      group.visible = this.activeLayers.has(def.id);
+
+      const junkToRemove = [];
+      group.traverse((o) => {
+        if (o.isMesh && o.material) {
+          const info = this.lookup.lookupMesh(o);
+          const resolvedKey = (info?.key || o.name || '').toLowerCase();
+          if (JUNK_TEXT_KEYS.has(resolvedKey) || /\.g\.\d+$/i.test(o.name || '')) {
+            o.visible = false;
+            junkToRemove.push(o);
+            return;
+          }
+
+          o.material = (Array.isArray(o.material) ? o.material[0] : o.material).clone();
+          o.material.metalness = 0.02;
+          if (o.material.roughness === undefined || o.material.roughness === 1) {
+            o.material.roughness = 0.62;
+          }
+
+          const subLayer = classifySubLayer(def.id, resolvedKey);
+          o.userData.layerId = def.id;
+          o.userData.subLayer = subLayer;
+          o.userData.resolvedKey = resolvedKey;
+          o.userData.origColor = getAnatomicalColor(subLayer, resolvedKey);
+          o.material.color.copy(o.userData.origColor);
+          if (resolvedKey === 'pleura') {
+            o.userData.origOpacity = 0.14;
+            o.userData.origTransparent = true;
+          } else {
+            o.userData.origOpacity = o.material.opacity;
+            o.userData.origTransparent = o.material.transparent;
+          }
+          o.userData.isMaleRepro = MALE_REPRO_KEYS.has(resolvedKey);
+
+          this.allMeshes.push(o);
+          if (!this.meshIndex.has(resolvedKey)) this.meshIndex.set(resolvedKey, []);
+          this.meshIndex.get(resolvedKey).push(o);
+        }
+      });
+      junkToRemove.forEach((o) => o.parent?.remove(o));
+
+      this.layerGroups.set(def.id, group);
+      this.rootGroup.add(group);
+
+      loadedCount++;
+      onProgress?.(loadedCount / total, def.label);
+    }
+
+    // Center whole model using skeleton bounding box
+    const skel = this.layerGroups.get('skeleton');
+    const skelBox = new THREE.Box3().setFromObject(skel);
+    const center = new THREE.Vector3();
+    skelBox.getCenter(center);
+    this.rootGroup.position.set(-center.x, -center.y, -center.z);
+    this.rootGroup.updateMatrixWorld(true);
+
+    // Build supplemental procedural overlays anchored to world-centered skeleton
+    const centeredBox = new THREE.Box3().setFromObject(skel);
+    this.supplementalGroups = buildSupplementalGroups(this.meshIndex, centeredBox);
+
+    // Replace procedural female_pelvis with real 3D female reproductive GLB model
+    try {
+      const femGltf = await gltfLoader.loadAsync('./assets/models/female_reproductive.glb');
+      const femRoot = femGltf.scene;
+      const femBox = new THREE.Box3().setFromObject(femRoot);
+      const femSize = new THREE.Vector3();
+      const femCenter = new THREE.Vector3();
+      femBox.getSize(femSize);
+      femBox.getCenter(femCenter);
+      const scale = 0.16 / Math.max(femSize.x, femSize.y, femSize.z, 0.001);
+      femRoot.scale.setScalar(scale);
+
+      // Anchor between urinary bladder and sacrum if available
+      const bladderList = this.meshIndex.get('urinary bladder');
+      const sacrumList = this.meshIndex.get('sacrum');
+      let targetPos = new THREE.Vector3(0, centeredBox.min.y + (centeredBox.max.y - centeredBox.min.y) * 0.48, 0.01);
+      if (bladderList?.length && sacrumList?.length) {
+        const bPos = new THREE.Box3().setFromObject(bladderList[0]).getCenter(new THREE.Vector3());
+        const sPos = new THREE.Box3().setFromObject(sacrumList[0]).getCenter(new THREE.Vector3());
+        targetPos.lerpVectors(bPos, sPos, 0.42);
+      }
+
+      const femWrapper = new THREE.Group();
+      femWrapper.name = 'supplemental_female_pelvis';
+      femRoot.position.set(
+        targetPos.x - femCenter.x * scale,
+        targetPos.y - femCenter.y * scale,
+        targetPos.z - femCenter.z * scale
+      );
+      femRoot.traverse((o) => {
+        if (o.isMesh) {
+          o.userData.supplementalId = 'sup:uterus';
+          o.userData.layerId = 'supplemental';
+          o.userData.resolvedKey = 'sup:uterus';
+          o.material = new THREE.MeshStandardMaterial({
+            color: '#d97b93',
+            roughness: 0.48,
+            metalness: 0.05,
+            side: THREE.DoubleSide,
+          });
+          o.userData.origColor = o.material.color.clone();
+          o.userData.origOpacity = 1;
+        }
+      });
+      femWrapper.add(femRoot);
+      this.supplementalGroups.female_pelvis = femWrapper;
+    } catch (err) {
+      console.warn('Could not load female_reproductive.glb, using procedural fallback:', err);
+    }
+    for (const [key, grp] of Object.entries(this.supplementalGroups)) {
+      grp.visible = this.activeSupplemental.has(key);
+      // Adjust group position to counter rootGroup offset since anchors are in world space
+      grp.position.set(center.x, center.y, center.z);
+      grp.traverse((o) => {
+        if (o.isMesh && !o.userData.isPlane) {
+          this.allMeshes.push(o);
+          const sk = o.userData.supplementalId;
+          if (sk) {
+            if (!this.meshIndex.has(sk)) this.meshIndex.set(sk, []);
+            this.meshIndex.get(sk).push(o);
+          }
+        }
+      });
+      this.rootGroup.add(grp);
+    }
+
+    this.applyVisibilityAndStyles();
+  }
+
+  setStageTheme(theme) {
+    this.scene.background = new THREE.Color(theme === 'dark' ? '#0E151F' : '#E6EBF1');
+  }
+
+  setLectureKeys(keys) {
+    this.lectureKeySet = new Set((keys || []).map((k) => k.toLowerCase()));
+  }
+
+  setLectureOnlyMode(enabled) {
+    this.lectureOnlyMode = Boolean(enabled);
+    this.applyVisibilityAndStyles();
+  }
+
+  setLayers(layerIds, ghostIds = [], supplementalIds = []) {
+    this.activeLayers = new Set(layerIds);
+    this.activeSubLayers = new Set();
+    layerIds.forEach((lid) => (LAYER_TO_SUBS[lid] || [lid]).forEach((s) => this.activeSubLayers.add(s)));
+    this.ghostLayers = new Set(ghostIds);
+    this.activeSupplemental = new Set(supplementalIds);
+    this.applyVisibilityAndStyles();
+  }
+
+  toggleSubLayer(subId, enabled) {
+    if (enabled) this.activeSubLayers.add(subId);
+    else this.activeSubLayers.delete(subId);
+    for (const [lid, subs] of Object.entries(LAYER_TO_SUBS)) {
+      if (subs.some((s) => this.activeSubLayers.has(s))) this.activeLayers.add(lid);
+      else this.activeLayers.delete(lid);
+    }
+    this.applyVisibilityAndStyles();
+  }
+
+  setFemalePelvisMode(enabled) {
+    this.femalePelvisMode = enabled;
+    if (enabled) this.activeSupplemental.add('female_pelvis');
+    else this.activeSupplemental.delete('female_pelvis');
+    this.applyVisibilityAndStyles();
+  }
+
+  setIsolateMode(enabled) {
+    this.isolateMode = enabled;
+    this.applyVisibilityAndStyles();
+  }
+
+  _bbox(m) {
+    if (!m.userData._bb) {
+      m.updateWorldMatrix(true, false);
+      m.userData._bb = new THREE.Box3().setFromObject(m);
+    }
+    return m.userData._bb;
+  }
+
+  _clearProxPins() {
+    if (this._proxPins) {
+      this.pins = [];
+      this._proxPins = false;
+      this.cb.onPinsUpdate?.([]);
+    }
+  }
+
+  // Context focus: find structures physically adjacent to the selection, fade everything else,
+  // and describe where the neighbours lie relative to the selected structure.
+  _computeProximity() {
+    this.proximityNeighbors = new Map();
+    this.proximityList = [];
+    const allowed = this.cb.canProximity ? this.cb.canProximity() : true;
+    if (this.contextFocus === false || !allowed || !this.selectedMeshes.size) {
+      this.proximityOn = false;
+      this._clearProxPins();
+      this.applyVisibilityAndStyles();
+      return;
+    }
+    const sel = new THREE.Box3();
+    this.selectedMeshes.forEach((m) => sel.union(this._bbox(m)));
+    const size = sel.getSize(new THREE.Vector3());
+    const margin = Math.max(0.025, Math.min(0.06, Math.max(size.x, size.y, size.z) * 0.15));
+    const zone = sel.clone().expandByScalar(margin);
+    const c = sel.getCenter(new THREE.Vector3());
+    const found = [];
+    for (const m of this.allMeshes) {
+      if (m.userData.isPlane || !m.visible || this.selectedMeshes.has(m)) continue;
+      const bb = this._bbox(m);
+      if (!zone.intersectsBox(bb)) continue;
+      const bs = bb.getSize(new THREE.Vector3());
+      if (Math.max(bs.x, bs.y, bs.z) > 0.7) continue;
+      found.push({ m, bb, d: bb.distanceToPoint(c) });
+    }
+    found.sort((a, b) => a.d - b.d);
+    const pins = [];
+    const seen = new Set();
+    const ctr = new THREE.Vector3();
+    for (const f of found.slice(0, 120)) {
+      this.proximityNeighbors.set(f.m, f.d);
+      const info = this.lookup.lookupMesh(f.m);
+      const name = info?.en || f.m.userData.resolvedKey;
+      if (!name || seen.has(name) || this.proximityList.length >= 24) continue;
+      seen.add(name);
+      f.bb.getCenter(ctr);
+      const dx = ctr.x - c.x; const dy = ctr.y - c.y; const dz = ctr.z - c.z;
+      const ax = Math.abs(dx) / Math.max(size.x, 0.02); const ay = Math.abs(dy) / Math.max(size.y, 0.02); const az = Math.abs(dz) / Math.max(size.z, 0.02);
+      let dir;
+      if (ay >= ax && ay >= az) dir = dy > 0 ? 'Superior' : 'Inferior';
+      else if (az >= ax) dir = dz > 0 ? 'Anterior' : 'Posterior';
+      else dir = dx > 0 ? "Patient's left" : "Patient's right";
+      this.proximityList.push({ name, dir });
+      if (pins.length < 6) pins.push({ id: f.m.userData.resolvedKey, label: name, pos: ctr.clone(), meshes: [f.m], meshKeys: [f.m.userData.resolvedKey] });
+    }
+    const selMesh = [...this.selectedMeshes][0];
+    const selInfo = this.lookup.lookupMesh(selMesh);
+    pins.unshift({ id: 'sel', label: selInfo?.en || 'Selected', pos: c.clone(), meshes: [selMesh], meshKeys: [selMesh.userData.resolvedKey] });
+    this.pins = pins;
+    this._proxPins = true;
+    this.pinsEnabled = true;
+    this.showLabels = true;
+    this.proximityOn = true;
+    this.applyVisibilityAndStyles();
+  }
+
+  selectMeshes(meshes) {
+    this.selectedMeshes = new Set(meshes);
+    this.proximityOn = false;
+    this._clearProxPins();
+    this.applyVisibilityAndStyles();
+  }
+
+  clearSelection() {
+    this.proximityOn = false;
+    this.proximityNeighbors = new Map();
+    this.proximityList = [];
+    this._clearProxPins();
+    this.selectedMeshes.clear();
+    if (this.isolateMode) this.isolateMode = false;
+    if (this.spotlightMode) this.spotlightMode = false;
+    this.spotlightSubLayers.clear();
+    this.applyVisibilityAndStyles();
+  }
+
+  clearGuidedDissection() {
+    this.stopKneeAnimation();
+    this.proximityOn = false;
+    this.guidedHideKeys.clear();
+    this.translucentKeys = new Set();
+    this.guidedColorMap = new Map();
+    this.cardiacPhase = 'off';
+    this.showOnlyFromLayer = null;
+    this.spotlightMode = false;
+    this.spotlightSubLayers.clear();
+    this.activePlaneId = null;
+    this.clipExcludedMeshes.clear();
+    this.guidedFocusMeshes.clear();
+    if (this.clipState.axis !== 'none') this.setClipping('none', 0, false, false);
+    this.applyVisibilityAndStyles();
+  }
+
+  focusGuidedStep(step) {
+    if (!step) return [];
+    this.stopKneeAnimation();
+    this.proximityOn = false;
+    this._clearProxPins();
+    this.guidedHideKeys = new Set((step.hideKeys || []).map((k) => k.toLowerCase()));
+    this.translucentKeys = new Set((step.translucentKeys || []).map((k) => k.toLowerCase()));
+    this.guidedColorMap = new Map();
+    this.cardiacPhase = 'off';
+    if (step.showOnlyFromLayer) {
+      this.showOnlyFromLayer = new Map();
+      for (const [lid, list] of Object.entries(step.showOnlyFromLayer)) {
+        this.showOnlyFromLayer.set(lid, new Set(list.map((k) => k.toLowerCase())));
+      }
+    } else {
+      this.showOnlyFromLayer = null;
+    }
+    if (step.context) {
+      if (!this.showOnlyFromLayer) this.showOnlyFromLayer = new Map();
+      for (const [lid, list] of Object.entries(step.context)) {
+        const set = this.showOnlyFromLayer.get(lid) || new Set();
+        for (const k of list) {
+          const lk = k.toLowerCase();
+          if (!set.has(lk)) {
+            set.add(lk);
+            this.translucentKeys.add(lk);
+          }
+        }
+        this.showOnlyFromLayer.set(lid, set);
+      }
+    }
+    this.spotlightMode = false;
+    this.isolateMode = false;
+    this.femalePelvisMode = Boolean(step.femalePelvis);
+    this.activePlaneId = step.activePlane || null;
+    const supp = [...(step.supplemental || [])];
+    if (step.femalePelvis && !supp.includes('female_pelvis')) supp.push('female_pelvis');
+    this.setLayers(step.layers || ['skeleton'], step.ghostLayers || [], supp);
+    this.clipExcludedMeshes.clear();
+    const res = this.focusByKeys(step.focusKeys || [], step.cameraOffset || [0.2, 0.06, 0.55], !step.noHighlight);
+    this.guidedFocusMeshes = step.noHighlight ? new Set() : new Set(res);
+    if (step.colorGroups?.length) {
+      for (const grp of step.colorGroups) {
+        const allow = new Set((grp.keys || []).map((k) => k.toLowerCase()));
+        const col = new THREE.Color(grp.color);
+        for (const m of this.allMeshes) {
+          if (matchesLayerAllow(allow, m.userData.resolvedKey)) {
+            this.guidedColorMap.set(m, col);
+          }
+        }
+      }
+      this.applyVisibilityAndStyles();
+    }
+    if (step.noHighlight) {
+      this.selectedMeshes.clear();
+      this.applyVisibilityAndStyles();
+    }
+    if (step.clip) {
+      this.clipExcludedMeshes = new Set(res);
+      this.setClipping(step.clip.axis, step.clip.pos ?? 0, Boolean(step.clip.flip), false);
+    } else if (this.clipState.axis !== 'none') {
+      this.setClipping('none', 0, false, false);
+    }
+    const labelList = step.labelKeys || step.focusKeys || [];
+    if (labelList.length) {
+      this.setPinsFromKeys(labelList);
+      this.showLabels = true;
+    } else {
+      this.pins = [];
+    }
+    return res;
+  }
+
+  selectByKeys(keys) {
+    const matches = [];
+    for (const k of keys) {
+      const list = this.meshIndex.get(k.toLowerCase());
+      if (list) list.forEach((m) => { if (m.visible) matches.push(m); });
+    }
+    if (!matches.length) return [];
+    this.selectedMeshes = new Set(matches);
+    this.applyVisibilityAndStyles();
+    return matches;
+  }
+
+  spotlightKeys(keys, offset = [0.2, 0.06, 0.55], strict = false) {
+    this.guidedHideKeys.clear();
+    this.showOnlyFromLayer = null;
+    const prevLayers = new Set(this.activeLayers);
+    const lowerKeys = new Set(keys.map((k) => k.toLowerCase()));
+    const extraAllow = new Map();
+    this.spotlightSubLayers = new Set();
+    if (!strict) {
+      for (const k of lowerKeys) {
+        const list = this.meshIndex.get(k);
+        if (!list) continue;
+        for (const m of list) {
+          if (m.userData.subLayer) this.spotlightSubLayers.add(m.userData.subLayer);
+          const lid = m.userData.layerId;
+          if (lid && !prevLayers.has(lid)) {
+            if (!extraAllow.has(lid)) extraAllow.set(lid, new Set());
+            extraAllow.get(lid).add(k);
+          }
+        }
+      }
+    }
+    if (extraAllow.size) this.showOnlyFromLayer = extraAllow;
+    this.spotlightMode = true;
+    this.strictSpotlight = strict;
+    this.isolateMode = false;
+    return this.focusByKeys(keys, offset, true);
+  }
+
+  focusByKeys(keys, offset = [0.2, 0.06, 0.55], selectMatches = true) {
+    const matches = [];
+    for (const raw of keys) {
+      const k = raw.toLowerCase();
+      if (k.startsWith('*') && k.endsWith('*')) {
+        const sub = k.slice(1, -1);
+        for (const [mk, list] of this.meshIndex.entries()) {
+          if (mk.includes(sub)) matches.push(...list);
+        }
+      } else {
+        const list = this.meshIndex.get(k);
+        if (list) matches.push(...list);
+      }
+    }
+    if (!matches.length) return [];
+
+    // Ensure layers & subLayers containing these meshes are visible
+    for (const m of matches) {
+      if (m.userData.layerId) this.activeLayers.add(m.userData.layerId);
+      if (m.userData.subLayer) this.activeSubLayers.add(m.userData.subLayer);
+      if (m.userData.supplementalId) {
+        if (m.userData.supplementalId.startsWith('sup:uter') || m.userData.supplementalId === 'sup:ovary') {
+          this.activeSupplemental.add('female_pelvis');
+        } else {
+          this.activeSupplemental.add('lymphatic');
+        }
+      }
+      m.userData.manualHidden = false;
+    }
+
+    if (selectMatches) this.selectedMeshes = new Set(matches);
+    this.applyVisibilityAndStyles();
+
+    const box = new THREE.Box3();
+    matches.forEach((m) => box.expandByObject(m));
+    const target = new THREE.Vector3();
+    box.getCenter(target);
+    const size = new THREE.Vector3();
+    box.getSize(size);
+    const radius = Math.max(size.length() * 0.5, 0.08);
+    const dir = new THREE.Vector3(...offset).normalize();
+    const dist = Math.max(radius * 2.6, new THREE.Vector3(...offset).length() * 0.72);
+    const camPos = target.clone().addScaledVector(dir, dist);
+    this.flyTo(camPos, target);
+    return matches;
+  }
+
+  flyTo(camPos, target) {
+    this.animCam = {
+      startPos: this.camera.position.clone(),
+      endPos: camPos.clone(),
+      startTarget: this.controls.target.clone(),
+      endTarget: target.clone(),
+      t: 0
+    };
+  }
+
+  resetView() {
+    this.flyTo(new THREE.Vector3(0, 0.08, 2.35), new THREE.Vector3(0, 0, 0));
+  }
+
+  hideSelected() {
+    if (!this.selectedMeshes.size) return;
+    const batch = [];
+    this.selectedMeshes.forEach((m) => {
+      m.userData.manualHidden = true;
+      batch.push(m);
+    });
+    this.hiddenStack.push(batch);
+    this.selectedMeshes.clear();
+    this.applyVisibilityAndStyles();
+  }
+
+  undoHide() {
+    const batch = this.hiddenStack.pop();
+    if (!batch) return;
+    batch.forEach((m) => { m.userData.manualHidden = false; });
+    this.applyVisibilityAndStyles();
+  }
+
+  revealAll() {
+    this.hiddenStack = [];
+    this.guidedHideKeys.clear();
+    this.showOnlyFromLayer = null;
+    this.spotlightMode = false;
+    this.allMeshes.forEach((m) => { m.userData.manualHidden = false; });
+    this.applyVisibilityAndStyles();
+  }
+
+  setClipping(axis, pos = 0, flip = false, animateCamera = false) {
+    const prevAxis = this.clipState.axis;
+    const prevPos = this.clipState.pos || 0;
+    this.clipState = { axis, pos, flip };
+    this.cb.onClipChange?.(this.clipState);
+    const sign = flip ? 1 : -1;
+    if (axis === 'x') this.clipPlane.set(new THREE.Vector3(sign, 0, 0), -sign * pos);
+    else if (axis === 'y') this.clipPlane.set(new THREE.Vector3(0, sign, 0), -sign * pos);
+    else if (axis === 'z') this.clipPlane.set(new THREE.Vector3(0, 0, sign), -sign * pos);
+
+    const active = axis !== 'none';
+    this.allMeshes.forEach((m) => {
+      if (m.userData.isPlane) return;
+      const skip = active && this.clipExcludedMeshes.has(m);
+      m.material.clippingPlanes = active && !skip ? [this.clipPlane] : [];
+      m.material.clipShadows = active && !skip;
+    });
+
+    if (animateCamera) {
+      if (axis === 'x') this.flyTo(new THREE.Vector3(2.1, 0.08, 0.15), new THREE.Vector3(0, 0, 0));
+      else if (axis === 'z') this.flyTo(new THREE.Vector3(0, 0.08, 2.25), new THREE.Vector3(0, 0, 0));
+      else if (axis === 'y') this.flyTo(new THREE.Vector3(0, pos + 1.45, 0.32), new THREE.Vector3(0, pos, 0));
+      else this.resetView();
+    }
+    if (axis !== 'none' && axis !== prevAxis && this.slabControls) {
+      this.resetSlabView();
+    } else if (axis !== 'none' && axis === prevAxis && this.slabControls && this.slabCamera) {
+      const delta = pos - prevPos;
+      if (Math.abs(delta) > 0.0001) {
+        this.slabControls.target[axis] += delta;
+        this.slabCamera.position[axis] += delta;
+        this.slabControls.update();
+      }
+    }
+    this._needsRender = true;
+  }
+
+  resetSlabView() {
+    if (!this.slabCamera || !this.slabControls) return;
+    const pos = this.clipState.pos || 0;
+    const ax = this.clipState.axis;
+    const target = new THREE.Vector3(ax === 'x' ? pos : 0, ax === 'y' ? pos : 0, ax === 'z' ? pos : 0);
+    const dist = 1.25;
+    if (ax === 'y' && this.slabCtMode) {
+      this.slabCamera.up.set(0, 0, 1);
+      this.slabCamera.position.set(0, pos - dist, 0.01);
+    } else {
+      this.slabCamera.up.set(0, 1, 0);
+      if (ax === 'x') this.slabCamera.position.set(pos + dist * 0.94, target.y + dist * 0.15, dist * 0.25);
+      else if (ax === 'y') this.slabCamera.position.set(dist * 0.25, pos + dist * 0.94, dist * 0.35);
+      else this.slabCamera.position.set(dist * 0.25, target.y + dist * 0.15, pos + dist * 0.94);
+    }
+    this.slabControls.target.copy(target);
+    this.slabControls.update();
+    this._needsRender = true;
+  }
+
+  setSlabThickness(val) {
+    this.slabThickness = val;
+    this._needsRender = true;
+  }
+
+  setSlabEnabled(enabled) {
+    this.slabEnabled = Boolean(enabled);
+    this._needsRender = true;
+  }
+
+  setSlabCtMode(enabled) {
+    this.slabCtMode = Boolean(enabled);
+    this.resetSlabView();
+  }
+
+  jumpToVertebralLevel(meshKey) {
+    const list = this.meshIndex.get((meshKey || '').toLowerCase());
+    let yCenter = 0;
+    if (list?.length) {
+      const box = new THREE.Box3().setFromObject(list[0]);
+      yCenter = box.getCenter(new THREE.Vector3()).y;
+    }
+    this.setClipping('y', yCenter, false, false);
+    return yCenter;
+  }
+
+  _raycastSlab(clientX, clientY, slabCanvas) {
+    if (!this.slabCamera) return [];
+    const rect = slabCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return [];
+    const ndc = new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+    this.raycaster.setFromCamera(ndc, this.slabCamera);
+    const pickable = this.allMeshes.filter((m) => !m.userData.isPlane && m.visible);
+    const hits = this.raycaster.intersectObjects(pickable, false);
+    return hits.filter((h) =>
+      this.slabPlaneA.distanceToPoint(h.point) >= -0.002 &&
+      this.slabPlaneB.distanceToPoint(h.point) >= -0.002
+    );
+  }
+
+  stopKneeAnimation() {
+    if (this._kneeAnimRaf) {
+      cancelAnimationFrame(this._kneeAnimRaf);
+      this._kneeAnimRaf = null;
+    }
+    if (this._kneeAnimSaved) {
+      for (const { mesh, pos, rot } of this._kneeAnimSaved) {
+        mesh.position.copy(pos);
+        mesh.rotation.copy(rot);
+      }
+      this._kneeAnimSaved = null;
+      this._needsRender = true;
+    }
+    this.kneeAnimating = false;
+  }
+
+  toggleKneeAnimation() {
+    if (this.kneeAnimating) {
+      this.stopKneeAnimation();
+      return false;
+    }
+    const keys = ['patella', 'tibia', 'fibula'];
+    const targets = [];
+    for (const k of keys) {
+      const list = this.meshIndex.get(k);
+      if (list) list.forEach((m) => targets.push({ key: k, mesh: m, pos: m.position.clone(), rot: m.rotation.clone() }));
+    }
+    if (!targets.length) return false;
+    this._kneeAnimSaved = targets;
+    this.kneeAnimating = true;
+    const start = performance.now();
+    const tick = (now) => {
+      if (!this.kneeAnimating) return;
+      const t = (now - start) * 0.0022;
+      const phase = (Math.sin(t) + 1) * 0.5; // 0..1 flexion
+      for (const item of targets) {
+        if (item.key === 'patella') {
+          item.mesh.position.y = item.pos.y - phase * 0.022;
+          item.mesh.position.z = item.pos.z - phase * 0.012;
+        } else {
+          item.mesh.rotation.x = item.rot.x + phase * 0.42;
+          item.mesh.position.z = item.pos.z - phase * 0.045;
+          item.mesh.position.y = item.pos.y + phase * 0.015;
+        }
+      }
+      this._needsRender = true;
+      this._kneeAnimRaf = requestAnimationFrame(tick);
+    };
+    this._kneeAnimRaf = requestAnimationFrame(tick);
+    return true;
+  }
+
+  setCardiacPhase(phase) {
+    this.cardiacPhase = this.cardiacPhase === phase ? 'off' : phase;
+    this.guidedColorMap = new Map();
+    this.selectedMeshes.clear();
+    if (this.cardiacPhase === 'systole') {
+      // Semilunar valves OPEN (emerald), Papillary muscles CONTRACTING (amber), AV valves CLOSED (crimson)
+      for (const m of this.allMeshes) {
+        const k = m.userData.resolvedKey || '';
+        if (k.includes('semilunar') || k.includes('pulmonary valve') || k.includes('aortic valve')) {
+          this.guidedColorMap.set(m, new THREE.Color('#10B981'));
+        } else if (k.includes('papillary')) {
+          this.guidedColorMap.set(m, new THREE.Color('#F59E0B'));
+        } else if (k.includes('atrioventricular') || k.includes('mitral') || k.includes('tricuspid')) {
+          this.guidedColorMap.set(m, new THREE.Color('#EF4444'));
+        }
+      }
+    } else if (this.cardiacPhase === 'diastole') {
+      // AV valves OPEN (emerald), Semilunar valves CLOSED (crimson)
+      for (const m of this.allMeshes) {
+        const k = m.userData.resolvedKey || '';
+        if (k.includes('atrioventricular') || k.includes('mitral') || k.includes('tricuspid')) {
+          this.guidedColorMap.set(m, new THREE.Color('#10B981'));
+        } else if (k.includes('semilunar') || k.includes('pulmonary valve') || k.includes('aortic valve')) {
+          this.guidedColorMap.set(m, new THREE.Color('#EF4444'));
+        }
+      }
+    }
+    this.applyVisibilityAndStyles();
+    return this.cardiacPhase;
+  }
+
+  setPinsFromKeys(keys) {
+    this.pins = [];
+    for (const raw of keys) {
+      if (raw.startsWith('*')) continue;
+      const k = raw.toLowerCase();
+      const list = this.meshIndex.get(k);
+      if (!list || !list.length) continue;
+      const anchor = list[0];
+      anchor.updateWorldMatrix(true, false);
+      const info = this.lookup.lookupMesh(anchor);
+      const box = new THREE.Box3().setFromObject(anchor);
+      const c = new THREE.Vector3();
+      box.getCenter(c);
+      this.pins.push({ id: k, label: info?.en || raw, pos: c, meshes: [anchor], meshKeys: [k] });
+    }
+    this._needsRender = true;
+  }
+
+
+
+  setPins(pinItems) {
+    this.pins = [];
+    for (const item of pinItems) {
+      let anchorMesh = null;
+      const meshes = [];
+      for (const k of item.meshKeys) {
+        const list = this.meshIndex.get(k.toLowerCase());
+        if (list && list.length) {
+          if (!anchorMesh) anchorMesh = list[0];
+          meshes.push(list[0]);
+        }
+      }
+      if (anchorMesh) {
+        const box = new THREE.Box3().setFromObject(anchorMesh);
+        const c = new THREE.Vector3();
+        box.getCenter(c);
+        this.pins.push({ id: item.id, label: item.name, pos: c, meshes });
+      }
+    }
+  }
+
+  applyVisibilityAndStyles() {
+    for (const [id, grp] of this.layerGroups.entries()) {
+      grp.visible = this.activeLayers.has(id);
+    }
+    for (const [id, grp] of Object.entries(this.supplementalGroups)) {
+      grp.visible = this.activeSupplemental.has(id);
+      if (id === 'planes' && grp.visible) {
+        grp.children.forEach((child) => {
+          child.visible = !this.activePlaneId || child.userData.planeId === this.activePlaneId;
+        });
+      }
+    }
+
+    const hasIsolation = this.isolateMode && this.selectedMeshes.size > 0;
+    const hasSpotlight = this.spotlightMode && this.selectedMeshes.size > 0;
+
+    for (const m of this.allMeshes) {
+      if (m.userData.isPlane) continue;
+      const layerAllow = this.showOnlyFromLayer?.get(m.userData.layerId);
+      if (
+        m.userData.manualHidden ||
+        (m.userData.subLayer && !this.activeSubLayers.has(m.userData.subLayer)) ||
+        (this.femalePelvisMode && m.userData.isMaleRepro) ||
+        (this.guidedHideKeys.size && matchesLayerAllow(this.guidedHideKeys, m.userData.resolvedKey)) ||
+        (layerAllow && !matchesLayerAllow(layerAllow, m.userData.resolvedKey))
+      ) {
+        m.visible = false;
+        continue;
+      }
+
+      const isSelected = this.selectedMeshes.has(m);
+      const isHighlighted = isSelected || (this.selectedMeshes.size === 0 && this.guidedFocusMeshes.has(m));
+      const isNeighbor = hasSpotlight && !isHighlighted && this.spotlightSubLayers.has(m.userData.subLayer);
+      const proxActive = this.proximityOn && this.selectedMeshes.size > 0 && !hasSpotlight && !hasIsolation;
+      const isProxNeighbor = proxActive && !isHighlighted && this.proximityNeighbors.has(m);
+      const isProxFar = proxActive && !isHighlighted && !isProxNeighbor;
+      const isGhostLayer = !m.userData.supplementalId && (this.ghostLayers.has(m.userData.layerId) || (hasSpotlight && !isNeighbor) || isProxFar) && !isHighlighted;
+
+      if (hasIsolation && !isHighlighted) {
+        m.visible = false;
+        continue;
+      }
+
+      if (this.lectureOnlyMode && !m.userData.supplementalId && !isHighlighted) {
+        if (!isMajorStructure(m.userData.resolvedKey, m.userData.layerId, this.lectureKeySet)) {
+          m.visible = false;
+          continue;
+        }
+      }
+
+      if (hasSpotlight && !isHighlighted) {
+        const mk = m.userData.resolvedKey || '';
+        if (mk.includes('fascia') || mk.includes('aponeurosis')) {
+          m.visible = false;
+          continue;
+        }
+      }
+
+      m.visible = true;
+      const mat = m.material;
+      if (this.clipState.axis !== 'none') {
+        const skip = this.clipExcludedMeshes.has(m);
+        mat.clippingPlanes = skip ? [] : [this.clipPlane];
+        mat.clipShadows = !skip;
+      }
+
+      const isTranslucent = !isHighlighted && this.translucentKeys?.size && matchesLayerAllow(this.translucentKeys, m.userData.resolvedKey);
+      const customCol = !isHighlighted && this.guidedColorMap?.get(m);
+
+      if (isHighlighted) {
+        mat.color.copy(SELECT_COLOR);
+        if (mat.emissive) {
+          mat.emissive.copy(SELECT_EMISSIVE);
+          mat.emissiveIntensity = 0.42;
+        }
+        mat.opacity = 1;
+        if (mat.transparent) mat.needsUpdate = true;
+        mat.transparent = false;
+        mat.depthWrite = true;
+      } else if (customCol) {
+        mat.color.copy(customCol);
+        if (mat.emissive) {
+          mat.emissive.copy(customCol);
+          mat.emissiveIntensity = 0.38;
+        }
+        mat.opacity = 1;
+        if (mat.transparent) mat.needsUpdate = true;
+        mat.transparent = false;
+        mat.depthWrite = true;
+      } else if (isProxNeighbor) {
+        mat.color.copy(m.userData.origColor);
+        if (mat.emissive) {
+          mat.emissive.setHex(0x000000);
+          mat.emissiveIntensity = 1;
+        }
+        mat.opacity = 0.55;
+        mat.transparent = true;
+        mat.depthWrite = false;
+      } else if (isNeighbor) {
+        mat.color.copy(m.userData.origColor);
+        if (mat.emissive) {
+          mat.emissive.setHex(0x000000);
+          mat.emissiveIntensity = 1;
+        }
+        mat.opacity = m.userData.layerId === 'muscular' ? 0.07 : (m.userData.subLayer === 'nerv_cns' ? 0.10 : 0.48);
+        mat.transparent = true;
+        mat.depthWrite = false;
+      } else if (isTranslucent || isGhostLayer) {
+        mat.color.copy(m.userData.origColor);
+        if (mat.emissive) {
+          mat.emissive.setHex(0x000000);
+          mat.emissiveIntensity = 1;
+        }
+        mat.opacity = isTranslucent ? 0.14 : (isProxFar ? 0.05 : (hasSpotlight ? 0.08 : 0.13));
+        if (!mat.transparent) mat.needsUpdate = true;
+        mat.transparent = true;
+        mat.depthWrite = false;
+      } else {
+        mat.color.copy(m.userData.origColor);
+        if (mat.emissive) {
+          mat.emissive.setHex(0x000000);
+          mat.emissiveIntensity = 1;
+        }
+        mat.opacity = m.userData.origOpacity;
+        mat.transparent = m.userData.origTransparent;
+        mat.depthWrite = !m.userData.origTransparent;
+      }
+    }
+    this._needsRender = true;
+  }
+
+
+
+  resize() {
+    const parent = this.canvas.parentElement;
+    if (!parent) return;
+    const w = parent.clientWidth;
+    const h = parent.clientHeight;
+    if (w === 0 || h === 0) return;
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h, false);
+    this._needsRender = true;
+  }
+
+
+
+  _startLoop() {
+    const tick = () => {
+      requestAnimationFrame(tick);
+      if (this.animCam) {
+        this.animCam.t = Math.min(1, this.animCam.t + 0.07);
+        const ease = 1 - Math.pow(1 - this.animCam.t, 3);
+        this.camera.position.lerpVectors(this.animCam.startPos, this.animCam.endPos, ease);
+        this.controls.target.lerpVectors(this.animCam.startTarget, this.animCam.endTarget, ease);
+        if (this.animCam.t >= 1) this.animCam = null;
+        this._needsRender = true;
+      }
+      const moved = this.controls.update() || (this.slabControls ? this.slabControls.update() : false);
+      if (!moved && !this._needsRender) return;
+      this._needsRender = false;
+      const slabCanvas = document.getElementById('slab-canvas');
+      if (this.clipState.axis !== 'none' && slabCanvas && slabCanvas.offsetParent !== null) {
+        const cssW = Math.min(268, this.canvas.clientWidth);
+        const cssH = Math.min(200, this.canvas.clientHeight);
+        const dpr = this.renderer.getPixelRatio();
+        if (cssW > 10 && cssH > 10) {
+          if (!this.slabCamera) {
+            this.slabCamera = new THREE.PerspectiveCamera(34, cssW / cssH, 0.01, 20);
+            this.slabPlaneA = new THREE.Plane();
+            this.slabPlaneB = new THREE.Plane();
+            this.slabControls = new OrbitControls(this.slabCamera, slabCanvas);
+            this.slabControls.enableDamping = true;
+            this.slabControls.dampingFactor = 0.08;
+            this.slabControls.minDistance = 0.22;
+            this.slabControls.maxDistance = 3.0;
+            this.slabControls.addEventListener('change', () => { this._needsRender = true; });
+            let slabDown = null;
+            slabCanvas.addEventListener('pointerdown', (e) => {
+              slabDown = { x: e.clientX, y: e.clientY };
+            });
+            slabCanvas.addEventListener('pointermove', (e) => {
+              if (e.buttons !== 0) return;
+              const hits = this._raycastSlab(e.clientX, e.clientY, slabCanvas);
+              if (hits.length) {
+                const info = this.lookup.lookupMesh(hits[0].object);
+                this.cb.onHover?.(info, e.clientX, e.clientY);
+              } else {
+                this.cb.onHover?.(null, e.clientX, e.clientY);
+              }
+            });
+            slabCanvas.addEventListener('pointerup', (e) => {
+              if (!slabDown) return;
+              const dist = Math.hypot(e.clientX - slabDown.x, e.clientY - slabDown.y);
+              slabDown = null;
+              if (dist > 5) return;
+              const hits = this._raycastSlab(e.clientX, e.clientY, slabCanvas);
+              if (!hits.length) {
+                this.clearSelection();
+                this.cb.onSelect?.(null);
+                return;
+              }
+              const mesh = hits[0].object;
+              this.selectMeshes([mesh]);
+              this._computeProximity();
+              const info = this.lookup.lookupMesh(mesh);
+              this.cb.onSelect?.(info, mesh);
+            });
+            this.resetSlabView();
+          }
+          this.slabCamera.aspect = cssW / cssH;
+          this.slabCamera.updateProjectionMatrix();
+
+          const half = (this.slabThickness ?? 0.05) * 0.5;
+          const pos = this.clipState.pos || 0;
+          const ax = this.clipState.axis;
+          if (ax === 'x') {
+            this.slabPlaneA.set(new THREE.Vector3(1, 0, 0), -(pos - half));
+            this.slabPlaneB.set(new THREE.Vector3(-1, 0, 0), pos + half);
+          } else if (ax === 'y') {
+            this.slabPlaneA.set(new THREE.Vector3(0, 1, 0), -(pos - half));
+            this.slabPlaneB.set(new THREE.Vector3(0, -1, 0), pos + half);
+          } else {
+            this.slabPlaneA.set(new THREE.Vector3(0, 0, 1), -(pos - half));
+            this.slabPlaneB.set(new THREE.Vector3(0, 0, -1), pos + half);
+          }
+
+          const savedPlanes = [];
+          for (const m of this.allMeshes) {
+            if (m.userData.isPlane || !m.visible) continue;
+            savedPlanes.push([m, m.material.clippingPlanes]);
+            m.material.clippingPlanes = [this.slabPlaneA, this.slabPlaneB];
+          }
+
+          this.renderer.setScissorTest(true);
+          this.renderer.setViewport(0, 0, cssW, cssH);
+          this.renderer.setScissor(0, 0, cssW, cssH);
+          this.renderer.clear();
+          this.renderer.render(this.scene, this.slabCamera);
+
+          const ctx = slabCanvas.getContext('2d');
+          const pw = Math.round(cssW * dpr);
+          const ph = Math.round(cssH * dpr);
+          if (ctx && pw > 0 && ph > 0) {
+            ctx.clearRect(0, 0, slabCanvas.width, slabCanvas.height);
+            ctx.drawImage(this.renderer.domElement, 0, this.renderer.domElement.height - ph, pw, ph, 0, 0, slabCanvas.width, slabCanvas.height);
+          }
+
+          for (const [m, prev] of savedPlanes) {
+            m.material.clippingPlanes = prev;
+          }
+          this.renderer.setScissorTest(false);
+        }
+      }
+
+      this.renderer.setViewport(0, 0, this.canvas.clientWidth, this.canvas.clientHeight);
+      this.renderer.clear();
+      this.renderer.render(this.scene, this.camera);
+
+      if (this.cb.onPinsUpdate) {
+        if (!this.pinsEnabled || !this.pins.length) {
+          this.cb.onPinsUpdate([]);
+        } else {
+          const w = this.canvas.clientWidth;
+          const h = this.canvas.clientHeight;
+          const projected = this.pins.map((p) => {
+            const isVis = p.meshes.some((m) => m.visible);
+            const v = p.pos.clone().project(this.camera);
+            return {
+              id: p.id,
+              label: p.label,
+              x: (v.x * 0.5 + 0.5) * w,
+              y: (-v.y * 0.5 + 0.5) * h,
+              visible: isVis && v.z < 1 && v.x >= -0.95 && v.x <= 0.95 && v.y >= -0.95 && v.y <= 0.95
+            };
+          });
+          this.cb.onPinsUpdate(projected);
+        }
+      }
+    };
+    tick();
+  }
+}

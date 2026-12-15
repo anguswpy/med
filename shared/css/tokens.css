@@ -1,0 +1,138 @@
+/* Editorial Clinical Studio — Unified Design Tokens */
+:root {
+  --font-display: 'Newsreader', Georgia, Cambria, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light Mode (Default Editorial Paper) */
+  --bg-ground: #F5F5F2;
+  --bg-sheet: #FFFFFF;
+  --bg-subtle: #ECEEE9;
+  --bg-elevated: #FFFFFF;
+  --border-rule: #E2E5DF;
+  --border-strong: #C9CFC6;
+
+  --ink-primary: #141A1F;
+  --ink-secondary: #52606B;
+  --ink-muted: #76848F;
+
+  /* Default Hub Accent (Clinical Slate-Teal) */
+  --accent: #145E6E;
+  --accent-hover: #0E4855;
+  --accent-soft: #E7F3F6;
+  --accent-ink: #0D424E;
+
+  /* Semantic Tokens */
+  --sage: #1B6B56;
+  --sage-soft: #E8F5F0;
+  --ochre: #9A6316;
+  --ochre-soft: #FBF4E6;
+  --crimson: #B42318;
+  --crimson-soft: #FEF0EE;
+
+  /* 3D Viewport (Always Studio Dark for Specimen Contrast) */
+  --stage-bg: #0A0F14;
+  --stage-surface: #131B22;
+  --stage-border: #24303B;
+  --stage-ink: #EDF2F5;
+  --stage-muted: #8FA0AD;
+
+  --shadow-sm: 0 1px 2px rgba(20, 26, 31, 0.05);
+  --shadow-md: 0 6px 20px rgba(20, 26, 31, 0.07);
+  --shadow-lg: 0 16px 40px rgba(20, 26, 31, 0.14);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --topbar-h: 56px;
+}
+
+html.dark {
+  --bg-ground: #0D1216;
+  --bg-sheet: #151C22;
+  --bg-subtle: #1C252D;
+  --bg-elevated: #1B232B;
+  --border-rule: #242F38;
+  --border-strong: #344350;
+
+  --ink-primary: #EDF1F3;
+  --ink-secondary: #93A3B0;
+  --ink-muted: #6C7D8B;
+
+  --accent: #4DC2D8;
+  --accent-hover: #6ED0E2;
+  --accent-soft: rgba(77, 194, 216, 0.14);
+  --accent-ink: #8CE0EF;
+
+  --sage: #52BD9F;
+  --sage-soft: rgba(82, 189, 159, 0.14);
+  --ochre: #E2AC54;
+  --ochre-soft: rgba(226, 172, 84, 0.14);
+  --crimson: #F97066;
+  --crimson-soft: rgba(249, 112, 102, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+
+/* Per-Course Accent Overrides */
+[data-course="medu1110"] {
+  --accent: #145E6E;
+  --accent-hover: #0E4855;
+  --accent-soft: #E7F3F6;
+  --accent-ink: #0D424E;
+}
+html.dark[data-course="medu1110"] {
+  --accent: #4DC2D8;
+  --accent-hover: #70D0E2;
+  --accent-soft: rgba(77, 194, 216, 0.14);
+  --accent-ink: #92E2F0;
+}
+
+[data-course="medf1010"] {
+  --accent: #6B2146;
+  --accent-hover: #531735;
+  --accent-soft: #F7EEF2;
+  --accent-ink: #531735;
+}
+html.dark[data-course="medf1010"] {
+  --accent: #D07AA4;
+  --accent-hover: #DE95B9;
+  --accent-soft: rgba(208, 122, 164, 0.15);
+  --accent-ink: #EAB6CF;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-ground);
+  color: var(--ink-primary);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.large-text { font-size: 17px; }
+body.reduced-motion * { transition: none !important; animation: none !important; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hidden { display: none !important; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.display { font-family: var(--font-display); font-optical-sizing: auto; }

@@ -1,5 +1,5 @@
 window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [] };
-window.MEDU.units['02'] = {
+export const UNIT = {
   id: '02',
   shortTitle: 'Cardiovascular',
   title: 'Cardiovascular System: Heart and Circulation',

@@ -1,5 +1,5 @@
 window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [] };
-window.MEDU.units['03'] = {
+export const UNIT = {
   id: '03',
   shortTitle: 'Lymphatic',
   title: 'Lymphatic System: Body Defence',

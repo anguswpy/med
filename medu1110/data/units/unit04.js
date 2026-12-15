@@ -1,5 +1,5 @@
 window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [] };
-window.MEDU.units['04'] = {
+export const UNIT = {
   id: '04',
   shortTitle: 'Nervous',
   title: 'Nervous System: Brain, Coordination & Control',

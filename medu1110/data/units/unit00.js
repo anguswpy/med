@@ -1,5 +1,5 @@
 window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [] };
-window.MEDU.units['00'] = {
+export const UNIT = {
   id: '00',
   shortTitle: 'Terminology',
   title: 'Anatomical Terminology & Planes of Sectioning',

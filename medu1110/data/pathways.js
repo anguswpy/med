@@ -1,7 +1,6 @@
 /* MEDU1110 Systemic Anatomy — Anatomical Pathway Sequencer (16 Pathways)
    With verified Lecture Slide page references & CUHK Past Paper Year + Q# tags */
-window.MEDU = window.MEDU || {};
-window.MEDU.pathways = [
+export const PATHWAYS = [
   {
     "id": "PW-01",
     "unit": "02",

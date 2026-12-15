@@ -1,5 +1,5 @@
 window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [] };
-window.MEDU.units['07'] = {
+export const UNIT = {
   id: '07',
   shortTitle: 'Urogenital',
   title: 'Urogenital System: Waste Elimination & Reproduction',

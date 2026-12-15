@@ -1,5 +1,5 @@
 window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [] };
-window.MEDU.units['06'] = {
+export const UNIT = {
   id: '06',
   shortTitle: 'Digestive',
   title: 'Digestive System: Organs & Energy Supply',

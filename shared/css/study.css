@@ -1,0 +1,338 @@
+/* Editorial Lecture Notes, Exam Radar, Cloze Blur, Split-Screen Assist & Practice */
+.course-shell {
+  display: flex;
+  min-height: calc(100vh - var(--topbar-h));
+}
+
+.course-rail {
+  width: 268px;
+  flex-shrink: 0;
+  background: var(--bg-sheet);
+  border-right: 1px solid var(--border-rule);
+  padding: 14px 10px;
+  position: sticky;
+  top: var(--topbar-h);
+  height: calc(100vh - var(--topbar-h));
+  overflow-y: auto;
+}
+
+.rail-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding: 10px 10px 4px;
+}
+
+.rail-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.rail-item:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+.rail-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.rail-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.8;
+  margin-right: 4px;
+}
+
+.rail-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+.rail-badge.is-saq { background: var(--ochre-soft); color: var(--ochre); font-weight: 600; }
+
+.course-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.lecture-pane {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px 64px;
+}
+
+.lecture-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Split-Screen Assist Drawer */
+.assist-drawer {
+  width: 46%;
+  min-width: 400px;
+  max-width: 680px;
+  background: var(--stage-bg);
+  color: var(--stage-ink);
+  border-left: 1px solid var(--border-rule);
+  position: sticky;
+  top: var(--topbar-h);
+  height: calc(100vh - var(--topbar-h));
+  display: flex;
+  flex-direction: column;
+}
+
+.assist-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--stage-surface);
+  border-bottom: 1px solid var(--stage-border);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.assist-drawer-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: auto;
+}
+
+/* Lecture Header & Assist Bar */
+.lec-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+.pill-accent { background: var(--accent-soft); color: var(--accent-ink); }
+.pill-sage { background: var(--sage-soft); color: var(--sage); }
+.pill-ochre { background: var(--ochre-soft); color: var(--ochre); }
+.pill-crimson { background: var(--crimson-soft); color: var(--crimson); }
+
+.lec-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.lec-sub {
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  margin: 0 0 18px;
+}
+
+.assist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-md);
+  margin-bottom: 22px;
+}
+
+/* Callout Cards: Exam Radar, Cut Watch, Senior Tip, Tutorial Case */
+.callout-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-rule);
+  background: var(--bg-sheet);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.callout-card.is-radar { border-left: 4px solid var(--accent); }
+.callout-card.is-cut { border-left: 4px solid var(--crimson); background: var(--crimson-soft); }
+.callout-card.is-pearl { border-left: 4px solid var(--ochre); background: var(--ochre-soft); }
+.callout-card.is-tutorial { border-left: 4px solid var(--sage); }
+
+.callout-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.note-section {
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+.note-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.note-section-title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.note-cite {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.note-bullets {
+  margin: 0;
+  padding-left: 20px;
+}
+.note-bullets li { margin-bottom: 7px; }
+
+/* Cloze / Skim-Blur */
+.cloze-term {
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 0 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.blur-active .cloze-term:not(.is-revealed) {
+  filter: blur(5px);
+  user-select: none;
+}
+
+/* Cross-Course Bridge */
+.bridge-strip {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.bridge-card {
+  display: block;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-rule);
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+.bridge-card:hover { border-color: var(--accent); text-decoration: none; }
+
+/* Tables */
+.med-table-wrap { overflow-x: auto; margin: 12px 0; }
+.med-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.med-table th, .med-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-rule);
+}
+.med-table th {
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-ground);
+}
+
+/* Overview & Practice Cards */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.unit-card {
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+@media (max-width: 960px) {
+  .course-rail { display: none; }
+  .course-rail.is-open {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: var(--topbar-h);
+    z-index: 50;
+    box-shadow: var(--shadow-lg);
+  }
+  .lecture-pane { padding: 20px 16px 48px; }
+  .assist-drawer {
+    position: fixed;
+    inset: var(--topbar-h) 0 0 0;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    z-index: 45;
+  }
+}

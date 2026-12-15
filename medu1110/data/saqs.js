@@ -1,7 +1,6 @@
 /* MEDU1110 Systemic Anatomy — CUHK End-of-Term SAQ Studio (16 Structured SAQs)
    With verified Lecture Slide page references & CUHK Past Paper Year + Q# tags */
-window.MEDU = window.MEDU || {};
-window.MEDU.saqs = [
+export const SAQS = [
   {
     "id": "SAQ-01",
     "unit": "01",

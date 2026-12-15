@@ -1,5 +1,5 @@
 window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [] };
-window.MEDU.units['05'] = {
+export const UNIT = {
   id: '05',
   shortTitle: 'Musculoskeletal',
   title: 'Musculoskeletal System: Body Support & Movement',

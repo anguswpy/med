@@ -1,5 +1,5 @@
 window.MEDU = window.MEDU || { units: {}, mcqs: [], pathways: [], saqs: [], blueprint: null };
-window.MEDU.blueprint = {
+export const BLUEPRINT = {
   courseCode: 'MEDU1110',
   title: 'Systemic Anatomy',
   term: '2026–27 Term 1 (CUHK Medicine)',
