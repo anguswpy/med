@@ -37,19 +37,23 @@
 }
 
 .read-progress-track {
-  position: sticky;
-  top: var(--topbar-h);
-  z-index: 30;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
   height: 3px;
   width: 100%;
   background: transparent;
+  pointer-events: none;
 }
 
 .read-progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--accent);
-  transition: width 0.15s ease;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #ffffff));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: width 0.12s var(--ease-out);
 }
 
 .sec-jump-strip {
@@ -526,6 +530,7 @@
 
 /* Tables & Schematics */
 .schematic-frame {
+  --teal: #145E6E;
   --teal-soft: #E5F1F4;
   --teal-dark: #134552;
   --surface-subtle: #EEF2F5;
@@ -537,6 +542,17 @@
   padding: 14px;
   border: 1px solid var(--border-rule);
   overflow-x: auto;
+}
+html.dark .schematic-frame {
+  --teal: #5CD6EB;
+  --teal-soft: rgba(92, 214, 235, 0.13);
+  --teal-dark: #93E6F4;
+  --surface-subtle: #182332;
+  --ink-primary: #F2F5F7;
+  --ink-secondary: #A6B5C3;
+  background: #101823;
+  color: #F2F5F7;
+  border-color: var(--border-rule);
 }
 
 .med-table-wrap { overflow-x: auto; margin: 12px 0; }
@@ -566,9 +582,9 @@
 .unit-card {
   background: var(--bg-sheet);
   border: 1px solid var(--border-rule);
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   box-shadow: var(--shadow-sm), var(--specular-top);
-  padding: 16px 18px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -632,12 +648,12 @@
 }
 
 .course-feature-card {
-  background: var(--bg-sheet);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--bg-sheet)) 0%, var(--bg-sheet) 36%);
   border: 1px solid var(--border-rule);
   border-top: 3px solid var(--accent);
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   box-shadow: var(--shadow-sm), var(--specular-top);
-  padding: 20px 22px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;

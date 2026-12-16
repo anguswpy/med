@@ -3,7 +3,7 @@ export const UNIT = {
   id: '01',
   shortTitle: 'Respiratory',
   title: 'Respiratory System: Lung and Breathing',
-  subtitle: 'Dr Maria SM Wai · 25 Slides + Practical Checklist',
+  subtitle: '25 Slides + Practical Checklist',
   primarySource: '01 Slides (25p) + 2025 PP (63 MCQs)',
   examWeight: 'High (~14%)',
   tagline: 'Airway divisions, mucociliary clearance, larynx, lung fissures, pleura, and breathing muscles.',

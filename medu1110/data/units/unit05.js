@@ -3,7 +3,7 @@ export const UNIT = {
   id: '05',
   shortTitle: 'Musculoskeletal',
   title: 'Musculoskeletal System: Body Support & Movement',
-  subtitle: 'Dr WK Wong · 43 Slides + Practical Checklist',
+  subtitle: '43 Slides + Practical Checklist',
   primarySource: '05 Slides (43p) + 2025 PP (87 MCQs)',
   examWeight: 'High (~15%)',
   tagline: 'Bone classification & ossification, 3 cartilages, joint types, muscle innervation rules, bursae & fasciae.',

@@ -3,7 +3,7 @@ export const UNIT = {
   id: '00',
   shortTitle: 'Terminology',
   title: 'Anatomical Terminology & Planes of Sectioning',
-  subtitle: 'Dr Maria SM Wai · Self-Study Micromodule',
+  subtitle: 'Self-Study Micromodule',
   primarySource: 'Terminology Micromodule + Midterm Q1–3',
   examWeight: 'Foundation (~5%)',
   tagline: 'Anatomical position, directional pairs, and sagittal/coronal/transverse planes.',

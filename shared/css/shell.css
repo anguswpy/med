@@ -244,12 +244,6 @@ html.dark .cuhk-logo-img {
   color: var(--ink-muted);
 }
 
-/* Focus Mode hides distractions */
-body.focus-mode .med-topbar-right .hud-chip,
-body.focus-mode .course-rail {
-  display: none !important;
-}
-
 /* Dynamic Island Command Palette (⌘K) */
 .di-backdrop {
   position: fixed;

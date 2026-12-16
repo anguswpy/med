@@ -85,7 +85,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             </button>
             <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Export PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-drill-lec">Practice ${lec.code}</button>
-            ${lec.studio ? `<a class="btn btn-sm btn-secondary" href="${lec.studio}">Mastery Studio ↗</a>` : ''}
           </div>
 
           ${c.core ? `

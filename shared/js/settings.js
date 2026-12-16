@@ -1,11 +1,8 @@
-// System-Wide Settings Engine (Dark Mode Default, Focus, Large Text, Reduced Motion, FSRS)
+// System-Wide Settings Engine (Dark Mode Default, Retention, Daily Goal)
 const SETTINGS_KEY = 'med_settings_v1';
 
 const DEFAULTS = {
   theme: 'dark',
-  focusMode: false,
-  largeText: false,
-  reducedMotion: false,
   railCollapsed: false,
   retention: 0.9,
   dailyGoal: 50
@@ -25,11 +22,6 @@ export function applySettings(s = getSettings()) {
   try {
     localStorage.setItem('medf1010_theme', isDark ? 'dark' : 'light');
   } catch { /* ignore */ }
-  if (document.body) {
-    document.body.classList.toggle('focus-mode', !!s.focusMode);
-    document.body.classList.toggle('large-text', !!s.largeText);
-    document.body.classList.toggle('reduced-motion', !!s.reducedMotion);
-  }
   window.dispatchEvent(new CustomEvent('med:settingschange', { detail: s }));
 }
 

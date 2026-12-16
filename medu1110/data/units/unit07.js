@@ -3,7 +3,7 @@ export const UNIT = {
   id: '07',
   shortTitle: 'Urogenital',
   title: 'Urogenital System: Waste Elimination & Reproduction',
-  subtitle: 'Dr Maria SM Wai · 52 Slides + Descent of Testes Micromodule',
+  subtitle: '52 Slides + Descent of Testes Micromodule',
   primarySource: '07 Slides (52p) + 2025 PP (85 MCQs)',
   examWeight: 'Very High (~17%)',
   tagline: 'Retroperitoneal kidneys & nephrons, ureteric constrictions, inguinal canal, pelvic pouches & perineum.',

@@ -48,7 +48,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
       { id: 'pp', label: 'Past Papers / Mock' },
       { id: 'saqpool', label: 'SAQ Pool (L06–L12)' },
       { id: 'mistakes', label: `Mistakes (${store.getMistakeIds().length})` },
-      { id: 'due', label: 'FSRS Due' },
+      { id: 'due', label: 'Due' },
       { id: 'unseen', label: 'Unseen' }
     ];
     const statusPills = statusOpts.map(s => `
@@ -180,7 +180,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
           <ul class="note-bullets" style="font-size:.9rem">${units || parts || `<li>${it.explanation || it.modelAnswer || 'Review lecture notes for full marking points.'}</li>`}</ul>
         </div>
         <div class="fsrs-bar">
-          <span class="mono" style="font-size:.78rem;color:var(--ink-muted);align-self:center">FSRS Rate:</span>
+          <span class="mono" style="font-size:.78rem;color:var(--ink-muted);align-self:center">Rate Recall:</span>
           <button class="btn btn-sm btn-secondary" data-rate="1">Again</button>
           <button class="btn btn-sm btn-secondary" data-rate="2">Hard</button>
           <button class="btn btn-sm btn-primary" data-rate="3">Good</button>

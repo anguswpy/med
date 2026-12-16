@@ -79,21 +79,9 @@ export function mountShell({
             <span>Dark Mode</span>
             <input type="checkbox" class="med-switch" id="set-dark" ${s.theme !== 'light' ? 'checked' : ''} />
           </label>
-          <label class="settings-row">
-            <span>Focus Mode (F)</span>
-            <input type="checkbox" class="med-switch" id="set-focus" ${s.focusMode ? 'checked' : ''} />
-          </label>
-          <label class="settings-row">
-            <span>Large Text</span>
-            <input type="checkbox" class="med-switch" id="set-large" ${s.largeText ? 'checked' : ''} />
-          </label>
-          <label class="settings-row">
-            <span>Reduced Motion</span>
-            <input type="checkbox" class="med-switch" id="set-motion" ${s.reducedMotion ? 'checked' : ''} />
-          </label>
           <div class="settings-divider"></div>
           <label class="settings-row">
-            <span>FSRS Retention</span>
+            <span>Review Retention</span>
             <select id="set-retention">
               <option value="0.85" ${s.retention === 0.85 ? 'selected' : ''}>85%</option>
               <option value="0.9" ${s.retention === 0.9 ? 'selected' : ''}>90%</option>
@@ -181,9 +169,6 @@ export function mountShell({
   window.addEventListener('resize', () => moveIndicator(header.querySelector('.course-tab.is-active')));
 
   header.querySelector('#set-dark').addEventListener('change', e => updateSettings({ theme: e.target.checked ? 'dark' : 'light' }));
-  header.querySelector('#set-focus').addEventListener('change', e => updateSettings({ focusMode: e.target.checked }));
-  header.querySelector('#set-large').addEventListener('change', e => updateSettings({ largeText: e.target.checked }));
-  header.querySelector('#set-motion').addEventListener('change', e => updateSettings({ reducedMotion: e.target.checked }));
   header.querySelector('#set-retention').addEventListener('change', e => updateSettings({ retention: parseFloat(e.target.value) }));
   header.querySelector('#set-goal').addEventListener('change', e => updateSettings({ dailyGoal: parseInt(e.target.value, 10) }));
 
@@ -210,14 +195,6 @@ export function mountShell({
     reader.readAsText(file);
   });
 
-  document.addEventListener('keydown', e => {
-    if (e.key.toLowerCase() === 'f' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
-      const next = !getSettings().focusMode;
-      updateSettings({ focusMode: next });
-      header.querySelector('#set-focus').checked = next;
-    }
-  });
-
   function updateHud() {
     if (!store) return;
     const cur = getSettings();
@@ -230,9 +207,6 @@ export function mountShell({
   window.addEventListener('med:settingschange', e => {
     const cur = e.detail;
     header.querySelector('#set-dark').checked = cur.theme !== 'light';
-    header.querySelector('#set-focus').checked = !!cur.focusMode;
-    header.querySelector('#set-large').checked = !!cur.largeText;
-    header.querySelector('#set-motion').checked = !!cur.reducedMotion;
     updateHud();
   });
 

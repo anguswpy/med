@@ -3,7 +3,7 @@ export const UNIT = {
   id: '03',
   shortTitle: 'Lymphatic',
   title: 'Lymphatic System: Body Defence',
-  subtitle: 'Dr Josephine Lau · Flipped Classroom (Post-Lecture Note + Updated Doc)',
+  subtitle: 'Flipped Classroom (Post-Lecture Note + Updated Doc)',
   primarySource: '03 Postlecture Note (7p) + Updated Doc + PP (18 MCQs)',
   examWeight: 'Focused (~8%)',
   tagline: 'Lymph formation, unidirectional flow, thoracic vs. right lymphatic duct, and primary/secondary organs.',

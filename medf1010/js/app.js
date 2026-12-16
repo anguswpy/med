@@ -6,7 +6,7 @@ import { LECTURES } from '../data/lectures-index.js';
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { renderStudyView } from './study-view.js';
 import { renderPracticeView } from './practice-view.js';
-import { mountUnifiedLabsStudio, cleanupMedf3D } from './labs-host.js';
+import { cleanupMedf3D } from './labs-host.js';
 
 const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS];
 const courseMeta = COURSES.find(c => c.id === 'medf1010');
@@ -54,7 +54,7 @@ function renderOverview() {
         <div>
           <span class="pill pill-accent">MEDF1010 · Health Sciences I</span>
           <h1 class="display" style="margin:6px 0 4px;font-size:1.85rem">
-            ${mistakes.length >= 3 ? `Clear ${mistakes.length} Mistake Notebook items` : due.length > 0 ? `Review ${due.length} Due FSRS Cards` : `Continue ${currentLecture} (High-Yield SAQ Pool)`}
+            ${mistakes.length >= 3 ? `Clear ${mistakes.length} Mistake Notebook items` : due.length > 0 ? `Review ${due.length} Due Cards` : `Continue ${currentLecture} (High-Yield SAQ Pool)`}
           </h1>
           <p style="margin:0;color:var(--ink-secondary);font-size:.92rem">
             Final: 60 MCQs (L01–L05: 11, L06–L12: 49) + 4×10-mark SAQs (from L06–L12)
@@ -68,7 +68,7 @@ function renderOverview() {
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn-primary" id="ov-drill-saq">Drill SAQ Pool (L06–L12)</button>
-            <button class="btn btn-secondary" id="ov-open-3d">Open 3D Molecular Studio</button>
+            <button class="btn btn-secondary" id="ov-open-lec">Open Lecture</button>
           </div>
         </div>
       </section>
@@ -78,7 +78,7 @@ function renderOverview() {
   `;
 
   main.querySelector('#ov-drill-saq').addEventListener('click', () => switchTab('practice', { mode: 'saq' }));
-  main.querySelector('#ov-open-3d').addEventListener('click', () => switchTab('tools'));
+  main.querySelector('#ov-open-lec').addEventListener('click', () => switchTab('study'));
   main.querySelectorAll('[data-open-lec]').forEach(b => b.addEventListener('click', () => {
     currentLecture = b.dataset.openLec;
     switchTab('study');
@@ -113,7 +113,7 @@ function switchTab(tab, opts = {}) {
       onHudUpdate: () => shell.updateHud()
     });
   } else if (tab === 'tools') {
-    mountUnifiedLabsStudio(main, { lectures: LECTURES, initialLab: opts.lab || 'L11_signaling' });
+    switchTab('study');
   }
 }
 

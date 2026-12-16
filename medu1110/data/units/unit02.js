@@ -3,7 +3,7 @@ export const UNIT = {
   id: '02',
   shortTitle: 'Cardiovascular',
   title: 'Cardiovascular System: Heart and Circulation',
-  subtitle: 'Dr Josephine Lau · 34 Slides + Practical Checklist',
+  subtitle: '34 Slides + Practical Checklist',
   primarySource: '02 Slides (34p) + 2025 PP (69 MCQs)',
   examWeight: 'High (~15%)',
   tagline: 'Heart chambers, valves & auscultation sites, coronary supply, great vessels, and anastomoses.',

@@ -3,7 +3,7 @@ export const UNIT = {
   id: '04',
   shortTitle: 'Nervous',
   title: 'Nervous System: Brain, Coordination & Control',
-  subtitle: 'Dr Sam HK Poon · 49 Slides + Practical Checklist',
+  subtitle: '49 Slides + Practical Checklist',
   primarySource: '04 Slides (49p) + 2025 PP (99 MCQs)',
   examWeight: 'Very High (~18%)',
   tagline: 'Glia, spinal cord horns & tracts, UMN vs. LMN, ANS, meninges/CSF, limbic & basal ganglia.',

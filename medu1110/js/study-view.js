@@ -67,7 +67,10 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           <span class="pill pill-accent" style="margin-right:6px">Interactive Organ Lab</span>
           <strong style="font-size:.94rem">${simTool.label}</strong>
         </div>
-        <button class="btn btn-sm btn-primary" id="btn-inline-lab-toggle">Launch Lab</button>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-secondary" id="btn-inline-lab-3d">3D-Synced ↗</button>
+          <button class="btn btn-sm btn-primary" id="btn-inline-lab-toggle">Launch Lab</button>
+        </div>
       </div>
       <div id="medu-inline-lab-body" class="hidden" style="padding:14px;background:var(--bg-ground);color:var(--ink-primary)"></div>
     </section>
@@ -120,7 +123,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     <div class="note-section">
       <div class="note-section-head">
         <h3 class="note-section-title">${unit.schematicTitle || 'Schematic Overview'}</h3>
-        <span class="note-cite">Dual-Coding Diagram</span>
+        <span class="note-cite">Schematic</span>
       </div>
       <div class="schematic-frame">${unit.schematicSvg}</div>
     </div>
@@ -175,7 +178,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
             <span class="pill pill-accent">Unit ${unit.id} · ${unit.shortTitle}</span>
             <span class="pill">${unit.examWeight || 'Core'}</span>
-            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${unit.subtitle || ''}</span>
+            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${(unit.subtitle || '').replace(/^(Dr|Prof\.?)\s+[^·]+·\s*/i, '')}</span>
           </div>
           <h1 class="lec-title">${unit.title}</h1>
           <p class="lec-sub">${unit.tagline || ''}</p>
@@ -280,7 +283,11 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   }
 
   const inlineLabBtn = container.querySelector('#btn-inline-lab-toggle');
+  const inlineLab3dBtn = container.querySelector('#btn-inline-lab-3d');
   const inlineLabBody = container.querySelector('#medu-inline-lab-body');
+  if (inlineLab3dBtn && simTool) {
+    inlineLab3dBtn.addEventListener('click', () => onOpenFullTool(`sim:${simTool.simId}`));
+  }
   if (inlineLabBtn && inlineLabBody && simTool) {
     let labOpen = false;
     let labMounted = false;

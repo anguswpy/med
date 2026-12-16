@@ -68,11 +68,11 @@ root.innerHTML = `
     <section class="hub-masthead">
       <div>
         <span class="pill pill-accent">CUHK MBChB · Year 1</span>
-        <h1 class="display" style="font-size:clamp(1.9rem,3.4vw,2.65rem);margin:8px 0 8px;line-height:1.12">
-          Editorial Clinical Study Hub
+        <h1 class="display" style="font-size:clamp(2.25rem,4.2vw,3.15rem);margin:8px 0 8px;line-height:1.06">
+          CUHK Medicine
         </h1>
         <p style="max-width:620px;color:var(--ink-secondary);margin:0;font-size:.98rem">
-          Lecture-first &amp; exam-oriented workspaces for each course, backed by FSRS-4.5 active recall, past-paper radars, 3D anatomy &amp; molecular models, and physiological simulators.
+          Lecture notes, exam practice, 3D anatomy &amp; interactive labs.
         </p>
       </div>
       <div class="hub-kpi-strip" aria-label="Study Queue Summary">
@@ -89,7 +89,6 @@ root.innerHTML = `
     <section>
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
         <h2 class="display" style="margin:0;font-size:1.3rem">Upcoming Courses</h2>
-        <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">Extensible via shared/js/registry.js</span>
       </div>
       <div class="planned-list">${plannedCards}</div>
     </section>

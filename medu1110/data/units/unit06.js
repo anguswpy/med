@@ -3,7 +3,7 @@ export const UNIT = {
   id: '06',
   shortTitle: 'Digestive',
   title: 'Digestive System: Organs & Energy Supply',
-  subtitle: 'Dr Josephine Lau · 43 Slides + GI Handout',
+  subtitle: '43 Slides + GI Handout',
   primarySource: '06 Slides (43p) + 2025 PP (95 MCQs)',
   examWeight: 'Very High (~18%)',
   tagline: 'Oral cavity & salivary ducts, 4 GI layers, peritoneum, stomach/SI/LI specializations, liver & portal hypertension.',
