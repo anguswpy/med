@@ -9,7 +9,7 @@ export const COURSES = [
     accent: '#145E6E',
     status: 'active',
     examSummary: 'Midterm 20% (25 MCQ + 1 SAQ) · Final 80% (60 MCQ + 4 SAQ)',
-    description: '8 organ systems (00–07), practical specimen checklists, 3D Z-Anatomy atlas with clipping slicer, 8 organ simulators & 3D Recall.',
+    description: '8 organ systems (00–07), practical specimen checklists, 3D Body with cross-section slicer, 8 organ simulators & 3D Recall.',
     storageKey: 'med_progress_v2_medu1110',
     legacyKey: 'medu1110_platform_v1'
   },
@@ -22,7 +22,7 @@ export const COURSES = [
     accent: '#6B2146',
     status: 'active',
     examSummary: 'Final: 60 MCQ (L01–L05: 11, L06–L12: 49) + 4×10-mark SAQ (L06–L12)',
-    description: '12 molecular & cellular lectures, 3 SAQ tutorials, 440+ practice questions, 16 3D molecular scenes & 4 2D labs.',
+    description: '12 molecular & cellular lectures, 3 SAQ tutorials, 440+ practice questions, 16 3D molecular scenes & 3 2D labs.',
     storageKey: 'med_progress_v2_medf1010',
     legacyKey: 'medf1010_study_bench_v1'
   },

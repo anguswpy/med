@@ -47,7 +47,7 @@ export const SEARCH_ITEMS = [
     keywords: clean(s.prompt),
     href: `/medu1110/#practice/saq/${s.id}`
   })),
-  { course: 'medu1110', kind: '3D Atlas', badge: '3D Atlas', title: 'Full-Body 3D Z-Anatomy Atlas', sub: 'Layers, Clipping Slicer (T4–L4) & CT Slab', keywords: '3d atlas skeleton visceral cardiovascular nervous muscular', href: '/medu1110/#tools/atlas' },
+  { course: 'medu1110', kind: 'Anatomy Lab', badge: '3D Body', title: 'Full-Body 3D Anatomy', sub: 'Layers, Cross-Section Slicer (T4–L4) & CT Mode', keywords: '3d body anatomy lab skeleton visceral cardiovascular nervous muscular', href: '/medu1110/#tools/atlas' },
   { course: 'medu1110', kind: 'Simulator', badge: 'Unit 02 · Lab', title: 'Heart: Cardiac Cycle, ECG & PV Loop', sub: 'Interactive 3D/2D Physiology', keywords: 'heart ecg pv loop valves auscultation', href: '/medu1110/#unit/02' },
   { course: 'medu1110', kind: 'Simulator', badge: 'Unit 03 · Lab', title: 'Hematopoiesis: Bone Marrow & Blood Cells', sub: 'Live 2D Marrow Niche', keywords: 'rbc wbc platelet hematocrit anemia', href: '/medu1110/#unit/03' },
   { course: 'medu1110', kind: 'Simulator', badge: 'Unit 07 · Lab', title: 'Kidney & Nephron Simulator', sub: 'Filtration, Countercurrent & ADH', keywords: 'kidney nephron glomerulus loop of henle', href: '/medu1110/#unit/07' },

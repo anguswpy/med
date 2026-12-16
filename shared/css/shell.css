@@ -168,10 +168,14 @@ html.dark .cuhk-logo-img {
   display: flex;
   align-items: center;
   gap: 2px;
+  height: 32px;
   padding: 3px;
-  border-radius: 10px;
-  background: var(--bg-ground);
+  border-radius: 9px;
+  background: var(--btn-sec-bg);
   border: 1px solid var(--border-rule);
+  box-shadow: var(--specular-top), var(--shadow-sm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -184,7 +188,7 @@ html.dark .cuhk-logo-img {
   top: 3px;
   bottom: 3px;
   left: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   background: var(--bg-sheet);
   box-shadow: var(--shadow-sm), var(--specular-top);
   border: 1px solid var(--border-rule);
@@ -192,17 +196,25 @@ html.dark .cuhk-logo-img {
   pointer-events: none;
   z-index: 0;
 }
+html.dark .tab-indicator {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 3px rgba(0, 0, 0, 0.25);
+}
 
 .course-tab {
   position: relative;
   z-index: 1;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
   background: transparent;
   border: none;
-  padding: 6px 11px;
-  font-size: 0.83rem;
+  padding: 0 11px;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--ink-secondary);
-  border-radius: 7px;
+  border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
   transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);

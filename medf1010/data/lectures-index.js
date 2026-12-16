@@ -41,7 +41,6 @@ const LECTURE_META = {
     seniorTips: ['Cyanide blocks Complex IV (cytochrome c oxidase); Uncouplers (DNP/UCP1) dissipate H⁺ gradient as heat without stopping O₂ consumption.']
   },
   L6: {
-    lab2d: { id: 'LipoproteinLab', label: 'Lipoprotein Size & Density Lab' },
     scenes: [{ ch: 'L06', lab: 'L06_lipo', label: 'Chylomicron → VLDL → LDL → HDL' }],
     figures: [{ src: './assets/figures/l06_lipo.jpg', caption: 'Properties of Lipoprotein Classes (S06 p.20)' }],
     seniorTips: ['2025–26 SAQ1: Familial Hypercholesterolemia = defective LDL receptor → high LDL (cholesterol-rich, lower density than HDL) → tendon/knee xanthomas; Statins competitively inhibit HMG-CoA reductase.']

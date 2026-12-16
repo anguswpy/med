@@ -228,7 +228,7 @@ function applySystemPreset(viewer, systemId) {
   else viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
 }
 
-async function ensureViewer(canvas, callbacks = {}) {
+async function ensureViewer(canvas, callbacks = {}, onProgress = null) {
   if (!activeLookup) activeLookup = new AnatomyLookup();
   await activeLookup.init();
   if (activeViewer) cleanupTools();
@@ -236,7 +236,7 @@ async function ensureViewer(canvas, callbacks = {}) {
   activeViewer.setStageTheme(getSettings().theme === 'light' ? 'studio' : 'dark');
   const allLecKeys = LECTURE_STRUCTURES.flatMap(s => s.meshKeys || []);
   activeViewer.setLectureKeys(allLecKeys);
-  await activeViewer.loadAll();
+  await activeViewer.loadAll(onProgress);
   activeViewer.resize();
   activeViewer.applyVisibilityAndStyles();
   activeViewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
@@ -307,6 +307,46 @@ export async function mountSplitTool(container, tool) {
   await mountAnatomyStage(container, { initialSystemId: tool.systemId || 'all', compact: true });
 }
 
+function createLoaderHtml(id, title) {
+  return `
+    <div id="${id}" class="atlas-loader" role="status" aria-live="polite">
+      <div class="atlas-loader-head">
+        <span class="atlas-loader-orb" aria-hidden="true"></span>
+        <span class="atlas-loader-title">${title}</span>
+      </div>
+      <div class="atlas-loader-bar"><div class="atlas-loader-fill" data-lfill></div></div>
+      <div class="atlas-loader-meta">
+        <span data-lstep>Initializing…</span>
+        <span data-lpct>0%</span>
+      </div>
+    </div>
+  `;
+}
+
+function bindLoaderProgress(el) {
+  const fill = el?.querySelector('[data-lfill]');
+  const step = el?.querySelector('[data-lstep]');
+  const pctEl = el?.querySelector('[data-lpct]');
+  return (ratio, label) => {
+    const pct = Math.max(5, Math.min(100, Math.round(ratio * 100)));
+    if (fill) fill.style.width = `${pct}%`;
+    if (step && label) step.textContent = `Loading ${label}…`;
+    if (pctEl) pctEl.textContent = `${pct}%`;
+  };
+}
+
+function finishLoader(el) {
+  if (!el) return;
+  const fill = el.querySelector('[data-lfill]');
+  const step = el.querySelector('[data-lstep]');
+  const pctEl = el.querySelector('[data-lpct]');
+  if (fill) fill.style.width = '100%';
+  if (step) step.textContent = 'Ready';
+  if (pctEl) pctEl.textContent = '100%';
+  el.classList.add('is-done');
+  setTimeout(() => el.remove(), 250);
+}
+
 export async function mountFullToolsHub(container, initialTool = 'atlas') {
   cleanupTools();
   const isAtlasInit = initialTool === 'atlas' || initialTool.startsWith('atlas:');
@@ -346,7 +386,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
                 </div>
               </div>
               <div id="sim-3d-pins" class="atlas-pins-layer"></div>
-              <div id="sim-3d-loading" class="atlas-loading-pill">Loading 3D Specimen…</div>
+              ${createLoaderHtml('sim-3d-loading', 'Preparing 3D Specimen')}
               <canvas id="sim-3d-canvas" class="stage-canvas"></canvas>
             </div>
             <div id="sim-lab-pane" style="padding:16px;overflow-y:auto;background:var(--bg-ground);border-left:1px solid var(--border-rule)"></div>
@@ -354,10 +394,11 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         `;
         stage.querySelector('#sim-back-hub')?.addEventListener('click', () => openMode('sim'));
         const pinsEl = stage.querySelector('#sim-3d-pins');
+        const simLoadEl = stage.querySelector('#sim-3d-loading');
         const viewer = await ensureViewer(stage.querySelector('#sim-3d-canvas'), {
           onPinsUpdate: (proj) => renderPinsOverlay(pinsEl, proj)
-        });
-        stage.querySelector('#sim-3d-loading')?.remove();
+        }, bindLoaderProgress(simLoadEl));
+        finishLoader(simLoadEl);
         applySystemPreset(viewer, sysId);
         stage.querySelector('#sim-reset-cam')?.addEventListener('click', () => applySystemPreset(viewer, sysId));
         renderLab(sysId, stage.querySelector('#sim-lab-pane'), viewer);
@@ -375,7 +416,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       stage.innerHTML = `
         <div style="display:flex;height:100%;min-height:520px">
           <div style="flex:1;position:relative;min-height:520px">
-            <div id="recall-loading" class="atlas-loading-pill">Loading 3D Recall…</div>
+            ${createLoaderHtml('recall-loading', 'Preparing 3D Recall')}
             <div id="recall-pins-layer" class="atlas-pins-layer"></div>
             <canvas id="full-3d-canvas" class="stage-canvas"></canvas>
           </div>
@@ -383,6 +424,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         </div>
       `;
       const recallPinsEl = stage.querySelector('#recall-pins-layer');
+      const recallLoadEl = stage.querySelector('#recall-loading');
       const viewer = await ensureViewer(stage.querySelector('#full-3d-canvas'), {
         onSelect(info, mesh) {
           if (activeQuiz?.quizMode === 'speed') activeQuiz.handleSpeedClick(info, mesh);
@@ -390,8 +432,8 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         onPinsUpdate(proj) {
           renderPinsOverlay(recallPinsEl, proj);
         }
-      });
-      stage.querySelector('#recall-loading')?.remove();
+      }, bindLoaderProgress(recallLoadEl));
+      finishLoader(recallLoadEl);
       activeQuiz = new RecallQuiz(viewer, stage.querySelector('#full-quiz-panel'));
       activeQuiz.startQuestion();
       return;
@@ -482,7 +524,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           </div>
         </div>
 
-        <div id="atlas-loading" class="atlas-loading-pill">Loading 3D Z-Anatomy Atlas…</div>
+        ${createLoaderHtml('atlas-loading', compact ? 'Preparing 3D Specimen' : 'Preparing 3D Body')}
         <div id="atlas-pins-layer" class="atlas-pins-layer"></div>
         <div id="atlas-hover-tip" class="atlas-hover-tip hidden"></div>
         <aside id="atlas-inspector" class="atlas-inspector hidden" aria-live="polite"></aside>
@@ -548,8 +590,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
         }
         renderPinsOverlay(pinsEl, (proj || []).slice(0, 4));
       }
-    });
-    if (loadEl) loadEl.remove();
+    }, bindLoaderProgress(loadEl));
+    finishLoader(loadEl);
     viewer.pinsEnabled = false;
     viewer.setSlabEnabled(true);
 
@@ -1000,9 +1042,10 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     searchInp?.addEventListener('keydown', e => {
       if (e.key === 'Escape') searchRes?.classList.add('hidden');
     });
+    dockEl?.addEventListener('click', e => e.stopPropagation());
     stage.addEventListener('click', e => {
       if (!e.target.closest('.atlas-search-wrap')) searchRes?.classList.add('hidden');
-      if (openLayerPop && !e.target.closest('#ca-liquid-dock') && !e.target.closest('[data-dcaret]')) {
+      if (openLayerPop && !e.composedPath().includes(dockEl) && !e.target.closest('[data-dcaret]')) {
         openLayerPop = null;
         renderDock({ animate: true });
       }
