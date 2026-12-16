@@ -3,6 +3,7 @@ import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { getSettings, updateSettings } from '../../shared/js/settings.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
 import { mountNative3DScene, mount2DLab, cleanupMedf3D } from './labs-host.js';
+import { ICONS } from '../../shared/js/icons.js';
 
 let blurActive = false;
 let activePaneEl = null;
@@ -28,8 +29,11 @@ document.addEventListener('keydown', e => {
 function renderMindmapNode(node) {
   if (!node) return '';
   if (typeof node === 'string') return `<li>${node}</li>`;
-  const kids = (node.children || []).map(renderMindmapNode).join('');
-  return `<li><strong>${node.label || node.title || ''}</strong>${kids ? `<ul class="mindmap-list">${kids}</ul>` : ''}</li>`;
+  const list = node.branches || node.children || [];
+  const kids = list.map(renderMindmapNode).join('');
+  const sub = node.sub ? ` <span style="color:var(--ink-secondary);font-size:.84rem">— ${node.sub}</span>` : '';
+  const slides = node.slides ? ` <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">(${node.slides})</span>` : '';
+  return `<li><strong>${node.label || node.title || ''}</strong>${sub}${slides}${kids ? `<ul class="mindmap-list">${kids}</ul>` : ''}</li>`;
 }
 
 export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, initialTool = null, fromHref = null, fromLabel = null }) {
@@ -71,7 +75,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
       <aside class="course-rail ${collapsed ? 'is-collapsed' : ''}" id="medf-rail">
         <div class="rail-head-bar">
           <span class="mono" style="font-size:.72rem;font-weight:600;color:var(--ink-muted)">LECTURES (L01–L12)</span>
-          <button class="btn btn-sm btn-ghost" id="medf-rail-hide" title="Hide sidebar ([)">‹ Hide</button>
+          <button class="btn btn-sm btn-ghost" id="medf-rail-hide" title="Hide sidebar ([)">${ICONS.chevronLeft} Hide</button>
         </div>
         <div class="rail-group-label">Pre-Midterm Core (L01–L05)</div>
         ${coreGroup.map(renderRailBtn).join('')}
@@ -82,7 +86,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
         <div class="lecture-pane ${blurActive ? 'blur-active' : ''}" id="medf-lecture-pane">
           <div class="lecture-inner">
             <div class="lec-eyebrow">
-              <button class="btn btn-sm btn-secondary ${collapsed ? '' : 'hidden'}" id="medf-rail-open">☰ Lectures</button>
+              <button class="btn btn-sm btn-secondary rail-mobile-btn ${collapsed ? '' : 'hidden'}" id="medf-rail-open">${ICONS.menu} Lectures</button>
               ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
               <span class="pill pill-accent">${lec.code} · ${lec.mcqs} MCQs</span>
               ${lec.saqPool ? `<span class="pill pill-ochre">High-Yield SAQ Pool</span>` : `<span class="pill">Pre-Midterm Core</span>`}

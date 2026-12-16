@@ -7,13 +7,32 @@ import { renderLab, stopActiveLab } from '../engine/labs.js';
 import { renderSimulatorsHub, stopSimulatorsHub } from '../engine/simulators-hub.js';
 import { RecallQuiz } from '../engine/quiz.js';
 import { VIEW_PRESETS } from '../data/medu1110-curriculum.js';
+import { getSettings } from '../../shared/js/settings.js';
+
+const SIM_TO_SYSTEM = {
+  resp: 'respiratory',
+  cv: 'cardiovascular',
+  lym: 'lymphatic',
+  nerv: 'nervous',
+  msk: 'musculoskeletal',
+  gi: 'digestive',
+  dig: 'digestive',
+  kidney: 'urogenital',
+  ug: 'urogenital'
+};
 
 let activeViewer = null;
 let activeLookup = null;
 let resizeObs = null;
 
+window.addEventListener('med:settingschange', e => {
+  if (activeViewer) {
+    activeViewer.setStageTheme(e.detail.theme === 'light' ? 'studio' : 'dark');
+  }
+});
+
 export function cleanupTools() {
-  stopActiveLab();
+  stopActiveLab(activeViewer);
   stopSimulatorsHub();
   if (resizeObs) {
     resizeObs.disconnect();
@@ -28,7 +47,7 @@ export function cleanupTools() {
 function applySystemPreset(viewer, systemId) {
   const p = VIEW_PRESETS[systemId];
   if (!p) {
-    viewer.resetView();
+    viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
     return;
   }
   if (p.layers) {
@@ -37,7 +56,7 @@ function applySystemPreset(viewer, systemId) {
   if (p.camera && p.target) {
     viewer.flyTo(new THREE.Vector3(...p.camera), new THREE.Vector3(...p.target));
   } else {
-    viewer.resetView();
+    viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
   }
 }
 
@@ -46,10 +65,11 @@ async function ensureViewer(canvas) {
   await activeLookup.init();
   if (activeViewer) cleanupTools();
   activeViewer = new AnatomyViewer(canvas, activeLookup, {});
+  activeViewer.setStageTheme(getSettings().theme === 'light' ? 'studio' : 'dark');
   await activeViewer.loadAll();
   activeViewer.resize();
   activeViewer.applyVisibilityAndStyles();
-  activeViewer.resetView();
+  activeViewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
   resizeObs = new ResizeObserver(() => {
     if (activeViewer) activeViewer.resize();
   });
@@ -61,17 +81,18 @@ export async function mountSplitTool(container, tool) {
   cleanupTools();
   if (tool.type === 'diagram') {
     container.innerHTML = `<div id="split-diagram-wrap" style="padding:18px;background:var(--bg-sheet);color:var(--ink-primary);min-height:100%"></div>`;
-    renderDiagram(container.querySelector('#split-diagram-wrap'), tool.systemId, () => {});
+    renderDiagram(tool.systemId, container.querySelector('#split-diagram-wrap'), () => {});
     return;
   }
 
   if (tool.type === 'simulator') {
-    container.innerHTML = `<div id="split-sim-wrap" style="padding:16px;min-height:100%;color:var(--stage-ink)"></div>`;
+    container.innerHTML = `<div id="split-sim-wrap" style="padding:16px;min-height:100%;background:var(--bg-ground);color:var(--ink-primary)"></div>`;
     const wrap = container.querySelector('#split-sim-wrap');
     if (tool.simId === 'hema' || tool.simId === 'hub') {
-      renderSimulatorsHub(wrap, null);
+      renderSimulatorsHub(wrap, { onOpenSystemLab: (sysId) => renderLab(sysId, wrap, null) });
     } else {
-      renderLab(wrap, tool.simId, () => {});
+      const sysId = SIM_TO_SYSTEM[tool.simId] || tool.simId;
+      renderLab(sysId, wrap, null);
     }
     return;
   }
@@ -91,7 +112,7 @@ export async function mountSplitTool(container, tool) {
   if (tool.systemId) applySystemPreset(viewer, tool.systemId);
   container.querySelector('#split-reset-cam').addEventListener('click', () => {
     if (tool.systemId) applySystemPreset(viewer, tool.systemId);
-    else viewer.resetView();
+    else viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
   });
   container.querySelectorAll('[data-layer]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -129,9 +150,12 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       const host = stage.querySelector('#full-sim-host');
       const simId = mode.includes(':') ? mode.split(':')[1] : null;
       if (simId && simId !== 'hema') {
-        renderLab(host, simId, () => openMode('sim'));
+        const sysId = SIM_TO_SYSTEM[simId] || simId;
+        renderLab(sysId, host, null);
       } else {
-        renderSimulatorsHub(host, (id) => openMode(`sim:${id}`));
+        renderSimulatorsHub(host, {
+          onOpenSystemLab: (sysId) => openMode(`sim:${sysId}`)
+        });
       }
       return;
     }
@@ -145,7 +169,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       `;
       const viewer = await ensureViewer(stage.querySelector('#full-3d-canvas'));
       const quiz = new RecallQuiz(viewer, stage.querySelector('#full-quiz-panel'));
-      quiz.start();
+      quiz.startQuestion();
       return;
     }
 

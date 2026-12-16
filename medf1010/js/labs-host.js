@@ -1,6 +1,7 @@
 // Native SceneManager & 2D Labs Host for MEDF1010 (Zero Iframes)
 import { SceneManager } from '../atlas/src/engine/SceneManager.js';
 import { LABS_3D } from '../atlas/src/scenes/index.js';
+import { ICONS } from '../../shared/js/icons.js';
 
 const LAB_LOADERS = {
   BloodBufferLab: () => import('../atlas/src/labs2d/BloodBufferLab.js'),
@@ -24,17 +25,17 @@ function buildControlsDock(dockEl, sim, mgr) {
   dockEl.innerHTML = '';
   const playBtn = document.createElement('button');
   playBtn.className = 'stage-chip is-active';
-  playBtn.textContent = '⏸ Pause';
+  playBtn.innerHTML = `${ICONS.pause} <span>Pause</span>`;
   playBtn.addEventListener('click', () => {
     mgr.paused = !mgr.paused;
-    playBtn.textContent = mgr.paused ? '▶ Play' : '⏸ Pause';
+    playBtn.innerHTML = mgr.paused ? `${ICONS.play} <span>Play</span>` : `${ICONS.pause} <span>Pause</span>`;
     playBtn.classList.toggle('is-active', !mgr.paused);
   });
   dockEl.appendChild(playBtn);
 
   const resetBtn = document.createElement('button');
   resetBtn.className = 'stage-chip';
-  resetBtn.textContent = '↺ Reset';
+  resetBtn.innerHTML = `${ICONS.reset} <span>Reset</span>`;
   resetBtn.addEventListener('click', () => mgr.resetCamera());
   dockEl.appendChild(resetBtn);
 

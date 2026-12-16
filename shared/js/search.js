@@ -1,4 +1,6 @@
-// Global ⌘K Dynamic Island Search Bar (lazy-loads course search manifests)
+// Global ⌘K Dynamic Island Search Bar (FLIP-morphs from #cmd-open-btn)
+import { ICONS } from './icons.js';
+
 let cachedIndex = null;
 
 async function loadSearchIndex() {
@@ -27,7 +29,7 @@ export function initCommandPalette(currentCourseId = 'all') {
   island.setAttribute('aria-label', 'Search across MED courses');
   island.innerHTML = `
     <div class="cmd-input-row">
-      <span style="opacity:.7">🔍</span>
+      <span style="display:inline-flex;color:var(--ink-secondary)">${ICONS.search}</span>
       <input id="di-input" class="cmd-input" type="search" placeholder="Search lectures, 3D models, anatomy structures, SAQs…" autocomplete="off" />
       <span class="kbd-hint">ESC</span>
     </div>
@@ -77,20 +79,51 @@ export function initCommandPalette(currentCourseId = 'all') {
   }
 
   function open() {
+    if (isOpen) return;
     isOpen = true;
+    // Close any open topbar menus
+    document.getElementById('course-menu')?.classList.add('hidden');
+    document.getElementById('settings-popover')?.classList.add('hidden');
+    document.getElementById('course-pill-btn')?.setAttribute('aria-expanded', 'false');
+    document.getElementById('settings-open-btn')?.setAttribute('aria-expanded', 'false');
+
+    const trigger = document.getElementById('cmd-open-btn');
+    if (trigger) {
+      const r = trigger.getBoundingClientRect();
+      island.style.transition = 'none';
+      island.style.top = `${r.top}px`;
+      island.style.left = `${r.left + r.width / 2}px`;
+      island.style.width = `${r.width}px`;
+      island.style.maxHeight = `${r.height}px`;
+      island.style.opacity = '1';
+      trigger.style.opacity = '0';
+    }
+
     input.value = '';
     renderResults();
+
     requestAnimationFrame(() => {
+      island.style.transition = '';
+      island.style.top = '';
+      island.style.left = '';
+      island.style.width = '';
+      island.style.maxHeight = '';
+      island.style.opacity = '';
       backdrop.classList.add('is-open');
       island.classList.add('is-open');
-      setTimeout(() => input.focus(), 60);
+      setTimeout(() => input.focus(), 80);
     });
   }
 
   function close() {
+    if (!isOpen) return;
     isOpen = false;
     backdrop.classList.remove('is-open');
     island.classList.remove('is-open');
+    const trigger = document.getElementById('cmd-open-btn');
+    if (trigger) {
+      setTimeout(() => { trigger.style.opacity = ''; }, 180);
+    }
   }
 
   backdrop.addEventListener('click', close);

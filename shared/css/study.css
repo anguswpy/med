@@ -124,8 +124,9 @@
 
 .figure-tile img {
   width: 100%;
-  height: 170px;
-  object-fit: cover;
+  height: 180px;
+  object-fit: contain;
+  background: var(--bg-ground);
   display: block;
 }
 
@@ -407,8 +408,13 @@
 }
 .bridge-card:hover { border-color: var(--accent); text-decoration: none; }
 
-/* Tables */
+/* Tables & Schematics */
 .schematic-frame {
+  --teal-soft: #E5F1F4;
+  --teal-dark: #134552;
+  --surface-subtle: #EEF2F5;
+  --ink-primary: #141A1F;
+  --ink-secondary: #485864;
   background: #F7F8FA;
   color: #141A1F;
   border-radius: var(--radius-sm);
@@ -465,6 +471,7 @@
 
 @media (max-width: 960px) {
   .course-rail { display: none; }
+  .rail-mobile-btn { display: inline-flex !important; }
   .course-rail.is-open {
     display: block;
     position: fixed;

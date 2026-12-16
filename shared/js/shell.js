@@ -2,6 +2,7 @@
 import { COURSES, getCrossLinksFor } from './registry.js';
 import { getSettings, updateSettings, exportAllProgress, importAllProgress } from './settings.js';
 import { initCommandPalette } from './search.js';
+import { ICONS } from './icons.js';
 
 export function mountShell({
   courseId = 'hub',
@@ -33,17 +34,12 @@ export function mountShell({
   header.innerHTML = `
     <div class="med-topbar-left">
       <a class="med-brand" href="/" aria-label="CUHK Medicine Home" title="CUHK Medicine">
-        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M17.5 6C11.2 8.2 7.5 14.3 9.2 21.4C10.5 26.8 14.8 30.2 18.2 31C19.8 25.4 20.5 18.8 17.5 6Z" fill="#74246E"/>
-          <path d="M18.6 6C24.9 8.2 28.6 14.3 26.9 21.4C25.6 26.8 21.3 30.2 17.9 31C16.3 25.4 15.6 18.8 18.6 6Z" fill="#CFA032" fill-opacity="0.92"/>
-          <path d="M17.8 9.5C15.8 16.5 16.2 23.8 18 29.5" stroke="#F8FAFC" stroke-opacity="0.7" stroke-width="1.15" stroke-linecap="round"/>
-          <path d="M18.4 9.5C20.4 16.5 20 23.8 18.2 29.5" stroke="#FFFDF5" stroke-opacity="0.7" stroke-width="1.15" stroke-linecap="round"/>
-        </svg>
+        <img src="/shared/assets/cuhk-med-logo.svg" alt="CUHK Medicine" style="height:28px;width:auto;display:block" />
       </a>
       <div class="course-switcher">
         <button id="course-pill-btn" class="course-pill-btn" aria-expanded="false">
           <span>${switcherLabel}</span>
-          <span style="opacity:.6">▾</span>
+          <span style="display:inline-flex;opacity:.65">${ICONS.chevronDown}</span>
         </button>
         <div id="course-menu" class="course-menu hidden">
           <a class="course-menu-item ${courseId === 'hub' ? 'is-current' : ''}" href="/">
@@ -67,11 +63,15 @@ export function mountShell({
       ${store ? `<span id="hud-streak" class="hud-chip">${store.state.streakDays || 0}d streak</span>` : ''}
       ${store ? `<span id="hud-xp" class="hud-chip">${store.state.xpToday || 0}/${s.dailyGoal} XP</span>` : ''}
       <button id="cmd-open-btn" class="icon-btn" title="Search across courses (⌘K)">
+        <span style="display:inline-flex">${ICONS.search}</span>
         <span>Search</span>
         <span class="kbd-hint">⌘K</span>
       </button>
       <div class="settings-wrap">
-        <button id="settings-open-btn" class="icon-btn" aria-expanded="false" title="System-wide Settings">⚙ Settings</button>
+        <button id="settings-open-btn" class="icon-btn" aria-expanded="false" title="System-wide Settings">
+          <span style="display:inline-flex">${ICONS.settings}</span>
+          <span>Settings</span>
+        </button>
         <div id="settings-popover" class="settings-popover hidden" role="dialog" aria-label="System Settings">
           <label class="settings-row">
             <span>Dark Mode</span>

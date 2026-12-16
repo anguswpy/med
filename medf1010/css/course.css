@@ -18,7 +18,7 @@
 }
 
 .lab2d-host button:hover { border-color: var(--accent); }
-.lab2d-host button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lab2d-host button.active { background: var(--btn-primary-bg, var(--accent)); border-color: transparent; color: var(--btn-primary-ink, #fff); }
 
 .lab2d-host input[type="range"] {
   accent-color: var(--accent);
@@ -32,4 +32,9 @@
 
 .mindmap-list li {
   margin-bottom: 5px;
+}
+
+.lab2d-host [style*="display:grid"] > div,
+.lab2d-host [style*="display: flex"] > div {
+  gap: 6px;
 }

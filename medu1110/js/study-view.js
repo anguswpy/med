@@ -2,6 +2,7 @@
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { getSettings, updateSettings } from '../../shared/js/settings.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { ICONS } from '../../shared/js/icons.js';
 
 let blurActive = false;
 let activePaneEl = null;
@@ -36,11 +37,18 @@ function openLightbox(src, caption) {
     <div style="color:#EDF1F3;margin-top:12px;font-size:.9rem;text-align:center">${caption}</div>
     <button class="btn btn-sm btn-secondary" style="margin-top:12px">Close (ESC)</button>
   `;
-  const close = () => lb.remove();
+  const close = () => {
+    lb.remove();
+    window.removeEventListener('keydown', esc, true);
+  };
+  function esc(ev) {
+    if (ev.key === 'Escape') {
+      ev.preventDefault();
+      close();
+    }
+  }
   lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
-  document.addEventListener('keydown', function esc(ev) {
-    if (ev.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
-  });
+  window.addEventListener('keydown', esc, true);
   document.body.appendChild(lb);
 }
 
@@ -157,7 +165,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       <aside class="course-rail ${collapsed ? 'is-collapsed' : ''}" id="medu-rail">
         <div class="rail-head-bar">
           <span class="mono" style="font-size:.72rem;font-weight:600;color:var(--ink-muted)">UNITS (00–07)</span>
-          <button class="btn btn-sm btn-ghost" id="medu-rail-hide" title="Hide sidebar ([)">‹ Hide</button>
+          <button class="btn btn-sm btn-ghost" id="medu-rail-hide" title="Hide sidebar ([)">${ICONS.chevronLeft} Hide</button>
         </div>
         ${railHtml}
       </aside>
@@ -165,7 +173,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
         <div class="lecture-pane ${blurActive ? 'blur-active' : ''}" id="medu-lecture-pane">
           <div class="lecture-inner">
             <div class="lec-eyebrow">
-              <button class="btn btn-sm btn-secondary ${collapsed ? '' : 'hidden'}" id="medu-rail-open">☰ Units</button>
+              <button class="btn btn-sm btn-secondary rail-mobile-btn ${collapsed ? '' : 'hidden'}" id="medu-rail-open">${ICONS.menu} Units</button>
               ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
               <span class="pill pill-accent">Unit ${unit.id} · ${unit.shortTitle}</span>
               <span class="pill">${unit.examWeight || 'Core'}</span>

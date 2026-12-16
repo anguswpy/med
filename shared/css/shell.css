@@ -9,8 +9,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 0 20px;
+  gap: 8px;
+  padding: 0 14px;
 }
 
 .med-topbar-left {
@@ -100,15 +100,18 @@
 .med-topbar-center {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+.med-topbar-center::-webkit-scrollbar { display: none; }
 
 .course-tab {
   background: transparent;
   border: none;
-  padding: 8px 12px;
-  font-size: 0.86rem;
+  padding: 7px 10px;
+  font-size: 0.83rem;
   font-weight: 500;
   color: var(--ink-secondary);
   border-radius: var(--radius-sm);
@@ -371,10 +374,11 @@ body.focus-mode .course-rail {
   gap: 8px;
 }
 
-/* Responsive adjustments */
-@media (max-width: 820px) {
-  .med-topbar { padding: 0 12px; gap: 8px; }
-  .med-brand-text { display: none; }
+@media (max-width: 1120px) {
   .hud-chip { display: none; }
+}
+
+@media (max-width: 820px) {
+  .med-topbar { padding: 0 10px; gap: 6px; }
   .kbd-hint { display: none; }
 }
