@@ -2,7 +2,7 @@
 .practice-wrap {
   max-width: 820px;
   margin: 0 auto;
-  padding: 24px 20px 64px;
+  padding: 36px 20px 64px;
 }
 
 .submode-bar {
@@ -81,7 +81,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 14px 16px 10px;
   background: var(--bg-sheet);
   border-bottom: 1px solid var(--border-rule);
 }
@@ -558,8 +558,50 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
+
+.ca-subgroup {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--stage-bg) 62%, transparent);
+  border: 1px solid var(--stage-border);
+}
+.ca-subgroup-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--stage-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.ca-subgroup-head.is-on { color: var(--stage-ink); }
+
+.slab-preview-wrap .ct-orient {
+  display: none;
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #38bdf8;
+  pointer-events: none;
+  z-index: 4;
+}
+.slab-preview-wrap.is-ct-mode .ct-orient { display: block; }
+.slab-preview-wrap.is-ct-mode #slab-canvas {
+  filter: grayscale(1) contrast(1.45) brightness(1.08);
+}
+.ct-a { top: 4px; left: 50%; transform: translateX(-50%); }
+.ct-p { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.ct-r { left: 6px; top: 50%; transform: translateY(-50%); }
+.ct-l { right: 6px; top: 50%; transform: translateY(-50%); }
 
 .ca-guided-bar {
   pointer-events: auto;

@@ -1,6 +1,7 @@
 // MEDU1110 Lecture-First Study View: Horizontal Chapter Strip, Lecture Figures, Export PDF & Split Assist
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { formatStudyText } from '../../shared/js/format.js';
 
 let recallHide = false;
 let activePaneEl = null;
@@ -16,7 +17,7 @@ document.addEventListener('keydown', e => {
 });
 
 function formatCloze(text) {
-  return String(text || '').replace(/\{\{([^}]+)\}\}/g, '<span class="cloze-term" tabindex="0" role="button" title="Click to reveal">$1</span>');
+  return formatStudyText(text);
 }
 
 function openLightbox(src, caption) {
@@ -136,12 +137,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       <section class="note-section" data-sec-key="${readKey}">
         <div class="note-section-head">
           <h3 class="note-section-title">${sec.title}</h3>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="note-cite">${sec.cite || ''}</span>
-            <button class="btn btn-sm ${isRead ? 'btn-primary' : 'btn-secondary'}" data-mark-read="${readKey}">
-              ${isRead ? '✓ Read' : 'Mark Read'}
-            </button>
-          </div>
+          <span class="note-cite">${sec.cite || ''}</span>
         </div>
         <ul class="note-bullets">
           ${(sec.bullets || []).map(b => `<li>${formatCloze(b)}</li>`).join('')}
@@ -158,9 +154,9 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   const seniorHtml = (unit.seniorTips || []).length ? `
     <section class="callout-card is-pearl" id="sec-practical">
-      <div class="callout-title" style="color:var(--ochre)">Practical & Senior Tips (Colman ’30 · Ander’s Practical)</div>
+      <div class="callout-title" style="color:var(--ochre)">Practical Tips</div>
       <ul class="note-bullets" style="font-size:.9rem">
-        ${unit.seniorTips.map(t => `<li>${t}</li>`).join('')}
+        ${unit.seniorTips.map(t => `<li>${formatCloze(t)}</li>`).join('')}
       </ul>
     </section>
   ` : '';
@@ -253,14 +249,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   container.querySelector('#btn-export-pdf').addEventListener('click', () => window.print());
   container.querySelector('#btn-quiz-unit').addEventListener('click', () => onPracticeUnit(unit.id));
-
-  container.querySelectorAll('[data-mark-read]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      store.markSectionRead(btn.dataset.markRead);
-      btn.className = 'btn btn-sm btn-primary';
-      btn.textContent = '✓ Read';
-    });
-  });
 
   const prog = container.querySelector('#medu-read-prog');
   window.addEventListener('scroll', () => {

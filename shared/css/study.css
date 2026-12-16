@@ -231,7 +231,7 @@
 .lecture-pane {
   flex: 1;
   min-width: 0;
-  padding: 28px 32px 64px;
+  padding: 36px 32px 64px;
 }
 
 .lecture-inner {
@@ -384,7 +384,36 @@
   margin: 0;
   padding-left: 20px;
 }
-.note-bullets li { margin-bottom: 7px; }
+.note-bullets li {
+  margin-bottom: 10px;
+  line-height: 1.72;
+}
+.lead-key {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+.lead-sep {
+  color: var(--ink-muted);
+  margin: 0 2px;
+}
+.flow-arrow {
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0 2px;
+}
+.cite-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 1px 6px;
+  margin-left: 4px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-rule);
+  color: var(--ink-muted);
+  vertical-align: baseline;
+}
 
 /* Cloze / Blank-Underline Key Terms Recall */
 .cloze-term {
@@ -598,7 +627,7 @@ html.dark .schematic-frame {
 .hub-container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 36px 24px 72px;
+  padding: 46px 24px 72px;
 }
 
 .hub-masthead {
@@ -769,7 +798,7 @@ html.dark .schematic-frame {
     z-index: 50;
     box-shadow: var(--shadow-lg);
   }
-  .lecture-pane { padding: 20px 16px 48px; }
+  .lecture-pane { padding: 28px 16px 48px; }
   .assist-drawer {
     position: fixed;
     inset: var(--topbar-h) 0 0 0;

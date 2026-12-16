@@ -240,7 +240,7 @@ export class RecallQuiz {
     this.viewer.setFemalePelvisMode(pick.id === 'u_uterus');
     if (pick.systemId === 'respiratory') {
       this.viewer.setLayers(['visceral', 'skeleton'], ['skeleton'], []);
-      this.viewer.activeSubLayers = new Set(pick.id === 'r_diaphragm' ? ['respiratory', 'skel_axial', 'musc_deep_trunk'] : ['respiratory', 'skel_axial']);
+      this.viewer.activeSubLayers = new Set(pick.id === 'r_diaphragm' ? ['respiratory', 'skel_thorax', 'skel_spine', 'musc_deep_trunk'] : ['respiratory', 'skel_thorax', 'skel_spine']);
       if (pick.id === 'r_diaphragm') this.viewer.activeLayers.add('muscular');
     } else if (pick.systemId === 'cardiovascular') {
       this.viewer.setLayers(['cardiovascular', 'skeleton'], ['skeleton'], []);
@@ -263,11 +263,11 @@ export class RecallQuiz {
       }
     } else if (pick.systemId === 'digestive') {
       this.viewer.setLayers(['visceral', 'skeleton'], ['skeleton'], []);
-      this.viewer.activeSubLayers = new Set(['digestive', 'skel_axial']);
+      this.viewer.activeSubLayers = new Set(['digestive', 'skel_spine', 'skel_thorax']);
       this.viewer.guidedHideKeys = new Set(['*omentum*']);
     } else if (pick.systemId === 'urogenital') {
       this.viewer.setLayers(['visceral', 'skeleton'], ['skeleton'], pick.id === 'u_uterus' ? ['female_pelvis'] : []);
-      this.viewer.activeSubLayers = new Set(['urogenital', 'skel_axial', 'skel_appendicular']);
+      this.viewer.activeSubLayers = new Set(['uro_urinary', 'uro_repro', 'skel_spine', 'skel_lower']);
     }
     this.viewer.applyVisibilityAndStyles();
     this.viewer.focusByKeys(pick.meshKeys, [0.32, 0.06, 0.85], false);

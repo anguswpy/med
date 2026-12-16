@@ -69,12 +69,12 @@ const LECTURE_META = {
   },
   L10: {
     scenes: [{ ch: 'L11', lab: 'L11_signaling', label: 'GPCR (β-Adrenergic) vs RTK (Insulin)' }],
-    seniorTips: ['Colman ’30: β-Adrenergic = 7-TM GPCR → Gs → Adenylyl cyclase → cAMP → PKA. Insulin = RTK dimer → autophosphorylation → IRS-1 → PI3K/Akt (GLUT4 translocation) & Ras/MAPK.']
+    seniorTips: ['β-Adrenergic = 7-TM GPCR → Gs → Adenylyl cyclase → cAMP → PKA. Insulin = RTK dimer → autophosphorylation → IRS-1 → PI3K/Akt (GLUT4 translocation) & Ras/MAPK.']
   },
   L11: {
     scenes: [{ ch: 'L10', lab: 'L10_visual', label: 'Vitamin A Rhodopsin Visual Cycle' }],
     seniorTips: [
-      'Jeff ’30 & Colman ’30: Hepcidin (from liver) degrades basolateral Ferroportin to block iron absorption; HAMP loss-of-function → hemochromatosis.',
+      'Hepcidin (from liver) degrades basolateral Ferroportin to block iron absorption; HAMP loss-of-function → hemochromatosis.',
       'Fat-soluble (A, D, E, K) vs Water-soluble (B-complex, C): B12 requires Intrinsic Factor from gastric parietal cells.'
     ]
   },

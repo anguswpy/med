@@ -46,7 +46,7 @@ const activeCards = activeCourses.map(c => {
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px">
         <a class="btn btn-primary" href="${c.path}">Open ${c.code}</a>
         <a class="btn btn-secondary" href="${c.path}#practice">Practice</a>
-        <a class="btn btn-secondary" href="${c.id === 'medu1110' ? `${c.path}#tools` : `${c.path}#study`}">${c.id === 'medu1110' ? '3D Atlas' : 'Lectures & Labs'}</a>
+        <a class="btn btn-secondary" href="${c.id === 'medu1110' ? `${c.path}#tools` : `${c.path}#study`}">${c.id === 'medu1110' ? 'Anatomy Lab' : 'Lectures & Labs'}</a>
       </div>
     </article>
   `;

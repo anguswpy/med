@@ -1,6 +1,7 @@
 // MEDF1010 Lecture-First Study View: Horizontal Chapter Strip, Slide-Grounded Notes, Export PDF & Native 3D/2D
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { formatStudyText } from '../../shared/js/format.js';
 import { mountNative3DScene, mount2DLab, cleanupMedf3D } from './labs-host.js';
 
 let recallHide = false;
@@ -93,8 +94,8 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
                 <h3 class="note-section-title">${c.title || 'Core Mechanism'}</h3>
                 <span class="note-cite">${c.source || ''}</span>
               </div>
-              <p style="margin:0 0 10px">${c.core}</p>
-              ${c.mechanism ? `<p style="margin:0;color:var(--ink-secondary);font-size:.93rem"><strong>Mechanism:</strong> ${c.mechanism}</p>` : ''}
+              <p style="margin:0 0 10px;line-height:1.7">${formatStudyText(c.core)}</p>
+              ${c.mechanism ? `<p style="margin:0;color:var(--ink-secondary);font-size:.93rem;line-height:1.68"><strong>Mechanism:</strong> ${formatStudyText(c.mechanism)}</p>` : ''}
             </section>
           ` : ''}
 
@@ -116,10 +117,10 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           ${c.analogy ? `
             <div class="callout-card" style="border-left:4px solid var(--accent)">
               <div class="callout-title" style="color:var(--accent)">Memory Hook</div>
-              <div style="font-size:.92rem">${c.analogy}</div>
+              <div style="font-size:.92rem;line-height:1.68">${formatStudyText(c.analogy)}</div>
               ${c.analogyBreak ? `
                 <button class="btn btn-sm btn-ghost" id="btn-analogy-toggle" style="margin-top:6px;padding-left:0">Where this analogy breaks down ▾</button>
-                <div class="ctx-drawer" id="analogy-drawer"><div class="ctx-inner"><div style="padding-top:6px;font-size:.85rem;color:var(--ink-secondary)">${c.analogyBreak}</div></div></div>
+                <div class="ctx-drawer" id="analogy-drawer"><div class="ctx-inner"><div style="padding-top:6px;font-size:.85rem;color:var(--ink-secondary)">${formatStudyText(c.analogyBreak)}</div></div></div>
               ` : ''}
             </div>
           ` : ''}
@@ -127,14 +128,14 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           ${c.clinical ? `
             <div class="callout-card is-tutorial">
               <div class="callout-title" style="color:var(--sage)">Clinical Correlation</div>
-              <div style="font-size:.9rem">${c.clinical}</div>
+              <div style="font-size:.9rem;line-height:1.68">${formatStudyText(c.clinical)}</div>
             </div>
           ` : ''}
 
           ${lec.tutorialCase ? `
             <div class="callout-card is-tutorial">
               <div class="callout-title" style="color:var(--sage)">${lec.tutorialCase.title}</div>
-              <div style="font-size:.9rem">${lec.tutorialCase.body}</div>
+              <div style="font-size:.9rem;line-height:1.68">${formatStudyText(lec.tutorialCase.body)}</div>
             </div>
           ` : ''}
 
@@ -142,13 +143,13 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             ${c.traps ? `
               <div class="callout-card is-cut">
                 <div class="callout-title" style="color:var(--crimson)">Exam Trap</div>
-                <div style="font-size:.9rem">${c.traps}</div>
+                <div style="font-size:.9rem;line-height:1.68">${formatStudyText(c.traps)}</div>
               </div>
             ` : ''}
             ${(lec.seniorTips || []).length ? `
               <div class="callout-card is-pearl">
-                <div class="callout-title" style="color:var(--ochre)">High-Yield Senior Tips</div>
-                <ul class="note-bullets" style="font-size:.9rem">${lec.seniorTips.map(t => `<li>${t}</li>`).join('')}</ul>
+                <div class="callout-title" style="color:var(--ochre)">High-Yield Takeaways</div>
+                <ul class="note-bullets" style="font-size:.9rem">${lec.seniorTips.map(t => `<li>${formatStudyText(t)}</li>`).join('')}</ul>
               </div>
             ` : ''}
           </section>

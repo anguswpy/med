@@ -23,7 +23,7 @@ const shell = mountShell({
     { id: 'overview', label: 'Overview' },
     { id: 'study', label: 'Lecture' },
     { id: 'practice', label: 'Practice' },
-    { id: 'tools', label: '3D Atlas' }
+    { id: 'tools', label: 'Anatomy Lab' }
   ],
   onTabChange: (tab) => switchTab(tab)
 });
@@ -44,8 +44,6 @@ function renderOverview() {
 
   const cardsHtml = UNITS.map(u => {
     const uMcqs = MCQS.filter(m => m.unit === u.id);
-    const doneSec = (u.sections || []).filter((_, i) => store.state.readSections[`${u.id}_${i}`]).length;
-    const pct = Math.round((doneSec / Math.max(1, (u.sections || []).length)) * 100);
     return `
       <article class="unit-card">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -54,8 +52,7 @@ function renderOverview() {
         </div>
         <h3 class="display" style="margin:2px 0 0;font-size:1.2rem">${u.shortTitle}</h3>
         <p style="margin:0;font-size:.85rem;color:var(--ink-secondary)">${u.tagline || ''}</p>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <div style="display:flex;gap:8px;margin-top:auto;padding-top:4px">
+        <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px">
           <button class="btn btn-sm btn-primary" data-open-unit="${u.id}">Lecture</button>
           <button class="btn btn-sm btn-secondary" data-quiz-unit="${u.id}">Practice</button>
         </div>
@@ -64,7 +61,7 @@ function renderOverview() {
   }).join('');
 
   main.innerHTML = `
-    <div style="max-width:1100px;margin:0 auto;padding:28px 20px 64px">
+    <div style="max-width:1100px;margin:0 auto;padding:38px 20px 64px">
       <section class="overview-hero">
         <div>
           <span class="pill pill-accent">MEDU1110 · Systemic Anatomy</span>
@@ -155,8 +152,8 @@ function handleHash() {
     const parts = h.split('/');
     switchTab('practice', { mode: parts[1] || 'mcq' });
   } else if (h.startsWith('tools')) {
-    const parts = h.split('/');
-    switchTab('tools', { tool: parts[1] || 'atlas' });
+    const rest = h.startsWith('tools/') ? h.slice(6) : 'atlas';
+    switchTab('tools', { tool: rest || 'atlas' });
   } else {
     switchTab('overview');
   }

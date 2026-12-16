@@ -24,11 +24,11 @@ const JUNK_TEXT_KEYS = new Set([
 ]);
 
 const LAYER_TO_SUBS = {
-  skeleton: ['skel_axial', 'skel_appendicular', 'skel_cartilage'],
-  muscular: ['musc_superficial', 'musc_deep_trunk', 'musc_head_neck', 'musc_limbs'],
-  nervous: ['nerv_cns', 'nerv_pns'],
+  skeleton: ['skel_skull', 'skel_spine', 'skel_thorax', 'skel_upper', 'skel_lower', 'skel_cartilage'],
+  muscular: ['musc_head_neck', 'musc_superficial', 'musc_deep_trunk', 'musc_upper_limb', 'musc_lower_limb'],
+  nervous: ['nerv_brain', 'nerv_cord', 'nerv_cranial', 'nerv_spinal'],
   cardiovascular: ['heart', 'arteries_major', 'arteries_periph', 'veins_major', 'veins_periph'],
-  visceral: ['respiratory', 'digestive', 'urogenital']
+  visceral: ['respiratory', 'digestive', 'uro_urinary', 'uro_repro']
 };
 
 function matchesLayerAllow(allowSet, key) {
@@ -61,23 +61,31 @@ function isMajorStructure(key, layerId, lectureKeySet) {
 
 function classifySubLayer(layerId, k) {
   if (layerId === 'muscular') {
-    if (/fascia|aponeurosis|retinaculum|pectoralis major|latissimus dorsi|trapezius|deltoid|rectus abdominis|external oblique|gluteus maximus|platysma/.test(k)) return 'musc_superficial';
-    if (/diaphragm|intercostal|transversus abdominis|internal oblique|erector|iliocostalis|longissimus|spinalis|multifidus|psoas|iliacus|quadratus lumborum|levator ani|pelvic|serratus|pectoralis minor|rhomboid|subcostalis|transversus thoracis/.test(k)) return 'musc_deep_trunk';
     if (/sternocleidomastoid|temporalis|masseter|pterygoid|scalene|hyoid|orbicularis|buccinator|zygomaticus|frontalis|occipitalis|pharyn|laryn|tongue|glossus|mylohyoid|digastric|splenius|longus colli|longus capitis/.test(k)) return 'musc_head_neck';
-    return 'musc_limbs';
+    if (/fascia|aponeurosis|retinaculum|pectoralis major|latissimus dorsi|trapezius|rectus abdominis|external oblique|platysma/.test(k)) return 'musc_superficial';
+    if (/diaphragm|intercostal|transversus abdominis|internal oblique|erector|iliocostalis|longissimus|spinalis|multifidus|psoas|iliacus|quadratus lumborum|levator ani|pelvic|serratus|pectoralis minor|rhomboid|subcostalis|transversus thoracis/.test(k)) return 'musc_deep_trunk';
+    if (/deltoid|supraspinatus|infraspinatus|teres|subscapularis|biceps brachii|brachialis|coracobrachialis|triceps|anconeus|pronator|supinator|brachioradialis|carpi|pollicis|digiti|lumbrical|palmaris|flexor digitorum|extensor digitorum/.test(k)) return 'musc_upper_limb';
+    return 'musc_lower_limb';
   }
   if (layerId === 'skeleton') {
     if (/cartilage|costal/.test(k)) return 'skel_cartilage';
-    if (/clavicle|scapula|humerus|radius|ulna|carpal|scaphoid|lunate|trapez|triquetrum|pisiform|hamate|capitate|metacarpal|phalanx|hip bone|femur|patella|tibia|fibula|tarsal|calcaneus|talus|navicular|cuboid|cuneiform|metatarsal|sesamoid/.test(k)) {
-      return 'skel_appendicular';
-    }
-    return 'skel_axial';
+    if (/frontal|parietal|temporal|occipital|sphenoid|ethmoid|maxilla|mandible|zygomatic|nasal|lacrimal|palatine|vomer|concha|hyoid|malleus|incus|stapes|cranium|skull/.test(k)) return 'skel_skull';
+    if (/sternum|manubrium|xiphoid|rib/.test(k)) return 'skel_thorax';
+    if (/clavicle|scapula|humerus|radius|ulna|carpal|scaphoid|lunate|trapez|triquetrum|pisiform|hamate|capitate|metacarpal/.test(k)) return 'skel_upper';
+    if (/hip bone|ilium|ischium|pubis|femur|patella|tibia|fibula|tarsal|calcaneus|talus|navicular|cuboid|cuneiform|metatarsal|phalanx|pelvi/.test(k)) return 'skel_lower';
+    return 'skel_spine';
   }
   if (layerId === 'nervous') {
-    if (/gyrus|sulcus|cerebell|cortex|corpus callosum|thalamus|hypothalamus|hippocampus|caudate|putamen|globus|midbrain|pons|medulla|ventricle|aqueduct|spinal cord|spinal dura|white matter|horn of spinal/.test(k)) {
-      return 'nerv_cns';
+    if (/gyrus|sulcus|cerebell|cortex|corpus callosum|thalamus|hypothalamus|hippocampus|caudate|putamen|globus|midbrain|pons|medulla|ventricle|aqueduct|pituitary|pineal|amygdal|fornix|internal capsule/.test(k)) {
+      return 'nerv_brain';
     }
-    return 'nerv_pns';
+    if (/spinal cord|spinal dura|cauda equina|conus medullaris|horn of spinal/.test(k)) {
+      return 'nerv_cord';
+    }
+    if (/olfactory|optic|oculomotor|trochlear|trigeminal|ophthalmic|maxillary nerve|mandibular nerve|abducens|facial nerve|vestibulocochlear|glossopharyngeal|vagus|recurrent laryngeal|accessory nerve|hypoglossal|nerve \(i|nerve \(v|nerve \(x/.test(k)) {
+      return 'nerv_cranial';
+    }
+    return 'nerv_spinal';
   }
   if (layerId === 'cardiovascular') {
     if (/atrium|ventricle|papillary|leaflet|valve|coronary|pericardium|heart/.test(k)) return 'heart';
@@ -88,7 +96,8 @@ function classifySubLayer(layerId, k) {
   }
   if (layerId === 'visceral') {
     if (/lung|bronch|trachea|larynx|epiglottis|pleura|nasal|pharynx|palate|uvula/.test(k)) return 'respiratory';
-    if (/kidney|renal|ureter|bladder|urethra|prostate|testis|epididymis|ductus deferens|seminal|ejaculatory|penis|corpus cavernosum|corpus spongiosum/.test(k)) return 'urogenital';
+    if (/kidney|renal|ureter|bladder|urethra/.test(k)) return 'uro_urinary';
+    if (/prostate|testis|epididymis|ductus deferens|seminal|ejaculatory|penis|corpus cavernosum|corpus spongiosum|uterus|ovary|vagina|uterine/.test(k)) return 'uro_repro';
     return 'digestive';
   }
   return layerId;
@@ -98,9 +107,9 @@ function getAnatomicalColor(subLayer, k) {
   let hex = '#D8CFC2';
   if (subLayer === 'skel_cartilage') {
     hex = '#8ECAE6';
-  } else if (subLayer === 'skel_axial' || subLayer === 'skel_appendicular') {
+  } else if (subLayer.startsWith('skel_')) {
     hex = '#E8E0D2';
-  } else if (subLayer === 'muscular') {
+  } else if (subLayer.startsWith('musc_')) {
     hex = '#A8463E';
   } else if (subLayer === 'heart') {
     hex = '#B8334A';
@@ -108,10 +117,10 @@ function getAnatomicalColor(subLayer, k) {
     hex = '#C92A3E';
   } else if (subLayer === 'veins_major' || subLayer === 'veins_periph') {
     hex = '#2B5EA8';
-  } else if (subLayer === 'nerv_cns') {
+  } else if (subLayer === 'nerv_brain') {
     if (/gyrus|sulcus|cerebell|cortex/.test(k)) hex = '#D8B4A0';
     else hex = '#C88A32';
-  } else if (subLayer === 'nerv_pns') {
+  } else if (subLayer.startsWith('nerv_')) {
     hex = '#D99B26';
   } else if (subLayer === 'respiratory') {
     if (/trachea|bronch|epiglottis|larynx/.test(k)) hex = '#7FB8D8';
@@ -125,7 +134,7 @@ function getAnatomicalColor(subLayer, k) {
     else if (/duodenum|jejunum/.test(k)) hex = '#D69A82';
     else if (/colon|appendix|taenia/.test(k)) hex = '#B57A6A';
     else hex = '#C48470';
-  } else if (subLayer === 'urogenital') {
+  } else if (subLayer.startsWith('uro_')) {
     if (/kidney|renal/.test(k)) hex = '#8F3D4C';
     else hex = '#D49A5A';
   }
@@ -200,7 +209,7 @@ export class AnatomyViewer {
     this.allMeshes = [];
     this.meshIndex = new Map(); // lowercase resolved key -> Mesh[]
     this.activeLayers = new Set(['skeleton', 'visceral', 'cardiovascular']);
-    this.activeSubLayers = new Set(['skel_axial', 'skel_appendicular', 'skel_cartilage', 'respiratory', 'heart', 'arteries_major', 'arteries_periph', 'veins_major', 'veins_periph', 'digestive', 'urogenital']);
+    this.activeSubLayers = new Set(['skel_skull', 'skel_spine', 'skel_thorax', 'skel_upper', 'skel_lower', 'skel_cartilage', 'respiratory', 'heart', 'arteries_major', 'arteries_periph', 'veins_major', 'veins_periph', 'digestive', 'uro_urinary', 'uro_repro']);
     this.ghostLayers = new Set();
     this.activeSupplemental = new Set();
 
@@ -482,7 +491,8 @@ export class AnatomyViewer {
   }
 
   setStageTheme(theme) {
-    this.scene.background = new THREE.Color(theme === 'dark' ? '#0E151F' : '#E6EBF1');
+    this.scene.background = new THREE.Color(theme === 'dark' ? '#0E151F' : '#EEF2F6');
+    this._needsRender = true;
   }
 
   setLectureKeys(keys) {
@@ -906,7 +916,11 @@ export class AnatomyViewer {
 
   setSlabCtMode(enabled) {
     this.slabCtMode = Boolean(enabled);
+    if (this.slabCtMode && this.clipState.axis !== 'y') {
+      this.setClipping('y', this.clipState.pos || 0.2, false, false);
+    }
     this.resetSlabView();
+    this._needsRender = true;
   }
 
   jumpToVertebralLevel(meshKey) {

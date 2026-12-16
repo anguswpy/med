@@ -39,52 +39,109 @@ const CA_LAYERS = [
     id: 'skeleton',
     label: 'Skeleton',
     color: '#E8E0D2',
-    subs: [
-      { id: 'skel_axial', label: 'Axial Skeleton' },
-      { id: 'skel_appendicular', label: 'Appendicular' },
-      { id: 'skel_cartilage', label: 'Costal Cartilage' }
+    groups: [
+      {
+        label: 'Axial',
+        subs: [
+          { id: 'skel_skull', label: 'Skull' },
+          { id: 'skel_spine', label: 'Spine & Pelvis' },
+          { id: 'skel_thorax', label: 'Thoracic Cage' },
+          { id: 'skel_cartilage', label: 'Costal Cartilage' }
+        ]
+      },
+      {
+        label: 'Appendicular',
+        subs: [
+          { id: 'skel_upper', label: 'Upper Limb' },
+          { id: 'skel_lower', label: 'Lower Limb' }
+        ]
+      }
     ]
   },
   {
     id: 'muscular',
     label: 'Muscular',
     color: '#C25248',
-    subs: [
-      { id: 'musc_superficial', label: 'Superficial' },
-      { id: 'musc_deep_trunk', label: 'Deep Trunk' },
-      { id: 'musc_head_neck', label: 'Head & Neck' },
-      { id: 'musc_limbs', label: 'Limbs' }
+    groups: [
+      {
+        label: 'Trunk & Neck',
+        subs: [
+          { id: 'musc_head_neck', label: 'Head & Neck' },
+          { id: 'musc_superficial', label: 'Superficial' },
+          { id: 'musc_deep_trunk', label: 'Deep & Diaphragm' }
+        ]
+      },
+      {
+        label: 'Limbs',
+        subs: [
+          { id: 'musc_upper_limb', label: 'Upper Limb' },
+          { id: 'musc_lower_limb', label: 'Lower Limb' }
+        ]
+      }
     ]
   },
   {
     id: 'cardiovascular',
     label: 'Cardiovascular',
     color: '#E11D48',
-    subs: [
-      { id: 'heart', label: 'Heart' },
-      { id: 'arteries_major', label: 'Major Arteries' },
-      { id: 'arteries_periph', label: 'Peripheral Arteries' },
-      { id: 'veins_major', label: 'Major Veins' },
-      { id: 'veins_periph', label: 'Peripheral Veins' }
+    groups: [
+      { label: 'Heart', subs: [{ id: 'heart', label: 'Heart & Valves' }] },
+      {
+        label: 'Arterial',
+        subs: [
+          { id: 'arteries_major', label: 'Major Arteries' },
+          { id: 'arteries_periph', label: 'Peripheral Arteries' }
+        ]
+      },
+      {
+        label: 'Venous',
+        subs: [
+          { id: 'veins_major', label: 'Major Veins' },
+          { id: 'veins_periph', label: 'Peripheral Veins' }
+        ]
+      }
     ]
   },
   {
     id: 'visceral',
     label: 'Visceral',
     color: '#D98A8C',
-    subs: [
-      { id: 'respiratory', label: 'Respiratory' },
-      { id: 'digestive', label: 'Digestive' },
-      { id: 'urogenital', label: 'Urogenital' }
+    groups: [
+      {
+        label: 'Thorax & GI',
+        subs: [
+          { id: 'respiratory', label: 'Respiratory' },
+          { id: 'digestive', label: 'Digestive' }
+        ]
+      },
+      {
+        label: 'Urogenital',
+        subs: [
+          { id: 'uro_urinary', label: 'Urinary' },
+          { id: 'uro_repro', label: 'Reproductive' }
+        ]
+      }
     ]
   },
   {
     id: 'nervous',
     label: 'Nervous',
     color: '#F59E0B',
-    subs: [
-      { id: 'nerv_cns', label: 'CNS (Brain & Cord)' },
-      { id: 'nerv_pns', label: 'PNS (Nerves & Plexuses)' }
+    groups: [
+      {
+        label: 'CNS',
+        subs: [
+          { id: 'nerv_brain', label: 'Brain & Brainstem' },
+          { id: 'nerv_cord', label: 'Spinal Cord' }
+        ]
+      },
+      {
+        label: 'PNS',
+        subs: [
+          { id: 'nerv_cranial', label: 'Cranial Nerves' },
+          { id: 'nerv_spinal', label: 'Spinal Nerves & Plexuses' }
+        ]
+      }
     ]
   },
   {
@@ -92,7 +149,7 @@ const CA_LAYERS = [
     label: 'Lymphatics',
     color: '#10B981',
     isSupplemental: true,
-    subs: []
+    groups: []
   }
 ];
 
@@ -333,9 +390,9 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
   container.innerHTML = `
     <div class="tools-shell">
       <div class="tools-toolbar">
-        <button class="btn btn-sm ${isAtlasInit ? 'btn-primary' : 'btn-secondary'}" data-tmode="atlas">3D Z-Anatomy Atlas</button>
-        <button class="btn btn-sm ${initialTool.startsWith('sim') ? 'btn-primary' : 'btn-secondary'}" data-tmode="sim">Organ Simulators</button>
-        <button class="btn btn-sm ${initialTool === 'recall' ? 'btn-primary' : 'btn-secondary'}" data-tmode="recall">3D Recall Drill</button>
+        <button class="btn btn-sm ${isAtlasInit ? 'btn-primary' : 'btn-secondary'}" data-tmode="atlas">3D Body</button>
+        <button class="btn btn-sm ${initialTool.startsWith('sim') ? 'btn-primary' : 'btn-secondary'}" data-tmode="sim">Simulators</button>
+        <button class="btn btn-sm ${initialTool === 'recall' ? 'btn-primary' : 'btn-secondary'}" data-tmode="recall">3D Recall</button>
       </div>
       <div id="tools-stage" class="tools-stage"></div>
     </div>
@@ -477,8 +534,12 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
               <span class="mono" style="font-size:.68rem;color:var(--stage-muted)">Cross-Section Preview</span>
               <button class="btn btn-sm btn-secondary" id="atlas-slab-ct" style="font-size:.7rem;padding:2px 7px">CT Mode</button>
             </div>
-            <div class="slab-preview-wrap">
+            <div class="slab-preview-wrap" id="slab-preview-wrap">
               <div id="atlas-slab-hint" class="slab-empty-hint">Select a plane or T4–L4 level above</div>
+              <span class="ct-orient ct-a">A</span>
+              <span class="ct-orient ct-p">P</span>
+              <span class="ct-orient ct-r">R</span>
+              <span class="ct-orient ct-l">L</span>
               <canvas id="slab-canvas" width="268" height="175" style="width:100%;height:175px;border-radius:8px;background:var(--stage-bg);border:1px solid var(--stage-border);display:block"></canvas>
             </div>
           </div>
@@ -584,24 +645,36 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         return;
       }
       const def = CA_LAYERS.find(l => l.id === openLayerPop);
-      if (!def) { subPopEl.classList.add('hidden'); return; }
+      if (!def || !def.groups?.length) { subPopEl.classList.add('hidden'); return; }
       const isGhost = viewer.ghostLayers.has(def.id);
-      const chipsHtml = def.subs.map(sub => {
-        const isOn = def.isSupplemental ? viewer.activeSupplemental.has(sub.id) : viewer.activeSubLayers.has(sub.id);
-        return `<button class="ch-pill ${isOn ? 'is-active' : ''}" data-subid="${sub.id}" style="padding:4px 10px;font-size:.75rem">${sub.label}</button>`;
+      const groupsHtml = def.groups.map((grp, gi) => {
+        const allGroupOn = grp.subs.every(s => viewer.activeSubLayers.has(s.id));
+        const chipsHtml = grp.subs.map(sub => {
+          const isOn = viewer.activeSubLayers.has(sub.id);
+          return `<button class="ch-pill ${isOn ? 'is-active' : ''}" data-subid="${sub.id}" style="padding:4px 10px;font-size:.74rem">${sub.label}</button>`;
+        }).join('');
+        return `
+          <div class="ca-subgroup">
+            <button class="ca-subgroup-head ${allGroupOn ? 'is-on' : ''}" data-gidx="${gi}" title="Toggle all ${grp.label}">
+              <span>${grp.label}</span>
+              <span class="mono" style="font-size:.66rem;opacity:.75">${allGroupOn ? 'ON' : 'PARTIAL'}</span>
+            </button>
+            <div class="ca-sublayer-grid">${chipsHtml}</div>
+          </div>
+        `;
       }).join('');
       subPopEl.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
           <div style="display:flex;align-items:center;gap:7px">
-            <span class="ca-layer-dot" style="--lc:${def.color};opacity:1"></span>
-            <strong style="font-size:.86rem">${def.label} Sub-Layers</strong>
+            <span class="ca-layer-icon" style="--lc:${def.color}">${CA_ICONS[def.id] || ''}</span>
+            <strong style="font-size:.86rem">${def.label} Sub-Divisions</strong>
           </div>
           <div style="display:flex;gap:6px;align-items:center">
             ${!def.isSupplemental ? `<button class="btn btn-sm ${isGhost ? 'btn-primary' : 'btn-secondary'}" id="subpop-ghost" style="font-size:.72rem;padding:3px 8px">Ghost</button>` : ''}
             <button class="btn btn-sm btn-ghost" id="subpop-close" style="padding:2px 6px">×</button>
           </div>
         </div>
-        <div class="ca-sublayer-grid">${chipsHtml}</div>
+        <div style="display:flex;flex-direction:column;gap:8px">${groupsHtml}</div>
       `;
       subPopEl.classList.remove('hidden');
       subPopEl.querySelector('#subpop-close')?.addEventListener('click', () => {
@@ -615,15 +688,17 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         renderSublayerPopover();
         renderDock();
       });
+      subPopEl.querySelectorAll('[data-gidx]').forEach(btn => btn.addEventListener('click', () => {
+        const grp = def.groups[parseInt(btn.dataset.gidx, 10)];
+        if (!grp) return;
+        const turnOn = !grp.subs.every(s => viewer.activeSubLayers.has(s.id));
+        grp.subs.forEach(s => viewer.toggleSubLayer(s.id, turnOn));
+        renderSublayerPopover();
+        renderDock();
+      }));
       subPopEl.querySelectorAll('[data-subid]').forEach(btn => btn.addEventListener('click', () => {
         const sid = btn.dataset.subid;
-        if (def.isSupplemental) {
-          if (viewer.activeSupplemental.has(sid)) viewer.activeSupplemental.delete(sid);
-          else viewer.activeSupplemental.add(sid);
-          viewer.applyVisibilityAndStyles();
-        } else {
-          viewer.toggleSubLayer(sid, !viewer.activeSubLayers.has(sid));
-        }
+        viewer.toggleSubLayer(sid, !viewer.activeSubLayers.has(sid));
         renderSublayerPopover();
         renderDock();
       }));
@@ -697,7 +772,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
               <span class="ca-layer-icon">${iconSvg}</span>
               <span>${def.label}</span>
             </button>
-            ${def.subs.length ? `<button class="ca-layer-caret" data-dcaret="${def.id}" title="${def.label} sub-layers">▾</button>` : ''}
+            ${def.groups?.length ? `<button class="ca-layer-caret" data-dcaret="${def.id}" title="${def.label} sub-divisions">▾</button>` : ''}
           </div>
         `;
       }).join('');
@@ -875,10 +950,20 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       syncSlabHint('y');
     }));
     const slabCtBtn = stage.querySelector('#atlas-slab-ct');
+    const slabWrap = stage.querySelector('#slab-preview-wrap');
     slabCtBtn?.addEventListener('click', () => {
-      viewer.setSlabCtMode?.(!viewer.slabCtMode);
-      slabCtBtn.classList.toggle('btn-primary', !!viewer.slabCtMode);
-      slabCtBtn.classList.toggle('btn-secondary', !viewer.slabCtMode);
+      const next = !viewer.slabCtMode;
+      if (next && axisSel.value !== 'y') {
+        const y = viewer.jumpToVertebralLevel('vertebra t4');
+        axisSel.value = 'y';
+        rangeEl.value = String(y);
+        viewer.setSlabEnabled?.(true);
+        syncSlabHint('y');
+      }
+      viewer.setSlabCtMode?.(next);
+      slabWrap?.classList.toggle('is-ct-mode', next);
+      slabCtBtn.classList.toggle('btn-primary', next);
+      slabCtBtn.classList.toggle('btn-secondary', !next);
     });
 
     stage.querySelector('#atlas-reset-cam')?.addEventListener('click', () => {

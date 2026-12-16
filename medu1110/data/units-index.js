@@ -35,7 +35,7 @@ const ENRICHMENTS = {
       'Identify heart/lung/larynx/tracheobronchial features and explain muscular control of breathing.'
     ],
     seniorTips: [
-      'Ander’s Practical Tip: Right lung has 3 lobes (superior, middle, inferior) + horizontal & oblique fissures; Left lung has 2 lobes + cardiac notch + lingula.',
+      'Right lung has 3 lobes (superior, middle, inferior) + horizontal & oblique fissures; Left lung has 2 lobes + cardiac notch + lingula.',
       'Right main bronchus is wider, shorter, and more vertical → aspirated foreign bodies lodge here (and enter right inferior lobe when upright).'
     ],
     assistTools: [
@@ -55,8 +55,8 @@ const ENRICHMENTS = {
       'Trace blood flow through pulmonary, systemic, and portal/anastomotic circuits.'
     ],
     seniorTips: [
-      'Ander’s Practical Tip: Distinguish left vs right ventricle by wall thickness (LV ~3× thicker) and trabeculae carneae; papillary muscles anchor chordae tendineae to AV valves.',
-      'Colman ’30: Coronary arteries fill during ventricular diastole when aortic valve cusps close.'
+      'Distinguish left vs right ventricle by wall thickness (LV ~3× thicker) and trabeculae carneae; papillary muscles anchor chordae tendineae to AV valves.',
+      'Coronary arteries fill during ventricular diastole when aortic valve cusps close.'
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Heart', systemId: 'cardiovascular' },
@@ -116,7 +116,7 @@ const ENRICHMENTS = {
       'Distinguish superficial fascia vs deep fascia/compartments and demonstrate anatomical movements.'
     ],
     seniorTips: [
-      'Ander’s Practical Tip: Pronation/supination occurs at the proximal & distal radioulnar joints (radius crosses over ulna), NOT at the humeroulnar hinge.',
+      'Pronation/supination occurs at the proximal & distal radioulnar joints (radius crosses over ulna), NOT at the humeroulnar hinge.',
       'Rotator cuff (SITS): Supraspinatus, Infraspinatus, Teres minor, Subscapularis — stabilizes the glenohumeral joint.'
     ],
     assistTools: [
@@ -136,7 +136,7 @@ const ENRICHMENTS = {
       'Identify abdominal quadrants/nine-region landmarks, GI histological layers, and biliary/portal relations.'
     ],
     seniorTips: [
-      'Ander’s Practical Tip: Distinguish large intestine from small intestine by 3 features: taeniae coli, haustra, and epiploic appendages.',
+      'Distinguish large intestine from small intestine by 3 features: taeniae coli, haustra, and epiploic appendages.',
       'Portal triad in hepatoduodenal ligament: Portal vein (posterior), Hepatic artery proper (anterior-left), Common bile duct (anterior-right).'
     ],
     assistTools: [

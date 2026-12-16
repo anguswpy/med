@@ -49,7 +49,7 @@ function renderOverview() {
   `).join('');
 
   main.innerHTML = `
-    <div style="max-width:1100px;margin:0 auto;padding:28px 20px 64px">
+    <div style="max-width:1100px;margin:0 auto;padding:38px 20px 64px">
       <section class="overview-hero">
         <div>
           <span class="pill pill-accent">MEDF1010 · Health Sciences I</span>

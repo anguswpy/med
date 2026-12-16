@@ -78,7 +78,7 @@
   height: 30px;
   width: auto;
   display: block;
-  filter: brightness(0) saturate(100%) invert(18%) sepia(42%) saturate(1800%) hue-rotate(278deg) brightness(86%);
+  filter: brightness(0);
 }
 html.dark .cuhk-logo-img {
   filter: none;

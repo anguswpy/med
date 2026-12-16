@@ -40,3 +40,90 @@
 .lab2d-host [style*="display: flex"] > div {
   gap: 6px;
 }
+
+.medf-hover-card {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  max-width: 320px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--stage-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--stage-border);
+  color: var(--stage-ink);
+  font-size: 0.78rem;
+  pointer-events: none;
+  box-shadow: var(--shadow-md);
+}
+
+.medf-telemetry-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--stage-surface);
+  border-top: 1px solid var(--stage-border);
+}
+.medf-tel-item {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--stage-bg);
+  border: 1px solid var(--stage-border);
+}
+.medf-tel-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--stage-ink);
+}
+.medf-tel-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--stage-muted);
+}
+
+.medf-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--stage-surface);
+  border-top: 1px solid var(--stage-border);
+}
+.medf-leg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--stage-muted);
+}
+.medf-leg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.medf-tour-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 14px;
+  background: var(--stage-surface);
+  border-top: 1px solid var(--stage-border);
+}
+.medf-tour-note {
+  font-size: 0.78rem;
+  color: var(--stage-ink);
+  line-height: 1.45;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--stage-bg);
+  border: 1px solid var(--stage-border);
+}
