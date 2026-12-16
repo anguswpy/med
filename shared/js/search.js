@@ -81,7 +81,6 @@ export function initCommandPalette(currentCourseId = 'all') {
   function open() {
     if (isOpen) return;
     isOpen = true;
-    // Close any open topbar menus
     document.getElementById('course-menu')?.classList.add('hidden');
     document.getElementById('settings-popover')?.classList.add('hidden');
     document.getElementById('course-pill-btn')?.setAttribute('aria-expanded', 'false');
@@ -92,27 +91,31 @@ export function initCommandPalette(currentCourseId = 'all') {
       const r = trigger.getBoundingClientRect();
       island.style.transition = 'none';
       island.style.top = `${r.top}px`;
-      island.style.left = `${r.left + r.width / 2}px`;
+      island.style.left = `${r.left}px`;
       island.style.width = `${r.width}px`;
       island.style.maxHeight = `${r.height}px`;
+      island.style.borderRadius = '999px';
       island.style.opacity = '1';
-      trigger.style.opacity = '0';
+      island.style.pointerEvents = 'auto';
+      trigger.style.visibility = 'hidden';
+      void island.offsetWidth;
     }
 
     input.value = '';
     renderResults();
 
-    requestAnimationFrame(() => {
-      island.style.transition = '';
-      island.style.top = '';
-      island.style.left = '';
-      island.style.width = '';
-      island.style.maxHeight = '';
-      island.style.opacity = '';
-      backdrop.classList.add('is-open');
-      island.classList.add('is-open');
-      setTimeout(() => input.focus(), 80);
-    });
+    const targetW = Math.min(640, window.innerWidth - 24);
+    island.style.transition = '';
+    island.style.top = '12px';
+    island.style.left = `${Math.round((window.innerWidth - targetW) / 2)}px`;
+    island.style.width = `${targetW}px`;
+    island.style.maxHeight = '74vh';
+    island.style.borderRadius = '24px';
+    island.style.opacity = '1';
+    island.style.pointerEvents = 'auto';
+    backdrop.classList.add('is-open');
+    island.classList.add('is-open');
+    setTimeout(() => input.focus(), 100);
   }
 
   function close() {
@@ -122,7 +125,22 @@ export function initCommandPalette(currentCourseId = 'all') {
     island.classList.remove('is-open');
     const trigger = document.getElementById('cmd-open-btn');
     if (trigger) {
-      setTimeout(() => { trigger.style.opacity = ''; }, 180);
+      const r = trigger.getBoundingClientRect();
+      island.style.top = `${r.top}px`;
+      island.style.left = `${r.left}px`;
+      island.style.width = `${r.width}px`;
+      island.style.maxHeight = `${r.height}px`;
+      island.style.borderRadius = '999px';
+      setTimeout(() => {
+        if (!isOpen) {
+          island.style.opacity = '0';
+          island.style.pointerEvents = 'none';
+          trigger.style.visibility = '';
+        }
+      }, 320);
+    } else {
+      island.style.opacity = '0';
+      island.style.pointerEvents = 'none';
     }
   }
 

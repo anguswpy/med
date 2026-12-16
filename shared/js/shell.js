@@ -34,7 +34,7 @@ export function mountShell({
   header.innerHTML = `
     <div class="med-topbar-left">
       <a class="med-brand" href="/" aria-label="CUHK Medicine Home" title="CUHK Medicine">
-        <img src="/shared/assets/cuhk-med-logo.svg" alt="CUHK Medicine" style="height:28px;width:auto;display:block" />
+        <img class="cuhk-logo-img" src="/shared/assets/cuhk-med-logo.png" alt="CUHK Medicine" />
       </a>
       <div class="course-switcher">
         <button id="course-pill-btn" class="course-pill-btn" aria-expanded="false">

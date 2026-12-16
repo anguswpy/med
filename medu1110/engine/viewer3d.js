@@ -148,6 +148,7 @@ export class AnatomyViewer {
     this.cb = callbacks;
 
     this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(document.documentElement.classList.contains('dark') ? '#0E151F' : '#EBF0F5');
     this.scene.background = new THREE.Color('#E6EBF1');
 
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.02, 40);

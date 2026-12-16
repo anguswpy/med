@@ -36,6 +36,16 @@
 }
 .med-brand:hover { background: var(--bg-subtle); text-decoration: none; }
 
+.cuhk-logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+  filter: brightness(0) saturate(100%) invert(18%) sepia(42%) saturate(1800%) hue-rotate(278deg) brightness(86%);
+}
+html.dark .cuhk-logo-img {
+  filter: none;
+}
+
 .med-brand-mark {
   width: 24px;
   height: 24px;
@@ -196,12 +206,10 @@ body.focus-mode .course-rail {
 
 .di-island {
   position: fixed;
-  top: 10px;
+  top: 12px;
   left: 50%;
   width: 200px;
   max-height: 40px;
-  transform: translateX(-50%) scale(0.92);
-  transform-origin: top center;
   background: var(--bg-sheet);
   border: 1px solid var(--border-strong);
   border-radius: 999px;
@@ -211,20 +219,23 @@ body.focus-mode .course-rail {
   pointer-events: none;
   z-index: 105;
   transition:
-    width 0.36s cubic-bezier(0.22, 1.18, 0.36, 1),
-    max-height 0.38s cubic-bezier(0.22, 1.12, 0.36, 1),
-    border-radius 0.32s cubic-bezier(0.22, 1.12, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1.18, 0.36, 1),
-    opacity 0.18s ease;
+    top 0.42s cubic-bezier(0.22, 1.16, 0.36, 1),
+    left 0.42s cubic-bezier(0.22, 1.16, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1.16, 0.36, 1),
+    max-height 0.42s cubic-bezier(0.22, 1.12, 0.36, 1),
+    border-radius 0.36s cubic-bezier(0.22, 1.12, 0.36, 1),
+    opacity 0.16s ease;
 }
 
-.di-island.is-open {
-  width: min(640px, calc(100vw - 24px));
-  max-height: 74vh;
-  border-radius: 22px;
-  transform: translateX(-50%) scale(1);
+.di-island .cmd-filters,
+.di-island .cmd-results {
+  opacity: 0;
+  transition: opacity 0.2s ease 0.12s;
+}
+
+.di-island.is-open .cmd-filters,
+.di-island.is-open .cmd-results {
   opacity: 1;
-  pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
