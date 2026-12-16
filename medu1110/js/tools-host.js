@@ -25,6 +25,13 @@ let activeViewer = null;
 let activeLookup = null;
 let resizeObs = null;
 
+const NOOP_VIEWER = new Proxy({}, {
+  get(target, prop) {
+    if (prop in target) return target[prop];
+    return () => {};
+  }
+});
+
 window.addEventListener('med:settingschange', e => {
   if (activeViewer) {
     activeViewer.setStageTheme(e.detail.theme === 'light' ? 'studio' : 'dark');
@@ -89,10 +96,10 @@ export async function mountSplitTool(container, tool) {
     container.innerHTML = `<div id="split-sim-wrap" style="padding:16px;min-height:100%;background:var(--bg-ground);color:var(--ink-primary)"></div>`;
     const wrap = container.querySelector('#split-sim-wrap');
     if (tool.simId === 'hema' || tool.simId === 'hub') {
-      renderSimulatorsHub(wrap, { onOpenSystemLab: (sysId) => renderLab(sysId, wrap, null) });
+      renderSimulatorsHub(wrap, { onOpenSystemLab: (sysId) => renderLab(sysId, wrap, NOOP_VIEWER) });
     } else {
       const sysId = SIM_TO_SYSTEM[tool.simId] || tool.simId;
-      renderLab(sysId, wrap, null);
+      renderLab(sysId, wrap, NOOP_VIEWER);
     }
     return;
   }
@@ -151,7 +158,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       const simId = mode.includes(':') ? mode.split(':')[1] : null;
       if (simId && simId !== 'hema') {
         const sysId = SIM_TO_SYSTEM[simId] || simId;
-        renderLab(sysId, host, null);
+        renderLab(sysId, host, NOOP_VIEWER);
       } else {
         renderSimulatorsHub(host, {
           onOpenSystemLab: (sysId) => openMode(`sim:${sysId}`)

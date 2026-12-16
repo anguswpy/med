@@ -154,6 +154,7 @@ html.dark .cuhk-logo-img {
   -ms-overflow-style: none;
 }
 .med-topbar-center::-webkit-scrollbar { display: none; }
+.med-topbar-center:empty { display: none; }
 
 .tab-indicator {
   position: absolute;

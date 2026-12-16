@@ -114,8 +114,6 @@ html.dark {
   --btn-primary-bg: #145E6E;
   --btn-primary-hover: #0E4855;
   --btn-primary-ink: #FFFFFF;
-  --btn-sec-bg: #FFFFFF;
-  --btn-sec-hover: #F2F1EC;
 }
 html.dark[data-course="medu1110"] {
   --accent: #5CD6EB;
