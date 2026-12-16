@@ -93,7 +93,9 @@ async function ensureViewer(canvas, callbacks = {}) {
   activeViewer.applyVisibilityAndStyles();
   activeViewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
   resizeObs = new ResizeObserver(() => {
-    if (activeViewer) activeViewer.resize();
+    requestAnimationFrame(() => {
+      if (activeViewer) activeViewer.resize();
+    });
   });
   if (canvas.parentElement) resizeObs.observe(canvas.parentElement);
   return activeViewer;
@@ -545,7 +547,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       for (const [k, entry] of Object.entries(activeLookup.catalog || {})) {
         if (matches.length >= 16) break;
         if ((entry.en || k).toLowerCase().includes(q)) {
-          matches.push({ label: entry.en || k, sub: entry.sys || '', keys: [k], lecture: activeLookup.lectureByMeshKey.get(k) });
+          matches.push({ label: entry.en || k, la: entry.la || '', sub: entry.sys || '', keys: [k], lecture: activeLookup.lectureByMeshKey.get(k) });
         }
       }
       if (!matches.length) {
@@ -561,7 +563,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
           const item = matches[parseInt(btn.dataset.sidx, 10)];
           if (!item) return;
           viewer.spotlightKeys(item.keys);
-          updateInspector({ en: item.label, sys: item.sub, lecture: item.lecture });
+          updateInspector({ en: item.label, la: item.lecture?.latin || item.la || '', sys: item.sub, lecture: item.lecture });
           searchRes.classList.add('hidden');
         }));
       }

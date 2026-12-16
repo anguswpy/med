@@ -22,7 +22,7 @@ export const COURSES = [
     accent: '#6B2146',
     status: 'active',
     examSummary: 'Final: 60 MCQ (L01–L05: 11, L06–L12: 49) + 4×10-mark SAQ (L06–L12)',
-    description: '12 molecular & cellular lectures, 3 SAQ tutorials, ~991+ FSRS drill items, 16 3D molecular scenes, 4 2D labs & 12 Mastery Studios.',
+    description: '12 molecular & cellular lectures, 3 SAQ tutorials, 440+ practice questions, 16 3D molecular scenes & 4 2D labs.',
     storageKey: 'med_progress_v2_medf1010',
     legacyKey: 'medf1010_study_bench_v1'
   },
@@ -35,7 +35,7 @@ export const COURSES = [
     accent: '#2A6F55',
     status: 'planned',
     examSummary: 'Physiology, GI, Endocrine & Reproduction',
-    description: 'Ready for Term 2 expansion using the shared MED shell, FSRS-4.5 engine, and cross-course links.'
+    description: 'Physiology, GI, Endocrine & Reproduction — Term 2 lectures, practice & interactive labs.'
   },
   {
     id: 'medu1120',
@@ -46,7 +46,7 @@ export const COURSES = [
     accent: '#8E5B13',
     status: 'planned',
     examSummary: 'Histology & Tissue Organization',
-    description: 'Ready for Term 2 histology slides, microscopy atlas, and FSRS-4.5 drills.'
+    description: 'Histology slides, microscopy atlas & Term 2 practice drills.'
   }
 ];
 
