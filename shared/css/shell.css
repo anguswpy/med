@@ -6,8 +6,8 @@
   height: var(--topbar-h);
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--bg-ground) 88%, transparent) 0%,
-    color-mix(in srgb, var(--bg-ground) 55%, transparent) 72%,
+    color-mix(in srgb, var(--bg-ground) 72%, transparent) 0%,
+    color-mix(in srgb, var(--bg-ground) 32%, transparent) 68%,
     transparent 100%
   );
   display: flex;
@@ -16,16 +16,39 @@
   gap: 8px;
   padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
 }
-.med-topbar::before {
-  content: '';
+.topbar-blur {
   position: absolute;
-  inset: 0 0 -16px 0;
+  inset: 0 0 -24px 0;
   z-index: -1;
   pointer-events: none;
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+.topbar-blur span {
+  position: absolute;
+  inset: 0;
+}
+.topbar-blur span:nth-child(1) {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+.topbar-blur span:nth-child(2) {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 54%, transparent 86%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 54%, transparent 86%);
+}
+.topbar-blur span:nth-child(3) {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 36%, transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 36%, transparent 70%);
+}
+.topbar-blur span:nth-child(4) {
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 52%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 52%);
 }
 
 .med-topbar-left {

@@ -20,6 +20,20 @@ const SIM_TO_SYSTEM = {
   ug: 'urogenital'
 };
 
+const SEX_ICONS = {
+  male: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="5.5"/><path d="M19 5l-5.2 5.2M15 5h4v4"/></svg>`,
+  female: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M9 18h6"/></svg>`
+};
+
+const CA_ICONS = {
+  skeleton: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5a2.5 2.5 0 0 1 3 3.5l4 7a2.5 2.5 0 1 1-3.5 3.5 2.5 2.5 0 0 1-3-3.5l-4-7A2.5 2.5 0 1 1 7 5z"/></svg>`,
+  muscular: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15c2-4 6-6 10-4 3 1.5 6 0 6-3"/><path d="M4 19c3-3 7-4 11-2 2.5 1.2 4.5.5 5-1"/><path d="M5 11c2-3 5.5-4.5 9-3"/></svg>`,
+  cardiovascular: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9-9.2C1.6 8.3 3.8 5 7.3 5c2 0 3.7 1 4.7 2.5C13 6 14.7 5 16.7 5c3.5 0 5.7 3.3 4.3 6.8C19 16.5 12 21 12 21z"/></svg>`,
+  visceral: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M12 9l-5 4c-2 1.6-2.5 5-.5 6.5S11 20 12 17M12 9l5 4c2 1.6 2.5 5 .5 6.5S13 20 12 17"/></svg>`,
+  nervous: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4a3.5 3.5 0 0 0-3.3 4.7A3.5 3.5 0 0 0 5 14a3.5 3.5 0 0 0 3.5 3.5h1V4zM14.5 4a3.5 3.5 0 0 1 3.3 4.7A3.5 3.5 0 0 1 19 14a3.5 3.5 0 0 1-3.5 3.5h-1V4zM12 17.5V21"/></svg>`,
+  lymphatic: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><circle cx="7" cy="14" r="2.2"/><circle cx="17" cy="14" r="2.2"/><path d="M12 8.2v3.3l-3.6 1.5M12 11.5l3.6 1.5M12 15v5"/></svg>`
+};
+
 const CA_LAYERS = [
   {
     id: 'skeleton',
@@ -74,14 +88,11 @@ const CA_LAYERS = [
     ]
   },
   {
-    id: 'overlays',
-    label: 'Overlays',
+    id: 'lymphatic',
+    label: 'Lymphatics',
     color: '#10B981',
     isSupplemental: true,
-    subs: [
-      { id: 'lymphatic', label: 'Lymphatics' },
-      { id: 'planes', label: 'Anatomical Planes' }
-    ]
+    subs: []
   }
 ];
 
@@ -97,6 +108,7 @@ const VERTEBRAL_JUMPS = [
 let activeViewer = null;
 let activeLookup = null;
 let resizeObs = null;
+let activeQuiz = null;
 
 const NOOP_VIEWER = new Proxy({
   allMeshes: [],
@@ -121,6 +133,10 @@ window.addEventListener('med:settingschange', e => {
 });
 
 export function cleanupTools() {
+  if (activeQuiz && typeof activeQuiz.destroy === 'function') {
+    activeQuiz.destroy();
+  }
+  activeQuiz = null;
   stopActiveLab(activeViewer);
   stopSimulatorsHub();
   if (resizeObs) {
@@ -242,8 +258,8 @@ export async function mountSplitTool(container, tool) {
         <div class="ca-hud-right">
           <div class="ca-glass-group">
             <div class="ca-seg" role="group" aria-label="Specimen Sex">
-              <button class="ca-seg-btn is-active" id="split-sex-m">Male</button>
-              <button class="ca-seg-btn" id="split-sex-f">Female</button>
+              <button class="ca-seg-btn is-active" id="split-sex-m" title="Male" aria-label="Male">${SEX_ICONS.male}</button>
+              <button class="ca-seg-btn" id="split-sex-f" title="Female" aria-label="Female">${SEX_ICONS.female}</button>
             </div>
             <button class="stage-chip" id="split-reset-cam">Reset</button>
           </div>
@@ -376,13 +392,26 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     if (mode === 'recall') {
       stage.innerHTML = `
         <div style="display:flex;height:100%;min-height:520px">
-          <div style="flex:1;position:relative;min-height:520px"><canvas id="full-3d-canvas" class="stage-canvas"></canvas></div>
-          <div id="full-quiz-panel" style="width:340px;padding:18px;background:var(--bg-sheet);color:var(--ink-primary);border-left:1px solid var(--border-rule);overflow-y:auto"></div>
+          <div style="flex:1;position:relative;min-height:520px">
+            <div id="recall-loading" class="atlas-loading-pill">Loading 3D Recall…</div>
+            <div id="recall-pins-layer" class="atlas-pins-layer"></div>
+            <canvas id="full-3d-canvas" class="stage-canvas"></canvas>
+          </div>
+          <div id="full-quiz-panel" style="width:350px;padding:18px;background:var(--bg-sheet);color:var(--ink-primary);border-left:1px solid var(--border-rule);overflow-y:auto"></div>
         </div>
       `;
-      const viewer = await ensureViewer(stage.querySelector('#full-3d-canvas'));
-      const quiz = new RecallQuiz(viewer, stage.querySelector('#full-quiz-panel'));
-      quiz.startQuestion();
+      const recallPinsEl = stage.querySelector('#recall-pins-layer');
+      const viewer = await ensureViewer(stage.querySelector('#full-3d-canvas'), {
+        onSelect(info, mesh) {
+          if (activeQuiz?.quizMode === 'speed') activeQuiz.handleSpeedClick(info, mesh);
+        },
+        onPinsUpdate(proj) {
+          renderPinsOverlay(recallPinsEl, proj);
+        }
+      });
+      stage.querySelector('#recall-loading')?.remove();
+      activeQuiz = new RecallQuiz(viewer, stage.querySelector('#full-quiz-panel'));
+      activeQuiz.startQuestion();
       return;
     }
 
@@ -398,7 +427,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       <div class="ca-stage">
         <div class="ca-top-hud">
           <div class="ca-hud-left" style="flex-direction:column;align-items:flex-start">
-            <div class="ca-glass-group">
+            <div class="ca-glass-group ca-search-group">
               <div class="atlas-search-wrap">
                 <input id="atlas-search-input" class="atlas-search-input" type="search" placeholder="Search 3D structures…" autocomplete="off" />
                 <div id="atlas-search-results" class="atlas-search-results hidden"></div>
@@ -414,11 +443,11 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
           <div class="ca-hud-right">
             <div class="ca-glass-group">
               <div class="ca-seg" role="group" aria-label="Specimen Sex">
-                <button class="ca-seg-btn is-active" id="ca-sex-male">Male</button>
-                <button class="ca-seg-btn" id="ca-sex-female">Female</button>
+                <button class="ca-seg-btn is-active" id="ca-sex-male" title="Male" aria-label="Male">${SEX_ICONS.male}</button>
+                <button class="ca-seg-btn" id="ca-sex-female" title="Female" aria-label="Female">${SEX_ICONS.female}</button>
               </div>
-              <button class="stage-chip is-active" id="ca-pins-btn">Labels</button>
-              <button class="stage-chip" id="ca-leconly-btn">Lecture-Only</button>
+              <button class="stage-chip is-active" id="ca-pins-btn" title="Toggle floating 3D structure pins">3D Pins</button>
+              <button class="stage-chip" id="ca-leconly-btn" title="Show only high-yield lecture structures">Lecture-Only</button>
               <button class="stage-chip" id="ca-slicer-btn">Cross-Section ▾</button>
               <button class="stage-chip" id="atlas-reset-cam">Reset</button>
             </div>
@@ -445,10 +474,13 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
           </div>
           <div style="margin-top:10px">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-              <span class="mono" style="font-size:.68rem;color:var(--stage-muted)">CT Slab View</span>
+              <span class="mono" style="font-size:.68rem;color:var(--stage-muted)">Cross-Section Preview</span>
               <button class="btn btn-sm btn-secondary" id="atlas-slab-ct" style="font-size:.7rem;padding:2px 7px">CT Mode</button>
             </div>
-            <canvas id="atlas-slab-canvas" width="280" height="165" style="width:100%;height:165px;border-radius:8px;background:var(--stage-bg);border:1px solid var(--stage-border);display:block"></canvas>
+            <div class="slab-preview-wrap">
+              <div id="atlas-slab-hint" class="slab-empty-hint">Select a plane or T4–L4 level above</div>
+              <canvas id="atlas-slab-canvas" width="280" height="165" style="width:100%;height:165px;border-radius:8px;background:var(--stage-bg);border:1px solid var(--stage-border);display:block"></canvas>
+            </div>
           </div>
         </div>
 
@@ -654,16 +686,17 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     function renderDock() {
       const layerPills = CA_LAYERS.map(def => {
         const isOn = def.isSupplemental
-          ? def.subs.some(s => viewer.activeSupplemental.has(s.id))
+          ? viewer.activeSupplemental.has(def.id)
           : viewer.activeLayers.has(def.id);
         const isGhost = !def.isSupplemental && viewer.ghostLayers.has(def.id);
+        const iconSvg = CA_ICONS[def.id] || '<span class="ca-layer-dot"></span>';
         return `
           <div class="ca-layer-group ${isOn ? 'is-on' : ''} ${isGhost ? 'is-ghost' : ''}" style="--lc:${def.color}">
             <button class="ca-layer-btn" data-dlayer="${def.id}">
-              <span class="ca-layer-dot"></span>
+              <span class="ca-layer-icon">${iconSvg}</span>
               <span>${def.label}</span>
             </button>
-            <button class="ca-layer-caret" data-dcaret="${def.id}" title="${def.label} sub-layers">▾</button>
+            ${def.subs.length ? `<button class="ca-layer-caret" data-dcaret="${def.id}" title="${def.label} sub-layers">▾</button>` : ''}
           </div>
         `;
       }).join('');
@@ -678,11 +711,8 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         const def = CA_LAYERS.find(l => l.id === id);
         if (!def) return;
         if (def.isSupplemental) {
-          const anyOn = def.subs.some(s => viewer.activeSupplemental.has(s.id));
-          def.subs.forEach(s => {
-            if (anyOn) viewer.activeSupplemental.delete(s.id);
-            else viewer.activeSupplemental.add(s.id);
-          });
+          if (viewer.activeSupplemental.has(id)) viewer.activeSupplemental.delete(id);
+          else viewer.activeSupplemental.add(id);
           viewer.applyVisibilityAndStyles();
         } else {
           const next = new Set(viewer.activeLayers);
@@ -766,6 +796,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     pinsBtn?.addEventListener('click', () => {
       viewer.pinsEnabled = !viewer.pinsEnabled;
       pinsBtn.classList.toggle('is-active', viewer.pinsEnabled);
+      if (!viewer.pinsEnabled) pinsEl.innerHTML = '';
       viewer._needsRender = true;
     });
 
@@ -789,15 +820,19 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
 
     const axisSel = stage.querySelector('#atlas-clip-axis');
     const rangeEl = stage.querySelector('#atlas-clip-range');
+    const slabHintEl = stage.querySelector('#atlas-slab-hint');
+    const syncSlabHint = (ax) => slabHintEl?.classList.toggle('hidden', ax !== 'none');
     axisSel?.addEventListener('change', () => {
       const ax = axisSel.value;
       viewer.setClipping(ax, parseFloat(rangeEl.value), viewer.clipState.flip, true);
       viewer.setSlabEnabled?.(ax !== 'none');
+      syncSlabHint(ax);
     });
     rangeEl?.addEventListener('input', () => {
       if (axisSel.value === 'none') axisSel.value = 'y';
       viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), viewer.clipState.flip, false);
       viewer.setSlabEnabled?.(true);
+      syncSlabHint(axisSel.value);
     });
     stage.querySelector('#atlas-clip-flip')?.addEventListener('click', () => {
       viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), !viewer.clipState.flip, false);
@@ -807,6 +842,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       axisSel.value = 'y';
       rangeEl.value = String(y);
       viewer.setSlabEnabled?.(true);
+      syncSlabHint('y');
     }));
     const slabCtBtn = stage.querySelector('#atlas-slab-ct');
     slabCtBtn?.addEventListener('click', () => {
@@ -861,6 +897,12 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         }));
       }
       searchRes.classList.remove('hidden');
+    });
+    searchInp?.addEventListener('keydown', e => {
+      if (e.key === 'Escape') searchRes?.classList.add('hidden');
+    });
+    stage.addEventListener('click', e => {
+      if (!e.target.closest('.atlas-search-wrap')) searchRes?.classList.add('hidden');
     });
 
     renderSubFocus();

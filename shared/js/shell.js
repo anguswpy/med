@@ -32,6 +32,7 @@ export function mountShell({
   `).join('');
 
   header.innerHTML = `
+    <div class="topbar-blur" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="med-topbar-left">
       <a class="med-brand" href="/" aria-label="CUHK Medicine Home" title="CUHK Medicine">
         <img class="cuhk-logo-img" src="/shared/assets/cuhk-med-logo.png" alt="CUHK Medicine" />

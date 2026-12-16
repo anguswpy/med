@@ -117,10 +117,19 @@ export class RecallQuiz {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(this.stats));
   }
 
+  destroy() {
+    this.stopTimer();
+    if (this._onKeyDown) {
+      window.removeEventListener('keydown', this._onKeyDown);
+      this._onKeyDown = null;
+    }
+  }
+
   _bindGlobalKeys() {
-    window.addEventListener('keydown', (e) => {
-      if (this.el.classList.contains('hidden') || !this.current) return;
-      if (e.target && e.target.tagName === 'SELECT') return;
+    this._onKeyDown = (e) => {
+      if (!this.el || !this.el.isConnected || this.el.classList.contains('hidden') || !this.current) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (document.getElementById('di-island')?.classList.contains('is-open')) return;
 
       if (e.key === 'Tab' && !this.answered) {
         e.preventDefault();
@@ -153,7 +162,8 @@ export class RecallQuiz {
           }
         }
       }
-    });
+    };
+    window.addEventListener('keydown', this._onKeyDown);
   }
 
   getPool() {
@@ -379,8 +389,8 @@ export class RecallQuiz {
       </div>
 
       <div class="seg-toggle" id="quiz-mode-toggle" style="margin-bottom:8px">
-        <button class="${this.quizMode === 'type' ? 'active' : ''}" data-qmode="type">⌨ Type Recall</button>
-        <button class="${this.quizMode === 'speed' ? 'active' : ''}" data-qmode="speed">🎯 Speed Find</button>
+        <button class="${this.quizMode === 'type' ? 'active' : ''}" data-qmode="type">Type Recall</button>
+        <button class="${this.quizMode === 'speed' ? 'active' : ''}" data-qmode="speed">Speed Find</button>
       </div>
 
       <div class="round-bar" title="Round progress (${this.roundSolved}/${this.roundSize})">
