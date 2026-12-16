@@ -808,3 +808,7 @@ html.dark .schematic-frame {
     z-index: 45;
   }
 }
+
+.sec-figures-wrap {
+  margin-top: 14px;
+}

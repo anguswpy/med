@@ -56,10 +56,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   `).join('');
 
   const simTool = (unit.assistTools || []).find(t => t.type === 'simulator');
-  const assistToolsFiltered = (unit.assistTools || []).filter(t => t.type !== 'simulator');
-  const assistBtns = assistToolsFiltered.map((t, i) => `
-    <button class="btn btn-sm btn-secondary" data-assist-idx="${i}">${t.label}</button>
-  `).join('');
+  const split3dTool = (unit.assistTools || []).find(t => t.type !== 'simulator');
 
   const inlineLabHtml = simTool ? `
     <section class="native-stage-card" id="sec-lab">
@@ -69,6 +66,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           <strong style="font-size:.94rem">${simTool.label}</strong>
         </div>
         <div style="display:flex;gap:6px">
+          ${split3dTool ? `<button class="btn btn-sm btn-secondary" id="btn-lab-split-3d">Split 3D</button>` : ''}
           <button class="btn btn-sm btn-secondary" id="btn-inline-lab-3d">3D-Synced ↗</button>
           <button class="btn btn-sm btn-primary" id="btn-inline-lab-toggle">Launch Lab</button>
         </div>
@@ -77,22 +75,49 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     </section>
   ` : '';
 
-  const figuresHtml = (unit.figures || []).length ? `
-    <section class="note-section" id="sec-figures">
-      <div class="note-section-head">
-        <h3 class="note-section-title">Official Lecture Figures</h3>
-        <span class="note-cite">Click any figure to zoom</span>
+  const sectionsHtml = (unit.sections || []).map((sec, idx) => {
+    const readKey = `${unit.id}_${idx}`;
+    const secFigs = (unit.figures || []).filter(f => (f.secIdx ?? 0) === idx);
+    const tableHtml = sec.table ? `
+      <div style="overflow-x:auto;margin-top:12px">
+        <table class="med-table">
+          <thead><tr>${(sec.table.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${(sec.table.rows || []).map(r => `<tr>${r.map(c => `<td>${formatCloze(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
       </div>
-      <div class="figures-grid">
-        ${unit.figures.map(f => `
-          <div class="figure-tile" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}">
-            <img src="${f.src}" alt="${f.caption}" loading="lazy" />
-            <div class="figure-caption">${f.caption}</div>
+    ` : '';
+    const figsHtml = secFigs.length ? `
+      <div class="sec-figures-wrap">
+        <div class="figures-grid">
+          ${secFigs.map(f => `
+            <div class="figure-tile" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}">
+              <img src="${f.src}" alt="${f.caption}" loading="lazy" />
+              <div class="figure-caption">${f.caption}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+    return `
+      <section class="note-section" data-sec-key="${readKey}">
+        <div class="note-section-head">
+          <h3 class="note-section-title">${sec.title}</h3>
+          <span class="note-cite">${sec.cite || ''}</span>
+        </div>
+        <ul class="note-bullets">
+          ${(sec.bullets || []).map(b => `<li>${formatCloze(b)}</li>`).join('')}
+        </ul>
+        ${tableHtml}
+        ${figsHtml}
+        ${sec.pearl ? `
+          <div class="callout-card is-pearl" style="margin-top:12px;margin-bottom:0">
+            <div class="callout-title" style="color:var(--ochre)">${sec.pearl.title}</div>
+            <div style="font-size:.9rem">${formatCloze(sec.pearl.body)}</div>
           </div>
-        `).join('')}
-      </div>
-    </section>
-  ` : '';
+        ` : ''}
+      </section>
+    `;
+  }).join('');
 
   const outcomesHtml = (unit.learningOutcomes || []).length ? `
     <div class="callout-card" style="padding:12px 16px">
@@ -111,12 +136,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           ${(unit.examRadar.patterns || []).map(p => `<li>${formatCloze(p)}</li>`).join('')}
         </ul>
       </div>
-      ${unit.examRadar.cutWatch ? `
-        <div class="callout-card is-cut">
-          <div class="callout-title" style="color:var(--crimson)">Cut / Scope Watch</div>
-          <div style="font-size:.88rem">${unit.examRadar.cutWatch}</div>
-        </div>
-      ` : ''}
     </section>
   ` : '';
 
@@ -130,27 +149,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     </div>
   ` : '';
 
-  const sectionsHtml = (unit.sections || []).map((sec, idx) => {
-    const readKey = `${unit.id}_${idx}`;
-    const isRead = !!store.state.readSections[readKey];
-    return `
-      <section class="note-section" data-sec-key="${readKey}">
-        <div class="note-section-head">
-          <h3 class="note-section-title">${sec.title}</h3>
-          <span class="note-cite">${sec.cite || ''}</span>
-        </div>
-        <ul class="note-bullets">
-          ${(sec.bullets || []).map(b => `<li>${formatCloze(b)}</li>`).join('')}
-        </ul>
-        ${sec.pearl ? `
-          <div class="callout-card is-pearl" style="margin-top:12px;margin-bottom:0">
-            <div class="callout-title" style="color:var(--ochre)">${sec.pearl.title}</div>
-            <div style="font-size:.9rem">${formatCloze(sec.pearl.body)}</div>
-          </div>
-        ` : ''}
-      </section>
-    `;
-  }).join('');
+
 
   const seniorHtml = (unit.seniorTips || []).length ? `
     <section class="callout-card is-pearl" id="sec-practical">
@@ -173,30 +172,25 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           <div class="lec-eyebrow">
             ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
             <span class="pill pill-accent">Unit ${unit.id} · ${unit.shortTitle}</span>
-            <span class="pill">${unit.examWeight || 'Core'}</span>
-            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${(unit.subtitle || '').replace(/^(Dr|Prof\.?)\s+[^·]+·\s*/i, '')}</span>
           </div>
           <h1 class="lec-title">${unit.title}</h1>
           <p class="lec-sub">${unit.tagline || ''}</p>
 
           <div class="sec-jump-strip">
             <button class="sec-jump-pill" data-jump="#sec-radar">Exam Radar</button>
-            ${(unit.figures || []).length ? `<button class="sec-jump-pill" data-jump="#sec-figures">Figures</button>` : ''}
             ${simTool ? `<button class="sec-jump-pill" data-jump="#sec-lab">Lab</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-notes">Notes</button>
             <button class="sec-jump-pill" data-jump="#sec-practical">Practical</button>
-            <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" style="margin-left:auto">
+            ${split3dTool ? `<button class="btn btn-sm btn-secondary" id="btn-split-3d" style="margin-left:auto">Split 3D</button>` : ''}
+            <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" ${split3dTool ? '' : 'style="margin-left:auto"'}>
               ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
             </button>
             <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Export PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-quiz-unit">Practice Unit ${unit.id}</button>
           </div>
 
-          ${assistBtns ? `<div class="assist-bar">${assistBtns}</div>` : ''}
-
           ${outcomesHtml}
           ${radarHtml}
-          ${figuresHtml}
           ${schematicHtml}
           ${inlineLabHtml}
           <div id="sec-notes">${sectionsHtml}</div>
@@ -293,12 +287,10 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     });
   }
 
-  container.querySelectorAll('[data-assist-idx]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tool = assistToolsFiltered[parseInt(btn.dataset.assistIdx, 10)];
-      if (tool) openAssist(tool);
-    });
-  });
+  if (split3dTool) {
+    container.querySelector('#btn-split-3d')?.addEventListener('click', () => openAssist(split3dTool));
+    container.querySelector('#btn-lab-split-3d')?.addEventListener('click', () => openAssist(split3dTool));
+  }
 
   container.querySelector('#assist-close-btn').addEventListener('click', async () => {
     drawer.classList.add('hidden');

@@ -5,9 +5,15 @@ import { PATHWAYS } from '../data/pathways.js';
 import { UNITS } from '../data/units-index.js';
 
 const ALL_QUESTIONS = [
-  ...MCQS.map(q => ({ ...q, qType: 'MCQ', isPP: /PP|MT|Midterm|Final/i.test(`${q.patternTag || ''} ${q.stem || ''}`) })),
-  ...SAQS.map(s => ({ ...s, qType: 'SAQ', isPP: true })),
-  ...PATHWAYS.map(p => ({ ...p, qType: 'Pathway', isPP: true }))
+  ...MCQS.map(q => {
+    const isPP = Boolean(q.pastPaper) || /PP|MT|Midterm|Final/i.test(`${q.cite || ''} ${q.patternTag || ''} ${q.stem || ''}`);
+    return { ...q, qType: 'MCQ', isPP, isMock: !isPP };
+  }),
+  ...SAQS.map(s => {
+    const isPP = Boolean(s.pastPaper) || /PP|MT|Midterm|Final/i.test(`${s.cite || ''} ${s.stem || ''}`);
+    return { ...s, qType: 'SAQ', isPP, isMock: !isPP };
+  }),
+  ...PATHWAYS.map(p => ({ ...p, qType: 'Pathway', isPP: true, isMock: false }))
 ];
 
 export function renderPracticeView(container, { store, unitFilter = 'all', onHudUpdate }) {
@@ -28,6 +34,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     if (selStatus.size > 0) {
       list = list.filter(q => {
         if (selStatus.has('pp') && q.isPP) return true;
+        if (selStatus.has('mock') && q.isMock) return true;
         if (selStatus.has('mistakes') && mIds.has(q.id)) return true;
         if (selStatus.has('due') && dIds.has(q.id)) return true;
         if (selStatus.has('unseen') && !store.state.cards[q.id]) return true;
@@ -46,7 +53,8 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
       <button class="ch-pill ${selTypes.has(t) ? 'is-active' : ''}" data-ftype="${t}">${t}</button>
     `).join('');
     const statusOpts = [
-      { id: 'pp', label: 'Past Papers' },
+      { id: 'pp', label: 'Past Paper' },
+      { id: 'mock', label: 'Mock / Practice' },
       { id: 'mistakes', label: `Mistakes (${store.getMistakeIds().length})` },
       { id: 'due', label: 'Due' },
       { id: 'unseen', label: 'Unseen' }
@@ -68,9 +76,21 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
         <div class="ctx-inner">
           <div class="callout-card is-radar" style="margin-bottom:0">
             <div class="callout-title" style="color:var(--accent)">CUHK MEDU1110 Exam Breakdown</div>
-            <div style="font-size:.88rem;color:var(--ink-secondary)">
+            <div style="font-size:.88rem;color:var(--ink-secondary);margin-bottom:12px">
               <strong>End-of-Term (80%):</strong> 60 MCQs + 4 SAQs (2 hours) · <strong>Midterm (20%):</strong> 25 MCQs + 1 SAQ (Units 00–04).<br/>
               <strong>High-Yield Traps:</strong> Costodiaphragmatic recess fluid pooling, Right vs Left main bronchus, Thoracic duct vs Right lymphatic duct, CN III/VII/IX/X parasympathetics, Ureter under uterine artery.
+            </div>
+            <div style="overflow-x:auto">
+              <table class="med-table">
+                <thead><tr><th>Unit</th><th>System</th><th>Exam Weight</th><th>MCQ Bank</th><th>SAQ Bank</th></tr></thead>
+                <tbody>
+                  ${UNITS.map(u => {
+                    const mCnt = MCQS.filter(m => m.unit === u.id).length;
+                    const sCnt = SAQS.filter(s => s.unit === u.id).length;
+                    return `<tr><td><strong>${u.id}</strong></td><td>${u.shortTitle}</td><td>${u.examWeight || 'Core'}</td><td>${mCnt}</td><td>${sCnt}</td></tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

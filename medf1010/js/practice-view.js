@@ -2,11 +2,16 @@
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { LECTURES } from '../data/lectures-index.js';
 
-const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => ({
-  ...it,
-  qType: it.isSaq ? 'SAQ' : Array.isArray(it.options) ? 'MCQ' : 'Free Recall',
-  isPP: !!(it.ppYears?.length || /Mock|PP|202|SAQ/i.test(it.source || ''))
-}));
+const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => {
+  const isMock = /Mock/i.test(it.source || '');
+  const isPP = !isMock && !!(it.ppYears?.length || /PP|Past Paper|202[0-5]|SAQ/i.test(it.source || ''));
+  return {
+    ...it,
+    qType: it.isSaq ? 'SAQ' : Array.isArray(it.options) ? 'MCQ' : 'Free Recall',
+    isPP,
+    isMock
+  };
+});
 
 export function renderPracticeView(container, { store, mode = 'drill', topicFilter = 'all', onHudUpdate }) {
   const selTopics = new Set(topicFilter !== 'all' ? [topicFilter] : LECTURES.map(l => l.id));
@@ -26,6 +31,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
     if (selStatus.size > 0) {
       list = list.filter(it => {
         if (selStatus.has('pp') && it.isPP) return true;
+        if (selStatus.has('mock') && it.isMock) return true;
         if (selStatus.has('saqpool') && ['L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12'].includes(it.topicId)) return true;
         if (selStatus.has('mistakes') && mIds.has(it.id)) return true;
         if (selStatus.has('due') && dIds.has(it.id)) return true;
@@ -45,7 +51,8 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
       <button class="ch-pill ${selTypes.has(t) ? 'is-active' : ''}" data-ftype="${t}">${t}</button>
     `).join('');
     const statusOpts = [
-      { id: 'pp', label: 'Past Papers / Mock' },
+      { id: 'pp', label: 'Past Paper' },
+      { id: 'mock', label: 'Mock Exam' },
       { id: 'saqpool', label: 'SAQ Pool (L06–L12)' },
       { id: 'mistakes', label: `Mistakes (${store.getMistakeIds().length})` },
       { id: 'due', label: 'Due' },
@@ -68,9 +75,17 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
         <div class="ctx-inner">
           <div class="callout-card is-radar" style="margin-bottom:0">
             <div class="callout-title" style="color:var(--accent)">CUHK MEDF1010 Written Exam Breakdown</div>
-            <div style="font-size:.88rem;color:var(--ink-secondary)">
+            <div style="font-size:.88rem;color:var(--ink-secondary);margin-bottom:12px">
               <strong>Part A (60 MCQs, 60%):</strong> L01–L04 (2 each), L05 (3), L06–L12 (7 each = 49 MCQs).<br/>
               <strong>Part B (4×10m SAQs, 40%):</strong> Selected exclusively from <strong>L06–L12</strong>; Tutorials 1–3 guide SAQ application style.
+            </div>
+            <div style="overflow-x:auto">
+              <table class="med-table">
+                <thead><tr><th>Lecture</th><th>Topic</th><th>MCQs</th><th>SAQ Eligibility</th></tr></thead>
+                <tbody>
+                  ${LECTURES.map(l => `<tr><td><strong>${l.code}</strong></td><td>${l.shortTitle || l.title}</td><td>${l.mcqs}</td><td>${l.saqPool ? 'High-Yield SAQ Pool' : 'Pre-Midterm Core'}</td></tr>`).join('')}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

@@ -127,3 +127,31 @@
   background: var(--stage-bg);
   border: 1px solid var(--stage-border);
 }
+
+.metric-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.metric-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--bg-ground);
+  border: 1px solid var(--border-rule);
+  font-size: 0.78rem;
+}
+
+.metric-chip strong {
+  font-family: var(--font-mono);
+  color: var(--ink-primary);
+}
+
+.metric-chip span {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}

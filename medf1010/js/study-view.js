@@ -67,9 +67,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 
           <div class="lec-eyebrow">
             ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
-            <span class="pill pill-accent">${lec.code} · ${lec.mcqs} MCQs</span>
-            ${lec.saqPool ? `<span class="pill pill-ochre">High-Yield SAQ Pool</span>` : `<span class="pill">Pre-Midterm Core</span>`}
-            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${lec.source || ''}</span>
+            <span class="pill pill-accent">${lec.code}</span>
           </div>
           <h1 class="lec-title">${lec.title}</h1>
           <p class="lec-sub">${c.summary || ''}</p>

@@ -11,7 +11,7 @@ import { UNIT as u07 } from './units/unit07.js';
 const ENRICHMENTS = {
   '00': {
     systemId: 'terminology',
-    figures: [{ src: './assets/figures/u00_planes.jpg', caption: 'Anatomical Planes & Directional Axes' }],
+    figures: [{ src: './assets/figures/u00_planes.jpg', caption: 'Anatomical Planes & Directional Axes', secIdx: 0 }],
     learningOutcomes: [
       'Describe spatial orientations, anatomical relations, and planes of sectioning using proper anatomical terms.'
     ],
@@ -27,8 +27,8 @@ const ENRICHMENTS = {
     systemId: 'respiratory',
     simId: 'resp',
     figures: [
-      { src: './assets/figures/u01_p15.jpg', caption: 'Tracheobronchial Tree & Lung Lobes' },
-      { src: './assets/figures/u01_p21.jpg', caption: 'Pleura & Breathing Mechanics' }
+      { src: './assets/figures/u01_p15.jpg', caption: 'Tracheobronchial Tree & Lung Lobes', secIdx: 3 },
+      { src: './assets/figures/u01_p21.jpg', caption: 'Pleura & Breathing Mechanics', secIdx: 4 }
     ],
     learningOutcomes: [
       'Describe structural (upper/lower) and functional (conducting/respiratory) subdivisions of the respiratory tract.',
@@ -47,8 +47,8 @@ const ENRICHMENTS = {
     systemId: 'cardiovascular',
     simId: 'cv',
     figures: [
-      { src: './assets/figures/u02_p14.jpg', caption: 'Heart Chambers & Valves' },
-      { src: './assets/figures/u02_p22.jpg', caption: 'Major Systemic & Coronary Vessels' }
+      { src: './assets/figures/u02_p14.jpg', caption: 'Heart Chambers & Valves', secIdx: 0 },
+      { src: './assets/figures/u02_p22.jpg', caption: 'Major Systemic & Coronary Vessels', secIdx: 1 }
     ],
     learningOutcomes: [
       'Identify heart chambers, valves, coronary vessels, and major systemic/pulmonary vessels.',
@@ -68,8 +68,8 @@ const ENRICHMENTS = {
     systemId: 'lymphatic',
     simId: 'lym',
     figures: [
-      { src: './assets/figures/u03_p03.jpg', caption: 'Lymphatic Drainage Territories (Thoracic vs Right Duct)' },
-      { src: './assets/figures/u03_p05.jpg', caption: 'Lymph Node & Lymphoid Organs' }
+      { src: './assets/figures/u03_p03.jpg', caption: 'Lymphatic Drainage Territories (Thoracic vs Right Duct)', secIdx: 0 },
+      { src: './assets/figures/u03_p05.jpg', caption: 'Lymph Node & Lymphoid Organs', secIdx: 1 }
     ],
     learningOutcomes: [
       'Explain why lymph flow is unidirectional and its association with the cardiovascular system.',
@@ -88,8 +88,8 @@ const ENRICHMENTS = {
     systemId: 'nervous',
     simId: 'nerv',
     figures: [
-      { src: './assets/figures/u04_p21.jpg', caption: 'Brain Regions, Meninges & CSF' },
-      { src: './assets/figures/u04_p33.jpg', caption: 'Spinal Cord, Plexuses & Autonomic Division' }
+      { src: './assets/figures/u04_p21.jpg', caption: 'Brain Regions, Meninges & CSF', secIdx: 4 },
+      { src: './assets/figures/u04_p33.jpg', caption: 'Spinal Cord, Plexuses & Autonomic Division', secIdx: 1 }
     ],
     learningOutcomes: [
       'Describe the organization of the brain, spinal cord, meninges, and ventricular/CSF circulation.',
@@ -108,8 +108,8 @@ const ENRICHMENTS = {
     systemId: 'musculoskeletal',
     simId: 'msk',
     figures: [
-      { src: './assets/figures/u05_p11.jpg', caption: 'Axial & Appendicular Skeleton / Joints' },
-      { src: './assets/figures/u05_p23.jpg', caption: 'Limb Muscle Compartments & Deep Fascia' }
+      { src: './assets/figures/u05_p11.jpg', caption: 'Axial & Appendicular Skeleton / Joints', secIdx: 0 },
+      { src: './assets/figures/u05_p23.jpg', caption: 'Limb Muscle Compartments & Deep Fascia', secIdx: 2 }
     ],
     learningOutcomes: [
       'Identify major bones, synovial joint types, and muscle groups of the upper and lower limbs.',
@@ -128,8 +128,8 @@ const ENRICHMENTS = {
     systemId: 'digestive',
     simId: 'gi',
     figures: [
-      { src: './assets/figures/u06_p31.jpg', caption: 'GI Tract & Abdominal Regions' },
-      { src: './assets/figures/u06_p33.jpg', caption: 'Liver, Biliary Tree & Portal System' }
+      { src: './assets/figures/u06_p31.jpg', caption: 'GI Tract & Abdominal Regions', secIdx: 1 },
+      { src: './assets/figures/u06_p33.jpg', caption: 'Liver, Biliary Tree & Portal System', secIdx: 2 }
     ],
     learningOutcomes: [
       'Describe the oral cavity, pharynx, esophagus, stomach, small/large intestine, liver, gallbladder, and pancreas.',
@@ -148,8 +148,8 @@ const ENRICHMENTS = {
     systemId: 'urogenital',
     simId: 'kidney',
     figures: [
-      { src: './assets/figures/u07_p11.jpg', caption: 'Kidney Internal Architecture & Urinary Tract' },
-      { src: './assets/figures/u07_p24.jpg', caption: 'Male & Female Pelvic Reproductive Relations' }
+      { src: './assets/figures/u07_p11.jpg', caption: 'Kidney Internal Architecture & Urinary Tract', secIdx: 0 },
+      { src: './assets/figures/u07_p24.jpg', caption: 'Male & Female Pelvic Reproductive Relations', secIdx: 2 }
     ],
     learningOutcomes: [
       'Identify external and internal features of the kidney, ureters, urinary bladder, and urethra.',
