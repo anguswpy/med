@@ -1,8 +1,7 @@
-// Lazy-loaded 3D Atlas, Guided Walkthrough, 3D-Synced Organ Simulators & Interactive Schematics Host
+// Complete Anatomy–Inspired 3D Atlas, Guided Dissections, 3D-Synced Organ Simulators & Split 3D Host
 import * as THREE from 'three';
 import { AnatomyLookup } from '../engine/anatomy-lookup.js';
 import { AnatomyViewer, LAYER_DEFS } from '../engine/viewer3d.js';
-import { renderDiagram } from '../engine/diagrams.js';
 import { renderLab, stopActiveLab } from '../engine/labs.js';
 import { renderSimulatorsHub, stopSimulatorsHub } from '../engine/simulators-hub.js';
 import { RecallQuiz } from '../engine/quiz.js';
@@ -21,13 +20,78 @@ const SIM_TO_SYSTEM = {
   ug: 'urogenital'
 };
 
+const CA_LAYERS = [
+  {
+    id: 'skeleton',
+    label: 'Skeleton',
+    color: '#E8E0D2',
+    subs: [
+      { id: 'skel_axial', label: 'Axial Skeleton' },
+      { id: 'skel_appendicular', label: 'Appendicular' },
+      { id: 'skel_cartilage', label: 'Costal Cartilage' }
+    ]
+  },
+  {
+    id: 'muscular',
+    label: 'Muscular',
+    color: '#C25248',
+    subs: [
+      { id: 'musc_superficial', label: 'Superficial' },
+      { id: 'musc_deep_trunk', label: 'Deep Trunk' },
+      { id: 'musc_head_neck', label: 'Head & Neck' },
+      { id: 'musc_limbs', label: 'Limbs' }
+    ]
+  },
+  {
+    id: 'cardiovascular',
+    label: 'Cardiovascular',
+    color: '#E11D48',
+    subs: [
+      { id: 'heart', label: 'Heart' },
+      { id: 'arteries_major', label: 'Major Arteries' },
+      { id: 'arteries_periph', label: 'Peripheral Arteries' },
+      { id: 'veins_major', label: 'Major Veins' },
+      { id: 'veins_periph', label: 'Peripheral Veins' }
+    ]
+  },
+  {
+    id: 'visceral',
+    label: 'Visceral',
+    color: '#D98A8C',
+    subs: [
+      { id: 'respiratory', label: 'Respiratory' },
+      { id: 'digestive', label: 'Digestive' },
+      { id: 'urogenital', label: 'Urogenital' }
+    ]
+  },
+  {
+    id: 'nervous',
+    label: 'Nervous',
+    color: '#F59E0B',
+    subs: [
+      { id: 'nerv_cns', label: 'CNS (Brain & Cord)' },
+      { id: 'nerv_pns', label: 'PNS (Nerves & Plexuses)' }
+    ]
+  },
+  {
+    id: 'overlays',
+    label: 'Overlays',
+    color: '#10B981',
+    isSupplemental: true,
+    subs: [
+      { id: 'lymphatic', label: 'Lymphatics' },
+      { id: 'planes', label: 'Anatomical Planes' }
+    ]
+  }
+];
+
 const VERTEBRAL_JUMPS = [
-  { label: 'T4 (Carina)', key: 'vertebra t4' },
-  { label: 'T8 (IVC)', key: 'vertebra t8' },
-  { label: 'T10 (Oesoph)', key: 'vertebra t10' },
-  { label: 'T12 (Aorta)', key: 'vertebra t12' },
-  { label: 'L1 (Conus)', key: 'vertebra l1' },
-  { label: 'L4 (Aortic Bif)', key: 'vertebra l4' }
+  { label: 'T4 Carina', key: 'vertebra t4' },
+  { label: 'T8 IVC', key: 'vertebra t8' },
+  { label: 'T10 Oesoph', key: 'vertebra t10' },
+  { label: 'T12 Aorta', key: 'vertebra t12' },
+  { label: 'L1 Conus', key: 'vertebra l1' },
+  { label: 'L4 Bifurc', key: 'vertebra l4' }
 ];
 
 let activeViewer = null;
@@ -70,6 +134,17 @@ export function cleanupTools() {
 }
 
 function applySystemPreset(viewer, systemId) {
+  const sys = SYSTEMS.find(s => s.id === systemId);
+  if (sys) {
+    viewer.clearGuidedDissection();
+    viewer.setLayers(sys.layers, sys.ghostLayers || [], sys.supplemental || []);
+    if (sys.focusMeshes?.length) {
+      viewer.focusByKeys(sys.focusMeshes, sys.cameraOffset || [0.18, 0.08, 0.85], false);
+    } else {
+      viewer.flyTo(new THREE.Vector3(...(sys.cameraOffset || [0, 0.08, 2.35])), new THREE.Vector3(0, 0, 0));
+    }
+    return;
+  }
   const p = VIEW_PRESETS[systemId];
   if (!p) {
     viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
@@ -101,17 +176,12 @@ async function ensureViewer(canvas, callbacks = {}) {
   return activeViewer;
 }
 
-function renderPinsOverlay(pinsEl, projected, onPinClick) {
+function renderPinsOverlay(pinsEl, projected) {
   if (!pinsEl) return;
   pinsEl.innerHTML = (projected || [])
     .filter(p => p.visible)
-    .map(p => `<button class="atlas-pin" style="left:${p.x}px;top:${p.y}px;pointer-events:auto" data-pin-id="${p.id}">${p.label}</button>`)
+    .map(p => `<div class="atlas-pin" style="left:${p.x}px;top:${p.y}px">${p.label}</div>`)
     .join('');
-  if (onPinClick) {
-    pinsEl.querySelectorAll('[data-pin-id]').forEach(btn => {
-      btn.addEventListener('click', () => onPinClick(btn.dataset.pinId));
-    });
-  }
 }
 
 function renderInspectorHtml(info, viewer) {
@@ -148,12 +218,6 @@ function renderInspectorHtml(info, viewer) {
 
 export async function mountSplitTool(container, tool) {
   cleanupTools();
-  if (tool.type === 'diagram') {
-    container.innerHTML = `<div id="split-diagram-wrap" style="padding:18px;background:var(--bg-sheet);color:var(--ink-primary);min-height:100%"></div>`;
-    renderDiagram(tool.systemId, container.querySelector('#split-diagram-wrap'), () => {});
-    return;
-  }
-
   if (tool.type === 'simulator') {
     container.innerHTML = `<div id="split-sim-wrap" style="padding:16px;min-height:100%;background:var(--bg-ground);color:var(--ink-primary)"></div>`;
     const wrap = container.querySelector('#split-sim-wrap');
@@ -166,42 +230,94 @@ export async function mountSplitTool(container, tool) {
     return;
   }
 
+  // Complete Anatomy-styled Split 3D Specimen Drawer
   container.innerHTML = `
-    <div style="position:relative;width:100%;height:100%;min-height:460px">
-      <div class="stage-overlay-controls" id="split-3d-controls">
-        <button class="stage-chip is-active" data-layer="all">All Layers</button>
-        ${LAYER_DEFS.map(l => `<button class="stage-chip" data-layer="${l.id}">${l.label}</button>`).join('')}
-        <button class="stage-chip" id="split-reset-cam">Reset View</button>
+    <div class="ca-stage" style="min-height:480px">
+      <div class="ca-top-hud">
+        <div class="ca-hud-left">
+          <div class="ca-glass-group">
+            ${LAYER_DEFS.map(l => `<button class="stage-chip" data-slayer="${l.id}">${l.label}</button>`).join('')}
+          </div>
+        </div>
+        <div class="ca-hud-right">
+          <div class="ca-glass-group">
+            <div class="ca-seg" role="group" aria-label="Specimen Sex">
+              <button class="ca-seg-btn is-active" id="split-sex-m">Male</button>
+              <button class="ca-seg-btn" id="split-sex-f">Female</button>
+            </div>
+            <button class="stage-chip" id="split-reset-cam">Reset</button>
+          </div>
+        </div>
       </div>
+      <div id="split-loading" class="atlas-loading-pill">Loading 3D Specimen…</div>
       <div id="split-pins-layer" class="atlas-pins-layer"></div>
+      <div id="split-hover-tip" class="atlas-hover-tip hidden"></div>
       <canvas id="split-3d-canvas" class="stage-canvas" style="width:100%;height:100%"></canvas>
     </div>
   `;
   const canvas = container.querySelector('#split-3d-canvas');
   const pinsEl = container.querySelector('#split-pins-layer');
+  const tipEl = container.querySelector('#split-hover-tip');
   const viewer = await ensureViewer(canvas, {
+    onHover(info, x, y) {
+      if (!info || !(info.en || info.label)) { tipEl.classList.add('hidden'); return; }
+      tipEl.textContent = `${info.side ? `${info.side} ` : ''}${info.en || info.label}`;
+      tipEl.style.left = `${Math.min(x + 14, window.innerWidth - 200)}px`;
+      tipEl.style.top = `${Math.max(y - 34, 60)}px`;
+      tipEl.classList.remove('hidden');
+    },
     onPinsUpdate: (proj) => renderPinsOverlay(pinsEl, proj)
   });
+  container.querySelector('#split-loading')?.remove();
   if (tool.systemId) applySystemPreset(viewer, tool.systemId);
-  container.querySelector('#split-reset-cam').addEventListener('click', () => {
-    if (tool.systemId) applySystemPreset(viewer, tool.systemId);
-    else viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
-  });
-  container.querySelectorAll('[data-layer]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lid = btn.dataset.layer;
-      container.querySelectorAll('[data-layer]').forEach(b => b.classList.toggle('is-active', b === btn));
-      viewer.setLayers(lid === 'all' ? LAYER_DEFS.map(l => l.id) : [lid]);
+
+  const syncLayerBtns = () => {
+    container.querySelectorAll('[data-slayer]').forEach(b => {
+      b.classList.toggle('is-active', viewer.activeLayers.has(b.dataset.slayer));
     });
+  };
+  syncLayerBtns();
+
+  container.querySelectorAll('[data-slayer]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lid = btn.dataset.slayer;
+      const next = new Set(viewer.activeLayers);
+      if (next.has(lid)) next.delete(lid);
+      else next.add(lid);
+      viewer.setLayers([...next]);
+      syncLayerBtns();
+    });
+  });
+
+  const mBtn = container.querySelector('#split-sex-m');
+  const fBtn = container.querySelector('#split-sex-f');
+  mBtn?.addEventListener('click', () => {
+    viewer.setFemalePelvisMode(false);
+    mBtn.classList.add('is-active');
+    fBtn.classList.remove('is-active');
+  });
+  fBtn?.addEventListener('click', () => {
+    viewer.setFemalePelvisMode(true);
+    fBtn.classList.add('is-active');
+    mBtn.classList.remove('is-active');
+  });
+
+  container.querySelector('#split-reset-cam')?.addEventListener('click', () => {
+    if (tool.systemId) applySystemPreset(viewer, tool.systemId);
+    else viewer.resetView();
+    syncLayerBtns();
   });
 }
 
 export async function mountFullToolsHub(container, initialTool = 'atlas') {
   cleanupTools();
+  const isAtlasInit = initialTool === 'atlas' || initialTool.startsWith('atlas:');
+  const initSysId = initialTool.startsWith('atlas:') ? initialTool.split(':')[1] : 'all';
+
   container.innerHTML = `
     <div class="tools-shell">
       <div class="tools-toolbar">
-        <button class="btn btn-sm ${initialTool === 'atlas' ? 'btn-primary' : 'btn-secondary'}" data-tmode="atlas">3D Z-Anatomy Atlas</button>
+        <button class="btn btn-sm ${isAtlasInit ? 'btn-primary' : 'btn-secondary'}" data-tmode="atlas">3D Z-Anatomy Atlas</button>
         <button class="btn btn-sm ${initialTool.startsWith('sim') ? 'btn-primary' : 'btn-secondary'}" data-tmode="sim">Organ Simulators</button>
         <button class="btn btn-sm ${initialTool === 'recall' ? 'btn-primary' : 'btn-secondary'}" data-tmode="recall">3D Recall Drill</button>
       </div>
@@ -214,7 +330,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
   async function openMode(mode) {
     cleanupTools();
     container.querySelectorAll('[data-tmode]').forEach(b => {
-      const active = b.dataset.tmode === (mode.startsWith('sim') ? 'sim' : mode);
+      const active = b.dataset.tmode === (mode.startsWith('sim') ? 'sim' : mode.startsWith('atlas') ? 'atlas' : mode);
       b.className = `btn btn-sm ${active ? 'btn-primary' : 'btn-secondary'}`;
     });
 
@@ -224,10 +340,12 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         const sysId = SIM_TO_SYSTEM[simId] || simId;
         stage.innerHTML = `
           <div class="sim-split-workspace">
-            <div style="position:relative;min-height:480px">
-              <div class="stage-overlay-controls">
-                <button class="stage-chip" id="sim-back-hub">← All Simulators</button>
-                <button class="stage-chip" id="sim-reset-cam">Reset 3D</button>
+            <div class="ca-stage" style="min-height:480px">
+              <div class="ca-top-hud">
+                <div class="ca-glass-group">
+                  <button class="stage-chip" id="sim-back-hub">← All Simulators</button>
+                  <button class="stage-chip" id="sim-reset-cam">Reset 3D</button>
+                </div>
               </div>
               <div id="sim-3d-pins" class="atlas-pins-layer"></div>
               <div id="sim-3d-loading" class="atlas-loading-pill">Loading 3D Specimen…</div>
@@ -268,47 +386,103 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       return;
     }
 
-    // Full-Featured 3D Z-Anatomy Atlas
+    // Complete Anatomy-Inspired Full-Bleed 3D Atlas
+    let activeSysId = mode.startsWith('atlas:') ? mode.split(':')[1] : 'all';
+    let guidedOpen = false;
+    let guidedIdx = 0;
+    let guidedDetailsOpen = false;
+    let openLayerPop = null;
+    let slicerOpen = false;
+
     stage.innerHTML = `
-      <div class="atlas-workspace" id="atlas-workspace">
-        <aside class="atlas-sidebar">
-          <div class="atlas-tabs">
-            <button class="atlas-tab-btn is-active" data-atab="systems">Systems</button>
-            <button class="atlas-tab-btn" data-atab="layers">Layers &amp; Slice</button>
-            <button class="atlas-tab-btn" data-atab="diagram">Diagram</button>
-          </div>
-          <div class="atlas-sidebar-body" id="atlas-sidebar-body"></div>
-        </aside>
-        <div style="position:relative;width:100%;height:100%;min-height:540px">
-          <div class="stage-overlay-controls">
-            <button class="stage-chip" id="atlas-toggle-panel">Panel</button>
-            <div class="atlas-search-wrap">
-              <input id="atlas-search-input" class="atlas-search-input" type="search" placeholder="Search 3D structures…" autocomplete="off" />
-              <div id="atlas-search-results" class="atlas-search-results hidden"></div>
+      <div class="ca-stage">
+        <div class="ca-top-hud">
+          <div class="ca-hud-left" style="flex-direction:column;align-items:flex-start">
+            <div class="ca-glass-group">
+              <div class="atlas-search-wrap">
+                <input id="atlas-search-input" class="atlas-search-input" type="search" placeholder="Search 3D structures…" autocomplete="off" />
+                <div id="atlas-search-results" class="atlas-search-results hidden"></div>
+              </div>
+              <select id="ca-system-select" class="ca-select" aria-label="System Focus">
+                <option value="all" ${activeSysId === 'all' ? 'selected' : ''}>All Systems</option>
+                ${SYSTEMS.map(s => `<option value="${s.id}" ${activeSysId === s.id ? 'selected' : ''}>${s.code} · ${s.title.replace(' System', '')}</option>`).join('')}
+              </select>
             </div>
-            <button class="stage-chip" id="atlas-reset-cam">Reset View</button>
+            <div id="ca-subfocus-row" class="ca-subfocus-row"></div>
           </div>
-          <div id="atlas-loading" class="atlas-loading-pill">Loading 3D Z-Anatomy Atlas…</div>
-          <div id="atlas-pins-layer" class="atlas-pins-layer"></div>
-          <div id="atlas-hover-tip" class="atlas-hover-tip hidden"></div>
-          <aside id="atlas-inspector" class="atlas-inspector hidden" aria-live="polite"></aside>
-          <canvas id="full-3d-canvas" class="stage-canvas"></canvas>
+
+          <div class="ca-hud-right">
+            <div class="ca-glass-group">
+              <div class="ca-seg" role="group" aria-label="Specimen Sex">
+                <button class="ca-seg-btn is-active" id="ca-sex-male">Male</button>
+                <button class="ca-seg-btn" id="ca-sex-female">Female</button>
+              </div>
+              <button class="stage-chip is-active" id="ca-pins-btn">Labels</button>
+              <button class="stage-chip" id="ca-leconly-btn">Lecture-Only</button>
+              <button class="stage-chip" id="ca-slicer-btn">Cross-Section ▾</button>
+              <button class="stage-chip" id="atlas-reset-cam">Reset</button>
+            </div>
+          </div>
         </div>
+
+        <div id="ca-slicer-popover" class="ca-slicer-popover" role="dialog" aria-label="Cross-Sectional Slicer">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span class="mono" style="font-size:.7rem;font-weight:600;text-transform:uppercase;color:var(--stage-muted)">Cross-Sectional Slicer</span>
+            <button class="btn btn-sm btn-ghost" id="ca-slicer-close" style="padding:1px 6px">×</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:8px">
+            <select id="atlas-clip-axis" class="ca-select" style="flex:1">
+              <option value="none">Slicer: Off</option>
+              <option value="x">Sagittal (X)</option>
+              <option value="z">Coronal (Z)</option>
+              <option value="y">Transverse (Y)</option>
+            </select>
+            <button class="btn btn-sm btn-secondary" id="atlas-clip-flip">Flip</button>
+          </div>
+          <input id="atlas-clip-range" type="range" min="-0.85" max="0.85" step="0.02" value="0" style="width:100%;accent-color:var(--accent)" />
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
+            ${VERTEBRAL_JUMPS.map(v => `<button class="btn btn-sm btn-secondary" data-vjump="${v.key}" style="font-size:.7rem;padding:3px 7px">${v.label}</button>`).join('')}
+          </div>
+          <div style="margin-top:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <span class="mono" style="font-size:.68rem;color:var(--stage-muted)">CT Slab View</span>
+              <button class="btn btn-sm btn-secondary" id="atlas-slab-ct" style="font-size:.7rem;padding:2px 7px">CT Mode</button>
+            </div>
+            <canvas id="atlas-slab-canvas" width="280" height="165" style="width:100%;height:165px;border-radius:8px;background:var(--stage-bg);border:1px solid var(--stage-border);display:block"></canvas>
+          </div>
+        </div>
+
+        <div id="atlas-loading" class="atlas-loading-pill">Loading 3D Z-Anatomy Atlas…</div>
+        <div id="atlas-pins-layer" class="atlas-pins-layer"></div>
+        <div id="atlas-hover-tip" class="atlas-hover-tip hidden"></div>
+        <aside id="atlas-inspector" class="atlas-inspector hidden" aria-live="polite"></aside>
+
+        <div class="ca-dock-wrap">
+          <div id="ca-guided-bar" class="ca-guided-bar hidden"></div>
+          <div id="ca-sublayer-pop" class="ca-sublayer-pop hidden"></div>
+          <div id="ca-dock" class="ca-dock"></div>
+        </div>
+
+        <canvas id="full-3d-canvas" class="stage-canvas"></canvas>
       </div>
     `;
 
-    const ws = stage.querySelector('#atlas-workspace');
-    const sbBody = stage.querySelector('#atlas-sidebar-body');
     const loadEl = stage.querySelector('#atlas-loading');
     const pinsEl = stage.querySelector('#atlas-pins-layer');
     const tipEl = stage.querySelector('#atlas-hover-tip');
     const inspEl = stage.querySelector('#atlas-inspector');
-    let activeSidebarTab = 'systems';
-    let activeSysId = 'respiratory';
-    let guidedIdx = 0;
+    const subfocusRow = stage.querySelector('#ca-subfocus-row');
+    const dockEl = stage.querySelector('#ca-dock');
+    const subPopEl = stage.querySelector('#ca-sublayer-pop');
+    const guidedEl = stage.querySelector('#ca-guided-bar');
+    const slicerPop = stage.querySelector('#ca-slicer-popover');
+    const slicerBtn = stage.querySelector('#ca-slicer-btn');
 
     function updateInspector(info) {
       if (!info) { inspEl.classList.add('hidden'); return; }
+      slicerOpen = false;
+      slicerPop.classList.remove('is-open');
+      slicerBtn.classList.remove('is-active');
       inspEl.innerHTML = renderInspectorHtml(info, viewer);
       inspEl.classList.remove('hidden');
       inspEl.querySelector('#insp-clear')?.addEventListener('click', () => {
@@ -344,193 +518,312 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     });
     if (loadEl) loadEl.remove();
 
-    function renderSidebar() {
-      if (activeSidebarTab === 'systems') {
-        const sys = SYSTEMS.find(s => s.id === activeSysId) || SYSTEMS[1];
-        const steps = GUIDED_STEPS[sys.id] || [];
-        const step = steps[guidedIdx] || null;
-        sbBody.innerHTML = `
-          <div>
-            <div class="mono" style="font-size:.68rem;color:var(--ink-muted);text-transform:uppercase;margin-bottom:6px">System Focus</div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px">
-              ${SYSTEMS.map(s => `<button class="ch-pill ${s.id === sys.id ? 'is-active' : ''}" data-asys="${s.id}" style="padding:4px 9px;font-size:.75rem">${s.code} ${s.title.replace(' System', '')}</button>`).join('')}
-            </div>
-          </div>
-          ${(sys.subFocus || []).length ? `
-            <div>
-              <div class="mono" style="font-size:.68rem;color:var(--ink-muted);text-transform:uppercase;margin-bottom:6px">Quick Camera</div>
-              <div style="display:flex;flex-wrap:wrap;gap:5px">
-                ${sys.subFocus.map((sf, i) => `<button class="btn btn-sm btn-secondary" data-subf="${i}" style="font-size:.74rem">${sf.label}</button>`).join('')}
-              </div>
-            </div>
-          ` : ''}
-          ${steps.length ? `
-            <div class="lab-card" style="padding:12px">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                <span class="mono" style="font-size:.7rem;color:var(--accent);font-weight:600">GUIDED STEP ${guidedIdx + 1}/${steps.length}</span>
-                <div style="display:flex;gap:4px">
-                  <button class="btn btn-sm btn-secondary" id="gstep-prev" ${guidedIdx === 0 ? 'disabled' : ''}>←</button>
-                  <button class="btn btn-sm btn-primary" id="gstep-next">${guidedIdx + 1 < steps.length ? 'Next →' : 'Restart'}</button>
-                </div>
-              </div>
-              <div style="font-weight:700;font-size:.88rem;margin-bottom:4px">${step.title}</div>
-              <p style="margin:0 0 6px;font-size:.8rem;color:var(--ink-secondary);line-height:1.45">${step.concept}</p>
-              ${step.bullets?.length ? `<ul class="note-bullets" style="font-size:.78rem;padding-left:16px">${step.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
-              ${step.clinicalPearl ? `<div class="clinical-box" style="font-size:.76rem;margin-top:8px">${step.clinicalPearl}</div>` : ''}
-              <button class="btn btn-sm btn-secondary" id="gstep-clear" style="margin-top:8px;width:100%">Exit Guided Dissection</button>
-            </div>
-          ` : ''}
-        `;
-        sbBody.querySelectorAll('[data-asys]').forEach(b => b.addEventListener('click', () => {
-          activeSysId = b.dataset.asys;
-          guidedIdx = 0;
-          const nextSys = SYSTEMS.find(s => s.id === activeSysId);
-          viewer.clearGuidedDissection();
-          if (nextSys) {
-            viewer.setLayers(nextSys.layers, nextSys.ghostLayers || [], nextSys.supplemental || []);
-            if (nextSys.focusMeshes?.length) viewer.focusByKeys(nextSys.focusMeshes, nextSys.cameraOffset, false);
-          }
-          renderSidebar();
-        }));
-        sbBody.querySelectorAll('[data-subf]').forEach(b => b.addEventListener('click', () => {
-          const sf = sys.subFocus[parseInt(b.dataset.subf, 10)];
-          if (!sf) return;
-          if (sf.enableFemalePelvis) viewer.setFemalePelvisMode(true);
-          viewer.focusByKeys(sf.meshes, sf.offset, false);
-        }));
-        sbBody.querySelector('#gstep-prev')?.addEventListener('click', () => {
-          guidedIdx = Math.max(0, guidedIdx - 1);
-          viewer.focusGuidedStep(steps[guidedIdx]);
-          renderSidebar();
-        });
-        sbBody.querySelector('#gstep-next')?.addEventListener('click', () => {
-          guidedIdx = guidedIdx + 1 < steps.length ? guidedIdx + 1 : 0;
-          viewer.focusGuidedStep(steps[guidedIdx]);
-          renderSidebar();
-        });
-        sbBody.querySelector('#gstep-clear')?.addEventListener('click', () => {
-          viewer.clearGuidedDissection();
-          viewer.resetView();
-        });
-      } else if (activeSidebarTab === 'layers') {
-        sbBody.innerHTML = `
-          <div>
-            <div class="mono" style="font-size:.68rem;color:var(--ink-muted);text-transform:uppercase;margin-bottom:6px">Anatomical Layers</div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px">
-              ${LAYER_DEFS.map(l => `<button class="ch-pill ${viewer.activeLayers.has(l.id) ? 'is-active' : ''}" data-alayer="${l.id}" style="padding:4px 9px;font-size:.76rem">${l.label}</button>`).join('')}
-            </div>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px">
-            <button class="btn btn-sm ${viewer.lectureOnlyMode ? 'btn-primary' : 'btn-secondary'}" id="layer-lec-only">Lecture-Only</button>
-            <button class="btn btn-sm ${viewer.femalePelvisMode ? 'btn-primary' : 'btn-secondary'}" id="layer-fem-pelvis">Female Pelvis</button>
-            <button class="btn btn-sm ${viewer.pinsEnabled ? 'btn-primary' : 'btn-secondary'}" id="layer-pins">3D Labels</button>
-          </div>
-          <div class="atlas-slab-card">
-            <div class="mono" style="font-size:.68rem;color:var(--ink-muted);text-transform:uppercase;margin-bottom:6px">Cross-Sectional Slicer &amp; CT Slab</div>
-            <div style="display:flex;gap:6px;margin-bottom:8px">
-              <select id="atlas-clip-axis" class="lab-select" style="flex:1">
-                <option value="none" ${viewer.clipState.axis === 'none' ? 'selected' : ''}>Slicer: Off</option>
-                <option value="x" ${viewer.clipState.axis === 'x' ? 'selected' : ''}>Sagittal (X)</option>
-                <option value="z" ${viewer.clipState.axis === 'z' ? 'selected' : ''}>Coronal (Z)</option>
-                <option value="y" ${viewer.clipState.axis === 'y' ? 'selected' : ''}>Transverse (Y)</option>
-              </select>
-              <button class="btn btn-sm btn-secondary" id="atlas-clip-flip">Flip</button>
-            </div>
-            <input id="atlas-clip-range" type="range" min="-0.85" max="0.85" step="0.02" value="${viewer.clipState.pos || 0}" style="width:100%;accent-color:var(--accent)" />
-            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
-              ${VERTEBRAL_JUMPS.map(v => `<button class="btn btn-sm btn-secondary" data-vjump="${v.key}" style="font-size:.7rem;padding:3px 7px">${v.label}</button>`).join('')}
-            </div>
-            <div style="margin-top:10px">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                <span class="mono" style="font-size:.68rem;color:var(--ink-muted)">CT Slab View</span>
-                <button class="btn btn-sm ${viewer.slabCtMode ? 'btn-primary' : 'btn-secondary'}" id="atlas-slab-ct" style="font-size:.7rem;padding:2px 7px">CT Mode</button>
-              </div>
-              <canvas id="atlas-slab-canvas" width="276" height="170" style="width:100%;height:170px;border-radius:8px;background:var(--stage-bg);border:1px solid var(--border-rule);display:block"></canvas>
-            </div>
-          </div>
-        `;
-        const slabCanvas = sbBody.querySelector('#atlas-slab-canvas');
-        if (slabCanvas && viewer.setSlabCanvas) {
-          viewer.setSlabCanvas(slabCanvas);
-          viewer.setSlabEnabled(viewer.clipState.axis !== 'none');
-        }
-        sbBody.querySelectorAll('[data-alayer]').forEach(btn => btn.addEventListener('click', () => {
-          btn.classList.toggle('is-active');
-          const activeIds = [...sbBody.querySelectorAll('[data-alayer].is-active')].map(b => b.dataset.alayer);
-          viewer.setLayers(activeIds);
-        }));
-        sbBody.querySelector('#layer-lec-only')?.addEventListener('click', () => {
-          viewer.setLectureOnlyMode(!viewer.lectureOnlyMode);
-          renderSidebar();
-        });
-        sbBody.querySelector('#layer-fem-pelvis')?.addEventListener('click', () => {
-          viewer.setFemalePelvisMode(!viewer.femalePelvisMode);
-          renderSidebar();
-        });
-        sbBody.querySelector('#layer-pins')?.addEventListener('click', () => {
-          viewer.pinsEnabled = !viewer.pinsEnabled;
-          viewer._needsRender = true;
-          renderSidebar();
-        });
-        const axisSel = sbBody.querySelector('#atlas-clip-axis');
-        const rangeEl = sbBody.querySelector('#atlas-clip-range');
-        axisSel?.addEventListener('change', () => {
-          const ax = axisSel.value;
-          viewer.setClipping(ax, parseFloat(rangeEl.value), viewer.clipState.flip, true);
-          viewer.setSlabEnabled?.(ax !== 'none');
-        });
-        rangeEl?.addEventListener('input', () => {
-          if (axisSel.value === 'none') axisSel.value = 'y';
-          viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), viewer.clipState.flip, false);
-          viewer.setSlabEnabled?.(true);
-        });
-        sbBody.querySelector('#atlas-clip-flip')?.addEventListener('click', () => {
-          viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), !viewer.clipState.flip, false);
-        });
-        sbBody.querySelectorAll('[data-vjump]').forEach(b => b.addEventListener('click', () => {
-          const y = viewer.jumpToVertebralLevel(b.dataset.vjump);
-          axisSel.value = 'y';
-          rangeEl.value = String(y);
-          viewer.setSlabEnabled?.(true);
-        }));
-        sbBody.querySelector('#atlas-slab-ct')?.addEventListener('click', () => {
-          viewer.setSlabCtMode?.(!viewer.slabCtMode);
-          renderSidebar();
-        });
-      } else {
-        sbBody.innerHTML = `<div id="atlas-diag-host"></div>`;
-        renderDiagram(activeSysId, sbBody.querySelector('#atlas-diag-host'), (lecId, planeId) => {
-          if (planeId) {
-            viewer.activePlaneId = planeId;
-            viewer.setLayers(['skeleton'], ['skeleton'], ['planes']);
-            viewer.flyTo(new THREE.Vector3(0.45, 0.12, 2.2), new THREE.Vector3(0, 0, 0));
-            return;
-          }
-          const lec = LECTURE_STRUCTURES.find(s => s.id === lecId);
-          if (lec?.meshKeys?.length) {
-            viewer.spotlightKeys(lec.meshKeys);
-            updateInspector({ en: lec.name, la: lec.latin, sys: lec.subregion, lecture: lec });
-          }
-        });
-      }
+    const slabCanvas = stage.querySelector('#atlas-slab-canvas');
+    if (slabCanvas && viewer.setSlabCanvas) {
+      viewer.setSlabCanvas(slabCanvas);
+      viewer.setSlabEnabled(false);
     }
 
-    stage.querySelectorAll('[data-atab]').forEach(b => b.addEventListener('click', () => {
-      activeSidebarTab = b.dataset.atab;
-      stage.querySelectorAll('[data-atab]').forEach(x => x.classList.toggle('is-active', x === b));
-      renderSidebar();
-    }));
+    function renderSubFocus() {
+      const sys = SYSTEMS.find(s => s.id === activeSysId);
+      if (!sys || !(sys.subFocus || []).length) {
+        subfocusRow.innerHTML = '';
+        return;
+      }
+      subfocusRow.innerHTML = sys.subFocus.map((sf, i) => `
+        <button class="stage-chip" data-subf="${i}">${sf.label}</button>
+      `).join('');
+      subfocusRow.querySelectorAll('[data-subf]').forEach(b => b.addEventListener('click', () => {
+        const sf = sys.subFocus[parseInt(b.dataset.subf, 10)];
+        if (!sf) return;
+        if (sf.enableFemalePelvis) {
+          viewer.setFemalePelvisMode(true);
+          stage.querySelector('#ca-sex-female')?.classList.add('is-active');
+          stage.querySelector('#ca-sex-male')?.classList.remove('is-active');
+        }
+        viewer.focusByKeys(sf.meshes, sf.offset, false);
+      }));
+    }
 
-    stage.querySelector('#atlas-toggle-panel')?.addEventListener('click', () => {
-      ws.classList.toggle('is-collapsed');
-      setTimeout(() => viewer.resize(), 180);
+    function renderSublayerPopover() {
+      if (!openLayerPop) {
+        subPopEl.classList.add('hidden');
+        return;
+      }
+      const def = CA_LAYERS.find(l => l.id === openLayerPop);
+      if (!def) { subPopEl.classList.add('hidden'); return; }
+      const isGhost = viewer.ghostLayers.has(def.id);
+      const chipsHtml = def.subs.map(sub => {
+        const isOn = def.isSupplemental ? viewer.activeSupplemental.has(sub.id) : viewer.activeSubLayers.has(sub.id);
+        return `<button class="ch-pill ${isOn ? 'is-active' : ''}" data-subid="${sub.id}" style="padding:4px 10px;font-size:.75rem">${sub.label}</button>`;
+      }).join('');
+      subPopEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div style="display:flex;align-items:center;gap:7px">
+            <span class="ca-layer-dot" style="--lc:${def.color};opacity:1"></span>
+            <strong style="font-size:.86rem">${def.label} Sub-Layers</strong>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            ${!def.isSupplemental ? `<button class="btn btn-sm ${isGhost ? 'btn-primary' : 'btn-secondary'}" id="subpop-ghost" style="font-size:.72rem;padding:3px 8px">Ghost</button>` : ''}
+            <button class="btn btn-sm btn-ghost" id="subpop-close" style="padding:2px 6px">×</button>
+          </div>
+        </div>
+        <div class="ca-sublayer-grid">${chipsHtml}</div>
+      `;
+      subPopEl.classList.remove('hidden');
+      subPopEl.querySelector('#subpop-close')?.addEventListener('click', () => {
+        openLayerPop = null;
+        renderSublayerPopover();
+      });
+      subPopEl.querySelector('#subpop-ghost')?.addEventListener('click', () => {
+        if (viewer.ghostLayers.has(def.id)) viewer.ghostLayers.delete(def.id);
+        else viewer.ghostLayers.add(def.id);
+        viewer.applyVisibilityAndStyles();
+        renderSublayerPopover();
+        renderDock();
+      });
+      subPopEl.querySelectorAll('[data-subid]').forEach(btn => btn.addEventListener('click', () => {
+        const sid = btn.dataset.subid;
+        if (def.isSupplemental) {
+          if (viewer.activeSupplemental.has(sid)) viewer.activeSupplemental.delete(sid);
+          else viewer.activeSupplemental.add(sid);
+          viewer.applyVisibilityAndStyles();
+        } else {
+          viewer.toggleSubLayer(sid, !viewer.activeSubLayers.has(sid));
+        }
+        renderSublayerPopover();
+        renderDock();
+      }));
+    }
+
+    function renderGuidedBar() {
+      const sysKey = activeSysId === 'all' ? 'respiratory' : activeSysId;
+      const steps = GUIDED_STEPS[sysKey] || [];
+      if (!guidedOpen || !steps.length) {
+        guidedEl.classList.add('hidden');
+        return;
+      }
+      if (guidedIdx >= steps.length) guidedIdx = 0;
+      const step = steps[guidedIdx];
+      guidedEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div style="min-width:0">
+            <span class="mono" style="font-size:.68rem;color:var(--accent);font-weight:600">GUIDED ${guidedIdx + 1}/${steps.length}</span>
+            <strong style="font-size:.88rem;margin-left:6px">${step.title}</strong>
+          </div>
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            <button class="btn btn-sm btn-secondary" id="g-details" style="font-size:.72rem;padding:3px 8px">${guidedDetailsOpen ? 'Hide' : 'Notes ▾'}</button>
+            <button class="btn btn-sm btn-secondary" id="g-prev" ${guidedIdx === 0 ? 'disabled' : ''} style="padding:3px 8px">←</button>
+            <button class="btn btn-sm btn-primary" id="g-next" style="padding:3px 9px">${guidedIdx + 1 < steps.length ? 'Next →' : 'Restart'}</button>
+            <button class="btn btn-sm btn-ghost" id="g-exit" style="padding:2px 6px">×</button>
+          </div>
+        </div>
+        <div style="font-size:.78rem;color:var(--stage-muted);margin-top:4px;line-height:1.4">${step.concept}</div>
+        ${guidedDetailsOpen ? `
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--stage-border);font-size:.76rem">
+            ${step.bullets?.length ? `<ul class="note-bullets" style="padding-left:16px;margin:0 0 6px">${step.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+            ${step.clinicalPearl ? `<div style="color:var(--ochre)"><strong>Clinical:</strong> ${step.clinicalPearl}</div>` : ''}
+          </div>
+        ` : ''}
+      `;
+      guidedEl.classList.remove('hidden');
+      guidedEl.querySelector('#g-details')?.addEventListener('click', () => {
+        guidedDetailsOpen = !guidedDetailsOpen;
+        renderGuidedBar();
+      });
+      guidedEl.querySelector('#g-prev')?.addEventListener('click', () => {
+        guidedIdx = Math.max(0, guidedIdx - 1);
+        viewer.focusGuidedStep(steps[guidedIdx]);
+        renderGuidedBar();
+        renderDock();
+      });
+      guidedEl.querySelector('#g-next')?.addEventListener('click', () => {
+        guidedIdx = guidedIdx + 1 < steps.length ? guidedIdx + 1 : 0;
+        viewer.focusGuidedStep(steps[guidedIdx]);
+        renderGuidedBar();
+        renderDock();
+      });
+      guidedEl.querySelector('#g-exit')?.addEventListener('click', () => {
+        guidedOpen = false;
+        viewer.clearGuidedDissection();
+        renderGuidedBar();
+        renderDock();
+      });
+    }
+
+    function renderDock() {
+      const layerPills = CA_LAYERS.map(def => {
+        const isOn = def.isSupplemental
+          ? def.subs.some(s => viewer.activeSupplemental.has(s.id))
+          : viewer.activeLayers.has(def.id);
+        const isGhost = !def.isSupplemental && viewer.ghostLayers.has(def.id);
+        return `
+          <div class="ca-layer-group ${isOn ? 'is-on' : ''} ${isGhost ? 'is-ghost' : ''}" style="--lc:${def.color}">
+            <button class="ca-layer-btn" data-dlayer="${def.id}">
+              <span class="ca-layer-dot"></span>
+              <span>${def.label}</span>
+            </button>
+            <button class="ca-layer-caret" data-dcaret="${def.id}" title="${def.label} sub-layers">▾</button>
+          </div>
+        `;
+      }).join('');
+
+      dockEl.innerHTML = `
+        ${layerPills}
+        <button class="stage-chip ${guidedOpen ? 'is-active' : ''}" id="ca-guided-toggle" style="margin-left:4px">Guided</button>
+      `;
+
+      dockEl.querySelectorAll('[data-dlayer]').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.dataset.dlayer;
+        const def = CA_LAYERS.find(l => l.id === id);
+        if (!def) return;
+        if (def.isSupplemental) {
+          const anyOn = def.subs.some(s => viewer.activeSupplemental.has(s.id));
+          def.subs.forEach(s => {
+            if (anyOn) viewer.activeSupplemental.delete(s.id);
+            else viewer.activeSupplemental.add(s.id);
+          });
+          viewer.applyVisibilityAndStyles();
+        } else {
+          const next = new Set(viewer.activeLayers);
+          if (next.has(id)) next.delete(id);
+          else next.add(id);
+          viewer.setLayers([...next], [...viewer.ghostLayers], [...viewer.activeSupplemental]);
+        }
+        renderDock();
+        if (openLayerPop === id) renderSublayerPopover();
+      }));
+
+      dockEl.querySelectorAll('[data-dcaret]').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = btn.dataset.dcaret;
+        openLayerPop = openLayerPop === id ? null : id;
+        renderSublayerPopover();
+      }));
+
+      dockEl.querySelector('#ca-guided-toggle')?.addEventListener('click', () => {
+        guidedOpen = !guidedOpen;
+        openLayerPop = null;
+        renderSublayerPopover();
+        if (guidedOpen) {
+          if (activeSysId === 'all') {
+            activeSysId = 'respiratory';
+            const sel = stage.querySelector('#ca-system-select');
+            if (sel) sel.value = 'respiratory';
+            renderSubFocus();
+          }
+          guidedIdx = 0;
+          const steps = GUIDED_STEPS[activeSysId] || [];
+          if (steps[0]) viewer.focusGuidedStep(steps[0]);
+        } else {
+          viewer.clearGuidedDissection();
+        }
+        renderGuidedBar();
+        renderDock();
+      });
+    }
+
+    // Apply initial system preset if launched from Split 3D or hash
+    if (activeSysId !== 'all') {
+      applySystemPreset(viewer, activeSysId);
+    }
+
+    // Top HUD Controls
+    stage.querySelector('#ca-system-select')?.addEventListener('change', e => {
+      activeSysId = e.target.value;
+      guidedIdx = 0;
+      if (activeSysId === 'all') {
+        guidedOpen = false;
+        viewer.clearGuidedDissection();
+        viewer.setLayers(['skeleton', 'visceral', 'cardiovascular']);
+        viewer.resetView();
+      } else {
+        applySystemPreset(viewer, activeSysId);
+        if (guidedOpen) {
+          const steps = GUIDED_STEPS[activeSysId] || [];
+          if (steps[0]) viewer.focusGuidedStep(steps[0]);
+        }
+      }
+      renderSubFocus();
+      renderGuidedBar();
+      renderDock();
+    });
+
+    const sexM = stage.querySelector('#ca-sex-male');
+    const sexF = stage.querySelector('#ca-sex-female');
+    sexM?.addEventListener('click', () => {
+      viewer.setFemalePelvisMode(false);
+      sexM.classList.add('is-active');
+      sexF.classList.remove('is-active');
+    });
+    sexF?.addEventListener('click', () => {
+      viewer.setFemalePelvisMode(true);
+      sexF.classList.add('is-active');
+      sexM.classList.remove('is-active');
+    });
+
+    const pinsBtn = stage.querySelector('#ca-pins-btn');
+    pinsBtn?.addEventListener('click', () => {
+      viewer.pinsEnabled = !viewer.pinsEnabled;
+      pinsBtn.classList.toggle('is-active', viewer.pinsEnabled);
+      viewer._needsRender = true;
+    });
+
+    const lecOnlyBtn = stage.querySelector('#ca-leconly-btn');
+    lecOnlyBtn?.addEventListener('click', () => {
+      viewer.setLectureOnlyMode(!viewer.lectureOnlyMode);
+      lecOnlyBtn.classList.toggle('is-active', viewer.lectureOnlyMode);
+    });
+
+    slicerBtn?.addEventListener('click', () => {
+      slicerOpen = !slicerOpen;
+      slicerPop.classList.toggle('is-open', slicerOpen);
+      slicerBtn.classList.toggle('is-active', slicerOpen);
+      if (slicerOpen) inspEl.classList.add('hidden');
+    });
+    stage.querySelector('#ca-slicer-close')?.addEventListener('click', () => {
+      slicerOpen = false;
+      slicerPop.classList.remove('is-open');
+      slicerBtn.classList.remove('is-active');
+    });
+
+    const axisSel = stage.querySelector('#atlas-clip-axis');
+    const rangeEl = stage.querySelector('#atlas-clip-range');
+    axisSel?.addEventListener('change', () => {
+      const ax = axisSel.value;
+      viewer.setClipping(ax, parseFloat(rangeEl.value), viewer.clipState.flip, true);
+      viewer.setSlabEnabled?.(ax !== 'none');
+    });
+    rangeEl?.addEventListener('input', () => {
+      if (axisSel.value === 'none') axisSel.value = 'y';
+      viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), viewer.clipState.flip, false);
+      viewer.setSlabEnabled?.(true);
+    });
+    stage.querySelector('#atlas-clip-flip')?.addEventListener('click', () => {
+      viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), !viewer.clipState.flip, false);
+    });
+    stage.querySelectorAll('[data-vjump]').forEach(b => b.addEventListener('click', () => {
+      const y = viewer.jumpToVertebralLevel(b.dataset.vjump);
+      axisSel.value = 'y';
+      rangeEl.value = String(y);
+      viewer.setSlabEnabled?.(true);
+    }));
+    const slabCtBtn = stage.querySelector('#atlas-slab-ct');
+    slabCtBtn?.addEventListener('click', () => {
+      viewer.setSlabCtMode?.(!viewer.slabCtMode);
+      slabCtBtn.classList.toggle('btn-primary', !!viewer.slabCtMode);
+      slabCtBtn.classList.toggle('btn-secondary', !viewer.slabCtMode);
     });
 
     stage.querySelector('#atlas-reset-cam')?.addEventListener('click', () => {
+      guidedOpen = false;
       viewer.clearGuidedDissection();
       viewer.clearSelection();
       inspEl.classList.add('hidden');
-      viewer.resetView();
+      if (activeSysId !== 'all') applySystemPreset(viewer, activeSysId);
+      else viewer.resetView();
+      renderGuidedBar();
+      renderDock();
     });
 
     const searchInp = stage.querySelector('#atlas-search-input');
@@ -541,7 +834,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       const matches = [];
       for (const s of LECTURE_STRUCTURES) {
         if (s.name.toLowerCase().includes(q) || (s.aliases || []).some(a => a.includes(q))) {
-          matches.push({ label: s.name, sub: s.subregion, keys: s.meshKeys, lecture: s });
+          matches.push({ label: s.name, la: s.latin || '', sub: s.subregion, keys: s.meshKeys, lecture: s });
         }
       }
       for (const [k, entry] of Object.entries(activeLookup.catalog || {})) {
@@ -570,7 +863,8 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       searchRes.classList.remove('hidden');
     });
 
-    renderSidebar();
+    renderSubFocus();
+    renderDock();
   }
 
   container.querySelectorAll('[data-tmode]').forEach(b => {

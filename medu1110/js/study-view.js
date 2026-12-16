@@ -196,7 +196,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             <button class="btn btn-sm btn-primary" id="btn-quiz-unit">Practice Unit ${unit.id}</button>
           </div>
 
-          <div class="assist-bar">${assistBtns}</div>
+          ${assistBtns ? `<div class="assist-bar">${assistBtns}</div>` : ''}
 
           ${outcomesHtml}
           ${radarHtml}
@@ -321,7 +321,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   container.querySelector('#assist-expand-btn').addEventListener('click', () => {
     if (!currentTool) return;
     if (currentTool.type === 'simulator') onOpenFullTool(`sim:${currentTool.simId}`);
-    else onOpenFullTool('atlas');
+    else onOpenFullTool(currentTool.systemId ? `atlas:${currentTool.systemId}` : 'atlas');
   });
 
   if (initialTool) {

@@ -20,8 +20,7 @@ const ENRICHMENTS = {
       'Median (mid-sagittal) divides into equal R/L halves; parasagittal is any parallel off-midline plane.'
     ],
     assistTools: [
-      { type: '3d-atlas', label: '3D Anatomical Planes', systemId: 'terminology' },
-      { type: '3d-guided', label: 'Guided 3D Walkthrough', systemId: 'terminology' }
+      { type: '3d-atlas', label: 'Split 3D Anatomical Planes', systemId: 'terminology' }
     ]
   },
   '01': {
@@ -41,8 +40,7 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Specimen', systemId: 'respiratory' },
-      { type: 'simulator', label: 'Spirometry & Breathing Sim', simId: 'resp' },
-      { type: 'diagram', label: 'Interactive SVG', systemId: 'respiratory' }
+      { type: 'simulator', label: 'Spirometry & Breathing Sim', simId: 'resp' }
     ]
   },
   '02': {
@@ -63,8 +61,7 @@ const ENRICHMENTS = {
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Heart', systemId: 'cardiovascular' },
       { type: 'simulator', label: 'Cardiac Cycle, ECG & PV Loop', simId: 'cv' },
-      { type: 'simulator', label: 'Hematopoiesis Sim', simId: 'hema' },
-      { type: 'diagram', label: 'Interactive SVG', systemId: 'cardiovascular' }
+      { type: 'simulator', label: 'Hematopoiesis Sim', simId: 'hema' }
     ]
   },
   '03': {
@@ -84,8 +81,7 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Lymphatics', systemId: 'lymphatic' },
-      { type: 'simulator', label: 'Lymphatic & Immune Sim', simId: 'lym' },
-      { type: 'diagram', label: 'Interactive SVG', systemId: 'lymphatic' }
+      { type: 'simulator', label: 'Lymphatic & Immune Sim', simId: 'lym' }
     ]
   },
   '04': {
@@ -105,8 +101,7 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Brain & Nerves', systemId: 'nervous' },
-      { type: 'simulator', label: 'Nervous System Sim', simId: 'nerv' },
-      { type: 'diagram', label: 'Interactive SVG', systemId: 'nervous' }
+      { type: 'simulator', label: 'Nervous System Sim', simId: 'nerv' }
     ]
   },
   '05': {
@@ -126,8 +121,7 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Skeleton & Muscles', systemId: 'musculoskeletal' },
-      { type: 'simulator', label: 'MSK Biomechanics Sim', simId: 'msk' },
-      { type: 'diagram', label: 'Interactive SVG', systemId: 'musculoskeletal' }
+      { type: 'simulator', label: 'MSK Biomechanics Sim', simId: 'msk' }
     ]
   },
   '06': {
@@ -147,8 +141,7 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D GI & Liver', systemId: 'digestive' },
-      { type: 'simulator', label: 'Digestive & Portal Sim', simId: 'gi' },
-      { type: 'diagram', label: 'Interactive SVG', systemId: 'digestive' }
+      { type: 'simulator', label: 'Digestive & Portal Sim', simId: 'gi' }
     ]
   },
   '07': {
@@ -168,8 +161,7 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Urogenital', systemId: 'urogenital' },
-      { type: 'simulator', label: 'Kidney & Nephron Sim', simId: 'kidney' },
-      { type: 'diagram', label: 'Interactive SVG', systemId: 'urogenital' }
+      { type: 'simulator', label: 'Kidney & Nephron Sim', simId: 'kidney' }
     ]
   }
 };
