@@ -546,7 +546,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         updateInspector(info);
       },
       onPinsUpdate(proj) {
-        if (!viewer.pinsEnabled) {
+        if (!activeViewer?.pinsEnabled) {
           pinsEl.innerHTML = '';
           return;
         }
