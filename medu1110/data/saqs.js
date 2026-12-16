@@ -5,7 +5,7 @@ export const SAQS = [
     "id": "SAQ-01",
     "unit": "01",
     "title": "Pleural Cavity, Hemothorax & Safe Thoracentesis",
-    "marks": 9,
+    "marks": 10,
     "cite": "[S01 p.19–24 · Midterm Q7]",
     "prompt": "A 34-year-old motorcyclist suffers a blunt chest injury causing a right-sided hemothorax. (a) Describe the two layers of the pleura and explain why blood pools in the costodiaphragmatic recess when upright (4 marks). (b) State the exact anatomical site within an intercostal space where a chest drain should be inserted and justify why (4 marks). (c) Briefly explain how quiet inspiration expands the lungs (2 marks).",
     "rubric": [
@@ -68,7 +68,7 @@ export const SAQS = [
     "id": "SAQ-02",
     "unit": "01",
     "title": "Conducting vs. Respiratory Zones & Alveolar Surfactant",
-    "marks": 7,
+    "marks": 8,
     "cite": "[S01 p.11–14]",
     "prompt": "(a) Distinguish the conducting zone from the respiratory zone of the lower respiratory tract, naming the structural boundary between them and two histological changes that occur along the bronchial tree (5 marks). (b) Compare the structure and function of Type I and Type II alveolar pneumocytes (3 marks).",
     "rubric": [
@@ -189,7 +189,7 @@ export const SAQS = [
     "id": "SAQ-04",
     "unit": "02",
     "title": "Coronary Circulation, Cardiac Conduction & Tamponade",
-    "marks": 9,
+    "marks": 10,
     "cite": "[S02 p.4–5, 14–18]",
     "prompt": "(a) Name the two main branches of the left coronary artery and state the key myocardial territories supplied by the anterior interventricular (LAD) branch (3 marks). (b) Trace the cardiac electrical conduction pathway from SA node to ventricular myocardium and explain the functional importance of the AV nodal delay (4 marks). (c) Explain anatomically why rapid bleeding into the pericardial cavity causes cardiac tamponade (3 marks).",
     "rubric": [
@@ -436,7 +436,7 @@ export const SAQS = [
     "id": "SAQ-08",
     "unit": "04",
     "title": "CSF Circulation, Meningeal Hematomas & Lumbar Puncture",
-    "marks": 9,
+    "marks": 10,
     "cite": "[S04 p.24–30]",
     "prompt": "(a) Trace the complete circulation pathway of cerebrospinal fluid (CSF) from production to venous reabsorption (4 marks). (b) Differentiate an epidural hematoma from a subdural hematoma in terms of anatomical space and injured vessel (3 marks). (c) Explain anatomically why an adult lumbar puncture is performed at L3/L4 or L4/L5 (3 marks).",
     "rubric": [
@@ -499,7 +499,7 @@ export const SAQS = [
     "id": "SAQ-09",
     "unit": "05",
     "title": "Synovial Joint Stability: Shoulder vs. Hip & Knee Unhappy Triad",
-    "marks": 9,
+    "marks": 10,
     "cite": "[S05 p.18–22]",
     "prompt": "(a) Both the glenohumeral (shoulder) and hip joints are ball-and-socket synovial joints. Explain the anatomical trade-off between mobility and stability in these two joints, naming the key stabilizing structures of each (5 marks). (b) Name the three structures torn in the \"unhappy triad\" of the knee and explain the anatomical reason why two of them tear together (5 marks).",
     "rubric": [
@@ -562,7 +562,7 @@ export const SAQS = [
     "id": "SAQ-10",
     "unit": "05",
     "title": "Bone Remodeling, Ossification & Muscle Tissue Comparison",
-    "marks": 7,
+    "marks": 8,
     "cite": "[S05 p.4–9, 23–26]",
     "prompt": "(a) Compare intramembranous and endochondral ossification, giving one anatomical example of each (4 marks). (b) Contrast skeletal, cardiac, and smooth muscle tissues across striations, nuclear arrangement, presence of intercalated discs, and voluntary/involuntary control (4 marks).",
     "rubric": [
@@ -615,7 +615,7 @@ export const SAQS = [
     "id": "SAQ-11",
     "unit": "06",
     "title": "Hepatic Portal Circulation, Liver Dual Supply & Biliary Tree",
-    "marks": 9,
+    "marks": 10,
     "cite": "[S06 p.28–34]",
     "prompt": "(a) Explain the dual blood supply of the liver, stating how the hepatic portal vein is formed and tracing blood through a hepatic lobule into the IVC (5 marks). (b) Trace bile from the right and left hepatic ducts to the duodenum, and explain why a gallstone impacted at the hepatopancreatic ampulla causes both jaundice and pancreatitis (5 marks).",
     "rubric": [
@@ -678,7 +678,7 @@ export const SAQS = [
     "id": "SAQ-12",
     "unit": "06",
     "title": "GI Tract Regional Specializations & Gut Arterial Territories",
-    "marks": 7,
+    "marks": 8,
     "cite": "[S06 p.17–26, 38–40]",
     "prompt": "(a) Name the three unpaired anterior branches of the abdominal aorta supplying the GI tract and state the exact embryological gut division and anatomical boundaries supplied by each (4 marks). (b) State one unique histological or gross identifying feature of the stomach, duodenum, distal ileum, and colon (4 marks).",
     "rubric": [
@@ -731,7 +731,7 @@ export const SAQS = [
     "id": "SAQ-13",
     "unit": "07",
     "title": "Renal Anatomy, Filtration Barrier & Ureteral Constrictions",
-    "marks": 8,
+    "marks": 10,
     "cite": "[S07 p.4–16]",
     "prompt": "(a) State the anterior-to-posterior arrangement of structures at the renal hilum and explain why the right kidney sits lower than the left (3 marks). (b) List the three structural layers of the glomerular filtration barrier and explain what each prevents from entering the filtrate (4 marks). (c) Name the three anatomical sites of ureteral constriction where kidney stones commonly lodge (3 marks).",
     "rubric": [
@@ -789,7 +789,7 @@ export const SAQS = [
     "id": "SAQ-14",
     "unit": "07",
     "title": "Male vs. Female Reproductive Pathways & Clinical Landmarks",
-    "marks": 9,
+    "marks": 10,
     "cite": "[S07 p.23–33, 43–50]",
     "prompt": "(a) Trace spermatozoa from production in the testis to ejaculation, naming the three male accessory glands and one key contribution of each (5 marks). (b) Name the segments of the uterine tube from lateral to medial, identify the normal site of fertilization/ectopic pregnancy, and explain the clinical significance of the rectouterine pouch (pouch of Douglas) (5 marks).",
     "rubric": [
@@ -852,7 +852,7 @@ export const SAQS = [
     "id": "SAQ-15",
     "unit": "04",
     "title": "Integrated Cross-System SAQ: Autonomic Control of Thoracic & Pelvic Viscera",
-    "marks": 7,
+    "marks": 8,
     "cite": "[S04 p.44–48 · S02 p.17 · S07 p.18]",
     "prompt": "(a) Compare the anatomical origin (outflow levels), preganglionic vs. postganglionic fiber lengths, and ganglion locations of the sympathetic and parasympathetic nervous systems (5 marks). (b) State the specific autonomic nerves regulating heart rate deceleration and urinary bladder detrusor contraction during micturition (3 marks).",
     "rubric": [
@@ -905,7 +905,7 @@ export const SAQS = [
     "id": "SAQ-16",
     "unit": "02",
     "title": "Integrated Cross-System SAQ: Central Venous Line & Thoracic Duct Anatomy",
-    "marks": 6,
+    "marks": 8,
     "cite": "[Midterm Q9 · S02 p.27 · L03 Post p.2–3]",
     "prompt": "A clinician must insert a central venous catheter into either the right or left internal jugular vein (IJV). (a) Trace the venous pathway from the right IJV to the right atrium (3 marks). (b) Give two anatomical reasons why the RIGHT IJV is preferred over the LEFT IJV for central venous cannulation (5 marks).",
     "rubric": [

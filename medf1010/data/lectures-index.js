@@ -37,11 +37,13 @@ const LECTURE_META = {
   },
   L5: {
     scenes: [{ ch: 'L05', lab: 'L05_mito', label: 'Mitochondrial ETC & ATP Synthase' }],
+    figures: [{ src: './assets/figures/l05_etc.jpg', caption: 'Electron Transport Chain, ATP Synthase & Cyanide Inhibition (S05 p.21)' }],
     seniorTips: ['Cyanide blocks Complex IV (cytochrome c oxidase); Uncouplers (DNP/UCP1) dissipate H⁺ gradient as heat without stopping O₂ consumption.']
   },
   L6: {
     lab2d: { id: 'LipoproteinLab', label: 'Lipoprotein Size & Density Lab' },
     scenes: [{ ch: 'L06', lab: 'L06_lipo', label: 'Chylomicron → VLDL → LDL → HDL' }],
+    figures: [{ src: './assets/figures/l06_lipo.jpg', caption: 'Properties of Lipoprotein Classes (S06 p.20)' }],
     seniorTips: ['2025–26 SAQ1: Familial Hypercholesterolemia = defective LDL receptor → high LDL (cholesterol-rich, lower density than HDL) → tendon/knee xanthomas; Statins competitively inhibit HMG-CoA reductase.']
   },
   L7: {
@@ -49,6 +51,7 @@ const LECTURE_META = {
       { ch: 'L07', lab: 'L07_membrane', label: 'Fluid Mosaic Bilayer' },
       { ch: 'L07', lab: 'L07_cell', label: '3D Eukaryotic Cell Explorer' }
     ],
+    figures: [{ src: './assets/figures/l07_mem.jpg', caption: 'Integral vs. Peripheral Membrane Proteins (S07 p.10)' }],
     seniorTips: ['Cholesterol acts as a bidirectional fluidity buffer: prevents tight packing at low temp, restrains acyl chains at high temp.']
   },
   L8: {
@@ -61,6 +64,7 @@ const LECTURE_META = {
   L9: {
     lab2d: { id: 'CellCycleLab', label: 'Cell Cycle & Cyclin-CDK Lab' },
     scenes: [{ ch: 'L09', lab: 'L09_dna', label: 'DNA Replication & Cell Cycle' }],
+    figures: [{ src: './assets/figures/l09_cdk.jpg', caption: 'Cyclin–CDK Central Control Complex (S09 p.36)' }],
     tutorialCase: {
       title: 'Tutorial 3: Breast Cancer & Vincristine',
       body: 'Vincristine inhibits microtubule polymerization → arrests cells in G2/M (mitotic spindle checkpoint) → increases sub-G1 apoptotic fraction.'
@@ -69,6 +73,7 @@ const LECTURE_META = {
   },
   L10: {
     scenes: [{ ch: 'L11', lab: 'L11_signaling', label: 'GPCR (β-Adrenergic) vs RTK (Insulin)' }],
+    figures: [{ src: './assets/figures/l10_gpcr.jpg', caption: 'Beta-Adrenergic GPCR → Gs → cAMP Pathway (S11 p.27)' }],
     seniorTips: ['β-Adrenergic = 7-TM GPCR → Gs → Adenylyl cyclase → cAMP → PKA. Insulin = RTK dimer → autophosphorylation → IRS-1 → PI3K/Akt (GLUT4 translocation) & Ras/MAPK.']
   },
   L11: {
@@ -83,6 +88,7 @@ const LECTURE_META = {
       { ch: 'L12', lab: 'L12_clot', label: 'Haemostasis & Fibrin Clot' },
       { ch: 'L12', lab: 'L12_immune', label: 'Antibodies & Immune Hunt' }
     ],
+    figures: [{ src: './assets/figures/l12_platelet.jpg', caption: 'Platelet Adhesion & Activation at Damaged Vessel (S12 p.22)' }],
     seniorTips: ['Plasma = ~92% water + ~7% proteins (Albumin for oncotic pressure, Globulins for immunity/transport, Fibrinogen for clotting).']
   }
 };

@@ -1,6 +1,7 @@
 // MEDF1010 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { LECTURES } from '../data/lectures-index.js';
+import { formatSaqPrompt, formatSaqAnswer, computeSaqTotalMarks } from '../../shared/js/format.js';
 
 const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => {
   const isPP = !!(it.ppYears?.length || /PP|Past Paper|202[0-5]|Part B/i.test(it.source || ''));
@@ -145,16 +146,21 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
 
     const it = deck[index];
     const isMcq = Array.isArray(it.options);
+    const isSaq = it.qType === 'SAQ' || !!it.isSaq;
+    const saqMarks = isSaq ? computeSaqTotalMarks(it.prompt, it.marks, it.saqParts) : 0;
 
     container.innerHTML = `
       <div class="practice-wrap">
         ${renderPanel(deck.length)}
         <div class="mcq-card mcq-card-enter" id="medf-q-card">
-          <div style="display:flex;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap">
-            <span class="pill pill-accent">${it.topicId} · ${it.qType}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="pill pill-accent">${it.topicId} · ${it.qType}</span>
+              ${saqMarks ? `<span class="saq-mark-pill">${saqMarks} marks</span>` : ''}
+            </div>
             <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${deck.length} · ${it.source || ''}</span>
           </div>
-          <h2 style="font-size:1.06rem;line-height:1.5;margin:0 0 14px">${it.prompt}</h2>
+          ${isSaq ? formatSaqPrompt(it.prompt) : `<h2 style="font-size:1.06rem;line-height:1.5;margin:0 0 14px">${it.prompt}</h2>`}
           ${isMcq ? `
             <div id="medf-mcq-opts">
               ${it.options.map((opt, i) => `
@@ -168,9 +174,9 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
               <button class="btn btn-sm btn-secondary" id="drill-next" style="margin-left:auto">Next (Enter) →</button>
             </div>
           ` : `
-            <textarea id="drill-ans" rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground)" placeholder="${it.placeholder || 'Type your answer from memory…'}"></textarea>
+            <textarea id="drill-ans" rows="${isSaq ? 5 : 4}" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground);color:var(--ink-primary)" placeholder="${it.placeholder || 'Type your answer from memory…'}"></textarea>
             <div style="display:flex;gap:8px;margin-top:12px">
-              <button class="btn btn-sm btn-primary" id="drill-check">Check & Reveal Key Points</button>
+              <button class="btn btn-sm btn-primary" id="drill-check">${isSaq ? 'Reveal Model Answer & Rubric' : 'Check & Reveal Key Points'}</button>
               <button class="btn btn-sm btn-secondary" id="drill-next" style="margin-left:auto">Next →</button>
             </div>
           `}
@@ -187,11 +193,18 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
     const showFeedback = () => {
       fb.classList.remove('hidden');
       const units = (it.conceptUnits || []).map(u => `<li>${u.label}</li>`).join('');
-      const parts = (it.saqParts || []).map(p => `<li><strong>${p.label} (${p.marks}m):</strong> ${p.placeholder || ''}</li>`).join('');
+      const parts = (it.saqParts || []).map(p => `<li><strong>${p.label} <span class="cite-tag">${p.marks}m</span></strong>${p.placeholder ? ` — ${p.placeholder}` : ''}</li>`).join('');
+      const modelCore = it.model?.core || it.modelAnswer || it.explanation || '';
+      const modelHtml = modelCore ? `<div style="margin-bottom:10px">${formatSaqAnswer(modelCore)}</div>` : '';
+      const mechHtml = it.model?.mechanism ? `<div style="font-size:.86rem;color:var(--ink-secondary);margin-bottom:6px"><strong>Mechanism:</strong> ${it.model.mechanism}</div>` : '';
+      const clinHtml = it.model?.clinical ? `<div style="font-size:.86rem;color:var(--sage);margin-bottom:8px"><strong>Clinical:</strong> ${it.model.clinical}</div>` : '';
       fb.innerHTML = `
         <div class="callout-card is-radar" style="margin-bottom:10px">
-          <div class="callout-title" style="color:var(--accent)">Key Concept Units</div>
-          <ul class="note-bullets" style="font-size:.9rem">${units || parts || `<li>${it.explanation || it.modelAnswer || 'Review lecture notes for full marking points.'}</li>`}</ul>
+          <div class="callout-title" style="color:var(--accent)">${isSaq ? 'Model Answer & Marking Scheme' : 'Key Concept Units'}</div>
+          ${modelHtml}
+          ${mechHtml}
+          ${clinHtml}
+          ${(units || parts) ? `<ul class="note-bullets" style="font-size:.88rem;margin:0">${units || parts}</ul>` : ''}
         </div>
         <div class="fsrs-bar">
           <span class="mono" style="font-size:.78rem;color:var(--ink-muted);align-self:center">Rate Recall:</span>

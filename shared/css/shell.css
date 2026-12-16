@@ -14,11 +14,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
 }
 .topbar-blur {
   position: absolute;
-  inset: 0 0 -24px 0;
+  inset: 0 0 -14px 0;
   z-index: -1;
   pointer-events: none;
 }
@@ -67,7 +67,7 @@
   font-size: 0.95rem;
   color: var(--ink-primary);
   text-decoration: none;
-  padding: 5px 8px;
+  padding: 5px 6px 5px 0;
   border-radius: var(--radius-sm);
   white-space: nowrap;
   flex-shrink: 0;
@@ -463,6 +463,10 @@ html.dark .cuhk-logo-img {
   box-shadow: var(--specular-top), var(--shadow-sm);
 }
 .btn-ghost { background: transparent; color: var(--ink-secondary); }
+.btn-danger-ghost { background: transparent; color: var(--crimson); border-color: color-mix(in srgb, var(--crimson) 28%, transparent); }
+.btn-danger-ghost:hover { background: var(--crimson-soft); border-color: var(--crimson); }
+.btn-danger { background: var(--crimson); color: #fff; border-color: transparent; }
+.btn-danger:hover { filter: brightness(1.08); }
 .btn-sm { padding: 5px 11px; font-size: 0.8rem; border-radius: 8px; }
 
 /* Unified Top-Right Settings Popover */

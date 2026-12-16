@@ -2,6 +2,7 @@
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
+import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 import { mountNative3DScene, mount2DLab, cleanupMedf3D } from './labs-host.js';
 
 let recallHide = false;
@@ -27,6 +28,26 @@ function renderMindmapNode(node) {
   return `<li><strong>${node.label || node.title || ''}</strong>${sub}${slides}${kids ? `<ul class="mindmap-list">${kids}</ul>` : ''}</li>`;
 }
 
+function openLightbox(src, caption) {
+  const lb = document.createElement('div');
+  lb.className = 'med-lightbox';
+  lb.innerHTML = `
+    <img src="${src}" alt="${caption}" />
+    <div style="color:#EDF1F3;margin-top:12px;font-size:.9rem;text-align:center">${caption}</div>
+    <button class="btn btn-sm btn-secondary" style="margin-top:12px">Close (ESC)</button>
+  `;
+  const close = () => {
+    lb.remove();
+    window.removeEventListener('keydown', esc, true);
+  };
+  function esc(ev) {
+    if (ev.key === 'Escape') { ev.preventDefault(); close(); }
+  }
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
+  window.addEventListener('keydown', esc, true);
+  document.body.appendChild(lb);
+}
+
 export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, fromHref = null, fromLabel = null }) {
   cleanupMedf3D();
   const lec = LECTURES_BY_ID[lectureId] || LECTURES[0];
@@ -45,7 +66,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
     <section class="note-section">
       <div class="note-section-head">
         <h3 class="note-section-title">${tbl.title}</h3>
-        <span class="note-cite">High-Yield Table</span>
       </div>
       <div class="med-table-wrap">
         <table class="med-table">
@@ -94,6 +114,18 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
               </div>
               <p style="margin:0 0 10px;line-height:1.7">${formatStudyText(c.core)}</p>
               ${c.mechanism ? `<p style="margin:0;color:var(--ink-secondary);font-size:.93rem;line-height:1.68"><strong>Mechanism:</strong> ${formatStudyText(c.mechanism)}</p>` : ''}
+              ${(lec.figures || []).length ? `
+                <div class="sec-figures-wrap">
+                  <div class="figures-grid">
+                    ${lec.figures.map(f => `
+                      <div class="figure-tile" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}">
+                        <img src="${f.src}" alt="${f.caption}" loading="lazy" />
+                        <div class="figure-caption">${f.caption}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
             </section>
           ` : ''}
 
@@ -104,7 +136,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             <section class="note-section" id="sec-svg">
               <div class="note-section-head">
                 <h3 class="note-section-title">${lec.diagramTitle || 'Pathway Schematic'}</h3>
-                <span class="note-cite">Visual Flow</span>
               </div>
               <div style="overflow-x:auto">${lec.diagramSvg}</div>
             </section>
@@ -183,13 +214,52 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
     });
   });
 
+  container.querySelectorAll('[data-zoom-src]').forEach(tile => {
+    tile.addEventListener('click', () => openLightbox(tile.dataset.zoomSrc, tile.dataset.zoomCap));
+  });
+
   activeBlurBtnEl.addEventListener('click', () => {
     recallHide = !recallHide;
     pane.classList.toggle('recall-hide', recallHide);
     activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
   });
 
-  container.querySelector('#btn-export-pdf').addEventListener('click', () => window.print());
+  container.querySelector('#btn-export-pdf').addEventListener('click', () => {
+    const pdfItems = LECTURES.map(l => {
+      const lc = l.concept || {};
+      const secs = [];
+      if (lc.core) {
+        secs.push({
+          title: lc.title || 'Core Mechanism',
+          cite: lc.source || '',
+          text: lc.core,
+          subtext: lc.mechanism || '',
+          figures: l.figures || []
+        });
+      }
+      (l.tables || []).forEach(tbl => {
+        secs.push({ title: tbl.title, table: tbl });
+      });
+      const callouts = [];
+      if (lc.analogy) callouts.push({ kind: 'pearl', title: 'Memory Hook', body: lc.analogy });
+      if (lc.clinical) callouts.push({ kind: 'pearl', title: 'Clinical Correlation', body: lc.clinical });
+      if (l.tutorialCase) callouts.push({ kind: 'pearl', title: l.tutorialCase.title, body: l.tutorialCase.body });
+      if (lc.traps) callouts.push({ kind: 'trap', title: 'Exam Trap', body: lc.traps });
+      if ((l.seniorTips || []).length) callouts.push({ kind: 'pearl', title: 'High-Yield Takeaways', bullets: l.seniorTips });
+      return {
+        id: l.id,
+        badge: l.code,
+        title: l.title,
+        summary: lc.summary || '',
+        outcomes: [],
+        radar: [],
+        sections: secs,
+        diagrams: l.diagramSvg ? [{ title: l.diagramTitle || 'Pathway Schematic', svg: l.diagramSvg }] : [],
+        callouts
+      };
+    });
+    openPdfExportModal({ courseCode: 'MEDF1010', items: pdfItems, currentId: lec.id });
+  });
   container.querySelector('#btn-drill-lec').addEventListener('click', () => onDrillLecture(lec.id));
 
   container.querySelector('#btn-analogy-toggle')?.addEventListener('click', () => {

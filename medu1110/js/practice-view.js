@@ -3,6 +3,7 @@ import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
 import { PATHWAYS } from '../data/pathways.js';
 import { UNITS } from '../data/units-index.js';
+import { formatSaqPrompt, formatSaqAnswer, computeSaqTotalMarks } from '../../shared/js/format.js';
 
 const ALL_QUESTIONS = [
   ...MCQS.map(q => {
@@ -296,25 +297,39 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
   }
 
   function renderSaqCard(s, total) {
+    const totalMarks = computeSaqTotalMarks(s.prompt, s.marks);
+    const rubricHtml = (s.rubric || []).length ? `
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-rule)">
+        <div class="mono" style="font-size:.72rem;font-weight:600;color:var(--ink-muted);text-transform:uppercase;margin-bottom:6px">Marking Scheme (${s.rubric.reduce((a, r) => a + (r.pts || 1), 0)} points)</div>
+        <ul class="note-bullets" style="font-size:.86rem;margin:0">
+          ${s.rubric.map(r => `<li>${r.text} <span class="cite-tag">${r.pts || 1}m</span></li>`).join('')}
+        </ul>
+      </div>
+    ` : '';
     container.innerHTML = `
       <div class="practice-wrap">
         ${renderPanel(total)}
         <div class="mcq-card mcq-card-enter">
-          <div style="display:flex;justify-content:space-between;margin-bottom:10px">
-            <span class="pill pill-accent">${s.id} · Unit ${s.unit} · SAQ (${s.marks}m)</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="pill pill-accent">${s.id} · Unit ${s.unit} · SAQ</span>
+              <span class="saq-mark-pill">${totalMarks} marks</span>
+              ${s.pastPaper ? `<span class="pill pill-ochre">${s.pastPaper}</span>` : ''}
+            </div>
             <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${total}</span>
           </div>
-          <h2 style="font-size:1.1rem;margin:0 0 8px">${s.title}</h2>
-          <p style="font-size:.94rem;line-height:1.55;margin:0 0 14px">${s.prompt}</p>
-          <textarea rows="5" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground)" placeholder="Draft your structured SAQ answer…"></textarea>
+          <h2 style="font-size:1.1rem;margin:0 0 12px">${s.title}</h2>
+          ${formatSaqPrompt(s.prompt)}
+          <textarea rows="5" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground);color:var(--ink-primary)" placeholder="Draft your structured SAQ answer…"></textarea>
           <div style="display:flex;gap:8px;margin-top:12px">
             <button class="btn btn-sm btn-primary" id="saq-reveal">Reveal Model Answer</button>
             <button class="btn btn-sm btn-secondary" id="saq-next" style="margin-left:auto">Next SAQ →</button>
           </div>
           <div id="saq-model" class="hidden" style="margin-top:14px">
-            <div class="callout-card is-radar">
+            <div class="callout-card is-radar" style="margin-bottom:0">
               <div class="callout-title" style="color:var(--accent)">Model Answer & Marking Points</div>
-              <pre style="white-space:pre-wrap;font-family:inherit;font-size:.88rem;margin:0">${s.modelAnswer || (s.markingPoints || []).join('\n• ')}</pre>
+              ${s.modelAnswer ? formatSaqAnswer(s.modelAnswer) : `<pre style="white-space:pre-wrap;font-family:inherit;font-size:.88rem;margin:0">${(s.markingPoints || []).join('\n• ')}</pre>`}
+              ${rubricHtml}
             </div>
           </div>
         </div>

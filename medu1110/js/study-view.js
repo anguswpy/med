@@ -2,6 +2,7 @@
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
+import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
 let recallHide = false;
 let activePaneEl = null;
@@ -131,7 +132,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   const radarHtml = unit.examRadar ? `
     <section id="sec-radar">
       <div class="callout-card is-radar">
-        <div class="callout-title" style="color:var(--accent)">Exam Radar · ${unit.primarySource || 'CUHK Past Papers'}</div>
+        <div class="callout-title" style="color:var(--accent)">Exam Radar</div>
         <ul class="note-bullets" style="font-size:.9rem">
           ${(unit.examRadar.patterns || []).map(p => `<li>${formatCloze(p)}</li>`).join('')}
         </ul>
@@ -143,7 +144,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     <div class="note-section">
       <div class="note-section-head">
         <h3 class="note-section-title">${unit.schematicTitle || 'Schematic Overview'}</h3>
-        <span class="note-cite">Schematic</span>
       </div>
       <div class="schematic-frame">${unit.schematicSvg}</div>
     </div>
@@ -241,7 +241,27 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
   });
 
-  container.querySelector('#btn-export-pdf').addEventListener('click', () => window.print());
+  container.querySelector('#btn-export-pdf').addEventListener('click', () => {
+    const pdfItems = UNITS.map(u => ({
+      id: u.id,
+      badge: `Unit ${u.id}`,
+      title: u.title,
+      summary: u.tagline || '',
+      outcomes: u.learningOutcomes || [],
+      radar: u.examRadar?.patterns || [],
+      sections: (u.sections || []).map((sec, idx) => ({
+        title: sec.title,
+        cite: sec.cite || '',
+        bullets: sec.bullets || [],
+        table: sec.table || null,
+        figures: (u.figures || []).filter(f => (f.secIdx ?? 0) === idx),
+        pearl: sec.pearl || null
+      })),
+      diagrams: u.schematicSvg ? [{ title: u.schematicTitle || 'Schematic Overview', svg: u.schematicSvg }] : [],
+      callouts: (u.seniorTips || []).length ? [{ kind: 'pearl', title: 'Practical Tips', bullets: u.seniorTips }] : []
+    }));
+    openPdfExportModal({ courseCode: 'MEDU1110', items: pdfItems, currentId: unit.id });
+  });
   container.querySelector('#btn-quiz-unit').addEventListener('click', () => onPracticeUnit(unit.id));
 
   const prog = container.querySelector('#medu-read-prog');

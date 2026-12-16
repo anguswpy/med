@@ -303,83 +303,8 @@ export async function mountSplitTool(container, tool) {
     return;
   }
 
-  // Complete Anatomy-styled Split 3D Specimen Drawer
-  container.innerHTML = `
-    <div class="ca-stage" style="min-height:480px">
-      <div class="ca-top-hud">
-        <div class="ca-hud-left">
-          <div class="ca-glass-group">
-            ${LAYER_DEFS.map(l => `<button class="stage-chip" data-slayer="${l.id}">${l.label}</button>`).join('')}
-          </div>
-        </div>
-        <div class="ca-hud-right">
-          <div class="ca-glass-group">
-            <div class="ca-seg" role="group" aria-label="Specimen Sex">
-              <button class="ca-seg-btn is-active" id="split-sex-m" title="Male" aria-label="Male">${SEX_ICONS.male}</button>
-              <button class="ca-seg-btn" id="split-sex-f" title="Female" aria-label="Female">${SEX_ICONS.female}</button>
-            </div>
-            <button class="stage-chip" id="split-reset-cam">Reset</button>
-          </div>
-        </div>
-      </div>
-      <div id="split-loading" class="atlas-loading-pill">Loading 3D Specimen…</div>
-      <div id="split-pins-layer" class="atlas-pins-layer"></div>
-      <div id="split-hover-tip" class="atlas-hover-tip hidden"></div>
-      <canvas id="split-3d-canvas" class="stage-canvas" style="width:100%;height:100%"></canvas>
-    </div>
-  `;
-  const canvas = container.querySelector('#split-3d-canvas');
-  const pinsEl = container.querySelector('#split-pins-layer');
-  const tipEl = container.querySelector('#split-hover-tip');
-  const viewer = await ensureViewer(canvas, {
-    onHover(info, x, y) {
-      if (!info || !(info.en || info.label)) { tipEl.classList.add('hidden'); return; }
-      tipEl.textContent = `${info.side ? `${info.side} ` : ''}${info.en || info.label}`;
-      tipEl.style.left = `${Math.min(x + 14, window.innerWidth - 200)}px`;
-      tipEl.style.top = `${Math.max(y - 34, 60)}px`;
-      tipEl.classList.remove('hidden');
-    },
-    onPinsUpdate: (proj) => renderPinsOverlay(pinsEl, proj)
-  });
-  container.querySelector('#split-loading')?.remove();
-  if (tool.systemId) applySystemPreset(viewer, tool.systemId);
-
-  const syncLayerBtns = () => {
-    container.querySelectorAll('[data-slayer]').forEach(b => {
-      b.classList.toggle('is-active', viewer.activeLayers.has(b.dataset.slayer));
-    });
-  };
-  syncLayerBtns();
-
-  container.querySelectorAll('[data-slayer]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lid = btn.dataset.slayer;
-      const next = new Set(viewer.activeLayers);
-      if (next.has(lid)) next.delete(lid);
-      else next.add(lid);
-      viewer.setLayers([...next]);
-      syncLayerBtns();
-    });
-  });
-
-  const mBtn = container.querySelector('#split-sex-m');
-  const fBtn = container.querySelector('#split-sex-f');
-  mBtn?.addEventListener('click', () => {
-    viewer.setFemalePelvisMode(false);
-    mBtn.classList.add('is-active');
-    fBtn.classList.remove('is-active');
-  });
-  fBtn?.addEventListener('click', () => {
-    viewer.setFemalePelvisMode(true);
-    fBtn.classList.add('is-active');
-    mBtn.classList.remove('is-active');
-  });
-
-  container.querySelector('#split-reset-cam')?.addEventListener('click', () => {
-    if (tool.systemId) applySystemPreset(viewer, tool.systemId);
-    else viewer.resetView();
-    syncLayerBtns();
-  });
+  // Full Complete Anatomy-powered Split 3D Specimen Drawer
+  await mountAnatomyStage(container, { initialSystemId: tool.systemId || 'all', compact: true });
 }
 
 export async function mountFullToolsHub(container, initialTool = 'atlas') {
@@ -473,7 +398,19 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     }
 
     // Complete Anatomy-Inspired Full-Bleed 3D Atlas
-    let activeSysId = mode.startsWith('atlas:') ? mode.split(':')[1] : 'all';
+    const activeSysId = mode.startsWith('atlas:') ? mode.split(':')[1] : 'all';
+    await mountAnatomyStage(stage, { initialSystemId: activeSysId, compact: false });
+  }
+
+  container.querySelectorAll('[data-tmode]').forEach(b => {
+    b.addEventListener('click', () => openMode(b.dataset.tmode));
+  });
+
+  await openMode(initialTool);
+}
+
+async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = false } = {}) {
+    let activeSysId = initialSystemId || 'all';
     let guidedOpen = false;
     let guidedIdx = 0;
     let guidedDetailsOpen = false;
@@ -481,7 +418,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     let slicerOpen = false;
 
     stage.innerHTML = `
-      <div class="ca-stage">
+      <div class="ca-stage ${compact ? 'is-compact' : ''}" style="${compact ? 'min-height:480px;height:100%' : ''}">
         <div class="ca-top-hud">
           <div class="ca-hud-left" style="flex-direction:column;align-items:flex-start">
             <div class="ca-glass-group ca-search-group">
@@ -552,8 +489,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
 
         <div class="ca-dock-wrap">
           <div id="ca-guided-bar" class="ca-guided-bar hidden"></div>
-          <div id="ca-sublayer-pop" class="ca-sublayer-pop hidden"></div>
-          <div id="ca-dock" class="ca-dock"></div>
+          <div id="ca-liquid-dock" class="ca-liquid-dock"></div>
         </div>
 
         <canvas id="full-3d-canvas" class="stage-canvas"></canvas>
@@ -565,8 +501,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     const tipEl = stage.querySelector('#atlas-hover-tip');
     const inspEl = stage.querySelector('#atlas-inspector');
     const subfocusRow = stage.querySelector('#ca-subfocus-row');
-    const dockEl = stage.querySelector('#ca-dock');
-    const subPopEl = stage.querySelector('#ca-sublayer-pop');
+    const dockEl = stage.querySelector('#ca-liquid-dock');
     const guidedEl = stage.querySelector('#ca-guided-bar');
     const slicerPop = stage.querySelector('#ca-slicer-popover');
     const slicerBtn = stage.querySelector('#ca-slicer-btn');
@@ -639,69 +574,187 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       }));
     }
 
-    function renderSublayerPopover() {
-      if (!openLayerPop) {
-        subPopEl.classList.add('hidden');
-        return;
-      }
-      const def = CA_LAYERS.find(l => l.id === openLayerPop);
-      if (!def || !def.groups?.length) { subPopEl.classList.add('hidden'); return; }
-      const isGhost = viewer.ghostLayers.has(def.id);
-      const groupsHtml = def.groups.map((grp, gi) => {
-        const allGroupOn = grp.subs.every(s => viewer.activeSubLayers.has(s.id));
-        const chipsHtml = grp.subs.map(sub => {
-          const isOn = viewer.activeSubLayers.has(sub.id);
-          return `<button class="ch-pill ${isOn ? 'is-active' : ''}" data-subid="${sub.id}" style="padding:4px 10px;font-size:.74rem">${sub.label}</button>`;
+    let morphTimer = null;
+    function morphDock(updateFn, shouldMorph = true) {
+      if (!dockEl) return;
+      if (morphTimer) { clearTimeout(morphTimer); morphTimer = null; }
+      const before = shouldMorph ? dockEl.getBoundingClientRect() : null;
+      dockEl.style.width = '';
+      dockEl.style.height = '';
+      dockEl.style.borderRadius = '';
+
+      updateFn();
+
+      if (!shouldMorph || !before || before.width === 0) return;
+      const after = dockEl.getBoundingClientRect();
+      if (Math.abs(before.width - after.width) < 4 && Math.abs(before.height - after.height) < 4) return;
+
+      const prevTransition = dockEl.style.transition;
+      dockEl.style.transition = 'none';
+      dockEl.style.width = `${before.width}px`;
+      dockEl.style.height = `${before.height}px`;
+      dockEl.style.borderRadius = openLayerPop ? '16px' : '22px';
+      void dockEl.offsetHeight;
+
+      dockEl.style.transition = prevTransition;
+      dockEl.style.width = `${after.width}px`;
+      dockEl.style.height = `${after.height}px`;
+      dockEl.style.borderRadius = openLayerPop ? '22px' : '16px';
+
+      const clearInline = () => {
+        dockEl.style.width = '';
+        dockEl.style.height = '';
+        dockEl.style.borderRadius = '';
+      };
+      morphTimer = setTimeout(clearInline, 360);
+    }
+
+    function renderDock({ animate = false } = {}) {
+      morphDock(() => {
+        if (openLayerPop) {
+          const def = CA_LAYERS.find(l => l.id === openLayerPop);
+          if (def && def.groups?.length) {
+            dockEl.classList.add('is-expanded');
+            const isGhost = viewer.ghostLayers.has(def.id);
+            const allLayerSubs = def.groups.flatMap(g => g.subs);
+            const allLayerOn = allLayerSubs.every(s => viewer.activeSubLayers.has(s.id));
+            const groupsHtml = def.groups.map((grp, gi) => {
+              const onCount = grp.subs.filter(s => viewer.activeSubLayers.has(s.id)).length;
+              const stateCls = onCount === grp.subs.length ? 'is-on' : onCount === 0 ? 'is-off' : 'is-partial';
+              const stateLabel = onCount === grp.subs.length ? 'ON' : onCount === 0 ? 'OFF' : 'PARTIAL';
+              const chipsHtml = grp.subs.map(sub => {
+                const isOn = viewer.activeSubLayers.has(sub.id);
+                return `<button class="ch-pill ${isOn ? 'is-active' : ''}" data-subid="${sub.id}" style="padding:4px 10px;font-size:.74rem">${sub.label}</button>`;
+              }).join('');
+              return `
+                <div class="ca-subgroup">
+                  <button class="ca-subgroup-head ${stateCls}" data-gidx="${gi}" title="Toggle all ${grp.label}">
+                    <span>${grp.label}</span>
+                    <span class="mono" style="font-size:.66rem;opacity:.82">${stateLabel}</span>
+                  </button>
+                  <div class="ca-sublayer-grid">${chipsHtml}</div>
+                </div>
+              `;
+            }).join('');
+
+            dockEl.innerHTML = `
+              <div class="ca-glass-inner">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+                  <div style="display:flex;align-items:center;gap:7px">
+                    <span class="ca-layer-icon" style="--lc:${def.color}">${CA_ICONS[def.id] || ''}</span>
+                    <strong style="font-size:.88rem">${def.label} Sub-Divisions</strong>
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <button class="btn btn-sm ${allLayerOn ? 'btn-secondary' : 'btn-primary'}" id="subpop-all" style="font-size:.72rem;padding:3px 8px">${allLayerOn ? 'All Off' : 'All On'}</button>
+                    ${!def.isSupplemental ? `<button class="btn btn-sm ${isGhost ? 'btn-primary' : 'btn-secondary'}" id="subpop-ghost" style="font-size:.72rem;padding:3px 8px">Ghost</button>` : ''}
+                    <button class="btn btn-sm btn-ghost" id="subpop-close" style="padding:2px 7px" title="Back to dock">←</button>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">${groupsHtml}</div>
+              </div>
+            `;
+
+            dockEl.querySelector('#subpop-close')?.addEventListener('click', () => {
+              openLayerPop = null;
+              renderDock({ animate: true });
+            });
+            dockEl.querySelector('#subpop-all')?.addEventListener('click', () => {
+              const turnOn = !allLayerOn;
+              allLayerSubs.forEach(s => viewer.toggleSubLayer(s.id, turnOn));
+              renderDock({ animate: false });
+            });
+            dockEl.querySelector('#subpop-ghost')?.addEventListener('click', () => {
+              if (viewer.ghostLayers.has(def.id)) viewer.ghostLayers.delete(def.id);
+              else viewer.ghostLayers.add(def.id);
+              viewer.applyVisibilityAndStyles();
+              renderDock({ animate: false });
+            });
+            dockEl.querySelectorAll('[data-gidx]').forEach(btn => btn.addEventListener('click', () => {
+              const grp = def.groups[parseInt(btn.dataset.gidx, 10)];
+              if (!grp) return;
+              const turnOn = !grp.subs.every(s => viewer.activeSubLayers.has(s.id));
+              grp.subs.forEach(s => viewer.toggleSubLayer(s.id, turnOn));
+              renderDock({ animate: false });
+            }));
+            dockEl.querySelectorAll('[data-subid]').forEach(btn => btn.addEventListener('click', () => {
+              const sid = btn.dataset.subid;
+              viewer.toggleSubLayer(sid, !viewer.activeSubLayers.has(sid));
+              renderDock({ animate: false });
+            }));
+            return;
+          }
+          openLayerPop = null;
+        }
+
+        dockEl.classList.remove('is-expanded');
+        const layerPills = CA_LAYERS.map(def => {
+          const isOn = def.isSupplemental
+            ? viewer.activeSupplemental.has(def.id)
+            : viewer.activeLayers.has(def.id);
+          const isGhost = !def.isSupplemental && viewer.ghostLayers.has(def.id);
+          const iconSvg = CA_ICONS[def.id] || '<span class="ca-layer-dot"></span>';
+          return `
+            <div class="ca-layer-group ${isOn ? 'is-on' : ''} ${isGhost ? 'is-ghost' : ''}" style="--lc:${def.color}">
+              <button class="ca-layer-btn" data-dlayer="${def.id}">
+                <span class="ca-layer-icon">${iconSvg}</span>
+                <span>${def.label}</span>
+              </button>
+              ${def.groups?.length ? `<button class="ca-layer-caret" data-dcaret="${def.id}" title="${def.label} sub-divisions">▾</button>` : ''}
+            </div>
+          `;
         }).join('');
-        return `
-          <div class="ca-subgroup">
-            <button class="ca-subgroup-head ${allGroupOn ? 'is-on' : ''}" data-gidx="${gi}" title="Toggle all ${grp.label}">
-              <span>${grp.label}</span>
-              <span class="mono" style="font-size:.66rem;opacity:.75">${allGroupOn ? 'ON' : 'PARTIAL'}</span>
-            </button>
-            <div class="ca-sublayer-grid">${chipsHtml}</div>
+
+        dockEl.innerHTML = `
+          <div class="ca-dock-bar">
+            ${layerPills}
+            <button class="stage-chip ${guidedOpen ? 'is-active' : ''}" id="ca-guided-toggle" style="margin-left:4px;flex-shrink:0">Guided</button>
           </div>
         `;
-      }).join('');
-      subPopEl.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-          <div style="display:flex;align-items:center;gap:7px">
-            <span class="ca-layer-icon" style="--lc:${def.color}">${CA_ICONS[def.id] || ''}</span>
-            <strong style="font-size:.86rem">${def.label} Sub-Divisions</strong>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center">
-            ${!def.isSupplemental ? `<button class="btn btn-sm ${isGhost ? 'btn-primary' : 'btn-secondary'}" id="subpop-ghost" style="font-size:.72rem;padding:3px 8px">Ghost</button>` : ''}
-            <button class="btn btn-sm btn-ghost" id="subpop-close" style="padding:2px 6px">×</button>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px">${groupsHtml}</div>
-      `;
-      subPopEl.classList.remove('hidden');
-      subPopEl.querySelector('#subpop-close')?.addEventListener('click', () => {
-        openLayerPop = null;
-        renderSublayerPopover();
-      });
-      subPopEl.querySelector('#subpop-ghost')?.addEventListener('click', () => {
-        if (viewer.ghostLayers.has(def.id)) viewer.ghostLayers.delete(def.id);
-        else viewer.ghostLayers.add(def.id);
-        viewer.applyVisibilityAndStyles();
-        renderSublayerPopover();
-        renderDock();
-      });
-      subPopEl.querySelectorAll('[data-gidx]').forEach(btn => btn.addEventListener('click', () => {
-        const grp = def.groups[parseInt(btn.dataset.gidx, 10)];
-        if (!grp) return;
-        const turnOn = !grp.subs.every(s => viewer.activeSubLayers.has(s.id));
-        grp.subs.forEach(s => viewer.toggleSubLayer(s.id, turnOn));
-        renderSublayerPopover();
-        renderDock();
-      }));
-      subPopEl.querySelectorAll('[data-subid]').forEach(btn => btn.addEventListener('click', () => {
-        const sid = btn.dataset.subid;
-        viewer.toggleSubLayer(sid, !viewer.activeSubLayers.has(sid));
-        renderSublayerPopover();
-        renderDock();
-      }));
+
+        dockEl.querySelectorAll('[data-dlayer]').forEach(btn => btn.addEventListener('click', () => {
+          const id = btn.dataset.dlayer;
+          const def = CA_LAYERS.find(l => l.id === id);
+          if (!def) return;
+          if (def.isSupplemental) {
+            if (viewer.activeSupplemental.has(id)) viewer.activeSupplemental.delete(id);
+            else viewer.activeSupplemental.add(id);
+            viewer.applyVisibilityAndStyles();
+          } else {
+            const next = new Set(viewer.activeLayers);
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
+            viewer.setLayers([...next], [...viewer.ghostLayers], [...viewer.activeSupplemental]);
+          }
+          renderDock({ animate: false });
+        }));
+
+        dockEl.querySelectorAll('[data-dcaret]').forEach(btn => btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.dataset.dcaret;
+          openLayerPop = openLayerPop === id ? null : id;
+          renderDock({ animate: true });
+        }));
+
+        dockEl.querySelector('#ca-guided-toggle')?.addEventListener('click', () => {
+          guidedOpen = !guidedOpen;
+          openLayerPop = null;
+          if (guidedOpen) {
+            if (activeSysId === 'all') {
+              activeSysId = 'respiratory';
+              const sel = stage.querySelector('#ca-system-select');
+              if (sel) sel.value = 'respiratory';
+              renderSubFocus();
+            }
+            guidedIdx = 0;
+            const steps = GUIDED_STEPS[activeSysId] || [];
+            if (steps[0]) viewer.focusGuidedStep(steps[0]);
+          } else {
+            viewer.clearGuidedDissection();
+          }
+          renderGuidedBar();
+          renderDock({ animate: false });
+        });
+      }, animate);
     }
 
     function renderGuidedBar() {
@@ -754,76 +807,6 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       guidedEl.querySelector('#g-exit')?.addEventListener('click', () => {
         guidedOpen = false;
         viewer.clearGuidedDissection();
-        renderGuidedBar();
-        renderDock();
-      });
-    }
-
-    function renderDock() {
-      const layerPills = CA_LAYERS.map(def => {
-        const isOn = def.isSupplemental
-          ? viewer.activeSupplemental.has(def.id)
-          : viewer.activeLayers.has(def.id);
-        const isGhost = !def.isSupplemental && viewer.ghostLayers.has(def.id);
-        const iconSvg = CA_ICONS[def.id] || '<span class="ca-layer-dot"></span>';
-        return `
-          <div class="ca-layer-group ${isOn ? 'is-on' : ''} ${isGhost ? 'is-ghost' : ''}" style="--lc:${def.color}">
-            <button class="ca-layer-btn" data-dlayer="${def.id}">
-              <span class="ca-layer-icon">${iconSvg}</span>
-              <span>${def.label}</span>
-            </button>
-            ${def.groups?.length ? `<button class="ca-layer-caret" data-dcaret="${def.id}" title="${def.label} sub-divisions">▾</button>` : ''}
-          </div>
-        `;
-      }).join('');
-
-      dockEl.innerHTML = `
-        ${layerPills}
-        <button class="stage-chip ${guidedOpen ? 'is-active' : ''}" id="ca-guided-toggle" style="margin-left:4px">Guided</button>
-      `;
-
-      dockEl.querySelectorAll('[data-dlayer]').forEach(btn => btn.addEventListener('click', () => {
-        const id = btn.dataset.dlayer;
-        const def = CA_LAYERS.find(l => l.id === id);
-        if (!def) return;
-        if (def.isSupplemental) {
-          if (viewer.activeSupplemental.has(id)) viewer.activeSupplemental.delete(id);
-          else viewer.activeSupplemental.add(id);
-          viewer.applyVisibilityAndStyles();
-        } else {
-          const next = new Set(viewer.activeLayers);
-          if (next.has(id)) next.delete(id);
-          else next.add(id);
-          viewer.setLayers([...next], [...viewer.ghostLayers], [...viewer.activeSupplemental]);
-        }
-        renderDock();
-        if (openLayerPop === id) renderSublayerPopover();
-      }));
-
-      dockEl.querySelectorAll('[data-dcaret]').forEach(btn => btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const id = btn.dataset.dcaret;
-        openLayerPop = openLayerPop === id ? null : id;
-        renderSublayerPopover();
-      }));
-
-      dockEl.querySelector('#ca-guided-toggle')?.addEventListener('click', () => {
-        guidedOpen = !guidedOpen;
-        openLayerPop = null;
-        renderSublayerPopover();
-        if (guidedOpen) {
-          if (activeSysId === 'all') {
-            activeSysId = 'respiratory';
-            const sel = stage.querySelector('#ca-system-select');
-            if (sel) sel.value = 'respiratory';
-            renderSubFocus();
-          }
-          guidedIdx = 0;
-          const steps = GUIDED_STEPS[activeSysId] || [];
-          if (steps[0]) viewer.focusGuidedStep(steps[0]);
-        } else {
-          viewer.clearGuidedDissection();
-        }
         renderGuidedBar();
         renderDock();
       });
@@ -968,6 +951,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
 
     stage.querySelector('#atlas-reset-cam')?.addEventListener('click', () => {
       guidedOpen = false;
+      openLayerPop = null;
       viewer.clearGuidedDissection();
       viewer.clearSelection();
       inspEl.classList.add('hidden');
@@ -1018,15 +1002,18 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     });
     stage.addEventListener('click', e => {
       if (!e.target.closest('.atlas-search-wrap')) searchRes?.classList.add('hidden');
+      if (openLayerPop && !e.target.closest('#ca-liquid-dock') && !e.target.closest('[data-dcaret]')) {
+        openLayerPop = null;
+        renderDock({ animate: true });
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && openLayerPop && stage.isConnected) {
+        openLayerPop = null;
+        renderDock({ animate: true });
+      }
     });
 
     renderSubFocus();
     renderDock();
-  }
-
-  container.querySelectorAll('[data-tmode]').forEach(b => {
-    b.addEventListener('click', () => openMode(b.dataset.tmode));
-  });
-
-  await openMode(initialTool);
 }

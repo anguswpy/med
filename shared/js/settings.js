@@ -57,6 +57,19 @@ export function importAllProgress(jsonStr) {
   }
 }
 
+export function clearAllData() {
+  try {
+    const toRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k === SETTINGS_KEY || k === 'medf1010_theme' || k.startsWith('med_progress_v2_') || k.startsWith('medu1110_') || k.startsWith('medf1010_'))) {
+        toRemove.push(k);
+      }
+    }
+    toRemove.forEach(k => localStorage.removeItem(k));
+  } catch { /* ignore */ }
+}
+
 window.addEventListener('storage', e => {
   if (e.key === SETTINGS_KEY) applySettings(getSettings());
 });

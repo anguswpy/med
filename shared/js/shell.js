@@ -1,6 +1,6 @@
 // Shared Topbar, Course Switcher, Unified Settings Popover & Cross-Course Bridge Strip
 import { COURSES, getCrossLinksFor } from './registry.js';
-import { getSettings, updateSettings, exportAllProgress, importAllProgress } from './settings.js';
+import { getSettings, updateSettings, exportAllProgress, importAllProgress, clearAllData } from './settings.js';
 import { initCommandPalette } from './search.js';
 import { ICONS } from './icons.js';
 
@@ -104,6 +104,14 @@ export function mountShell({
               Import <input id="set-import" type="file" accept=".json" class="hidden" />
             </label>
           </div>
+          <div class="settings-divider"></div>
+          <div id="set-clear-wrap">
+            <button id="set-clear-btn" class="btn btn-sm btn-danger-ghost" style="width:100%">Clear All Data</button>
+            <div id="set-clear-confirm" class="settings-actions hidden">
+              <button id="set-clear-yes" class="btn btn-sm btn-danger" style="flex:1">Confirm Clear?</button>
+              <button id="set-clear-no" class="btn btn-sm btn-secondary" style="flex:1">Cancel</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -194,6 +202,21 @@ export function mountShell({
       }
     };
     reader.readAsText(file);
+  });
+
+  const clearBtn = header.querySelector('#set-clear-btn');
+  const clearConfirm = header.querySelector('#set-clear-confirm');
+  clearBtn?.addEventListener('click', () => {
+    clearBtn.classList.add('hidden');
+    clearConfirm?.classList.remove('hidden');
+  });
+  header.querySelector('#set-clear-no')?.addEventListener('click', () => {
+    clearConfirm?.classList.add('hidden');
+    clearBtn?.classList.remove('hidden');
+  });
+  header.querySelector('#set-clear-yes')?.addEventListener('click', () => {
+    clearAllData();
+    location.reload();
   });
 
   function updateHud() {
