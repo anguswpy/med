@@ -55,10 +55,11 @@ export function mountShell({
       </div>
     </div>
 
+    ${tabs.length ? `
     <nav class="med-topbar-center" aria-label="Course Workspace">
-      ${tabs.length ? '<div id="nav-indicator" class="tab-indicator"></div>' : ''}
+      <div id="nav-indicator" class="tab-indicator"></div>
       ${tabsHtml}
-    </nav>
+    </nav>` : ''}
 
     <div class="med-topbar-right">
       ${store ? `<span id="hud-streak" class="hud-chip">${store.state.streakDays || 0}d streak</span>` : ''}

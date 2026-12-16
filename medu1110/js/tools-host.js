@@ -25,7 +25,12 @@ let activeViewer = null;
 let activeLookup = null;
 let resizeObs = null;
 
-const NOOP_VIEWER = new Proxy({}, {
+const NOOP_VIEWER = new Proxy({
+  guidedHideKeys: new Set(),
+  spotlightSubLayers: new Set(),
+  showOnlyFromLayer: new Map(),
+  translucentKeys: new Set()
+}, {
   get(target, prop) {
     if (prop in target) return target[prop];
     return () => {};
