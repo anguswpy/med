@@ -1,27 +1,17 @@
-// MEDU1110 Lecture-First Study View: Collapsible Rail, Lecture Figures, Native 3D/Sim & Split Assist
+// MEDU1110 Lecture-First Study View: Horizontal Chapter Strip, Lecture Figures, Export PDF & Split Assist
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
-import { getSettings, updateSettings } from '../../shared/js/settings.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
-import { ICONS } from '../../shared/js/icons.js';
 
-let blurActive = false;
+let recallHide = false;
 let activePaneEl = null;
 let activeBlurBtnEl = null;
-let activeRailEl = null;
-let activeReopenBtn = null;
 
 document.addEventListener('keydown', e => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
   if (e.key.toLowerCase() === 'b' && activePaneEl) {
-    blurActive = !blurActive;
-    activePaneEl.classList.toggle('blur-active', blurActive);
-    if (activeBlurBtnEl) activeBlurBtnEl.textContent = blurActive ? 'Reveal All [B]' : 'Active-Recall Blur [B]';
-  }
-  if (e.key === '[' && activeRailEl) {
-    const next = !activeRailEl.classList.contains('is-collapsed');
-    activeRailEl.classList.toggle('is-collapsed', next);
-    if (activeReopenBtn) activeReopenBtn.classList.toggle('hidden', !next);
-    updateSettings({ railCollapsed: next });
+    recallHide = !recallHide;
+    activePaneEl.classList.toggle('recall-hide', recallHide);
+    if (activeBlurBtnEl) activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
   }
 });
 
@@ -57,12 +47,10 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   store.state.lastTopic = unit.id;
   store.save();
 
-  const collapsed = !!getSettings().railCollapsed;
-
-  const railHtml = UNITS.map(u => `
-    <button class="rail-item ${u.id === unit.id ? 'is-active' : ''}" data-unit="${u.id}">
-      <span><span class="rail-code">${u.id}</span> ${u.shortTitle}</span>
-      <span class="rail-badge">${u.examWeight || ''}</span>
+  const chapterStripHtml = UNITS.map(u => `
+    <button class="ch-pill ${u.id === unit.id ? 'is-active' : ''}" data-unit="${u.id}">
+      <span class="mono" style="font-size:.74rem;opacity:.8">${u.id}</span>
+      <span>${u.shortTitle}</span>
     </button>
   `).join('');
 
@@ -161,85 +149,62 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   container.innerHTML = `
     <div class="read-progress-track"><div class="read-progress-fill" id="medu-read-prog"></div></div>
-    <div class="course-shell">
-      <aside class="course-rail ${collapsed ? 'is-collapsed' : ''}" id="medu-rail">
-        <div class="rail-head-bar">
-          <span class="mono" style="font-size:.72rem;font-weight:600;color:var(--ink-muted)">UNITS (00–07)</span>
-          <button class="btn btn-sm btn-ghost" id="medu-rail-hide" title="Hide sidebar ([)">${ICONS.chevronLeft} Hide</button>
-        </div>
-        ${railHtml}
-      </aside>
-      <div class="course-main">
-        <div class="lecture-pane ${blurActive ? 'blur-active' : ''}" id="medu-lecture-pane">
-          <div class="lecture-inner">
-            <div class="lec-eyebrow">
-              <button class="btn btn-sm btn-secondary rail-mobile-btn ${collapsed ? '' : 'hidden'}" id="medu-rail-open">${ICONS.menu} Units</button>
-              ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
-              <span class="pill pill-accent">Unit ${unit.id} · ${unit.shortTitle}</span>
-              <span class="pill">${unit.examWeight || 'Core'}</span>
-              <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${unit.subtitle || ''}</span>
-            </div>
-            <h1 class="lec-title">${unit.title}</h1>
-            <p class="lec-sub">${unit.tagline || ''}</p>
-
-            <div class="sec-jump-strip">
-              <button class="sec-jump-pill" data-jump="#sec-radar">Exam Radar</button>
-              ${(unit.figures || []).length ? `<button class="sec-jump-pill" data-jump="#sec-figures">Figures</button>` : ''}
-              <button class="sec-jump-pill" data-jump="#sec-notes">Notes</button>
-              <button class="sec-jump-pill" data-jump="#sec-practical">Practical</button>
-              <button class="btn btn-sm ${blurActive ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" style="margin-left:auto">
-                ${blurActive ? 'Reveal All [B]' : 'Active-Recall Blur [B]'}
-              </button>
-              <button class="btn btn-sm btn-primary" id="btn-quiz-unit">Quiz Unit ${unit.id}</button>
-            </div>
-
-            <div class="assist-bar">
-              ${assistBtns}
-            </div>
-
-            ${outcomesHtml}
-            ${radarHtml}
-            ${figuresHtml}
-            ${schematicHtml}
-            <div id="sec-notes">${sectionsHtml}</div>
-            ${seniorHtml}
-            ${renderCrossLinksHtml('medu1110', unit.id)}
+    <div class="course-main">
+      <div class="lecture-pane ${recallHide ? 'recall-hide' : ''}" id="medu-lecture-pane">
+        <div class="lecture-inner" style="max-width:920px">
+          <div class="chapter-pill-rail" role="navigation" aria-label="MEDU1110 Units">
+            ${chapterStripHtml}
           </div>
-        </div>
 
-        <aside class="assist-drawer hidden" id="medu-assist-drawer">
-          <div class="assist-drawer-head">
-            <span id="assist-drawer-title">Interactive Assist</span>
-            <div style="display:flex;gap:6px">
-              <button class="btn btn-sm btn-secondary" id="assist-expand-btn">Expand</button>
-              <button class="btn btn-sm btn-secondary" id="assist-close-btn">✕</button>
-            </div>
+          <div class="lec-eyebrow">
+            ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
+            <span class="pill pill-accent">Unit ${unit.id} · ${unit.shortTitle}</span>
+            <span class="pill">${unit.examWeight || 'Core'}</span>
+            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${unit.subtitle || ''}</span>
           </div>
-          <div class="assist-drawer-body" id="assist-drawer-body"></div>
-        </aside>
+          <h1 class="lec-title">${unit.title}</h1>
+          <p class="lec-sub">${unit.tagline || ''}</p>
+
+          <div class="sec-jump-strip">
+            <button class="sec-jump-pill" data-jump="#sec-radar">Exam Radar</button>
+            ${(unit.figures || []).length ? `<button class="sec-jump-pill" data-jump="#sec-figures">Figures</button>` : ''}
+            <button class="sec-jump-pill" data-jump="#sec-notes">Notes</button>
+            <button class="sec-jump-pill" data-jump="#sec-practical">Practical</button>
+            <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" style="margin-left:auto">
+              ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
+            </button>
+            <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Export PDF</button>
+            <button class="btn btn-sm btn-primary" id="btn-quiz-unit">Practice Unit ${unit.id}</button>
+          </div>
+
+          <div class="assist-bar">${assistBtns}</div>
+
+          ${outcomesHtml}
+          ${radarHtml}
+          ${figuresHtml}
+          ${schematicHtml}
+          <div id="sec-notes">${sectionsHtml}</div>
+          ${seniorHtml}
+          ${renderCrossLinksHtml('medu1110', unit.id)}
+        </div>
       </div>
+
+      <aside class="assist-drawer hidden" id="medu-assist-drawer">
+        <div class="assist-drawer-head">
+          <span id="assist-drawer-title">Interactive Assist</span>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-secondary" id="assist-expand-btn">Expand</button>
+            <button class="btn btn-sm btn-secondary" id="assist-close-btn">Close</button>
+          </div>
+        </div>
+        <div class="assist-drawer-body" id="assist-drawer-body"></div>
+      </aside>
     </div>
   `;
 
   const pane = container.querySelector('#medu-lecture-pane');
-  const railEl = container.querySelector('#medu-rail');
-  const reopenBtn = container.querySelector('#medu-rail-open');
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
-  activeRailEl = railEl;
-  activeReopenBtn = reopenBtn;
-
-  container.querySelector('#medu-rail-hide').addEventListener('click', () => {
-    railEl.classList.add('is-collapsed');
-    reopenBtn.classList.remove('hidden');
-    updateSettings({ railCollapsed: true });
-  });
-  reopenBtn.addEventListener('click', () => {
-    railEl.classList.remove('is-collapsed');
-    railEl.classList.add('is-open');
-    reopenBtn.classList.add('hidden');
-    updateSettings({ railCollapsed: false });
-  });
 
   container.querySelectorAll('[data-unit]').forEach(btn => {
     btn.addEventListener('click', () => onSelectUnit(btn.dataset.unit));
@@ -261,10 +226,13 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     }
   });
   activeBlurBtnEl.addEventListener('click', () => {
-    blurActive = !blurActive;
-    pane.classList.toggle('blur-active', blurActive);
-    activeBlurBtnEl.textContent = blurActive ? 'Reveal All [B]' : 'Active-Recall Blur [B]';
+    recallHide = !recallHide;
+    pane.classList.toggle('recall-hide', recallHide);
+    activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
   });
+
+  container.querySelector('#btn-export-pdf').addEventListener('click', () => window.print());
+  container.querySelector('#btn-quiz-unit').addEventListener('click', () => onPracticeUnit(unit.id));
 
   container.querySelectorAll('[data-mark-read]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -273,8 +241,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       btn.textContent = '✓ Read';
     });
   });
-
-  container.querySelector('#btn-quiz-unit').addEventListener('click', () => onPracticeUnit(unit.id));
 
   const prog = container.querySelector('#medu-read-prog');
   window.addEventListener('scroll', () => {

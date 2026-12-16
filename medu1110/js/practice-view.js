@@ -1,60 +1,140 @@
-// MEDU1110 Exam Practice Engine: 5-Min Sprint, MCQ Drill, Pathway Sequencer, SAQ Studio & Mistake Notebook
+// MEDU1110 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
 import { PATHWAYS } from '../data/pathways.js';
 import { UNITS } from '../data/units-index.js';
 
-export function renderPracticeView(container, { store, mode = 'mcq', unitFilter = 'all', onHudUpdate }) {
-  let activeMode = mode;
-  let activeUnit = unitFilter;
-  let index = 0;
+const ALL_QUESTIONS = [
+  ...MCQS.map(q => ({ ...q, qType: 'MCQ', isPP: /PP|MT|Midterm|Final/i.test(`${q.patternTag || ''} ${q.stem || ''}`) })),
+  ...SAQS.map(s => ({ ...s, qType: 'SAQ', isPP: true })),
+  ...PATHWAYS.map(p => ({ ...p, qType: 'Pathway', isPP: true }))
+];
 
-  function filteredMcqs() {
-    let list = activeUnit === 'all' ? MCQS : MCQS.filter(m => m.unit === activeUnit);
-    if (activeMode === 'mistakes') {
-      const mIds = new Set(store.getMistakeIds());
-      list = list.filter(m => mIds.has(m.id));
-    } else if (activeMode === 'sprint') {
-      list = [...list].sort(() => Math.random() - 0.5).slice(0, 10);
+export function renderPracticeView(container, { store, unitFilter = 'all', onHudUpdate }) {
+  const selUnits = new Set(unitFilter !== 'all' ? [unitFilter] : UNITS.map(u => u.id));
+  const selTypes = new Set(['MCQ', 'SAQ', 'Pathway']);
+  const selStatus = new Set(); // 'pp', 'mistakes', 'due', 'unseen'
+  let blueprintOpen = false;
+  let shuffled = false;
+  let index = 0;
+  let scoreCorrect = 0;
+  let scoreTotal = 0;
+  let streak = 0;
+
+  function getDeck() {
+    const mIds = new Set(store.getMistakeIds());
+    const dIds = new Set(store.getDueIds(ALL_QUESTIONS.map(q => q.id)));
+    let list = ALL_QUESTIONS.filter(q => selUnits.has(q.unit) && selTypes.has(q.qType));
+    if (selStatus.size > 0) {
+      list = list.filter(q => {
+        if (selStatus.has('pp') && q.isPP) return true;
+        if (selStatus.has('mistakes') && mIds.has(q.id)) return true;
+        if (selStatus.has('due') && dIds.has(q.id)) return true;
+        if (selStatus.has('unseen') && !store.state.cards[q.id]) return true;
+        return false;
+      });
     }
+    if (shuffled) list = [...list].sort(() => Math.random() - 0.5);
     return list;
   }
 
-  function renderHeader() {
-    const unitOpts = [`<option value="all">All Units (00–07)</option>`]
-      .concat(UNITS.map(u => `<option value="${u.id}" ${activeUnit === u.id ? 'selected' : ''}>Unit ${u.id}: ${u.shortTitle}</option>`))
-      .join('');
+  function renderPanel(deckLen) {
+    const chPills = UNITS.map(u => `
+      <button class="ch-pill ${selUnits.has(u.id) ? 'is-active' : ''}" data-funit="${u.id}">${u.id} ${u.shortTitle}</button>
+    `).join('');
+    const typePills = ['MCQ', 'SAQ', 'Pathway'].map(t => `
+      <button class="ch-pill ${selTypes.has(t) ? 'is-active' : ''}" data-ftype="${t}">${t}</button>
+    `).join('');
+    const statusOpts = [
+      { id: 'pp', label: 'Past Papers' },
+      { id: 'mistakes', label: `Mistakes (${store.getMistakeIds().length})` },
+      { id: 'due', label: 'FSRS Due' },
+      { id: 'unseen', label: 'Unseen' }
+    ];
+    const statusPills = statusOpts.map(s => `
+      <button class="ch-pill ${selStatus.has(s.id) ? 'is-active' : ''}" data-fstat="${s.id}">${s.label}</button>
+    `).join('');
 
     return `
-      <div class="submode-bar">
-        <button class="btn btn-sm ${activeMode === 'mcq' ? 'btn-primary' : 'btn-secondary'}" data-pmode="mcq">MCQ Drill (${MCQS.length})</button>
-        <button class="btn btn-sm ${activeMode === 'sprint' ? 'btn-primary' : 'btn-secondary'}" data-pmode="sprint">5-Min Sprint (10 Q)</button>
-        <button class="btn btn-sm ${activeMode === 'pathway' ? 'btn-primary' : 'btn-secondary'}" data-pmode="pathway">Pathway Sequencer (${PATHWAYS.length})</button>
-        <button class="btn btn-sm ${activeMode === 'saq' ? 'btn-primary' : 'btn-secondary'}" data-pmode="saq">SAQ Studio (${SAQS.length})</button>
-        <button class="btn btn-sm ${activeMode === 'mistakes' ? 'btn-primary' : 'btn-secondary'}" data-pmode="mistakes">Mistake Notebook (${store.getMistakeIds().length})</button>
-        <select id="prac-unit-filter" class="btn btn-sm btn-secondary" style="margin-left:auto">${unitOpts}</select>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <div>
+          <h1 class="display" style="margin:0;font-size:1.65rem">MEDU1110 Practice</h1>
+          <p style="margin:2px 0 0;font-size:.86rem;color:var(--ink-secondary)">Multi-select chapters, question types &amp; past-paper filters · Keys 1–5 to answer, Enter for next.</p>
+        </div>
+        <button class="btn btn-sm btn-secondary" id="toggle-bp-btn">2026–27 Exam Blueprint ▾</button>
+      </div>
+
+      <div class="ctx-drawer ${blueprintOpen ? 'open' : ''}" id="bp-drawer" style="margin-bottom:14px">
+        <div class="ctx-inner">
+          <div class="callout-card is-radar" style="margin-bottom:0">
+            <div class="callout-title" style="color:var(--accent)">CUHK MEDU1110 Exam Breakdown</div>
+            <div style="font-size:.88rem;color:var(--ink-secondary)">
+              <strong>End-of-Term (80%):</strong> 60 MCQs + 4 SAQs (2 hours) · <strong>Midterm (20%):</strong> 25 MCQs + 1 SAQ (Units 00–04).<br/>
+              <strong>High-Yield Traps:</strong> Costodiaphragmatic recess fluid pooling, Right vs Left main bronchus, Thoracic duct vs Right lymphatic duct, CN III/VII/IX/X parasympathetics, Ureter under uterine artery.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-section" style="padding:14px 16px;margin-bottom:16px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${chPills}</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-secondary" id="ch-all-on">All On</button>
+            <button class="btn btn-sm btn-ghost" id="ch-all-off">All Off</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border-rule);margin-bottom:10px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${typePills}</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-secondary" id="type-all-on">All Types</button>
+            <button class="btn btn-sm btn-ghost" id="type-all-off">Clear</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border-rule)">
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${statusPills}</div>
+          <div class="mono" style="display:flex;align-items:center;gap:12px;font-size:.78rem">
+            <button class="btn btn-sm ${shuffled ? 'btn-primary' : 'btn-secondary'}" id="btn-shuffle">Shuffle</button>
+            <span>Matching: <strong>${deckLen}</strong></span>
+            <span>Score: <strong>${scoreCorrect}/${scoreTotal}</strong></span>
+            <span id="prac-streak" style="color:var(--ochre)">Streak: <strong>${streak}</strong></span>
+          </div>
+        </div>
       </div>
     `;
   }
 
-  function renderMcq() {
-    const list = filteredMcqs();
-    if (!list.length) {
-      container.innerHTML = `<div class="practice-wrap">${renderHeader()}<div class="mcq-card">No questions in this filter. Great job!</div></div>`;
-      bindHeader();
+  let keyHandler = null;
+  function clearKeys() {
+    if (keyHandler) { window.removeEventListener('keydown', keyHandler); keyHandler = null; }
+  }
+
+  function render() {
+    clearKeys();
+    const deck = getDeck();
+    if (index >= deck.length) index = 0;
+
+    if (!deck.length) {
+      container.innerHTML = `<div class="practice-wrap">${renderPanel(0)}<div class="mcq-card">No questions match your current filters.</div></div>`;
+      bindPanel();
       return;
     }
-    if (index >= list.length) index = 0;
-    const q = list[index];
-    const letters = ['A', 'B', 'C', 'D', 'E'];
 
+    const q = deck[index];
+    if (q.qType === 'Pathway') renderPathwayCard(q, deck.length);
+    else if (q.qType === 'SAQ') renderSaqCard(q, deck.length);
+    else renderMcqCard(q, deck.length);
+  }
+
+  function renderMcqCard(q, total) {
+    const letters = ['A', 'B', 'C', 'D', 'E'];
     container.innerHTML = `
       <div class="practice-wrap">
-        ${renderHeader()}
-        <div class="mcq-card">
+        ${renderPanel(total)}
+        <div class="mcq-card mcq-card-enter" id="active-q-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
-            <span class="pill pill-accent">${q.id} · Unit ${q.unit}</span>
-            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${list.length} · ${q.patternTag || ''}</span>
+            <span class="pill pill-accent">${q.id} · Unit ${q.unit} · MCQ</span>
+            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${total} · ${q.patternTag || ''}</span>
           </div>
           <h2 style="font-size:1.08rem;line-height:1.5;margin:0 0 16px">${q.stem}</h2>
           <div id="mcq-opts">
@@ -69,64 +149,81 @@ export function renderPracticeView(container, { store, mode = 'mcq', unitFilter 
         </div>
       </div>
     `;
-    bindHeader();
+    bindPanel();
 
+    const cardEl = container.querySelector('#active-q-card');
     const opts = container.querySelectorAll('.mcq-opt');
     const fb = container.querySelector('#mcq-feedback');
-    opts.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const chosen = parseInt(btn.dataset.opt, 10);
-        opts.forEach((b, i) => {
-          b.disabled = true;
-          if (i === q.answer) b.classList.add('is-correct');
-          else if (i === chosen) b.classList.add('is-wrong');
-        });
-        fb.classList.remove('hidden');
-        fb.innerHTML = `
-          <div class="callout-card is-radar" style="margin-bottom:10px">
-            <div class="callout-title" style="color:var(--accent)">Takeaway</div>
-            <div style="font-size:.9rem">${q.takeaway || ''}</div>
-          </div>
-          <div class="fsrs-bar">
-            <span class="mono" style="font-size:.78rem;color:var(--ink-muted);align-self:center">FSRS Rate:</span>
-            <button class="btn btn-sm btn-secondary" data-rate="1">Again</button>
-            <button class="btn btn-sm btn-secondary" data-rate="2">Hard</button>
-            <button class="btn btn-sm btn-primary" data-rate="3">Good</button>
-            <button class="btn btn-sm btn-secondary" data-rate="4">Easy</button>
-            <button class="btn btn-sm btn-secondary" id="mcq-next" style="margin-left:auto">Next →</button>
-          </div>
-        `;
-        fb.querySelectorAll('[data-rate]').forEach(rb => {
-          rb.addEventListener('click', () => {
-            store.reviewCard(q.id, parseInt(rb.dataset.rate, 10));
-            if (onHudUpdate) onHudUpdate();
-            index++;
-            render();
-          });
-        });
-        fb.querySelector('#mcq-next').addEventListener('click', () => { index++; render(); });
+    let answered = false;
+
+    const choose = (chosen) => {
+      if (answered) return;
+      answered = true;
+      const isRight = chosen === q.answer;
+      scoreTotal++;
+      if (isRight) { scoreCorrect++; streak++; cardEl.classList.add('anim-correct'); }
+      else { streak = 0; cardEl.classList.add('anim-wrong'); }
+
+      opts.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add('is-correct');
+        else if (i === chosen) b.classList.add('is-wrong');
       });
-    });
+      fb.classList.remove('hidden');
+      const chainHtml = Array.isArray(q.chain) && q.chain.length
+        ? `<ul class="note-bullets" style="margin-top:6px;font-size:.84rem;color:var(--ink-secondary)">${q.chain.map(c => `<li>${c}</li>`).join('')}</ul>`
+        : '';
+      fb.innerHTML = `
+        <div class="callout-card is-radar" style="margin-bottom:10px">
+          <div class="callout-title" style="color:var(--accent)">Takeaway</div>
+          <div style="font-size:.9rem">${q.takeaway || ''}</div>
+          ${chainHtml}
+        </div>
+        <div class="fsrs-bar">
+          <span class="mono" style="font-size:.78rem;color:var(--ink-muted);align-self:center">FSRS Rate:</span>
+          <button class="btn btn-sm btn-secondary" data-rate="1">Again</button>
+          <button class="btn btn-sm btn-secondary" data-rate="2">Hard</button>
+          <button class="btn btn-sm btn-primary" data-rate="3">Good</button>
+          <button class="btn btn-sm btn-secondary" data-rate="4">Easy</button>
+          <button class="btn btn-sm btn-secondary" id="mcq-next" style="margin-left:auto">Next (Enter) →</button>
+        </div>
+      `;
+      fb.querySelectorAll('[data-rate]').forEach(rb => {
+        rb.addEventListener('click', () => {
+          store.reviewCard(q.id, parseInt(rb.dataset.rate, 10));
+          if (onHudUpdate) onHudUpdate();
+          index++;
+          render();
+        });
+      });
+      fb.querySelector('#mcq-next').addEventListener('click', () => { index++; render(); });
+    };
+
+    opts.forEach(btn => btn.addEventListener('click', () => choose(parseInt(btn.dataset.opt, 10))));
+
+    keyHandler = (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (!answered && ['1', '2', '3', '4', '5'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (idx < opts.length) choose(idx);
+      } else if (answered && e.key === 'Enter') {
+        e.preventDefault();
+        index++;
+        render();
+      }
+    };
+    window.addEventListener('keydown', keyHandler);
   }
 
-  function renderPathway() {
-    const list = activeUnit === 'all' ? PATHWAYS : PATHWAYS.filter(p => p.unit === activeUnit);
-    if (!list.length) {
-      container.innerHTML = `<div class="practice-wrap">${renderHeader()}<div class="mcq-card">No pathways for this unit.</div></div>`;
-      bindHeader();
-      return;
-    }
-    if (index >= list.length) index = 0;
-    const pw = list[index];
+  function renderPathwayCard(pw, total) {
     const picked = [];
-
     container.innerHTML = `
       <div class="practice-wrap">
-        ${renderHeader()}
-        <div class="mcq-card">
+        ${renderPanel(total)}
+        <div class="mcq-card mcq-card-enter">
           <div style="display:flex;justify-content:space-between;margin-bottom:10px">
-            <span class="pill pill-accent">${pw.id} · Unit ${pw.unit}</span>
-            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${list.length}</span>
+            <span class="pill pill-accent">${pw.id} · Unit ${pw.unit} · Pathway</span>
+            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${total}</span>
           </div>
           <h2 style="font-size:1.05rem;margin:0 0 12px">${pw.prompt}</h2>
           <div class="mono" style="font-size:.82rem;color:var(--ink-secondary);margin-bottom:8px">Start: <strong>${pw.startGiven}</strong></div>
@@ -143,7 +240,7 @@ export function renderPracticeView(container, { store, mode = 'mcq', unitFilter 
         </div>
       </div>
     `;
-    bindHeader();
+    bindPanel();
 
     const selEl = container.querySelector('#pw-selected');
     const bankBtns = container.querySelectorAll('.pw-chip');
@@ -169,23 +266,14 @@ export function renderPracticeView(container, { store, mode = 'mcq', unitFilter 
     container.querySelector('#pw-next').addEventListener('click', () => { index++; render(); });
   }
 
-  function renderSaq() {
-    const list = activeUnit === 'all' ? SAQS : SAQS.filter(s => s.unit === activeUnit);
-    if (!list.length) {
-      container.innerHTML = `<div class="practice-wrap">${renderHeader()}<div class="mcq-card">No SAQs for this unit.</div></div>`;
-      bindHeader();
-      return;
-    }
-    if (index >= list.length) index = 0;
-    const s = list[index];
-
+  function renderSaqCard(s, total) {
     container.innerHTML = `
       <div class="practice-wrap">
-        ${renderHeader()}
-        <div class="mcq-card">
+        ${renderPanel(total)}
+        <div class="mcq-card mcq-card-enter">
           <div style="display:flex;justify-content:space-between;margin-bottom:10px">
-            <span class="pill pill-accent">${s.id} · Unit ${s.unit} (${s.marks} marks)</span>
-            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${list.length}</span>
+            <span class="pill pill-accent">${s.id} · Unit ${s.unit} · SAQ (${s.marks}m)</span>
+            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${total}</span>
           </div>
           <h2 style="font-size:1.1rem;margin:0 0 8px">${s.title}</h2>
           <p style="font-size:.94rem;line-height:1.55;margin:0 0 14px">${s.prompt}</p>
@@ -203,26 +291,36 @@ export function renderPracticeView(container, { store, mode = 'mcq', unitFilter 
         </div>
       </div>
     `;
-    bindHeader();
-    container.querySelector('#saq-reveal').addEventListener('click', () => {
-      container.querySelector('#saq-model').classList.remove('hidden');
-    });
+    bindPanel();
+    container.querySelector('#saq-reveal').addEventListener('click', () => container.querySelector('#saq-model').classList.remove('hidden'));
     container.querySelector('#saq-next').addEventListener('click', () => { index++; render(); });
   }
 
-  function bindHeader() {
-    container.querySelectorAll('[data-pmode]').forEach(b => {
-      b.addEventListener('click', () => { activeMode = b.dataset.pmode; index = 0; render(); });
+  function bindPanel() {
+    container.querySelector('#toggle-bp-btn').addEventListener('click', () => {
+      blueprintOpen = !blueprintOpen;
+      container.querySelector('#bp-drawer').classList.toggle('open', blueprintOpen);
     });
-    container.querySelector('#prac-unit-filter').addEventListener('change', e => {
-      activeUnit = e.target.value; index = 0; render();
-    });
-  }
-
-  function render() {
-    if (activeMode === 'pathway') renderPathway();
-    else if (activeMode === 'saq') renderSaq();
-    else renderMcq();
+    container.querySelectorAll('[data-funit]').forEach(b => b.addEventListener('click', () => {
+      const u = b.dataset.funit;
+      if (selUnits.has(u)) selUnits.delete(u); else selUnits.add(u);
+      index = 0; render();
+    }));
+    container.querySelector('#ch-all-on').addEventListener('click', () => { UNITS.forEach(u => selUnits.add(u.id)); index = 0; render(); });
+    container.querySelector('#ch-all-off').addEventListener('click', () => { selUnits.clear(); index = 0; render(); });
+    container.querySelectorAll('[data-ftype]').forEach(b => b.addEventListener('click', () => {
+      const t = b.dataset.ftype;
+      if (selTypes.has(t)) selTypes.delete(t); else selTypes.add(t);
+      index = 0; render();
+    }));
+    container.querySelector('#type-all-on').addEventListener('click', () => { ['MCQ', 'SAQ', 'Pathway'].forEach(t => selTypes.add(t)); index = 0; render(); });
+    container.querySelector('#type-all-off').addEventListener('click', () => { selTypes.clear(); index = 0; render(); });
+    container.querySelectorAll('[data-fstat]').forEach(b => b.addEventListener('click', () => {
+      const s = b.dataset.fstat;
+      if (selStatus.has(s)) selStatus.delete(s); else selStatus.add(s);
+      index = 0; render();
+    }));
+    container.querySelector('#btn-shuffle').addEventListener('click', () => { shuffled = !shuffled; index = 0; render(); });
   }
 
   render();

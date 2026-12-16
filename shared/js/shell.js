@@ -56,6 +56,7 @@ export function mountShell({
     </div>
 
     <nav class="med-topbar-center" aria-label="Course Workspace">
+      ${tabs.length ? '<div id="nav-indicator" class="tab-indicator"></div>' : ''}
       ${tabsHtml}
     </nav>
 
@@ -148,12 +149,23 @@ export function mountShell({
     setPop.classList.add('hidden');
   });
 
+  function moveIndicator(btn) {
+    const ind = header.querySelector('#nav-indicator');
+    if (!ind || !btn) return;
+    ind.style.width = `${btn.offsetWidth}px`;
+    ind.style.transform = `translateX(${btn.offsetLeft}px)`;
+  }
+
   header.querySelectorAll('.course-tab').forEach(btn => {
     btn.addEventListener('click', () => {
       header.querySelectorAll('.course-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+      moveIndicator(btn);
       if (onTabChange) onTabChange(btn.dataset.tab);
     });
   });
+
+  requestAnimationFrame(() => moveIndicator(header.querySelector('.course-tab.is-active')));
+  window.addEventListener('resize', () => moveIndicator(header.querySelector('.course-tab.is-active')));
 
   header.querySelector('#set-dark').addEventListener('change', e => updateSettings({ theme: e.target.checked ? 'dark' : 'light' }));
   header.querySelector('#set-focus').addEventListener('change', e => updateSettings({ focusMode: e.target.checked }));
@@ -213,7 +225,11 @@ export function mountShell({
 
   return {
     setActiveTab(tabId) {
-      header.querySelectorAll('.course-tab').forEach(b => b.classList.toggle('is-active', b.dataset.tab === tabId));
+      header.querySelectorAll('.course-tab').forEach(b => {
+        const active = b.dataset.tab === tabId;
+        b.classList.toggle('is-active', active);
+        if (active) moveIndicator(b);
+      });
     },
     updateHud
   };

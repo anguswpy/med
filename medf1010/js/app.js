@@ -22,8 +22,8 @@ const shell = mountShell({
   store,
   tabs: [
     { id: 'overview', label: 'Overview' },
-    { id: 'study', label: 'Lectures & Notes' },
-    { id: 'practice', label: 'Exam Practice' },
+    { id: 'study', label: 'Lecture' },
+    { id: 'practice', label: 'Practice' },
     { id: 'tools', label: '3D & 2D Labs' }
   ],
   onTabChange: (tab) => switchTab(tab)
@@ -43,8 +43,8 @@ function renderOverview() {
       <h3 class="display" style="margin:2px 0 0;font-size:1.15rem">${l.title}</h3>
       <p style="margin:0;font-size:.84rem;color:var(--ink-secondary)">${l.concept?.summary || ''}</p>
       <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px">
-        <button class="btn btn-sm btn-primary" data-open-lec="${l.id}">Lecture Notes</button>
-        <button class="btn btn-sm btn-secondary" data-drill-lec="${l.id}">Drill</button>
+        <button class="btn btn-sm btn-primary" data-open-lec="${l.id}">Lecture</button>
+        <button class="btn btn-sm btn-secondary" data-drill-lec="${l.id}">Practice</button>
       </div>
     </article>
   `).join('');

@@ -21,8 +21,8 @@ const shell = mountShell({
   store,
   tabs: [
     { id: 'overview', label: 'Overview' },
-    { id: 'study', label: 'Lectures & Notes' },
-    { id: 'practice', label: 'Exam Practice' },
+    { id: 'study', label: 'Lecture' },
+    { id: 'practice', label: 'Practice' },
     { id: 'tools', label: '3D Atlas & Labs' }
   ],
   onTabChange: (tab) => switchTab(tab)
@@ -56,8 +56,8 @@ function renderOverview() {
         <p style="margin:0;font-size:.85rem;color:var(--ink-secondary)">${u.tagline || ''}</p>
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         <div style="display:flex;gap:8px;margin-top:auto;padding-top:4px">
-          <button class="btn btn-sm btn-primary" data-open-unit="${u.id}">Lecture Notes</button>
-          <button class="btn btn-sm btn-secondary" data-quiz-unit="${u.id}">Sprint</button>
+          <button class="btn btn-sm btn-primary" data-open-unit="${u.id}">Lecture</button>
+          <button class="btn btn-sm btn-secondary" data-quiz-unit="${u.id}">Practice</button>
         </div>
       </article>
     `;
@@ -76,7 +76,7 @@ function renderOverview() {
           </p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" id="ov-start-sprint">5-Min Sprint</button>
+          <button class="btn btn-primary" id="ov-start-practice">Start Practice</button>
           <button class="btn btn-secondary" id="ov-open-atlas">Open 3D Atlas</button>
         </div>
       </section>
@@ -85,14 +85,14 @@ function renderOverview() {
     </div>
   `;
 
-  main.querySelector('#ov-start-sprint').addEventListener('click', () => switchTab('practice', { mode: 'sprint' }));
+  main.querySelector('#ov-start-practice').addEventListener('click', () => switchTab('practice'));
   main.querySelector('#ov-open-atlas').addEventListener('click', () => switchTab('tools', { tool: 'atlas' }));
   main.querySelectorAll('[data-open-unit]').forEach(b => b.addEventListener('click', () => {
     currentUnit = b.dataset.openUnit;
     switchTab('study');
   }));
   main.querySelectorAll('[data-quiz-unit]').forEach(b => b.addEventListener('click', () => {
-    switchTab('practice', { mode: 'sprint', unit: b.dataset.quizUnit });
+    switchTab('practice', { unit: b.dataset.quizUnit });
   }));
 }
 

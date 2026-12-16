@@ -1,80 +1,138 @@
-// MEDF1010 Exam Practice Engine: FSRS Drill, SAQ Pool (L06-L12), Question Bank & Mistake Notebook
+// MEDF1010 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { LECTURES } from '../data/lectures-index.js';
 
-const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS];
+const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => ({
+  ...it,
+  qType: it.isSaq ? 'SAQ' : Array.isArray(it.options) ? 'MCQ' : 'Free Recall',
+  isPP: !!(it.ppYears?.length || /Mock|PP|202|SAQ/i.test(it.source || ''))
+}));
 
 export function renderPracticeView(container, { store, mode = 'drill', topicFilter = 'all', onHudUpdate }) {
-  let activeMode = mode;
-  let activeTopic = topicFilter;
+  const selTopics = new Set(topicFilter !== 'all' ? [topicFilter] : LECTURES.map(l => l.id));
+  const selTypes = new Set(mode === 'saq' ? ['SAQ'] : ['MCQ', 'SAQ', 'Free Recall']);
+  const selStatus = new Set(); // 'pp', 'saqpool', 'mistakes', 'due', 'unseen'
+  let blueprintOpen = false;
+  let shuffled = false;
   let index = 0;
+  let scoreCorrect = 0;
+  let scoreTotal = 0;
+  let streak = 0;
 
-  function filteredItems() {
-    let list = activeTopic === 'all' ? ALL_ITEMS : ALL_ITEMS.filter(it => it.topicId === activeTopic);
-    if (activeMode === 'saq') list = list.filter(it => it.isSaq);
-    else if (activeMode === 'mistakes') {
-      const mIds = new Set(store.getMistakeIds());
-      list = list.filter(it => mIds.has(it.id));
+  function getDeck() {
+    const mIds = new Set(store.getMistakeIds());
+    const dIds = new Set(store.getDueIds(ALL_ITEMS.map(i => i.id)));
+    let list = ALL_ITEMS.filter(it => selTopics.has(it.topicId) && selTypes.has(it.qType));
+    if (selStatus.size > 0) {
+      list = list.filter(it => {
+        if (selStatus.has('pp') && it.isPP) return true;
+        if (selStatus.has('saqpool') && ['L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12'].includes(it.topicId)) return true;
+        if (selStatus.has('mistakes') && mIds.has(it.id)) return true;
+        if (selStatus.has('due') && dIds.has(it.id)) return true;
+        if (selStatus.has('unseen') && !store.state.cards[it.id]) return true;
+        return false;
+      });
     }
+    if (shuffled) list = [...list].sort(() => Math.random() - 0.5);
     return list;
   }
 
-  function renderHeader() {
-    const opts = [`<option value="all">All Lectures (L01–L12)</option>`]
-      .concat(LECTURES.map(l => `<option value="${l.id}" ${activeTopic === l.id ? 'selected' : ''}>${l.code}: ${l.title.split('(')[0].trim()}</option>`))
-      .join('');
-    return `
-      <div class="submode-bar">
-        <button class="btn btn-sm ${activeMode === 'drill' ? 'btn-primary' : 'btn-secondary'}" data-pmode="drill">FSRS Drill (${ALL_ITEMS.length})</button>
-        <button class="btn btn-sm ${activeMode === 'saq' ? 'btn-primary' : 'btn-secondary'}" data-pmode="saq">SAQ Pool (${ALL_ITEMS.filter(i => i.isSaq).length})</button>
-        <button class="btn btn-sm ${activeMode === 'bank' ? 'btn-primary' : 'btn-secondary'}" data-pmode="bank">Question Bank</button>
-        <button class="btn btn-sm ${activeMode === 'mistakes' ? 'btn-primary' : 'btn-secondary'}" data-pmode="mistakes">Mistakes (${store.getMistakeIds().length})</button>
-        <select id="medf-topic-filter" class="btn btn-sm btn-secondary" style="margin-left:auto">${opts}</select>
-      </div>
-    `;
-  }
+  function renderPanel(deckLen) {
+    const chPills = LECTURES.map(l => `
+      <button class="ch-pill ${selTopics.has(l.id) ? 'is-active' : ''}" data-ftop="${l.id}">${l.code}</button>
+    `).join('');
+    const typePills = ['MCQ', 'SAQ', 'Free Recall'].map(t => `
+      <button class="ch-pill ${selTypes.has(t) ? 'is-active' : ''}" data-ftype="${t}">${t}</button>
+    `).join('');
+    const statusOpts = [
+      { id: 'pp', label: 'Past Papers / Mock' },
+      { id: 'saqpool', label: 'SAQ Pool (L06–L12)' },
+      { id: 'mistakes', label: `Mistakes (${store.getMistakeIds().length})` },
+      { id: 'due', label: 'FSRS Due' },
+      { id: 'unseen', label: 'Unseen' }
+    ];
+    const statusPills = statusOpts.map(s => `
+      <button class="ch-pill ${selStatus.has(s.id) ? 'is-active' : ''}" data-fstat="${s.id}">${s.label}</button>
+    `).join('');
 
-  function renderBank() {
-    const list = filteredItems().slice(0, 60);
-    container.innerHTML = `
-      <div class="practice-wrap">
-        ${renderHeader()}
-        <div class="overview-grid" style="grid-template-columns:1fr">
-          ${list.map(it => `
-            <div class="unit-card">
-              <div style="display:flex;justify-content:space-between;gap:8px">
-                <span class="pill pill-accent">${it.topicId} · ${it.isSaq ? 'SAQ' : it.type || 'Item'}</span>
-                <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${it.source || ''}</span>
-              </div>
-              <div style="font-size:.94rem;font-weight:600">${it.prompt}</div>
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <div>
+          <h1 class="display" style="margin:0;font-size:1.65rem">MEDF1010 Practice</h1>
+          <p style="margin:2px 0 0;font-size:.86rem;color:var(--ink-secondary)">Multi-select lectures, question types &amp; past-paper filters · Keys 1–5 to answer, Enter for next.</p>
+        </div>
+        <button class="btn btn-sm btn-secondary" id="toggle-bp-btn">2026–27 Exam Blueprint ▾</button>
+      </div>
+
+      <div class="ctx-drawer ${blueprintOpen ? 'open' : ''}" id="bp-drawer" style="margin-bottom:14px">
+        <div class="ctx-inner">
+          <div class="callout-card is-radar" style="margin-bottom:0">
+            <div class="callout-title" style="color:var(--accent)">CUHK MEDF1010 Written Exam Breakdown</div>
+            <div style="font-size:.88rem;color:var(--ink-secondary)">
+              <strong>Part A (60 MCQs, 60%):</strong> L01–L04 (2 each), L05 (3), L06–L12 (7 each = 49 MCQs).<br/>
+              <strong>Part B (4×10m SAQs, 40%):</strong> Selected exclusively from <strong>L06–L12</strong>; Tutorials 1–3 guide SAQ application style.
             </div>
-          `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="note-section" style="padding:14px 16px;margin-bottom:16px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${chPills}</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-secondary" id="ch-all-on">All On</button>
+            <button class="btn btn-sm btn-ghost" id="ch-all-off">All Off</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border-rule);margin-bottom:10px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${typePills}</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-secondary" id="type-all-on">All Types</button>
+            <button class="btn btn-sm btn-ghost" id="type-all-off">Clear</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border-rule)">
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${statusPills}</div>
+          <div class="mono" style="display:flex;align-items:center;gap:12px;font-size:.78rem">
+            <button class="btn btn-sm ${shuffled ? 'btn-primary' : 'btn-secondary'}" id="btn-shuffle">Shuffle</button>
+            <span>Matching: <strong>${deckLen}</strong></span>
+            <span>Score: <strong>${scoreCorrect}/${scoreTotal}</strong></span>
+            <span style="color:var(--ochre)">Streak: <strong>${streak}</strong></span>
+          </div>
         </div>
       </div>
     `;
-    bindHeader();
   }
 
-  function renderDrill() {
-    const list = filteredItems();
-    if (!list.length) {
-      container.innerHTML = `<div class="practice-wrap">${renderHeader()}<div class="mcq-card">No items in this filter.</div></div>`;
-      bindHeader();
+  let keyHandler = null;
+  function clearKeys() {
+    if (keyHandler) { window.removeEventListener('keydown', keyHandler); keyHandler = null; }
+  }
+
+  function render() {
+    clearKeys();
+    const deck = getDeck();
+    if (index >= deck.length) index = 0;
+
+    if (!deck.length) {
+      container.innerHTML = `<div class="practice-wrap">${renderPanel(0)}<div class="mcq-card">No questions match your current filters.</div></div>`;
+      bindPanel();
       return;
     }
-    if (index >= list.length) index = 0;
-    const it = list[index];
+
+    const it = deck[index];
+    const isMcq = Array.isArray(it.options);
 
     container.innerHTML = `
       <div class="practice-wrap">
-        ${renderHeader()}
-        <div class="mcq-card">
+        ${renderPanel(deck.length)}
+        <div class="mcq-card mcq-card-enter" id="medf-q-card">
           <div style="display:flex;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap">
-            <span class="pill pill-accent">${it.topicId} · ${it.isSaq ? 'SAQ' : 'Active Recall'}</span>
-            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${list.length} · ${it.source || ''}</span>
+            <span class="pill pill-accent">${it.topicId} · ${it.qType}</span>
+            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${deck.length} · ${it.source || ''}</span>
           </div>
           <h2 style="font-size:1.06rem;line-height:1.5;margin:0 0 14px">${it.prompt}</h2>
-          ${Array.isArray(it.options) ? `
+          ${isMcq ? `
             <div id="medf-mcq-opts">
               ${it.options.map((opt, i) => `
                 <button class="mcq-opt" data-opt="${i}">
@@ -84,7 +142,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
               `).join('')}
             </div>
             <div style="display:flex;gap:8px;margin-top:12px">
-              <button class="btn btn-sm btn-secondary" id="drill-next" style="margin-left:auto">Next →</button>
+              <button class="btn btn-sm btn-secondary" id="drill-next" style="margin-left:auto">Next (Enter) →</button>
             </div>
           ` : `
             <textarea id="drill-ans" rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground)" placeholder="${it.placeholder || 'Type your answer from memory…'}"></textarea>
@@ -97,10 +155,13 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
         </div>
       </div>
     `;
-    bindHeader();
+    bindPanel();
+
+    const cardEl = container.querySelector('#medf-q-card');
+    const fb = container.querySelector('#drill-fb');
+    let answered = false;
 
     const showFeedback = () => {
-      const fb = container.querySelector('#drill-fb');
       fb.classList.remove('hidden');
       const units = (it.conceptUnits || []).map(u => `<li>${u.label}</li>`).join('');
       const parts = (it.saqParts || []).map(p => `<li><strong>${p.label} (${p.marks}m):</strong> ${p.placeholder || ''}</li>`).join('');
@@ -128,33 +189,66 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
     };
 
     container.querySelector('#drill-check')?.addEventListener('click', showFeedback);
+    container.querySelector('#drill-next')?.addEventListener('click', () => { index++; render(); });
+
     const mcqOpts = container.querySelectorAll('#medf-mcq-opts .mcq-opt');
-    mcqOpts.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const chosen = parseInt(btn.dataset.opt, 10);
-        mcqOpts.forEach((b, i) => {
-          b.disabled = true;
-          if (i === it.answer) b.classList.add('is-correct');
-          else if (i === chosen) b.classList.add('is-wrong');
-        });
-        showFeedback();
+    const chooseMcq = (chosen) => {
+      if (answered) return;
+      answered = true;
+      const isRight = chosen === it.answer;
+      scoreTotal++;
+      if (isRight) { scoreCorrect++; streak++; cardEl.classList.add('anim-correct'); }
+      else { streak = 0; cardEl.classList.add('anim-wrong'); }
+      mcqOpts.forEach((b, i) => {
+        b.disabled = true;
+        if (i === it.answer) b.classList.add('is-correct');
+        else if (i === chosen) b.classList.add('is-wrong');
       });
-    });
-    container.querySelector('#drill-next').addEventListener('click', () => { index++; render(); });
+      showFeedback();
+    };
+    mcqOpts.forEach(btn => btn.addEventListener('click', () => chooseMcq(parseInt(btn.dataset.opt, 10))));
+
+    if (isMcq) {
+      keyHandler = (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (!answered && ['1', '2', '3', '4', '5'].includes(e.key)) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (idx < mcqOpts.length) chooseMcq(idx);
+        } else if (answered && e.key === 'Enter') {
+          e.preventDefault();
+          index++;
+          render();
+        }
+      };
+      window.addEventListener('keydown', keyHandler);
+    }
   }
 
-  function bindHeader() {
-    container.querySelectorAll('[data-pmode]').forEach(b => {
-      b.addEventListener('click', () => { activeMode = b.dataset.pmode; index = 0; render(); });
+  function bindPanel() {
+    container.querySelector('#toggle-bp-btn').addEventListener('click', () => {
+      blueprintOpen = !blueprintOpen;
+      container.querySelector('#bp-drawer').classList.toggle('open', blueprintOpen);
     });
-    container.querySelector('#medf-topic-filter').addEventListener('change', e => {
-      activeTopic = e.target.value; index = 0; render();
-    });
-  }
-
-  function render() {
-    if (activeMode === 'bank') renderBank();
-    else renderDrill();
+    container.querySelectorAll('[data-ftop]').forEach(b => b.addEventListener('click', () => {
+      const t = b.dataset.ftop;
+      if (selTopics.has(t)) selTopics.delete(t); else selTopics.add(t);
+      index = 0; render();
+    }));
+    container.querySelector('#ch-all-on').addEventListener('click', () => { LECTURES.forEach(l => selTopics.add(l.id)); index = 0; render(); });
+    container.querySelector('#ch-all-off').addEventListener('click', () => { selTopics.clear(); index = 0; render(); });
+    container.querySelectorAll('[data-ftype]').forEach(b => b.addEventListener('click', () => {
+      const t = b.dataset.ftype;
+      if (selTypes.has(t)) selTypes.delete(t); else selTypes.add(t);
+      index = 0; render();
+    }));
+    container.querySelector('#type-all-on').addEventListener('click', () => { ['MCQ', 'SAQ', 'Free Recall'].forEach(t => selTypes.add(t)); index = 0; render(); });
+    container.querySelector('#type-all-off').addEventListener('click', () => { selTypes.clear(); index = 0; render(); });
+    container.querySelectorAll('[data-fstat]').forEach(b => b.addEventListener('click', () => {
+      const s = b.dataset.fstat;
+      if (selStatus.has(s)) selStatus.delete(s); else selStatus.add(s);
+      index = 0; render();
+    }));
+    container.querySelector('#btn-shuffle').addEventListener('click', () => { shuffled = !shuffled; index = 0; render(); });
   }
 
   render();

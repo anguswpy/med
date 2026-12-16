@@ -366,7 +366,7 @@
 }
 .note-bullets li { margin-bottom: 7px; }
 
-/* Cloze / Skim-Blur */
+/* Cloze / Blank-Underline Key Terms Recall */
 .cloze-term {
   font-weight: 600;
   color: var(--accent-ink);
@@ -374,11 +374,108 @@
   padding: 0 4px;
   border-radius: 3px;
   cursor: pointer;
-  transition: filter 0.15s;
+  transition: color 0.16s ease, background-color 0.16s ease;
 }
+.recall-hide .cloze-term:not(.is-revealed),
 .blur-active .cloze-term:not(.is-revealed) {
-  filter: blur(5px);
+  background: var(--accent-soft);
+  color: transparent !important;
+  border-bottom: 2px dashed var(--accent);
+  border-radius: 4px;
+  padding: 0 5px;
   user-select: none;
+}
+.recall-hide .cloze-term.is-revealed {
+  color: var(--accent-ink) !important;
+  background: transparent;
+  border-bottom: 1px solid var(--accent);
+}
+
+/* Horizontal Chapter Pill Strip (replaces obstructive left sidebar) */
+.chapter-pill-rail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 0 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-rule);
+}
+.chapter-pill-rail::-webkit-scrollbar { display: none; }
+
+.ch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-rule);
+  background: var(--bg-sheet);
+  color: var(--ink-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.ch-pill:hover { border-color: var(--accent); color: var(--ink-primary); }
+.ch-pill.is-active {
+  background: var(--btn-primary-bg, var(--accent));
+  color: var(--btn-primary-ink, #fff);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* Smooth Accordion Drawer (MEDF1041) */
+.ctx-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s ease;
+}
+.ctx-drawer.open {
+  grid-template-rows: 1fr;
+}
+.ctx-inner {
+  overflow: hidden;
+}
+
+/* Practice Micro-Animations */
+@keyframes mcqSlide {
+  from { opacity: 0.45; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes correctPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.016); box-shadow: 0 0 0 4px rgba(27, 107, 86, 0.25); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(27, 107, 86, 0); }
+}
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-3px); }
+  88% { transform: translateX(2px); }
+}
+@keyframes streakPop {
+  0% { transform: scale(0.86); }
+  55% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+.mcq-card-enter { animation: mcqSlide 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-correct { animation: correctPop 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-wrong { animation: wrongShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+.anim-streak { animation: streakPop 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media print {
+  @page { size: A4; margin: 13mm 12mm; }
+  body { background: #fff !important; color: #111 !important; }
+  .med-topbar, .read-progress-track, .chapter-pill-rail, .sec-jump-strip, .assist-bar, .native-stage-card, .assist-drawer, .bridge-strip {
+    display: none !important;
+  }
+  .lecture-pane { padding: 0 !important; }
+  .note-section, .callout-card { break-inside: avoid; border-color: #cbd5e1 !important; background: #fff !important; color: #111 !important; }
 }
 
 /* Cross-Course Bridge */

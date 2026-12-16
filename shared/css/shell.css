@@ -108,31 +108,50 @@ html.dark .cuhk-logo-img {
 .course-menu-item.is-planned { opacity: 0.55; pointer-events: none; }
 
 .med-topbar-center {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-ground);
+  border: 1px solid var(--border-rule);
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 .med-topbar-center::-webkit-scrollbar { display: none; }
 
+.tab-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1), width 0.32s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .course-tab {
+  position: relative;
+  z-index: 1;
   background: transparent;
   border: none;
-  padding: 7px 10px;
+  padding: 6px 11px;
   font-size: 0.83rem;
   font-weight: 500;
   color: var(--ink-secondary);
-  border-radius: var(--radius-sm);
+  border-radius: 7px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.14s, color 0.14s;
+  transition: color 0.14s;
 }
-.course-tab:hover { color: var(--ink-primary); background: var(--bg-subtle); }
+.course-tab:hover { color: var(--ink-primary); }
 .course-tab.is-active {
   color: var(--accent-ink);
-  background: var(--accent-soft);
   font-weight: 600;
 }
 
@@ -227,15 +246,28 @@ body.focus-mode .course-rail {
     opacity 0.16s ease;
 }
 
+.di-island .cmd-input-row {
+  opacity: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 0.14s ease 0s;
+}
+
 .di-island .cmd-filters,
 .di-island .cmd-results {
   opacity: 0;
-  transition: opacity 0.2s ease 0.12s;
+  transition: opacity 0.14s ease 0s;
+}
+
+.di-island.is-open .cmd-input-row {
+  opacity: 1;
+  transition: opacity 0.18s ease 0.14s;
 }
 
 .di-island.is-open .cmd-filters,
 .di-island.is-open .cmd-results {
   opacity: 1;
+  transition: opacity 0.2s ease 0.16s;
 }
 
 @media (prefers-reduced-motion: reduce) {
