@@ -65,19 +65,26 @@ function renderOverview() {
 
   main.innerHTML = `
     <div style="max-width:1100px;margin:0 auto;padding:28px 20px 64px">
-      <section class="callout-card is-radar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+      <section class="overview-hero">
         <div>
           <span class="pill pill-accent">MEDU1110 · Systemic Anatomy</span>
           <h1 class="display" style="margin:6px 0 4px;font-size:1.85rem">
             ${mistakes.length >= 3 ? `Clear ${mistakes.length} Mistake Notebook items` : due.length > 0 ? `Review ${due.length} Due FSRS Cards` : `Continue Unit ${currentUnit}`}
           </h1>
           <p style="margin:0;color:var(--ink-secondary);font-size:.92rem">
-            End-of-Term: 60 MCQs + 4 SAQs (2 hrs, 80%) · Midterm: 25 MCQs + 1 SAQ (20%) · Mastered: ${mastered}/${MCQS.length}
+            End-of-Term: 60 MCQs + 4 SAQs (2 hrs, 80%) · Midterm: 25 MCQs + 1 SAQ (20%)
           </p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" id="ov-start-practice">Start Practice</button>
-          <button class="btn btn-secondary" id="ov-open-atlas">Open 3D Atlas</button>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+          <div class="hub-kpi-strip" aria-label="MEDU1110 Progress">
+            <div class="hub-kpi-cell"><span class="hub-kpi-val">${due.length}</span><span class="hub-kpi-lbl">Due</span></div>
+            <div class="hub-kpi-cell"><span class="hub-kpi-val">${mistakes.length}</span><span class="hub-kpi-lbl">Mistakes</span></div>
+            <div class="hub-kpi-cell"><span class="hub-kpi-val">${mastered}/${MCQS.length}</span><span class="hub-kpi-lbl">Mastered</span></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="ov-start-practice">Start Practice</button>
+            <button class="btn btn-secondary" id="ov-open-atlas">Open 3D Atlas</button>
+          </div>
         </div>
       </section>
 

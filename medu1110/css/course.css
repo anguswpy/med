@@ -32,8 +32,12 @@
   background: var(--bg-ground);
   cursor: pointer;
   font-size: 0.92rem;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
-.mcq-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.mcq-opt:active:not(:disabled) { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) {
+  .mcq-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+}
 .mcq-opt.is-correct { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); font-weight: 600; }
 .mcq-opt.is-wrong { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
 
@@ -69,6 +73,7 @@
   display: flex;
   flex-direction: column;
   height: calc(100vh - var(--topbar-h));
+  height: calc(100dvh - var(--topbar-h));
 }
 
 .tools-toolbar {
@@ -112,12 +117,16 @@
   padding: 5px 10px;
   border-radius: 6px;
   border: 1px solid var(--stage-border);
-  background: rgba(19, 27, 34, 0.86);
+  background: color-mix(in srgb, var(--stage-surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--stage-ink);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
+.stage-chip:active:not(:disabled) { transform: scale(0.97); }
 .stage-chip.is-active { background: var(--btn-primary-bg, var(--accent)); border-color: transparent; color: var(--btn-primary-ink, #fff); }
 
 /* Organ Simulators Hub & Interactive Labs (Theme-Aware) */
@@ -208,11 +217,14 @@
   background: var(--bg-sheet);
   border: 1px solid var(--border-rule);
   border-radius: 12px;
+  box-shadow: var(--shadow-sm), var(--specular-top);
   padding: 16px;
   color: var(--ink-primary);
-  transition: border-color 0.16s, transform 0.16s;
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-.sim-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  .sim-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+}
 
 .sim-card-icon {
   width: 42px;

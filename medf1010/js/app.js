@@ -51,19 +51,26 @@ function renderOverview() {
 
   main.innerHTML = `
     <div style="max-width:1100px;margin:0 auto;padding:28px 20px 64px">
-      <section class="callout-card is-radar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+      <section class="overview-hero">
         <div>
           <span class="pill pill-accent">MEDF1010 · Health Sciences I</span>
           <h1 class="display" style="margin:6px 0 4px;font-size:1.85rem">
             ${mistakes.length >= 3 ? `Clear ${mistakes.length} Mistake Notebook items` : due.length > 0 ? `Review ${due.length} Due FSRS Cards` : `Continue ${currentLecture} (High-Yield SAQ Pool)`}
           </h1>
           <p style="margin:0;color:var(--ink-secondary);font-size:.92rem">
-            Final: 60 MCQs (L01–L05: 11, L06–L12: 49) + 4×10-mark SAQs (from L06–L12) · Mastered: ${mastered}/${ALL_ITEMS.length}
+            Final: 60 MCQs (L01–L05: 11, L06–L12: 49) + 4×10-mark SAQs (from L06–L12)
           </p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" id="ov-drill-saq">Drill SAQ Pool (L06–L12)</button>
-          <button class="btn btn-secondary" id="ov-open-3d">Open 3D Molecular Studio</button>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+          <div class="hub-kpi-strip" aria-label="MEDF1010 Progress">
+            <div class="hub-kpi-cell"><span class="hub-kpi-val">${due.length}</span><span class="hub-kpi-lbl">Due</span></div>
+            <div class="hub-kpi-cell"><span class="hub-kpi-val">${mistakes.length}</span><span class="hub-kpi-lbl">Mistakes</span></div>
+            <div class="hub-kpi-cell"><span class="hub-kpi-val">${mastered}/${ALL_ITEMS.length}</span><span class="hub-kpi-lbl">Mastered</span></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="ov-drill-saq">Drill SAQ Pool (L06–L12)</button>
+            <button class="btn btn-secondary" id="ov-open-3d">Open 3D Molecular Studio</button>
+          </div>
         </div>
       </section>
 

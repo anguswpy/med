@@ -15,7 +15,9 @@
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
+.lab2d-host button:active:not(:disabled) { transform: scale(0.97); }
 
 .lab2d-host button:hover { border-color: var(--accent); }
 .lab2d-host button.active { background: var(--btn-primary-bg, var(--accent)); border-color: transparent; color: var(--btn-primary-ink, #fff); }

@@ -76,23 +76,32 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
         </div>
       </div>
 
-      <div class="note-section" style="padding:14px 16px;margin-bottom:16px">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
-          <div style="display:flex;flex-wrap:wrap;gap:6px">${chPills}</div>
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
+            <span class="filter-label">Chapters</span>
+            ${chPills}
+          </div>
           <div style="display:flex;gap:6px">
             <button class="btn btn-sm btn-secondary" id="ch-all-on">All On</button>
             <button class="btn btn-sm btn-ghost" id="ch-all-off">All Off</button>
           </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border-rule);margin-bottom:10px">
-          <div style="display:flex;flex-wrap:wrap;gap:6px">${typePills}</div>
+        <div class="filter-row">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
+            <span class="filter-label">Types</span>
+            ${typePills}
+          </div>
           <div style="display:flex;gap:6px">
             <button class="btn btn-sm btn-secondary" id="type-all-on">All Types</button>
             <button class="btn btn-sm btn-ghost" id="type-all-off">Clear</button>
           </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border-rule)">
-          <div style="display:flex;flex-wrap:wrap;gap:6px">${statusPills}</div>
+        <div class="filter-row">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
+            <span class="filter-label">Filter</span>
+            ${statusPills}
+          </div>
           <div class="mono" style="display:flex;align-items:center;gap:12px;font-size:.78rem">
             <button class="btn btn-sm ${shuffled ? 'btn-primary' : 'btn-secondary'}" id="btn-shuffle">Shuffle</button>
             <span>Matching: <strong>${deckLen}</strong></span>
@@ -140,7 +149,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
           <div id="mcq-opts">
             ${q.options.map((opt, i) => `
               <button class="mcq-opt" data-opt="${i}">
-                <span class="mono" style="font-weight:600">${letters[i]}.</span>
+                <span class="mcq-keycap">${letters[i]}</span>
                 <span>${opt}</span>
               </button>
             `).join('')}

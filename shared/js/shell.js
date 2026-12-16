@@ -41,7 +41,7 @@ export function mountShell({
           <span>${switcherLabel}</span>
           <span style="display:inline-flex;opacity:.65">${ICONS.chevronDown}</span>
         </button>
-        <div id="course-menu" class="course-menu hidden">
+        <div id="course-menu" class="course-menu">
           <a class="course-menu-item ${courseId === 'hub' ? 'is-current' : ''}" href="/">
             <div>
               <div style="font-weight:600">MED Hub</div>
@@ -73,22 +73,22 @@ export function mountShell({
           <span style="display:inline-flex">${ICONS.settings}</span>
           <span>Settings</span>
         </button>
-        <div id="settings-popover" class="settings-popover hidden" role="dialog" aria-label="System Settings">
+        <div id="settings-popover" class="settings-popover" role="dialog" aria-label="System Settings">
           <label class="settings-row">
             <span>Dark Mode</span>
-            <input type="checkbox" id="set-dark" ${s.theme !== 'light' ? 'checked' : ''} />
+            <input type="checkbox" class="med-switch" id="set-dark" ${s.theme !== 'light' ? 'checked' : ''} />
           </label>
           <label class="settings-row">
             <span>Focus Mode (F)</span>
-            <input type="checkbox" id="set-focus" ${s.focusMode ? 'checked' : ''} />
+            <input type="checkbox" class="med-switch" id="set-focus" ${s.focusMode ? 'checked' : ''} />
           </label>
           <label class="settings-row">
             <span>Large Text</span>
-            <input type="checkbox" id="set-large" ${s.largeText ? 'checked' : ''} />
+            <input type="checkbox" class="med-switch" id="set-large" ${s.largeText ? 'checked' : ''} />
           </label>
           <label class="settings-row">
             <span>Reduced Motion</span>
-            <input type="checkbox" id="set-motion" ${s.reducedMotion ? 'checked' : ''} />
+            <input type="checkbox" class="med-switch" id="set-motion" ${s.reducedMotion ? 'checked' : ''} />
           </label>
           <div class="settings-divider"></div>
           <label class="settings-row">
@@ -131,22 +131,34 @@ export function mountShell({
 
   pillBtn.addEventListener('click', e => {
     e.stopPropagation();
-    setPop.classList.add('hidden');
-    const hidden = menu.classList.toggle('hidden');
-    pillBtn.setAttribute('aria-expanded', String(!hidden));
+    setPop.classList.remove('is-open');
+    setBtn.setAttribute('aria-expanded', 'false');
+    const open = menu.classList.toggle('is-open');
+    pillBtn.setAttribute('aria-expanded', String(open));
   });
 
   setBtn.addEventListener('click', e => {
     e.stopPropagation();
-    menu.classList.add('hidden');
-    const hidden = setPop.classList.toggle('hidden');
-    setBtn.setAttribute('aria-expanded', String(!hidden));
+    menu.classList.remove('is-open');
+    pillBtn.setAttribute('aria-expanded', 'false');
+    const open = setPop.classList.toggle('is-open');
+    setBtn.setAttribute('aria-expanded', String(open));
   });
 
   setPop.addEventListener('click', e => e.stopPropagation());
   document.addEventListener('click', () => {
-    menu.classList.add('hidden');
-    setPop.classList.add('hidden');
+    menu.classList.remove('is-open');
+    setPop.classList.remove('is-open');
+    pillBtn.setAttribute('aria-expanded', 'false');
+    setBtn.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      menu.classList.remove('is-open');
+      setPop.classList.remove('is-open');
+      pillBtn.setAttribute('aria-expanded', 'false');
+      setBtn.setAttribute('aria-expanded', 'false');
+    }
   });
 
   function moveIndicator(btn) {

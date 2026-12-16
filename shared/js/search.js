@@ -81,8 +81,8 @@ export function initCommandPalette(currentCourseId = 'all') {
   function open() {
     if (isOpen) return;
     isOpen = true;
-    document.getElementById('course-menu')?.classList.add('hidden');
-    document.getElementById('settings-popover')?.classList.add('hidden');
+    document.getElementById('course-menu')?.classList.remove('is-open');
+    document.getElementById('settings-popover')?.classList.remove('is-open');
     document.getElementById('course-pill-btn')?.setAttribute('aria-expanded', 'false');
     document.getElementById('settings-open-btn')?.setAttribute('aria-expanded', 'false');
 
@@ -137,7 +137,7 @@ export function initCommandPalette(currentCourseId = 'all') {
           island.style.pointerEvents = 'none';
           trigger.style.visibility = '';
         }
-      }, 320);
+      }, 260);
     } else {
       island.style.opacity = '0';
       island.style.pointerEvents = 'none';
