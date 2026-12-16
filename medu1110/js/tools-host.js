@@ -446,7 +446,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
                 <button class="ca-seg-btn is-active" id="ca-sex-male" title="Male" aria-label="Male">${SEX_ICONS.male}</button>
                 <button class="ca-seg-btn" id="ca-sex-female" title="Female" aria-label="Female">${SEX_ICONS.female}</button>
               </div>
-              <button class="stage-chip is-active" id="ca-pins-btn" title="Toggle floating 3D structure pins">3D Pins</button>
+              <button class="stage-chip hidden" id="ca-pins-btn" title="Toggle floating 3D structure pins">3D Pins</button>
               <button class="stage-chip" id="ca-leconly-btn" title="Show only high-yield lecture structures">Lecture-Only</button>
               <button class="stage-chip" id="ca-slicer-btn">Cross-Section ▾</button>
               <button class="stage-chip" id="atlas-reset-cam">Reset</button>
@@ -479,7 +479,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
             </div>
             <div class="slab-preview-wrap">
               <div id="atlas-slab-hint" class="slab-empty-hint">Select a plane or T4–L4 level above</div>
-              <canvas id="atlas-slab-canvas" width="280" height="165" style="width:100%;height:165px;border-radius:8px;background:var(--stage-bg);border:1px solid var(--stage-border);display:block"></canvas>
+              <canvas id="slab-canvas" width="268" height="175" style="width:100%;height:175px;border-radius:8px;background:var(--stage-bg);border:1px solid var(--stage-border);display:block"></canvas>
             </div>
           </div>
         </div>
@@ -534,6 +534,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     }
 
     const viewer = await ensureViewer(stage.querySelector('#full-3d-canvas'), {
+      canProximity: () => false,
       onHover(info, x, y) {
         if (!info || !(info.en || info.label)) { tipEl.classList.add('hidden'); return; }
         tipEl.textContent = `${info.side ? `${info.side} ` : ''}${info.en || info.label}`;
@@ -545,16 +546,16 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         updateInspector(info);
       },
       onPinsUpdate(proj) {
-        renderPinsOverlay(pinsEl, proj);
+        if (!viewer.pinsEnabled) {
+          pinsEl.innerHTML = '';
+          return;
+        }
+        renderPinsOverlay(pinsEl, (proj || []).slice(0, 4));
       }
     });
     if (loadEl) loadEl.remove();
-
-    const slabCanvas = stage.querySelector('#atlas-slab-canvas');
-    if (slabCanvas && viewer.setSlabCanvas) {
-      viewer.setSlabCanvas(slabCanvas);
-      viewer.setSlabEnabled(false);
-    }
+    viewer.pinsEnabled = false;
+    viewer.setSlabEnabled(true);
 
     function renderSubFocus() {
       const sys = SYSTEMS.find(s => s.id === activeSysId);
@@ -753,10 +754,36 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       });
     }
 
+    const pinsBtn = stage.querySelector('#ca-pins-btn');
+
+    function syncSystemPins() {
+      if (activeSysId === 'all') {
+        pinsBtn?.classList.add('hidden');
+        viewer.pinsEnabled = false;
+        viewer.pins = [];
+        pinsEl.innerHTML = '';
+        return;
+      }
+      pinsBtn?.classList.remove('hidden');
+      pinsBtn?.classList.toggle('is-active', !!viewer.pinsEnabled);
+      if (!viewer.pinsEnabled) {
+        pinsEl.innerHTML = '';
+        return;
+      }
+      if (!guidedOpen) {
+        const sys = SYSTEMS.find(s => s.id === activeSysId);
+        if (sys?.focusMeshes?.length) {
+          viewer.setPinsFromKeys(sys.focusMeshes.slice(0, 4));
+        }
+      }
+    }
+
     // Apply initial system preset if launched from Split 3D or hash
     if (activeSysId !== 'all') {
       applySystemPreset(viewer, activeSysId);
+      viewer.pinsEnabled = true;
     }
+    syncSystemPins();
 
     // Top HUD Controls
     stage.querySelector('#ca-system-select')?.addEventListener('change', e => {
@@ -769,11 +796,13 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         viewer.resetView();
       } else {
         applySystemPreset(viewer, activeSysId);
+        viewer.pinsEnabled = true;
         if (guidedOpen) {
           const steps = GUIDED_STEPS[activeSysId] || [];
           if (steps[0]) viewer.focusGuidedStep(steps[0]);
         }
       }
+      syncSystemPins();
       renderSubFocus();
       renderGuidedBar();
       renderDock();
@@ -792,11 +821,9 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       sexM.classList.remove('is-active');
     });
 
-    const pinsBtn = stage.querySelector('#ca-pins-btn');
     pinsBtn?.addEventListener('click', () => {
       viewer.pinsEnabled = !viewer.pinsEnabled;
-      pinsBtn.classList.toggle('is-active', viewer.pinsEnabled);
-      if (!viewer.pinsEnabled) pinsEl.innerHTML = '';
+      syncSystemPins();
       viewer._needsRender = true;
     });
 
@@ -810,7 +837,10 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       slicerOpen = !slicerOpen;
       slicerPop.classList.toggle('is-open', slicerOpen);
       slicerBtn.classList.toggle('is-active', slicerOpen);
-      if (slicerOpen) inspEl.classList.add('hidden');
+      if (slicerOpen) {
+        inspEl.classList.add('hidden');
+        requestAnimationFrame(() => { viewer._needsRender = true; });
+      }
     });
     stage.querySelector('#ca-slicer-close')?.addEventListener('click', () => {
       slicerOpen = false;

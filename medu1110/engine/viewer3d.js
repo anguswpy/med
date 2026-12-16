@@ -1232,7 +1232,7 @@ export class AnatomyViewer {
       if (!moved && !this._needsRender) return;
       this._needsRender = false;
       const slabCanvas = document.getElementById('slab-canvas');
-      if (this.clipState.axis !== 'none' && slabCanvas && slabCanvas.offsetParent !== null) {
+      if (this.clipState.axis !== 'none' && this.slabEnabled !== false && slabCanvas && slabCanvas.clientWidth > 10) {
         const cssW = Math.min(268, this.canvas.clientWidth);
         const cssH = Math.min(200, this.canvas.clientHeight);
         const dpr = this.renderer.getPixelRatio();
