@@ -26,6 +26,10 @@ let activeLookup = null;
 let resizeObs = null;
 
 const NOOP_VIEWER = new Proxy({
+  allMeshes: [],
+  selectedMeshes: new Set(),
+  meshIndex: new Map(),
+  layerGroups: new Map(),
   guidedHideKeys: new Set(),
   spotlightSubLayers: new Set(),
   showOnlyFromLayer: new Map(),
