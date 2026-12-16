@@ -108,6 +108,8 @@ async function switchTab(tab, opts = {}) {
       unitId: opts.unit || currentUnit,
       store,
       initialTool: opts.tool || null,
+      fromHref: opts.fromHref || null,
+      fromLabel: opts.fromLabel || null,
       onSelectUnit: (uid) => { currentUnit = uid; switchTab('study', { unit: uid }); },
       onPracticeUnit: (uid) => switchTab('practice', { mode: 'mcq', unit: uid }),
       onOpenFullTool: (tool) => switchTab('tools', { tool })
@@ -133,7 +135,15 @@ function handleHash() {
     const [rest, qs] = h.slice(5).split('?');
     const params = new URLSearchParams(qs || '');
     currentUnit = rest || '01';
-    switchTab('study', { unit: currentUnit, tool: params.get('tool') });
+    const from = params.get('from');
+    let fromHref = null;
+    let fromLabel = null;
+    if (from && from.includes(':')) {
+      const [c, t] = from.split(':');
+      fromHref = `/${c}/#lecture/${t}`;
+      fromLabel = `${c.toUpperCase()} ${t}`;
+    }
+    switchTab('study', { unit: currentUnit, tool: params.get('tool'), fromHref, fromLabel });
   } else if (h.startsWith('practice')) {
     const parts = h.split('/');
     switchTab('practice', { mode: parts[1] || 'mcq' });

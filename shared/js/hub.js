@@ -1,5 +1,5 @@
-// Root CUHK MED Study Hub Renderer
-import { COURSES, CROSS_LINKS } from './registry.js';
+// Root CUHK MED Study Hub Renderer (Clean Course Launcher)
+import { COURSES } from './registry.js';
 import { CourseStore } from './fsrs.js';
 import { mountShell } from './shell.js';
 
@@ -14,7 +14,7 @@ function getCourseStats(course) {
   const due = store.getDueIds().length;
   const mistakes = store.getMistakeIds().length;
   const mastered = cards.filter(c => c.s >= 3).length;
-  return { due, mistakes, mastered, reviewed: cards.length, xpToday: store.state.xpToday || 0 };
+  return { due, mistakes, mastered };
 }
 
 const activeCards = COURSES.filter(c => c.status === 'active').map(c => {
@@ -22,7 +22,7 @@ const activeCards = COURSES.filter(c => c.status === 'active').map(c => {
   return `
     <article class="unit-card" style="border-top:4px solid ${c.accent}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill" style="background:color-mix(in srgb, ${c.accent} 14%, transparent);color:${c.accent}">${c.code}</span>
+        <span class="pill" style="background:color-mix(in srgb, ${c.accent} 16%, transparent);color:${c.accent}">${c.code}</span>
         <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${c.term}</span>
       </div>
       <h2 class="display" style="margin:4px 0 0;font-size:1.5rem">${c.title}</h2>
@@ -55,17 +55,6 @@ const plannedCards = COURSES.filter(c => c.status === 'planned').map(c => `
   </article>
 `).join('');
 
-const crossRows = CROSS_LINKS.map(l => `
-  <div class="unit-card" style="gap:6px">
-    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <a href="/medu1110/#unit/${l.medu.unit}" style="font-weight:600;font-size:.86rem;color:#145E6E">${l.medu.label}</a>
-      <span style="color:var(--ink-muted)">↔</span>
-      <a href="/medf1010/#lecture/${l.medf.topic}" style="font-weight:600;font-size:.86rem;color:#6B2146">${l.medf.label}</a>
-    </div>
-    <div style="font-size:.84rem;color:var(--ink-secondary)">${l.why}</div>
-  </div>
-`).join('');
-
 root.innerHTML = `
   <div style="max-width:1120px;margin:0 auto;padding:32px 20px 64px">
     <section style="margin-bottom:28px">
@@ -80,14 +69,6 @@ root.innerHTML = `
 
     <section class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-bottom:36px">
       ${activeCards}
-    </section>
-
-    <section style="margin-bottom:36px">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
-        <h2 class="display" style="margin:0;font-size:1.45rem">Macro ↔ Micro Cross-Course Bridges</h2>
-        <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">MEDU1110 ↔ MEDF1010</span>
-      </div>
-      <div class="overview-grid">${crossRows}</div>
     </section>
 
     <section>

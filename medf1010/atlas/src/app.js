@@ -463,5 +463,24 @@ window.addEventListener('hashchange', () => {
   if (h && h !== activeId) loadRoute(h);
 });
 
+window.addEventListener('storage', (e) => {
+  if (e.key === 'med_settings_v1') {
+    try {
+      const s = JSON.parse(e.newValue || '{}');
+      const isDark = s.theme !== 'light';
+      document.documentElement.classList.toggle('dark-atlas', isDark);
+      document.body.classList.toggle('dark-atlas', isDark);
+    } catch { /* ignore */ }
+  }
+});
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('embed') === '1') {
+  shell.classList.add('rail-collapsed');
+  document.getElementById('rail-open-btn')?.classList.remove('hidden');
+}
+const initCh = urlParams.get('ch');
+const initLab = urlParams.get('lab');
 const hash = window.location.hash.replace('#', '');
-loadRoute(hash || 'L12');
+if (initLab) activeLabKey = initLab;
+loadRoute(initCh || hash || 'L12');

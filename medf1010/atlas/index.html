@@ -9,7 +9,10 @@
         b.href = p + '/';
         document.head.appendChild(b);
       }
-      if (localStorage.getItem('medf1010_theme') === 'dark') {
+      try {
+        var s = JSON.parse(localStorage.getItem('med_settings_v1') || '{}');
+        if (s.theme !== 'light') document.documentElement.classList.add('dark-atlas');
+      } catch (e) {
         document.documentElement.classList.add('dark-atlas');
       }
     })();

@@ -1,0 +1,35 @@
+/* MEDF1010 2D Labs & Mindmap Tree Styles (Dark + Light Theme Aware) */
+.lab2d-host {
+  padding: 18px;
+  background: var(--bg-sheet);
+  color: var(--ink-primary);
+  min-height: 100%;
+}
+
+.lab2d-host button {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-rule);
+  background: var(--bg-ground);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lab2d-host button:hover { border-color: var(--accent); }
+.lab2d-host button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.lab2d-host input[type="range"] {
+  accent-color: var(--accent);
+}
+
+.mindmap-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+
+.mindmap-list li {
+  margin-bottom: 5px;
+}

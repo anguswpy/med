@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MEDF1010 Health Sciences I — CUHK MED Hub</title>
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('med_settings_v1') || '{}');
+        if (s.theme !== 'light') document.documentElement.classList.add('dark');
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -11,6 +21,7 @@
   <link rel="stylesheet" href="../shared/css/shell.css" />
   <link rel="stylesheet" href="../shared/css/study.css" />
   <link rel="stylesheet" href="../medu1110/css/course.css" />
+  <link rel="stylesheet" href="./css/course.css" />
 </head>
 <body>
   <main id="course-root"></main>

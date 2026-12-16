@@ -1,4 +1,6 @@
 // Shared FSRS-4.5 Spaced Repetition Engine + Streak/XP + Mistake Notebook
+import { getSettings } from './settings.js';
+
 const FSRS_W = [0.4072, 1.1829, 3.1262, 15.4722, 7.2102, 0.5316, 1.0651, 0.0234, 1.616, 0.1544, 1.0824, 1.9813, 0.0953, 0.2975, 2.2042, 0.2407, 2.9466, 0.5034, 0.6567];
 const DECAY = -0.5;
 const FACTOR = 19 / 81;
@@ -99,7 +101,7 @@ export class CourseStore {
       }
       reps = (prev.reps || 0) + 1;
     }
-    const reqR = this.state.settings.retention || 0.9;
+    const reqR = getSettings().retention || 0.9;
     const intervalDays = Math.max(1, Math.round((s / FACTOR) * (Math.pow(reqR, 1 / DECAY) - 1)));
     this.state.cards[id] = { d, s, reps, lapses, lastReview: now, due: now + intervalDays * 86400000 };
     if (rating === 1) {

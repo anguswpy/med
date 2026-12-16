@@ -3,12 +3,22 @@ import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
 
 let blurActive = false;
+let activePaneEl = null;
+let activeBlurBtnEl = null;
+
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === 'b' && activePaneEl && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+    blurActive = !blurActive;
+    activePaneEl.classList.toggle('blur-active', blurActive);
+    if (activeBlurBtnEl) activeBlurBtnEl.textContent = blurActive ? 'Reveal All [B]' : 'Active-Recall Blur [B]';
+  }
+});
 
 function formatCloze(text) {
   return String(text || '').replace(/\{\{([^}]+)\}\}/g, '<span class="cloze-term" tabindex="0" role="button" title="Click to reveal">$1</span>');
 }
 
-export function renderStudyView(container, { unitId = '01', store, onSelectUnit, onPracticeUnit, onOpenFullTool, initialTool = null }) {
+export function renderStudyView(container, { unitId = '01', store, onSelectUnit, onPracticeUnit, onOpenFullTool, initialTool = null, fromHref = null, fromLabel = null }) {
   const unit = UNITS_BY_ID[unitId] || UNITS[0];
   store.state.lastTopic = unit.id;
   store.save();
@@ -104,6 +114,8 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
         <div class="lecture-pane ${blurActive ? 'blur-active' : ''}" id="medu-lecture-pane">
           <div class="lecture-inner">
             <div class="lec-eyebrow">
+              <button class="btn btn-sm btn-secondary" id="medu-rail-toggle" style="display:none">☰ Units</button>
+              ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
               <span class="pill pill-accent">Unit ${unit.id} · ${unit.shortTitle}</span>
               <span class="pill">${unit.examWeight || 'Core'}</span>
               <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${unit.subtitle || ''}</span>
@@ -147,6 +159,12 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   });
 
   const pane = container.querySelector('#medu-lecture-pane');
+  activePaneEl = pane;
+  activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
+  const railEl = container.querySelector('#medu-rail');
+  const railToggle = container.querySelector('#medu-rail-toggle');
+  if (window.innerWidth <= 960 && railToggle) railToggle.style.display = 'inline-flex';
+  railToggle?.addEventListener('click', () => railEl.classList.toggle('is-open'));
   pane.addEventListener('click', e => {
     if (e.target.classList.contains('cloze-term')) {
       e.target.classList.toggle('is-revealed');

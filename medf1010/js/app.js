@@ -92,6 +92,8 @@ function switchTab(tab, opts = {}) {
       lectureId: opts.lecture || currentLecture,
       store,
       initialTool: opts.tool || null,
+      fromHref: opts.fromHref || null,
+      fromLabel: opts.fromLabel || null,
       onSelectLecture: (lid) => { currentLecture = lid; switchTab('study', { lecture: lid }); },
       onDrillLecture: (lid) => switchTab('practice', { mode: 'drill', topic: lid })
     });
@@ -114,7 +116,15 @@ function handleHash() {
     const [rest, qs] = h.slice(8).split('?');
     const params = new URLSearchParams(qs || '');
     currentLecture = rest || 'L6';
-    switchTab('study', { lecture: currentLecture, tool: params.get('tool') });
+    const from = params.get('from');
+    let fromHref = null;
+    let fromLabel = null;
+    if (from && from.includes(':')) {
+      const [c, u] = from.split(':');
+      fromHref = `/${c}/#unit/${u}`;
+      fromLabel = `${c.toUpperCase()} Unit ${u}`;
+    }
+    switchTab('study', { lecture: currentLecture, tool: params.get('tool'), fromHref, fromLabel });
   } else if (h.startsWith('practice')) {
     const parts = h.split('/');
     switchTab('practice', { mode: parts[1] || 'drill' });

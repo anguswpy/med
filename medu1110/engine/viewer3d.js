@@ -1206,11 +1206,20 @@ export class AnatomyViewer {
     this._needsRender = true;
   }
 
+  dispose() {
+    this._disposed = true;
+    if (this._rafId) cancelAnimationFrame(this._rafId);
+    this.controls?.dispose();
+    this.slabControls?.dispose();
+    this.renderer?.dispose();
+  }
+
 
 
   _startLoop() {
     const tick = () => {
-      requestAnimationFrame(tick);
+      if (this._disposed) return;
+      this._rafId = requestAnimationFrame(tick);
       if (this.animCam) {
         this.animCam.t = Math.min(1, this.animCam.t + 0.07);
         const ease = 1 - Math.pow(1 - this.animCam.t, 3);

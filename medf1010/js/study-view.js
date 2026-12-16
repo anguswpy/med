@@ -3,8 +3,18 @@ import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
 
 let blurActive = false;
+let activePaneEl = null;
+let activeBlurBtnEl = null;
 
-export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, initialTool = null }) {
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === 'b' && activePaneEl && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+    blurActive = !blurActive;
+    activePaneEl.classList.toggle('blur-active', blurActive);
+    if (activeBlurBtnEl) activeBlurBtnEl.textContent = blurActive ? 'Reveal All [B]' : 'Active-Recall Blur [B]';
+  }
+});
+
+export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, initialTool = null, fromHref = null, fromLabel = null }) {
   const lec = LECTURES_BY_ID[lectureId] || LECTURES[0];
   store.state.lastTopic = lec.id;
   store.save();
@@ -20,7 +30,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   `;
 
   const sceneBtns = (lec.scenes || []).map(s => `
-    <button class="btn btn-sm btn-secondary" data-open-3d="${s.id}">${s.label}</button>
+    <button class="btn btn-sm btn-secondary" data-open-3d="1" data-ch="${s.ch}" data-lab="${s.lab}">${s.label}</button>
   `).join('');
 
   const labBtn = lec.lab2d ? `<button class="btn btn-sm btn-secondary" data-open-2d="${lec.lab2d.id}">${lec.lab2d.label}</button>` : '';
@@ -30,7 +40,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 
   container.innerHTML = `
     <div class="course-shell">
-      <aside class="course-rail">
+      <aside class="course-rail" id="medf-rail">
         <div class="rail-group-label">Pre-Midterm Core (L01–L05)</div>
         ${coreGroup.map(renderRailBtn).join('')}
         <div class="rail-group-label">High-Yield SAQ Pool (L06–L12)</div>
@@ -40,6 +50,8 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
         <div class="lecture-pane ${blurActive ? 'blur-active' : ''}" id="medf-lecture-pane">
           <div class="lecture-inner">
             <div class="lec-eyebrow">
+              <button class="btn btn-sm btn-secondary" id="medf-rail-toggle" style="display:none">☰ Lectures</button>
+              ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
               <span class="pill pill-accent">${lec.code} · ${lec.mcqs} MCQs</span>
               ${lec.saqPool ? `<span class="pill pill-ochre">High-Yield SAQ Pool</span>` : `<span class="pill">Pre-Midterm Core</span>`}
               <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${lec.source || ''}</span>
@@ -111,6 +123,12 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   });
 
   const pane = container.querySelector('#medf-lecture-pane');
+  activePaneEl = pane;
+  activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
+  const railEl = container.querySelector('#medf-rail');
+  const railToggle = container.querySelector('#medf-rail-toggle');
+  if (window.innerWidth <= 960 && railToggle) railToggle.style.display = 'inline-flex';
+  railToggle?.addEventListener('click', () => railEl.classList.toggle('is-open'));
   container.querySelector('#btn-blur-toggle').addEventListener('click', () => {
     blurActive = !blurActive;
     pane.classList.toggle('blur-active', blurActive);
@@ -123,11 +141,11 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   const drawerBody = container.querySelector('#medf-drawer-body');
   const drawerTitle = container.querySelector('#medf-drawer-title');
 
-  async function open3D(sceneId, label) {
+  async function open3D(ch, lab, label) {
     drawerTitle.textContent = label;
     drawer.classList.remove('hidden');
     const host = await import('./labs-host.js');
-    host.mount3DAtlasIframe(drawerBody, sceneId);
+    host.mount3DAtlasIframe(drawerBody, ch, lab);
   }
 
   async function open2D(labId, label) {
@@ -138,7 +156,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   }
 
   container.querySelectorAll('[data-open-3d]').forEach(b => {
-    b.addEventListener('click', () => open3D(b.dataset.open3d, b.textContent));
+    b.addEventListener('click', () => open3D(b.getAttribute('data-ch'), b.getAttribute('data-lab'), b.textContent));
   });
   container.querySelectorAll('[data-open-2d]').forEach(b => {
     b.addEventListener('click', () => open2D(b.getAttribute('data-open-2d'), b.textContent));
