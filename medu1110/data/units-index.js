@@ -11,6 +11,7 @@ import { UNIT as u07 } from './units/unit07.js';
 const ENRICHMENTS = {
   '00': {
     systemId: 'terminology',
+    figures: [{ src: './assets/figures/u00_planes.jpg', caption: 'Anatomical Planes & Directional Axes' }],
     learningOutcomes: [
       'Describe spatial orientations, anatomical relations, and planes of sectioning using proper anatomical terms.'
     ],
@@ -26,6 +27,10 @@ const ENRICHMENTS = {
   '01': {
     systemId: 'respiratory',
     simId: 'resp',
+    figures: [
+      { src: './assets/figures/u01_p15.jpg', caption: 'Tracheobronchial Tree & Lung Lobes' },
+      { src: './assets/figures/u01_p21.jpg', caption: 'Pleura & Breathing Mechanics' }
+    ],
     learningOutcomes: [
       'Describe structural (upper/lower) and functional (conducting/respiratory) subdivisions of the respiratory tract.',
       'Identify heart/lung/larynx/tracheobronchial features and explain muscular control of breathing.'
@@ -43,6 +48,10 @@ const ENRICHMENTS = {
   '02': {
     systemId: 'cardiovascular',
     simId: 'cv',
+    figures: [
+      { src: './assets/figures/u02_p14.jpg', caption: 'Heart Chambers & Valves' },
+      { src: './assets/figures/u02_p22.jpg', caption: 'Major Systemic & Coronary Vessels' }
+    ],
     learningOutcomes: [
       'Identify heart chambers, valves, coronary vessels, and major systemic/pulmonary vessels.',
       'Trace blood flow through pulmonary, systemic, and portal/anastomotic circuits.'
@@ -61,6 +70,10 @@ const ENRICHMENTS = {
   '03': {
     systemId: 'lymphatic',
     simId: 'lym',
+    figures: [
+      { src: './assets/figures/u03_p03.jpg', caption: 'Lymphatic Drainage Territories (Thoracic vs Right Duct)' },
+      { src: './assets/figures/u03_p05.jpg', caption: 'Lymph Node & Lymphoid Organs' }
+    ],
     learningOutcomes: [
       'Explain why lymph flow is unidirectional and its association with the cardiovascular system.',
       'Describe the location, function, and division of labour of the thoracic duct vs right lymphatic duct, lymph nodes, spleen, thymus, and tonsils.'
@@ -78,6 +91,10 @@ const ENRICHMENTS = {
   '04': {
     systemId: 'nervous',
     simId: 'nerv',
+    figures: [
+      { src: './assets/figures/u04_p21.jpg', caption: 'Brain Regions, Meninges & CSF' },
+      { src: './assets/figures/u04_p33.jpg', caption: 'Spinal Cord, Plexuses & Autonomic Division' }
+    ],
     learningOutcomes: [
       'Describe the organization of the brain, spinal cord, meninges, and ventricular/CSF circulation.',
       'Distinguish spinal nerves, dorsal root ganglia, plexuses, sympathetic trunk, and cranial nerves with parasympathetic functions (CN III, VII, IX, X).'
@@ -95,6 +112,10 @@ const ENRICHMENTS = {
   '05': {
     systemId: 'musculoskeletal',
     simId: 'msk',
+    figures: [
+      { src: './assets/figures/u05_p11.jpg', caption: 'Axial & Appendicular Skeleton / Joints' },
+      { src: './assets/figures/u05_p23.jpg', caption: 'Limb Muscle Compartments & Deep Fascia' }
+    ],
     learningOutcomes: [
       'Identify major bones, synovial joint types, and muscle groups of the upper and lower limbs.',
       'Distinguish superficial fascia vs deep fascia/compartments and demonstrate anatomical movements.'
@@ -112,6 +133,10 @@ const ENRICHMENTS = {
   '06': {
     systemId: 'digestive',
     simId: 'gi',
+    figures: [
+      { src: './assets/figures/u06_p31.jpg', caption: 'GI Tract & Abdominal Regions' },
+      { src: './assets/figures/u06_p33.jpg', caption: 'Liver, Biliary Tree & Portal System' }
+    ],
     learningOutcomes: [
       'Describe the oral cavity, pharynx, esophagus, stomach, small/large intestine, liver, gallbladder, and pancreas.',
       'Identify abdominal quadrants/nine-region landmarks, GI histological layers, and biliary/portal relations.'
@@ -129,6 +154,10 @@ const ENRICHMENTS = {
   '07': {
     systemId: 'urogenital',
     simId: 'kidney',
+    figures: [
+      { src: './assets/figures/u07_p11.jpg', caption: 'Kidney Internal Architecture & Urinary Tract' },
+      { src: './assets/figures/u07_p24.jpg', caption: 'Male & Female Pelvic Reproductive Relations' }
+    ],
     learningOutcomes: [
       'Identify external and internal features of the kidney, ureters, urinary bladder, and urethra.',
       'Identify male & female reproductive organs, perineum boundaries, testicular descent, and bony pelvis sex differences.'

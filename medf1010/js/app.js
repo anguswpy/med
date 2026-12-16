@@ -6,6 +6,7 @@ import { LECTURES } from '../data/lectures-index.js';
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { renderStudyView } from './study-view.js';
 import { renderPracticeView } from './practice-view.js';
+import { mountUnifiedLabsStudio, cleanupMedf3D } from './labs-host.js';
 
 const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS];
 const courseMeta = COURSES.find(c => c.id === 'medf1010');
@@ -82,6 +83,7 @@ function renderOverview() {
 }
 
 function switchTab(tab, opts = {}) {
+  if (tab !== 'study' && tab !== 'tools') cleanupMedf3D();
   currentTab = tab;
   shell.setActiveTab(tab);
 
@@ -105,7 +107,7 @@ function switchTab(tab, opts = {}) {
       onHudUpdate: () => shell.updateHud()
     });
   } else if (tab === 'tools') {
-    main.innerHTML = `<iframe src="./atlas/" title="MEDF1010 3D Molecular Studio" style="width:100%;height:calc(100vh - var(--topbar-h));border:none;display:block;background:#060a14"></iframe>`;
+    mountUnifiedLabsStudio(main, { lectures: LECTURES, initialLab: opts.lab || 'L11_signaling' });
   }
 }
 

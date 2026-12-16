@@ -6,6 +6,7 @@ const DEFAULTS = {
   focusMode: false,
   largeText: false,
   reducedMotion: false,
+  railCollapsed: false,
   retention: 0.9,
   dailyGoal: 50
 };

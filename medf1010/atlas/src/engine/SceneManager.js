@@ -446,4 +446,19 @@ export class SceneManager {
       }
     });
   }
+
+  dispose() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    this._resizeObserver?.disconnect();
+    this.canvas?.removeEventListener('pointermove', this._onPointerMove);
+    this.canvas?.removeEventListener('pointerdown', this._onPointerDown);
+    this.canvas?.removeEventListener('pointerleave', this._onPointerLeave);
+    if (this.activeModule?.group) {
+      this._disposeObject(this.activeModule.group);
+      this.scene.remove(this.activeModule.group);
+    }
+    this.envRT?.dispose();
+    this.controls?.dispose();
+    this.renderer?.dispose();
+  }
 }

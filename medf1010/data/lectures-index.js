@@ -1,5 +1,8 @@
-// Unified MEDF1010 Lectures Index + 2026-27 Enrichments (Exam Breakdown, Tutorials, Senior Tips, 3D/2D Assist Tools)
+// Unified MEDF1010 Lectures Index + 2026-27 Enrichments (Exam Breakdown, Tutorials, Senior Tips, Tables, SVGs, Native 3D/2D)
 import { TOPICS, LEARN_CONCEPTS, MINDMAP_TREES } from './extracted-bench.js';
+import { LECTURES as ATLAS_LECTURES } from '../atlas/src/data/lectures.js';
+
+const ATLAS_BY_ID = Object.fromEntries(ATLAS_LECTURES.map(a => [a.id, a]));
 
 const LECTURE_META = {
   L1: {
@@ -99,10 +102,19 @@ const LECTURE_META = {
 export const LECTURES = TOPICS.map(t => {
   const concept = LEARN_CONCEPTS.find(c => c.topicId === t.id) || {};
   const meta = LECTURE_META[t.id] || {};
+  const atlasId = t.id === 'L10' ? 'L11' : t.id === 'L11' ? 'L10' : t.code;
+  const atlas = ATLAS_BY_ID[atlasId] || {};
+  const tables = [
+    ...(atlas.table ? [atlas.table] : []),
+    ...(atlas.tables || [])
+  ];
   return {
     ...t,
     concept,
     mindmap: MINDMAP_TREES[t.id] || null,
+    tables,
+    diagramTitle: atlas.diagramTitle || null,
+    diagramSvg: atlas.diagramSvg || null,
     ...meta
   };
 });
