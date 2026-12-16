@@ -20,9 +20,9 @@ function getCourseStats(course) {
 const activeCards = COURSES.filter(c => c.status === 'active').map(c => {
   const st = getCourseStats(c);
   return `
-    <article class="unit-card" style="border-top:4px solid ${c.accent}">
+    <article class="unit-card" data-course="${c.id}" style="border-top:4px solid var(--accent)">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill" style="background:color-mix(in srgb, ${c.accent} 16%, transparent);color:${c.accent}">${c.code}</span>
+        <span class="pill pill-accent">${c.code}</span>
         <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${c.term}</span>
       </div>
       <h2 class="display" style="margin:4px 0 0;font-size:1.5rem">${c.title}</h2>
@@ -36,7 +36,7 @@ const activeCards = COURSES.filter(c => c.status === 'active').map(c => {
         <span>${st.mastered} mastered</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px">
-        <a class="btn btn-primary" style="background:${c.accent}" href="${c.path}">Open ${c.code}</a>
+        <a class="btn btn-primary" href="${c.path}">Open ${c.code}</a>
         <a class="btn btn-secondary" href="${c.path}#practice">Exam Practice</a>
         <a class="btn btn-secondary" href="${c.path}#tools">${c.id === 'medu1110' ? '3D Atlas & Labs' : '3D & 2D Labs'}</a>
       </div>

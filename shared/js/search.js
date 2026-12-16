@@ -1,4 +1,4 @@
-// Global ⌘K Command Palette (lazy-loads course search manifests)
+// Global ⌘K Dynamic Island Search Bar (lazy-loads course search manifests)
 let cachedIndex = null;
 
 async function loadSearchIndex() {
@@ -14,31 +14,39 @@ async function loadSearchIndex() {
 }
 
 export function initCommandPalette(currentCourseId = 'all') {
-  if (document.getElementById('cmd-backdrop')) return;
-  const backdrop = document.createElement('div');
-  backdrop.id = 'cmd-backdrop';
-  backdrop.className = 'cmd-backdrop hidden';
-  backdrop.innerHTML = `
-    <div class="cmd-modal" role="dialog" aria-label="Search across MED courses">
-      <div class="cmd-input-row">
-        <span style="opacity:.6">🔍</span>
-        <input id="cmd-input" class="cmd-input" type="search" placeholder="Search lectures, 3D models, anatomy structures, SAQs…" autocomplete="off" />
-        <span class="kbd-hint">ESC</span>
-      </div>
-      <div class="cmd-filters">
-        <button class="cmd-chip is-active" data-scope="all">All Courses</button>
-        ${currentCourseId !== 'all' ? `<button class="cmd-chip" data-scope="${currentCourseId}">This Course (${currentCourseId.toUpperCase()})</button>` : ''}
-      </div>
-      <div id="cmd-results" class="cmd-results"></div>
-    </div>
-  `;
-  document.body.appendChild(backdrop);
+  if (document.getElementById('di-island')) return;
 
-  const input = backdrop.querySelector('#cmd-input');
-  const resultsEl = backdrop.querySelector('#cmd-results');
+  const backdrop = document.createElement('div');
+  backdrop.id = 'di-backdrop';
+  backdrop.className = 'di-backdrop';
+
+  const island = document.createElement('div');
+  island.id = 'di-island';
+  island.className = 'di-island';
+  island.setAttribute('role', 'dialog');
+  island.setAttribute('aria-label', 'Search across MED courses');
+  island.innerHTML = `
+    <div class="cmd-input-row">
+      <span style="opacity:.7">🔍</span>
+      <input id="di-input" class="cmd-input" type="search" placeholder="Search lectures, 3D models, anatomy structures, SAQs…" autocomplete="off" />
+      <span class="kbd-hint">ESC</span>
+    </div>
+    <div class="cmd-filters">
+      <button class="cmd-chip is-active" data-scope="all">All Courses</button>
+      ${currentCourseId !== 'all' ? `<button class="cmd-chip" data-scope="${currentCourseId}">This Course (${currentCourseId.toUpperCase()})</button>` : ''}
+    </div>
+    <div id="di-results" class="cmd-results"></div>
+  `;
+
+  document.body.appendChild(backdrop);
+  document.body.appendChild(island);
+
+  const input = island.querySelector('#di-input');
+  const resultsEl = island.querySelector('#di-results');
   let scope = 'all';
   let selectedIdx = 0;
   let currentMatches = [];
+  let isOpen = false;
 
   async function renderResults() {
     const all = await loadSearchIndex();
@@ -69,24 +77,28 @@ export function initCommandPalette(currentCourseId = 'all') {
   }
 
   function open() {
-    backdrop.classList.remove('hidden');
+    isOpen = true;
     input.value = '';
     renderResults();
-    setTimeout(() => input.focus(), 20);
+    requestAnimationFrame(() => {
+      backdrop.classList.add('is-open');
+      island.classList.add('is-open');
+      setTimeout(() => input.focus(), 60);
+    });
   }
 
   function close() {
-    backdrop.classList.add('hidden');
+    isOpen = false;
+    backdrop.classList.remove('is-open');
+    island.classList.remove('is-open');
   }
 
-  backdrop.addEventListener('click', e => {
-    if (e.target === backdrop) close();
-  });
+  backdrop.addEventListener('click', close);
 
-  backdrop.querySelectorAll('.cmd-chip').forEach(btn => {
+  island.querySelectorAll('.cmd-chip').forEach(btn => {
     btn.addEventListener('click', () => {
       scope = btn.dataset.scope;
-      backdrop.querySelectorAll('.cmd-chip').forEach(b => b.classList.toggle('is-active', b === btn));
+      island.querySelectorAll('.cmd-chip').forEach(b => b.classList.toggle('is-active', b === btn));
       renderResults();
     });
   });
@@ -112,7 +124,7 @@ export function initCommandPalette(currentCourseId = 'all') {
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (backdrop.classList.contains('hidden')) open();
+      if (!isOpen) open();
       else close();
     }
   });

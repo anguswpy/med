@@ -1,10 +1,11 @@
-/* Editorial Clinical Studio — Unified Design Tokens */
+/* Editorial Clinical Studio — Unified Design Tokens (High-Contrast Dark & Light) */
 :root {
+  color-scheme: light;
   --font-display: 'Newsreader', Georgia, Cambria, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Light Mode (Default Editorial Paper) */
+  /* Light Mode */
   --bg-ground: #F5F5F2;
   --bg-sheet: #FFFFFF;
   --bg-subtle: #ECEEE9;
@@ -13,14 +14,17 @@
   --border-strong: #C9CFC6;
 
   --ink-primary: #141A1F;
-  --ink-secondary: #52606B;
-  --ink-muted: #76848F;
+  --ink-secondary: #485661;
+  --ink-muted: #667580;
 
-  /* Default Hub Accent (Clinical Slate-Teal) */
+  /* Default Hub Accent */
   --accent: #145E6E;
   --accent-hover: #0E4855;
   --accent-soft: #E7F3F6;
   --accent-ink: #0D424E;
+  --btn-primary-bg: #145E6E;
+  --btn-primary-hover: #0E4855;
+  --btn-primary-ink: #FFFFFF;
 
   /* Semantic Tokens */
   --sage: #1B6B56;
@@ -30,12 +34,12 @@
   --crimson: #B42318;
   --crimson-soft: #FEF0EE;
 
-  /* 3D Viewport (Always Studio Dark for Specimen Contrast) */
+  /* 3D Viewport (Studio Dark) */
   --stage-bg: #0A0F14;
   --stage-surface: #131B22;
   --stage-border: #24303B;
   --stage-ink: #EDF2F5;
-  --stage-muted: #8FA0AD;
+  --stage-muted: #9FB0BE;
 
   --shadow-sm: 0 1px 2px rgba(20, 26, 31, 0.05);
   --shadow-md: 0 6px 20px rgba(20, 26, 31, 0.07);
@@ -48,32 +52,36 @@
 }
 
 html.dark {
-  --bg-ground: #0D1216;
-  --bg-sheet: #151C22;
-  --bg-subtle: #1C252D;
-  --bg-elevated: #1B232B;
-  --border-rule: #242F38;
-  --border-strong: #344350;
+  color-scheme: dark;
+  --bg-ground: #0B0F14;
+  --bg-sheet: #121820;
+  --bg-subtle: #19222C;
+  --bg-elevated: #18212B;
+  --border-rule: #212C38;
+  --border-strong: #314152;
 
-  --ink-primary: #EDF1F3;
-  --ink-secondary: #93A3B0;
-  --ink-muted: #6C7D8B;
+  --ink-primary: #F2F5F7;
+  --ink-secondary: #A6B5C3;
+  --ink-muted: #7F91A3;
 
-  --accent: #4DC2D8;
-  --accent-hover: #6ED0E2;
-  --accent-soft: rgba(77, 194, 216, 0.14);
-  --accent-ink: #8CE0EF;
+  --accent: #5CD6EB;
+  --accent-hover: #7CE0F0;
+  --accent-soft: rgba(77, 194, 216, 0.15);
+  --accent-ink: #92E5F3;
+  --btn-primary-bg: #176D80;
+  --btn-primary-hover: #1E8298;
+  --btn-primary-ink: #FFFFFF;
 
-  --sage: #52BD9F;
+  --sage: #5CD0AF;
   --sage-soft: rgba(82, 189, 159, 0.14);
-  --ochre: #E2AC54;
+  --ochre: #EAC06B;
   --ochre-soft: rgba(226, 172, 84, 0.14);
-  --crimson: #F97066;
+  --crimson: #FF857D;
   --crimson-soft: rgba(249, 112, 102, 0.14);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
 /* Per-Course Accent Overrides */
@@ -82,12 +90,18 @@ html.dark {
   --accent-hover: #0E4855;
   --accent-soft: #E7F3F6;
   --accent-ink: #0D424E;
+  --btn-primary-bg: #145E6E;
+  --btn-primary-hover: #0E4855;
+  --btn-primary-ink: #FFFFFF;
 }
 html.dark[data-course="medu1110"] {
-  --accent: #4DC2D8;
-  --accent-hover: #70D0E2;
-  --accent-soft: rgba(77, 194, 216, 0.14);
-  --accent-ink: #92E2F0;
+  --accent: #5CD6EB;
+  --accent-hover: #7CE0F0;
+  --accent-soft: rgba(77, 194, 216, 0.15);
+  --accent-ink: #92E5F3;
+  --btn-primary-bg: #176D80;
+  --btn-primary-hover: #1F849A;
+  --btn-primary-ink: #FFFFFF;
 }
 
 [data-course="medf1010"] {
@@ -95,12 +109,18 @@ html.dark[data-course="medu1110"] {
   --accent-hover: #531735;
   --accent-soft: #F7EEF2;
   --accent-ink: #531735;
+  --btn-primary-bg: #6B2146;
+  --btn-primary-hover: #531735;
+  --btn-primary-ink: #FFFFFF;
 }
 html.dark[data-course="medf1010"] {
-  --accent: #D07AA4;
-  --accent-hover: #DE95B9;
-  --accent-soft: rgba(208, 122, 164, 0.15);
-  --accent-ink: #EAB6CF;
+  --accent: #E285B5;
+  --accent-hover: #F0A2CA;
+  --accent-soft: rgba(226, 133, 181, 0.16);
+  --accent-ink: #F5B8D7;
+  --btn-primary-bg: #8E2C5E;
+  --btn-primary-hover: #A6366F;
+  --btn-primary-ink: #FFFFFF;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

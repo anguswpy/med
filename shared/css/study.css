@@ -408,6 +408,15 @@
 .bridge-card:hover { border-color: var(--accent); text-decoration: none; }
 
 /* Tables */
+.schematic-frame {
+  background: #F7F8FA;
+  color: #141A1F;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  border: 1px solid var(--border-rule);
+  overflow-x: auto;
+}
+
 .med-table-wrap { overflow-x: auto; margin: 12px 0; }
 .med-table {
   width: 100%;

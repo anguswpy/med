@@ -111,7 +111,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
         <h3 class="note-section-title">${unit.schematicTitle || 'Schematic Overview'}</h3>
         <span class="note-cite">Dual-Coding Diagram</span>
       </div>
-      <div style="overflow-x:auto">${unit.schematicSvg}</div>
+      <div class="schematic-frame">${unit.schematicSvg}</div>
     </div>
   ` : '';
 

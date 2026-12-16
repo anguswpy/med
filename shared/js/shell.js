@@ -32,13 +32,12 @@ export function mountShell({
 
   header.innerHTML = `
     <div class="med-topbar-left">
-      <a class="med-brand" href="/" aria-label="CUHK Medicine Home" title="CUHK Medicine Home">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M16 2.5L27 6.5V15.2C27 22.1 22.3 27.6 16 29.8C9.7 27.6 5 22.1 5 15.2V6.5L16 2.5Z" fill="#6B2146" stroke="#D4A138" stroke-width="1.6"/>
-          <path d="M16 7V24.5" stroke="#D4A138" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M11.5 11.5C11.5 9.8 13.5 9.2 16 10.5C18.5 11.8 20.5 11.2 20.5 9.5" stroke="#F8FAFC" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M20.5 15.5C20.5 13.8 18.5 13.2 16 14.5C13.5 15.8 11.5 15.2 11.5 13.5" stroke="#F8FAFC" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M12.5 19.5C12.5 18.2 14.2 17.8 16 18.8C17.8 19.8 19.5 19.4 19.5 18.1" stroke="#D4A138" stroke-width="1.4" stroke-linecap="round"/>
+      <a class="med-brand" href="/" aria-label="CUHK Medicine Home" title="CUHK Medicine">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M17.5 6C11.2 8.2 7.5 14.3 9.2 21.4C10.5 26.8 14.8 30.2 18.2 31C19.8 25.4 20.5 18.8 17.5 6Z" fill="#74246E"/>
+          <path d="M18.6 6C24.9 8.2 28.6 14.3 26.9 21.4C25.6 26.8 21.3 30.2 17.9 31C16.3 25.4 15.6 18.8 18.6 6Z" fill="#CFA032" fill-opacity="0.92"/>
+          <path d="M17.8 9.5C15.8 16.5 16.2 23.8 18 29.5" stroke="#F8FAFC" stroke-opacity="0.7" stroke-width="1.15" stroke-linecap="round"/>
+          <path d="M18.4 9.5C20.4 16.5 20 23.8 18.2 29.5" stroke="#FFFDF5" stroke-opacity="0.7" stroke-width="1.15" stroke-linecap="round"/>
         </svg>
       </a>
       <div class="course-switcher">

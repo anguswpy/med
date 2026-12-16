@@ -74,18 +74,32 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
             <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${list.length} · ${it.source || ''}</span>
           </div>
           <h2 style="font-size:1.06rem;line-height:1.5;margin:0 0 14px">${it.prompt}</h2>
-          <textarea id="drill-ans" rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground)" placeholder="${it.placeholder || 'Type your answer from memory…'}"></textarea>
-          <div style="display:flex;gap:8px;margin-top:12px">
-            <button class="btn btn-sm btn-primary" id="drill-check">Check & Reveal Key Points</button>
-            <button class="btn btn-sm btn-secondary" id="drill-next" style="margin-left:auto">Next →</button>
-          </div>
+          ${Array.isArray(it.options) ? `
+            <div id="medf-mcq-opts">
+              ${it.options.map((opt, i) => `
+                <button class="mcq-opt" data-opt="${i}">
+                  <span class="mono" style="font-weight:600">${['A', 'B', 'C', 'D', 'E'][i] || i + 1}.</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn btn-sm btn-secondary" id="drill-next" style="margin-left:auto">Next →</button>
+            </div>
+          ` : `
+            <textarea id="drill-ans" rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground)" placeholder="${it.placeholder || 'Type your answer from memory…'}"></textarea>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn btn-sm btn-primary" id="drill-check">Check & Reveal Key Points</button>
+              <button class="btn btn-sm btn-secondary" id="drill-next" style="margin-left:auto">Next →</button>
+            </div>
+          `}
           <div id="drill-fb" class="hidden" style="margin-top:14px"></div>
         </div>
       </div>
     `;
     bindHeader();
 
-    container.querySelector('#drill-check').addEventListener('click', () => {
+    const showFeedback = () => {
       const fb = container.querySelector('#drill-fb');
       fb.classList.remove('hidden');
       const units = (it.conceptUnits || []).map(u => `<li>${u.label}</li>`).join('');
@@ -93,7 +107,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
       fb.innerHTML = `
         <div class="callout-card is-radar" style="margin-bottom:10px">
           <div class="callout-title" style="color:var(--accent)">Key Concept Units</div>
-          <ul class="note-bullets" style="font-size:.9rem">${units || parts || `<li>${it.modelAnswer || 'Review lecture notes for full marking points.'}</li>`}</ul>
+          <ul class="note-bullets" style="font-size:.9rem">${units || parts || `<li>${it.explanation || it.modelAnswer || 'Review lecture notes for full marking points.'}</li>`}</ul>
         </div>
         <div class="fsrs-bar">
           <span class="mono" style="font-size:.78rem;color:var(--ink-muted);align-self:center">FSRS Rate:</span>
@@ -110,6 +124,20 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
           index++;
           render();
         });
+      });
+    };
+
+    container.querySelector('#drill-check')?.addEventListener('click', showFeedback);
+    const mcqOpts = container.querySelectorAll('#medf-mcq-opts .mcq-opt');
+    mcqOpts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = parseInt(btn.dataset.opt, 10);
+        mcqOpts.forEach((b, i) => {
+          b.disabled = true;
+          if (i === it.answer) b.classList.add('is-correct');
+          else if (i === chosen) b.classList.add('is-wrong');
+        });
+        showFeedback();
       });
     });
     container.querySelector('#drill-next').addEventListener('click', () => { index++; render(); });
