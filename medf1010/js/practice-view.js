@@ -3,13 +3,12 @@ import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { LECTURES } from '../data/lectures-index.js';
 
 const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => {
-  const isMock = /Mock/i.test(it.source || '');
-  const isPP = !isMock && !!(it.ppYears?.length || /PP|Past Paper|202[0-5]|SAQ/i.test(it.source || ''));
+  const isPP = !!(it.ppYears?.length || /PP|Past Paper|202[0-5]|Part B/i.test(it.source || ''));
   return {
     ...it,
     qType: it.isSaq ? 'SAQ' : Array.isArray(it.options) ? 'MCQ' : 'Free Recall',
     isPP,
-    isMock
+    isMock: !isPP
   };
 });
 
@@ -52,7 +51,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
     `).join('');
     const statusOpts = [
       { id: 'pp', label: 'Past Paper' },
-      { id: 'mock', label: 'Mock Exam' },
+      { id: 'mock', label: 'Mock / Practice' },
       { id: 'saqpool', label: 'SAQ Pool (L06–L12)' },
       { id: 'mistakes', label: `Mistakes (${store.getMistakeIds().length})` },
       { id: 'due', label: 'Due' },
