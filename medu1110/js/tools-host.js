@@ -60,11 +60,11 @@ function applySystemPreset(viewer, systemId) {
   }
 }
 
-async function ensureViewer(canvas) {
+async function ensureViewer(canvas, callbacks = {}) {
   if (!activeLookup) activeLookup = new AnatomyLookup();
   await activeLookup.init();
   if (activeViewer) cleanupTools();
-  activeViewer = new AnatomyViewer(canvas, activeLookup, {});
+  activeViewer = new AnatomyViewer(canvas, activeLookup, callbacks);
   activeViewer.setStageTheme(getSettings().theme === 'light' ? 'studio' : 'dark');
   await activeViewer.loadAll();
   activeViewer.resize();
@@ -184,11 +184,73 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
             <option value="y">Transverse</option>
           </select>
           <input id="atlas-clip-range" type="range" min="-0.8" max="0.8" step="0.02" value="0" class="hidden" style="width:120px" />
+          <button class="stage-chip" id="atlas-reset-cam">Reset View</button>
         </div>
+        <div id="atlas-loading" class="atlas-loading-pill">Loading 3D Z-Anatomy Atlas…</div>
+        <div id="atlas-hover-tip" class="atlas-hover-tip hidden"></div>
+        <aside id="atlas-inspector" class="atlas-inspector hidden" aria-live="polite"></aside>
         <canvas id="full-3d-canvas" class="stage-canvas"></canvas>
       </div>
     `;
-    const viewer = await ensureViewer(stage.querySelector('#full-3d-canvas'));
+    const loadEl = stage.querySelector('#atlas-loading');
+    const tipEl = stage.querySelector('#atlas-hover-tip');
+    const inspEl = stage.querySelector('#atlas-inspector');
+    let lastSelectedMesh = null;
+
+    const viewer = await ensureViewer(stage.querySelector('#full-3d-canvas'), {
+      onHover(info, x, y) {
+        if (!info || !info.label) {
+          tipEl.classList.add('hidden');
+          return;
+        }
+        tipEl.textContent = info.label;
+        tipEl.style.left = `${Math.min(x + 14, window.innerWidth - 220)}px`;
+        tipEl.style.top = `${Math.max(y - 34, 60)}px`;
+        tipEl.classList.remove('hidden');
+      },
+      onSelect(info, mesh) {
+        lastSelectedMesh = mesh || null;
+        if (!info) {
+          inspEl.classList.add('hidden');
+          return;
+        }
+        const notes = info.clinical || info.summary || info.description || '';
+        inspEl.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+            <div>
+              ${info.system ? `<div class="mono" style="font-size:.68rem;color:var(--accent);font-weight:600;text-transform:uppercase">${info.system}</div>` : ''}
+              <div style="font-weight:700;font-size:.96rem;margin-top:2px">${info.label || info.key || 'Structure'}</div>
+            </div>
+            <button class="btn btn-sm btn-ghost" id="insp-clear" style="padding:2px 6px">×</button>
+          </div>
+          ${notes ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--stage-muted);line-height:1.45">${notes}</p>` : ''}
+          <div style="display:flex;gap:6px;margin-top:10px">
+            <button class="btn btn-sm btn-primary" id="insp-focus">Focus</button>
+            <button class="btn btn-sm btn-secondary" id="insp-reset">Reset</button>
+          </div>
+        `;
+        inspEl.classList.remove('hidden');
+        inspEl.querySelector('#insp-clear')?.addEventListener('click', () => {
+          viewer.clearSelection();
+          inspEl.classList.add('hidden');
+        });
+        inspEl.querySelector('#insp-focus')?.addEventListener('click', () => {
+          if (lastSelectedMesh) viewer.focusOnMesh?.(lastSelectedMesh);
+        });
+        inspEl.querySelector('#insp-reset')?.addEventListener('click', () => {
+          viewer.clearSelection();
+          viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
+          inspEl.classList.add('hidden');
+        });
+      }
+    });
+    if (loadEl) loadEl.remove();
+
+    stage.querySelector('#atlas-reset-cam')?.addEventListener('click', () => {
+      viewer.clearSelection();
+      inspEl.classList.add('hidden');
+      viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
+    });
     stage.querySelectorAll('[data-alayer]').forEach(btn => {
       btn.addEventListener('click', () => {
         btn.classList.toggle('is-active');

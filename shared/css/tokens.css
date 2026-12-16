@@ -34,6 +34,8 @@
   --btn-primary-bg: #145E6E;
   --btn-primary-hover: #0E4855;
   --btn-primary-ink: #FFFFFF;
+  --btn-sec-bg: #FFFFFF;
+  --btn-sec-hover: #F2F1EC;
 
   /* Semantic Tokens */
   --sage: #1B6B56;
@@ -57,7 +59,7 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
-  --topbar-h: 56px;
+  --topbar-h: 50px;
 }
 
 html.dark {
@@ -81,6 +83,8 @@ html.dark {
   --btn-primary-bg: #176D80;
   --btn-primary-hover: #1E8298;
   --btn-primary-ink: #FFFFFF;
+  --btn-sec-bg: rgba(255, 255, 255, 0.06);
+  --btn-sec-hover: rgba(255, 255, 255, 0.11);
 
   --sage: #5CD0AF;
   --sage-soft: rgba(82, 189, 159, 0.14);
@@ -110,6 +114,8 @@ html.dark {
   --btn-primary-bg: #145E6E;
   --btn-primary-hover: #0E4855;
   --btn-primary-ink: #FFFFFF;
+  --btn-sec-bg: #FFFFFF;
+  --btn-sec-hover: #F2F1EC;
 }
 html.dark[data-course="medu1110"] {
   --accent: #5CD6EB;

@@ -54,9 +54,24 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     </button>
   `).join('');
 
-  const assistBtns = (unit.assistTools || []).map((t, i) => `
+  const simTool = (unit.assistTools || []).find(t => t.type === 'simulator');
+  const assistToolsFiltered = (unit.assistTools || []).filter(t => t.type !== 'simulator');
+  const assistBtns = assistToolsFiltered.map((t, i) => `
     <button class="btn btn-sm btn-secondary" data-assist-idx="${i}">${t.label}</button>
   `).join('');
+
+  const inlineLabHtml = simTool ? `
+    <section class="native-stage-card" id="sec-lab">
+      <div class="native-stage-head">
+        <div>
+          <span class="pill pill-accent" style="margin-right:6px">Interactive Organ Lab</span>
+          <strong style="font-size:.94rem">${simTool.label}</strong>
+        </div>
+        <button class="btn btn-sm btn-primary" id="btn-inline-lab-toggle">Launch Lab</button>
+      </div>
+      <div id="medu-inline-lab-body" class="hidden" style="padding:14px;background:var(--bg-ground);color:var(--ink-primary)"></div>
+    </section>
+  ` : '';
 
   const figuresHtml = (unit.figures || []).length ? `
     <section class="note-section" id="sec-figures">
@@ -168,6 +183,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           <div class="sec-jump-strip">
             <button class="sec-jump-pill" data-jump="#sec-radar">Exam Radar</button>
             ${(unit.figures || []).length ? `<button class="sec-jump-pill" data-jump="#sec-figures">Figures</button>` : ''}
+            ${simTool ? `<button class="sec-jump-pill" data-jump="#sec-lab">Lab</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-notes">Notes</button>
             <button class="sec-jump-pill" data-jump="#sec-practical">Practical</button>
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" style="margin-left:auto">
@@ -183,6 +199,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           ${radarHtml}
           ${figuresHtml}
           ${schematicHtml}
+          ${inlineLabHtml}
           <div id="sec-notes">${sectionsHtml}</div>
           ${seniorHtml}
           ${renderCrossLinksHtml('medu1110', unit.id)}
@@ -262,9 +279,28 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     await host.mountSplitTool(drawerBody, tool);
   }
 
+  const inlineLabBtn = container.querySelector('#btn-inline-lab-toggle');
+  const inlineLabBody = container.querySelector('#medu-inline-lab-body');
+  if (inlineLabBtn && inlineLabBody && simTool) {
+    let labOpen = false;
+    let labMounted = false;
+    inlineLabBtn.addEventListener('click', async () => {
+      labOpen = !labOpen;
+      inlineLabBody.classList.toggle('hidden', !labOpen);
+      inlineLabBtn.textContent = labOpen ? 'Hide Lab' : 'Launch Lab';
+      inlineLabBtn.className = `btn btn-sm ${labOpen ? 'btn-secondary' : 'btn-primary'}`;
+      if (labOpen && !labMounted) {
+        labMounted = true;
+        inlineLabBody.innerHTML = `<div style="padding:16px;color:var(--ink-muted)">Loading ${simTool.label}…</div>`;
+        const host = await import('./tools-host.js');
+        await host.mountSplitTool(inlineLabBody, simTool);
+      }
+    });
+  }
+
   container.querySelectorAll('[data-assist-idx]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const tool = unit.assistTools[parseInt(btn.dataset.assistIdx, 10)];
+      const tool = assistToolsFiltered[parseInt(btn.dataset.assistIdx, 10)];
       if (tool) openAssist(tool);
     });
   });

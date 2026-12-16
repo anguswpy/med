@@ -50,6 +50,32 @@ export function initCommandPalette(currentCourseId = 'all') {
   let currentMatches = [];
   let isOpen = false;
 
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function getMatchPreview(item, q) {
+  if (!q) return escapeHtml(item.sub || '');
+  const sources = [
+    ...(item.sections || []),
+    ...(item.sub ? [{ label: '', text: item.sub }] : []),
+    ...(item.keywords ? [{ label: '', text: item.keywords }] : [])
+  ];
+  for (const src of sources) {
+    const raw = src.text || '';
+    const idx = raw.toLowerCase().indexOf(q);
+    if (idx === -1) continue;
+    const start = Math.max(0, idx - 38);
+    const end = Math.min(raw.length, idx + q.length + 66);
+    const pre = (start > 0 ? '…' : '') + escapeHtml(raw.slice(start, idx));
+    const hit = `<mark class="cmd-hit">${escapeHtml(raw.slice(idx, idx + q.length))}</mark>`;
+    const post = escapeHtml(raw.slice(idx + q.length, end)) + (end < raw.length ? '…' : '');
+    const prefix = src.label ? `<strong>${escapeHtml(src.label)}</strong> · ` : '';
+    return `${prefix}${pre}${hit}${post}`;
+  }
+  return escapeHtml(item.sub || '');
+}
+
   async function renderResults() {
     const all = await loadSearchIndex();
     const q = input.value.trim().toLowerCase();
@@ -69,11 +95,11 @@ export function initCommandPalette(currentCourseId = 'all') {
     }
     resultsEl.innerHTML = currentMatches.map((it, idx) => `
       <a class="cmd-item ${idx === 0 ? 'is-selected' : ''}" href="${it.href}" data-idx="${idx}">
-        <div>
-          <div class="cmd-item-title">${it.title}</div>
-          <div class="cmd-item-sub">${it.sub || ''}</div>
+        <div style="min-width:0;flex:1">
+          <div class="cmd-item-title">${escapeHtml(it.title)}</div>
+          <div class="cmd-item-sub">${getMatchPreview(it, q)}</div>
         </div>
-        <span class="cmd-badge">${it.course.toUpperCase()} · ${it.kind}</span>
+        <span class="cmd-badge">${escapeHtml(it.course.toUpperCase())} · ${escapeHtml(it.badge || it.kind)}</span>
       </a>
     `).join('');
   }
@@ -87,6 +113,7 @@ export function initCommandPalette(currentCourseId = 'all') {
     document.getElementById('settings-open-btn')?.setAttribute('aria-expanded', 'false');
 
     const trigger = document.getElementById('cmd-open-btn');
+    island.classList.add('is-morphing');
     if (trigger) {
       const r = trigger.getBoundingClientRect();
       island.style.transition = 'none';
@@ -135,12 +162,14 @@ export function initCommandPalette(currentCourseId = 'all') {
         if (!isOpen) {
           island.style.opacity = '0';
           island.style.pointerEvents = 'none';
+          island.classList.remove('is-morphing');
           trigger.style.visibility = '';
         }
       }, 260);
     } else {
       island.style.opacity = '0';
       island.style.pointerEvents = 'none';
+      island.classList.remove('is-morphing');
     }
   }
 

@@ -23,7 +23,7 @@ const shell = mountShell({
     { id: 'overview', label: 'Overview' },
     { id: 'study', label: 'Lecture' },
     { id: 'practice', label: 'Practice' },
-    { id: 'tools', label: '3D Atlas & Labs' }
+    { id: 'tools', label: '3D Atlas' }
   ],
   onTabChange: (tab) => switchTab(tab)
 });
