@@ -42,23 +42,23 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     <div class="native-stage-card">
       <div class="native-stage-head">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${switchPills}</div>
-        <span class="mono" id="medf-context-pill" style="font-size:.7rem;color:var(--stage-muted)">Drag: orbit · Scroll: zoom · Hover: inspect</span>
+        <div id="medf-legend-bar" class="medf-legend-bar hidden"></div>
       </div>
       <div class="native-stage-viewport" style="height:${height}">
         <canvas id="medf-native-canvas" class="stage-canvas"></canvas>
+        <div id="medf-telemetry-row" class="medf-telemetry-row hidden"></div>
         <div id="medf-hover-tip" class="medf-hover-card hidden"></div>
       </div>
-      <div class="native-stage-controls" id="medf-native-dock"></div>
-      <div id="medf-telemetry-row" class="medf-telemetry-row hidden"></div>
-      <div id="medf-legend-bar" class="medf-legend-bar hidden"></div>
-      <div id="medf-tour-bar" class="medf-tour-bar hidden"></div>
+      <div class="sim-dock">
+        <div class="native-stage-controls" id="medf-native-dock"></div>
+        <div id="medf-tour-bar" class="sim-guided-inline hidden"></div>
+      </div>
     </div>
   `;
 
   const canvas = container.querySelector('#medf-native-canvas');
   const tip = container.querySelector('#medf-hover-tip');
   const dock = container.querySelector('#medf-native-dock');
-  const ctxPill = container.querySelector('#medf-context-pill');
   const telEl = container.querySelector('#medf-telemetry-row');
   const legEl = container.querySelector('#medf-legend-bar');
   const tourEl = container.querySelector('#medf-tour-bar');
@@ -67,6 +67,8 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
   let playBtnEl = null;
   let lastTickUi = 0;
   let isScrubbing = false;
+  let lastIsPlaying = null;
+  let hasTimeline = false;
 
   const stopScrubbing = () => { isScrubbing = false; };
   window.addEventListener('pointerup', stopScrubbing);
@@ -91,27 +93,30 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     return best;
   }
 
-  function syncTimelineUi() {
+  function syncTimelineUi(force = false) {
     if (!activeMgr || !activeSim) return;
     const t = Math.round(activeMgr.state.time ?? 0);
-    if (scrubInput && !isScrubbing && document.activeElement !== scrubInput) {
+    if (hasTimeline && scrubInput && !isScrubbing && document.activeElement !== scrubInput) {
       scrubInput.value = String(Math.min(1000, Math.max(0, t)));
     }
-    const isPlaying = !activeMgr.paused && (activeMgr.state.running !== false) && t < 1000;
-    if (playBtnEl) {
-      playBtnEl.innerHTML = isPlaying ? `${ICONS.pause} <span>Pause</span>` : `${ICONS.play} <span>Play</span>`;
+    const isPlaying = !activeMgr.paused && (activeMgr.state.running !== false) && (!hasTimeline || t < 1000);
+    if (playBtnEl && (force || isPlaying !== lastIsPlaying)) {
+      lastIsPlaying = isPlaying;
+      playBtnEl.innerHTML = isPlaying ? ICONS.pause : ICONS.play;
+      playBtnEl.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
+      playBtnEl.title = isPlaying ? 'Pause simulation' : 'Play simulation';
       playBtnEl.classList.toggle('is-active', isPlaying);
     }
     const tour = activeSim.guidedTour || [];
     if (tour.length) {
       const idx = getActiveTourIdx();
-      tourEl.querySelectorAll('.sim-step-dot').forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      dock.querySelectorAll('.sim-step-dot').forEach((d, i) => d.classList.toggle('is-active', i === idx));
       const step = tour[idx];
       const titleEl = tourEl.querySelector('[data-gtitle]');
       const bodyEl = tourEl.querySelector('[data-gbody]');
-      const badgeEl = tourEl.querySelector('[data-gbadge]');
-      if (step && titleEl && bodyEl && badgeEl) {
-        badgeEl.textContent = `Step ${idx + 1}/${tour.length}`;
+      const badgeEl = dock.querySelector('[data-gbadge]') || tourEl.querySelector('[data-gbadge]');
+      if (step && titleEl && bodyEl) {
+        if (badgeEl) badgeEl.textContent = `${idx + 1}/${tour.length}`;
         titleEl.textContent = step.title;
         bodyEl.textContent = step.body;
       }
@@ -170,6 +175,19 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     legEl.classList.remove('hidden');
   }
 
+  function jumpToTourStep(nextIdx) {
+    const tour = activeSim?.guidedTour || [];
+    const target = tour[nextIdx];
+    if (!target || !activeMgr) return;
+    activeMgr.paused = true;
+    activeMgr.state.running = false;
+    activeMgr.setState({ time: target.time });
+    if (target.scenario) activeMgr.setState({ scenario: target.scenario });
+    if (target.camera) activeMgr.focusCamera(target.camera.position, target.camera.target);
+    renderTelemetry();
+    syncTimelineUi(true);
+  }
+
   function renderGuidedLearning() {
     const tour = activeSim?.guidedTour || [];
     if (!tour.length) {
@@ -179,46 +197,22 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     }
     const idx = Math.max(0, getActiveTourIdx());
     const step = tour[idx];
-    tourEl.className = 'sim-guided-card';
+    tourEl.classList.remove('hidden');
     tourEl.innerHTML = `
-      <div style="flex:1;min-width:220px">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
-          <span class="pill pill-accent" data-gbadge>Step ${idx + 1}/${tour.length}</span>
-          <strong style="font-size:.86rem" data-gtitle>${step.title}</strong>
-        </div>
-        <div style="font-size:.8rem;color:var(--stage-muted);line-height:1.45" data-gbody>${step.body}</div>
-      </div>
-      <div style="display:flex;gap:6px;flex-shrink:0">
-        <button class="stage-chip" id="sim-g-prev">← Prev</button>
-        <button class="stage-chip" id="sim-g-next">Next →</button>
-      </div>
+      <strong style="font-size:.82rem;color:var(--stage-ink)" data-gtitle>${step.title}</strong>
+      <span style="font-size:.79rem;color:var(--stage-muted);line-height:1.4" data-gbody>${step.body}</span>
     `;
-    const jumpTo = (nextIdx) => {
-      const target = tour[nextIdx];
-      if (!target || !activeMgr) return;
-      activeMgr.paused = true;
-      activeMgr.state.running = false;
-      activeMgr.setState({ time: target.time });
-      if (target.scenario) activeMgr.setState({ scenario: target.scenario });
-      if (target.camera) activeMgr.focusCamera(target.camera.position, target.camera.target);
-      renderTelemetry();
-      syncTimelineUi();
-    };
-    tourEl.querySelector('#sim-g-prev')?.addEventListener('click', () => {
-      const cur = Math.max(0, getActiveTourIdx());
-      jumpTo((cur - 1 + tour.length) % tour.length);
-    });
-    tourEl.querySelector('#sim-g-next')?.addEventListener('click', () => {
-      const cur = Math.max(0, getActiveTourIdx());
-      jumpTo((cur + 1) % tour.length);
-    });
   }
 
   function buildControls() {
     dock.innerHTML = '';
+    lastIsPlaying = null;
     const sim = activeSim;
     const mgr = activeMgr;
     if (!sim || !mgr) return;
+
+    const tour = sim.guidedTour || [];
+    hasTimeline = ('time' in (sim.defaultState || {})) || tour.some(s => s.time > 0);
 
     if (Array.isArray(sim.scenarios) && sim.scenarios.length) {
       const scWrap = document.createElement('div');
@@ -239,65 +233,84 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     tl.className = 'sim-timeline-bar';
 
     playBtnEl = document.createElement('button');
-    playBtnEl.className = 'stage-chip is-active';
+    playBtnEl.id = 'sim-play-btn';
+    playBtnEl.type = 'button';
+    playBtnEl.className = 'sim-play-btn is-active';
     playBtnEl.addEventListener('click', () => {
-      const atEnd = (mgr.state.time ?? 0) >= 995;
+      const atEnd = hasTimeline && (mgr.state.time ?? 0) >= 995;
       if (atEnd) {
         mgr.setState({ time: 0, running: true });
         mgr.paused = false;
       } else {
         const currentlyPlaying = !mgr.paused && mgr.state.running !== false;
-        mgr.paused = currentlyPlaying;
-        mgr.state.running = !currentlyPlaying;
+        const nextPlaying = !currentlyPlaying;
+        mgr.paused = !nextPlaying;
+        mgr.state.running = nextPlaying;
+        if (typeof sim.applyState === 'function') sim.applyState(mgr.state);
       }
-      syncTimelineUi();
+      syncTimelineUi(true);
     });
     tl.appendChild(playBtnEl);
 
-    const scrubWrap = document.createElement('div');
-    scrubWrap.className = 'sim-scrub-wrap';
-    scrubInput = document.createElement('input');
-    scrubInput.type = 'range';
-    scrubInput.className = 'sim-scrub-range';
-    scrubInput.min = '0';
-    scrubInput.max = '1000';
-    scrubInput.step = '1';
-    scrubInput.value = String(Math.round(mgr.state.time ?? 0));
-    scrubInput.setAttribute('aria-label', 'Simulation Progress');
-    const beginScrub = () => { isScrubbing = true; };
-    scrubInput.addEventListener('pointerdown', beginScrub);
-    scrubInput.addEventListener('mousedown', beginScrub);
-    scrubInput.addEventListener('touchstart', beginScrub, { passive: true });
-    scrubInput.addEventListener('input', () => {
-      mgr.paused = true;
-      mgr.state.running = false;
-      mgr.setState({ time: parseFloat(scrubInput.value) });
-      renderTelemetry();
-      syncTimelineUi();
-    });
-    scrubWrap.appendChild(scrubInput);
-
-    const tour = sim.guidedTour || [];
-    if (tour.length) {
-      const dots = document.createElement('div');
-      dots.className = 'sim-step-dots';
-      dots.innerHTML = tour.map((st, i) => `<button type="button" class="sim-step-dot" data-sdot="${i}" title="${st.title}">${i + 1}</button>`).join('');
-      dots.querySelectorAll('[data-sdot]').forEach(btn => btn.addEventListener('click', () => {
-        const st = tour[parseInt(btn.dataset.sdot, 10)];
-        if (!st) return;
+    if (hasTimeline) {
+      const scrubWrap = document.createElement('div');
+      scrubWrap.className = 'sim-scrub-wrap';
+      scrubInput = document.createElement('input');
+      scrubInput.type = 'range';
+      scrubInput.className = 'sim-scrub-range';
+      scrubInput.min = '0';
+      scrubInput.max = '1000';
+      scrubInput.step = '1';
+      scrubInput.value = String(Math.round(mgr.state.time ?? 0));
+      scrubInput.setAttribute('aria-label', 'Simulation Progress');
+      const beginScrub = () => { isScrubbing = true; };
+      scrubInput.addEventListener('pointerdown', beginScrub);
+      scrubInput.addEventListener('mousedown', beginScrub);
+      scrubInput.addEventListener('touchstart', beginScrub, { passive: true });
+      scrubInput.addEventListener('input', () => {
         mgr.paused = true;
         mgr.state.running = false;
-        mgr.setState({ time: st.time });
-        if (st.camera) mgr.focusCamera(st.camera.position, st.camera.target);
+        mgr.setState({ time: parseFloat(scrubInput.value) });
         renderTelemetry();
-        syncTimelineUi();
-      }));
-      scrubWrap.appendChild(dots);
+        syncTimelineUi(true);
+      });
+      scrubWrap.appendChild(scrubInput);
+
+      if (tour.length) {
+        const dots = document.createElement('div');
+        dots.className = 'sim-step-dots';
+        dots.innerHTML = tour.map((st, i) => `<button type="button" class="sim-step-dot" data-sdot="${i}" title="${st.title}">${i + 1}</button>`).join('');
+        dots.querySelectorAll('[data-sdot]').forEach(btn => btn.addEventListener('click', () => {
+          jumpToTourStep(parseInt(btn.dataset.sdot, 10));
+        }));
+        scrubWrap.appendChild(dots);
+      }
+      tl.appendChild(scrubWrap);
+    } else {
+      scrubInput = null;
     }
 
-    tl.appendChild(scrubWrap);
+    if (tour.length) {
+      const stepNav = document.createElement('div');
+      stepNav.className = 'sim-step-nav';
+      stepNav.innerHTML = `
+        <button type="button" class="stage-chip" id="sim-g-prev" title="Previous step">←</button>
+        <span class="mono sim-step-count" data-gbadge>1/${tour.length}</span>
+        <button type="button" class="stage-chip" id="sim-g-next" title="Next step">→</button>
+      `;
+      stepNav.querySelector('#sim-g-prev')?.addEventListener('click', () => {
+        const cur = Math.max(0, getActiveTourIdx());
+        jumpToTourStep((cur - 1 + tour.length) % tour.length);
+      });
+      stepNav.querySelector('#sim-g-next')?.addEventListener('click', () => {
+        const cur = Math.max(0, getActiveTourIdx());
+        jumpToTourStep((cur + 1) % tour.length);
+      });
+      tl.appendChild(stepNav);
+    }
+
     dock.appendChild(tl);
-    syncTimelineUi();
+    syncTimelineUi(true);
   }
 
   function loadLab(labKey) {
@@ -305,7 +318,6 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     activeSim = LABS_3D[labKey]();
     activeMgr.paused = false;
     activeMgr.loadModule(activeSim);
-    if (ctxPill && activeSim.contextPill) ctxPill.textContent = activeSim.contextPill;
     buildControls();
     renderTelemetry();
     renderLegend();

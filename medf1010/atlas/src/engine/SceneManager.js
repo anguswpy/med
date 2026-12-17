@@ -434,7 +434,7 @@ export class SceneManager {
     const dt = this.paused ? 0 : rawDt * this.speed;
     this.elapsed += dt;
 
-    if (this.activeModule?.update) {
+    if (!this.paused && this.activeModule?.update) {
       this.activeModule.update(dt, this.elapsed, this.state);
     }
     if (this.focusBeacon.visible) {

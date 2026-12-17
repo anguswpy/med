@@ -59,31 +59,43 @@
 }
 
 .medf-telemetry-row {
-  display: flex;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 8;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 8px 14px;
-  background: var(--stage-surface);
-  border-top: 1px solid var(--stage-border);
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--stage-surface) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid var(--stage-border);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+  max-width: calc(100% - 24px);
 }
 .medf-tel-item {
-  display: flex;
-  flex-direction: column;
-  padding: 4px 10px;
-  border-radius: 7px;
-  background: var(--stage-bg);
-  border: 1px solid var(--stage-border);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 0 4px;
+}
+.medf-tel-item + .medf-tel-item {
+  border-left: 1px solid var(--stage-border);
+  padding-left: 10px;
 }
 .medf-tel-val {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--stage-ink);
 }
 .medf-tel-lbl {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   text-transform: uppercase;
   color: var(--stage-muted);
 }
@@ -91,10 +103,9 @@
 .medf-legend-bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
-  padding: 8px 14px;
-  background: var(--stage-surface);
-  border-top: 1px solid var(--stage-border);
+  margin-left: auto;
 }
 .medf-leg-chip {
   display: inline-flex;
@@ -277,13 +288,51 @@
   border-color: var(--accent);
   font-weight: 700;
 }
-.sim-guided-card {
-  padding: 10px 14px;
+.sim-dock {
   background: var(--stage-surface);
   border-top: 1px solid var(--stage-border);
-  display: flex;
+}
+.sim-dock .native-stage-controls {
+  border-top: none;
+  padding: 10px 14px;
+}
+.sim-play-btn {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid var(--stage-border);
+  background: var(--stage-bg);
+  color: var(--stage-ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.sim-play-btn:active { transform: scale(0.95); }
+.sim-play-btn.is-active {
+  background: var(--btn-primary-bg, var(--accent));
+  border-color: transparent;
+  color: var(--btn-primary-ink, #fff);
+}
+.sim-step-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.sim-step-count {
+  font-size: 0.72rem;
+  color: var(--stage-muted);
+  min-width: 28px;
+  text-align: center;
+}
+.sim-guided-inline {
+  padding: 0 14px 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   flex-wrap: wrap;
 }
