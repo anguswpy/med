@@ -310,49 +310,54 @@ html.dark .tab-indicator {
   visibility: hidden;
   pointer-events: none;
   z-index: 105;
+  will-change: top, left, width, max-height, border-radius, opacity;
   transition:
-    top 0.34s var(--ease-spring),
-    left 0.34s var(--ease-spring),
-    width 0.34s var(--ease-spring),
-    max-height 0.34s var(--ease-spring),
-    border-radius 0.3s var(--ease-out),
-    opacity 0.15s var(--ease-out);
+    top 240ms cubic-bezier(0.32, 0.72, 0, 1) 25ms,
+    left 240ms cubic-bezier(0.32, 0.72, 0, 1) 25ms,
+    width 240ms cubic-bezier(0.32, 0.72, 0, 1) 25ms,
+    max-height 240ms cubic-bezier(0.32, 0.72, 0, 1) 25ms,
+    border-radius 220ms ease-out 25ms,
+    opacity 120ms ease-out 130ms;
+}
+.di-island.is-open {
+  transition:
+    top 300ms cubic-bezier(0.32, 0.72, 0, 1),
+    left 300ms cubic-bezier(0.32, 0.72, 0, 1),
+    width 300ms cubic-bezier(0.32, 0.72, 0, 1),
+    max-height 300ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 260ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 100ms ease-out;
 }
 .di-island.is-morphing,
 .di-island.is-open {
   visibility: visible;
 }
 
-.di-island .cmd-input-row {
+.di-content {
+  width: min(640px, calc(100vw - 24px));
   opacity: 0;
-  transform: translateY(4px);
-  white-space: nowrap;
-  overflow: hidden;
-  transition: opacity 0.14s ease 0s, transform 0.22s var(--ease-out);
+  transform: translateY(-3px) scale(0.988);
+  filter: blur(3px);
+  transform-origin: top center;
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 90ms ease-out,
+    transform 120ms ease-out,
+    filter 90ms ease-out;
 }
 
-.di-island .cmd-filters,
-.di-island .cmd-results {
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.14s ease 0s, transform 0.24s var(--ease-out);
-}
-
-.di-island.is-open .cmd-input-row {
+.di-island.is-open .di-content {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.18s ease 0.12s, transform 0.22s var(--ease-out) 0.1s;
-}
-
-.di-island.is-open .cmd-filters,
-.di-island.is-open .cmd-results {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.2s ease 0.14s, transform 0.24s var(--ease-out) 0.12s;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition:
+    opacity 210ms cubic-bezier(0.22, 1, 0.36, 1) 85ms,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1) 75ms,
+    filter 210ms ease-out 85ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .di-island, .di-backdrop { transition: opacity 0.12s ease !important; }
+  .di-island, .di-backdrop, .di-content { transition: opacity 0.12s ease !important; filter: none !important; transform: none !important; }
 }
 
 .cmd-input-row {

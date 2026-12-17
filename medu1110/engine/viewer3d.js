@@ -158,8 +158,7 @@ export class AnatomyViewer {
 
     this.scene = new THREE.Scene();
     this._isDarkTheme = document.documentElement.classList.contains('dark');
-    this.scene.background = new THREE.Color(this._isDarkTheme ? '#0C1016' : '#EFEEE9');
-    this._targetBg = this.scene.background.clone();
+    this.scene.background = null;
     this.ghostStyle = 'outline';
     this._fresnelMat = null;
 
@@ -169,8 +168,10 @@ export class AnatomyViewer {
     this.renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
+      alpha: true,
       powerPreference: 'high-performance'
     });
+    this.renderer.setClearColor(0x000000, 0);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
@@ -551,7 +552,6 @@ export class AnatomyViewer {
 
   setStageTheme(theme) {
     this._isDarkTheme = theme === 'dark';
-    this._targetBg = new THREE.Color(this._isDarkTheme ? '#0C1016' : '#EFEEE9');
     if (this._fresnelMat) {
       this._fresnelMat.uniforms.uColor.value.set(this._isDarkTheme ? '#8FA8C2' : '#4B5563');
     }
@@ -1315,18 +1315,6 @@ export class AnatomyViewer {
     const tick = () => {
       if (this._disposed) return;
       this._rafId = requestAnimationFrame(tick);
-      if (this._targetBg && this.scene.background) {
-        const dr = this._targetBg.r - this.scene.background.r;
-        const dg = this._targetBg.g - this.scene.background.g;
-        const db = this._targetBg.b - this.scene.background.b;
-        if (dr * dr + dg * dg + db * db > 0.00001) {
-          this.scene.background.lerp(this._targetBg, 0.14);
-          this._needsRender = true;
-        } else if (dr !== 0 || dg !== 0 || db !== 0) {
-          this.scene.background.copy(this._targetBg);
-          this._needsRender = true;
-        }
-      }
       if (this.animCam) {
         this.animCam.t = Math.min(1, this.animCam.t + 0.07);
         const ease = 1 - Math.pow(1 - this.animCam.t, 3);

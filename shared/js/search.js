@@ -28,16 +28,18 @@ export function initCommandPalette(currentCourseId = 'all') {
   island.setAttribute('role', 'dialog');
   island.setAttribute('aria-label', 'Search across MED courses');
   island.innerHTML = `
-    <div class="cmd-input-row">
-      <span style="display:inline-flex;color:var(--ink-secondary)">${ICONS.search}</span>
-      <input id="di-input" class="cmd-input" type="search" placeholder="Search lectures, 3D models, anatomy structures, SAQs…" autocomplete="off" />
-      <span class="kbd-hint">ESC</span>
+    <div class="di-content">
+      <div class="cmd-input-row">
+        <span style="display:inline-flex;color:var(--ink-secondary)">${ICONS.search}</span>
+        <input id="di-input" class="cmd-input" type="search" placeholder="Search lectures, 3D models, anatomy structures, SAQs…" autocomplete="off" />
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div class="cmd-filters">
+        <button class="cmd-chip is-active" data-scope="all">All Courses</button>
+        ${currentCourseId !== 'all' ? `<button class="cmd-chip" data-scope="${currentCourseId}">This Course (${currentCourseId.toUpperCase()})</button>` : ''}
+      </div>
+      <div id="di-results" class="cmd-results"></div>
     </div>
-    <div class="cmd-filters">
-      <button class="cmd-chip is-active" data-scope="all">All Courses</button>
-      ${currentCourseId !== 'all' ? `<button class="cmd-chip" data-scope="${currentCourseId}">This Course (${currentCourseId.toUpperCase()})</button>` : ''}
-    </div>
-    <div id="di-results" class="cmd-results"></div>
   `;
 
   document.body.appendChild(backdrop);
@@ -142,12 +144,13 @@ function getMatchPreview(item, q) {
     island.style.pointerEvents = 'auto';
     backdrop.classList.add('is-open');
     island.classList.add('is-open');
-    setTimeout(() => input.focus(), 100);
+    setTimeout(() => { if (isOpen) input.focus({ preventScroll: true }); }, 190);
   }
 
   function close() {
     if (!isOpen) return;
     isOpen = false;
+    input.blur();
     backdrop.classList.remove('is-open');
     island.classList.remove('is-open');
     const trigger = document.getElementById('cmd-open-btn');
@@ -165,7 +168,7 @@ function getMatchPreview(item, q) {
           island.classList.remove('is-morphing');
           trigger.style.visibility = '';
         }
-      }, 260);
+      }, 280);
     } else {
       island.style.opacity = '0';
       island.style.pointerEvents = 'none';
@@ -189,7 +192,7 @@ function getMatchPreview(item, q) {
     } else {
       navTimer = setTimeout(() => {
         window.location.href = target.href;
-      }, 230);
+      }, 260);
     }
   }
 

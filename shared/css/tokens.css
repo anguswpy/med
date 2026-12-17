@@ -46,8 +46,8 @@
   --crimson: #B42318;
   --crimson-soft: #FEF0EE;
 
-  /* 3D Viewport (Theme-Reactive: Light Studio) */
-  --stage-bg: #EFEEE9;
+  /* 3D Viewport (Theme-Reactive: Matches Page Ground) */
+  --stage-bg: var(--bg-ground);
   --stage-surface: #FFFFFF;
   --stage-border: rgba(20, 26, 31, 0.11);
   --stage-ink: #141A1F;
@@ -95,8 +95,8 @@ html.dark {
   --crimson: #FF857D;
   --crimson-soft: rgba(249, 112, 102, 0.14);
 
-  /* 3D Viewport (Theme-Reactive: Dark Studio) */
-  --stage-bg: #0C1016;
+  /* 3D Viewport (Theme-Reactive: Matches Page Ground) */
+  --stage-bg: var(--bg-ground);
   --stage-surface: #121821;
   --stage-border: rgba(242, 245, 247, 0.10);
   --stage-ink: #EDF2F5;
