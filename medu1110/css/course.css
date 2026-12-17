@@ -665,12 +665,14 @@
 .ca-layer-group:hover { opacity: 0.88; }
 .ca-layer-group.is-on {
   opacity: 1;
-  border-color: color-mix(in srgb, var(--lc, var(--accent)) 52%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lc, var(--accent)) 58%, transparent);
   background: color-mix(in srgb, var(--lc, var(--accent)) 18%, var(--stage-surface));
 }
-.ca-layer-group.is-ghost {
-  opacity: 0.74;
-  border-style: dashed;
+.ca-layer-group.is-ghost,
+.ca-layer-group.is-partial {
+  opacity: 0.86;
+  border: 1px dotted color-mix(in srgb, var(--lc, var(--accent)) 72%, transparent);
+  background: color-mix(in srgb, var(--lc, var(--accent)) 10%, var(--stage-surface));
 }
 
 .ca-layer-btn {
