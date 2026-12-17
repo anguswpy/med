@@ -196,7 +196,7 @@ export class AnatomyViewer {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.07;
     this.controls.minDistance = 0.12;
-    this.controls.maxDistance = 6.0;
+    this.controls.maxDistance = 3.6;
     this.controls.target.set(0, 0, 0);
 
     this._needsRender = true;
@@ -1425,7 +1425,8 @@ export class AnatomyViewer {
       this.renderer.render(this.scene, this.camera);
 
       if (this.cb.onPinsUpdate) {
-        if (!this.pinsEnabled || !this.pins.length) {
+        const camDist = this.camera.position.distanceTo(this.controls.target);
+        if (!this.pinsEnabled || !this.pins.length || camDist > 2.35) {
           this.cb.onPinsUpdate([]);
         } else {
           const w = this.canvas.clientWidth;
