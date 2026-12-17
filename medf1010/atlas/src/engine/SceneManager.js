@@ -385,6 +385,23 @@ export class SceneManager {
     if ('time' in patch) this.timeTween = null;
     this.state = { ...this.state, ...patch };
     if (this.activeModule?.applyState) this.activeModule.applyState(this.state);
+    if (this.activeModule?.update) this.activeModule.update(0, this.elapsed, this.state);
+  }
+
+  setSleeping(sleeping) {
+    if (sleeping) {
+      if (this._raf) {
+        cancelAnimationFrame(this._raf);
+        this._raf = null;
+      }
+      this._resizeObserver?.disconnect();
+      this.loadModule(null);
+    } else {
+      this._lastTime = performance.now();
+      if (!this._raf) {
+        this._raf = requestAnimationFrame((now) => this._loop(now));
+      }
+    }
   }
 
   setCameraImmediate(pos, target = [0, 0, 0]) {
@@ -425,6 +442,7 @@ export class SceneManager {
       const ease = 1 - Math.pow(1 - k, 2);
       this.state.time = this.timeTween.startTime + (this.timeTween.endTime - this.timeTween.startTime) * ease;
       if (this.activeModule?.applyState) this.activeModule.applyState(this.state);
+      if (this.activeModule?.update) this.activeModule.update(0, this.elapsed, this.state);
       if (k >= 1) this.timeTween = null;
     }
 

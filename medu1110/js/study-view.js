@@ -7,6 +7,7 @@ import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 let recallHide = false;
 let activePaneEl = null;
 let activeBlurBtnEl = null;
+let activeScrollHandler = null;
 
 document.addEventListener('keydown', e => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
@@ -274,10 +275,12 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   container.querySelector('#btn-quiz-unit').addEventListener('click', () => onPracticeUnit(unit.id));
 
   const prog = container.querySelector('#medu-read-prog');
-  window.addEventListener('scroll', () => {
+  if (activeScrollHandler) window.removeEventListener('scroll', activeScrollHandler);
+  activeScrollHandler = () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
     if (prog && h > 0) prog.style.width = `${Math.min(100, Math.round((window.scrollY / h) * 100))}%`;
-  }, { passive: true });
+  };
+  window.addEventListener('scroll', activeScrollHandler, { passive: true });
 
   const drawer = container.querySelector('#medu-assist-drawer');
   const drawerBody = container.querySelector('#assist-drawer-body');

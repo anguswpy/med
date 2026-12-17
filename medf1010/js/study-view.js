@@ -8,6 +8,7 @@ import { mountNative3DScene, mount2DLab, cleanupMedf3D } from './labs-host.js';
 let recallHide = false;
 let activePaneEl = null;
 let activeBlurBtnEl = null;
+let activeScrollHandler = null;
 
 document.addEventListener('keydown', e => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
@@ -333,14 +334,19 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   });
 
   const prog = container.querySelector('#medf-read-prog');
-  window.addEventListener('scroll', () => {
+  if (activeScrollHandler) window.removeEventListener('scroll', activeScrollHandler);
+  activeScrollHandler = () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
     if (prog && h > 0) prog.style.width = `${Math.min(100, Math.round((window.scrollY / h) * 100))}%`;
-  }, { passive: true });
+  };
+  window.addEventListener('scroll', activeScrollHandler, { passive: true });
 
   const inline3d = container.querySelector('#medf-inline-3d');
   if (inline3d && (lec.scenes || []).length) {
-    mountNative3DScene(inline3d, { scenes: lec.scenes, initialLab: lec.scenes[0].lab, height: '380px' });
+    requestAnimationFrame(() => {
+      if (!inline3d.isConnected) return;
+      mountNative3DScene(inline3d, { scenes: lec.scenes, initialLab: lec.scenes[0].lab, height: '380px' });
+    });
   }
   const inline2d = container.querySelector('#medf-inline-2d');
   if (inline2d && lec.lab2d) {

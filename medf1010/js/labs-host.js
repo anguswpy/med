@@ -10,6 +10,8 @@ const LAB_LOADERS = {
   CellCycleLab: () => import('../atlas/src/labs2d/CellCycleLab.js')
 };
 
+let persistentMgr = null;
+let persistentCanvas = null;
 let activeMgr = null;
 let activeSim = null;
 let scrubCleanup = null;
@@ -19,10 +21,10 @@ export function cleanupMedf3D() {
     try { scrubCleanup(); } catch { /* ignore */ }
     scrubCleanup = null;
   }
-  if (activeMgr) {
-    try { activeMgr.dispose(); } catch { /* ignore */ }
-    activeMgr = null;
+  if (persistentMgr) {
+    try { persistentMgr.setSleeping(true); } catch { /* ignore */ }
   }
+  activeMgr = null;
   activeSim = null;
 }
 
@@ -44,8 +46,7 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${switchPills}</div>
         <div id="medf-legend-bar" class="medf-legend-bar hidden"></div>
       </div>
-      <div class="native-stage-viewport" style="height:${height}">
-        <canvas id="medf-native-canvas" class="stage-canvas"></canvas>
+      <div class="native-stage-viewport" id="medf-stage-viewport" style="height:${height}">
         <div id="medf-telemetry-row" class="medf-telemetry-row hidden"></div>
         <div id="medf-hover-tip" class="medf-hover-card hidden"></div>
       </div>
@@ -56,7 +57,7 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     </div>
   `;
 
-  const canvas = container.querySelector('#medf-native-canvas');
+  const viewport = container.querySelector('#medf-stage-viewport');
   const tip = container.querySelector('#medf-hover-tip');
   const dock = container.querySelector('#medf-native-dock');
   const telEl = container.querySelector('#medf-telemetry-row');
@@ -128,23 +129,34 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     }
   }
 
-  activeMgr = new SceneManager(
-    canvas,
-    () => {
-      const now = performance.now();
-      if (now - lastTickUi < 120) return;
-      lastTickUi = now;
-      renderTelemetry();
-      syncTimelineUi();
-    },
-    (info) => {
-      if (!info) { tip.classList.add('hidden'); return; }
-      const title = info.title || info.name || '';
-      const body = info.body || info.desc || '';
-      tip.classList.remove('hidden');
-      tip.innerHTML = `<strong>${title}</strong>${body ? `<div style="color:var(--stage-muted);margin-top:3px;line-height:1.4">${body}</div>` : ''}`;
-    }
-  );
+  const onTickHandler = () => {
+    const now = performance.now();
+    if (now - lastTickUi < 120) return;
+    lastTickUi = now;
+    renderTelemetry();
+    syncTimelineUi();
+  };
+  const onHoverHandler = (info) => {
+    if (!info) { tip.classList.add('hidden'); return; }
+    const title = info.title || info.name || '';
+    const body = info.body || info.desc || '';
+    tip.classList.remove('hidden');
+    tip.innerHTML = `<strong>${title}</strong>${body ? `<div style="color:var(--stage-muted);margin-top:3px;line-height:1.4">${body}</div>` : ''}`;
+  };
+
+  if (!persistentMgr) {
+    persistentCanvas = document.createElement('canvas');
+    persistentCanvas.id = 'medf-native-canvas';
+    persistentCanvas.className = 'stage-canvas';
+    viewport.prepend(persistentCanvas);
+    persistentMgr = new SceneManager(persistentCanvas, onTickHandler, onHoverHandler);
+  } else {
+    persistentMgr.onTick = onTickHandler;
+    persistentMgr.onHover = onHoverHandler;
+    persistentMgr.mountTo(viewport);
+    persistentMgr.setSleeping(false);
+  }
+  activeMgr = persistentMgr;
 
   function renderTelemetry() {
     if (!activeSim?.getTelemetry || !activeMgr) {
