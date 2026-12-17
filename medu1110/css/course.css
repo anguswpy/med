@@ -70,6 +70,8 @@
 
 /* 3D & Simulator Full-Stage */
 .tools-shell {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   height: calc(100vh - var(--topbar-h));
@@ -85,7 +87,9 @@
   gap: 10px;
   padding: 12px 20px;
   background: transparent;
-  border-bottom: 1px solid var(--border-rule);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
 }
 
 .tools-toolbar-extra {
