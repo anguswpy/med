@@ -16,7 +16,8 @@ const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => {
 export function renderPracticeView(container, { store, mode = 'drill', topicFilter = 'all', onHudUpdate }) {
   const selTopics = new Set(topicFilter !== 'all' ? [topicFilter] : LECTURES.map(l => l.id));
   const selTypes = new Set(mode === 'saq' ? ['SAQ'] : ['MCQ', 'SAQ', 'Free Recall']);
-  const selStatus = new Set(); // 'pp', 'saqpool', 'mistakes', 'due', 'unseen'
+  const selSources = new Set(['pp', 'mock']);
+  const selStatus = new Set(); // optional: 'saqpool', 'mistakes', 'due', 'unseen'
   let blueprintOpen = false;
   let shuffled = false;
   let index = 0;
@@ -27,11 +28,13 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
   function getDeck() {
     const mIds = new Set(store.getMistakeIds());
     const dIds = new Set(store.getDueIds(ALL_ITEMS.map(i => i.id)));
-    let list = ALL_ITEMS.filter(it => selTopics.has(it.topicId) && selTypes.has(it.qType));
+    let list = ALL_ITEMS.filter(it =>
+      selTopics.has(it.topicId) &&
+      selTypes.has(it.qType) &&
+      ((selSources.has('pp') && it.isPP) || (selSources.has('mock') && it.isMock))
+    );
     if (selStatus.size > 0) {
       list = list.filter(it => {
-        if (selStatus.has('pp') && it.isPP) return true;
-        if (selStatus.has('mock') && it.isMock) return true;
         if (selStatus.has('saqpool') && ['L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12'].includes(it.topicId)) return true;
         if (selStatus.has('mistakes') && mIds.has(it.id)) return true;
         if (selStatus.has('due') && dIds.has(it.id)) return true;
@@ -44,22 +47,40 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
   }
 
   function renderPanel(deckLen) {
+    const mIds = new Set(store.getMistakeIds());
+    const dIds = new Set(store.getDueIds(ALL_ITEMS.map(i => i.id)));
+    const ppCount = ALL_ITEMS.filter(i => i.isPP).length;
+    const mockCount = ALL_ITEMS.filter(i => i.isMock).length;
+    const unseenCount = ALL_ITEMS.filter(i => !store.state.cards[i.id]).length;
+
     const chPills = LECTURES.map(l => `
       <button class="ch-pill ${selTopics.has(l.id) ? 'is-active' : ''}" data-ftop="${l.id}">${l.code}</button>
     `).join('');
     const typePills = ['MCQ', 'SAQ', 'Free Recall'].map(t => `
       <button class="ch-pill ${selTypes.has(t) ? 'is-active' : ''}" data-ftype="${t}">${t}</button>
     `).join('');
+    const sourcePills = [
+      { id: 'pp', label: `Past Paper (${ppCount})` },
+      { id: 'mock', label: `Mock (${mockCount})` }
+    ].map(s => `
+      <button class="ch-pill ${selSources.has(s.id) ? 'is-active' : ''}" data-fsrc="${s.id}">${s.label}</button>
+    `).join('');
     const statusOpts = [
-      { id: 'pp', label: 'Past Paper' },
-      { id: 'mock', label: 'Mock / Practice' },
       { id: 'saqpool', label: 'SAQ Pool (L06–L12)' },
-      { id: 'mistakes', label: `Mistakes (${store.getMistakeIds().length})` },
-      { id: 'due', label: 'Due' },
-      { id: 'unseen', label: 'Unseen' }
+      { id: 'mistakes', label: `Mistakes (${mIds.size})` },
+      { id: 'due', label: `Due (${dIds.size})` },
+      { id: 'unseen', label: `Unseen (${unseenCount})` }
     ];
     const statusPills = statusOpts.map(s => `
       <button class="ch-pill ${selStatus.has(s.id) ? 'is-active' : ''}" data-fstat="${s.id}">${s.label}</button>
+    `).join('');
+
+    const lecBarsHtml = LECTURES.map(l => `
+      <div class="bp-bar-row">
+        <span class="bp-bar-lbl">${l.code} · ${(l.shortTitle || l.title).split('(')[0].trim()}</span>
+        <div class="bp-bar-track"><div class="bp-bar-fill ${l.saqPool ? 'is-high' : ''}" style="width:${Math.round((l.mcqs / 7) * 100)}%"></div></div>
+        <span class="bp-bar-val">${l.mcqs} MCQs${l.saqPool ? ' + SAQ' : ''}</span>
+      </div>
     `).join('');
 
     return `
@@ -75,10 +96,11 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
         <div class="ctx-inner">
           <div class="callout-card is-radar" style="margin-bottom:0">
             <div class="callout-title" style="color:var(--accent)">CUHK MEDF1010 Written Exam Breakdown</div>
-            <div style="font-size:.88rem;color:var(--ink-secondary);margin-bottom:12px">
-              <strong>Part A (60 MCQs, 60%):</strong> L01–L04 (2 each), L05 (3), L06–L12 (7 each = 49 MCQs).<br/>
-              <strong>Part B (4×10m SAQs, 40%):</strong> Selected exclusively from <strong>L06–L12</strong>; Tutorials 1–3 guide SAQ application style.
+            <div class="bp-split-bar" aria-label="Assessment Split">
+              <div class="bp-split-seg is-primary" style="width:60%">Part A: 60 MCQs (60%)</div>
+              <div class="bp-split-seg is-secondary" style="width:40%">Part B: 4×10m SAQs (40% · L06–L12)</div>
             </div>
+            <div class="bp-chart">${lecBarsHtml}</div>
             <div style="overflow-x:auto">
               <table class="med-table">
                 <thead><tr><th>Lecture</th><th>Topic</th><th>MCQs</th><th>SAQ Eligibility</th></tr></thead>
@@ -114,7 +136,9 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
         </div>
         <div class="filter-row">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
-            <span class="filter-label">Filter</span>
+            <span class="filter-label">Source</span>
+            ${sourcePills}
+            <span class="filter-label" style="margin-left:10px">Status</span>
             ${statusPills}
           </div>
           <div class="mono" style="display:flex;align-items:center;gap:12px;font-size:.78rem">
@@ -279,6 +303,11 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
     }));
     container.querySelector('#type-all-on').addEventListener('click', () => { ['MCQ', 'SAQ', 'Free Recall'].forEach(t => selTypes.add(t)); index = 0; render(); });
     container.querySelector('#type-all-off').addEventListener('click', () => { selTypes.clear(); index = 0; render(); });
+    container.querySelectorAll('[data-fsrc]').forEach(b => b.addEventListener('click', () => {
+      const s = b.dataset.fsrc;
+      if (selSources.has(s)) selSources.delete(s); else selSources.add(s);
+      index = 0; render();
+    }));
     container.querySelectorAll('[data-fstat]').forEach(b => b.addEventListener('click', () => {
       const s = b.dataset.fstat;
       if (selStatus.has(s)) selStatus.delete(s); else selStatus.add(s);

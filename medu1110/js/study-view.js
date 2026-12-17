@@ -79,14 +79,15 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   const sectionsHtml = (unit.sections || []).map((sec, idx) => {
     const readKey = `${unit.id}_${idx}`;
     const secFigs = (unit.figures || []).filter(f => (f.secIdx ?? 0) === idx);
-    const tableHtml = sec.table ? `
+    const secTables = sec.tables || (sec.table ? [sec.table] : []);
+    const tableHtml = secTables.map(tbl => `
       <div style="overflow-x:auto;margin-top:12px">
         <table class="med-table">
-          <thead><tr>${(sec.table.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
-          <tbody>${(sec.table.rows || []).map(r => `<tr>${r.map(c => `<td>${formatCloze(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+          <thead><tr>${(tbl.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${(tbl.rows || []).map(r => `<tr>${r.map(c => `<td>${formatCloze(c)}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
       </div>
-    ` : '';
+    `).join('');
     const figsHtml = secFigs.length ? `
       <div class="sec-figures-wrap">
         <div class="figures-grid">
@@ -253,7 +254,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
         title: sec.title,
         cite: sec.cite || '',
         bullets: sec.bullets || [],
-        table: sec.table || null,
+        tables: sec.tables || (sec.table ? [sec.table] : []),
         figures: (u.figures || []).filter(f => (f.secIdx ?? 0) === idx),
         pearl: sec.pearl || null
       })),

@@ -35,20 +35,28 @@ export const UNIT = {
       title: 'Anatomical Position & Directional Pairs',
       cite: 'Micromodule 00',
       bullets: [
-        'Standard {{anatomical position}}: standing upright, eyes forward, upper limbs at sides, {{palms facing anteriorly}} (supinated), feet together.',
-        '{{Superior (cranial)}} vs. {{Inferior (caudal)}}: toward head vs. toward feet; {{Anterior (ventral)}} vs. {{Posterior (dorsal)}}: front vs. back.',
-        '{{Medial}} vs. {{Lateral}}: closer to vs. farther from the median plane (e.g., lung hilum is on the {{medial surface}}).',
-        '{{Proximal}} vs. {{Distal}}: closer to vs. farther from the point of origin or trunk attachment (used for limbs and branching vessels like the aorta).'
+        'Standard {{anatomical position}}: standing upright, eyes forward, upper limbs at sides, {{palms facing anteriorly}} (supinated), feet together.'
       ],
-      table: {
-        headers: ['Plane', 'Divides Body Into', 'Classic Exam View'],
-        rows: [
-          ['{{Mid-sagittal (Median)}}', 'Equal left and right halves', 'Medial brain view (thalamus, hypothalamus, midbrain, corpus callosum)'],
-          ['{{Parasagittal}}', 'Unequal left and right parts', 'Off-midline organ slices (e.g. kidney/lung parasagittal)'],
-          ['{{Coronal (Frontal)}}', 'Anterior and posterior parts', 'Nasal septum & conchae; male/female urethra & sphincters'],
-          ['{{Transverse (Horizontal/Axial)}}', 'Superior and inferior parts', 'Renal fascia/fat layers; spinal cord cross-section; CT scans']
-        ]
-      },
+      tables: [
+        {
+          headers: ['Directional Pair', 'Relative Position', 'High-Yield Example'],
+          rows: [
+            ['{{Superior (cranial)}} vs. {{Inferior (caudal)}}', 'Toward head vs. toward feet', 'Celiac trunk arises superior to the SMA'],
+            ['{{Anterior (ventral)}} vs. {{Posterior (dorsal)}}', 'Front vs. back of body', 'Trachea lies anterior to the esophagus'],
+            ['{{Medial}} vs. {{Lateral}}', 'Closer to vs. farther from median plane', 'Lung hilum sits on the medial (mediastinal) surface'],
+            ['{{Proximal}} vs. {{Distal}}', 'Closer to vs. farther from origin / trunk', 'Celiac trunk is proximal to renal arteries along aorta']
+          ]
+        },
+        {
+          headers: ['Plane', 'Divides Body Into', 'Classic Exam View'],
+          rows: [
+            ['{{Mid-sagittal (Median)}}', 'Equal left and right halves', 'Medial brain view (thalamus, hypothalamus, midbrain, corpus callosum)'],
+            ['{{Parasagittal}}', 'Unequal left and right parts', 'Off-midline organ slices (e.g. kidney/lung parasagittal)'],
+            ['{{Coronal (Frontal)}}', 'Anterior and posterior parts', 'Nasal septum & conchae; male/female urethra & sphincters'],
+            ['{{Transverse (Horizontal/Axial)}}', 'Superior and inferior parts', 'Renal fascia/fat layers; spinal cord cross-section; CT scans']
+          ]
+        }
+      ],
       pearl: {
         title: 'Midterm 2026–27 Plane & Relation Traps',
         body: 'In Midterm Q2, {{mid-sagittal}} (not generic sagittal) is the best answer to display both the hypothalamus and midbrain cleanly in a single section. In Midterm Q3, along the abdominal aorta, the {{celiac trunk}} arises {{proximal}} (superior) to the superior mesenteric artery.'

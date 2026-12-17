@@ -155,3 +155,135 @@
   font-size: 0.72rem;
   color: var(--ink-muted);
 }
+
+/* Interactive Concept Mindmap Grid */
+.mm-root-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-ground);
+  border: 1px solid var(--border-rule);
+  border-left: 4px solid var(--accent);
+  margin-bottom: 12px;
+}
+.mm-root-head, .mm-branch-head, .mm-child-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mm-sub {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+}
+.mm-note {
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+  margin-top: 6px;
+  line-height: 1.55;
+}
+.mm-bullets {
+  margin-top: 6px;
+  font-size: 0.84rem;
+}
+.mm-bullets li { margin-bottom: 4px; line-height: 1.55; }
+.mm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+}
+.mm-branch-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-ground);
+  border: 1px solid var(--border-rule);
+  border-left: 3px solid var(--mc, var(--accent));
+}
+.mm-clinical {
+  margin-top: 8px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: var(--sage-soft);
+  color: var(--sage);
+  font-size: 0.8rem;
+  line-height: 1.48;
+}
+.mm-children {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-rule);
+}
+.mm-children summary {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  user-select: none;
+}
+.mm-child-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.mm-child-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-rule);
+  font-size: 0.82rem;
+}
+
+/* Unified 3D Simulator Timeline Scrubber & Guided Learning Card */
+.sim-timeline-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.sim-scrub-wrap {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sim-scrub-range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.sim-step-dots {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.sim-step-dot {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--stage-border);
+  background: transparent;
+  color: var(--stage-muted);
+  cursor: pointer;
+}
+.sim-step-dot.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.sim-guided-card {
+  padding: 10px 14px;
+  background: var(--stage-surface);
+  border-top: 1px solid var(--stage-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

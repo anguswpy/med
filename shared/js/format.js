@@ -99,3 +99,55 @@ export function formatSaqAnswer(raw) {
     return `<p style="margin:0 0 6px;line-height:1.55">${ch}</p>`;
   }).join('')}</div>`;
 }
+
+export function cleanSourceRef(raw) {
+  return String(raw || '')
+    .replace(/\bDr\.?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2},?\s*/g, '')
+    .replace(/\(\s*([A-Z]{2,3}),\s*(pp?\.\s*[^)]+)\)/g, '($2)')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+export function formatChunkedCore(raw) {
+  let txt = String(raw || '')
+    .replace(/\bDr\.?\s+Po\s+Yeung\s+warns:\s*/gi, 'Exam Warning: ')
+    .trim();
+  if (!txt) return '';
+
+  // Split into sentences/clauses while respecting parentheses and common abbreviations
+  const parts = [];
+  let cur = '';
+  let depth = 0;
+  for (let i = 0; i < txt.length; i++) {
+    const ch = txt[i];
+    if (ch === '(') depth++;
+    else if (ch === ')' && depth > 0) depth--;
+    cur += ch;
+
+    if (depth === 0) {
+      const next = txt[i + 1] || '';
+      const next2 = txt[i + 2] || '';
+      if (ch === '.' && next === ' ' && /[A-Z0-9(]/.test(next2)) {
+        const tail = cur.slice(-5).toLowerCase();
+        if (!/(?:vs\.|e\.g\.|i\.e\.|dr\.|p\.|pp\.)$/.test(tail)) {
+          parts.push(cur.trim());
+          cur = '';
+          i++; // skip space
+          continue;
+        }
+      }
+      if (ch === ';' && next === ' ' && cur.trim().length >= 26 && /[A-Z0-9(]/.test(next2)) {
+        parts.push(cur.slice(0, -1).trim());
+        cur = '';
+        i++; // skip space
+      }
+    }
+  }
+  if (cur.trim()) parts.push(cur.trim());
+
+  if (parts.length <= 1) {
+    return `<p style="margin:0;line-height:1.7">${formatStudyText(txt)}</p>`;
+  }
+  return `<ul class="note-bullets core-chunk-list" style="margin:0 0 8px">${parts.map(p => `<li>${formatStudyText(p)}</li>`).join('')}</ul>`;
+}

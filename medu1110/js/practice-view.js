@@ -20,7 +20,8 @@ const ALL_QUESTIONS = [
 export function renderPracticeView(container, { store, unitFilter = 'all', onHudUpdate }) {
   const selUnits = new Set(unitFilter !== 'all' ? [unitFilter] : UNITS.map(u => u.id));
   const selTypes = new Set(['MCQ', 'SAQ', 'Pathway']);
-  const selStatus = new Set(); // 'pp', 'mistakes', 'due', 'unseen'
+  const selSources = new Set(['pp', 'mock']);
+  const selStatus = new Set(); // optional: 'mistakes', 'due', 'unseen'
   let blueprintOpen = false;
   let shuffled = false;
   let index = 0;
@@ -31,11 +32,13 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
   function getDeck() {
     const mIds = new Set(store.getMistakeIds());
     const dIds = new Set(store.getDueIds(ALL_QUESTIONS.map(q => q.id)));
-    let list = ALL_QUESTIONS.filter(q => selUnits.has(q.unit) && selTypes.has(q.qType));
+    let list = ALL_QUESTIONS.filter(q =>
+      selUnits.has(q.unit) &&
+      selTypes.has(q.qType) &&
+      ((selSources.has('pp') && q.isPP) || (selSources.has('mock') && q.isMock))
+    );
     if (selStatus.size > 0) {
       list = list.filter(q => {
-        if (selStatus.has('pp') && q.isPP) return true;
-        if (selStatus.has('mock') && q.isMock) return true;
         if (selStatus.has('mistakes') && mIds.has(q.id)) return true;
         if (selStatus.has('due') && dIds.has(q.id)) return true;
         if (selStatus.has('unseen') && !store.state.cards[q.id]) return true;
@@ -47,22 +50,46 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
   }
 
   function renderPanel(deckLen) {
+    const mIds = new Set(store.getMistakeIds());
+    const dIds = new Set(store.getDueIds(ALL_QUESTIONS.map(q => q.id)));
+    const ppCount = ALL_QUESTIONS.filter(q => q.isPP).length;
+    const mockCount = ALL_QUESTIONS.filter(q => q.isMock).length;
+    const dueCount = dIds.size;
+    const unseenCount = ALL_QUESTIONS.filter(q => !store.state.cards[q.id]).length;
+
     const chPills = UNITS.map(u => `
       <button class="ch-pill ${selUnits.has(u.id) ? 'is-active' : ''}" data-funit="${u.id}">${u.id} ${u.shortTitle}</button>
     `).join('');
     const typePills = ['MCQ', 'SAQ', 'Pathway'].map(t => `
       <button class="ch-pill ${selTypes.has(t) ? 'is-active' : ''}" data-ftype="${t}">${t}</button>
     `).join('');
+    const sourcePills = [
+      { id: 'pp', label: `Past Paper (${ppCount})` },
+      { id: 'mock', label: `Mock (${mockCount})` }
+    ].map(s => `
+      <button class="ch-pill ${selSources.has(s.id) ? 'is-active' : ''}" data-fsrc="${s.id}">${s.label}</button>
+    `).join('');
     const statusOpts = [
-      { id: 'pp', label: 'Past Paper' },
-      { id: 'mock', label: 'Mock / Practice' },
-      { id: 'mistakes', label: `Mistakes (${store.getMistakeIds().length})` },
-      { id: 'due', label: 'Due' },
-      { id: 'unseen', label: 'Unseen' }
+      { id: 'mistakes', label: `Mistakes (${mIds.size})` },
+      { id: 'due', label: `Due (${dueCount})` },
+      { id: 'unseen', label: `Unseen (${unseenCount})` }
     ];
     const statusPills = statusOpts.map(s => `
       <button class="ch-pill ${selStatus.has(s.id) ? 'is-active' : ''}" data-fstat="${s.id}">${s.label}</button>
     `).join('');
+
+    const weightBarsHtml = UNITS.map(u => {
+      const m = String(u.examWeight || '').match(/(\d+)%/);
+      const pct = m ? parseInt(m[1], 10) : 8;
+      const isHigh = /Very High|High/i.test(u.examWeight || '');
+      return `
+        <div class="bp-bar-row">
+          <span class="bp-bar-lbl">${u.id} · ${u.shortTitle}</span>
+          <div class="bp-bar-track"><div class="bp-bar-fill ${isHigh ? 'is-high' : ''}" style="width:${Math.min(100, pct * 4.5)}%"></div></div>
+          <span class="bp-bar-val">~${pct}%</span>
+        </div>
+      `;
+    }).join('');
 
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
@@ -77,8 +104,12 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
         <div class="ctx-inner">
           <div class="callout-card is-radar" style="margin-bottom:0">
             <div class="callout-title" style="color:var(--accent)">CUHK MEDU1110 Exam Breakdown</div>
-            <div style="font-size:.88rem;color:var(--ink-secondary);margin-bottom:12px">
-              <strong>End-of-Term (80%):</strong> 60 MCQs + 4 SAQs (2 hours) · <strong>Midterm (20%):</strong> 25 MCQs + 1 SAQ (Units 00–04).<br/>
+            <div class="bp-split-bar" aria-label="Assessment Split">
+              <div class="bp-split-seg is-secondary" style="width:20%">Midterm 20%</div>
+              <div class="bp-split-seg is-primary" style="width:80%">End-of-Term 80% (60 MCQs + 4 SAQs · 2h)</div>
+            </div>
+            <div class="bp-chart">${weightBarsHtml}</div>
+            <div style="font-size:.86rem;color:var(--ink-secondary);margin-bottom:12px">
               <strong>High-Yield Traps:</strong> Costodiaphragmatic recess fluid pooling, Right vs Left main bronchus, Thoracic duct vs Right lymphatic duct, CN III/VII/IX/X parasympathetics, Ureter under uterine artery.
             </div>
             <div style="overflow-x:auto">
@@ -120,7 +151,9 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
         </div>
         <div class="filter-row">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
-            <span class="filter-label">Filter</span>
+            <span class="filter-label">Source</span>
+            ${sourcePills}
+            <span class="filter-label" style="margin-left:10px">Status</span>
             ${statusPills}
           </div>
           <div class="mono" style="display:flex;align-items:center;gap:12px;font-size:.78rem">
@@ -359,6 +392,11 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     }));
     container.querySelector('#type-all-on').addEventListener('click', () => { ['MCQ', 'SAQ', 'Pathway'].forEach(t => selTypes.add(t)); index = 0; render(); });
     container.querySelector('#type-all-off').addEventListener('click', () => { selTypes.clear(); index = 0; render(); });
+    container.querySelectorAll('[data-fsrc]').forEach(b => b.addEventListener('click', () => {
+      const s = b.dataset.fsrc;
+      if (selSources.has(s)) selSources.delete(s); else selSources.add(s);
+      index = 0; render();
+    }));
     container.querySelectorAll('[data-fstat]').forEach(b => b.addEventListener('click', () => {
       const s = b.dataset.fstat;
       if (selStatus.has(s)) selStatus.delete(s); else selStatus.add(s);

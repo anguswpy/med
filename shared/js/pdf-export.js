@@ -55,12 +55,13 @@ function renderItemBlocks(item, opts) {
         `).join('')}
       </div>
     ` : '';
-    const tblHtml = opts.tables && sec.table ? `
+    const secTables = sec.tables || (sec.table ? [sec.table] : []);
+    const tblHtml = opts.tables ? secTables.map(tbl => `
       <table class="pdf-table">
-        <thead><tr>${(sec.table.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
-        <tbody>${(sec.table.rows || []).map(r => `<tr>${r.map(c => `<td>${formatPdfText(c, opts)}</td>`).join('')}</tr>`).join('')}</tbody>
+        <thead><tr>${(tbl.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
+        <tbody>${(tbl.rows || []).map(r => `<tr>${r.map(c => `<td>${formatPdfText(c, opts)}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>
-    ` : '';
+    `).join('') : '';
     const pearlHtml = opts.pearls && sec.pearl ? `
       <div class="pdf-pearl">
         <strong>${sec.pearl.title}:</strong> ${formatPdfText(sec.pearl.body, opts)}

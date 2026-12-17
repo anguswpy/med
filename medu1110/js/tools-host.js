@@ -495,31 +495,39 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
             <span class="mono" style="font-size:.7rem;font-weight:600;text-transform:uppercase;color:var(--stage-muted)">Cross-Sectional Slicer</span>
             <button class="btn btn-sm btn-ghost" id="ca-slicer-close" style="padding:1px 6px">×</button>
           </div>
-          <div style="display:flex;gap:6px;margin-bottom:8px">
+          <div style="display:flex;gap:6px">
             <select id="atlas-clip-axis" class="ca-select" style="flex:1">
               <option value="none">Slicer: Off</option>
               <option value="x">Sagittal (X)</option>
               <option value="z">Coronal (Z)</option>
               <option value="y">Transverse (Y)</option>
             </select>
-            <button class="btn btn-sm btn-secondary" id="atlas-clip-flip">Flip</button>
+            <button class="btn btn-sm btn-secondary hidden" id="atlas-clip-flip">Flip</button>
           </div>
-          <input id="atlas-clip-range" type="range" min="-0.85" max="0.85" step="0.02" value="0" style="width:100%;accent-color:var(--accent)" />
-          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
-            ${VERTEBRAL_JUMPS.map(v => `<button class="btn btn-sm btn-secondary" data-vjump="${v.key}" style="font-size:.7rem;padding:3px 7px">${v.label}</button>`).join('')}
-          </div>
-          <div style="margin-top:10px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-              <span class="mono" style="font-size:.68rem;color:var(--stage-muted)">Cross-Section Preview</span>
-              <button class="btn btn-sm btn-secondary" id="atlas-slab-ct" style="font-size:.7rem;padding:2px 7px">CT Mode</button>
-            </div>
-            <div class="slab-preview-wrap" id="slab-preview-wrap">
-              <div id="atlas-slab-hint" class="slab-empty-hint">Select a plane or T4–L4 level above</div>
-              <span class="ct-orient ct-a">A</span>
-              <span class="ct-orient ct-p">P</span>
-              <span class="ct-orient ct-r">R</span>
-              <span class="ct-orient ct-l">L</span>
-              <canvas id="slab-canvas" width="268" height="175" style="width:100%;height:175px;border-radius:8px;background:var(--stage-bg);border:1px solid var(--stage-border);display:block"></canvas>
+          <div class="ctx-drawer" id="ca-slicer-body-drawer">
+            <div class="ctx-inner" style="padding-top:8px">
+              <input id="atlas-clip-range" type="range" min="-0.85" max="0.85" step="0.02" value="0" style="width:100%;accent-color:var(--accent)" />
+              <div class="ctx-drawer" id="ca-transverse-drawer">
+                <div class="ctx-inner" style="padding-top:8px">
+                  <div style="display:flex;flex-wrap:wrap;gap:4px">
+                    ${VERTEBRAL_JUMPS.map(v => `<button class="btn btn-sm btn-secondary" data-vjump="${v.key}" style="font-size:.7rem;padding:3px 7px">${v.label}</button>`).join('')}
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:10px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                  <span class="mono" style="font-size:.68rem;color:var(--stage-muted)">Cross-Section Preview</span>
+                  <button class="btn btn-sm btn-secondary hidden" id="atlas-slab-ct" style="font-size:.7rem;padding:2px 7px">CT Mode</button>
+                </div>
+                <div class="slab-preview-wrap" id="slab-preview-wrap">
+                  <div id="atlas-slab-hint" class="slab-empty-hint">Drag slider to inspect slice</div>
+                  <span class="ct-orient ct-a">A</span>
+                  <span class="ct-orient ct-p">P</span>
+                  <span class="ct-orient ct-r">R</span>
+                  <span class="ct-orient ct-l">L</span>
+                  <canvas id="slab-canvas" width="268" height="175" style="width:100%;height:175px;border-radius:8px;background:var(--stage-bg);border:1px solid var(--stage-border);display:block"></canvas>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -950,21 +958,40 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
 
     const axisSel = stage.querySelector('#atlas-clip-axis');
     const rangeEl = stage.querySelector('#atlas-clip-range');
+    const flipBtn = stage.querySelector('#atlas-clip-flip');
+    const slicerBodyDrawer = stage.querySelector('#ca-slicer-body-drawer');
+    const transverseDrawer = stage.querySelector('#ca-transverse-drawer');
     const slabHintEl = stage.querySelector('#atlas-slab-hint');
-    const syncSlabHint = (ax) => slabHintEl?.classList.toggle('hidden', ax !== 'none');
+    const slabCtBtn = stage.querySelector('#atlas-slab-ct');
+    const slabWrap = stage.querySelector('#slab-preview-wrap');
+    const syncSlicerUi = (ax) => {
+      const isOn = ax !== 'none';
+      const isTrans = ax === 'y';
+      slicerBodyDrawer?.classList.toggle('open', isOn);
+      transverseDrawer?.classList.toggle('open', isTrans);
+      flipBtn?.classList.toggle('hidden', !isOn);
+      slabCtBtn?.classList.toggle('hidden', !isTrans);
+      slabHintEl?.classList.toggle('hidden', isOn);
+      if (!isTrans && viewer.slabCtMode) {
+        viewer.setSlabCtMode?.(false);
+        slabWrap?.classList.remove('is-ct-mode');
+        slabCtBtn?.classList.remove('btn-primary');
+        slabCtBtn?.classList.add('btn-secondary');
+      }
+    };
     axisSel?.addEventListener('change', () => {
       const ax = axisSel.value;
       viewer.setClipping(ax, parseFloat(rangeEl.value), viewer.clipState.flip, true);
       viewer.setSlabEnabled?.(ax !== 'none');
-      syncSlabHint(ax);
+      syncSlicerUi(ax);
     });
     rangeEl?.addEventListener('input', () => {
       if (axisSel.value === 'none') axisSel.value = 'y';
       viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), viewer.clipState.flip, false);
       viewer.setSlabEnabled?.(true);
-      syncSlabHint(axisSel.value);
+      syncSlicerUi(axisSel.value);
     });
-    stage.querySelector('#atlas-clip-flip')?.addEventListener('click', () => {
+    flipBtn?.addEventListener('click', () => {
       viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), !viewer.clipState.flip, false);
     });
     stage.querySelectorAll('[data-vjump]').forEach(b => b.addEventListener('click', () => {
@@ -972,10 +999,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       axisSel.value = 'y';
       rangeEl.value = String(y);
       viewer.setSlabEnabled?.(true);
-      syncSlabHint('y');
+      syncSlicerUi('y');
     }));
-    const slabCtBtn = stage.querySelector('#atlas-slab-ct');
-    const slabWrap = stage.querySelector('#slab-preview-wrap');
     slabCtBtn?.addEventListener('click', () => {
       const next = !viewer.slabCtMode;
       if (next && axisSel.value !== 'y') {
@@ -983,7 +1008,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
         axisSel.value = 'y';
         rangeEl.value = String(y);
         viewer.setSlabEnabled?.(true);
-        syncSlabHint('y');
+        syncSlicerUi('y');
       }
       viewer.setSlabCtMode?.(next);
       slabWrap?.classList.toggle('is-ct-mode', next);
@@ -996,6 +1021,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       openLayerPop = null;
       viewer.clearGuidedDissection();
       viewer.clearSelection();
+      if (axisSel) axisSel.value = 'none';
+      syncSlicerUi('none');
       inspEl.classList.add('hidden');
       if (activeSysId !== 'all') applySystemPreset(viewer, activeSysId);
       else viewer.resetView();

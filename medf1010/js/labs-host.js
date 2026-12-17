@@ -58,9 +58,57 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
   const legEl = container.querySelector('#medf-legend-bar');
   const tourEl = container.querySelector('#medf-tour-bar');
 
+  let scrubInput = null;
+  let playBtnEl = null;
+  let lastTickUi = 0;
+
+  function getActiveTourIdx() {
+    const tour = activeSim?.guidedTour || [];
+    if (!tour.length || !activeMgr) return -1;
+    const t = activeMgr.state.time ?? 0;
+    let best = 0;
+    for (let i = 0; i < tour.length; i++) {
+      if (t >= tour[i].time) best = i;
+    }
+    return best;
+  }
+
+  function syncTimelineUi() {
+    if (!activeMgr || !activeSim) return;
+    const t = Math.round(activeMgr.state.time ?? 0);
+    if (scrubInput && document.activeElement !== scrubInput) {
+      scrubInput.value = String(Math.min(1000, Math.max(0, t)));
+    }
+    const isPlaying = !activeMgr.paused && (activeMgr.state.running !== false) && t < 1000;
+    if (playBtnEl) {
+      playBtnEl.innerHTML = isPlaying ? `${ICONS.pause} <span>Pause</span>` : `${ICONS.play} <span>Play</span>`;
+      playBtnEl.classList.toggle('is-active', isPlaying);
+    }
+    const tour = activeSim.guidedTour || [];
+    if (tour.length) {
+      const idx = getActiveTourIdx();
+      tourEl.querySelectorAll('.sim-step-dot').forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      const step = tour[idx];
+      const titleEl = tourEl.querySelector('[data-gtitle]');
+      const bodyEl = tourEl.querySelector('[data-gbody]');
+      const badgeEl = tourEl.querySelector('[data-gbadge]');
+      if (step && titleEl && bodyEl && badgeEl) {
+        badgeEl.textContent = `Step ${idx + 1}/${tour.length}`;
+        titleEl.textContent = step.title;
+        bodyEl.textContent = step.body;
+      }
+    }
+  }
+
   activeMgr = new SceneManager(
     canvas,
-    () => {},
+    () => {
+      const now = performance.now();
+      if (now - lastTickUi < 120) return;
+      lastTickUi = now;
+      renderTelemetry();
+      syncTimelineUi();
+    },
     (info) => {
       if (!info) { tip.classList.add('hidden'); return; }
       const title = info.title || info.name || '';
@@ -104,33 +152,48 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     legEl.classList.remove('hidden');
   }
 
-  function renderTour() {
+  function renderGuidedLearning() {
     const tour = activeSim?.guidedTour || [];
     if (!tour.length) {
       tourEl.classList.add('hidden');
+      tourEl.innerHTML = '';
       return;
     }
-    let activeStep = -1;
-    const draw = () => {
-      const note = activeStep >= 0 && tour[activeStep]
-        ? `<div class="medf-tour-note"><strong>${tour[activeStep].title}:</strong> ${tour[activeStep].body}</div>`
-        : '';
-      tourEl.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
-          <span class="mono" style="font-size:.68rem;color:var(--stage-muted);text-transform:uppercase">Tour</span>
-          ${tour.map((t, i) => `<button class="stage-chip ${i === activeStep ? 'is-active' : ''}" data-tstep="${i}">${t.title}</button>`).join('')}
+    const idx = Math.max(0, getActiveTourIdx());
+    const step = tour[idx];
+    tourEl.className = 'sim-guided-card';
+    tourEl.innerHTML = `
+      <div style="flex:1;min-width:220px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+          <span class="pill pill-accent" data-gbadge>Step ${idx + 1}/${tour.length}</span>
+          <strong style="font-size:.86rem" data-gtitle>${step.title}</strong>
         </div>
-        ${note}
-      `;
-      tourEl.querySelectorAll('[data-tstep]').forEach(btn => btn.addEventListener('click', () => {
-        activeStep = parseInt(btn.dataset.tstep, 10);
-        const step = tour[activeStep];
-        if (step && activeMgr) activeMgr.tweenTime(step.time);
-        draw();
-      }));
+        <div style="font-size:.8rem;color:var(--stage-muted);line-height:1.45" data-gbody>${step.body}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="stage-chip" id="sim-g-prev">← Prev</button>
+        <button class="stage-chip" id="sim-g-next">Next →</button>
+      </div>
+    `;
+    const jumpTo = (nextIdx) => {
+      const target = tour[nextIdx];
+      if (!target || !activeMgr) return;
+      activeMgr.paused = true;
+      activeMgr.state.running = false;
+      activeMgr.setState({ time: target.time });
+      if (target.scenario) activeMgr.setState({ scenario: target.scenario });
+      if (target.camera) activeMgr.focusCamera(target.camera.position, target.camera.target);
+      renderTelemetry();
+      syncTimelineUi();
     };
-    tourEl.classList.remove('hidden');
-    draw();
+    tourEl.querySelector('#sim-g-prev')?.addEventListener('click', () => {
+      const cur = Math.max(0, getActiveTourIdx());
+      jumpTo((cur - 1 + tour.length) % tour.length);
+    });
+    tourEl.querySelector('#sim-g-next')?.addEventListener('click', () => {
+      const cur = Math.max(0, getActiveTourIdx());
+      jumpTo((cur + 1) % tour.length);
+    });
   }
 
   function buildControls() {
@@ -139,10 +202,9 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     const mgr = activeMgr;
     if (!sim || !mgr) return;
 
-    // 1. Scenarios (most MEDF1010 models rely on sim.scenarios!)
     if (Array.isArray(sim.scenarios) && sim.scenarios.length) {
       const scWrap = document.createElement('div');
-      scWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:5px;align-items:center';
+      scWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:5px;align-items:center;width:100%';
       scWrap.innerHTML = sim.scenarios.map(sc => `
         <button class="stage-chip ${mgr.state.scenario === sc.id ? 'is-active' : ''}" data-sc="${sc.id}">${sc.label}</button>
       `).join('');
@@ -155,68 +217,77 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
       dock.appendChild(scWrap);
     }
 
-    // 2. Primary Action / Play-Pause
-    if (sim.primaryAction) {
-      const actBtn = document.createElement('button');
-      const syncActLabel = () => {
-        actBtn.textContent = mgr.state.running ? (sim.primaryAction.labelRunning || 'Pause') : (sim.primaryAction.labelIdle || 'Run');
-        actBtn.classList.toggle('is-active', !!mgr.state.running);
-      };
-      actBtn.className = 'stage-chip';
-      syncActLabel();
-      actBtn.addEventListener('click', () => {
-        sim.primaryAction.onTrigger?.(mgr.state);
-        syncActLabel();
+    const tl = document.createElement('div');
+    tl.className = 'sim-timeline-bar';
+
+    playBtnEl = document.createElement('button');
+    playBtnEl.className = 'stage-chip is-active';
+    playBtnEl.addEventListener('click', () => {
+      const atEnd = (mgr.state.time ?? 0) >= 995;
+      if (atEnd) {
+        mgr.setState({ time: 0, running: true });
+        mgr.paused = false;
+      } else {
+        const currentlyPlaying = !mgr.paused && mgr.state.running !== false;
+        mgr.paused = currentlyPlaying;
+        mgr.state.running = !currentlyPlaying;
+      }
+      syncTimelineUi();
+    });
+    tl.appendChild(playBtnEl);
+
+    const scrubWrap = document.createElement('div');
+    scrubWrap.className = 'sim-scrub-wrap';
+    scrubInput = document.createElement('input');
+    scrubInput.type = 'range';
+    scrubInput.className = 'sim-scrub-range';
+    scrubInput.min = '0';
+    scrubInput.max = '1000';
+    scrubInput.step = '5';
+    scrubInput.value = String(Math.round(mgr.state.time ?? 0));
+    scrubInput.setAttribute('aria-label', 'Simulation Progress');
+    scrubInput.addEventListener('input', () => {
+      mgr.paused = true;
+      mgr.state.running = false;
+      mgr.setState({ time: parseFloat(scrubInput.value) });
+      renderTelemetry();
+      syncTimelineUi();
+    });
+    scrubWrap.appendChild(scrubInput);
+
+    const tour = sim.guidedTour || [];
+    if (tour.length) {
+      const dots = document.createElement('div');
+      dots.className = 'sim-step-dots';
+      dots.innerHTML = tour.map((st, i) => `<button type="button" class="sim-step-dot" data-sdot="${i}" title="${st.title}">${i + 1}</button>`).join('');
+      dots.querySelectorAll('[data-sdot]').forEach(btn => btn.addEventListener('click', () => {
+        const st = tour[parseInt(btn.dataset.sdot, 10)];
+        if (!st) return;
+        mgr.paused = true;
+        mgr.state.running = false;
+        mgr.setState({ time: st.time });
+        if (st.camera) mgr.focusCamera(st.camera.position, st.camera.target);
         renderTelemetry();
-      });
-      dock.appendChild(actBtn);
-    } else {
-      const playBtn = document.createElement('button');
-      playBtn.className = 'stage-chip is-active';
-      playBtn.innerHTML = `${ICONS.pause} <span>Pause</span>`;
-      playBtn.addEventListener('click', () => {
-        mgr.paused = !mgr.paused;
-        playBtn.innerHTML = mgr.paused ? `${ICONS.play} <span>Play</span>` : `${ICONS.pause} <span>Pause</span>`;
-        playBtn.classList.toggle('is-active', !mgr.paused);
-      });
-      dock.appendChild(playBtn);
+        syncTimelineUi();
+      }));
+      scrubWrap.appendChild(dots);
     }
 
-    // 3. X-Ray, Slice & Reset Camera
-    const xrayBtn = document.createElement('button');
-    xrayBtn.className = 'stage-chip';
-    xrayBtn.textContent = 'X-Ray';
-    xrayBtn.addEventListener('click', () => {
-      mgr.setXRayMode(!mgr.xrayMode);
-      xrayBtn.classList.toggle('is-active', mgr.xrayMode);
-    });
-    dock.appendChild(xrayBtn);
-
-    const sliceBtn = document.createElement('button');
-    sliceBtn.className = 'stage-chip';
-    sliceBtn.textContent = 'Slice';
-    sliceBtn.addEventListener('click', () => {
-      mgr.setSlice(!mgr.sliceActive, 0.2);
-      sliceBtn.classList.toggle('is-active', mgr.sliceActive);
-    });
-    dock.appendChild(sliceBtn);
-
-    const resetBtn = document.createElement('button');
-    resetBtn.className = 'stage-chip';
-    resetBtn.innerHTML = `${ICONS.reset} <span>Reset</span>`;
-    resetBtn.addEventListener('click', () => mgr.resetCamera());
-    dock.appendChild(resetBtn);
+    tl.appendChild(scrubWrap);
+    dock.appendChild(tl);
+    syncTimelineUi();
   }
 
   function loadLab(labKey) {
     if (!LABS_3D[labKey] || !activeMgr) return;
     activeSim = LABS_3D[labKey]();
+    activeMgr.paused = false;
     activeMgr.loadModule(activeSim);
     if (ctxPill && activeSim.contextPill) ctxPill.textContent = activeSim.contextPill;
     buildControls();
     renderTelemetry();
     renderLegend();
-    renderTour();
+    renderGuidedLearning();
   }
 
   loadLab(firstLab);

@@ -119,7 +119,7 @@
 
 .figures-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 340px));
   gap: 12px;
 }
 
@@ -133,9 +133,10 @@
 
 .figure-tile img {
   width: 100%;
-  height: 180px;
+  height: 155px;
   object-fit: contain;
-  background: var(--bg-ground);
+  padding: 6px;
+  background: #ffffff;
   display: block;
 }
 
@@ -1015,6 +1016,20 @@ html.dark .schematic-frame {
   gap: 18px;
 }
 .pdf-sheet {
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --accent: #145e6e;
+  --accent-ink: #0d424e;
+  --accent-soft: #e6f4f7;
+  --bg-ground: #f8fafc;
+  --bg-sheet: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-rule: #d5dde5;
+  --border-strong: #94a3b8;
+  --ochre: #9a6316;
+  --crimson: #b42318;
+  --sage: #1b6b56;
   background: #ffffff;
   color: #0f172a;
   padding: 20px 32px;
@@ -1027,6 +1042,10 @@ html.dark .schematic-frame {
   line-height: 1.5;
 }
 .pdf-sheet * { box-shadow: none !important; }
+.pdf-sheet .lead-key { color: #0f172a !important; font-weight: 700; }
+.pdf-sheet .lead-sep { color: #64748b !important; }
+.pdf-sheet .flow-arrow { color: #0e5a6a !important; font-weight: 700; }
+.pdf-sheet .cite-tag { background: #f1f5f9 !important; color: #475569 !important; border-color: #cbd5e1 !important; }
 .pdf-sheet-head {
   display: flex;
   justify-content: space-between;
@@ -1066,7 +1085,7 @@ html.dark .schematic-frame {
 .pdf-sheet .pdf-cite { font-family: var(--font-mono); font-size: 9.5px; color: #64748b; }
 .pdf-sheet .pdf-list { margin: 0; padding-left: 16px; }
 .pdf-sheet .pdf-list li { margin-bottom: 4px; }
-.pdf-sheet .pdf-key { font-weight: 700; color: #0d424e; background: #eaf4f6; padding: 0 3px; border-radius: 2px; }
+.pdf-sheet .pdf-key { font-weight: 700; color: #0b3c49; background: #dff1f5; padding: 0 3px; border-radius: 2px; }
 .pdf-sheet .pdf-blank { display: inline-block; min-width: 56px; border-bottom: 1px solid #334155; color: transparent; }
 .pdf-sheet .pdf-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 11px; }
 .pdf-sheet .pdf-table th, .pdf-sheet .pdf-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #e2e8f0; }
@@ -1084,4 +1103,74 @@ html.dark .schematic-frame {
 }
 @media print {
   * { box-shadow: none !important; text-shadow: none !important; }
+}
+
+/* Exam Blueprint Visual Charts */
+.bp-split-bar {
+  display: flex;
+  height: 26px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-rule);
+  margin: 10px 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.bp-split-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.bp-split-seg.is-primary {
+  background: var(--btn-primary-bg, var(--accent));
+  color: #fff;
+}
+.bp-split-seg.is-secondary {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+}
+.bp-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.bp-bar-row {
+  display: grid;
+  grid-template-columns: 118px 1fr 68px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+}
+.bp-bar-lbl {
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bp-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-ground);
+  border: 1px solid var(--border-rule);
+  overflow: hidden;
+}
+.bp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.bp-bar-fill.is-high {
+  background: var(--ochre);
+}
+.bp-bar-val {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  text-align: right;
 }

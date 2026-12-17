@@ -1,7 +1,7 @@
 // MEDF1010 Lecture-First Study View: Horizontal Chapter Strip, Slide-Grounded Notes, Export PDF & Native 3D/2D
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { renderCrossLinksHtml } from '../../shared/js/shell.js';
-import { formatStudyText } from '../../shared/js/format.js';
+import { formatStudyText, formatChunkedCore, cleanSourceRef } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 import { mountNative3DScene, mount2DLab, cleanupMedf3D } from './labs-host.js';
 
@@ -18,14 +18,63 @@ document.addEventListener('keydown', e => {
   }
 });
 
-function renderMindmapNode(node) {
-  if (!node) return '';
-  if (typeof node === 'string') return `<li>${node}</li>`;
-  const list = node.branches || node.children || [];
-  const kids = list.map(renderMindmapNode).join('');
-  const sub = node.sub ? ` <span style="color:var(--ink-secondary);font-size:.84rem">— ${node.sub}</span>` : '';
-  const slides = node.slides ? ` <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">(${node.slides})</span>` : '';
-  return `<li><strong>${node.label || node.title || ''}</strong>${sub}${slides}${kids ? `<ul class="mindmap-list">${kids}</ul>` : ''}</li>`;
+function renderConceptMindmap(mm) {
+  if (!mm) return '';
+  if (!mm.root && !mm.branches) return '';
+  const root = mm.root || {};
+  const branches = mm.branches || [];
+  const colorMap = {
+    plum: '#a855f7',
+    sage: 'var(--sage)',
+    ochre: 'var(--ochre)',
+    slate: 'var(--accent)'
+  };
+  const rootHtml = `
+    <div class="mm-root-card">
+      <div class="mm-root-head">
+        <strong>${root.label || mm.title || ''}</strong>
+        ${root.slides ? `<span class="cite-tag">${root.slides}</span>` : ''}
+      </div>
+      ${root.sub ? `<div class="mm-sub">${root.sub}</div>` : ''}
+      ${root.note ? `<div class="mm-note">${formatStudyText(root.note)}</div>` : ''}
+      ${(root.bullets || []).length ? `<ul class="note-bullets mm-bullets">${root.bullets.map(b => `<li>${formatStudyText(b)}</li>`).join('')}</ul>` : ''}
+    </div>
+  `;
+  const branchesHtml = branches.map(b => {
+    const col = colorMap[b.color] || 'var(--accent)';
+    const kidsHtml = (b.children || []).length ? `
+      <details class="mm-children">
+        <summary>Sub-topics (${b.children.length})</summary>
+        <div class="mm-child-list">
+          ${b.children.map(ch => `
+            <div class="mm-child-item">
+              <div class="mm-child-head">
+                <strong>${ch.label || ''}</strong>
+                ${ch.slides ? `<span class="cite-tag">${ch.slides}</span>` : ''}
+              </div>
+              ${ch.sub ? `<div class="mm-sub">${ch.sub}</div>` : ''}
+              ${ch.note ? `<div class="mm-note">${formatStudyText(ch.note)}</div>` : ''}
+              ${(ch.bullets || []).length ? `<ul class="note-bullets mm-bullets">${ch.bullets.map(x => `<li>${formatStudyText(x)}</li>`).join('')}</ul>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </details>
+    ` : '';
+    return `
+      <div class="mm-branch-card" style="--mc:${col}">
+        <div class="mm-branch-head">
+          <strong>${b.label || ''}</strong>
+          ${b.slides ? `<span class="cite-tag">${b.slides}</span>` : ''}
+        </div>
+        ${b.sub ? `<div class="mm-sub">${b.sub}</div>` : ''}
+        ${b.note ? `<div class="mm-note">${formatStudyText(b.note)}</div>` : ''}
+        ${(b.bullets || []).length ? `<ul class="note-bullets mm-bullets">${b.bullets.map(x => `<li>${formatStudyText(x)}</li>`).join('')}</ul>` : ''}
+        ${b.clinical ? `<div class="mm-clinical"><strong>Clinical:</strong> ${formatStudyText(b.clinical)}</div>` : ''}
+        ${kidsHtml}
+      </div>
+    `;
+  }).join('');
+  return `${rootHtml}<div class="mm-grid">${branchesHtml}</div>`;
 }
 
 function openLightbox(src, caption) {
@@ -110,9 +159,9 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             <section class="note-section" id="sec-core">
               <div class="note-section-head">
                 <h3 class="note-section-title">${c.title || 'Core Mechanism'}</h3>
-                <span class="note-cite">${c.source || ''}</span>
+                <span class="note-cite">${cleanSourceRef(c.source)}</span>
               </div>
-              <p style="margin:0 0 10px;line-height:1.7">${formatStudyText(c.core)}</p>
+              <div style="margin-bottom:10px">${formatChunkedCore(c.core)}</div>
               ${c.mechanism ? `<p style="margin:0;color:var(--ink-secondary);font-size:.93rem;line-height:1.68"><strong>Mechanism:</strong> ${formatStudyText(c.mechanism)}</p>` : ''}
               ${(lec.figures || []).length ? `
                 <div class="sec-figures-wrap">
@@ -157,7 +206,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           ${c.clinical ? `
             <div class="callout-card is-tutorial">
               <div class="callout-title" style="color:var(--sage)">Clinical Correlation</div>
-              <div style="font-size:.9rem;line-height:1.68">${formatStudyText(c.clinical)}</div>
+              <div style="font-size:.9rem;line-height:1.68">${c.clinical.length > 200 ? formatChunkedCore(c.clinical) : formatStudyText(c.clinical)}</div>
             </div>
           ` : ''}
 
@@ -172,7 +221,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             ${c.traps ? `
               <div class="callout-card is-cut">
                 <div class="callout-title" style="color:var(--crimson)">Exam Trap</div>
-                <div style="font-size:.9rem;line-height:1.68">${formatStudyText(c.traps)}</div>
+                <div style="font-size:.9rem;line-height:1.68">${c.traps.length > 200 ? formatChunkedCore(c.traps) : formatStudyText(c.traps)}</div>
               </div>
             ` : ''}
             ${(lec.seniorTips || []).length ? `
@@ -184,14 +233,17 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           </section>
 
           ${lec.mindmap ? `
-            <div class="note-section">
-              <button class="btn btn-sm btn-ghost" id="btn-mindmap-toggle" style="padding-left:0;font-weight:600;font-size:.96rem">Concept Mindmap ▾</button>
-              <div class="ctx-drawer" id="mindmap-drawer">
+            <section class="note-section" id="sec-mindmap">
+              <div class="note-section-head">
+                <h3 class="note-section-title">Concept Mindmap</h3>
+                <button class="btn btn-sm btn-secondary" id="btn-mindmap-toggle">Hide ▴</button>
+              </div>
+              <div class="ctx-drawer open" id="mindmap-drawer">
                 <div class="ctx-inner">
-                  <ul class="mindmap-list" style="margin-top:10px">${renderMindmapNode(lec.mindmap)}</ul>
+                  ${renderConceptMindmap(lec.mindmap)}
                 </div>
               </div>
-            </div>
+            </section>
           ` : ''}
 
           ${renderCrossLinksHtml('medf1010', lec.id)}
@@ -265,8 +317,11 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   container.querySelector('#btn-analogy-toggle')?.addEventListener('click', () => {
     container.querySelector('#analogy-drawer')?.classList.toggle('open');
   });
-  container.querySelector('#btn-mindmap-toggle')?.addEventListener('click', () => {
-    container.querySelector('#mindmap-drawer')?.classList.toggle('open');
+  container.querySelector('#btn-mindmap-toggle')?.addEventListener('click', (e) => {
+    const dr = container.querySelector('#mindmap-drawer');
+    if (!dr) return;
+    const isOpen = dr.classList.toggle('open');
+    e.currentTarget.textContent = isOpen ? 'Hide ▴' : 'Show ▾';
   });
 
   const prog = container.querySelector('#medf-read-prog');

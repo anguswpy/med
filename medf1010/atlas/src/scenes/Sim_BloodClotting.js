@@ -180,15 +180,15 @@ export function createBloodClottingSim() {
   group.add(fibrinGroup);
 
   const dummy = new THREE.Object3D();
-  const defaultState = { scenario: 'normal', time: 0, running: false };
+  const defaultState = { scenario: 'normal', time: 0, running: true };
 
   function getTelemetry(state) {
     const t = state.time;
-    const maxPlat = state.scenario === 'low_platelets' ? 12 : 42;
-    const maxFibrin = state.scenario === 'no_factor' ? 0 : state.scenario === 'heparin' ? 18 : 54;
+    const maxPlat = 42;
+    const maxFibrin = 54;
     const plugCount = t < 80 ? 0 : Math.min(maxPlat, Math.floor(((t - 80) / 340) * maxPlat));
     const fibCount = t < 350 ? 0 : Math.min(maxFibrin, Math.floor(((t - 350) / 500) * maxFibrin));
-    const lost = t < 30 ? 0 : Math.min(48, Math.floor((t / 400) * (state.scenario === 'low_platelets' ? 28 : 12)));
+    const lost = t < 30 ? 0 : Math.min(48, Math.floor((t / 400) * 12));
     return [
       { val: lost, lbl: 'red cells lost' },
       { val: plugCount, lbl: 'platelets in plug' },
@@ -203,15 +203,13 @@ export function createBloodClottingSim() {
     vesselIntact.visible = !breached;
     vesselBreached.visible = breached;
     woundRim.visible = breached;
-    const maxFib = state.scenario === 'no_factor' ? 0 : state.scenario === 'heparin' ? 18 : 55;
-    const activeFib = state.time < 350 ? 0 : Math.min(maxFib, Math.floor(((state.time - 350) / 500) * maxFib));
+    const activeFib = state.time < 350 ? 0 : Math.min(55, Math.floor(((state.time - 350) / 500) * 55));
     fibrinStrands.forEach((s, i) => { s.visible = i < activeFib; });
   }
 
   function update(dt, elapsed, state) {
     if (state.running && state.time < 1000) {
-      const rate = state.scenario === 'heparin' ? 35 : 65;
-      state.time = Math.min(1000, state.time + dt * rate);
+      state.time = Math.min(1000, state.time + dt * 65);
       applyState(state);
     }
 
@@ -233,7 +231,7 @@ export function createBloodClottingSim() {
     });
     rbcInst.instanceMatrix.needsUpdate = true;
 
-    const maxPlat = state.scenario === 'low_platelets' ? 12 : 42;
+    const maxPlat = 42;
     const activePlug = state.time < 80 ? 0 : Math.min(maxPlat, Math.floor(((state.time - 80) / 340) * maxPlat));
     platData.forEach((p, i) => {
       if (i < activePlug) {
@@ -254,22 +252,8 @@ export function createBloodClottingSim() {
 
   return {
     group,
-    contextPill: 'INSIDE A SMALL BLOOD VESSEL',
+    contextPill: 'HEMOSTASIS & FIBRIN CLOT',
     defaultState,
-    scenarios: [
-      { id: 'normal', label: 'Normal blood' },
-      { id: 'low_platelets', label: 'Low platelets' },
-      { id: 'no_factor', label: 'No clotting factor' },
-      { id: 'heparin', label: 'Blood thinner (Heparin)' },
-    ],
-    primaryAction: {
-      labelIdle: 'Cut the vessel',
-      labelRunning: 'Pause',
-      onTrigger: (state) => {
-        if (state.time >= 1000) state.time = 0;
-        state.running = !state.running;
-      },
-    },
     legend: [
       { color: '#c81e2e', label: 'Red blood cells' },
       { color: '#e7c552', label: 'Platelets' },
@@ -277,11 +261,11 @@ export function createBloodClottingSim() {
       { color: '#d48382', label: 'Vessel wall' },
     ],
     guidedTour: [
-      { time: 0, title: '1/5 Healthy Vessel', body: 'Biconcave RBCs (7.5 µm) and smooth discoid platelets (2.5 µm) flow along the intact endothelium.' },
-      { time: 90, title: '2/5 Vessel Injury', body: 'Endothelial damage exposes subendothelial collagen; RBCs begin escaping.' },
-      { time: 260, title: '3/5 Primary Haemostasis', body: 'Platelets activate, turn spiky, adhere to the torn rim, and form a plug.' },
-      { time: 620, title: '4/5 Secondary Haemostasis', body: 'Thrombin cleaves fibrinogen into insoluble fibrin strands weaving a stabilizing mesh.' },
-      { time: 920, title: '5/5 Clot Sealed', body: 'The fibrin net traps RBCs and seals the breach while blood flows past.' },
+      { time: 0, title: 'Healthy Vessel', body: 'Biconcave RBCs (7.5 µm) and smooth platelets (2.5 µm) flow along intact endothelium secreting NO and PGI₂.' },
+      { time: 90, title: 'Endothelial Injury & Vasospasm', body: 'Vessel breach triggers vascular spasm (endothelin, serotonin) and exposes subendothelial collagen.' },
+      { time: 260, title: 'Platelet Plug (3 Steps)', body: 'vWF bridges platelets to collagen (Adhesion) → spiky Activation (ADP, TXA₂) → positive-feedback Aggregation.' },
+      { time: 620, title: 'Coagulation (Fibrin Mesh)', body: 'Intrinsic + Extrinsic pathways form Prothrombin activator → Thrombin cleaves Fibrinogen into an insoluble fibrin mesh.' },
+      { time: 920, title: 'Clot Sealed', body: 'Cross-linked fibrin traps RBCs to seal the breach; endothelial tPA later activates plasmin for fibrinolysis.' },
     ],
     cameraPresets: [{ position: [0.6, 2.2, 6.2], target: [0.6, 0.0, -1.0] }],
     getTelemetry,
