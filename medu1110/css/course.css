@@ -80,6 +80,12 @@
 }
 
 .tools-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  pointer-events: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -91,8 +97,13 @@
   -webkit-backdrop-filter: none;
   border-bottom: none;
 }
+.tools-toolbar > *,
+.tools-toolbar-extra > * {
+  pointer-events: auto;
+}
 
 .tools-toolbar-extra {
+  pointer-events: none;
   display: flex;
   flex: 1;
   flex-wrap: wrap;
@@ -120,10 +131,16 @@
 .tools-stage {
   flex: 1;
   min-height: 0;
+  height: 100%;
   position: relative;
   background: transparent;
   color: var(--stage-ink);
   overflow: auto;
+}
+.tools-stage > #full-sim-host,
+.tools-stage > .sim-split-workspace,
+.tools-stage > .recall-workspace {
+  padding-top: 64px;
 }
 
 .stage-canvas {
