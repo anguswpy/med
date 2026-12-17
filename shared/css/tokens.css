@@ -23,8 +23,8 @@
   --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
   --ink-primary: #141A1F;
-  --ink-secondary: #485661;
-  --ink-muted: #667580;
+  --ink-secondary: #36434D;
+  --ink-muted: #4D5B66;
 
   /* Default Hub Accent */
   --accent: #145E6E;
@@ -51,7 +51,7 @@
   --stage-surface: #FFFFFF;
   --stage-border: rgba(20, 26, 31, 0.11);
   --stage-ink: #141A1F;
-  --stage-muted: #52606B;
+  --stage-muted: #46545F;
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 30, 0.04);
   --shadow-md: 0 8px 24px -6px rgba(15, 23, 30, 0.08), 0 1px 2px rgba(15, 23, 30, 0.04);
@@ -74,8 +74,8 @@ html.dark {
   --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.055);
 
   --ink-primary: #F2F5F7;
-  --ink-secondary: #A6B5C3;
-  --ink-muted: #7F91A3;
+  --ink-secondary: #C2CFD9;
+  --ink-muted: #9FB0C2;
 
   --accent: #5CD6EB;
   --accent-hover: #7CE0F0;
@@ -100,7 +100,7 @@ html.dark {
   --stage-surface: #121821;
   --stage-border: rgba(242, 245, 247, 0.10);
   --stage-ink: #EDF2F5;
-  --stage-muted: #9FB0BE;
+  --stage-muted: #B2C2D0;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.5);

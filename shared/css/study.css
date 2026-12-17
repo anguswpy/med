@@ -455,7 +455,6 @@
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  scroll-behavior: smooth;
 }
 .chapter-pill-rail::-webkit-scrollbar { display: none; }
 

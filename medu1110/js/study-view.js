@@ -8,6 +8,7 @@ let recallHide = false;
 let activePaneEl = null;
 let activeBlurBtnEl = null;
 let activeScrollHandler = null;
+let lastRailScrollLeft = null;
 
 document.addEventListener('keydown', e => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
@@ -162,6 +163,9 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     </section>
   ` : '';
 
+  const prevRail = container.querySelector('.chapter-pill-rail');
+  if (prevRail) lastRailScrollLeft = prevRail.scrollLeft;
+
   container.innerHTML = `
     <div class="read-progress-track"><div class="read-progress-fill" id="medu-read-prog"></div></div>
     <div class="course-main">
@@ -222,13 +226,25 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     btn.addEventListener('click', () => onSelectUnit(btn.dataset.unit));
   });
 
-  requestAnimationFrame(() => {
-    const rail = container.querySelector('.chapter-pill-rail');
-    const activePill = rail?.querySelector('.ch-pill.is-active');
-    if (rail && activePill) {
+  const rail = container.querySelector('.chapter-pill-rail');
+  const activePill = rail?.querySelector('.ch-pill.is-active');
+  if (rail) {
+    if (lastRailScrollLeft !== null) {
+      rail.scrollLeft = lastRailScrollLeft;
+      if (activePill) {
+        const left = activePill.offsetLeft;
+        const right = left + activePill.offsetWidth;
+        if (left < rail.scrollLeft + 12 || right > rail.scrollLeft + rail.clientWidth - 12) {
+          const target = Math.max(0, left - (rail.clientWidth - activePill.offsetWidth) / 2);
+          rail.scrollTo({ left: target, behavior: 'smooth' });
+        }
+      }
+    } else if (activePill) {
       rail.scrollLeft = Math.max(0, activePill.offsetLeft - (rail.clientWidth - activePill.offsetWidth) / 2);
     }
-  });
+    lastRailScrollLeft = rail.scrollLeft;
+    rail.addEventListener('scroll', () => { lastRailScrollLeft = rail.scrollLeft; }, { passive: true });
+  }
 
   container.querySelectorAll('[data-jump]').forEach(b => {
     b.addEventListener('click', () => {
