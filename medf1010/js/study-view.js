@@ -99,7 +99,7 @@ function openLightbox(src, caption) {
   document.body.appendChild(lb);
 }
 
-export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, fromHref = null, fromLabel = null }) {
+export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, initialSection = null, fromHref = null, fromLabel = null }) {
   cleanupMedf3D();
   const lec = LECTURES_BY_ID[lectureId] || LECTURES[0];
   store.state.lastTopic = lec.id;
@@ -287,9 +287,17 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 
   container.querySelectorAll('[data-jump]').forEach(b => {
     b.addEventListener('click', () => {
+      const secId = b.dataset.jump.replace(/^#/, '');
+      try { history.replaceState(null, '', `#lecture/${lec.id}/${secId}`); } catch { /* ignore */ }
       container.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+
+  if (initialSection) {
+    requestAnimationFrame(() => {
+      container.querySelector(`#${initialSection}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   container.querySelectorAll('[data-zoom-src]').forEach(tile => {
     tile.addEventListener('click', () => openLightbox(tile.dataset.zoomSrc, tile.dataset.zoomCap));

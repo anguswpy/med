@@ -90,10 +90,34 @@ function renderOverview() {
   }));
 }
 
+function syncHash(hash, replace = false) {
+  const next = hash ? `#${hash}` : '';
+  if (location.hash === next) return;
+  try {
+    history[replace ? 'replaceState' : 'pushState'](null, '', next || location.pathname + location.search);
+  } catch {
+    if (next) location.hash = next;
+  }
+}
+
 function switchTab(tab, opts = {}) {
   if (tab !== 'study' && tab !== 'tools') cleanupMedf3D();
   currentTab = tab;
   shell.setActiveTab(tab);
+
+  if (!opts.fromHash) {
+    if (tab === 'overview') {
+      syncHash('overview', opts.replace);
+    } else if (tab === 'study') {
+      const lecId = opts.lecture || currentLecture;
+      const sec = opts.section ? `/${opts.section}` : '';
+      syncHash(`lecture/${lecId}${sec}`, opts.replace);
+    } else if (tab === 'practice') {
+      const m = opts.mode || 'drill';
+      const t = opts.topic && opts.topic !== 'all' ? `/${opts.topic}` : '';
+      syncHash(m === 'drill' && !t ? 'practice' : `practice/${m}${t}`, opts.replace);
+    }
+  }
 
   if (tab === 'overview') {
     renderOverview();
@@ -102,6 +126,7 @@ function switchTab(tab, opts = {}) {
       lectureId: opts.lecture || currentLecture,
       store,
       initialTool: opts.tool || null,
+      initialSection: opts.section || null,
       fromHref: opts.fromHref || null,
       fromLabel: opts.fromLabel || null,
       onSelectLecture: (lid) => { currentLecture = lid; switchTab('study', { lecture: lid }); },
@@ -121,11 +146,12 @@ function switchTab(tab, opts = {}) {
 
 function handleHash() {
   const h = location.hash.replace(/^#/, '');
-  if (!h) { switchTab('overview'); return; }
+  if (!h || h === 'overview') { switchTab('overview', { fromHash: true }); return; }
   if (h.startsWith('lecture/')) {
     const [rest, qs] = h.slice(8).split('?');
+    const [lecId, sec] = rest.split('/');
     const params = new URLSearchParams(qs || '');
-    currentLecture = rest || 'L6';
+    currentLecture = lecId || 'L6';
     const from = params.get('from');
     let fromHref = null;
     let fromLabel = null;
@@ -134,16 +160,27 @@ function handleHash() {
       fromHref = `/${c}/#unit/${u}`;
       fromLabel = `${c.toUpperCase()} Unit ${u}`;
     }
-    switchTab('study', { lecture: currentLecture, tool: params.get('tool'), fromHref, fromLabel });
+    switchTab('study', {
+      lecture: currentLecture,
+      section: sec || null,
+      tool: params.get('tool'),
+      fromHref,
+      fromLabel,
+      fromHash: true
+    });
   } else if (h.startsWith('practice')) {
     const parts = h.split('/');
-    switchTab('practice', { mode: parts[1] || 'drill' });
+    switchTab('practice', {
+      mode: parts[1] || 'drill',
+      topic: parts[2] || 'all',
+      fromHash: true
+    });
   } else if (h.startsWith('tools')) {
-    switchTab('tools');
+    switchTab('tools', { fromHash: true });
   } else if (h === 'study') {
-    switchTab('study');
+    switchTab('study', { fromHash: true });
   } else {
-    switchTab('overview');
+    switchTab('overview', { fromHash: true });
   }
 }
 
