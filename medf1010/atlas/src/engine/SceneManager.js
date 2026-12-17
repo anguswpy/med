@@ -49,6 +49,9 @@ export class SceneManager {
 
     this._setupLights();
     this._setupBokehParticles();
+    this._syncBokehTheme();
+    this._onThemeChange = () => this._syncBokehTheme();
+    window.addEventListener('med:settingschange', this._onThemeChange);
 
     this.focusBeacon = new THREE.Mesh(
       new THREE.TorusGeometry(0.32, 0.018, 10, 32),
@@ -197,6 +200,13 @@ export class SceneManager {
     });
     this.bokeh = new THREE.Points(geo, mat);
     this.scene.add(this.bokeh);
+  }
+
+  _syncBokehTheme() {
+    if (!this.bokeh?.material) return;
+    const isDark = document.documentElement.classList.contains('dark');
+    this.bokeh.material.color.setHex(isDark ? 0xffffff : 0x64748b);
+    this.bokeh.material.opacity = isDark ? 0.22 : 0.14;
   }
 
   mountTo(containerEl) {
@@ -453,6 +463,7 @@ export class SceneManager {
     this.canvas?.removeEventListener('pointermove', this._onPointerMove);
     this.canvas?.removeEventListener('pointerdown', this._onPointerDown);
     this.canvas?.removeEventListener('pointerleave', this._onPointerLeave);
+    if (this._onThemeChange) window.removeEventListener('med:settingschange', this._onThemeChange);
     if (this.activeModule?.group) {
       this._disposeObject(this.activeModule.group);
       this.scene.remove(this.activeModule.group);

@@ -21,7 +21,7 @@ const SIMULATORS = [
     systemId: 'cardiovascular',
     topic: 'Heart & Blood',
     badge: '3D · 2D',
-    icon: '🫀',
+    icon: '01',
     title: 'Heart: Cardiac Cycle, ECG & PV Loop',
     desc: 'Follow blood step-by-step, inspect 3D valve states, auscultate 4 stethoscope sites, and watch live Lead II ECG & PV loops across 7 conditions.'
   },
@@ -30,7 +30,7 @@ const SIMULATORS = [
     systemId: null,
     topic: 'Heart & Blood',
     badge: '2D Live',
-    icon: '🩸',
+    icon: '02',
     title: 'Hematopoiesis: Bone Marrow & Blood Cells',
     desc: 'Watch living red bone marrow niches produce RBCs, platelets, and WBCs. Trigger blood loss, infection, anemia, or leukemia and inspect the spun hematocrit.'
   },
@@ -39,7 +39,7 @@ const SIMULATORS = [
     systemId: 'respiratory',
     topic: 'Lungs',
     badge: '3D · 2D',
-    icon: '🫁',
+    icon: '03',
     title: 'Respiratory: Breathing, Spirometry & Altitude',
     desc: 'Observe 3D diaphragm & intercostal mechanics, live spirometer curves, and arterial PO₂/PCO₂/SpO₂ across Asthma, COPD, Fibrosis, and Mt. Everest.'
   },
@@ -48,7 +48,7 @@ const SIMULATORS = [
     systemId: 'lymphatic',
     topic: 'Immunity',
     badge: '3D · 2D',
-    icon: '🛡️',
+    icon: '04',
     title: 'Lymphatic & Immune Defense',
     desc: 'Explore the Thoracic Duct, Right Lymphatic Duct, Spleen, Thymus, and Waldeyer’s Ring under infection, vaccination, HIV, and lymphedema.'
   },
@@ -57,7 +57,7 @@ const SIMULATORS = [
     systemId: 'nervous',
     topic: 'Brain & Nerves',
     badge: '3D · 2D',
-    icon: '🧠',
+    icon: '05',
     title: 'Brain, Stroke & Hodgkin–Huxley Neuron',
     desc: 'Localize MCA/ACA/PCA strokes in 3D and fire a live action potential along myelinated vs unmyelinated axons with TTX and TEA channel blockers.'
   },
@@ -66,7 +66,7 @@ const SIMULATORS = [
     systemId: 'digestive',
     topic: 'Digestion',
     badge: '3D · 2D',
-    icon: '🍽️',
+    icon: '06',
     title: 'Digestive Transit, Enzymes & Biliary Tree',
     desc: 'Feed a Carb, High-Fat, or Protein meal from stomach to colon, or drop gallstones into the cystic duct, CBD, and Ampulla of Vater.'
   },
@@ -75,7 +75,7 @@ const SIMULATORS = [
     systemId: 'urogenital',
     topic: 'Kidneys',
     badge: '3D · 2D',
-    icon: '🫘',
+    icon: '07',
     title: 'Kidney Filtration, ADH & Ureteric Stones',
     desc: 'Adjust hydration & ADH levels to observe collecting duct reabsorption and urine osmolarity, or trace calculi through the 3 ureteric constrictions.'
   },
@@ -84,7 +84,7 @@ const SIMULATORS = [
     systemId: 'musculoskeletal',
     topic: 'Muscles & Bones',
     badge: '3D · 2D',
-    icon: '💪',
+    icon: '08',
     title: 'Musculoskeletal Leverage & Antagonists',
     desc: 'Scrub joint angle and held load to calculate Class 3 lever muscle effort and watch agonist vs antagonist muscles color-code in 3D.'
   }
@@ -442,7 +442,7 @@ function _startHemaCanvas(canvas, cond) {
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(0, sinusoidY); ctx.lineTo(W, sinusoidY); ctx.stroke();
 
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#94a3b8' : '#475569';
     ctx.font = '11px sans-serif';
     ctx.fillText('Red Bone Marrow Niche (HSCs, Erythroblastic Islands, Megakaryocytes)', 14, 20);
     ctx.fillText('Marrow Sinusoid → Systemic Circulation', 14, sinusoidY + 16);

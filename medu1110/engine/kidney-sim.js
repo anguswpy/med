@@ -277,7 +277,7 @@ export function renderKidneySim(containerEl, viewer) {
       <div id="ksim-subpanel"></div>
       ${state.mode === 'experiment' ? `
         <div style="margin-top:6px">
-          <button type="button" class="btn-ghost" id="ksim-record" style="padding:4px 10px;font-size:11.5px">📋 Record Measurement</button>
+          <button type="button" class="btn-ghost" id="ksim-record" style="padding:4px 10px;font-size:11.5px">Record Measurement</button>
           ${_renderNotebookHtml(state.notebook)}
         </div>
       ` : ''}
@@ -297,12 +297,12 @@ export function renderKidneySim(containerEl, viewer) {
     if (state.panelTab === 'controls') {
       subEl.innerHTML = `
         <div class="kidney-actions">
-          <button type="button" class="btn-ghost" data-kact="water">💧 Drink 1 L</button>
-          <button type="button" class="btn-ghost" data-kact="salt">🧂 Salty Snack</button>
-          <button type="button" class="btn-ghost" data-kact="sugar">🍬 Sugary Drink</button>
-          <button type="button" class="btn-ghost" data-kact="exercise">🏃 Exercise</button>
-          <button type="button" class="btn-ghost ${state.furosemide ? 'active' : ''}" data-kact="furo">💊 Furosemide</button>
-          <button type="button" class="btn-ghost" data-kact="reset">↺ Reset</button>
+          <button type="button" class="btn-ghost" data-kact="water">Drink 1 L</button>
+          <button type="button" class="btn-ghost" data-kact="salt">Salty Snack</button>
+          <button type="button" class="btn-ghost" data-kact="sugar">Sugary Drink</button>
+          <button type="button" class="btn-ghost" data-kact="exercise">Exercise</button>
+          <button type="button" class="btn-ghost ${state.furosemide ? 'active' : ''}" data-kact="furo">Furosemide</button>
+          <button type="button" class="btn-ghost" data-kact="reset">Reset</button>
         </div>
         <div style="margin:6px 0">
           <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px">
@@ -436,13 +436,19 @@ function _startKidneyCanvas(canvas, state, fmtP) {
   const H = canvas.height;
   let t = 0;
 
+  const isDark = () => document.documentElement.classList.contains('dark');
+
   const draw = () => {
     t += 0.025;
+    const dark = isDark();
+    const bgHex = dark ? '#0C1016' : '#EFEEE9';
+    const inkHex = dark ? '#e2e8f0' : '#141A1F';
+    const mutedHex = dark ? '#cbd5e1' : '#334155';
     const k = computeKidneyState(state);
     ctx.clearRect(0, 0, W, H);
 
     if (state.view === 'kidney') {
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = bgHex;
       ctx.fillRect(0, 0, W, H);
 
       ctx.fillStyle = '#B91C1C';
@@ -453,7 +459,7 @@ function _startKidneyCanvas(canvas, state, fmtP) {
       ctx.lineWidth = 2.5;
       ctx.stroke();
 
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = bgHex;
       ctx.beginPath();
       ctx.ellipse(275, 108, 36, 46, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -492,7 +498,7 @@ function _startKidneyCanvas(canvas, state, fmtP) {
         ctx.beginPath(); ctx.arc(ux, uy, 3, 0, Math.PI * 2); ctx.fill();
       }
 
-      ctx.fillStyle = '#e2e8f0';
+      ctx.fillStyle = inkHex;
       ctx.font = 'bold 10px sans-serif';
       ctx.fillText('Cortex', 108, 36);
       ctx.fillText('Medullary Pyramids', 8, 202);
@@ -501,20 +507,20 @@ function _startKidneyCanvas(canvas, state, fmtP) {
       ctx.fillText('Renal Pelvis', 200, 136);
       ctx.fillText(`Ureter (${k.urineRate} mL/min)`, 304, 188);
     } else if (state.view === 'nephron') {
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = dark ? '#161F2C' : '#E3E8EE';
       ctx.fillRect(0, 0, W, 92);
       const medGrad = ctx.createLinearGradient(0, 92, 0, H);
-      medGrad.addColorStop(0, '#334155');
-      medGrad.addColorStop(1, '#7c2d12');
+      medGrad.addColorStop(0, dark ? '#293548' : '#D5DCE4');
+      medGrad.addColorStop(1, dark ? '#7c2d12' : '#D9A78B');
       ctx.fillStyle = medGrad;
       ctx.fillRect(0, 92, W, H - 92);
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.strokeStyle = dark ? 'rgba(255,255,255,0.22)' : 'rgba(20,26,31,0.18)';
       ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(0, 92); ctx.lineTo(W, 92); ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px sans-serif';
+      ctx.fillStyle = mutedHex; ctx.font = 'bold 10px sans-serif';
       ctx.fillText('CORTEX (300 mOsm/kg)', 10, 16);
       ctx.fillText('MEDULLA', 10, 108);
       ctx.font = '9.5px sans-serif';
@@ -548,19 +554,19 @@ function _startKidneyCanvas(canvas, state, fmtP) {
         ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
       }
 
-      ctx.fillStyle = '#93C5FD'; ctx.font = '9.5px sans-serif';
+      ctx.fillStyle = dark ? '#93C5FD' : '#1D4ED8'; ctx.font = '9.5px sans-serif';
       ctx.fillText('H₂O out', 102, 148);
-      ctx.fillStyle = '#FCD34D';
+      ctx.fillStyle = dark ? '#FCD34D' : '#9A6316';
       ctx.fillText(state.furosemide ? 'NKCC2 BLOCKED' : 'Na⁺Cl⁻ out', 218, 148);
-      ctx.fillStyle = '#34D399';
+      ctx.fillStyle = dark ? '#34D399' : '#1B6B56';
       ctx.fillText(`AQP2: ${k.aqpOpen}/6`, 322, 142);
       ctx.fillText(`Urine: ${k.urineOsm}`, 322, 196);
-      ctx.fillStyle = '#e2e8f0';
+      ctx.fillStyle = inkHex;
       ctx.fillText('PCT', 96, 36);
       ctx.fillText('DCT', 248, 36);
       ctx.fillText('Collecting Duct', 318, 52);
     } else if (state.view === 'filter') {
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = bgHex; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = 'rgba(220, 38, 38, 0.25)'; ctx.fillRect(0, 0, W, 76);
       ctx.fillStyle = '#F59E0B'; ctx.fillRect(0, 86, W, 10);
       ctx.fillStyle = '#FCA5A5';
@@ -583,14 +589,14 @@ function _startKidneyCanvas(canvas, state, fmtP) {
         ctx.beginPath(); ctx.ellipse(x, leakY, 12, 7, 0, 0, Math.PI * 2); ctx.fill();
       }
 
-      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px sans-serif';
+      ctx.fillStyle = inkHex; ctx.font = 'bold 10px sans-serif';
       ctx.fillText('Glomerular Capillary (RBCs & Albumin)', 10, 16);
       ctx.fillText('Podocyte Slits & Basement Membrane', 10, 126);
       ctx.fillText(`Bowman's Space · GFR ${k.gfr} mL/min`, 10, 185);
-      ctx.fillStyle = '#FCD34D';
+      ctx.fillStyle = dark ? '#FCD34D' : '#9A6316';
       ctx.fillText(`NFP = ${fmtP(k.pGC)} − ${fmtP(k.pBC)} − ${fmtP(k.piGC)} = ${fmtP(k.nfp)}`, 10, 204);
     } else if (state.view === 'duct') {
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = bgHex; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = 'rgba(56, 189, 248, 0.2)'; ctx.fillRect(0, 0, 115, H);
       ctx.fillStyle = 'rgba(251, 191, 36, 0.16)'; ctx.fillRect(120, 18, 175, H - 36);
       ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2; ctx.strokeRect(120, 18, 175, H - 36);
@@ -615,13 +621,13 @@ function _startKidneyCanvas(canvas, state, fmtP) {
         }
       }
 
-      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px sans-serif';
+      ctx.fillStyle = inkHex; ctx.font = 'bold 10px sans-serif';
       ctx.fillText('Tubule Lumen', 14, 16);
       ctx.fillText(`Principal Cell (${k.aqpOpen}/6 AQP2)`, 136, 14);
       ctx.fillText('Salty Medulla', 318, 16);
-      ctx.fillStyle = '#C084FC';
+      ctx.fillStyle = dark ? '#C084FC' : '#7E22CE';
       ctx.fillText(`ADH ${k.effAdh} pg/mL`, 312, 198);
-      ctx.fillStyle = '#38BDF8';
+      ctx.fillStyle = dark ? '#38BDF8' : '#0369A1';
       ctx.fillText(`Urine ${k.urineOsm} mOsm`, 12, 198);
     }
 
@@ -636,15 +642,18 @@ function _drawKidneyGraph(canvas, state, k, fmtP, fmtGlu) {
   const ctx = canvas.getContext('2d');
   const W = canvas.width;
   const H = canvas.height;
+  const dark = document.documentElement.classList.contains('dark');
+  const titleInk = dark ? '#cbd5e1' : '#334155';
+  const lblInk = dark ? '#94a3b8' : '#475569';
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#0f172a';
+  ctx.fillStyle = dark ? '#0C1016' : '#EFEEE9';
   ctx.fillRect(0, 0, W, H);
 
-  ctx.strokeStyle = 'rgba(148,163,184,0.25)';
+  ctx.strokeStyle = dark ? 'rgba(148,163,184,0.25)' : 'rgba(20,26,31,0.20)';
   ctx.beginPath(); ctx.moveTo(36, 16); ctx.lineTo(36, H - 22); ctx.lineTo(W - 14, H - 22); ctx.stroke();
 
   if (state.graphTab === 'nephron') {
-    ctx.fillStyle = '#cbd5e1'; ctx.font = '10px sans-serif';
+    ctx.fillStyle = titleInk; ctx.font = '10px sans-serif';
     ctx.fillText('Osmolality along Nephron (mOsm/kg)', 42, 14);
     const segs = [
       { lbl: 'PCT', v: 300 },
@@ -664,12 +673,12 @@ function _drawKidneyGraph(canvas, state, k, fmtP, fmtGlu) {
       const x = 52 + i * 74;
       const y = H - 24 - (s.v / 1300) * (H - 44);
       ctx.fillStyle = '#F59E0B'; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#94a3b8'; ctx.font = '9px sans-serif';
+      ctx.fillStyle = lblInk; ctx.font = '9px sans-serif';
       ctx.fillText(s.lbl, x - 12, H - 8);
       ctx.fillText(String(s.v), x - 10, y - 7);
     });
   } else if (state.graphTab === 'glucose') {
-    ctx.fillStyle = '#cbd5e1'; ctx.font = '10px sans-serif';
+    ctx.fillStyle = titleInk; ctx.font = '10px sans-serif';
     ctx.fillText(`Glucose Filtration vs Reabsorption (Now: ${fmtGlu(state.glucoseMmol)})`, 42, 14);
     ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2; ctx.beginPath();
     ctx.moveTo(36, H - 22); ctx.lineTo(W - 18, 22); ctx.stroke();
@@ -682,10 +691,10 @@ function _drawKidneyGraph(canvas, state, k, fmtP, fmtGlu) {
     ctx.strokeStyle = '#F59E0B'; ctx.setLineDash([3, 3]);
     ctx.beginPath(); ctx.moveTo(gx, 18); ctx.lineTo(gx, H - 22); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#94a3b8'; ctx.font = '9px sans-serif';
+    ctx.fillStyle = lblInk; ctx.font = '9px sans-serif';
     ctx.fillText('Threshold ~10 mmol/L', 132, H - 8);
   } else {
-    ctx.fillStyle = '#cbd5e1'; ctx.font = '10px sans-serif';
+    ctx.fillStyle = titleInk; ctx.font = '10px sans-serif';
     ctx.fillText(`GFR vs Mean Arterial Pressure (Now: ${fmtP(state.mapMmHg)}, ${k.gfr} mL/min)`, 42, 14);
     const yPlateau = H - 24 - (125 / 150) * (H - 46);
     ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
@@ -695,7 +704,7 @@ function _drawKidneyGraph(canvas, state, k, fmtP, fmtGlu) {
     const mx = 36 + ((state.mapMmHg - 40) / 140) * (W - 54);
     const my = H - 24 - (k.gfr / 150) * (H - 46);
     ctx.fillStyle = '#F59E0B'; ctx.beginPath(); ctx.arc(mx, my, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#94a3b8'; ctx.font = '9px sans-serif';
+    ctx.fillStyle = lblInk; ctx.font = '9px sans-serif';
     ctx.fillText('Autoregulation Plateau', 160, H - 8);
   }
 }

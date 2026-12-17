@@ -44,7 +44,7 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${switchPills}</div>
         <span class="mono" id="medf-context-pill" style="font-size:.7rem;color:var(--stage-muted)">Drag: orbit · Scroll: zoom · Hover: inspect</span>
       </div>
-      <div class="native-stage-viewport" style="height:${height};background:var(--stage-bg)">
+      <div class="native-stage-viewport" style="height:${height}">
         <canvas id="medf-native-canvas" class="stage-canvas"></canvas>
         <div id="medf-hover-tip" class="medf-hover-card hidden"></div>
       </div>

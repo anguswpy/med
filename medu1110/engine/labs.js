@@ -319,7 +319,7 @@ function _renderCardiovascularLab(containerEl, viewer) {
       <div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap">
         <button type="button" class="btn-primary" id="lab-cv-play" style="padding:4px 10px;font-size:11.5px">Play Cycle</button>
         <button type="button" class="btn-ghost" id="lab-cv-drop" style="padding:4px 10px;font-size:11.5px">Follow a Drop</button>
-        ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-cv-record" style="padding:4px 10px;font-size:11.5px">📋 Record Measurement</button>` : ''}
+        ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-cv-record" style="padding:4px 10px;font-size:11.5px">Record Measurement</button>` : ''}
       </div>
       ${state.dropStep >= 0 ? `
         <div class="clinical-box" style="font-size:11.5px;margin-bottom:8px">
@@ -536,7 +536,7 @@ function _renderRespiratoryLab(containerEl, viewer) {
       <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
         <button type="button" class="btn-primary" id="lab-resp-play" style="padding:4px 10px;font-size:11.5px">${state.playing ? 'Pause' : 'Play Cycle'}</button>
         <button type="button" class="btn-ghost ${state.o2Mask ? 'active' : ''}" id="lab-resp-o2" style="padding:4px 10px;font-size:11.5px">O₂ Mask (40%)</button>
-        ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-resp-record" style="padding:4px 10px;font-size:11.5px">📋 Record</button>` : ''}
+        ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-resp-record" style="padding:4px 10px;font-size:11.5px">Record</button>` : ''}
       </div>
       <div style="margin-bottom:6px">
         <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px">
@@ -727,10 +727,10 @@ function _renderNervousLab(containerEl, viewer) {
         <div class="lab-metric-pill"><span>Conduction</span><strong>${drug.speed(state.myelin)}</strong></div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-        <button type="button" class="btn-primary" id="lab-nerv-fire" style="padding:4px 10px;font-size:11.5px">⚡ Fire Impulse</button>
+        <button type="button" class="btn-primary" id="lab-nerv-fire" style="padding:4px 10px;font-size:11.5px">Fire Impulse</button>
         <button type="button" class="btn-ghost ${state.myelin ? 'active' : ''}" id="lab-nerv-myelin" style="padding:4px 10px;font-size:11.5px">Myelin Sheath: ${state.myelin ? 'ON' : 'OFF'}</button>
         ${Object.entries(DRUGS).map(([k, d]) => `<button type="button" class="btn-ghost ${state.drug === k ? 'active' : ''}" data-drug="${k}" style="padding:4px 8px;font-size:11.5px">${d.label}</button>`).join('')}
-        ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-nerv-record" style="padding:4px 10px;font-size:11.5px">📋 Record</button>` : ''}
+        ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-nerv-record" style="padding:4px 10px;font-size:11.5px">Record</button>` : ''}
       </div>
       <div id="lab-nerv-fire-msg" class="muted" style="font-size:11px;margin-bottom:4px;min-height:14px"></div>
       <div class="lab-svg-box">
@@ -844,7 +844,7 @@ function _renderLymphaticLab(containerEl, viewer) {
         <div class="lab-metric-pill"><span>Territory</span><strong>${cur.territory}</strong></div>
         <div class="lab-metric-pill"><span>Terminus / Role</span><strong>${cur.terminus}</strong></div>
       </div>
-      ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-lym-record" style="padding:4px 10px;font-size:11.5px;margin-top:6px">📋 Record</button>` : ''}
+      ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-lym-record" style="padding:4px 10px;font-size:11.5px;margin-top:6px">Record</button>` : ''}
       <div class="clinical-box" style="font-size:12px;margin-top:6px">
         <strong>${cond.label}:</strong> ${cond.desc}
       </div>
@@ -935,7 +935,7 @@ function _renderMusculoskeletalLab(containerEl, viewer) {
         <div class="lab-metric-pill"><span>Muscle Effort</span><strong id="lab-msk-force">${forceStr}</strong></div>
         <div class="lab-metric-pill"><span>Innervation</span><strong>${cur.nerve}</strong></div>
       </div>
-      ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-msk-record" style="padding:4px 10px;font-size:11.5px;margin-top:6px">📋 Record</button>` : ''}
+      ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-msk-record" style="padding:4px 10px;font-size:11.5px;margin-top:6px">Record</button>` : ''}
       <div class="clinical-box" style="font-size:12px;margin-top:6px">
         <strong>${cur.lever}:</strong> ${cur.note}
       </div>
@@ -1091,7 +1091,7 @@ function _renderDigestiveLab(containerEl, viewer) {
           ${curS.note}<br><span class="badge-sys" style="margin-top:4px;display:inline-block">Referred Pain: RUQ / Right Shoulder Tip (Phrenic C3–C5)</span>
         </div>
       `}
-      ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-dig-record" style="padding:4px 10px;font-size:11.5px;margin-top:6px">📋 Record</button>${_renderNotebookHtml(state.notebook)}` : ''}
+      ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-dig-record" style="padding:4px 10px;font-size:11.5px;margin-top:6px">Record</button>${_renderNotebookHtml(state.notebook)}` : ''}
     `;
 
     bodyEl.querySelectorAll('[data-dsub]').forEach((b) => {
@@ -1155,8 +1155,9 @@ function _startCvCanvas(canvas, state, cond) {
     phase = (phase + (state.hr / 72) * 0.012) % 1;
     ctx.clearRect(0, 0, W, H);
 
+    const lblColor = document.documentElement.classList.contains('dark') ? '#94a3b8' : '#475569';
     if (state.chartTab === 'pv') {
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = lblColor;
       ctx.font = '9.5px sans-serif';
       ctx.fillText(`LV Pressure–Volume Loop · SV ${cond.sv} mL · EF ${cond.ef}%`, 6, 12);
 
@@ -1188,7 +1189,7 @@ function _startCvCanvas(canvas, state, cond) {
       ctx.fillStyle = '#10B981';
       ctx.beginPath(); ctx.arc(dx, dy, 4.5, 0, Math.PI * 2); ctx.fill();
     } else {
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = lblColor;
       ctx.font = '9.5px sans-serif';
       ctx.fillText(`Lead II ECG + LV Pressure (${state.hr} bpm)`, 6, 11);
 
@@ -1233,7 +1234,7 @@ function _startRespCanvas(canvas, cond) {
     phase = (phase + (cond.rr / 12) * 0.008) % 1;
     ctx.clearRect(0, 0, W, H);
 
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#94a3b8' : '#475569';
     ctx.font = '9.5px sans-serif';
     ctx.fillText(`Spirometer · ${cond.rr} /min · TV ${cond.tv} mL`, 6, 12);
 
@@ -1267,7 +1268,7 @@ function _startNervCanvas(canvas, state, drug) {
     pos = (pos + speedFactor) % (W - 20);
     ctx.clearRect(0, 0, W, H);
 
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#94a3b8' : '#475569';
     ctx.font = '9.5px sans-serif';
     ctx.fillText(`Action Potential (${drug.peak}) · ${drug.speed(state.myelin)}`, 6, 12);
 

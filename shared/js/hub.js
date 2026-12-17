@@ -67,8 +67,7 @@ root.innerHTML = `
   <div class="hub-container">
     <section class="hub-masthead">
       <div>
-        <span class="pill pill-accent">CUHK MBChB · Year 1</span>
-        <h1 class="display" style="font-size:clamp(2.25rem,4.2vw,3.15rem);margin:8px 0 8px;line-height:1.06">
+        <h1 class="display" style="font-size:clamp(2.25rem,4.2vw,3.15rem);margin:0 0 8px;line-height:1.06">
           CUHK Medicine
         </h1>
         <p style="max-width:620px;color:var(--ink-secondary);margin:0;font-size:.98rem">

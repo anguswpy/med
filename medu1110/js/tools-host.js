@@ -483,6 +483,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
                 <button class="ca-seg-btn" id="ca-sex-female" title="Female" aria-label="Female">${SEX_ICONS.female}</button>
               </div>
               <button class="stage-chip hidden" id="ca-pins-btn" title="Toggle floating 3D structure pins">3D Pins</button>
+              <button class="stage-chip is-active" id="ca-outline-btn" title="Switch non-focus structures between crisp outline and soft fade">Outline</button>
               <button class="stage-chip" id="ca-leconly-btn" title="Show only high-yield lecture structures">Lecture-Only</button>
               <button class="stage-chip" id="ca-slicer-btn">Cross-Section ▾</button>
               <button class="stage-chip" id="atlas-reset-cam">Reset</button>
@@ -934,6 +935,14 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       viewer.pinsEnabled = !viewer.pinsEnabled;
       syncSystemPins();
       viewer._needsRender = true;
+    });
+
+    const outlineBtn = stage.querySelector('#ca-outline-btn');
+    outlineBtn?.addEventListener('click', () => {
+      const next = viewer.ghostStyle === 'outline' ? 'fade' : 'outline';
+      viewer.setGhostStyle(next);
+      outlineBtn.classList.toggle('is-active', next === 'outline');
+      outlineBtn.textContent = next === 'outline' ? 'Outline' : 'Fade';
     });
 
     const lecOnlyBtn = stage.querySelector('#ca-leconly-btn');

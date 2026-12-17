@@ -76,10 +76,13 @@ export function mountShell({
           <span>Settings</span>
         </button>
         <div id="settings-popover" class="settings-popover" role="dialog" aria-label="System Settings">
-          <label class="settings-row">
-            <span>Dark Mode</span>
-            <input type="checkbox" class="med-switch" id="set-dark" ${s.theme !== 'light' ? 'checked' : ''} />
-          </label>
+          <div class="settings-row">
+            <span>Theme</span>
+            <div class="theme-seg" role="group" aria-label="Theme">
+              <button type="button" class="theme-seg-btn ${s.theme !== 'light' ? 'is-active' : ''}" data-theme-val="dark">${ICONS.moon}<span>Dark</span></button>
+              <button type="button" class="theme-seg-btn ${s.theme === 'light' ? 'is-active' : ''}" data-theme-val="light">${ICONS.sun}<span>Light</span></button>
+            </div>
+          </div>
           <div class="settings-divider"></div>
           <label class="settings-row">
             <span>Review Retention</span>
@@ -177,7 +180,9 @@ export function mountShell({
   requestAnimationFrame(() => moveIndicator(header.querySelector('.course-tab.is-active')));
   window.addEventListener('resize', () => moveIndicator(header.querySelector('.course-tab.is-active')));
 
-  header.querySelector('#set-dark').addEventListener('change', e => updateSettings({ theme: e.target.checked ? 'dark' : 'light' }));
+  header.querySelectorAll('[data-theme-val]').forEach(btn => {
+    btn.addEventListener('click', () => updateSettings({ theme: btn.dataset.themeVal }));
+  });
   header.querySelector('#set-retention').addEventListener('change', e => updateSettings({ retention: parseFloat(e.target.value) }));
   header.querySelector('#set-goal').addEventListener('change', e => updateSettings({ dailyGoal: parseInt(e.target.value, 10) }));
 
@@ -230,7 +235,9 @@ export function mountShell({
 
   window.addEventListener('med:settingschange', e => {
     const cur = e.detail;
-    header.querySelector('#set-dark').checked = cur.theme !== 'light';
+    header.querySelectorAll('[data-theme-val]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.themeVal === (cur.theme === 'light' ? 'light' : 'dark'));
+    });
     updateHud();
   });
 

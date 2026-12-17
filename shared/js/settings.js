@@ -25,8 +25,19 @@ export function applySettings(s = getSettings()) {
   window.dispatchEvent(new CustomEvent('med:settingschange', { detail: s }));
 }
 
+let themeTransitionTimer = null;
+
 export function updateSettings(patch) {
-  const next = { ...getSettings(), ...patch };
+  const prev = getSettings();
+  const next = { ...prev, ...patch };
+  if (patch.theme && patch.theme !== prev.theme) {
+    document.documentElement.classList.add('theme-transitioning');
+    if (themeTransitionTimer) clearTimeout(themeTransitionTimer);
+    themeTransitionTimer = setTimeout(() => {
+      document.documentElement.classList.remove('theme-transitioning');
+      themeTransitionTimer = null;
+    }, 360);
+  }
   try {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
   } catch { /* ignore */ }

@@ -157,7 +157,11 @@ export class AnatomyViewer {
     this.cb = callbacks;
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(document.documentElement.classList.contains('dark') ? '#0E151F' : '#EBF0F5');
+    this._isDarkTheme = document.documentElement.classList.contains('dark');
+    this.scene.background = new THREE.Color(this._isDarkTheme ? '#0C1016' : '#EFEEE9');
+    this._targetBg = this.scene.background.clone();
+    this.ghostStyle = 'outline';
+    this._fresnelMat = null;
 
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.02, 40);
     this.camera.position.set(0, 0.08, 2.35);
@@ -275,6 +279,7 @@ export class AnatomyViewer {
   _getPickableMeshes() {
     return this.allMeshes.filter((m) => {
       if (!m.visible || m.userData.isPlane) return false;
+      if (this._fresnelMat && m.material === this._fresnelMat) return false;
       if (m.material && m.material.transparent && m.material.opacity < 0.35) return false;
       let p = m.parent;
       while (p && p !== this.scene) {
@@ -490,8 +495,66 @@ export class AnatomyViewer {
     this.applyVisibilityAndStyles();
   }
 
+  _getGhostOutlineMaterial() {
+    if (!this._fresnelMat) {
+      const col = new THREE.Color(this._isDarkTheme ? '#8FA8C2' : '#4B5563');
+      this._fresnelMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: { value: col },
+          uRimPower: { value: 2.35 },
+          uRimOpacity: { value: 0.42 },
+          uCoreOpacity: { value: 0.025 }
+        },
+        vertexShader: `
+          #include <common>
+          #include <clipping_planes_pars_vertex>
+          varying vec3 vNormalView;
+          varying vec3 vViewPos;
+          void main() {
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            vViewPos = mvPos.xyz;
+            vNormalView = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * mvPos;
+            #include <clipping_planes_vertex>
+          }
+        `,
+        fragmentShader: `
+          #include <clipping_planes_pars_fragment>
+          uniform vec3 uColor;
+          uniform float uRimPower;
+          uniform float uRimOpacity;
+          uniform float uCoreOpacity;
+          varying vec3 vNormalView;
+          varying vec3 vViewPos;
+          void main() {
+            #include <clipping_planes_fragment>
+            vec3 n = normalize(vNormalView);
+            vec3 v = normalize(-vViewPos);
+            float fresnel = pow(1.0 - abs(dot(n, v)), uRimPower);
+            float alpha = mix(uCoreOpacity, uRimOpacity, fresnel);
+            gl_FragColor = vec4(uColor, alpha);
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.FrontSide,
+        clipping: true
+      });
+    }
+    return this._fresnelMat;
+  }
+
+  setGhostStyle(style) {
+    this.ghostStyle = style === 'fade' ? 'fade' : 'outline';
+    this.applyVisibilityAndStyles();
+  }
+
   setStageTheme(theme) {
-    this.scene.background = new THREE.Color(theme === 'dark' ? '#0E151F' : '#EEF2F6');
+    this._isDarkTheme = theme === 'dark';
+    this._targetBg = new THREE.Color(this._isDarkTheme ? '#0C1016' : '#EFEEE9');
+    if (this._fresnelMat) {
+      this._fresnelMat.uniforms.uColor.value.set(this._isDarkTheme ? '#8FA8C2' : '#4B5563');
+    }
     this._needsRender = true;
   }
 
@@ -1134,15 +1197,33 @@ export class AnatomyViewer {
       }
 
       m.visible = true;
+      if (!m.userData.origMaterial) m.userData.origMaterial = m.material;
+
+      const isTranslucent = !isHighlighted && this.translucentKeys?.size && matchesLayerAllow(this.translucentKeys, m.userData.resolvedKey);
+      const customCol = !isHighlighted && this.guidedColorMap?.get(m);
+
+      if ((isTranslucent || isGhostLayer) && this.ghostStyle === 'outline') {
+        const fMat = this._getGhostOutlineMaterial();
+        m.material = fMat;
+        if (this.clipState.axis !== 'none') {
+          const skip = this.clipExcludedMeshes.has(m);
+          fMat.clippingPlanes = skip ? [] : [this.clipPlane];
+          fMat.clipShadows = !skip;
+        } else {
+          fMat.clippingPlanes = [];
+        }
+        continue;
+      }
+
+      if (m.material !== m.userData.origMaterial) {
+        m.material = m.userData.origMaterial;
+      }
       const mat = m.material;
       if (this.clipState.axis !== 'none') {
         const skip = this.clipExcludedMeshes.has(m);
         mat.clippingPlanes = skip ? [] : [this.clipPlane];
         mat.clipShadows = !skip;
       }
-
-      const isTranslucent = !isHighlighted && this.translucentKeys?.size && matchesLayerAllow(this.translucentKeys, m.userData.resolvedKey);
-      const customCol = !isHighlighted && this.guidedColorMap?.get(m);
 
       if (isHighlighted) {
         mat.color.copy(SELECT_COLOR);
@@ -1234,6 +1315,18 @@ export class AnatomyViewer {
     const tick = () => {
       if (this._disposed) return;
       this._rafId = requestAnimationFrame(tick);
+      if (this._targetBg && this.scene.background) {
+        const dr = this._targetBg.r - this.scene.background.r;
+        const dg = this._targetBg.g - this.scene.background.g;
+        const db = this._targetBg.b - this.scene.background.b;
+        if (dr * dr + dg * dg + db * db > 0.00001) {
+          this.scene.background.lerp(this._targetBg, 0.14);
+          this._needsRender = true;
+        } else if (dr !== 0 || dg !== 0 || db !== 0) {
+          this.scene.background.copy(this._targetBg);
+          this._needsRender = true;
+        }
+      }
       if (this.animCam) {
         this.animCam.t = Math.min(1, this.animCam.t + 0.07);
         const ease = 1 - Math.pow(1 - this.animCam.t, 3);
@@ -1311,10 +1404,10 @@ export class AnatomyViewer {
             this.slabPlaneB.set(new THREE.Vector3(0, 0, -1), pos + half);
           }
 
-          const savedPlanes = [];
+          const savedPlanes = new Map();
           for (const m of this.allMeshes) {
             if (m.userData.isPlane || !m.visible) continue;
-            savedPlanes.push([m, m.material.clippingPlanes]);
+            if (!savedPlanes.has(m.material)) savedPlanes.set(m.material, m.material.clippingPlanes);
             m.material.clippingPlanes = [this.slabPlaneA, this.slabPlaneB];
           }
 
@@ -1332,8 +1425,8 @@ export class AnatomyViewer {
             ctx.drawImage(this.renderer.domElement, 0, this.renderer.domElement.height - ph, pw, ph, 0, 0, slabCanvas.width, slabCanvas.height);
           }
 
-          for (const [m, prev] of savedPlanes) {
-            m.material.clippingPlanes = prev;
+          for (const [mat, prev] of savedPlanes.entries()) {
+            mat.clippingPlanes = prev;
           }
           this.renderer.setScissorTest(false);
         }

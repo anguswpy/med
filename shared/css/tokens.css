@@ -47,9 +47,9 @@
   --crimson-soft: #FEF0EE;
 
   /* 3D Viewport (Theme-Reactive: Light Studio) */
-  --stage-bg: #EBF0F5;
+  --stage-bg: #EFEEE9;
   --stage-surface: #FFFFFF;
-  --stage-border: #D5DEE7;
+  --stage-border: rgba(20, 26, 31, 0.11);
   --stage-ink: #141A1F;
   --stage-muted: #52606B;
 
@@ -96,9 +96,9 @@ html.dark {
   --crimson-soft: rgba(249, 112, 102, 0.14);
 
   /* 3D Viewport (Theme-Reactive: Dark Studio) */
-  --stage-bg: #0E151F;
-  --stage-surface: #141D29;
-  --stage-border: #253344;
+  --stage-bg: #0C1016;
+  --stage-surface: #121821;
+  --stage-border: rgba(242, 245, 247, 0.10);
   --stage-ink: #EDF2F5;
   --stage-muted: #9FB0BE;
 
@@ -209,6 +209,19 @@ button, a, [role="button"] {
   input, select, textarea {
     font-size: 16px !important;
   }
+}
+
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 320ms var(--ease-out),
+    color 320ms var(--ease-out),
+    border-color 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out),
+    fill 320ms var(--ease-out),
+    stroke 320ms var(--ease-out) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

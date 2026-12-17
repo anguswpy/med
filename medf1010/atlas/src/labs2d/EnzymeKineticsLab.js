@@ -30,13 +30,13 @@ export function renderEnzymeKineticsLab(container) {
           <div class="metric-chip"><strong id="ek-vmax">100</strong><span>Apparent Vmax</span></div>
         </div>
       </div>
-      <svg viewBox="0 0 260 170" width="100%" style="background:#080d18;border-radius:12px;">
-        <line x1="20" y1="145" x2="245" y2="145" stroke="#475569" stroke-width="1.2"/>
-        <line x1="85" y1="12" x2="85" y2="162" stroke="#475569" stroke-width="1.2"/>
+      <svg viewBox="0 0 260 170" width="100%" style="background:var(--stage-bg);border:1px solid var(--stage-border);border-radius:12px;">
+        <line x1="20" y1="145" x2="245" y2="145" stroke="var(--border-strong)" stroke-width="1.2"/>
+        <line x1="85" y1="12" x2="85" y2="162" stroke="var(--border-strong)" stroke-width="1.2"/>
         <line x1="${nx1}" y1="${ny1}" x2="${nx2}" y2="${ny2}" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.65"/>
         <line id="ek-curve" x1="${nx1}" y1="${ny1}" x2="${nx2}" y2="${ny2}" stroke="#34d399" stroke-width="2.6"/>
-        <text x="215" y="160" fill="#94a3b8" font-size="10">1/[S]</text>
-        <text x="90" y="22" fill="#94a3b8" font-size="10">1/V</text>
+        <text x="215" y="160" fill="var(--ink-muted)" font-size="10">1/[S]</text>
+        <text x="90" y="22" fill="var(--ink-muted)" font-size="10">1/V</text>
       </svg>
     </div>
   `;
