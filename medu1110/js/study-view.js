@@ -53,7 +53,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   const chapterStripHtml = UNITS.map(u => `
     <button class="ch-pill ${u.id === unit.id ? 'is-active' : ''}" data-unit="${u.id}">
-      <span class="mono" style="font-size:.74rem;opacity:.8">${u.id}</span>
+      <span class="mono" style="font-size:.74rem;opacity:.8">U${u.id}</span>
       <span>${u.shortTitle}</span>
     </button>
   `).join('');
@@ -177,7 +177,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
           <div class="lec-eyebrow">
             ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
-            <span class="pill pill-accent">Unit ${unit.id} · ${unit.shortTitle}</span>
+            <span class="pill pill-accent">U${unit.id}</span>
           </div>
           <h1 class="lec-title">${unit.title}</h1>
           <p class="lec-sub">${unit.tagline || ''}</p>
