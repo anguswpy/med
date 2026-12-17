@@ -64,11 +64,13 @@ function renderOverview() {
     <div style="max-width:1100px;margin:0 auto;padding:38px 20px 64px">
       <section class="overview-hero">
         <div>
-          <span class="pill pill-accent">MEDU1110 · Systemic Anatomy</span>
-          <h1 class="display" style="margin:6px 0 4px;font-size:1.85rem">
-            ${mistakes.length >= 3 ? `Clear ${mistakes.length} Mistake Notebook items` : due.length > 0 ? `Review ${due.length} Due Cards` : `Continue Unit ${currentUnit}`}
+          <h1 class="display" style="margin:0 0 6px;font-size:clamp(1.9rem,3.2vw,2.5rem);line-height:1.1">
+            MEDU1110 · Systemic Anatomy
           </h1>
-          <p style="margin:0;color:var(--ink-secondary);font-size:.92rem">
+          <div style="font-size:.94rem;font-weight:600;color:var(--accent);margin-bottom:4px">
+            ${mistakes.length >= 3 ? `Clear ${mistakes.length} Mistake Notebook items` : due.length > 0 ? `Review ${due.length} Due Cards` : `Continue Unit ${currentUnit}`}
+          </div>
+          <p style="margin:0;color:var(--ink-secondary);font-size:.88rem">
             End-of-Term: 60 MCQs + 4 SAQs (2 hrs, 80%) · Midterm: 25 MCQs + 1 SAQ (20%)
           </p>
         </div>

@@ -81,10 +81,24 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 14px 20px 10px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
   background: transparent;
   border-bottom: 1px solid var(--border-rule);
+}
+
+.tools-toolbar-extra {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.tools-toolbar-extra:empty {
+  display: none;
 }
 
 .tools-seg-track {
@@ -343,14 +357,17 @@
 }
 
 .sim-card-icon {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  font-size: 0.92rem;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
@@ -924,14 +941,14 @@
   line-height: 1.48;
   margin: 8px 0;
 }
-.lab-phase-row {
+.lab-phase-row, .lab-ausc-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin: 8px 0;
 }
-.lab-phase-btn, .lab-card .btn-ghost {
-  padding: 4px 10px;
+.lab-phase-btn, .lab-phase-row button, .lab-ausc-row button, .lab-card .btn-ghost {
+  padding: 5px 10px;
   border-radius: 7px;
   border: 1px solid var(--border-rule);
   background: var(--btn-sec-bg);
@@ -939,10 +956,10 @@
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.lab-phase-btn:active, .lab-card .btn-ghost:active { transform: scale(0.97); }
-.lab-phase-btn.active {
+.lab-phase-btn:active, .lab-phase-row button:active, .lab-ausc-row button:active, .lab-card .btn-ghost:active { transform: scale(0.97); }
+.lab-phase-btn.active, .lab-phase-row button.active, .lab-ausc-row button.active, .lab-card .btn-ghost.active {
   background: var(--btn-primary-bg, var(--accent));
   border-color: transparent;
   color: var(--btn-primary-ink, #fff);

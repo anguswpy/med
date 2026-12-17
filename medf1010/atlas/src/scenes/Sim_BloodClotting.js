@@ -188,13 +188,11 @@ export function createBloodClottingSim() {
     const maxFibrin = 54;
     const plugCount = t < 80 ? 0 : Math.min(maxPlat, Math.floor(((t - 80) / 340) * maxPlat));
     const fibCount = t < 350 ? 0 : Math.min(maxFibrin, Math.floor(((t - 350) / 500) * maxFibrin));
-    const lost = t < 30 ? 0 : Math.min(48, Math.floor((t / 400) * 12));
+    const phase = t < 90 ? 'Intact Vessel' : t < 350 ? '1. Vascular Spasm & Plug' : t < 850 ? '2. Fibrin Mesh' : '3. Clot Sealed';
     return [
-      { val: lost, lbl: 'red cells lost' },
+      { val: phase, lbl: 'hemostasis stage' },
       { val: plugCount, lbl: 'platelets in plug' },
-      { val: fibCount, lbl: 'fibrin threads' },
-      { val: '7.5 µm', lbl: 'red cell' },
-      { val: '2.5 µm', lbl: 'platelet' },
+      { val: fibCount, lbl: 'fibrin threads' }
     ];
   }
 
@@ -261,11 +259,11 @@ export function createBloodClottingSim() {
       { color: '#d48382', label: 'Vessel wall' },
     ],
     guidedTour: [
-      { time: 0, title: 'Healthy Vessel', body: 'Biconcave RBCs (7.5 µm) and smooth platelets (2.5 µm) flow along intact endothelium secreting NO and PGI₂.' },
-      { time: 90, title: 'Endothelial Injury & Vasospasm', body: 'Vessel breach triggers vascular spasm (endothelin, serotonin) and exposes subendothelial collagen.' },
-      { time: 260, title: 'Platelet Plug (3 Steps)', body: 'vWF bridges platelets to collagen (Adhesion) → spiky Activation (ADP, TXA₂) → positive-feedback Aggregation.' },
-      { time: 620, title: 'Coagulation (Fibrin Mesh)', body: 'Intrinsic + Extrinsic pathways form Prothrombin activator → Thrombin cleaves Fibrinogen into an insoluble fibrin mesh.' },
-      { time: 920, title: 'Clot Sealed', body: 'Cross-linked fibrin traps RBCs to seal the breach; endothelial tPA later activates plasmin for fibrinolysis.' },
+      { time: 0, title: 'Intact Vessel', body: 'Smooth endothelium shields subendothelial collagen from circulating RBCs and platelets.' },
+      { time: 90, title: '1. Vascular Spasm', body: 'Endothelial injury triggers immediate smooth muscle vasoconstriction (endothelin) to reduce blood flow and expose collagen.' },
+      { time: 260, title: '2. Platelet Plug Formation', body: 'Adhesion (platelets bind collagen via vWF) → Activation (spiky processes, stickier) → Aggregation into a primary plug.' },
+      { time: 620, title: '3. Coagulation (Fibrin Mesh)', body: 'Thrombin converts soluble fibrinogen into insoluble fibrin strands that trap RBCs and stabilize the clot.' },
+      { time: 920, title: 'Clot Sealed & Fibrinolysis', body: 'Bleeding stops; as the vessel repairs, plasmin mediates fibrinolysis to dissolve the fibrin mesh.' },
     ],
     cameraPresets: [{ position: [0.6, 2.2, 6.2], target: [0.6, 0.0, -1.0] }],
     getTelemetry,

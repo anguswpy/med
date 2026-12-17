@@ -33,12 +33,12 @@ const HUD_ICONS = {
 };
 
 const CA_ICONS = {
-  skeleton: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5a2.5 2.5 0 0 1 3 3.5l4 7a2.5 2.5 0 1 1-3.5 3.5 2.5 2.5 0 0 1-3-3.5l-4-7A2.5 2.5 0 1 1 7 5z"/></svg>`,
-  muscular: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15c2-4 6-6 10-4 3 1.5 6 0 6-3"/><path d="M4 19c3-3 7-4 11-2 2.5 1.2 4.5.5 5-1"/><path d="M5 11c2-3 5.5-4.5 9-3"/></svg>`,
+  skeleton: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1.5"/><rect x="8" y="10" width="8" height="4" rx="1.5"/><rect x="9" y="17" width="6" height="4" rx="1.5"/><path d="M12 7v3M12 14v3"/></svg>`,
+  muscular: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3.5-6 12.5-6 16 0"/><path d="M4 12c3.5-5 12.5-5 16 0"/><path d="M6 7c3-3 9-3 12 0"/></svg>`,
   cardiovascular: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9-9.2C1.6 8.3 3.8 5 7.3 5c2 0 3.7 1 4.7 2.5C13 6 14.7 5 16.7 5c3.5 0 5.7 3.3 4.3 6.8C19 16.5 12 21 12 21z"/></svg>`,
-  visceral: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M12 9l-5 4c-2 1.6-2.5 5-.5 6.5S11 20 12 17M12 9l5 4c2 1.6 2.5 5 .5 6.5S13 20 12 17"/></svg>`,
-  nervous: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4a3.5 3.5 0 0 0-3.3 4.7A3.5 3.5 0 0 0 5 14a3.5 3.5 0 0 0 3.5 3.5h1V4zM14.5 4a3.5 3.5 0 0 1 3.3 4.7A3.5 3.5 0 0 1 19 14a3.5 3.5 0 0 1-3.5 3.5h-1V4zM12 17.5V21"/></svg>`,
-  lymphatic: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><circle cx="7" cy="14" r="2.2"/><circle cx="17" cy="14" r="2.2"/><path d="M12 8.2v3.3l-3.6 1.5M12 11.5l3.6 1.5M12 15v5"/></svg>`
+  visceral: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7"/><path d="M12 10c-2 0-5 2-6 5.5S7 21 9.5 20.5 11.5 17 12 14"/><path d="M12 10c2 0 5 2 6 5.5S17 21 14.5 20.5 12.5 17 12 14"/></svg>`,
+  nervous: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 9V3M12 21v-6M9.5 10.5 4.5 7M19.5 17l-5-3.5M9.5 13.5 4.5 17M19.5 7l-5 3.5"/></svg>`,
+  lymphatic: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="6.5" cy="13" r="2"/><circle cx="17.5" cy="13" r="2"/><circle cx="12" cy="19.5" r="2"/><path d="M12 7v10.5M10.5 10.5 8 11.8M13.5 10.5l2.5 1.3"/></svg>`
 };
 
 const CA_LAYERS = [
@@ -368,12 +368,14 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
           <button class="course-tab ${initialTool.startsWith('sim') ? 'is-active' : ''}" data-tmode="sim">Simulators</button>
           <button class="course-tab ${initialTool === 'recall' ? 'is-active' : ''}" data-tmode="recall">3D Recall</button>
         </div>
+        <div id="tools-toolbar-extra" class="tools-toolbar-extra"></div>
       </div>
       <div id="tools-stage" class="tools-stage"></div>
     </div>
   `;
 
   const stage = container.querySelector('#tools-stage');
+  const toolbarExtra = container.querySelector('#tools-toolbar-extra');
 
   function moveToolsIndicator(btn) {
     const ind = container.querySelector('#tools-tab-indicator');
@@ -384,6 +386,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
 
   async function openMode(mode) {
     cleanupTools();
+    if (toolbarExtra) toolbarExtra.innerHTML = '';
     const targetMode = mode.startsWith('sim') ? 'sim' : mode.startsWith('atlas') ? 'atlas' : mode;
     container.querySelectorAll('[data-tmode]').forEach(b => {
       const active = b.dataset.tmode === targetMode;
@@ -460,7 +463,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
 
     // Complete Anatomy-Inspired Full-Bleed 3D Atlas
     const activeSysId = mode.startsWith('atlas:') ? mode.split(':')[1] : 'all';
-    await mountAnatomyStage(stage, { initialSystemId: activeSysId, compact: false });
+    await mountAnatomyStage(stage, { initialSystemId: activeSysId, compact: false, toolbarExtraEl: toolbarExtra });
   }
 
   container.querySelectorAll('[data-tmode]').forEach(b => {
@@ -473,7 +476,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
   await openMode(initialTool);
 }
 
-async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = false } = {}) {
+async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = false, toolbarExtraEl = null } = {}) {
     let activeSysId = initialSystemId || 'all';
     let guidedOpen = false;
     let guidedIdx = 0;
@@ -481,32 +484,38 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     let openLayerPop = null;
     let slicerOpen = false;
 
+    const topControlsHtml = `
+      <div class="ca-glass-group ca-search-group">
+        <div class="atlas-search-wrap">
+          <input id="atlas-search-input" class="atlas-search-input" type="search" placeholder="Search 3D structures…" autocomplete="off" />
+          <div id="atlas-search-results" class="atlas-search-results hidden"></div>
+        </div>
+        <select id="ca-system-select" class="ca-select" aria-label="System Focus">
+          <option value="all" ${activeSysId === 'all' ? 'selected' : ''}>All Systems</option>
+          ${SYSTEMS.map(s => `<option value="${s.id}" ${activeSysId === s.id ? 'selected' : ''}>${s.code} · ${s.title.replace(' System', '')}</option>`).join('')}
+        </select>
+      </div>
+      <div class="ca-glass-group ca-icon-group">
+        <button class="stage-icon-btn" id="ca-sex-toggle" title="Switch specimen sex (Male / Female)" aria-label="Switch specimen sex">${SEX_ICONS.male}</button>
+        <button class="stage-icon-btn hidden" id="ca-pins-btn" title="Toggle 3D Pins" aria-label="Toggle 3D Pins">${HUD_ICONS.pin}</button>
+        <button class="stage-icon-btn" id="ca-leconly-btn" title="Lecture-Only high-yield structures" aria-label="Lecture-Only">${HUD_ICONS.lecture}</button>
+        <button class="stage-icon-btn" id="ca-slicer-btn" title="Cross-Sectional Slicer" aria-label="Cross-Sectional Slicer">${HUD_ICONS.slicer}</button>
+        <button class="stage-icon-btn" id="atlas-reset-cam" title="Reset View" aria-label="Reset View">${HUD_ICONS.reset}</button>
+      </div>
+    `;
+
+    if (toolbarExtraEl && !compact) {
+      toolbarExtraEl.innerHTML = topControlsHtml;
+    }
+    const hudScope = (toolbarExtraEl && !compact) ? toolbarExtraEl : stage;
+
     stage.innerHTML = `
       <div class="ca-stage ${compact ? 'is-compact' : ''}" style="${compact ? 'min-height:480px;height:100%' : ''}">
         <div class="ca-top-hud">
           <div class="ca-hud-left" style="flex-direction:column;align-items:flex-start">
-            <div class="ca-glass-group ca-search-group">
-              <div class="atlas-search-wrap">
-                <input id="atlas-search-input" class="atlas-search-input" type="search" placeholder="Search 3D structures…" autocomplete="off" />
-                <div id="atlas-search-results" class="atlas-search-results hidden"></div>
-              </div>
-              <select id="ca-system-select" class="ca-select" aria-label="System Focus">
-                <option value="all" ${activeSysId === 'all' ? 'selected' : ''}>All Systems</option>
-                ${SYSTEMS.map(s => `<option value="${s.id}" ${activeSysId === s.id ? 'selected' : ''}>${s.code} · ${s.title.replace(' System', '')}</option>`).join('')}
-              </select>
-            </div>
+            ${(!toolbarExtraEl || compact) ? topControlsHtml.replace('<div class="ca-glass-group ca-icon-group">', '</div><div class="ca-hud-right"><div class="ca-glass-group ca-icon-group">') : ''}
             <div id="ca-subfocus-row" class="ca-subfocus-row"></div>
-          </div>
-
-          <div class="ca-hud-right">
-            <div class="ca-glass-group">
-              <button class="stage-icon-btn" id="ca-sex-toggle" title="Switch specimen sex (Male / Female)" aria-label="Switch specimen sex">${SEX_ICONS.male}</button>
-              <button class="stage-icon-btn hidden" id="ca-pins-btn" title="Toggle 3D Pins" aria-label="Toggle 3D Pins">${HUD_ICONS.pin}</button>
-              <button class="stage-icon-btn" id="ca-leconly-btn" title="Lecture-Only high-yield structures" aria-label="Lecture-Only">${HUD_ICONS.lecture}</button>
-              <button class="stage-icon-btn" id="ca-slicer-btn" title="Cross-Sectional Slicer" aria-label="Cross-Sectional Slicer">${HUD_ICONS.slicer}</button>
-              <button class="stage-icon-btn" id="atlas-reset-cam" title="Reset View" aria-label="Reset View">${HUD_ICONS.reset}</button>
-            </div>
-          </div>
+          ${(!toolbarExtraEl || compact) ? '</div>' : '</div>'}
         </div>
 
         <div id="ca-slicer-popover" class="ca-slicer-popover" role="dialog" aria-label="Cross-Sectional Slicer">
@@ -573,7 +582,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     const dockEl = stage.querySelector('#ca-liquid-dock');
     const guidedEl = stage.querySelector('#ca-guided-bar');
     const slicerPop = stage.querySelector('#ca-slicer-popover');
-    const slicerBtn = stage.querySelector('#ca-slicer-btn');
+    const slicerBtn = hudScope.querySelector('#ca-slicer-btn');
 
     function updateInspector(info) {
       if (!info) { inspEl.classList.add('hidden'); return; }
@@ -714,8 +723,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
                   </div>
                   <div style="display:flex;gap:6px;align-items:center">
                     <button class="btn btn-sm ${allLayerOn ? 'btn-secondary' : 'btn-primary'}" id="subpop-all" style="font-size:.72rem;padding:3px 8px">${allLayerOn ? 'All Off' : 'All On'}</button>
-                    ${!def.isSupplemental ? `<button class="btn btn-sm ${isGhost ? 'btn-primary' : 'btn-secondary'}" id="subpop-ghost" style="font-size:.72rem;padding:3px 8px">Ghost</button>` : ''}
-                    ${!def.isSupplemental ? `<button class="btn btn-sm btn-secondary" id="subpop-ghost-style" style="font-size:.72rem;padding:3px 8px" title="Switch non-focus rendering between crisp outline and soft fade">${viewer.ghostStyle === 'outline' ? 'Outline' : 'Fade'}</button>` : ''}
+                    ${!def.isSupplemental ? `<button class="btn btn-sm ${isGhost ? 'btn-primary' : 'btn-secondary'}" id="subpop-ghost-cycle" style="font-size:.72rem;padding:3px 8px" title="Cycle layer mode: Solid → Outline → Fade">${!isGhost ? 'Solid' : viewer.ghostStyle === 'fade' ? 'Fade' : 'Outline'}</button>` : ''}
                     <button class="btn btn-sm btn-ghost" id="subpop-close" style="padding:2px 7px" title="Back to dock">←</button>
                   </div>
                 </div>
@@ -732,14 +740,16 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
               allLayerSubs.forEach(s => viewer.toggleSubLayer(s.id, turnOn));
               renderDock({ animate: false });
             });
-            dockEl.querySelector('#subpop-ghost')?.addEventListener('click', () => {
-              if (viewer.ghostLayers.has(def.id)) viewer.ghostLayers.delete(def.id);
-              else viewer.ghostLayers.add(def.id);
-              viewer.applyVisibilityAndStyles();
-              renderDock({ animate: false });
-            });
-            dockEl.querySelector('#subpop-ghost-style')?.addEventListener('click', () => {
-              viewer.setGhostStyle(viewer.ghostStyle === 'outline' ? 'fade' : 'outline');
+            dockEl.querySelector('#subpop-ghost-cycle')?.addEventListener('click', () => {
+              if (!viewer.ghostLayers.has(def.id)) {
+                viewer.ghostLayers.add(def.id);
+                viewer.setGhostStyle('outline');
+              } else if (viewer.ghostStyle === 'outline') {
+                viewer.setGhostStyle('fade');
+              } else {
+                viewer.ghostLayers.delete(def.id);
+                viewer.applyVisibilityAndStyles();
+              }
               renderDock({ animate: false });
             });
             dockEl.querySelectorAll('[data-gidx]').forEach(btn => btn.addEventListener('click', () => {
@@ -815,7 +825,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           if (guidedOpen) {
             if (activeSysId === 'all') {
               activeSysId = 'respiratory';
-              const sel = stage.querySelector('#ca-system-select');
+              const sel = hudScope.querySelector('#ca-system-select');
               if (sel) sel.value = 'respiratory';
               renderSubFocus();
             }
@@ -886,7 +896,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       });
     }
 
-    const pinsBtn = stage.querySelector('#ca-pins-btn');
+    const pinsBtn = hudScope.querySelector('#ca-pins-btn');
 
     function syncSystemPins() {
       if (activeSysId === 'all') {
@@ -918,7 +928,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     syncSystemPins();
 
     // Top HUD Controls
-    stage.querySelector('#ca-system-select')?.addEventListener('change', e => {
+    hudScope.querySelector('#ca-system-select')?.addEventListener('change', e => {
       activeSysId = e.target.value;
       guidedIdx = 0;
       if (activeSysId === 'all') {
@@ -940,13 +950,12 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       renderDock();
     });
 
-    const sexToggleBtn = stage.querySelector('#ca-sex-toggle');
+    const sexToggleBtn = hudScope.querySelector('#ca-sex-toggle');
     const syncSexBtn = () => {
       if (!sexToggleBtn) return;
       const isFem = !!viewer.femalePelvisMode;
       sexToggleBtn.innerHTML = isFem ? SEX_ICONS.female : SEX_ICONS.male;
       sexToggleBtn.title = isFem ? 'Specimen: Female (click for Male)' : 'Specimen: Male (click for Female)';
-      sexToggleBtn.classList.toggle('is-active', isFem);
     };
     syncSexBtn();
     sexToggleBtn?.addEventListener('click', () => {
@@ -960,7 +969,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       viewer._needsRender = true;
     });
 
-    const lecOnlyBtn = stage.querySelector('#ca-leconly-btn');
+    const lecOnlyBtn = hudScope.querySelector('#ca-leconly-btn');
     lecOnlyBtn?.addEventListener('click', () => {
       viewer.setLectureOnlyMode(!viewer.lectureOnlyMode);
       lecOnlyBtn.classList.toggle('is-active', viewer.lectureOnlyMode);
@@ -1044,7 +1053,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       slabCtBtn.classList.toggle('btn-secondary', !next);
     });
 
-    stage.querySelector('#atlas-reset-cam')?.addEventListener('click', () => {
+    hudScope.querySelector('#atlas-reset-cam')?.addEventListener('click', () => {
       guidedOpen = false;
       openLayerPop = null;
       viewer.clearGuidedDissection();
@@ -1058,8 +1067,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       renderDock();
     });
 
-    const searchInp = stage.querySelector('#atlas-search-input');
-    const searchRes = stage.querySelector('#atlas-search-results');
+    const searchInp = hudScope.querySelector('#atlas-search-input');
+    const searchRes = hudScope.querySelector('#atlas-search-results');
     searchInp?.addEventListener('input', () => {
       const q = searchInp.value.trim().toLowerCase();
       if (!q) { searchRes.classList.add('hidden'); return; }
@@ -1098,7 +1107,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       if (e.key === 'Escape') searchRes?.classList.add('hidden');
     });
     dockEl?.addEventListener('click', e => e.stopPropagation());
-    stage.addEventListener('click', e => {
+    document.addEventListener('click', e => {
+      if (!stage.isConnected) return;
       if (!e.target.closest('.atlas-search-wrap')) searchRes?.classList.add('hidden');
       if (openLayerPop && !e.composedPath().includes(dockEl) && !e.target.closest('[data-dcaret]')) {
         openLayerPop = null;

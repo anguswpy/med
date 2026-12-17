@@ -139,7 +139,11 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
             <span class="filter-label">Source</span>
             ${sourcePills}
-            <span class="filter-label" style="margin-left:10px">Status</span>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
+            <span class="filter-label">Status</span>
             ${statusPills}
           </div>
           <div class="mono" style="display:flex;align-items:center;gap:12px;font-size:.78rem">
