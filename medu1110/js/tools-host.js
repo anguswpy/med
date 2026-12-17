@@ -1,6 +1,6 @@
 // Complete Anatomy–Inspired 3D Atlas, Guided Dissections, 3D-Synced Organ Simulators & Split 3D Host
 import * as THREE from 'three';
-import { AnatomyLookup } from '../engine/anatomy-lookup.js';
+import { AnatomyLookup, SYS_EN } from '../engine/anatomy-lookup.js';
 import { AnatomyViewer, LAYER_DEFS } from '../engine/viewer3d.js';
 import { renderLab, stopActiveLab } from '../engine/labs.js';
 import { renderSimulatorsHub, stopSimulatorsHub } from '../engine/simulators-hub.js';
@@ -774,10 +774,13 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           const isOn = def.isSupplemental
             ? viewer.activeSupplemental.has(def.id)
             : viewer.activeLayers.has(def.id);
+          const allSubs = (def.groups || []).flatMap(g => g.subs);
+          const onSubs = allSubs.filter(s => viewer.activeSubLayers.has(s.id)).length;
+          const isPartial = !def.isSupplemental && allSubs.length > 0 && onSubs > 0 && onSubs < allSubs.length;
           const isGhost = !def.isSupplemental && viewer.ghostLayers.has(def.id);
           const iconSvg = CA_ICONS[def.id] || '<span class="ca-layer-dot"></span>';
           return `
-            <div class="ca-layer-group ${isOn ? 'is-on' : ''} ${isGhost ? 'is-ghost' : ''}" style="--lc:${def.color}">
+            <div class="ca-layer-group ${isPartial ? 'is-partial' : isOn ? 'is-on' : ''} ${isGhost ? 'is-ghost' : ''}" style="--lc:${def.color}">
               <button class="ca-layer-btn" data-dlayer="${def.id}">
                 <span class="ca-layer-icon">${iconSvg}</span>
                 <span>${def.label}</span>
@@ -1081,7 +1084,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       for (const [k, entry] of Object.entries(activeLookup.catalog || {})) {
         if (matches.length >= 16) break;
         if ((entry.en || k).toLowerCase().includes(q)) {
-          matches.push({ label: entry.en || k, la: entry.la || '', sub: entry.sys || '', keys: [k], lecture: activeLookup.lectureByMeshKey.get(k) });
+          matches.push({ label: entry.en || k, la: entry.la || '', sub: SYS_EN[entry.sys] || entry.sys || '', keys: [k], lecture: activeLookup.lectureByMeshKey.get(k) });
         }
       }
       if (!matches.length) {

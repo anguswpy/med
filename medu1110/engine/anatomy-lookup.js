@@ -2,7 +2,7 @@ import { LECTURE_STRUCTURES } from '../data/medu1110-curriculum.js';
 
 const SIDE_LETTERS = 'lrjmsg';
 
-const SYS_EN = {
+export const SYS_EN = {
   '骨骼系统': 'Skeletal System',
   '肌肉系统': 'Muscular System',
   '心血管系统': 'Cardiovascular System',
