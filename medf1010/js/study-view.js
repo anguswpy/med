@@ -260,6 +260,14 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
     b.addEventListener('click', () => onSelectLecture(b.dataset.lec));
   });
 
+  requestAnimationFrame(() => {
+    const rail = container.querySelector('.chapter-pill-rail');
+    const activePill = rail?.querySelector('.ch-pill.is-active');
+    if (rail && activePill) {
+      rail.scrollLeft = Math.max(0, activePill.offsetLeft - (rail.clientWidth - activePill.offsetWidth) / 2);
+    }
+  });
+
   container.querySelectorAll('[data-jump]').forEach(b => {
     b.addEventListener('click', () => {
       container.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });

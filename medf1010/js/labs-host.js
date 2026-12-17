@@ -110,7 +110,12 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     const tour = activeSim.guidedTour || [];
     if (tour.length) {
       const idx = getActiveTourIdx();
-      dock.querySelectorAll('.sim-step-dot').forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      const curTime = timeSlider ? parseFloat(timeSlider.value) : 0;
+      dock.querySelectorAll('.sim-track-tick').forEach((d, i) => {
+        const stTime = Number(tour[i]?.time || 0);
+        d.classList.toggle('is-active', i === idx);
+        d.classList.toggle('is-passed', i !== idx && curTime >= stTime);
+      });
       const step = tour[idx];
       const titleEl = tourEl.querySelector('[data-gtitle]');
       const bodyEl = tourEl.querySelector('[data-gbody]');
@@ -277,13 +282,16 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
       scrubWrap.appendChild(scrubInput);
 
       if (tour.length) {
-        const dots = document.createElement('div');
-        dots.className = 'sim-step-dots';
-        dots.innerHTML = tour.map((st, i) => `<button type="button" class="sim-step-dot" data-sdot="${i}" title="${st.title}">${i + 1}</button>`).join('');
-        dots.querySelectorAll('[data-sdot]').forEach(btn => btn.addEventListener('click', () => {
+        const ticks = document.createElement('div');
+        ticks.className = 'sim-track-ticks';
+        ticks.innerHTML = tour.map((st, i) => {
+          const frac = Math.max(0, Math.min(1, Number(st.time || 0) / 1000));
+          return `<button type="button" class="sim-track-tick" data-sdot="${i}" title="${st.title}" style="left:calc(7px + (100% - 14px) * ${frac.toFixed(4)})">${i + 1}</button>`;
+        }).join('');
+        ticks.querySelectorAll('[data-sdot]').forEach(btn => btn.addEventListener('click', () => {
           jumpToTourStep(parseInt(btn.dataset.sdot, 10));
         }));
-        scrubWrap.appendChild(dots);
+        scrubWrap.appendChild(ticks);
       }
       tl.appendChild(scrubWrap);
     } else {

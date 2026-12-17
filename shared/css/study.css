@@ -443,29 +443,26 @@
   border-bottom: 1px solid var(--accent);
 }
 
-/* Horizontal Chapter Pill Strip (replaces obstructive left sidebar) */
+/* Horizontal Chapter Pill Strip (single-line horizontal scroll, centered active pill) */
 .chapter-pill-rail {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px;
   padding: 6px 0 14px;
   margin-bottom: 14px;
   border-bottom: 1px solid var(--border-rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
 }
-@media (max-width: 720px) {
-  .chapter-pill-rail {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .chapter-pill-rail::-webkit-scrollbar { display: none; }
-}
+.chapter-pill-rail::-webkit-scrollbar { display: none; }
 
 .ch-pill {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
