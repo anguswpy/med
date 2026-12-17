@@ -303,6 +303,27 @@
 .pill-ochre { background: var(--ochre-soft); color: var(--ochre); }
 .pill-crimson { background: var(--crimson-soft); color: var(--crimson); }
 
+.lec-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 8px;
+}
+.lec-title-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-ink, var(--accent));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
 .lec-title {
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 2.5vw, 2.15rem);
@@ -310,6 +331,7 @@
   line-height: 1.2;
   margin: 0 0 8px;
 }
+.lec-title-row .lec-title { margin: 0; }
 
 .lec-sub {
   color: var(--ink-secondary);

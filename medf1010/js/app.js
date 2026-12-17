@@ -36,7 +36,7 @@ function renderOverview() {
   const cardsHtml = LECTURES.map(l => `
     <article class="unit-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="pill pill-accent">${l.code}</span>
+        <span class="pill pill-accent">${(l.code || l.id).replace(/^L/i, '').padStart(2, '0')}</span>
         <span class="pill ${l.saqPool ? 'pill-ochre' : ''}">${l.saqPool ? `${l.mcqs} MCQ + SAQ` : `${l.mcqs} MCQ`}</span>
       </div>
       <h3 class="display" style="margin:2px 0 0;font-size:1.15rem">${l.title}</h3>

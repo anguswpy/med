@@ -105,9 +105,12 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   store.state.lastTopic = lec.id;
   store.save();
 
+  const formatNum = (item) => (item.code || item.id).replace(/^L/i, '').padStart(2, '0');
+  const lecNum = formatNum(lec);
+
   const chapterStripHtml = LECTURES.map(l => `
     <button class="ch-pill ${l.id === lec.id ? 'is-active' : ''}" data-lec="${l.id}">
-      <span class="mono" style="font-size:.74rem;opacity:.8">${l.code}</span>
+      <span class="mono" style="font-size:.74rem;opacity:.8">${formatNum(l)}</span>
       <span>${l.title.split('(')[0].trim()}</span>
     </button>
   `).join('');
@@ -139,11 +142,11 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             ${chapterStripHtml}
           </div>
 
-          <div class="lec-eyebrow">
-            ${fromHref ? `<a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a>` : ''}
-            <span class="pill pill-accent">${lec.code}</span>
+          ${fromHref ? `<div class="lec-eyebrow"><a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a></div>` : ''}
+          <div class="lec-title-row">
+            <span class="lec-title-badge" aria-label="Lecture ${lecNum}">${lecNum}</span>
+            <h1 class="lec-title">${lec.title}</h1>
           </div>
-          <h1 class="lec-title">${lec.title}</h1>
           <p class="lec-sub">${c.summary || ''}</p>
 
           <div class="sec-jump-strip">

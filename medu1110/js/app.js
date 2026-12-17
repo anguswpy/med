@@ -47,7 +47,7 @@ function renderOverview() {
     return `
       <article class="unit-card">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="pill pill-accent">U${u.id}</span>
+          <span class="pill pill-accent">${u.id}</span>
           <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${uMcqs.length} MCQs · ${u.examWeight || ''}</span>
         </div>
         <h3 class="display" style="margin:2px 0 0;font-size:1.2rem">${u.shortTitle}</h3>
