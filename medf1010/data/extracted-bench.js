@@ -117,14 +117,14 @@ export const LEARN_CONCEPTS = [
       core: 'Replication fork synthesizes leading (continuous) and lagging strands; DNA polymerase uses 3\'→5\' exonuclease activity to excise mismatched nucleotides. Cell cycle: G1 → S (DNA replication) → G2 (post-DNA replication, pre-mitosis) → M (mitosis) or G0. Cdks (enzymes) phosphorylate Ser/Thr on target proteins and remain roughly constant in level; Cyclins bind/activate Cdks and fluctuate (G1 cyclins drive G1→S; Mitotic cyclins drive G2→M).',
       mechanism: 'Periodic synthesis and ubiquitin-mediated destruction of specific cyclins ensures unidirectional progression through checkpoints so DNA replicates once per cycle before mitosis.',
       links: 'Links to L8 mitotic spindle drugs and Tutorial 3 (Cell cycle, apoptosis, and cancer).',
-      traps: 'Dr. Po Yeung warns: zero marks if you mix up Cyclin vs. Cdk! Cdk = constant enzyme (kinase); Cyclin = fluctuating regulatory protein. Also remember 3\'→5\' exonuclease (NOT 5\'→3\') for proofreading.',
+      traps: 'zero marks if you mix up Cyclin vs. Cdk! Cdk = constant enzyme (kinase); Cyclin = fluctuating regulatory protein. Also remember 3\'→5\' exonuclease (NOT 5\'→3\') for proofreading.',
       analogy: 'Cdk is a car engine always sitting under the hood (constant level), and Cyclin is the ignition key inserted only when it is time to enter the next phase.',
       analogyBreak: 'Cdk activation also requires activating phosphorylation and removal of inhibitory phosphates/CKIs, not merely cyclin binding alone.',
       clinical: 'Loss of cell-cycle checkpoint control or evasion of apoptosis drives oncogenesis; NK cells (L12) induce apoptosis in virus-infected and cancerous cells.'
     },
     {
       id: 'c_l10_cell5', topicId: 'L10', title: 'Cell Signaling Modes & GPCR vs. RTK Receptors',
-      source: 'Cell V Slides (Dr Julia Macedo Rosa) & Sample SAQ 2024-25',
+      source: 'Cell V Slides () & Sample SAQ 2024-25',
       summary: 'Cells communicate across seven spatial modes using agonists/antagonists; β-adrenergic GPCRs trigger fast second-messenger cascades whereas insulin RTKs trigger slower autophosphorylation and gene/metabolic responses.',
       core: 'Modes: Intracrine (testosterone, acts inside same cell without secretion), Autocrine (cancer growth factors), Juxtacrine gap junction (cardiac myocytes), Juxtacrine direct (T-cell CD40), Paracrine (VEGF), Synaptic (serotonin), Endocrine (insulin). Agonists activate (ON); Antagonists block (OFF). β-Adrenergic receptor = GPCR (7-TM, G-protein → second messenger cAMP, rapid seconds, catecholamines). Insulin receptor = RTK (extracellular binding + single TM + intracellular tyrosine kinase domain, autophosphorylation, slower minutes/gene expression, insulin/EGF).',
       mechanism: 'GPCRs amplify signals rapidly via enzymatic second-messenger cascades (e.g., Gs → adenylyl cyclase → cAMP → PKA), whereas RTKs dimerize/autophosphorylate tyrosines to recruit docking proteins and remodel transcription/metabolism.',
@@ -136,7 +136,7 @@ export const LEARN_CONCEPTS = [
     },
     {
       id: 'c_l11_vitamins', topicId: 'L11', title: 'Fat-Soluble (A, D) & Water-Soluble Micronutrients',
-      source: 'Minerals & Vitamins 2026 (Dr Po Yeung, Slides 4–16)',
+      source: 'Minerals & Vitamins 2026 (Lecture emphasis, Slides 4–16)',
       summary: 'Fat-soluble vitamins (A, D, E, K) depend on lipid/chylomicron absorption and carry toxicity risk; Vitamin A drives vision and epithelial differentiation while Vitamin D requires liver+kidney hydroxylation for Ca2+ homeostasis.',
       core: 'Vitamins: Fat-soluble (A, D, E, K) vs. Water-soluble (C; B-complex: energy-releasing B1/B2/B3/B5/B7, hematopoietic B9/B12, AA metabolism B6). Vitamin A: 11-cis retinal + opsin = rhodopsin; retinoic acid regulates epithelial gene differentiation; transported via chylomicrons to liver, then circulating RBP + transthyretin (prevents glomerular filtration). Vitamin D: D2/D3 (inactive) → liver 25-hydroxylase → 25-OH D3 → kidney 1-hydroxylase → active 1,25-(OH)2 D3 (Calcitriol) → intestinal Calbindin (↑Ca2+ absorption) & osteoblast bone mineralization.',
       mechanism: 'Because RBP has a low molecular mass, binding transthyretin prevents loss into urine at the glomerulus. Because renal 1-hydroxylase performs the final activation of Vitamin D, chronic kidney disease causes functional Vitamin D deficiency.',
@@ -1048,7 +1048,7 @@ export const BASE_ITEMS = [
     "steps": [
       "Vascular spasm: immediate smooth muscle vasoconstriction triggered by vasoconstrictors such as endothelin.",
       "Platelet adhesion: platelets adhere to exposed collagen via von Willebrand factor (vWF) forming a bridge.",
-      "Platelet activation & aggregation: platelets sprout spikes and release ADP, serotonin, and thromboxane A2 (TXA2) to recruit more platelets.",
+      "Platelet activation & aggregation: platelets develop spiked processes, become stickier, and clump together to form a platelet plug.",
       "Coagulation: fibrin strands reinforce the platelet plug, converting blood from liquid into a stable gel.",
       "Fibrinolysis: plasmin degrades fibrin once repair proceeds, limiting clot size and preventing vessel blockage."
     ],
@@ -4354,7 +4354,7 @@ export const BASE_ITEMS = [
     "isSaq": false,
     "prereqId": null,
     "source": "02 Slides (p. 25) · 02 Key Notes (pp. 1, 2)",
-    "prompt": "List ALL four structural factors from Dr. Po Yeung’s L2 Revision Slide 20 that destabilize an α-helix and briefly state why each does so.",
+    "prompt": "List ALL four structural factors from L2 Revision Slide 20 that destabilize an α-helix and briefly state why each does so.",
     "placeholder": "Explain clearly from memory (mechanism, key molecules, and causal link)...",
     "conceptUnits": [
       {
@@ -5115,7 +5115,7 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "Reversible inhibitors bind non-covalently (subdivided into competitive vs. noncompetitive). Irreversible inhibitors permanently damage the enzyme (e.g., aspirin on COX-1, nerve agents on AChE) and require new enzyme synthesis.",
-      "mechanism": "Dr. Po Yeung specifically highlights on Revision Slide 24 not to confuse reversible competitive/noncompetitive with irreversible inhibition.",
+      "mechanism": " on Revision Slide 24 not to confuse reversible competitive/noncompetitive with irreversible inhibition.",
       "clinical": "Organophosphate insecticides irreversibly phosphorylate acetylcholinesterase, causing cholinergic crisis."
     }
   },
@@ -7009,7 +7009,7 @@ export const BASE_ITEMS = [
     "model": {
       "core": "C16 palmitoyl-CoA undergoes 7 cycles of β-oxidation, yielding 8 Acetyl-CoA, 7 FADH2, and 7 NADH (each cycle yields 1 FADH2 + 1 NADH; final C4 splits into 2 Acetyl-CoA).",
       "mechanism": "Complete oxidation of palmitate (including Krebs + ETC, minus 2 ATP-equivalents for initial activation) yields ~106 ATP—far denser than glucose.",
-      "clinical": "Dr. Po Yeung asks 'How many Acetyl-CoA from C16 palmitic acid?' directly on Revision Slide 36."
+      "clinical": " 'How many Acetyl-CoA from C16 palmitic acid?' directly on Revision Slide 36."
     }
   },
   {
@@ -8240,7 +8240,7 @@ export const BASE_ITEMS = [
     "model": {
       "core": "Without M6P tags, lysosomal enzymes fail to bind trans-Golgi M6P receptors and are mistakenly secreted extracellularly via constitutive exocytosis, leaving lysosomes packed with undigested substrates (I-cell disease).",
       "mechanism": "Constitutive secretion is the default pathway when no retention or lysosomal sorting signal is present.",
-      "clinical": "Highlights why Dr. Po Yeung specifically lists the M6P pathway on L8 Revision Slide 43."
+      "clinical": "Highlights why  M6P pathway on L8 Revision Slide 43."
     }
   },
   {
@@ -9360,7 +9360,7 @@ export const BASE_ITEMS = [
     "model": {
       "core": "'Exo-' means from the end (3'→5' exonuclease removes mismatched terminal nucleotides); G–C has 3 H-bonds (stronger than A–T's 2 H-bonds); Cdk levels remain roughly constant.",
       "mechanism": "GC-rich DNA regions have higher melting temperatures due to 3 H-bonds and stronger base stacking.",
-      "clinical": "Dr. Po Yeung explicitly defines 'exo' and 'nuclease' on Revision Slide 47."
+      "clinical": " 'exo' and 'nuclease' on Revision Slide 47."
     }
   },
   {
@@ -9370,7 +9370,7 @@ export const BASE_ITEMS = [
     "type": "compare",
     "highYield": true,
     "source": "11 Slides (Cell V) (pp. 10, 12) · 11 Key Notes (Cell V) (p. 1)",
-    "prompt": "Discriminate Intracrine vs. Autocrine AND Paracrine vs. Endocrine signaling using Dr. Julia Macedo Rosa’s exact lecture examples.",
+    "prompt": "Discriminate Intracrine vs. Autocrine AND Paracrine vs. Endocrine signaling using exact lecture examples.",
     "pairA": "Intracrine & Autocrine (Same Cell)",
     "pairB": "Paracrine & Endocrine (Other Cells)",
     "fields": [
@@ -9958,7 +9958,7 @@ export const BASE_ITEMS = [
     "model": {
       "core": "Fat-soluble (A, D, E, K) need bile/chylomicrons, store in liver/fat, and can reach toxic levels (hypervitaminosis A/D). Water-soluble (C, B1–B12) are excreted in urine (low toxicity, need regular intake; B12 is the exception stored in liver).",
       "mechanism": "Fat malabsorption or lipoprotein disorders specifically cause A, D, E, K deficiencies (Minerals & Vitamins Slide 10).",
-      "clinical": "High-yield foundation across Slides 4–22 of Dr. Po Yeung’s lecture."
+      "clinical": "High-yield foundation across Slides 4–22 of lecture."
     }
   },
   {
@@ -9970,7 +9970,7 @@ export const BASE_ITEMS = [
     "isSaq": false,
     "prereqId": null,
     "source": "10 Slides (Minerals & Vitamins) (p. 6) · 10 Key Notes (Minerals & Vitamins) (p. 1)",
-    "prompt": "Distinguish the FOUR retinoid forms of Vitamin A on Dr. Po Yeung’s Slide 6: Retinol, Retinal, Retinoic Acid, and 11-cis Retinal.",
+    "prompt": "Distinguish the FOUR retinoid forms of Vitamin A on Slide 6: Retinol, Retinal, Retinoic Acid, and 11-cis Retinal.",
     "placeholder": "Explain clearly from memory (mechanism, key molecules, and causal link)...",
     "conceptUnits": [
       {
@@ -10078,7 +10078,7 @@ export const BASE_ITEMS = [
     "type": "fill_blank",
     "highYield": true,
     "source": "10 Slides (Minerals & Vitamins) (p. 4) · 10 Key Notes (Minerals & Vitamins) (pp. 1, 2)",
-    "prompt": "Targeted Recall (Slide 4): Dr. Po Yeung’s three functional subgroups of the Vitamin B complex.",
+    "prompt": "Targeted Recall (Slide 4): three functional subgroups of the Vitamin B complex.",
     "blanks": [
       {
         "id": "b1",
@@ -10163,7 +10163,7 @@ export const BASE_ITEMS = [
     "model": {
       "core": "Strict vegans need Vitamin B12 (animal sources only; maintains THF bioavailability and marrow cell division) AND periconceptional Vitamin B9 (folic acid) to prevent neural tube defects (spina bifida, anencephaly).",
       "mechanism": "Folate (THF) donates one-carbon units from Ser/Gly/His for purine and pyrimidine DNA synthesis during rapid embryonic neural tube closure.",
-      "clinical": "Directly from Slides 26–30 of Dr. Po Yeung’s lecture."
+      "clinical": "Directly from Slides 26–30 of lecture."
     }
   },
   {
@@ -10591,7 +10591,7 @@ export const BASE_ITEMS = [
     "isSaq": false,
     "prereqId": null,
     "source": "12 Slides (Hematology & Immunology) (pp. 20, 22) · 12 Key Notes (p. 3)",
-    "prompt": "Break down Step 2 of Hemostasis (Platelet Plug Formation) into its THREE exact sub-steps and name every key mediator from Key Notes p. 3.",
+    "prompt": "Break down Step 2 of Hemostasis (Platelet Plug Formation) into its THREE sequential sub-steps and name the bridging protein.",
     "placeholder": "Explain clearly from memory (mechanism, key molecules, and causal link)...",
     "conceptUnits": [
       {
@@ -10608,7 +10608,7 @@ export const BASE_ITEMS = [
       },
       {
         "id": "u1",
-        "label": "2. Platelet Activation: platelets develop spiked processes, become stickier, and release ADP, serotonin, and thromboxane A2 (TXA2)",
+        "label": "2. Platelet Activation: platelets develop spiked processes and become stickier",
         "groups": [
           [
             "activation",
@@ -15363,43 +15363,32 @@ export const BASE_ITEMS = [
     "mode": "drill",
     "bloom": "L2",
     "type": "compare",
-    "title": "Healthy Endothelium (Anti-Thrombotic) vs. Activated Platelets (Pro-Thrombotic)",
-    "source": "12 Slides (Hematology & Immunology) (pp. 20, 23) · 12 Key Notes (p. 3)",
+    "title": "ABO Blood Groups: RBC Surface Antigens vs. Plasma Antibodies",
+    "source": "12 Slides (Hematology & Immunology) · Key Notes (pp. 1–2)",
     "highYield": true,
     "isSaq": false,
-    "prompt": "Compare the soluble mediators secreted by intact healthy vascular endothelium (to prevent unwanted platelet plugs) versus those released by activated platelets at an injury site.",
+    "prompt": "Compare the RBC surface antigens and plasma antibodies for Blood Groups A, B, AB, and O, and identify the universal RBC donor vs. recipient.",
     "rows": [
       {
-        "feature": "Healthy intact endothelium (anti-platelet & vasodilatory)",
-        "expected": [
-          "no",
-          "nitric oxide",
-          "prostacyclin",
-          "pgi2"
-        ]
+        "feature": "Group A (RBC antigen / plasma antibody)",
+        "expected": ["a antigen", "anti-b"]
       },
       {
-        "feature": "Activated platelets (pro-aggregatory & vasoconstrictive)",
-        "expected": [
-          "txa2",
-          "thromboxane",
-          "adp",
-          "serotonin"
-        ]
+        "feature": "Group B (RBC antigen / plasma antibody)",
+        "expected": ["b antigen", "anti-a"]
       },
       {
-        "feature": "Subendothelial anchor exposed upon vascular injury",
-        "expected": [
-          "vwf",
-          "von willebrand",
-          "collagen"
-        ]
+        "feature": "Group AB (universal RBC recipient)",
+        "expected": ["a and b", "no antibodies", "neither"]
+      },
+      {
+        "feature": "Group O (universal RBC donor)",
+        "expected": ["no antigen", "anti-a", "anti-b"]
       }
     ],
     "model": {
-      "core": "Intact endothelium continuously secretes Nitric Oxide (NO) and Prostacyclin (PGI₂) to inhibit platelet aggregation and promote vasodilation. Upon injury, exposed collagen/vWF activates platelets to release TXA₂ and ADP, amplifying platelet plug formation.",
-      "mechanism": "NO elevates platelet cGMP and PGI₂ elevates platelet cAMP—both suppress intracellular Ca²⁺ and GPIIb/IIIa activation.",
-      "clinical": "Direct Past Paper 19-20 Q32! Exact tested answer: 'NO and prostacyclin'."
+      "core": "Group A has A-Ag / anti-B; Group B has B-Ag / anti-A; Group AB has A & B Ag / no antibodies (universal RBC recipient); Group O has no A/B Ag / both anti-A & anti-B (universal RBC donor).",
+      "mechanism": "Pretransfusion typing and cross-matching (recipient plasma + donor RBCs) prevent recipient antibodies from agglutinating/lysing donor RBCs."
     }
   },
   {
@@ -18707,41 +18696,24 @@ export const BASE_ITEMS = [
     "mode": "apply",
     "bloom": "L3",
     "type": "free_recall",
-    "title": "Natural Anticoagulant Pathways: Heparin–ATIII & Thrombomodulin–Protein C",
-    "source": "12 Slides (Hematology & Immunology) (pp. 19, 25) · 12 Key Notes (pp. 4, 5)",
+    "title": "Fibrinolysis & Clot Limitation",
+    "source": "12 Slides (Hematology & Immunology) · Key Notes (p. 3)",
     "highYield": true,
     "isSaq": false,
-    "prompt": "Name TWO physiological reactions that actively limit blood clot propagation on intact endothelium: one involving Antithrombin III and one involving Thrombomodulin + Thrombin.",
+    "prompt": "Explain how the body dissolves a fibrin clot once vessel repair proceeds (naming the key enzyme) and why intact endothelium prevents unwanted clotting.",
     "rubric": [
       {
-        "label": "Heparin (or endothelial heparan sulfate) binds Antithrombin III (AT-III) → rapidly inactivates Thrombin & Factor Xa",
-        "groups": [
-          [
-            "heparin",
-            "antithrombin",
-            "at-iii",
-            "atiii",
-            "thrombin"
-          ]
-        ]
+        "label": "Plasminogen is converted to active Plasmin, which degrades the insoluble fibrin mesh (fibrinolysis)",
+        "groups": [["plasmin", "plasminogen", "fibrinolysis", "fibrin"]]
       },
       {
-        "label": "Endothelial Thrombomodulin binds Thrombin → switches thrombin from procoagulant to activating Protein C (+ Protein S) → degrades Factors Va & VIIIa",
-        "groups": [
-          [
-            "thrombomodulin",
-            "protein c",
-            "va",
-            "viiia"
-          ]
-        ]
+        "label": "Intact vascular endothelium shields subendothelial collagen from platelets so adhesion does not occur in healthy vessels",
+        "groups": [["endothelium", "collagen", "shield", "intact"]]
       }
     ],
-    "misconceptions": [],
     "model": {
-      "core": "Clot formation is restrained by (1) Heparin/heparan sulfate binding Antithrombin III to neutralize thrombin and Factor Xa, and (2) Endothelial Thrombomodulin binding thrombin to activate anticoagulant Protein C (which inactivates Factors Va and VIIIa).",
-      "mechanism": "Also remember: thrombin binds fibrinogen to cleave it into fibrin monomers (procoagulant), whereas binding thrombomodulin flips thrombin to anticoagulant!",
-      "clinical": "Direct Past Paper 20-21 Q30 & 21-22 Q8! Factor V Leiden mutation resists cleavage by activated Protein C → inherited thrombophilia (DVT/PE)."
+      "core": "Once tissue repair begins, plasmin mediates fibrinolysis by breaking down fibrin strands to restore blood flow; intact endothelium covers subendothelial collagen so platelets do not adhere inappropriately.",
+      "mechanism": "Balances clot formation at injury sites with clot removal to prevent vessel occlusion."
     }
   },
   {
@@ -22368,7 +22340,7 @@ export const MINDMAP_TREES = {
     L1: {
       id: 'L1',
       title: 'The Ingredients of Life',
-      lecturer: 'Dr. Po Yeung',
+      lecturer: 'Lecture emphasis',
       deck: '01 Slides - The Ingredients of Life (Core S14–S55)',
       root: {
         id: 'L1_root',
@@ -22560,7 +22532,7 @@ export const MINDMAP_TREES = {
     L2: {
       id: 'L2',
       title: 'Amino Acids & Proteins',
-      lecturer: 'Dr. Po Yeung',
+      lecturer: 'Lecture emphasis',
       deck: '02 Slides - Amino Acids & Proteins (Core S04–S39)',
       root: {
         id: 'L2_root',
@@ -23122,7 +23094,7 @@ export const MINDMAP_TREES = {
     L5: {
       id: 'L5',
       title: 'Bioenergetics & Metabolism (Cell I)',
-      lecturer: 'Dr. Po Yeung',
+      lecturer: 'Lecture emphasis',
       deck: '05 Slides - Bioenergetics & Metabolism (Core S03–S38)',
       root: {
         id: 'L5_root',
@@ -23303,7 +23275,7 @@ export const MINDMAP_TREES = {
     L6: {
       id: 'L6',
       title: 'Lipids & Derivatives in Human Body',
-      lecturer: 'Dr. Po Yeung',
+      lecturer: 'Lecture emphasis',
       deck: '06 Slides - Lipids (Core S03–S36)',
       root: {
         id: 'L6_root',
@@ -23850,7 +23822,7 @@ export const MINDMAP_TREES = {
     L9: {
       id: 'L9',
       title: 'DNA Replication, Cell Cycle & Death (Cell IV)',
-      lecturer: 'Dr. Po Yeung',
+      lecturer: 'Lecture emphasis',
       deck: '09 Slides - DNA Replication, Cell Cycle & Programmed Cell Death (Core S03–S46)',
       root: {
         id: 'L9_root',
@@ -24031,7 +24003,7 @@ export const MINDMAP_TREES = {
     L10: {
       id: 'L10',
       title: 'Cell Signaling & Cellular Response (Cell V)',
-      lecturer: 'Dr. Julia Macedo Rosa',
+      lecturer: '',
       deck: '11 Slides - Cell Signaling & Cellular Response (Core S03–S47)',
       root: {
         id: 'L10_root',
@@ -24211,7 +24183,7 @@ export const MINDMAP_TREES = {
     L11: {
       id: 'L11',
       title: 'Minerals & Vitamins',
-      lecturer: 'Dr. Po Yeung',
+      lecturer: 'Lecture emphasis',
       deck: '10 Slides - Minerals and Vitamins 2026 (Core S03–S38)',
       root: {
         id: 'L11_root',

@@ -1,9 +1,10 @@
 // MEDF1010 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
+import { MEDF_MCQS } from '../data/mcqs.js';
 import { LECTURES } from '../data/lectures-index.js';
 import { formatSaqPrompt, formatSaqAnswer, computeSaqTotalMarks } from '../../shared/js/format.js';
 
-const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => {
+const ALL_ITEMS = [...MEDF_MCQS, ...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => {
   const isPP = !!(it.ppYears?.length || /PP|Past Paper|202[0-5]|Part B/i.test(it.source || ''));
   return {
     ...it,

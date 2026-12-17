@@ -2653,7 +2653,7 @@ export const MCQS = [
     "chain": [
       "Healthy alveoli rely on thin walls for maximal surface area and elastic fibers for passive expiration.",
       "Destruction of alveolar septa decreases total diffusion surface area and collapses small airways during exhalation.",
-      "This directly answers Dr Wai's Slide 3 'Do You Know?' prompt referencing Slide 16."
+      "This directly aligns with the Slide 3 'Do You Know?' prompt referencing Slide 16."
     ],
     "cite": "[S01 p.3, 16]",
     "slidePages": [
@@ -3236,7 +3236,7 @@ export const MCQS = [
     "chain": [
       "The greater omentum is a fat-laden double-folded peritoneal apron draping from the greater curvature of the stomach over the intestines.",
       "In response to local peritoneal irritation, it moves to cover the infected area and prevent generalized peritonitis.",
-      "Directly answers Dr Lau's Slide 4 & Slide 17 'Do You Know?' prompt."
+      "Directly aligns with the Slide 4 & Slide 17 'Do You Know?' prompt."
     ],
     "cite": "[S06 p.4, 17]",
     "slidePages": [
@@ -3353,7 +3353,7 @@ export const MCQS = [
     "chain": [
       "Protective kidney layers from inside out: (1) Renal capsule → (2) Perirenal fat → (3) Renal fascia → (4) Pararenal fat (S07 p.8).",
       "Perirenal fat acts as a shock-absorbing cushion that helps hold the kidney in place at T12–L3.",
-      "Directly answers Dr Wai's Slide 3 'Do You Know?' prompt referencing Page 8."
+      "Directly aligns with the Slide 3 'Do You Know?' prompt referencing Page 8."
     ],
     "cite": "[S07 p.3, 8]",
     "slidePages": [

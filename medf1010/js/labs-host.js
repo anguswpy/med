@@ -12,8 +12,13 @@ const LAB_LOADERS = {
 
 let activeMgr = null;
 let activeSim = null;
+let scrubCleanup = null;
 
 export function cleanupMedf3D() {
+  if (scrubCleanup) {
+    try { scrubCleanup(); } catch { /* ignore */ }
+    scrubCleanup = null;
+  }
   if (activeMgr) {
     try { activeMgr.dispose(); } catch { /* ignore */ }
     activeMgr = null;
@@ -61,6 +66,19 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
   let scrubInput = null;
   let playBtnEl = null;
   let lastTickUi = 0;
+  let isScrubbing = false;
+
+  const stopScrubbing = () => { isScrubbing = false; };
+  window.addEventListener('pointerup', stopScrubbing);
+  window.addEventListener('pointercancel', stopScrubbing);
+  window.addEventListener('mouseup', stopScrubbing);
+  window.addEventListener('touchend', stopScrubbing);
+  scrubCleanup = () => {
+    window.removeEventListener('pointerup', stopScrubbing);
+    window.removeEventListener('pointercancel', stopScrubbing);
+    window.removeEventListener('mouseup', stopScrubbing);
+    window.removeEventListener('touchend', stopScrubbing);
+  };
 
   function getActiveTourIdx() {
     const tour = activeSim?.guidedTour || [];
@@ -76,7 +94,7 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
   function syncTimelineUi() {
     if (!activeMgr || !activeSim) return;
     const t = Math.round(activeMgr.state.time ?? 0);
-    if (scrubInput && document.activeElement !== scrubInput) {
+    if (scrubInput && !isScrubbing && document.activeElement !== scrubInput) {
       scrubInput.value = String(Math.min(1000, Math.max(0, t)));
     }
     const isPlaying = !activeMgr.paused && (activeMgr.state.running !== false) && t < 1000;
@@ -243,9 +261,13 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     scrubInput.className = 'sim-scrub-range';
     scrubInput.min = '0';
     scrubInput.max = '1000';
-    scrubInput.step = '5';
+    scrubInput.step = '1';
     scrubInput.value = String(Math.round(mgr.state.time ?? 0));
     scrubInput.setAttribute('aria-label', 'Simulation Progress');
+    const beginScrub = () => { isScrubbing = true; };
+    scrubInput.addEventListener('pointerdown', beginScrub);
+    scrubInput.addEventListener('mousedown', beginScrub);
+    scrubInput.addEventListener('touchstart', beginScrub, { passive: true });
     scrubInput.addEventListener('input', () => {
       mgr.paused = true;
       mgr.state.running = false;

@@ -70,7 +70,7 @@ export const SAQS = [
     "title": "Conducting vs. Respiratory Zones & Alveolar Surfactant",
     "marks": 8,
     "cite": "[S01 p.11–14]",
-    "prompt": "(a) Distinguish the conducting zone from the respiratory zone of the lower respiratory tract, naming the structural boundary between them and two histological changes that occur along the bronchial tree (5 marks). (b) Compare the structure and function of Type I and Type II alveolar pneumocytes (3 marks).",
+    "prompt": "(a) Distinguish the conducting zone from the respiratory zone of the lower respiratory tract, naming the structural boundary between them and two structural changes in wall support (cartilage and smooth muscle) along the bronchial tree (5 marks). (b) Compare the structure and function of Type I and Type II alveolar pneumocytes (3 marks).",
     "rubric": [
       {
         "criterion": "Point 1",
@@ -95,7 +95,7 @@ export const SAQS = [
       {
         "criterion": "Point 5",
         "pts": 1,
-        "text": "(a) Epithelium thins from ciliated pseudostratified columnar to cuboidal/squamous"
+        "text": "(a) Alveolar wall thins to a single flat layer in the respiratory zone to facilitate rapid gas diffusion"
       },
       {
         "criterion": "Point 6",
@@ -108,7 +108,7 @@ export const SAQS = [
         "text": "(b) Type II pneumocytes: cuboidal cells secreting surfactant to lower surface tension and prevent collapse"
       }
     ],
-    "modelAnswer": "(a) The conducting zone extends from the nasal cavity and trachea down to the terminal bronchioles (anatomical dead space; conducts, filters, warms, and humidifies air). The respiratory zone begins at the respiratory bronchioles (where scattered alveoli first appear) and continues to alveolar ducts and alveoli for gas exchange. Distally along the tree, cartilage plates disappear in bronchioles, relative smooth muscle increases (controlling airway resistance), and epithelium thins from ciliated pseudostratified columnar to cuboidal and finally squamous. (b) Type I pneumocytes are ultra-thin squamous cells covering ~95% of alveolar walls to permit rapid O2/CO2 diffusion across the respiratory membrane; Type II pneumocytes are cuboidal cells secreting surfactant, which lowers surface tension to prevent alveolar collapse.",
+    "modelAnswer": "(a) The conducting zone extends from the nasal cavity and trachea down to the terminal bronchioles (anatomical dead space; conducts, filters, warms, and humidifies air). The respiratory zone begins at the respiratory bronchioles (where scattered alveoli first appear) and continues to alveolar ducts and alveoli for gas exchange. Distally along the tree, hyaline cartilage plates disappear in bronchioles, relative smooth muscle increases (controlling airway diameter; spasm narrows bronchioles), and the wall thins in the respiratory zone for gas diffusion. (b) Type I pneumocytes are ultra-thin squamous cells covering ~95% of alveolar walls to permit rapid O2/CO2 diffusion across the respiratory membrane; Type II pneumocytes are cuboidal cells secreting surfactant, which lowers surface tension to prevent alveolar collapse.",
     "slidePages": [
       4,
       16

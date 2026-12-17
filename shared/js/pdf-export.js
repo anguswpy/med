@@ -16,10 +16,36 @@ function formatPdfText(raw, { refs = true, keyTerms = 'highlight' } = {}) {
   return html;
 }
 
+function renderSectionParts(sec, opts) {
+  const figsHtml = opts.figures && sec.figures?.length ? `
+    <div class="pdf-fig-grid">
+      ${sec.figures.map(f => `
+        <figure class="pdf-fig">
+          <img src="${new URL(f.src, location.href).href}" alt="${f.caption}" />
+          <figcaption>${f.caption}</figcaption>
+        </figure>
+      `).join('')}
+    </div>
+  ` : '';
+  const secTables = sec.tables || (sec.table ? [sec.table] : []);
+  const tableHtmlList = opts.tables ? secTables.map(tbl => `
+    <table class="pdf-table">
+      <thead><tr>${(tbl.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${(tbl.rows || []).map(r => `<tr>${r.map(c => `<td>${formatPdfText(c, opts)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+  `) : [];
+  const pearlHtml = opts.pearls && sec.pearl ? `
+    <div class="pdf-pearl">
+      <strong>${sec.pearl.title}:</strong> ${formatPdfText(sec.pearl.body, opts)}
+    </div>
+  ` : '';
+  return { figsHtml, tableHtmlList, pearlHtml };
+}
+
 function renderItemBlocks(item, opts) {
   const blocks = [];
   blocks.push(`
-    <div class="pdf-block pdf-unit-head">
+    <div class="pdf-unit-head">
       <div class="pdf-unit-tag">${item.badge}</div>
       <h1 class="pdf-unit-title">${item.title}</h1>
       ${item.summary ? `<p class="pdf-unit-sub">${item.summary}</p>` : ''}
@@ -28,7 +54,7 @@ function renderItemBlocks(item, opts) {
 
   if (opts.outcomes && item.outcomes?.length) {
     blocks.push(`
-      <div class="pdf-block pdf-card">
+      <div class="pdf-card">
         <div class="pdf-card-title">Learning Outcomes</div>
         <ul class="pdf-list">${item.outcomes.map(o => `<li>${formatPdfText(o, opts)}</li>`).join('')}</ul>
       </div>
@@ -37,7 +63,7 @@ function renderItemBlocks(item, opts) {
 
   if (opts.radar && item.radar?.length) {
     blocks.push(`
-      <div class="pdf-block pdf-card pdf-card-accent">
+      <div class="pdf-card pdf-card-accent">
         <div class="pdf-card-title">Exam Radar</div>
         <ul class="pdf-list">${item.radar.map(r => `<li>${formatPdfText(r, opts)}</li>`).join('')}</ul>
       </div>
@@ -45,30 +71,9 @@ function renderItemBlocks(item, opts) {
   }
 
   for (const sec of item.sections || []) {
-    const figsHtml = opts.figures && sec.figures?.length ? `
-      <div class="pdf-fig-grid">
-        ${sec.figures.map(f => `
-          <figure class="pdf-fig">
-            <img src="${new URL(f.src, location.href).href}" alt="${f.caption}" />
-            <figcaption>${f.caption}</figcaption>
-          </figure>
-        `).join('')}
-      </div>
-    ` : '';
-    const secTables = sec.tables || (sec.table ? [sec.table] : []);
-    const tblHtml = opts.tables ? secTables.map(tbl => `
-      <table class="pdf-table">
-        <thead><tr>${(tbl.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
-        <tbody>${(tbl.rows || []).map(r => `<tr>${r.map(c => `<td>${formatPdfText(c, opts)}</td>`).join('')}</tr>`).join('')}</tbody>
-      </table>
-    `).join('') : '';
-    const pearlHtml = opts.pearls && sec.pearl ? `
-      <div class="pdf-pearl">
-        <strong>${sec.pearl.title}:</strong> ${formatPdfText(sec.pearl.body, opts)}
-      </div>
-    ` : '';
+    const { figsHtml, tableHtmlList, pearlHtml } = renderSectionParts(sec, opts);
     blocks.push(`
-      <div class="pdf-block pdf-section">
+      <div class="pdf-section">
         <div class="pdf-sec-head">
           <h2>${sec.title}</h2>
           ${opts.refs && sec.cite ? `<span class="pdf-cite">${sec.cite}</span>` : ''}
@@ -76,7 +81,7 @@ function renderItemBlocks(item, opts) {
         ${sec.text ? `<p class="pdf-para">${formatPdfText(sec.text, opts)}</p>` : ''}
         ${sec.subtext ? `<p class="pdf-para pdf-para-muted"><strong>Mechanism:</strong> ${formatPdfText(sec.subtext, opts)}</p>` : ''}
         ${sec.bullets?.length ? `<ul class="pdf-list">${sec.bullets.map(b => `<li>${formatPdfText(b, opts)}</li>`).join('')}</ul>` : ''}
-        ${tblHtml}
+        ${tableHtmlList.join('')}
         ${figsHtml}
         ${pearlHtml}
       </div>
@@ -87,7 +92,7 @@ function renderItemBlocks(item, opts) {
     for (const d of item.diagrams) {
       if (!d.svg) continue;
       blocks.push(`
-        <div class="pdf-block pdf-section">
+        <div class="pdf-section">
           <div class="pdf-sec-head"><h2>${d.title}</h2></div>
           <div class="pdf-svg-wrap">${d.svg}</div>
         </div>
@@ -99,7 +104,7 @@ function renderItemBlocks(item, opts) {
     for (const c of item.callouts) {
       if (c.kind === 'trap' && !opts.radar) continue;
       blocks.push(`
-        <div class="pdf-block pdf-card ${c.kind === 'trap' ? 'pdf-card-warn' : 'pdf-card-pearl'}">
+        <div class="pdf-card ${c.kind === 'trap' ? 'pdf-card-warn' : 'pdf-card-pearl'}">
           <div class="pdf-card-title">${c.title}</div>
           ${c.body ? `<p class="pdf-para" style="margin:0">${formatPdfText(c.body, opts)}</p>` : ''}
           ${c.bullets?.length ? `<ul class="pdf-list">${c.bullets.map(b => `<li>${formatPdfText(b, opts)}</li>`).join('')}</ul>` : ''}
@@ -109,6 +114,93 @@ function renderItemBlocks(item, opts) {
   }
 
   return blocks;
+}
+
+function renderPreviewChunks(item, opts) {
+  const chunks = [];
+  chunks.push(`
+    <div class="pdf-unit-head">
+      <div class="pdf-unit-tag">${item.badge}</div>
+      <h1 class="pdf-unit-title">${item.title}</h1>
+      ${item.summary ? `<p class="pdf-unit-sub">${item.summary}</p>` : ''}
+    </div>
+  `);
+
+  if (opts.outcomes && item.outcomes?.length) {
+    chunks.push(`
+      <div class="pdf-card">
+        <div class="pdf-card-title">Learning Outcomes</div>
+        <ul class="pdf-list">${item.outcomes.map(o => `<li>${formatPdfText(o, opts)}</li>`).join('')}</ul>
+      </div>
+    `);
+  }
+
+  if (opts.radar && item.radar?.length) {
+    chunks.push(`
+      <div class="pdf-card pdf-card-accent">
+        <div class="pdf-card-title">Exam Radar</div>
+        <ul class="pdf-list">${item.radar.map(r => `<li>${formatPdfText(r, opts)}</li>`).join('')}</ul>
+      </div>
+    `);
+  }
+
+  for (const sec of item.sections || []) {
+    const { figsHtml, tableHtmlList, pearlHtml } = renderSectionParts(sec, opts);
+    const secHeadHtml = `
+      <div class="pdf-sec-head">
+        <h2>${sec.title}</h2>
+        ${opts.refs && sec.cite ? `<span class="pdf-cite">${sec.cite}</span>` : ''}
+      </div>
+      ${sec.text ? `<p class="pdf-para">${formatPdfText(sec.text, opts)}</p>` : ''}
+      ${sec.subtext ? `<p class="pdf-para pdf-para-muted"><strong>Mechanism:</strong> ${formatPdfText(sec.subtext, opts)}</p>` : ''}
+    `;
+    const parts = [];
+    if (sec.bullets?.length) {
+      for (let i = 0; i < sec.bullets.length; i += 3) {
+        const slice = sec.bullets.slice(i, i + 3);
+        parts.push(`<ul class="pdf-list">${slice.map(b => `<li>${formatPdfText(b, opts)}</li>`).join('')}</ul>`);
+      }
+    }
+    for (const t of tableHtmlList) parts.push(t);
+    if (figsHtml) parts.push(figsHtml);
+    if (pearlHtml) parts.push(pearlHtml);
+
+    if (!parts.length) {
+      chunks.push(`<div class="pdf-section">${secHeadHtml}</div>`);
+    } else {
+      parts.forEach((p, idx) => {
+        const cls = idx === 0 ? 'pdf-section pdf-sec-slice' : 'pdf-section pdf-sec-slice pdf-sec-cont';
+        chunks.push(`<div class="${cls}">${idx === 0 ? secHeadHtml : ''}${p}</div>`);
+      });
+    }
+  }
+
+  if (opts.figures && item.diagrams?.length) {
+    for (const d of item.diagrams) {
+      if (!d.svg) continue;
+      chunks.push(`
+        <div class="pdf-section">
+          <div class="pdf-sec-head"><h2>${d.title}</h2></div>
+          <div class="pdf-svg-wrap">${d.svg}</div>
+        </div>
+      `);
+    }
+  }
+
+  if (opts.pearls && item.callouts?.length) {
+    for (const c of item.callouts) {
+      if (c.kind === 'trap' && !opts.radar) continue;
+      chunks.push(`
+        <div class="pdf-card ${c.kind === 'trap' ? 'pdf-card-warn' : 'pdf-card-pearl'}">
+          <div class="pdf-card-title">${c.title}</div>
+          ${c.body ? `<p class="pdf-para" style="margin:0">${formatPdfText(c.body, opts)}</p>` : ''}
+          ${c.bullets?.length ? `<ul class="pdf-list">${c.bullets.map(b => `<li>${formatPdfText(b, opts)}</li>`).join('')}</ul>` : ''}
+        </div>
+      `);
+    }
+  }
+
+  return chunks;
 }
 
 function getPrintCss(opts) {
@@ -150,9 +242,10 @@ function getPrintCss(opts) {
       color: #0f172a;
       background: #ffffff;
     }
-    .pdf-doc { display: flex; flex-direction: column; gap: ${gap}; }
-    .pdf-block { break-inside: avoid; page-break-inside: avoid; }
-    .pdf-unit-head { border-bottom: 1.5px solid #0f172a; padding-bottom: 8px; margin-bottom: 2px; }
+    .pdf-doc { display: block; }
+    .pdf-doc > * { margin-bottom: ${gap}; }
+    .pdf-doc > *:last-child { margin-bottom: 0; }
+    .pdf-unit-head { border-bottom: 1.5px solid #0f172a; padding-bottom: 8px; margin-bottom: ${gap}; break-inside: avoid; page-break-inside: avoid; }
     .pdf-unit-tag { font-family: ui-monospace, Menlo, monospace; font-size: 7.5pt; font-weight: 700; color: #145e6e; text-transform: uppercase; letter-spacing: .04em; }
     .pdf-unit-title { font-family: 'Newsreader', Georgia, serif; font-size: 16pt; margin: 3px 0 3px; color: #0f172a; line-height: 1.2; }
     .pdf-unit-sub { margin: 0; font-size: 9pt; color: #475569; }
@@ -162,15 +255,17 @@ function getPrintCss(opts) {
       padding: ${pad};
       background: #ffffff;
     }
+    .pdf-card { break-inside: avoid; page-break-inside: avoid; }
+    .pdf-section { break-inside: auto; page-break-inside: auto; }
     .pdf-card-accent { border-left: 3px solid #145e6e; }
     .pdf-card-warn { border-left: 3px solid #b42318; background: #fffbfa; }
     .pdf-card-pearl { border-left: 3px solid #9a6316; background: #fffdf8; }
-    .pdf-card-title { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #145e6e; margin-bottom: 5px; }
-    .pdf-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .pdf-card-title { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #145e6e; margin-bottom: 5px; break-after: avoid; page-break-after: avoid; }
+    .pdf-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; break-after: avoid; page-break-after: avoid; break-inside: avoid; }
     .pdf-sec-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 11.5pt; margin: 0; color: #0f172a; }
     .pdf-cite { font-family: ui-monospace, Menlo, monospace; font-size: 7.5pt; color: #64748b; white-space: nowrap; }
     .pdf-list { margin: 0; padding-left: 16px; }
-    .pdf-list li { margin-bottom: 4px; }
+    .pdf-list li { margin-bottom: 4px; break-inside: avoid; page-break-inside: avoid; }
     .pdf-para { margin: 0 0 6px; }
     .pdf-para-muted { color: #334155; }
     .pdf-key { font-weight: 700; color: #0d424e; background: #eaf4f6; padding: 0 3px; border-radius: 2px; }
@@ -180,14 +275,16 @@ function getPrintCss(opts) {
     .lead-key { color: #0f172a; }
     .lead-sep { color: #64748b; }
     .pdf-table { width: 100%; border-collapse: collapse; margin-top: 7px; font-size: 8.5pt; }
+    .pdf-table thead { break-after: avoid; page-break-after: avoid; }
+    .pdf-table tr { break-inside: avoid; page-break-inside: avoid; }
     .pdf-table th, .pdf-table td { text-align: left; padding: 5px 7px; border-bottom: 1px solid #e2e8f0; }
     .pdf-table th { background: #f8fafc; color: #334155; font-weight: 700; }
     .pdf-fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
-    .pdf-fig { margin: 0; border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px; background: #ffffff; break-inside: avoid; }
+    .pdf-fig { margin: 0; border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px; background: #ffffff; break-inside: avoid; page-break-inside: avoid; }
     .pdf-fig img { width: 100%; max-height: 180px; object-fit: contain; display: block; border-radius: 3px; }
     .pdf-fig figcaption { font-size: 7.5pt; color: #475569; margin-top: 4px; text-align: center; }
-    .pdf-pearl { margin-top: 7px; padding: 6px 9px; border-left: 2.5px solid #9a6316; background: #fffdf8; font-size: 8.5pt; }
-    .pdf-svg-wrap { overflow: hidden; }
+    .pdf-pearl { margin-top: 7px; padding: 6px 9px; border-left: 2.5px solid #9a6316; background: #fffdf8; font-size: 8.5pt; break-inside: avoid; page-break-inside: avoid; }
+    .pdf-svg-wrap { overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
     .pdf-svg-wrap svg { max-width: 100%; height: auto; display: block; }
     .pdf-unit-break { page-break-before: always; break-before: page; }
   `;
@@ -195,6 +292,10 @@ function getPrintCss(opts) {
 
 export function openPdfExportModal({ courseCode, items, currentId }) {
   document.querySelector('#med-pdf-modal')?.remove();
+
+  const prevDocTitle = document.title;
+  let activePrintIframe = null;
+  let printCleanTimer = null;
 
   const curItem = items.find(i => i.id === currentId) || items[0];
   let userEditedName = false;
@@ -216,6 +317,15 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
     pageNumPos: 'bottom-right',
     runningHeader: true
   };
+
+  const getSafeTitle = () => {
+    const raw = (opts.filename || `${courseCode} Study Notes`).replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, ' ').trim();
+    return raw || `${courseCode} Study Notes`;
+  };
+  const syncDocTitle = () => {
+    document.title = getSafeTitle();
+  };
+  syncDocTitle();
 
   const modal = document.createElement('div');
   modal.id = 'med-pdf-modal';
@@ -365,7 +475,7 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
         pages.push([]);
         curH = 0;
       }
-      const blocks = renderItemBlocks(item, opts);
+      const blocks = renderPreviewChunks(item, opts);
       for (const bHtml of blocks) {
         measurer.innerHTML = bHtml;
         const h = measurer.firstElementChild?.getBoundingClientRect().height || 40;
@@ -406,7 +516,10 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
     }).join('');
   }
 
-  function printPdf() {
+  async function printPdf() {
+    if (printCleanTimer) { clearTimeout(printCleanTimer); printCleanTimer = null; }
+    if (activePrintIframe) { activePrintIframe.remove(); activePrintIframe = null; }
+
     const activeItems = getActiveItems();
     const docHtml = activeItems.map((item, idx) => {
       const blocks = renderItemBlocks(item, opts).join('');
@@ -416,30 +529,46 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
     const iframe = document.createElement('iframe');
     iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
     document.body.appendChild(iframe);
+    activePrintIframe = iframe;
 
-    const safeTitle = (opts.filename || `${courseCode} Study Notes`).trim();
-    const prevDocTitle = document.title;
-    document.title = safeTitle;
+    const safeTitle = getSafeTitle();
+    syncDocTitle();
 
     const idoc = iframe.contentWindow.document;
     idoc.open();
     idoc.write(`<!doctype html><html><head><meta charset="utf-8"/><title>${safeTitle}</title><style>${getPrintCss(opts)}</style></head><body>${docHtml}</body></html>`);
     idoc.close();
 
-    setTimeout(() => {
-      iframe.contentWindow.focus();
-      iframe.contentWindow.print();
-      setTimeout(() => {
-        document.title = prevDocTitle;
-        iframe.remove();
-      }, 600);
-    }, 250);
+    const imgs = Array.from(idoc.images || []);
+    if (imgs.length) {
+      await Promise.race([
+        Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => {
+          img.onload = res;
+          img.onerror = res;
+        }))),
+        new Promise(res => setTimeout(res, 1500))
+      ]);
+    } else {
+      await new Promise(res => setTimeout(res, 150));
+    }
+
+    if (!iframe.isConnected) return;
+    const cleanupIframe = () => {
+      if (activePrintIframe === iframe) activePrintIframe = null;
+      iframe.remove();
+    };
+    iframe.contentWindow.addEventListener('afterprint', cleanupIframe, { once: true });
+    printCleanTimer = setTimeout(cleanupIframe, 60000);
+
+    iframe.contentWindow.focus();
+    iframe.contentWindow.print();
   }
 
   // Event bindings
   nameInput.addEventListener('input', () => {
     userEditedName = true;
     opts.filename = nameInput.value;
+    syncDocTitle();
     renderLivePreview();
   });
 
@@ -452,6 +581,7 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
         ? `${courseCode} ${curItem.badge} Study Notes`.replace(/\s+/g, ' ').trim()
         : `${courseCode} Study Notes`;
       nameInput.value = opts.filename;
+      syncDocTitle();
     }
     renderLivePreview();
   }));
@@ -483,6 +613,9 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
   modal.querySelector('#pdf-header-on').addEventListener('change', e => { opts.runningHeader = e.target.checked; renderLivePreview(); });
 
   const closeModal = () => {
+    if (printCleanTimer) { clearTimeout(printCleanTimer); printCleanTimer = null; }
+    if (activePrintIframe) { activePrintIframe.remove(); activePrintIframe = null; }
+    document.title = prevDocTitle;
     modal.remove();
     window.removeEventListener('keydown', onEsc, true);
   };

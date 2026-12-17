@@ -506,7 +506,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           </div>
           <div class="ctx-drawer" id="ca-slicer-body-drawer">
             <div class="ctx-inner" style="padding-top:8px">
-              <input id="atlas-clip-range" type="range" min="-0.85" max="0.85" step="0.02" value="0" style="width:100%;accent-color:var(--accent)" />
+              <input id="atlas-clip-range" type="range" min="-0.85" max="0.85" step="0.005" value="0" style="width:100%;accent-color:var(--accent)" />
               <div class="ctx-drawer" id="ca-transverse-drawer">
                 <div class="ctx-inner" style="padding-top:8px">
                   <div style="display:flex;flex-wrap:wrap;gap:4px">
@@ -754,10 +754,11 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           `;
         }).join('');
 
+        const hasGuided = activeSysId !== 'all' && (GUIDED_STEPS[activeSysId] || []).length > 0;
         dockEl.innerHTML = `
           <div class="ca-dock-bar">
             ${layerPills}
-            <button class="stage-chip ${guidedOpen ? 'is-active' : ''}" id="ca-guided-toggle" style="margin-left:4px;flex-shrink:0">Guided</button>
+            ${hasGuided ? `<button class="stage-chip ${guidedOpen ? 'is-active' : ''}" id="ca-guided-toggle" style="margin-left:4px;flex-shrink:0">Guided</button>` : ''}
           </div>
         `;
 
@@ -986,10 +987,13 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       syncSlicerUi(ax);
     });
     rangeEl?.addEventListener('input', () => {
-      if (axisSel.value === 'none') axisSel.value = 'y';
+      const wasNone = axisSel.value === 'none';
+      if (wasNone) axisSel.value = 'y';
       viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), viewer.clipState.flip, false);
-      viewer.setSlabEnabled?.(true);
-      syncSlicerUi(axisSel.value);
+      if (wasNone) {
+        viewer.setSlabEnabled?.(true);
+        syncSlicerUi('y');
+      }
     });
     flipBtn?.addEventListener('click', () => {
       viewer.setClipping(axisSel.value, parseFloat(rangeEl.value), !viewer.clipState.flip, false);

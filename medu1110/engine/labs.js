@@ -592,7 +592,19 @@ function _renderRespiratoryLab(containerEl, viewer) {
     };
 
     const slider = bodyEl.querySelector('#lab-resp-slider');
+    const pausePlaybackInPlace = () => {
+      if (!state.playing) return;
+      state.playing = false;
+      if (activeRaf) {
+        cancelAnimationFrame(activeRaf);
+        activeRaf = null;
+      }
+      const playBtn = bodyEl.querySelector('#lab-resp-play');
+      if (playBtn) playBtn.textContent = 'Play Cycle';
+    };
+    slider?.addEventListener('pointerdown', pausePlaybackInPlace);
     slider?.addEventListener('input', (e) => {
+      pausePlaybackInPlace();
       state.phase = parseInt(e.target.value, 10);
       applyPhase();
     });
@@ -936,15 +948,19 @@ function _renderMusculoskeletalLab(containerEl, viewer) {
         render();
       });
     });
+    let lastActiveAg = state.angle >= 15;
     const updateMskInPlace = () => {
       const activeAg = state.angle >= 15;
-      viewer.guidedColorMap = new Map();
-      for (const m of viewer.allMeshes) {
-        const k = m.userData.resolvedKey || '';
-        if (k.includes(cur.agonist)) viewer.guidedColorMap.set(m, new THREE.Color(activeAg ? '#10B981' : '#64748B'));
-        else if (k.includes(cur.antagonist)) viewer.guidedColorMap.set(m, new THREE.Color(activeAg ? '#3B82F6' : '#F59E0B'));
+      if (activeAg !== lastActiveAg) {
+        lastActiveAg = activeAg;
+        viewer.guidedColorMap = new Map();
+        for (const m of viewer.allMeshes) {
+          const k = m.userData.resolvedKey || '';
+          if (k.includes(cur.agonist)) viewer.guidedColorMap.set(m, new THREE.Color(activeAg ? '#10B981' : '#64748B'));
+          else if (k.includes(cur.antagonist)) viewer.guidedColorMap.set(m, new THREE.Color(activeAg ? '#3B82F6' : '#F59E0B'));
+        }
+        viewer.applyVisibilityAndStyles();
       }
-      viewer.applyVisibilityAndStyles();
       const effN = Math.round(state.loadKg * 9.81 * 7 * Math.sin(Math.max(0.2, (state.angle * Math.PI) / 180)));
       const fStr = state.unit === 'SI' ? `${effN} N` : `${(effN * 0.2248).toFixed(1)} lbf`;
       const lStr = state.unit === 'SI' ? `${state.loadKg} kg` : `${(state.loadKg * 2.205).toFixed(1)} lb`;

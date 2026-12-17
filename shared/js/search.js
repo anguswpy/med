@@ -173,7 +173,35 @@ function getMatchPreview(item, q) {
     }
   }
 
+  let navTimer = null;
+
+  function navigateTo(href) {
+    if (!href) return;
+    if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+    const target = new URL(href, location.href);
+    close();
+    if (target.pathname === location.pathname) {
+      if (location.hash === target.hash) {
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      } else {
+        location.hash = target.hash;
+      }
+    } else {
+      navTimer = setTimeout(() => {
+        window.location.href = target.href;
+      }, 230);
+    }
+  }
+
   backdrop.addEventListener('click', close);
+
+  resultsEl.addEventListener('click', e => {
+    const item = e.target.closest('.cmd-item');
+    if (!item) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigateTo(item.getAttribute('href'));
+  });
 
   island.querySelectorAll('.cmd-chip').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -194,8 +222,7 @@ function getMatchPreview(item, q) {
       selectedIdx = Math.max(0, selectedIdx - 1);
     } else if (e.key === 'Enter' && currentMatches[selectedIdx]) {
       e.preventDefault();
-      window.location.href = currentMatches[selectedIdx].href;
-      close();
+      navigateTo(currentMatches[selectedIdx].href);
       return;
     } else { return; }
     resultsEl.querySelectorAll('.cmd-item').forEach((el, i) => el.classList.toggle('is-selected', i === selectedIdx));
