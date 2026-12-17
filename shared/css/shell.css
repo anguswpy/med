@@ -4,12 +4,7 @@
   top: 0;
   z-index: 40;
   height: var(--topbar-h);
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--bg-ground) 72%, transparent) 0%,
-    color-mix(in srgb, var(--bg-ground) 32%, transparent) 68%,
-    transparent 100%
-  );
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -18,37 +13,51 @@
 }
 .topbar-blur {
   position: absolute;
-  inset: 0 0 -14px 0;
+  inset: 0 0 -24px 0;
   z-index: -1;
   pointer-events: none;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+.topbar-blur::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg-ground) 84%, transparent) 0%,
+    color-mix(in srgb, var(--bg-ground) 58%, transparent) 30%,
+    color-mix(in srgb, var(--bg-ground) 28%, transparent) 60%,
+    color-mix(in srgb, var(--bg-ground) 8%, transparent) 84%,
+    transparent 100%
+  );
 }
 .topbar-blur span {
   position: absolute;
   inset: 0;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 .topbar-blur span:nth-child(1) {
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%);
 }
 .topbar-blur span:nth-child(2) {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 54%, transparent 86%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 54%, transparent 86%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 82%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 82%);
 }
 .topbar-blur span:nth-child(3) {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 36%, transparent 70%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 36%, transparent 70%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 22%, transparent 58%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 22%, transparent 58%);
 }
 .topbar-blur span:nth-child(4) {
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 52%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 52%);
+  display: none;
 }
 
 .med-topbar-left {
