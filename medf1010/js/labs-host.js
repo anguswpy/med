@@ -110,7 +110,7 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     const tour = activeSim.guidedTour || [];
     if (tour.length) {
       const idx = getActiveTourIdx();
-      const curTime = timeSlider ? parseFloat(timeSlider.value) : 0;
+      const curTime = Number(t || 0);
       dock.querySelectorAll('.sim-track-tick').forEach((d, i) => {
         const stTime = Number(tour[i]?.time || 0);
         d.classList.toggle('is-active', i === idx);
