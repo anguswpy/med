@@ -74,14 +74,15 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--topbar-h));
-  height: calc(100dvh - var(--topbar-h));
+  margin-top: calc(var(--topbar-h) * -1);
+  height: 100vh;
+  height: 100dvh;
   background: transparent;
 }
 
 .tools-toolbar {
   position: absolute;
-  top: 0;
+  top: var(--topbar-h);
   left: 0;
   right: 0;
   z-index: 25;
@@ -140,7 +141,7 @@
 .tools-stage > #full-sim-host,
 .tools-stage > .sim-split-workspace,
 .tools-stage > .recall-workspace {
-  padding-top: 64px;
+  padding-top: calc(var(--topbar-h) + 64px);
 }
 
 .stage-canvas {
