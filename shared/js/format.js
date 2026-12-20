@@ -5,6 +5,10 @@ export function formatStudyText(raw) {
   // 1. Cloze key terms {{term}}
   s = s.replace(/\{\{([^}]+)\}\}/g, '<span class="cloze-term" tabindex="0" role="button" title="Click to reveal">$1</span>');
 
+  // 1b. Lightweight markdown emphasis (**bold** and *italic*)
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+
   // 2. Clean flow arrows
   s = s.replace(/\s*-&gt;\s*|\s*->\s*/g, ' <span class="flow-arrow">→</span> ');
 

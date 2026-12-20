@@ -3,12 +3,13 @@ import { CASES, THEORIES } from '../data/cases.js';
 import { formatStudyText } from '../../shared/js/format.js';
 
 export function renderStudioView(container, { initialCaseId = null, onCaseChange = null } = {}) {
+  const orderedCases = [...CASES].sort((a, b) => a.moduleId.localeCompare(b.moduleId));
   let subMode = 'cases';
-  let activeCaseId = CASES.some(c => c.id === initialCaseId) ? initialCaseId : CASES[0].id;
+  let activeCaseId = orderedCases.some(c => c.id === initialCaseId) ? initialCaseId : orderedCases[0].id;
   let revealWalkthrough = false;
 
   function render() {
-    const c = CASES.find(x => x.id === activeCaseId) || CASES[0];
+    const c = orderedCases.find(x => x.id === activeCaseId) || orderedCases[0];
 
     container.innerHTML = `
       <div class="eth-studio-shell">
@@ -25,7 +26,7 @@ export function renderStudioView(container, { initialCaseId = null, onCaseChange
 
         ${subMode === 'cases' ? `
           <div class="eth-chip-row" style="margin-bottom:14px">
-            ${CASES.map(cs => `<button class="ch-pill ${cs.id === activeCaseId ? 'is-active' : ''}" data-cid="${cs.id}" style="padding:5px 11px;font-size:.76rem"><span class="mono" style="opacity:.75">${cs.moduleId.replace('M', '').padStart(2, '0')}</span> ${cs.title.split(':')[0]}</button>`).join('')}
+            ${orderedCases.map(cs => `<button class="ch-pill ${cs.id === activeCaseId ? 'is-active' : ''}" data-cid="${cs.id}" style="padding:5px 11px;font-size:.76rem"><span class="mono" style="opacity:.75">${cs.moduleId.replace('M', '').padStart(2, '0')}</span> ${cs.title.split(':')[0]}</button>`).join('')}
           </div>
 
           <section class="eth-panel" style="margin-bottom:16px">
