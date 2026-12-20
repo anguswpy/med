@@ -1,0 +1,263 @@
+// MEDU1131 Cells & Tissues (Histology & Pathology) — 8 Core Modules (2025–26 Archive)
+export const UNITS = [
+  {
+    id: '01',
+    title: 'Introduction to Histology & Staining',
+    shortTitle: 'Intro & Stains',
+    tagline: 'Four basic tissues, 2D-to-3D section interpretation, H&E staining chemistry, basophilia vs eosinophilia, and PAS.',
+    figures: [
+      { src: './assets/figures/u01_4tissues.jpg', caption: 'Microscopic Overview of the Four Basic Tissues (S01 p.17)' },
+      { src: './assets/figures/u01_basophilic.jpg', caption: 'Basophilic Cells — Purple/Blue Hematoxylin Staining (S01 p.26)' },
+      { src: './assets/figures/u01_pas.jpg', caption: 'PAS-Positive Structures — Magenta Carbohydrate Staining (S01 p.28)' }
+    ],
+    sections: [
+      {
+        title: '1. Four Basic Tissues & H&E Staining',
+        cite: 'S01 p.16–28',
+        bullets: [
+          'The 4 basic tissues: {{Epithelial}}, {{Connective}}, {{Muscular}}, and {{Nervous}}.',
+          '{{Hematoxylin}} (basic dye) stains acidic/anionic structures {{blue-purple (basophilic)}}: DNA/nuclei, RNA/ribosomes, rough ER (e.g., pancreatic acinar basal region, plasma cells).',
+          '{{Eosin}} (acidic dye) stains basic/cationic structures {{pink-red (eosinophilic/acidophilic)}}: cytoplasm, mitochondria, actin/myosin filaments, collagen fibers.',
+          '{{PAS (Periodic Acid–Schiff)}} stains carbohydrates/glycoproteins {{magenta}}: basement membranes, goblet cell mucin, brush borders (microvilli).'
+        ]
+      },
+      {
+        title: '2. Interpreting 2D Sections as 3D Structures',
+        cite: 'S01 p.19–23',
+        bullets: [
+          'A coiled tube (e.g., eccrine sweat gland) appears as multiple circular/oval/C-shaped lumina clustered together in a single 2D section.',
+          'Oblique cuts of simple epithelium can mimic stratified layers — always check if nuclei sit along a single basement membrane!'
+        ]
+      }
+    ],
+    traps: 'Remember: lipid droplets and glycogen wash out during routine paraffin H&E preparation, leaving clear/empty vacuoles inside adipocytes and liver/mucous cells.'
+  },
+  {
+    id: '02',
+    title: 'Epithelial & Glandular Tissues',
+    shortTitle: 'Epithelium & Glands',
+    tagline: 'Simple vs stratified vs transitional epithelia, cilia vs microvilli vs stereocilia, and exocrine gland classification.',
+    figures: [
+      { src: './assets/figures/u02_simple_squamous.jpg', caption: 'Simple Squamous Epithelium (S01–03 p.39)' },
+      { src: './assets/figures/u02_pseudostrat_cilia.jpg', caption: 'Pseudostratified Ciliated Columnar Epithelium with Goblet Cells (S01–03 p.45)' },
+      { src: './assets/figures/u02_strat_squam_kerat.jpg', caption: 'Stratified Squamous Keratinized Epithelium (S01–03 p.47)' },
+      { src: './assets/figures/u02_transitional.jpg', caption: 'Transitional Epithelium / Urothelium (S01–03 p.48)' },
+      { src: './assets/figures/u02_seromucous.jpg', caption: 'Mucous, Serous & Mixed Seromucous Glands (S01–03 p.59)' }
+    ],
+    sections: [
+      {
+        title: '1. Classifying Surface Epithelia',
+        cite: 'S01–03 p.34–48',
+        bullets: [
+          '{{Simple squamous}}: diffusion/filtration (alveoli, Bowman’s capsule, vascular endothelium, mesothelium).',
+          '{{Pseudostratified ciliated columnar}} (respiratory epithelium): all cells touch basement membrane; nuclei at varied heights + goblet cells.',
+          '{{Stratified squamous}} (non-keratinized: oral cavity, esophagus, vagina; keratinized: skin). Always inspect the {{topmost/superficial layer}} to classify!',
+          '{{Transitional epithelium (urothelium)}}: renal pelvis, ureter, bladder — large dome-shaped {{umbrella cells}} on top (may be binucleated) that stretch when distended.'
+        ]
+      },
+      {
+        title: '2. Apical Specializations & Gland Types',
+        cite: 'S01–03 p.52–62',
+        bullets: [
+          '{{Microvilli}}: short, even-height brush border (actin core) for absorption (intestine, renal PCT).',
+          '{{Stereocilia}}: very long, branched, non-motile microvilli (actin core; epididymis, inner ear).',
+          '{{Cilia}}: long, uneven/wavy, motile projections (9+2 microtubule axoneme + basal body) for sweeping mucus (trachea, oviduct).',
+          '{{Serous acini}}: dark purple/basophilic cytoplasm, round central nuclei, watery proteinaceous secretion (parotid, exocrine pancreas). {{Mucous acini}}: pale foamy cytoplasm, flattened basal nuclei. {{Seromucous}}: pale mucous acini capped by dark {{serous demilunes}} (submandibular/sublingual).'
+        ]
+      }
+    ],
+    traps: 'Spot Test Debriefing: Distinguish stratified cuboidal ducts (2 cuboidal layers) from small blood vessels (inner flat simple squamous endothelium!).'
+  },
+  {
+    id: '03',
+    title: 'Connective Tissues & Extracellular Matrix',
+    shortTitle: 'Connective Tissue',
+    tagline: 'Loose vs dense regular vs dense irregular CT, CT cells (fibroblast, plasma cell, mast cell), and collagen/elastic/reticular fibers.',
+    figures: [
+      { src: './assets/figures/u03_loose_ct.jpg', caption: 'Loose (Areolar) Connective Tissue (S01–03 p.72)' },
+      { src: './assets/figures/u03_dense_reg_ct.jpg', caption: 'Dense Regular Connective Tissue (S01–03 p.74)' }
+    ],
+    sections: [
+      {
+        title: '1. Connective Tissue Proper & Fibers',
+        cite: 'S01–03 p.69–89',
+        bullets: [
+          '{{Loose (areolar) CT}}: abundant cells & ground substance, sparse random fibers (lamina propria, submucosa).',
+          '{{Dense irregular CT}}: thick randomly oriented collagen bundles resisting multidirectional tension (reticular dermis).',
+          '{{Dense regular CT}}: parallel tightly packed collagen resisting unidirectional pull (tendons, ligaments).',
+          'Fibers: {{Collagen}} (Type I thickest/pink on H&E), {{Elastic}} (stretchy; Verhoeff/Orcein black/brown), {{Reticular}} (Type III delicate meshwork; silver stain black).'
+        ]
+      },
+      {
+        title: '2. Key Connective Tissue Cells',
+        cite: 'S01–03 p.77–84',
+        bullets: [
+          '{{Fibroblasts}}: spindle-shaped; resting = flattened dark heterochromatic nucleus (fibrocyte).',
+          '{{Plasma cells}}: eccentric “{{clock-face / cartwheel}}” nucleus + pale perinuclear halo (Golgi) → secrete antibodies.',
+          '{{Mast cells}}: basophilic metachromatic granules (histamine, heparin; toluidine blue).'
+        ]
+      }
+    ],
+    traps: 'Always state BOTH the cell type AND its hallmark (e.g., plasma cell = eccentric clock-face nucleus + Golgi halo) in Spot Test explanations.'
+  },
+  {
+    id: '04',
+    title: 'Muscular Tissues',
+    shortTitle: 'Muscle',
+    tagline: 'Skeletal, cardiac, and smooth muscle ultrastructure, intercalated discs, Purkinje fibers, and regeneration capacity.',
+    figures: [
+      { src: './assets/figures/u04_muscle_compare.jpg', caption: 'Comparison of Skeletal, Cardiac & Smooth Muscle (S04 p.39)' },
+      { src: './assets/figures/u04_intercalated_disc.jpg', caption: 'Cardiac Muscle Intercalated Discs (S04 p.30)' }
+    ],
+    sections: [
+      {
+        title: '1. Three Muscle Types Side-by-Side',
+        cite: 'S04 p.3–51',
+        bullets: [
+          '{{Skeletal}}: long cylindrical unbranched fibers, striated, {{multiple peripheral flattened nuclei}}, voluntary. Regenerates via {{satellite cells}}.',
+          '{{Cardiac}}: branched striated fibers, {{1–2 central nuclei}}, {{intercalated discs}} (fascia adherens + desmosomes + gap junctions), involuntary. Minimal regeneration.',
+          '{{Smooth}}: fusiform/spindle-shaped, {{NO striations}}, single central nucleus ({{corkscrew/pleated}} when contracted), involuntary. Good regeneration via pericytes/mitosis.'
+        ]
+      }
+    ],
+    tables: [
+      {
+        title: 'Muscle Histology Quick Compare',
+        headers: ['Feature', 'Skeletal', 'Cardiac', 'Smooth'],
+        rows: [
+          ['Striations', 'Yes', 'Yes', 'No'],
+          ['Nuclei', 'Multiple, peripheral', '1–2, central', '1, central'],
+          ['Branching / Discs', 'No / No', 'Yes / Intercalated discs', 'No / Gap junctions'],
+          ['T-tubule triad/diad', 'Triad (A–I junction)', 'Diad (Z line)', 'None (caveolae)']
+        ]
+      }
+    ],
+    traps: 'Spot Test Debriefing: Branching of cardiac myocytes is NOT obvious in cross-section — look for central nuclei and perinuclear halo instead!'
+  },
+  {
+    id: '05',
+    title: 'Nervous Tissues',
+    shortTitle: 'Nervous',
+    tagline: 'Neurons, Nissl bodies, myelination (Schwann vs oligodendrocyte), nodes of Ranvier, ganglia, and CNS neuroglia.',
+    figures: [
+      { src: './assets/figures/u05_nerve_org.jpg', caption: 'Peripheral Nerve Organization — Epineurium, Perineurium, Endoneurium (S05 p.18)' },
+      { src: './assets/figures/u05_sensory_ganglion.jpg', caption: 'Sensory (Dorsal Root) Ganglion with Satellite Cells (S05 p.24)' }
+    ],
+    sections: [
+      {
+        title: '1. Neuron, Myelination & Peripheral Nerve',
+        cite: 'S05 p.4–20',
+        bullets: [
+          '{{Nissl bodies}}: basophilic rough ER clumps in neuron soma & dendrites (absent at axon hillock!).',
+          'Myelination: {{Schwann cells}} (PNS, 1 cell = 1 internode) vs {{Oligodendrocytes}} (CNS, 1 cell myelinates multiple axons).',
+          'Peripheral nerve wrappings: {{Endoneurium}} (around individual axon), {{Perineurium}} (around fascicle), {{Epineurium}} (outermost dense irregular CT).'
+        ]
+      },
+      {
+        title: '2. Sensory vs. Autonomic Ganglia',
+        cite: 'S05 p.23–36',
+        bullets: [
+          '{{Sensory (DRG)}}: pseudounipolar neurons, large round {{central}} nuclei, {{complete ring}} of satellite cells, orderly fiber bundles.',
+          '{{Autonomic ganglion}}: multipolar neurons, {{eccentric}} nuclei (may contain lipofuscin), {{incomplete/sparse}} satellite cells.'
+        ]
+      }
+    ],
+    traps: 'Spot Test Debriefing: Cross-section of a myelinated axon bundle shows "circle-dot" rings (pale myelin around dark axon dot) — do NOT confuse with a coiled sweat gland or nucleolus!'
+  },
+  {
+    id: '06',
+    title: 'Skin & Appendages',
+    shortTitle: 'Skin',
+    tagline: 'Epidermal layers (thick vs thin skin), keratinocytes/melanocytes/Langerhans/Merkel cells, sweat vs sebaceous glands, and Pacinian corpuscles.',
+    figures: [
+      { src: './assets/figures/u06_thick_thin_skin.jpg', caption: 'Thick Skin vs. Thin Skin Comparison (S06 p.21)' },
+      { src: './assets/figures/u06_sebaceous_gland.jpg', caption: 'Sebaceous (Holocrine) Gland (S06 p.28)' },
+      { src: './assets/figures/u06_eccrine_sweat.jpg', caption: 'Eccrine Sweat Gland (S06 p.29)' }
+    ],
+    sections: [
+      {
+        title: '1. Epidermal Layers & Thick vs Thin Skin',
+        cite: 'S06 p.5–22',
+        bullets: [
+          'Bottom → Top ({{Come, Let’s Get Sun Burned}}): {{Basale}} (stem cells), {{Spinosum}} (desmosomes), {{Granulosum}} (keratohyalin granules), {{Lucidum}} ({{ONLY in thick skin!}}), {{Corneum}} (dead keratinized cells preventing {{dehydration & microbial/fungal invasion}}).',
+          '{{Thick skin}} (palms, soles): thick stratum corneum + stratum lucidum + NO hair/sebaceous glands; abundant eccrine sweat glands.'
+        ]
+      },
+      {
+        title: '2. Skin Appendages & Receptors',
+        cite: 'S06 p.24–33',
+        bullets: [
+          '{{Sebaceous gland}}: {{holocrine}} (whole cell disintegrates into sebum), pale foamy cells, drains into hair follicle.',
+          '{{Eccrine sweat gland}}: simple coiled tubular; merocrine watery sweat for thermoregulation. Narrow lumen + pale/dark cells + myoepithelial cells.',
+          '{{Pacinian corpuscle}}: onion-like concentric lamellae in dermis/hypodermis (vibration/deep pressure). No RBCs/endothelium inside!'
+        ]
+      }
+    ],
+    traps: 'Spot Test Debriefing: Distinguish a Pacinian corpuscle (concentric acellular lamellae around a tiny nerve core) from a muscular arteriole (contains endothelial lining & RBCs!).'
+  },
+  {
+    id: '07',
+    title: 'Tendons & Ligaments',
+    shortTitle: 'Tendons & Ligaments',
+    tagline: 'Tendon vs ligament morphology, tenocytes/fibroblasts, peritenon sheaths, myotendinous & osteotendinous (enthesis) junctions.',
+    figures: [
+      { src: './assets/figures/u07_tendon_ligament.jpg', caption: 'Tendon vs. Ligament Histological Features (S07 p.10)' },
+      { src: './assets/figures/u07_enthesis_zones.jpg', caption: 'Zones of Fibrocartilaginous Enthesis (S07 p.17)' }
+    ],
+    sections: [
+      {
+        title: '1. Tendon vs. Ligament Identification',
+        cite: 'S07 p.3–10',
+        bullets: [
+          '{{Tendon}} (muscle → bone): dense regular CT, very parallel Type I collagen, {{FEWER resting fibroblasts (tendinocytes)}} aligned in neat single-file rows.',
+          '{{Ligament}} (bone → bone): slightly less regular/more wavy collagen, slightly more elastic fibers, {{HIGHER proportion of fibroblasts}}.'
+        ]
+      },
+      {
+        title: '2. Enthesis (Bone–Tendon Junctions)',
+        cite: 'S07 p.13–19',
+        bullets: [
+          '{{Fibrous enthesis}}: tendon inserts directly into periosteum/bone via perforating {{Sharpey’s fibers}}.',
+          '{{Fibrocartilaginous enthesis}} (4 zones): (1) Tendon → (2) Uncalcified fibrocartilage → (3) {{Tidemark}} + Calcified fibrocartilage → (4) Bone.'
+        ]
+      }
+    ],
+    traps: 'Spot Test Debriefing: The best way to distinguish tendon from ligament under the microscope is the proportion of resting fibroblasts (lower & more linear in tendon).'
+  },
+  {
+    id: '08',
+    title: 'Cartilages & Bones',
+    shortTitle: 'Cartilage & Bone',
+    tagline: 'Hyaline/elastic/fibrocartilage, articular vs epiphyseal growth plate zones, osteon/Haversian system, and 4 bone cell types.',
+    figures: [
+      { src: './assets/figures/u08_3cartilages.jpg', caption: 'Hyaline, Elastic & Fibrocartilage Comparison (S08 p.10)' },
+      { src: './assets/figures/u08_osteon.jpg', caption: 'Compact Bone Osteon / Haversian System (S08 p.31)' },
+      { src: './assets/figures/u08_epiphyseal_plate.jpg', caption: 'Epiphyseal Growth Plate — Endochondral Ossification Zones (S08 p.38)' }
+    ],
+    sections: [
+      {
+        title: '1. Three Types of Cartilage & Growth Plate',
+        cite: 'S08 p.3–17, 36–39',
+        bullets: [
+          '{{Hyaline}} (Type II collagen, glassy basophilic matrix, isogenous groups): trachea, ribs, articular surfaces (NO perichondrium on articular surface!).',
+          '{{Elastic}} (Type II + elastic fibers): auricle/pinna, epiglottis.',
+          '{{Fibrocartilage}} (Type I + II, rows of chondrocytes, NO perichondrium): intervertebral discs, pubic symphysis, menisci.',
+          '{{Epiphyseal plate zones}}: Resting → {{Proliferation}} (stacked coins) → {{Hypertrophy}} (swollen chondrocytes) → Calcification → Ossification.'
+        ]
+      },
+      {
+        title: '2. Bone Cells & Compact Bone Osteon',
+        cite: 'S08 p.22–32',
+        bullets: [
+          '{{Osteogenic cells}}: flattened stem cells in periosteum/endosteum.',
+          '{{Osteoblasts}}: plump cuboidal basophilic row on bone surface with eccentric nucleus & clear nucleolus; secrete {{osteoid}}.',
+          '{{Osteocytes}}: star-shaped mature cells trapped inside {{lacunae}} (communicate via {{canaliculi}}).',
+          '{{Osteoclasts}}: giant {{multinucleated}} acidophilic cells sitting in {{Howship’s lacunae}}; resorb bone via ruffled border (monocyte/macrophage lineage).'
+        ]
+      }
+    ],
+    traps: 'Spot Test Debriefing: Distinguish articular cartilage (no growth zones, rests on subchondral bone) from epiphyseal growth plate (organized columns of proliferating & hypertrophic chondrocytes!).'
+  }
+];
+
+export const UNITS_BY_ID = Object.fromEntries(UNITS.map(u => [u.id, u]));

@@ -27,26 +27,30 @@ export const COURSES = [
     legacyKey: 'medf1010_study_bench_v1'
   },
   {
-    id: 'medf1020',
-    code: 'MEDF1020',
+    id: 'medf1012',
+    code: 'MEDF1012',
     title: 'Health Sciences II',
-    term: 'Year 1 · Term 2 (Planned)',
-    path: '/medf1020/',
-    accent: '#2A6F55',
-    status: 'planned',
-    examSummary: 'Physiology, GI, Endocrine & Reproduction',
-    description: 'Physiology, GI, Endocrine & Reproduction — Term 2 lectures, practice & interactive labs.'
+    term: 'Year 1 · Term 2 (2025–26 Archive)',
+    path: '/medf1012/',
+    accent: '#1E6B52',
+    status: 'active',
+    examSummary: 'Final: MCQs + Multi-Part SAQs (Neuro, CVS, Fluids, Acid-Base, Resp, GI, Endo)',
+    description: '12 physiology lectures (excitable cells to endocrine), 4 tutorials, 5 interactive physiology labs & past-paper practice.',
+    storageKey: 'med_progress_v2_medf1012',
+    legacyKey: 'medf1012_v1'
   },
   {
-    id: 'medu1120',
-    code: 'MEDU1120',
+    id: 'medu1131',
+    code: 'MEDU1131',
     title: 'Cells & Tissues',
-    term: 'Year 1 · Term 2 (Planned)',
-    path: '/medu1120/',
-    accent: '#8E5B13',
-    status: 'planned',
-    examSummary: 'Histology & Tissue Organization',
-    description: 'Histology slides, microscopy atlas & Term 2 practice drills.'
+    term: 'Year 1 · Term 2 (2025–26 Archive)',
+    path: '/medu1131/',
+    accent: '#8E5316',
+    status: 'active',
+    examSummary: 'Spot Test (Identify / Example / Function) + MCQ (8 Core Tissue Units)',
+    description: '8 histology units with real micrographs, Virtual Spot Test simulator, Look-Alike Arena & Stain Matrix.',
+    storageKey: 'med_progress_v2_medu1131',
+    legacyKey: 'medu1131_v1'
   }
 ];
 
@@ -110,10 +114,122 @@ export const CROSS_LINKS = [
 
 export function getCrossLinksFor(courseId, itemId) {
   if (courseId === 'medu1110') {
-    return CROSS_LINKS.filter(l => l.medu.unit === itemId);
+    const out = CROSS_LINKS.filter(l => l.medu.unit === itemId).map(l => ({
+      course: 'medf1010',
+      tag: 'MEDF1010 · Molecular/Cellular',
+      label: l.medf.label,
+      href: `/medf1010/#lecture/${l.medf.topic}?from=medu1110:${itemId}`,
+      why: l.why
+    }));
+    const map1012 = {
+      '01': { id: 'L10', label: '10 · Gaseous Exchange & Respiratory Mechanics' },
+      '02': { id: 'L5', label: '05 · Cardiac Cycle, PV-Loop & Baroreceptors' },
+      '04': { id: 'L2', label: '02 · Nervous System Signal Integration' },
+      '06': { id: 'L11', label: '11 · Digestive System Physiology' },
+      '07': { id: 'L6', label: '06 · Water, Electrolytes & Body Fluids' }
+    };
+    if (map1012[itemId]) {
+      out.push({
+        course: 'medf1012',
+        tag: 'MEDF1012 · Physiology',
+        label: map1012[itemId].label,
+        href: `/medf1012/#lecture/${map1012[itemId].id}?from=medu1110:${itemId}`,
+        why: 'Pairs gross anatomical structure with quantitative physiological mechanics.'
+      });
+    }
+    return out;
   }
   if (courseId === 'medf1010') {
-    return CROSS_LINKS.filter(l => l.medf.topic === itemId);
+    return CROSS_LINKS.filter(l => l.medf.topic === itemId).map(l => ({
+      course: 'medu1110',
+      tag: 'MEDU1110 · Gross Anatomy',
+      label: l.medu.label,
+      href: `/medu1110/#unit/${l.medu.unit}?from=medf1010:${itemId}`,
+      why: l.why
+    }));
   }
-  return CROSS_LINKS;
+  if (courseId === 'medf1012') {
+    const out = [];
+    const mapU = {
+      L1: { id: '04', label: '04 · Nervous System Anatomy' },
+      L2: { id: '04', label: '04 · Nervous System Anatomy' },
+      L4: { id: '02', label: '02 · Cardiovascular System' },
+      L5: { id: '02', label: '02 · Cardiovascular System' },
+      L6: { id: '07', label: '07 · Urogenital & Renal System' },
+      L7: { id: '07', label: '07 · Urogenital & Renal System' },
+      L9: { id: '01', label: '01 · Respiratory System' },
+      L10: { id: '01', label: '01 · Respiratory System' },
+      L11: { id: '06', label: '06 · Digestive System' },
+      L12: { id: '07', label: '07 · Urogenital & Reproductive System' }
+    };
+    const mapH = {
+      L1: { id: '05', label: '05 · Nervous Tissues (Histology)' },
+      L2: { id: '05', label: '05 · Nervous Tissues (Histology)' },
+      L5: { id: '04', label: '04 · Muscular Tissues (Cardiac)' },
+      L8: { id: '02', label: '02 · Epithelial & Glandular Tissues' },
+      L11: { id: '02', label: '02 · Epithelial & Glandular Tissues' }
+    };
+    if (mapU[itemId]) {
+      out.push({
+        course: 'medu1110',
+        tag: 'MEDU1110 · Gross Anatomy',
+        label: mapU[itemId].label,
+        href: `/medu1110/#unit/${mapU[itemId].id}?from=medf1012:${itemId}`,
+        why: 'Review the gross anatomical structures underlying this physiological system.'
+      });
+    }
+    if (mapH[itemId]) {
+      out.push({
+        course: 'medu1131',
+        tag: 'MEDU1131 · Histology',
+        label: mapH[itemId].label,
+        href: `/medu1131/#unit/${mapH[itemId].id}?from=medf1012:${itemId}`,
+        why: 'See the microscopic tissue architecture driving this function.'
+      });
+    }
+    if (itemId === 'L8') {
+      out.push({
+        course: 'medf1010',
+        tag: 'MEDF1010 · Biochemistry',
+        label: 'L01 · Bicarbonate Buffer & Proton Hopping',
+        href: `/medf1010/#lecture/L1?from=medf1012:L8`,
+        why: 'Builds directly on Henderson–Hasselbalch and open CO₂/HCO₃⁻ buffering.'
+      });
+    }
+    return out;
+  }
+  if (courseId === 'medu1131') {
+    const out = [];
+    const mapU = {
+      '04': { id: '05', label: '05 · Musculoskeletal System' },
+      '05': { id: '04', label: '04 · Nervous System' },
+      '07': { id: '05', label: '05 · Musculoskeletal System' },
+      '08': { id: '05', label: '05 · Musculoskeletal System' }
+    };
+    const map1012 = {
+      '04': { id: 'L5', label: '05 · Cardiac Cycle & Excitation-Contraction' },
+      '05': { id: 'L1', label: '01 · Electrochemical Signals & Action Potential' },
+      '06': { id: 'L3', label: '03 · Thermoregulation & Skin Heat Exchange' }
+    };
+    if (mapU[itemId]) {
+      out.push({
+        course: 'medu1110',
+        tag: 'MEDU1110 · Gross Anatomy',
+        label: mapU[itemId].label,
+        href: `/medu1110/#unit/${mapU[itemId].id}?from=medu1131:${itemId}`,
+        why: 'Connect the microscopic tissue features to macroscopic organ anatomy.'
+      });
+    }
+    if (map1012[itemId]) {
+      out.push({
+        course: 'medf1012',
+        tag: 'MEDF1012 · Physiology',
+        label: map1012[itemId].label,
+        href: `/medf1012/#lecture/${map1012[itemId].id}?from=medu1131:${itemId}`,
+        why: 'Understand how this tissue executes its physiological role.'
+      });
+    }
+    return out;
+  }
+  return [];
 }

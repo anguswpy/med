@@ -8,7 +8,9 @@ async function loadSearchIndex() {
   const items = [];
   const loaders = [
     import('../../medu1110/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
-    import('../../medf1010/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {})
+    import('../../medf1010/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
+    import('../../medf1012/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
+    import('../../medu1131/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {})
   ];
   await Promise.all(loaders);
   cachedIndex = items;

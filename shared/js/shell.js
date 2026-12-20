@@ -257,22 +257,15 @@ export function mountShell({
 export function renderCrossLinksHtml(courseId, topicId) {
   const links = getCrossLinksFor(courseId, topicId);
   if (!links.length) return '';
-  const isMedu = courseId === 'medu1110';
-  const cards = links.map(l => {
-    const target = isMedu ? l.medf : l.medu;
-    const href = isMedu
-      ? `/medf1010/#lecture/${target.topic}?from=medu1110:${topicId}`
-      : `/medu1110/#unit/${target.unit}?from=medf1010:${topicId}`;
-    return `
-      <a class="bridge-card" href="${href}">
-        <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);font-weight:600">
-          ${isMedu ? 'MEDF1010 · Molecular/Cellular' : 'MEDU1110 · Gross Anatomy'}
-        </div>
-        <div style="font-weight:600;font-size:.9rem;margin:2px 0">${target.label}</div>
-        <div style="font-size:.8rem;color:var(--ink-secondary)">${l.why}</div>
-      </a>
-    `;
-  }).join('');
+  const cards = links.map(l => `
+    <a class="bridge-card" href="${l.href}">
+      <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);font-weight:600">
+        ${l.tag}
+      </div>
+      <div style="font-weight:600;font-size:.9rem;margin:2px 0">${l.label}</div>
+      <div style="font-size:.8rem;color:var(--ink-secondary)">${l.why}</div>
+    </a>
+  `).join('');
 
   return `
     <section class="bridge-strip">

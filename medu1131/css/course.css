@@ -1,0 +1,154 @@
+/* MEDU1131 Course Styles: Histology Spot Test Simulator, Look-Alike Arena & Stain Matrix */
+.practice-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.histo-lab-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 26px 20px 64px;
+}
+
+.archive-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ochre-soft);
+  color: var(--ochre);
+  border: 1px solid color-mix(in srgb, var(--ochre) 30%, transparent);
+}
+
+.spot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 840px) {
+  .spot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spot-stage {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-rule);
+  background: var(--bg-sheet);
+  cursor: zoom-in;
+}
+
+.spot-stage img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.spot-panel {
+  border-radius: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-rule);
+  background: var(--bg-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spot-timer {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+.spot-timer.is-urgent {
+  background: var(--crimson-soft);
+  color: var(--crimson);
+}
+
+.lookalike-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.lookalike-card {
+  border: 1px solid var(--border-rule);
+  border-radius: 12px;
+  background: var(--bg-sheet);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.la-vs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.la-side {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-ground);
+  border: 1px solid var(--border-rule);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.la-side strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+
+.stain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.stain-card {
+  border: 1px solid var(--border-rule);
+  border-radius: 12px;
+  background: var(--bg-sheet);
+  padding: 14px 16px;
+}
+
+.stain-swatch {
+  height: 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.mcq-opt {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-rule);
+  background: var(--bg-ground);
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.mcq-opt:active:not(:disabled) { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) {
+  .mcq-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+}
+.mcq-opt.is-correct { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); font-weight: 600; }
+.mcq-opt.is-wrong { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }

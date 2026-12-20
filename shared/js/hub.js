@@ -46,7 +46,7 @@ const activeCards = activeCourses.map(c => {
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px">
         <a class="btn btn-primary" href="${c.path}">Open ${c.code}</a>
         <a class="btn btn-secondary" href="${c.path}#practice">Practice</a>
-        <a class="btn btn-secondary" href="${c.id === 'medu1110' ? `${c.path}#tools` : `${c.path}#study`}">${c.id === 'medu1110' ? 'Anatomy Lab' : 'Lectures & Labs'}</a>
+        <a class="btn btn-secondary" href="${c.id === 'medu1110' ? `${c.path}#anatomy` : c.id === 'medf1012' ? `${c.path}#labs` : c.id === 'medu1131' ? `${c.path}#lab` : `${c.path}#study`}">${c.id === 'medu1110' ? 'Anatomy Lab' : c.id === 'medf1012' ? 'Physiology Labs' : c.id === 'medu1131' ? 'Histology Lab' : 'Lectures & Labs'}</a>
       </div>
     </article>
   `;
@@ -85,11 +85,12 @@ root.innerHTML = `
       ${activeCards}
     </section>
 
+    ${plannedCards ? `
     <section>
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
         <h2 class="display" style="margin:0;font-size:1.3rem">Upcoming Courses</h2>
       </div>
       <div class="planned-list">${plannedCards}</div>
-    </section>
+    </section>` : ''}
   </div>
 `;
