@@ -8,8 +8,8 @@ export const SEARCH_ITEMS = [
     badge: l.num,
     title: `${l.num} · ${l.title}`,
     sub: l.summary,
-    keywords: [l.title, l.shortTitle, l.summary, l.traps || '', ...(l.sections || []).map(s => s.title + ' ' + s.bullets.join(' '))].join(' ').toLowerCase(),
-    sections: (l.sections || []).map(s => ({ label: s.title, text: s.bullets.join(' ') })),
+    keywords: [l.title, l.shortTitle, l.summary, l.traps || '', ...(l.sections || []).map(s => s.title + ' ' + s.bullets.join(' '))].join(' ').replace(/\{\{|\}\}/g, '').toLowerCase(),
+    sections: (l.sections || []).map(s => ({ label: s.title, text: s.bullets.join(' ').replace(/\{\{|\}\}/g, '') })),
     href: `/medf1012/#lecture/${l.id}`
   })),
   {

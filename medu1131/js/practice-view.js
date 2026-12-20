@@ -73,8 +73,8 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
       </div>
       <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--ink-secondary);margin-bottom:14px">
         <span>Matching: <strong>${deck.length}</strong></span>
-        <span>Score: <strong>${scoreCorrect}/${scoreTotal}</strong></span>
-        <span>Streak: <strong>${streak}</strong></span>
+        <span>Score: <strong id="p-score">${scoreCorrect}/${scoreTotal}</strong></span>
+        <span>Streak: <strong id="p-streak">${streak}</strong></span>
       </div>
     `;
 
@@ -154,7 +154,11 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
         const ok = picked === item.answer;
         scoreTotal += 1;
         if (ok) { scoreCorrect += 1; streak += 1; } else { streak = 0; }
-        store.review(item.id, ok ? 3 : 1);
+        store.reviewCard(item.id, ok ? 3 : 1);
+        const scEl = container.querySelector('#p-score');
+        const stEl = container.querySelector('#p-streak');
+        if (scEl) scEl.textContent = `${scoreCorrect}/${scoreTotal}`;
+        if (stEl) stEl.textContent = `${streak}`;
         onHudUpdate?.();
         container.querySelectorAll('[data-opt]').forEach((b, i) => {
           b.disabled = true;
@@ -168,7 +172,7 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
     }
     container.querySelector('#saq-reveal')?.addEventListener('click', () => {
       container.querySelector('#saq-ans')?.classList.remove('hidden');
-      store.review(item.id, 3);
+      store.reviewCard(item.id, 3);
       onHudUpdate?.();
     });
   }

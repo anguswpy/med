@@ -153,7 +153,7 @@ export function renderHistoLab(container, { subtool = 'spot', onSubtoolChange, s
       container.querySelector('#spot-reveal')?.addEventListener('click', () => {
         container.querySelector('#spot-answer-box')?.classList.remove('hidden');
         cleanupHistoLab();
-        store?.review(item.id, 3);
+        store?.reviewCard(item.id, 3);
         onHudUpdate?.();
       });
       container.querySelector('#spot-timer-toggle')?.addEventListener('click', () => {
