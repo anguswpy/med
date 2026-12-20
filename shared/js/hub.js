@@ -17,16 +17,15 @@ function getCourseStats(course) {
   return { due, mistakes, mastered };
 }
 
-const activeCourses = COURSES.filter(c => c.status === 'active');
-let totalDue = 0;
-let totalMistakes = 0;
-let totalMastered = 0;
-
-const activeCards = activeCourses.map(c => {
-  const st = getCourseStats(c);
-  totalDue += st.due;
-  totalMistakes += st.mistakes;
-  totalMastered += st.mastered;
+function renderCourseCard(c) {
+  const showPractice = c.hasPractice !== false;
+  const st = showPractice ? getCourseStats(c) : null;
+  if (showPractice) {
+    totalDue += st.due;
+    totalMistakes += st.mistakes;
+    totalMastered += st.mastered;
+  }
+  const sec = c.secondaryAction || { hash: '#study', label: 'Lectures & Labs' };
   return `
     <article class="course-feature-card" data-course="${c.id}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
@@ -38,19 +37,34 @@ const activeCards = activeCourses.map(c => {
       <div class="mono" style="font-size:.76rem;padding:8px 10px;border-radius:6px;background:var(--bg-ground);border:1px solid var(--border-rule);color:var(--ink-secondary)">
         ${c.examSummary}
       </div>
-      <div style="display:flex;gap:14px;font-size:.8rem;color:var(--ink-secondary)" class="mono">
-        <span><strong>${st.due}</strong> due</span>
-        <span><strong>${st.mistakes}</strong> mistakes</span>
-        <span><strong>${st.mastered}</strong> mastered</span>
-      </div>
+      ${showPractice ? `
+        <div style="display:flex;gap:14px;font-size:.8rem;color:var(--ink-secondary)" class="mono">
+          <span><strong>${st.due}</strong> due</span>
+          <span><strong>${st.mistakes}</strong> mistakes</span>
+          <span><strong>${st.mastered}</strong> mastered</span>
+        </div>
+      ` : ''}
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px">
         <a class="btn btn-primary" href="${c.path}">Open ${c.code}</a>
-        <a class="btn btn-secondary" href="${c.path}#practice">Practice</a>
-        <a class="btn btn-secondary" href="${c.id === 'medu1110' ? `${c.path}#anatomy` : c.id === 'medf1012' ? `${c.path}#labs` : c.id === 'medu1131' ? `${c.path}#lab` : c.id === 'medf1041' ? `${c.path}#lab` : `${c.path}#study`}">${c.id === 'medu1110' ? 'Anatomy Lab' : c.id === 'medf1012' ? 'Physiology Labs' : c.id === 'medu1131' ? 'Histology Lab' : c.id === 'medf1041' ? 'Visual Lab' : 'Lectures & Labs'}</a>
+        ${showPractice
+          ? `<a class="btn btn-secondary" href="${c.path}#practice">Practice</a>`
+          : `<a class="btn btn-secondary" href="${c.path}#lecture">Lecture</a>`}
+        <a class="btn btn-secondary" href="${c.path}${sec.hash}">${sec.label}</a>
       </div>
     </article>
   `;
-}).join('');
+}
+
+const activeCourses = COURSES.filter(c => c.status === 'active');
+let totalDue = 0;
+let totalMistakes = 0;
+let totalMastered = 0;
+
+const term1Courses = activeCourses.filter(c => (c.termGroup || 'Term 1') === 'Term 1');
+const term2Courses = activeCourses.filter(c => c.termGroup === 'Term 2');
+
+const term1Cards = term1Courses.map(renderCourseCard).join('');
+const term2Cards = term2Courses.map(renderCourseCard).join('');
 
 const plannedCards = COURSES.filter(c => c.status === 'planned').map(c => `
   <div class="planned-row">
@@ -81,8 +95,24 @@ root.innerHTML = `
       </div>
     </section>
 
-    <section class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-bottom:36px">
-      ${activeCards}
+    <section style="margin-bottom:32px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
+        <h2 class="display" style="margin:0;font-size:1.35rem">Year 1 · Term 1</h2>
+        <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${term1Courses.length} courses · 2026–27</span>
+      </div>
+      <div class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        ${term1Cards}
+      </div>
+    </section>
+
+    <section style="margin-bottom:32px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
+        <h2 class="display" style="margin:0;font-size:1.35rem">Year 1 · Term 2</h2>
+        <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${term2Courses.length} courses · 2025–26 Archive</span>
+      </div>
+      <div class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        ${term2Cards}
+      </div>
     </section>
 
     ${plannedCards ? `

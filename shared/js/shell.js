@@ -17,15 +17,21 @@ export function mountShell({
   header.className = 'med-topbar';
 
   const switcherLabel = currentCourse ? `${currentCourse.code}` : 'All Courses';
-  const menuItems = COURSES.map(c => `
-    <a class="course-menu-item ${c.id === courseId ? 'is-current' : ''} ${c.status === 'planned' ? 'is-planned' : ''}" href="${c.path}">
-      <div>
-        <div style="font-weight:600">${c.code} · ${c.title}</div>
-        <div style="font-size:.74rem;color:var(--ink-secondary)">${c.term}</div>
-      </div>
-      <span class="cmd-badge">${c.status === 'planned' ? 'Soon' : 'Open'}</span>
-    </a>
-  `).join('');
+  const renderMenuGroup = (label, list) => list.length ? `
+    <div style="font-family:var(--font-mono);font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);padding:6px 10px 2px">${label}</div>
+    ${list.map(c => `
+      <a class="course-menu-item ${c.id === courseId ? 'is-current' : ''} ${c.status === 'planned' ? 'is-planned' : ''}" href="${c.path}">
+        <div>
+          <div style="font-weight:600">${c.code} · ${c.title}</div>
+          <div style="font-size:.74rem;color:var(--ink-secondary)">${c.term}</div>
+        </div>
+        <span class="cmd-badge">${c.status === 'planned' ? 'Soon' : 'Open'}</span>
+      </a>
+    `).join('')}
+  ` : '';
+  const menuItems =
+    renderMenuGroup('Term 1 · 2026–27', COURSES.filter(c => (c.termGroup || 'Term 1') === 'Term 1')) +
+    renderMenuGroup('Term 2 · Archive', COURSES.filter(c => c.termGroup === 'Term 2'));
 
   const tabsHtml = tabs.map(t => `
     <button class="course-tab ${t.id === activeTab ? 'is-active' : ''}" data-tab="${t.id}">${t.label}</button>

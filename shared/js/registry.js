@@ -1,13 +1,17 @@
 // Central Course Registry & Macro <-> Micro Cross-Course Bridges
 export const COURSES = [
+  // ── Year 1 · Term 1 ──────────────────────────────────────────────────────
   {
     id: 'medu1110',
     code: 'MEDU1110',
     title: 'Systemic Anatomy',
     term: 'Year 1 · Term 1 (2026–27)',
+    termGroup: 'Term 1',
     path: '/medu1110/',
     accent: '#145E6E',
     status: 'active',
+    hasPractice: true,
+    secondaryAction: { hash: '#anatomy', label: 'Anatomy Lab' },
     examSummary: 'Midterm 20% (25 MCQ + 1 SAQ) · Final 80% (60 MCQ + 4 SAQ)',
     description: '8 organ systems (00–07), practical specimen checklists, 3D Body with cross-section slicer, 8 organ simulators & 3D Recall.',
     storageKey: 'med_progress_v2_medu1110',
@@ -18,22 +22,61 @@ export const COURSES = [
     code: 'MEDF1010',
     title: 'Health Sciences I',
     term: 'Year 1 · Term 1 (2026–27)',
+    termGroup: 'Term 1',
     path: '/medf1010/',
     accent: '#6B2146',
     status: 'active',
+    hasPractice: true,
+    secondaryAction: { hash: '#study', label: 'Lectures & Labs' },
     examSummary: 'Final: 60 MCQ (L01–L05: 11, L06–L12: 49) + 4×10-mark SAQ (L06–L12)',
     description: '12 molecular & cellular lectures, 3 SAQ tutorials, 440+ practice questions, 16 3D molecular scenes & 3 2D labs.',
     storageKey: 'med_progress_v2_medf1010',
     legacyKey: 'medf1010_study_bench_v1'
   },
   {
+    id: 'medf1041',
+    code: 'MEDF1041',
+    title: 'Interprofessional Healthcare I',
+    term: 'Year 1 · Term 1 (2026–27)',
+    termGroup: 'Term 1',
+    path: '/medf1041/',
+    accent: '#4338CA',
+    status: 'active',
+    hasPractice: true,
+    secondaryAction: { hash: '#lab', label: 'Visual Lab' },
+    examSummary: 'Final MCQ Exam (40 MCQs, 60 min · 40% of grade · L5 27%, L1/L8 15%, L6/L2–3 12%, L4/L7 9%)',
+    description: '8 interprofessional modules (L1–L8), Beyond Revision cards, 7 interactive clinical labs, 136 MCQs & 38 flashcards.',
+    storageKey: 'med_progress_v2_medf1041',
+    legacyKey: 'medf1041_studio_v1'
+  },
+  {
+    id: 'medu1140',
+    code: 'MEDU1140',
+    title: 'Bioethics I',
+    term: 'Year 1 · Term 1 (2026–27)',
+    termGroup: 'Term 1',
+    path: '/medu1140/',
+    accent: '#5B3A8C',
+    status: 'active',
+    hasPractice: false,
+    secondaryAction: { hash: '#studio', label: 'Ethics Studio' },
+    examSummary: 'Pass/Fail GE · No term exam (Participation, Tutorial, Module Exercise & Essay)',
+    description: '7 bioethics modules (Four Principles, Resource Allocation, Bias, Moral Theories, Confidentiality) & interactive Case Dilemma Studio.',
+    storageKey: 'med_progress_v2_medu1140',
+    legacyKey: 'medu1140_v1'
+  },
+  // ── Year 1 · Term 2 (2025–26 Archive) ────────────────────────────────────
+  {
     id: 'medf1012',
     code: 'MEDF1012',
     title: 'Health Sciences II',
     term: 'Year 1 · Term 2 (2025–26 Archive)',
+    termGroup: 'Term 2',
     path: '/medf1012/',
     accent: '#1E6B52',
     status: 'active',
+    hasPractice: true,
+    secondaryAction: { hash: '#labs', label: 'Physiology Labs' },
     examSummary: 'Final: MCQs + Multi-Part SAQs (Neuro, CVS, Fluids, Acid-Base, Resp, GI, Endo)',
     description: '12 physiology lectures (excitable cells to endocrine), 4 tutorials, 5 interactive physiology labs & past-paper practice.',
     storageKey: 'med_progress_v2_medf1012',
@@ -44,26 +87,32 @@ export const COURSES = [
     code: 'MEDU1131',
     title: 'Cells & Tissues',
     term: 'Year 1 · Term 2 (2025–26 Archive)',
+    termGroup: 'Term 2',
     path: '/medu1131/',
     accent: '#8E5316',
     status: 'active',
+    hasPractice: true,
+    secondaryAction: { hash: '#lab', label: 'Histology Lab' },
     examSummary: 'Spot Test (Identify / Example / Function) + MCQ (8 Core Tissue Units)',
     description: '8 histology units with real micrographs, Virtual Spot Test simulator, Look-Alike Arena & Stain Matrix.',
     storageKey: 'med_progress_v2_medu1131',
     legacyKey: 'medu1131_v1'
   },
   {
-    id: 'medf1041',
-    code: 'MEDF1041',
-    title: 'Interprofessional Healthcare I',
-    term: 'Year 1 · Term 1 (2026–27)',
-    path: '/medf1041/',
-    accent: '#4338CA',
+    id: 'ugea1881',
+    code: 'UGEA1881',
+    title: 'Everyday Chinese Medicine',
+    term: 'Year 1 · Term 2 (2025–26 Archive)',
+    termGroup: 'Term 2',
+    path: '/ugea1881/',
+    accent: '#9F2B2B',
     status: 'active',
-    examSummary: 'Final MCQ Exam (40 MCQs, 60 min · 40% of grade · L5 27%, L1/L8 15%, L6/L2–3 12%, L4/L7 9%)',
-    description: '8 interprofessional modules (L1–L8), Beyond Revision cards, 7 interactive clinical labs, 136 MCQs & 38 flashcards.',
-    storageKey: 'med_progress_v2_medf1041',
-    legacyKey: 'medf1041_studio_v1'
+    hasPractice: true,
+    secondaryAction: { hash: '#studio', label: 'TCM Studio' },
+    examSummary: 'Final Exam 50% (60 MCQs, 90 min · Wk 8–15) · Coursera 25% · Group Project 25%',
+    description: 'Herbal formulation (C/D/A/E), Meridians & Acupuncture, Bone-setting & Tuina, Baduanjin/Mind-Body, CM vs WM & 25–26 Final MCQs.',
+    storageKey: 'med_progress_v2_ugea1881',
+    legacyKey: 'ugea1881_v1'
   }
 ];
 
@@ -288,6 +337,32 @@ export function getCrossLinksFor(courseId, itemId) {
           why: 'See why full chest recoil restores venous return and myocardial perfusion during CPR.'
         }
       );
+    }
+    return out;
+  }
+  if (courseId === 'medu1140') {
+    const out = [];
+    if (['M1', 'M2', 'M3', 'M5', 'M7'].includes(itemId)) {
+      out.push({
+        course: 'medf1041',
+        tag: 'MEDF1041 · Interprofessional Healthcare',
+        label: itemId === 'M7' ? '03 · Communication & SBAR Handover' : '05 · Patient Safety & Clinical Care',
+        href: `/medf1041/#lecture/${itemId === 'M7' ? 'L3' : 'L5'}?from=medu1140:${itemId}`,
+        why: 'Pairs bioethical reasoning with real-world clinical communication and patient safety.'
+      });
+    }
+    return out;
+  }
+  if (courseId === 'ugea1881') {
+    const out = [];
+    if (['L1', 'L5'].includes(itemId)) {
+      out.push({
+        course: 'medf1041',
+        tag: 'MEDF1041 · Interprofessional Healthcare',
+        label: '05 · TCM & Western Medicine Integration',
+        href: `/medf1041/#lecture/L5?from=ugea1881:${itemId}`,
+        why: 'Connects Chinese herbal formulation & CM/WM comparison to herb–drug safety (e.g. warfarin).'
+      });
     }
     return out;
   }
