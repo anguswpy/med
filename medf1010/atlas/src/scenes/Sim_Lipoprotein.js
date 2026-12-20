@@ -116,10 +116,10 @@ export function createLipoproteinSim() {
       { color: '#a78bfa', label: 'Apolipoproteins' },
     ],
     guidedTour: [
-      { time: 100, title: '1/4 Chylomicron', body: 'Largest, lowest-density lipoprotein (>85% dietary triglycerides).' },
-      { time: 400, title: '2/4 VLDL', body: 'Exports endogenous triglycerides from the liver to peripheral tissues.' },
-      { time: 700, title: '3/4 LDL (ApoB-100)', body: 'Cholesterol-rich (~50%); accumulates in Familial Hypercholesterolemia.' },
-      { time: 950, title: '4/4 HDL', body: 'Smallest, highest-density (~50% protein) for reverse cholesterol transport.' },
+      { time: 100, scenario: 'chylomicron', title: '1/4 Chylomicron', body: 'Largest, lowest-density lipoprotein (>85% dietary triglycerides).' },
+      { time: 400, scenario: 'vldl', title: '2/4 VLDL', body: 'Exports endogenous triglycerides from the liver to peripheral tissues.' },
+      { time: 700, scenario: 'ldl', title: '3/4 LDL (ApoB-100)', body: 'Cholesterol-rich (~50%); accumulates in Familial Hypercholesterolemia.' },
+      { time: 950, scenario: 'hdl', title: '4/4 HDL', body: 'Smallest, highest-density (~50% protein) for reverse cholesterol transport.' },
     ],
     cameraPresets: [{ position: [0, 1.4, 5.8], target: [0, 0, 0] }],
     getTelemetry: (s) => {
