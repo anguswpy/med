@@ -1,0 +1,74 @@
+/* MEDF1042 Interprofessional Healthcare II — Outline Preview Styles */
+.ip2-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 38px 20px 64px;
+}
+.ip2-panel {
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.ip2-bar-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr 56px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-rule);
+}
+.ip2-bar-row:last-child { border-bottom: 0; }
+.ip2-bar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.ip2-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.ip2-outcome-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+.ip2-outcome-list li { margin-bottom: 4px; }
+.ip2-visit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.ip2-visit-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-rule);
+  background: var(--bg-subtle);
+  font-size: 0.84rem;
+}
+.ip2-note-banner {
+  padding: 10px 14px;
+  border-left: 3px solid var(--ochre);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--ochre-soft);
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .ip2-bar-row {
+    grid-template-columns: 1fr 48px;
+  }
+  .ip2-bar-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

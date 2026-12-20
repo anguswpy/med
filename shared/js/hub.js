@@ -48,7 +48,9 @@ function renderCourseCard(c) {
         <a class="btn btn-primary" href="${c.path}">Open ${c.code}</a>
         ${showPractice
           ? `<a class="btn btn-secondary" href="${c.path}#practice">Practice</a>`
-          : `<a class="btn btn-secondary" href="${c.path}#lecture">Lecture</a>`}
+          : c.hasLectures !== false
+            ? `<a class="btn btn-secondary" href="${c.path}#lecture">Lecture</a>`
+            : ''}
         <a class="btn btn-secondary" href="${c.path}${sec.hash}">${sec.label}</a>
       </div>
     </article>

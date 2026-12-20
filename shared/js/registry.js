@@ -99,6 +99,23 @@ export const COURSES = [
     legacyKey: 'medu1131_v1'
   },
   {
+    id: 'medf1042',
+    code: 'MEDF1042',
+    title: 'Interprofessional Healthcare II',
+    term: 'Year 1 · Term 2 (2025–26 Outline)',
+    termGroup: 'Term 2',
+    path: '/medf1042/',
+    accent: '#1D5B9E',
+    status: 'active',
+    hasPractice: false,
+    hasLectures: false,
+    secondaryAction: { hash: '#syllabus', label: 'Course Outline' },
+    examSummary: 'No final exam · Humanities Project 40% · In-class Quizzes 30% · Tutorials 20% · Injection Lab 10%',
+    description: '4 subunits (Public Health & Ethics, AI Ethics & Professionalism, Medical Humanities & Sociology, Vaccination Lab) — outline preview, slides pending.',
+    storageKey: 'med_progress_v2_medf1042',
+    legacyKey: 'medf1042_v1'
+  },
+  {
     id: 'ugea1881',
     code: 'UGEA1881',
     title: 'Everyday Chinese Medicine',
@@ -365,6 +382,24 @@ export function getCrossLinksFor(courseId, itemId) {
       });
     }
     return out;
+  }
+  if (courseId === 'medf1042') {
+    return [
+      {
+        course: 'medf1041',
+        tag: 'MEDF1041 · Interprofessional Healthcare I',
+        label: '01–08 · Term 1 Foundations',
+        href: '/medf1041/#overview',
+        why: 'Directly precedes MEDF1042 in teamwork, communication, patient safety & clinical skills.'
+      },
+      {
+        course: 'medu1140',
+        tag: 'MEDU1140 · Bioethics I',
+        label: '01 · Four Principles & Ethical Analysis',
+        href: '/medu1140/#lecture/M1',
+        why: 'Provides the principlist framework used in MEDF1042 Subunit I & II discussions.'
+      }
+    ];
   }
   return [];
 }

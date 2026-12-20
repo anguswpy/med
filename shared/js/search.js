@@ -13,7 +13,8 @@ async function loadSearchIndex() {
     import('../../medu1131/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
     import('../../medf1041/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
     import('../../medu1140/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
-    import('../../ugea1881/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {})
+    import('../../ugea1881/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
+    import('../../medf1042/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {})
   ];
   await Promise.all(loaders);
   cachedIndex = items;
