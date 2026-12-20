@@ -333,6 +333,7 @@ export function renderPracticeView(container, { store, mode = 'mcq', topicFilter
       if (next === subMode) return;
       subMode = next;
       onModeChange?.(subMode);
+      window.scrollTo({ top: 0, behavior: 'auto' });
       render();
     }));
     bindKeys();

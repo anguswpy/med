@@ -272,6 +272,42 @@
   margin-top: 12px;
 }
 
+/* Ensure crisp left-aligned, theme-aware MCQ option buttons in Dark & Light modes */
+.ip-panel .mcq-opt,
+.ip-qc-card .mcq-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 0.92rem;
+  line-height: 1.48;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+.ip-panel .mcq-opt:hover:not(:disabled),
+.ip-qc-card .mcq-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.ip-panel .mcq-opt.is-correct,
+.ip-qc-card .mcq-opt.is-correct {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+  color: var(--ink-primary);
+}
+.ip-panel .mcq-opt.is-wrong,
+.ip-qc-card .mcq-opt.is-wrong {
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+  color: var(--ink-primary);
+}
+
 /* Practice Mode Segmented Switcher & Blueprint Chart */
 .ip-seg {
   display: inline-flex;
