@@ -199,7 +199,10 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     activeMgr.paused = true;
     activeMgr.state.running = false;
     activeMgr.setState({ time: target.time });
-    if (target.scenario) activeMgr.setState({ scenario: target.scenario });
+    if (target.scenario) {
+      activeMgr.setState({ scenario: target.scenario });
+      dock.querySelectorAll('[data-sc]').forEach(b => b.classList.toggle('is-active', b.dataset.sc === target.scenario));
+    }
     if (target.camera) activeMgr.focusCamera(target.camera.position, target.camera.target);
     renderTelemetry();
     syncTimelineUi(true);

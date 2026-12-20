@@ -61,6 +61,13 @@
   --radius-md: 10px;
   --radius-lg: 14px;
   --topbar-h: 50px;
+
+  /* Semantic aliases for inline SVG diagrams */
+  --ink: var(--ink-primary);
+  --teal: var(--accent);
+  --teal-dark: var(--accent-ink);
+  --teal-soft: var(--accent-soft);
+  --surface-subtle: var(--bg-subtle);
 }
 
 html.dark {

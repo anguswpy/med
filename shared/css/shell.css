@@ -639,3 +639,22 @@ html.dark .tab-indicator {
   .med-topbar { padding: 0 10px; gap: 6px; }
   .kbd-hint { display: none; }
 }
+
+@media (max-width: 640px) {
+  #cmd-open-btn > span:not(:first-child),
+  #settings-open-btn > span:not(:first-child) {
+    display: none;
+  }
+  .med-topbar-center {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  .med-topbar-center .course-tab {
+    padding: 5px 8px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+}

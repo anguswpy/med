@@ -134,6 +134,7 @@ export class RecallQuiz {
     this.lastClickedName = null;
     this._speedStart = 0;
     this._speedInterval = null;
+    this.destroyed = false;
     this.stats = this._loadStats();
     this._bindGlobalKeys();
   }
@@ -159,6 +160,7 @@ export class RecallQuiz {
   }
 
   destroy() {
+    this.destroyed = true;
     this.stopTimer();
     if (this._onKeyDown) {
       window.removeEventListener('keydown', this._onKeyDown);
@@ -409,6 +411,7 @@ export class RecallQuiz {
   }
 
   render(lastCorrect = null) {
+    if (this.destroyed || !this.el || !this.el.isConnected) return;
     const pct = this.stats.total ? Math.round((this.stats.correct / this.stats.total) * 100) : 0;
     const roundPct = Math.round((this.roundSolved / this.roundSize) * 100);
     const sysOptions = SYSTEMS.filter((s) => s.id !== 'terminology')

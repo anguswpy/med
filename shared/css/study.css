@@ -478,6 +478,18 @@
   -ms-overflow-style: none;
 }
 .chapter-pill-rail::-webkit-scrollbar { display: none; }
+.chapter-pill-rail.fade-left {
+  mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 100%);
+}
+.chapter-pill-rail.fade-right {
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
+}
+.chapter-pill-rail.fade-left.fade-right {
+  mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 calc(100% - 36px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 calc(100% - 36px), transparent 100%);
+}
 
 .ch-pill {
   display: inline-flex;

@@ -173,6 +173,7 @@ let activeViewer = null;
 let activeLookup = null;
 let resizeObs = null;
 let activeQuiz = null;
+let mountSeq = 0;
 
 const NOOP_VIEWER = new Proxy({
   allMeshes: [],
@@ -235,15 +236,18 @@ function applySystemPreset(viewer, systemId) {
   else viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
 }
 
-async function ensureViewer(canvas, callbacks = {}, onProgress = null) {
+async function ensureViewer(canvas, callbacks = {}, onProgress = null, expectedSeq = null) {
   if (!activeLookup) activeLookup = new AnatomyLookup();
   await activeLookup.init();
+  if (expectedSeq !== null && expectedSeq !== mountSeq) return null;
   if (activeViewer) cleanupTools();
+  if (!canvas || !canvas.isConnected) return null;
   activeViewer = new AnatomyViewer(canvas, activeLookup, callbacks);
   activeViewer.setStageTheme(getSettings().theme === 'light' ? 'studio' : 'dark');
   const allLecKeys = LECTURE_STRUCTURES.flatMap(s => s.meshKeys || []);
   activeViewer.setLectureKeys(allLecKeys);
   await activeViewer.loadAll(onProgress);
+  if ((expectedSeq !== null && expectedSeq !== mountSeq) || !activeViewer) return null;
   activeViewer.resize();
   activeViewer.applyVisibilityAndStyles();
   activeViewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
@@ -385,6 +389,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
   }
 
   async function openMode(mode) {
+    const mySeq = ++mountSeq;
     cleanupTools();
     if (toolbarExtra) toolbarExtra.innerHTML = '';
     const targetMode = mode.startsWith('sim') ? 'sim' : mode.startsWith('atlas') ? 'atlas' : mode;
@@ -419,7 +424,8 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         const simLoadEl = stage.querySelector('#sim-3d-loading');
         const viewer = await ensureViewer(stage.querySelector('#sim-3d-canvas'), {
           onPinsUpdate: (proj) => renderPinsOverlay(pinsEl, proj)
-        }, bindLoaderProgress(simLoadEl));
+        }, bindLoaderProgress(simLoadEl), mySeq);
+        if (!viewer || mySeq !== mountSeq) return;
         finishLoader(simLoadEl);
         applySystemPreset(viewer, sysId);
         stage.querySelector('#sim-reset-cam')?.addEventListener('click', () => applySystemPreset(viewer, sysId));
@@ -436,7 +442,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
 
     if (mode === 'recall') {
       stage.innerHTML = `
-        <div style="display:flex;height:100%;min-height:520px">
+        <div class="recall-workspace" style="display:flex;height:100%;min-height:520px;box-sizing:border-box">
           <div style="flex:1;position:relative;min-height:520px">
             ${createLoaderHtml('recall-loading', 'Preparing 3D Recall')}
             <div id="recall-pins-layer" class="atlas-pins-layer"></div>
@@ -454,16 +460,19 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         onPinsUpdate(proj) {
           renderPinsOverlay(recallPinsEl, proj);
         }
-      }, bindLoaderProgress(recallLoadEl));
+      }, bindLoaderProgress(recallLoadEl), mySeq);
+      if (!viewer || mySeq !== mountSeq) return;
       finishLoader(recallLoadEl);
-      activeQuiz = new RecallQuiz(viewer, stage.querySelector('#full-quiz-panel'));
+      const qPanel = stage.querySelector('#full-quiz-panel');
+      if (!qPanel || !qPanel.isConnected) return;
+      activeQuiz = new RecallQuiz(viewer, qPanel);
       activeQuiz.startQuestion();
       return;
     }
 
     // Complete Anatomy-Inspired Full-Bleed 3D Atlas
     const activeSysId = mode.startsWith('atlas:') ? mode.split(':')[1] : 'all';
-    await mountAnatomyStage(stage, { initialSystemId: activeSysId, compact: false, toolbarExtraEl: toolbarExtra });
+    await mountAnatomyStage(stage, { initialSystemId: activeSysId, compact: false, toolbarExtraEl: toolbarExtra, expectedSeq: mySeq });
   }
 
   container.querySelectorAll('[data-tmode]').forEach(b => {
@@ -476,7 +485,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
   await openMode(initialTool);
 }
 
-async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = false, toolbarExtraEl = null } = {}) {
+async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = false, toolbarExtraEl = null, expectedSeq = null } = {}) {
     let activeSysId = initialSystemId || 'all';
     let guidedOpen = false;
     let guidedIdx = 0;
@@ -626,7 +635,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
         }
         renderPinsOverlay(pinsEl, (proj || []).slice(0, 4));
       }
-    }, bindLoaderProgress(loadEl));
+    }, bindLoaderProgress(loadEl), expectedSeq);
+    if (!viewer || (expectedSeq !== null && expectedSeq !== mountSeq)) return;
     finishLoader(loadEl);
     viewer.pinsEnabled = false;
     viewer.setSlabEnabled(true);
@@ -1059,6 +1069,11 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     hudScope.querySelector('#atlas-reset-cam')?.addEventListener('click', () => {
       guidedOpen = false;
       openLayerPop = null;
+      slicerOpen = false;
+      slicerPop?.classList.remove('is-open');
+      slicerBtn?.classList.remove('is-active');
+      if (searchInp) searchInp.value = '';
+      searchRes?.classList.add('hidden');
       viewer.clearGuidedDissection();
       viewer.clearSelection();
       if (axisSel) axisSel.value = 'none';

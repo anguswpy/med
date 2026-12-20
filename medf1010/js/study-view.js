@@ -270,6 +270,11 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 
   const rail = container.querySelector('.chapter-pill-rail');
   const activePill = rail?.querySelector('.ch-pill.is-active');
+  const syncRailFade = (el) => {
+    if (!el) return;
+    el.classList.toggle('fade-left', el.scrollLeft > 4);
+    el.classList.toggle('fade-right', el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
   if (rail) {
     if (lastRailScrollLeft !== null) {
       rail.scrollLeft = lastRailScrollLeft;
@@ -285,7 +290,11 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
       rail.scrollLeft = Math.max(0, activePill.offsetLeft - (rail.clientWidth - activePill.offsetWidth) / 2);
     }
     lastRailScrollLeft = rail.scrollLeft;
-    rail.addEventListener('scroll', () => { lastRailScrollLeft = rail.scrollLeft; }, { passive: true });
+    syncRailFade(rail);
+    rail.addEventListener('scroll', () => {
+      lastRailScrollLeft = rail.scrollLeft;
+      syncRailFade(rail);
+    }, { passive: true });
   }
 
   container.querySelectorAll('[data-jump]').forEach(b => {
