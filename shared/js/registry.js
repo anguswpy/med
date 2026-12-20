@@ -51,6 +51,19 @@ export const COURSES = [
     description: '8 histology units with real micrographs, Virtual Spot Test simulator, Look-Alike Arena & Stain Matrix.',
     storageKey: 'med_progress_v2_medu1131',
     legacyKey: 'medu1131_v1'
+  },
+  {
+    id: 'medf1041',
+    code: 'MEDF1041',
+    title: 'Interprofessional Healthcare I',
+    term: 'Year 1 · Term 1 (2026–27)',
+    path: '/medf1041/',
+    accent: '#4338CA',
+    status: 'active',
+    examSummary: 'Final MCQ Exam (40 MCQs, 60 min · 40% of grade · L5 27%, L1/L8 15%, L6/L2–3 12%, L4/L7 9%)',
+    description: '8 interprofessional modules (L1–L8), Beyond Revision cards, 7 interactive clinical labs, 136 MCQs & 38 flashcards.',
+    storageKey: 'med_progress_v2_medf1041',
+    legacyKey: 'medf1041_studio_v1'
   }
 ];
 
@@ -228,6 +241,53 @@ export function getCrossLinksFor(courseId, itemId) {
         href: `/medf1012/#lecture/${map1012[itemId].id}?from=medu1131:${itemId}`,
         why: 'Understand how this tissue executes its physiological role.'
       });
+    }
+    return out;
+  }
+  if (courseId === 'medf1041') {
+    const out = [];
+    if (itemId === 'L4') {
+      out.push(
+        {
+          course: 'medf1012',
+          tag: 'MEDF1012 · Physiology',
+          label: '05 · Cardiac Cycle, PV-Loop & Baroreceptors',
+          href: `/medf1012/#lecture/L5?from=medf1041:L4`,
+          why: 'Links bedside BP categories, pulse sites, and SpO₂ readings to underlying cardiovascular physiology.'
+        },
+        {
+          course: 'medu1110',
+          tag: 'MEDU1110 · Gross Anatomy',
+          label: '02 · Cardiovascular System',
+          href: `/medu1110/#unit/02?from=medf1041:L4`,
+          why: 'Review brachial, radial, and apical surface landmarks on the 3D body.'
+        }
+      );
+    } else if (itemId === 'L5') {
+      out.push({
+        course: 'medf1010',
+        tag: 'MEDF1010 · Molecular/Cellular',
+        label: 'L12 · Biology of Blood Cells & Haemostasis',
+        href: `/medf1010/#lecture/L12?from=medf1041:L5`,
+        why: 'Understand why blood-invigorating Chinese herbs potentiate warfarin bleeding risk.'
+      });
+    } else if (itemId === 'L7') {
+      out.push(
+        {
+          course: 'medu1110',
+          tag: 'MEDU1110 · Gross Anatomy',
+          label: '01 · Respiratory System',
+          href: `/medu1110/#unit/01?from=medf1041:L7`,
+          why: 'Connect airway patency maneuvers and rescue breaths to upper airway anatomy.'
+        },
+        {
+          course: 'medf1012',
+          tag: 'MEDF1012 · Physiology',
+          label: '05 · Cardiac Cycle & Hemodynamics',
+          href: `/medf1012/#lecture/L5?from=medf1041:L7`,
+          why: 'See why full chest recoil restores venous return and myocardial perfusion during CPR.'
+        }
+      );
     }
     return out;
   }

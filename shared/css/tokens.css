@@ -199,6 +199,27 @@ html.dark[data-course="medu1131"] {
   --hero-glow: rgba(240, 178, 90, 0.15);
 }
 
+[data-course="medf1041"] {
+  --accent: #4338CA;
+  --accent-hover: #3730A3;
+  --accent-soft: #EEF2FF;
+  --accent-ink: #312E81;
+  --btn-primary-bg: #4338CA;
+  --btn-primary-hover: #3730A3;
+  --btn-primary-ink: #FFFFFF;
+  --hero-glow: rgba(67, 56, 202, 0.08);
+}
+html.dark[data-course="medf1041"] {
+  --accent: #818CF8;
+  --accent-hover: #A5B4FC;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --accent-ink: #C7D2FE;
+  --btn-primary-bg: #4F46E5;
+  --btn-primary-hover: #6366F1;
+  --btn-primary-ink: #FFFFFF;
+  --hero-glow: rgba(129, 140, 248, 0.16);
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body {

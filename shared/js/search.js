@@ -10,7 +10,8 @@ async function loadSearchIndex() {
     import('../../medu1110/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
     import('../../medf1010/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
     import('../../medf1012/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
-    import('../../medu1131/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {})
+    import('../../medu1131/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
+    import('../../medf1041/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {})
   ];
   await Promise.all(loaders);
   cachedIndex = items;
