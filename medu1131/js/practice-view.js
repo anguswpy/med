@@ -1,4 +1,4 @@
-// MEDU1131 Practice Engine: Multi-Select Builder (MCQ + Spot-Test SAQ + FSRS)
+// MEDU1131 Practice Engine: Multi-Select Builder (MCQ + Spot-Test SAQ + Flag + Keyboard + FSRS)
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
 import { UNITS } from '../data/units-index.js';
@@ -9,7 +9,13 @@ const ALL_ITEMS = [
   ...SAQS.map(s => ({ ...s, qType: 'SAQ', isPP: Boolean(s.pastPaper), isMock: !s.pastPaper }))
 ];
 
+let keyHandler = null;
+export function cleanupPracticeView() {
+  if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
+}
+
 export function renderPracticeView(container, { store, mode = 'all', unitFilter = 'all', onHudUpdate }) {
+  cleanupPracticeView();
   const selUnits = new Set(unitFilter !== 'all' ? [unitFilter] : UNITS.map(u => u.id));
   const selTypes = new Set(mode === 'saq' ? ['SAQ'] : mode === 'mcq' ? ['MCQ'] : ['MCQ', 'SAQ']);
   const selSources = new Set(['pp', 'mock']);
@@ -19,6 +25,14 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
   let scoreCorrect = 0;
   let scoreTotal = 0;
   let streak = 0;
+  const answeredMap = new Map();
+  const flaggedSet = new Set(store.state.flaggedIds || []);
+  let currentDeck = [];
+
+  function saveFlags() {
+    store.state.flaggedIds = [...flaggedSet];
+    store.save();
+  }
 
   function getDeck() {
     const mIds = new Set(store.getMistakeIds());
@@ -33,6 +47,7 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
         if (selStatus.has('mistakes') && mIds.has(it.id)) return true;
         if (selStatus.has('due') && dIds.has(it.id)) return true;
         if (selStatus.has('unseen') && !store.state.cards[it.id]) return true;
+        if (selStatus.has('flagged') && flaggedSet.has(it.id)) return true;
         return false;
       });
     }
@@ -40,13 +55,46 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
     return list;
   }
 
+  function answerMcq(picked) {
+    const item = currentDeck[index];
+    if (!item || item.qType !== 'MCQ' || answeredMap.has(item.id)) return;
+    answeredMap.set(item.id, picked);
+    const ok = picked === item.answer;
+    scoreTotal += 1;
+    if (ok) { scoreCorrect += 1; streak += 1; } else { streak = 0; }
+    store.reviewCard(item.id, ok ? 3 : 1);
+    onHudUpdate?.();
+    render();
+  }
+
+  function bindKeys() {
+    cleanupPracticeView();
+    keyHandler = (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) || !currentDeck.length) return;
+      const item = currentDeck[index];
+      const k = e.key.toLowerCase();
+      const map = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
+      if (item?.qType === 'MCQ' && map[k] !== undefined && map[k] < item.options.length && !answeredMap.has(item.id)) {
+        e.preventDefault(); answerMcq(map[k]);
+      } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault(); index = (index + 1) % currentDeck.length; render();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault(); index = (index - 1 + currentDeck.length) % currentDeck.length; render();
+      }
+    };
+    document.addEventListener('keydown', keyHandler);
+  }
+
   function render() {
-    const deck = getDeck();
-    if (index >= deck.length) index = 0;
-    const item = deck[index];
+    currentDeck = getDeck();
+    if (index >= currentDeck.length) index = 0;
+    const item = currentDeck[index];
     const mCount = store.getMistakeIds().length;
     const dCount = store.getDueIds(ALL_ITEMS.map(i => i.id)).length;
     const unseenCount = ALL_ITEMS.filter(i => !store.state.cards[i.id]).length;
+    const isFlagged = item && flaggedSet.has(item.id);
+    const chosen = item ? answeredMap.get(item.id) : undefined;
+    const isAnswered = chosen !== undefined;
 
     const filterHtml = `
       <div class="builder-panel" style="margin-bottom:18px;padding:14px 16px;border-radius:12px;border:1px solid var(--border-rule);background:var(--bg-sheet)">
@@ -68,13 +116,15 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
           <button class="ch-pill ${selStatus.has('mistakes') ? 'is-active' : ''}" data-fst="mistakes" style="padding:3px 10px;font-size:.74rem">Mistakes (${mCount})</button>
           <button class="ch-pill ${selStatus.has('due') ? 'is-active' : ''}" data-fst="due" style="padding:3px 10px;font-size:.74rem">Due (${dCount})</button>
           <button class="ch-pill ${selStatus.has('unseen') ? 'is-active' : ''}" data-fst="unseen" style="padding:3px 10px;font-size:.74rem">Unseen (${unseenCount})</button>
+          <button class="ch-pill ${selStatus.has('flagged') ? 'is-active' : ''}" data-fst="flagged" style="padding:3px 10px;font-size:.74rem">Flagged (${flaggedSet.size})</button>
           <button class="btn btn-sm btn-secondary" id="f-shuffle" style="margin-left:auto">${shuffled ? 'Shuffled ✓' : 'Shuffle'}</button>
         </div>
       </div>
       <div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--ink-secondary);margin-bottom:14px">
-        <span>Matching: <strong>${deck.length}</strong></span>
+        <span>Matching: <strong>${currentDeck.length}</strong></span>
         <span>Score: <strong id="p-score">${scoreCorrect}/${scoreTotal}</strong></span>
         <span>Streak: <strong id="p-streak">${streak}</strong></span>
+        <span style="margin-left:auto;color:var(--ink-muted)">Keys: 1–5 / Enter</span>
       </div>
     `;
 
@@ -82,29 +132,46 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
     if (!item) {
       qHtml = `<div class="note-section" style="text-align:center;color:var(--ink-muted)">No questions match these filters.</div>`;
     } else if (item.qType === 'MCQ') {
+      const ok = isAnswered && chosen === item.answer;
       qHtml = `
         <div class="note-section">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-            <span class="pill pill-accent">${item.unit} · MCQ</span>
-            <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">${index + 1} / ${deck.length} · ${item.source}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="pill pill-accent">${item.unit} · MCQ</span>
+              <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">${index + 1} / ${currentDeck.length} · ${item.source}</span>
+            </div>
+            <button class="btn btn-sm ${isFlagged ? 'btn-primary' : 'btn-secondary'}" id="btn-flag-q">${isFlagged ? 'Flagged ★' : 'Flag'}</button>
           </div>
           <p style="font-size:1rem;font-weight:500;line-height:1.55;margin:0 0 14px">${item.stem}</p>
           <div>
-            ${item.options.map((o, i) => `<button class="mcq-opt" data-opt="${i}"><span class="mono" style="font-weight:700;opacity:.7">${String.fromCharCode(65 + i)}.</span><span>${o}</span></button>`).join('')}
+            ${item.options.map((o, i) => {
+              let cls = 'mcq-opt';
+              if (isAnswered) {
+                if (i === item.answer) cls += ' is-correct';
+                else if (i === chosen) cls += ' is-wrong';
+              }
+              return `<button class="${cls}" data-opt="${i}" ${isAnswered ? 'disabled' : ''}><span class="mono" style="font-weight:700;opacity:.7">${String.fromCharCode(65 + i)}.</span><span>${o}</span></button>`;
+            }).join('')}
           </div>
-          <div id="q-feedback" class="hidden" style="margin-top:12px"></div>
-          <div style="display:flex;justify-content:space-between;margin-top:16px">
+          ${isAnswered ? `<div id="q-feedback" style="margin-top:12px"><div style="padding:10px 12px;border-radius:9px;background:var(--accent-soft);border-left:3px solid ${ok ? 'var(--sage)' : 'var(--crimson)'};font-size:.86rem;line-height:1.5"><strong>${ok ? 'Correct!' : 'Review:'}</strong> ${item.explain}</div></div>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
             <button class="btn btn-sm btn-secondary" id="q-prev">← Prev</button>
-            <button class="btn btn-sm btn-primary" id="q-next">Next →</button>
+            <div style="display:flex;gap:8px">
+              ${isAnswered ? `<button class="btn btn-sm btn-secondary" id="q-clear">Clear</button>` : ''}
+              <button class="btn btn-sm btn-primary" id="q-next">Next →</button>
+            </div>
           </div>
         </div>
       `;
     } else {
       qHtml = `
         <div class="note-section">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-            <span class="pill pill-ochre">${item.unit} · Spot SAQ</span>
-            <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">${index + 1} / ${deck.length} · ${item.source}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="pill pill-ochre">${item.unit} · Spot SAQ</span>
+              <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">${index + 1} / ${currentDeck.length} · ${item.source}</span>
+            </div>
+            <button class="btn btn-sm ${isFlagged ? 'btn-primary' : 'btn-secondary'}" id="btn-flag-q">${isFlagged ? 'Flagged ★' : 'Flag'}</button>
           </div>
           <div style="font-size:.98rem;line-height:1.65;margin-bottom:12px">${formatSaqPrompt(item.prompt)}</div>
           <textarea style="width:100%;min-height:90px;padding:10px 12px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground);color:var(--ink-primary);font-size:.9rem" placeholder="Draft your answer here…"></textarea>
@@ -145,36 +212,21 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
       index = 0; render();
     }));
     container.querySelector('#f-shuffle').addEventListener('click', () => { shuffled = !shuffled; index = 0; render(); });
-    container.querySelector('#q-prev')?.addEventListener('click', () => { index = (index - 1 + deck.length) % deck.length; render(); });
-    container.querySelector('#q-next')?.addEventListener('click', () => { index = (index + 1) % deck.length; render(); });
-
-    if (item?.qType === 'MCQ') {
-      container.querySelectorAll('[data-opt]').forEach(btn => btn.addEventListener('click', () => {
-        const picked = parseInt(btn.dataset.opt, 10);
-        const ok = picked === item.answer;
-        scoreTotal += 1;
-        if (ok) { scoreCorrect += 1; streak += 1; } else { streak = 0; }
-        store.reviewCard(item.id, ok ? 3 : 1);
-        const scEl = container.querySelector('#p-score');
-        const stEl = container.querySelector('#p-streak');
-        if (scEl) scEl.textContent = `${scoreCorrect}/${scoreTotal}`;
-        if (stEl) stEl.textContent = `${streak}`;
-        onHudUpdate?.();
-        container.querySelectorAll('[data-opt]').forEach((b, i) => {
-          b.disabled = true;
-          if (i === item.answer) b.classList.add('is-correct');
-          else if (i === picked && !ok) b.classList.add('is-wrong');
-        });
-        const fb = container.querySelector('#q-feedback');
-        fb.classList.remove('hidden');
-        fb.innerHTML = `<div style="padding:10px 12px;border-radius:9px;background:var(--accent-soft);border-left:3px solid ${ok ? 'var(--sage)' : 'var(--crimson)'};font-size:.86rem;line-height:1.5"><strong>${ok ? 'Correct!' : 'Review:'}</strong> ${item.explain}</div>`;
-      }));
-    }
+    container.querySelector('#q-prev')?.addEventListener('click', () => { index = (index - 1 + currentDeck.length) % currentDeck.length; render(); });
+    container.querySelector('#q-next')?.addEventListener('click', () => { index = (index + 1) % currentDeck.length; render(); });
+    container.querySelector('#q-clear')?.addEventListener('click', () => { if (item) answeredMap.delete(item.id); render(); });
+    container.querySelector('#btn-flag-q')?.addEventListener('click', () => {
+      if (!item) return;
+      if (flaggedSet.has(item.id)) flaggedSet.delete(item.id); else flaggedSet.add(item.id);
+      saveFlags(); render();
+    });
+    container.querySelectorAll('[data-opt]').forEach(btn => btn.addEventListener('click', () => answerMcq(parseInt(btn.dataset.opt, 10))));
     container.querySelector('#saq-reveal')?.addEventListener('click', () => {
       container.querySelector('#saq-ans')?.classList.remove('hidden');
       store.reviewCard(item.id, 3);
       onHudUpdate?.();
     });
+    bindKeys();
   }
 
   render();

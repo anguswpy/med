@@ -1,6 +1,6 @@
 // MEDU1140 Bioethics I Study View (No exam Practice clutter)
 import { MODULES, MODULES_BY_ID } from '../data/lectures.js';
-import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
@@ -82,6 +82,7 @@ export function renderStudyView(container, { moduleId = 'M1', onSelectModule, on
           ${sectionsHtml}
           ${tablesHtml}
           ${mod.takeaway ? `<div class="eth-callout" style="margin:16px 0"><strong>Core Takeaway:</strong> ${formatStudyText(mod.takeaway)}</div>` : ''}
+          ${renderLecturePagerHtml(MODULES, mod.id)}
           ${renderCrossLinksHtml('medu1140', mod.id)}
         </div>
       </div>
@@ -89,6 +90,10 @@ export function renderStudyView(container, { moduleId = 'M1', onSelectModule, on
   `;
 
   activePaneEl = container.querySelector('#eth-lecture-pane');
+  container.querySelectorAll('[data-pager-id]').forEach(b => b.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    onSelectModule(b.dataset.pagerId);
+  }));
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
 
   keyHandler = (e) => {

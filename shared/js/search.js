@@ -1,5 +1,8 @@
 // Global ⌘K Dynamic Island Search Bar (FLIP-morphs from #cmd-open-btn)
 import { ICONS } from './icons.js';
+import { COURSES } from './registry.js';
+
+const COURSE_ACCENT = Object.fromEntries(COURSES.map(c => [c.id, c.accent]));
 
 let cachedIndex = null;
 
@@ -87,6 +90,33 @@ function getMatchPreview(item, q) {
   async function renderResults() {
     const all = await loadSearchIndex();
     const q = input.value.trim().toLowerCase();
+    if (!q && scope === 'all') {
+      const quick = [];
+      try {
+        const lv = JSON.parse(localStorage.getItem('med_last_visit_v1') || 'null');
+        const m = lv && COURSES.find(c => c.id === lv.courseId && c.status === 'active');
+        if (m && lv.href) {
+          quick.push({ course: m.id, title: `Resume ${m.code} · ${m.title}`, sub: 'Jump back to your last studied page', href: lv.href, badge: 'Last Visited' });
+        }
+      } catch { /* ignore */ }
+      COURSES.filter(c => c.status === 'active').forEach(c => {
+        quick.push({ course: c.id, title: `${c.code} · ${c.title}`, sub: c.term, href: c.path, badge: c.termGroup || 'Course' });
+      });
+      currentMatches = quick;
+      selectedIdx = 0;
+      resultsEl.innerHTML = `<div class="mono" style="font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted);padding:6px 10px 4px">Quick Course Jumps</div>` +
+        currentMatches.map((it, idx) => `
+          <a class="cmd-item ${idx === 0 ? 'is-selected' : ''}" href="${it.href}" data-idx="${idx}">
+            <span class="course-dot" style="background:${COURSE_ACCENT[it.course] || 'var(--accent)'};margin-right:8px"></span>
+            <div style="min-width:0;flex:1">
+              <div class="cmd-item-title">${escapeHtml(it.title)}</div>
+              <div class="cmd-item-sub">${escapeHtml(it.sub)}</div>
+            </div>
+            <span class="cmd-badge">${escapeHtml(it.badge)}</span>
+          </a>
+        `).join('');
+      return;
+    }
     let list = scope === 'all' ? all : all.filter(it => it.course === scope);
     if (q) {
       list = list.filter(it =>
@@ -103,6 +133,7 @@ function getMatchPreview(item, q) {
     }
     resultsEl.innerHTML = currentMatches.map((it, idx) => `
       <a class="cmd-item ${idx === 0 ? 'is-selected' : ''}" href="${it.href}" data-idx="${idx}">
+        <span class="course-dot" style="background:${COURSE_ACCENT[it.course] || 'var(--accent)'};margin-right:8px"></span>
         <div style="min-width:0;flex:1">
           <div class="cmd-item-title">${escapeHtml(it.title)}</div>
           <div class="cmd-item-sub">${getMatchPreview(it, q)}</div>
@@ -235,6 +266,7 @@ function getMatchPreview(item, q) {
       return;
     } else { return; }
     resultsEl.querySelectorAll('.cmd-item').forEach((el, i) => el.classList.toggle('is-selected', i === selectedIdx));
+    resultsEl.querySelector('.cmd-item.is-selected')?.scrollIntoView({ block: 'nearest' });
   });
 
   document.addEventListener('keydown', e => {

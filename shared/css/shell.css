@@ -154,7 +154,10 @@ html.dark .cuhk-logo-img {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  width: 280px;
+  width: 296px;
+  max-height: min(76vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg-sheet);
   border: 1px solid var(--border-rule);
   border-radius: var(--radius-md);
@@ -168,6 +171,35 @@ html.dark .cuhk-logo-img {
   visibility: hidden;
   transition: opacity var(--dur-fast) var(--ease-out), transform 170ms var(--ease-out), visibility 170ms;
 }
+.course-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.hub-resume-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-rule);
+  background: var(--bg-sheet);
+  box-shadow: var(--shadow-sm), var(--specular-top);
+  text-decoration: none;
+  color: var(--ink-primary);
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.hub-resume-bar:hover {
+  text-decoration: none;
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+.hub-resume-bar:active { transform: scale(0.992); }
 .course-menu.is-open {
   opacity: 1;
   transform: scale(1) translateY(0);

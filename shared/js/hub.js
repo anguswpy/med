@@ -79,6 +79,26 @@ const plannedCards = COURSES.filter(c => c.status === 'planned').map(c => `
   </div>
 `).join('');
 
+let resumeHtml = '';
+try {
+  const lv = JSON.parse(localStorage.getItem('med_last_visit_v1') || 'null');
+  const match = lv && COURSES.find(c => c.id === lv.courseId && c.status === 'active');
+  if (match && lv.href) {
+    resumeHtml = `
+      <a class="hub-resume-bar" href="${lv.href}">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          <span class="course-dot" style="background:${match.accent};width:10px;height:10px"></span>
+          <div style="min-width:0">
+            <div class="mono" style="font-size:.68rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.05em">Continue Studying</div>
+            <div style="font-weight:600;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${match.code} · ${match.title}</div>
+          </div>
+        </div>
+        <span class="btn btn-sm btn-secondary">Resume →</span>
+      </a>
+    `;
+  }
+} catch { /* ignore */ }
+
 root.innerHTML = `
   <div class="hub-container">
     <section class="hub-masthead">
@@ -96,6 +116,8 @@ root.innerHTML = `
         <div class="hub-kpi-cell"><span class="hub-kpi-val">${totalMastered}</span><span class="hub-kpi-lbl">Mastered</span></div>
       </div>
     </section>
+
+    ${resumeHtml}
 
     <section style="margin-bottom:32px">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">

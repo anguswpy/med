@@ -1,6 +1,6 @@
 // MEDF1041 Study View: Speed Path, Beyond Revision, eg Popovers, Context Drawers, Quick Check & Export PDF
 import { MODULES, MODULES_BY_ID, INLINE_EXAMPLES } from '../data/modules.js';
-import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
 let recallHide = false;
@@ -272,6 +272,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
           <div id="sec-notes">${revHtml}</div>
           ${beyondHtml}
           ${qcHtml}
+          ${renderLecturePagerHtml(MODULES, mod.id)}
           ${renderCrossLinksHtml('medf1041', mod.id)}
         </div>
       </div>
@@ -279,6 +280,10 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
   `;
 
   const pane = container.querySelector('#medf41-lecture-pane');
+  container.querySelectorAll('[data-pager-id]').forEach(b => b.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    onSelectLecture(b.dataset.pagerId);
+  }));
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
 

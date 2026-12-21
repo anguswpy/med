@@ -360,8 +360,75 @@
 }
 .callout-card.is-radar { border-left: 4px solid var(--accent); }
 .callout-card.is-cut { border-left: 4px solid var(--crimson); background: var(--crimson-soft); }
+.callout-card.is-trap { border-left: 4px solid var(--crimson); background: var(--crimson-soft); }
 .callout-card.is-pearl { border-left: 4px solid var(--ochre); background: var(--ochre-soft); }
 .callout-card.is-tutorial { border-left: 4px solid var(--sage); }
+
+/* Centralized Archive / Preview Banner */
+.archive-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ochre-soft);
+  color: var(--ochre);
+  border: 1px solid color-mix(in srgb, var(--ochre) 32%, transparent);
+}
+
+/* Bottom Lecture Prev / Next Pager */
+.lec-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-rule);
+}
+.lec-pager-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-rule);
+  background: var(--bg-sheet);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.lec-pager-btn.is-next {
+  text-align: right;
+  align-items: flex-end;
+}
+.lec-pager-btn:active { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) {
+  .lec-pager-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+.lec-pager-dir {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lec-pager-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+}
+@media (max-width: 600px) {
+  .lec-pager { grid-template-columns: 1fr; }
+  .lec-pager-btn.is-next { text-align: left; align-items: flex-start; }
+}
 
 .callout-title {
   font-size: 0.84rem;

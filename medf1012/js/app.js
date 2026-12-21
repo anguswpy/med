@@ -5,8 +5,8 @@ import { mountShell } from '../../shared/js/shell.js';
 import { LECTURES } from '../data/lectures-index.js';
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
-import { renderStudyView } from './study-view.js';
-import { renderPracticeView } from './practice-view.js';
+import { renderStudyView, cleanupStudyView } from './study-view.js';
+import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
 import { LAB_LIST, mountPhysiologyLab } from './labs-engine.js';
 
 const ALL_IDS = [...MCQS.map(m => m.id), ...SAQS.map(s => s.id)];
@@ -101,19 +101,31 @@ function renderLabsHub(labId = LAB_LIST[0].id) {
           <h1 class="display" style="margin:0 0 4px;font-size:1.85rem">Physiology Labs</h1>
           <p style="margin:0;color:var(--ink-secondary);font-size:.9rem">Interactive curves, pressure-volume loops, fluid shifts &amp; ABG solvers.</p>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <div class="chapter-pill-rail" role="tablist" aria-label="Physiology Labs" style="max-width:100%;margin-bottom:0">
           ${LAB_LIST.map(l => `<button class="ch-pill ${l.id === active ? 'is-active' : ''}" data-pick-lab="${l.id}"><span class="mono" style="opacity:.75">${l.unit}</span> ${l.title}</button>`).join('')}
         </div>
       </div>
       <div id="phys-lab-host"></div>
     </div>
   `;
+  const rail = main.querySelector('.chapter-pill-rail');
+  const syncFade = (el) => {
+    if (!el) return;
+    el.classList.toggle('fade-left', el.scrollLeft > 4);
+    el.classList.toggle('fade-right', el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+  if (rail) {
+    syncFade(rail);
+    rail.addEventListener('scroll', () => syncFade(rail), { passive: true });
+  }
   activeLabCleanup = mountPhysiologyLab(main.querySelector('#phys-lab-host'), active);
   main.querySelectorAll('[data-pick-lab]').forEach(b => b.addEventListener('click', () => switchTab('labs', { lab: b.dataset.pickLab })));
 }
 
 function switchTab(tab, opts = {}) {
   if (tab !== 'labs' && activeLabCleanup) { activeLabCleanup(); activeLabCleanup = null; }
+  cleanupStudyView();
+  cleanupPracticeView();
   currentTab = tab;
   shell.setActiveTab(tab);
 

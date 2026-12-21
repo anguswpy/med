@@ -1,6 +1,6 @@
 // MEDU1131 Study View: Edge-Fading Unit Rail, Real Micrographs, Spot Debriefing Traps & Export PDF
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
-import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
@@ -8,16 +8,15 @@ let recallHide = false;
 let activePaneEl = null;
 let activeBlurBtnEl = null;
 let activeScrollHandler = null;
+let keyHandler = null;
 let lastRailScrollLeft = null;
 
-document.addEventListener('keydown', e => {
-  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-  if (e.key.toLowerCase() === 'b' && activePaneEl) {
-    recallHide = !recallHide;
-    activePaneEl.classList.toggle('recall-hide', recallHide);
-    if (activeBlurBtnEl) activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
-  }
-});
+export function cleanupStudyView() {
+  if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
+  if (activeScrollHandler) { window.removeEventListener('scroll', activeScrollHandler); activeScrollHandler = null; }
+  activePaneEl = null;
+  activeBlurBtnEl = null;
+}
 
 function openLightbox(src, caption) {
   const lb = document.createElement('div');
@@ -121,15 +120,30 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
               <p style="margin:0;font-size:.9rem;line-height:1.58">${formatStudyText(unit.traps)}</p>
             </section>
           ` : ''}
+          ${renderLecturePagerHtml(UNITS, unit.id, u => `${u.id} · ${u.shortTitle}`)}
           ${renderCrossLinksHtml('medu1131', unit.id)}
         </div>
       </div>
     </div>
   `;
 
+  cleanupStudyView();
   const pane = container.querySelector('#medu1131-lecture-pane');
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
+  keyHandler = (e) => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    if (e.key.toLowerCase() === 'b' && activePaneEl) {
+      recallHide = !recallHide;
+      activePaneEl.classList.toggle('recall-hide', recallHide);
+      if (activeBlurBtnEl) activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
+    }
+  };
+  document.addEventListener('keydown', keyHandler);
+  container.querySelectorAll('[data-pager-id]').forEach(b => b.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    onSelectUnit(b.dataset.pagerId);
+  }));
 
   container.querySelectorAll('[data-unit]').forEach(b => b.addEventListener('click', () => onSelectUnit(b.dataset.unit)));
 

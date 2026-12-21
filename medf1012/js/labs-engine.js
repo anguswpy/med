@@ -19,6 +19,19 @@ function getThemeColors() {
   };
 }
 
+function prepHiDpiCanvas(canvas, cssW, cssH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.round(cssW * dpr);
+  const bh = Math.round(cssH * dpr);
+  if (canvas.width !== bw || canvas.height !== bh) {
+    canvas.width = bw;
+    canvas.height = bh;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W: cssW, H: cssH };
+}
+
 export const LAB_LIST = [
   { id: 'ActionPotentialLab', title: 'Action Potential & Nernst', unit: '01', desc: 'Explore how [K⁺]out, TTX, and TEA reshape RMP and AP phases.' },
   { id: 'CardiacCycleLab', title: 'Cardiac PV-Loop', unit: '05', desc: 'Adjust Preload, Afterload, and Contractility to see EDV, ESV, SV & EF.' },
@@ -71,7 +84,6 @@ export function mountPhysiologyLab(container, labId) {
       </div>
     `;
     const canvas = container.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
     const noteEl = container.querySelector('[data-note]');
     redraw = () => {
       const c = getThemeColors();
@@ -92,7 +104,7 @@ export function mountPhysiologyLab(container, labId) {
       else if (state.tea > 40) noteEl.textContent = 'TEA blocks delayed-rectifier K⁺ channels → repolarization slows and AP duration widens markedly.';
       else noteEl.textContent = 'Normal neuron AP: fast Na⁺ influx drives Phase 0; delayed K⁺ efflux repolarizes V_m toward E_K.';
 
-      const W = canvas.width, H = canvas.height;
+      const { ctx, W, H } = prepHiDpiCanvas(canvas, 560, 300);
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = c.bg;
       ctx.fillRect(0, 0, W, H);
@@ -111,6 +123,11 @@ export function mountPhysiologyLab(container, labId) {
       ctx.beginPath(); ctx.moveTo(padL, toY(-55)); ctx.lineTo(W - padR, toY(-55)); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = c.ochre; ctx.fillText('Threshold (−55 mV)', W - 150, toY(-55) - 6);
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = c.blue;
+      ctx.beginPath(); ctx.moveTo(padL, toY(ek)); ctx.lineTo(W - padR, toY(ek)); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.blue; ctx.fillText(`E_K (${ek.toFixed(0)} mV)`, W - 108, Math.min(H - padB - 4, toY(ek) - 5));
+      ctx.fillStyle = c.muted; ctx.fillText(`RMP (${rmp.toFixed(0)} mV)`, W - 116, toY(rmp) - 5);
 
       ctx.strokeStyle = c.accent; ctx.lineWidth = 3;
       ctx.beginPath();
@@ -189,7 +206,6 @@ export function mountPhysiologyLab(container, labId) {
       </div>
     `;
     const canvas = container.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
     const calc = (edv, dbp, con) => {
       const esv = Math.max(20, Math.min(edv - 15, (dbp + 38) / (2.35 * con)));
       const sv = Math.max(15, edv - esv);
@@ -206,7 +222,7 @@ export function mountPhysiologyLab(container, labId) {
       container.querySelector('[data-v="afterload"]').textContent = `${state.afterload} mmHg`;
       container.querySelector('[data-v="contractility"]').textContent = `${state.contractility.toFixed(1)}×`;
 
-      const W = canvas.width, H = canvas.height;
+      const { ctx, W, H } = prepHiDpiCanvas(canvas, 560, 300);
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H);
       const padL = 50, padR = 20, padT = 20, padB = 36;
@@ -279,7 +295,6 @@ export function mountPhysiologyLab(container, labId) {
       </div>
     `;
     const canvas = container.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
     redraw = () => {
       const c = getThemeColors();
       const d = PRESETS[cur];
@@ -287,7 +302,7 @@ export function mountPhysiologyLab(container, labId) {
       container.querySelector('[data-k="ecf"]').textContent = `${d.ecfV.toFixed(1)} L`;
       container.querySelector('[data-k="osm"]').textContent = `${d.osm}`;
       container.querySelector('[data-note]').textContent = d.note;
-      const W = canvas.width, H = canvas.height;
+      const { ctx, W, H } = prepHiDpiCanvas(canvas, 560, 290);
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H);
       const midX = 330, baseY = 250, scaleX = 9.5, scaleY = 0.56;
@@ -350,7 +365,6 @@ export function mountPhysiologyLab(container, labId) {
       </div>
     `;
     const canvas = container.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
     redraw = () => {
       const c = getThemeColors();
       const ph = 6.1 + Math.log10(state.hco3 / (0.03 * state.paco2));
@@ -366,7 +380,7 @@ export function mountPhysiologyLab(container, labId) {
       else if (ph > 7.45 && state.paco2 < 35) dx = 'Respiratory Alkalosis (hyperventilation → blowing off CO₂).';
       container.querySelector('[data-note]').textContent = dx;
 
-      const W = canvas.width, H = canvas.height;
+      const { ctx, W, H } = prepHiDpiCanvas(canvas, 560, 290);
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H);
       const padL = 48, padR = 20, padT = 20, padB = 34;
@@ -375,6 +389,8 @@ export function mountPhysiologyLab(container, labId) {
 
       ctx.fillStyle = 'rgba(82,214,168,0.10)';
       ctx.fillRect(toX(7.35), padT, toX(7.45) - toX(7.35), H - padT - padB);
+      ctx.fillStyle = c.accent; ctx.font = '10px IBM Plex Mono, monospace';
+      ctx.fillText('Normal pH', toX(7.35) + 4, padT + 14);
       ctx.strokeStyle = c.grid;
       for (const co2 of [20, 40, 60, 80]) {
         ctx.beginPath();
@@ -385,8 +401,10 @@ export function mountPhysiologyLab(container, labId) {
           else ctx.lineTo(toX(p), toY(h));
         }
         ctx.strokeStyle = co2 === 40 ? c.ochre : c.grid;
+        ctx.lineWidth = co2 === 40 ? 2 : 1;
         ctx.stroke();
       }
+      ctx.fillStyle = c.ochre; ctx.fillText('PaCO₂ = 40', toX(7.48), toY(0.03 * 40 * Math.pow(10, 7.48 - 6.1)) - 6);
       ctx.fillStyle = c.accent;
       ctx.beginPath(); ctx.arc(toX(Math.min(7.8, Math.max(7.0, ph))), toY(state.hco3), 8, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = c.muted; ctx.font = '11px IBM Plex Mono, monospace';
@@ -440,7 +458,6 @@ export function mountPhysiologyLab(container, labId) {
       </div>
     `;
     const canvas = container.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
     const sat = (po2, p50) => {
       const n = 2.7;
       return (Math.pow(po2, n) / (Math.pow(po2, n) + Math.pow(p50, n))) * 100;
@@ -451,7 +468,7 @@ export function mountPhysiologyLab(container, labId) {
       container.querySelector('[data-k="p50"]').textContent = `${p50.toFixed(0)}`;
       container.querySelector('[data-k="s40"]').textContent = `${sat(40, p50).toFixed(0)}%`;
       container.querySelector('[data-v="shift"]').textContent = `${state.shift >= 0 ? '+' : ''}${state.shift} mmHg`;
-      const W = canvas.width, H = canvas.height;
+      const { ctx, W, H } = prepHiDpiCanvas(canvas, 560, 290);
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H);
       const padL = 46, padR = 20, padT = 20, padB = 34;
@@ -477,6 +494,13 @@ export function mountPhysiologyLab(container, labId) {
         else ctx.lineTo(toX(p), toY(sat(p, p50)));
       }
       ctx.stroke();
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = c.ochre; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(toX(p50), toY(50)); ctx.lineTo(toX(p50), H - padB); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.ochre;
+      ctx.beginPath(); ctx.arc(toX(p50), toY(50), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '11px IBM Plex Mono, monospace';
+      ctx.fillText(`P50 ≈ ${p50.toFixed(0)}`, toX(p50) + 8, toY(50) + 14);
       ctx.fillStyle = c.muted; ctx.fillText('PO₂ (mmHg)', W / 2 - 30, H - 10);
     };
     container.querySelector('[data-s="shift"]').addEventListener('input', e => {

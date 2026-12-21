@@ -1,6 +1,6 @@
 // MEDF1012 Study View: Edge-Fading Chapter Rail, Editorial Index Title, Inline Physiology Labs & Export PDF
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
-import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 import { mountPhysiologyLab } from './labs-engine.js';
@@ -11,15 +11,15 @@ let activeBlurBtnEl = null;
 let activeScrollHandler = null;
 let lastRailScrollLeft = null;
 let labCleanup = null;
+let keyHandler = null;
 
-document.addEventListener('keydown', e => {
-  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-  if (e.key.toLowerCase() === 'b' && activePaneEl) {
-    recallHide = !recallHide;
-    activePaneEl.classList.toggle('recall-hide', recallHide);
-    if (activeBlurBtnEl) activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
-  }
-});
+export function cleanupStudyView() {
+  if (labCleanup) { labCleanup(); labCleanup = null; }
+  if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
+  if (activeScrollHandler) { window.removeEventListener('scroll', activeScrollHandler); activeScrollHandler = null; }
+  activePaneEl = null;
+  activeBlurBtnEl = null;
+}
 
 function openLightbox(src, caption) {
   const lb = document.createElement('div');
@@ -147,15 +147,30 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
               <p style="margin:0;font-size:.9rem;line-height:1.58">${formatStudyText(lec.traps)}</p>
             </section>
           ` : ''}
+          ${renderLecturePagerHtml(LECTURES, lec.id)}
           ${renderCrossLinksHtml('medf1012', lec.id)}
         </div>
       </div>
     </div>
   `;
 
+  if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
   const pane = container.querySelector('#medf12-lecture-pane');
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
+  keyHandler = (e) => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    if (e.key.toLowerCase() === 'b' && activePaneEl) {
+      recallHide = !recallHide;
+      activePaneEl.classList.toggle('recall-hide', recallHide);
+      if (activeBlurBtnEl) activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
+    }
+  };
+  document.addEventListener('keydown', keyHandler);
+  container.querySelectorAll('[data-pager-id]').forEach(b => b.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    onSelectLecture(b.dataset.pagerId);
+  }));
 
   container.querySelectorAll('[data-lec]').forEach(b => b.addEventListener('click', () => onSelectLecture(b.dataset.lec)));
 

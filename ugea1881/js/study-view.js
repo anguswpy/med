@@ -1,6 +1,6 @@
 // UGEA1881 Study View: Edge-Fading Chapter Rail, Editorial Title, [B] Cloze Toggle, Quick Check & Export PDF
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures.js';
-import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
@@ -97,6 +97,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
           ${tablesHtml}
           ${lec.traps ? `<section class="callout-card is-trap"><div class="callout-title" style="color:var(--crimson)">Exam Trap</div><p style="margin:0;font-size:.9rem;line-height:1.56">${formatStudyText(lec.traps)}</p></section>` : ''}
           ${qcHtml}
+          ${renderLecturePagerHtml(LECTURES, lec.id)}
           ${renderCrossLinksHtml('ugea1881', lec.id)}
         </div>
       </div>
@@ -104,6 +105,10 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
   `;
 
   activePaneEl = container.querySelector('#ugea-lecture-pane');
+  container.querySelectorAll('[data-pager-id]').forEach(b => b.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    onSelectLecture(b.dataset.pagerId);
+  }));
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
 
   keyHandler = (e) => {

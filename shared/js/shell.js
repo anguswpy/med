@@ -17,13 +17,32 @@ export function mountShell({
   header.className = 'med-topbar';
 
   const switcherLabel = currentCourse ? `${currentCourse.code}` : 'All Courses';
+  if (currentCourse && typeof localStorage !== 'undefined') {
+    const saveVisit = () => {
+      try {
+        localStorage.setItem('med_last_visit_v1', JSON.stringify({
+          courseId: currentCourse.id,
+          code: currentCourse.code,
+          title: currentCourse.title,
+          accent: currentCourse.accent,
+          href: `${location.pathname}${location.hash || ''}`,
+          ts: Date.now()
+        }));
+      } catch { /* ignore storage quota */ }
+    };
+    saveVisit();
+    window.addEventListener('hashchange', saveVisit);
+  }
   const renderMenuGroup = (label, list) => list.length ? `
     <div style="font-family:var(--font-mono);font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);padding:6px 10px 2px">${label}</div>
     ${list.map(c => `
       <a class="course-menu-item ${c.id === courseId ? 'is-current' : ''} ${c.status === 'planned' ? 'is-planned' : ''}" href="${c.path}">
-        <div>
-          <div style="font-weight:600">${c.code} · ${c.title}</div>
-          <div style="font-size:.74rem;color:var(--ink-secondary)">${c.term}</div>
+        <div style="display:flex;align-items:center;gap:9px;min-width:0">
+          <span class="course-dot" style="background:${c.accent}"></span>
+          <div style="min-width:0">
+            <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.code} · ${c.title}</div>
+            <div style="font-size:.74rem;color:var(--ink-secondary)">${c.term}</div>
+          </div>
         </div>
         <span class="cmd-badge">${c.status === 'planned' ? 'Soon' : 'Open'}</span>
       </a>
@@ -280,5 +299,29 @@ export function renderCrossLinksHtml(courseId, topicId) {
       </div>
       <div class="bridge-grid">${cards}</div>
     </section>
+  `;
+}
+
+export function renderLecturePagerHtml(items, currentId, getLabel = (it) => `${it.num || it.id} · ${it.shortTitle || it.title}`) {
+  const idx = items.findIndex(it => it.id === currentId);
+  if (idx === -1) return '';
+  const prev = idx > 0 ? items[idx - 1] : null;
+  const next = idx < items.length - 1 ? items[idx + 1] : null;
+  if (!prev && !next) return '';
+  return `
+    <nav class="lec-pager" aria-label="Adjacent lectures">
+      ${prev ? `
+        <button type="button" class="lec-pager-btn" data-pager-id="${prev.id}">
+          <span class="lec-pager-dir">← Previous</span>
+          <span class="lec-pager-title">${getLabel(prev)}</span>
+        </button>
+      ` : '<div></div>'}
+      ${next ? `
+        <button type="button" class="lec-pager-btn is-next" data-pager-id="${next.id}">
+          <span class="lec-pager-dir">Next →</span>
+          <span class="lec-pager-title">${getLabel(next)}</span>
+        </button>
+      ` : '<div></div>'}
+    </nav>
   `;
 }

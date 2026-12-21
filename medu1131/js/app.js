@@ -5,8 +5,8 @@ import { mountShell } from '../../shared/js/shell.js';
 import { UNITS } from '../data/units-index.js';
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
-import { renderStudyView } from './study-view.js';
-import { renderPracticeView } from './practice-view.js';
+import { renderStudyView, cleanupStudyView } from './study-view.js';
+import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
 import { renderHistoLab, cleanupHistoLab } from './histo-lab.js';
 
 const ALL_IDS = [...MCQS.map(m => m.id), ...SAQS.map(s => s.id)];
@@ -92,6 +92,8 @@ function renderOverview() {
 
 function switchTab(tab, opts = {}) {
   if (tab !== 'lab') cleanupHistoLab();
+  cleanupStudyView();
+  cleanupPracticeView();
   currentTab = tab;
   shell.setActiveTab(tab);
 
