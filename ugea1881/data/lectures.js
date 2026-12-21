@@ -32,7 +32,8 @@ export const LECTURES = [
         cite: 'Wk 8 · Lec 1',
         bullets: [
           '{{Decoction}}: absorbed quickly with strong, immediate effects and easily modified clinically — but time-consuming to prepare and often bitter (NOT sweet).',
-          'Toxic aconite {{Fu Zi}} must be **decocted first for 1.5–2 hours** to reduce aconitine toxicity before adding other herbs.',
+          '**Special decoction rules**: Toxic aconite {{Fu Zi}} must be **decocted first for 1.5–2 hours** to reduce aconitine toxicity; aromatic volatile herbs like {{Bo He (peppermint)}} are **added last** (last 5–10 min) so essential oils do not evaporate.',
+          'Other common dosage forms: **pills** (slow, gentle, chronic care), **powders** (faster than pills, convenient), **granules** (standardized modern extract), **tinctures/plasters** (external/topical).',
           'Classic Exterior Wind-Cold formula: {{Ma Huang Tang}} — Ma Huang (C, 9 g), Gui Zhi (D, 6 g), Xing Ren (A, 6 g), Gan Cao (E, 3 g).'
         ]
       }
@@ -89,8 +90,9 @@ export const LECTURES = [
         cite: 'Wk 10 · Practical',
         bullets: [
           '{{Deqi}} (arrival of qi): soreness, numbness, distension, or heaviness felt at the needling site — distinct from sharp pain.',
-          'Avoid deep/perpendicular needling over the **thorax/apex of lung** (pneumothorax risk), major vessels, and contraindicated points during pregnancy.',
-          'Always use **single-use sterile disposable needles** and adhere to clean-needle technique.'
+          '**Classic high-yield acupoints**: {{LI4 (Hegu)}} (head/face pain, analgesia), {{ST36 (Zusanli)}} (digestive support, tonifying Qi), {{PC6 (Neiguan)}} (nausea, motion sickness, palpitations), {{SP6 (Sanyinjiao)}} (gynecology, Yin-tonifying), {{GV20 (Baihui)}} (clearing mind, calming Shen).',
+          '{{Moxibustion}}: warming acupoints with burning **mugwort (Artemisia)** to expel Cold and invigorate Yang.',
+          'Avoid deep/perpendicular needling over the **thorax/apex of lung** (pneumothorax risk), major vessels, and contraindicated points during pregnancy. Always use **single-use sterile disposable needles**.'
         ]
       }
     ],
@@ -193,9 +195,8 @@ export const LECTURES = [
         cite: 'Wk 12–13 · Lec 4',
         bullets: [
           'Low-intensity traditional Chinese mind-body aerobic qigong dating to the **Song Dynasty** (*The Pivot of the Way*, ~1150 AD).',
-          '{{Two Hands Hold up the Heavens}}: benefits the **San Jiao** and its meridian.',
-          '{{Drawing the Bow to Shoot the Eagle}}: benefits the **Lung** and its meridian (plus upper back & chest).',
-          '{{Separate Heaven and Earth}}: benefits the **Spleen and Stomach**.'
+          'Integrates **three regulations**: body posture (*Tiao Shen*), slow breathing (*Tiao Xi*), and calm focused mind (*Tiao Xin*).',
+          'Most frequently tested pairs: **{{Two Hands Hold up the Heavens}} → San Jiao**; **{{Drawing the Bow to Shoot the Eagle}} → Lung**; **{{Separate Heaven and Earth}} → Spleen & Stomach**.'
         ]
       },
       {
@@ -208,6 +209,20 @@ export const LECTURES = [
       }
     ],
     tables: [
+      {
+        title: 'Complete Eight Baduanjin Movements & Target Organs',
+        headers: ['#', 'Movement', 'Primary Target Organ / Benefit'],
+        rows: [
+          ['1', 'Two Hands Hold up the Heavens', 'San Jiao (Triple Burner) & its meridian'],
+          ['2', 'Drawing the Bow to Shoot the Eagle', 'Lung & its meridian (chest/upper back)'],
+          ['3', 'Separate Heaven and Earth', 'Spleen & Stomach (digestion)'],
+          ['4', 'Wise Owl Gazes Backwards', 'Five Strains & Seven Impairments (cervical/eyes)'],
+          ['5', 'Sway the Head and Shake the Tail', 'Extinguishes Heart Fire (stress relief)'],
+          ['6', 'Two Hands Hold the Feet', 'Strengthens Kidneys & lumbar region'],
+          ['7', 'Clench the Fists and Glare Fiercely', 'Liver Qi, vitality & muscular strength'],
+          ['8', 'Bouncing on the Toes', 'Releases tension & shakes off 100 illnesses']
+        ]
+      },
       {
         title: 'Human Brainwave Frequency Bands',
         headers: ['Band', 'Frequency', 'Mental State'],
@@ -273,6 +288,87 @@ export const LECTURES = [
       options: ['Both emphasize medical ethics', 'Both rely exclusively on Koch’s postulates', 'Both use syndrome differentiation exclusively', 'Both reject anatomical evidence', 'Both use the Five Elements theory'],
       ans: 0,
       explain: 'Medical ethics is the core shared commonality between Chinese medicine and Western medicine.'
+    }
+  },
+  {
+    id: 'L6',
+    num: '06',
+    shortTitle: 'Basic CM Theory',
+    title: 'Foundations: Yin-Yang, Five Elements & Zang-Fu',
+    summary: 'Core theoretical pillars (Weeks 1–4): Yin-Yang balance, Five Elements generating/controlling cycles, Zang vs Fu organs & Qi/Blood.',
+    flow: ['Yin-Yang Theory', 'Five Elements', 'Zang-Fu Organs', 'Qi, Blood & Fluids'],
+    sections: [
+      {
+        title: 'Yin-Yang & Five Elements (Wu Xing)',
+        cite: 'Wk 1–3 · Foundation',
+        bullets: [
+          '{{Yin-Yang}}: dynamic interdependent opposites — **Yin** (cool, quiet, interior, substance, dark) vs. **Yang** (warm, active, exterior, function, bright). Health = dynamic balance; disease = excess or deficiency.',
+          '{{Five Elements}}: **Wood** (Liver) → **Fire** (Heart) → **Earth** (Spleen) → **Metal** (Lung) → **Water** (Kidney).',
+          'Generating (*Sheng*) cycle nourishes the next element; Controlling (*Ke*) cycle restrains over-activity (Wood controls Earth, Earth controls Water, Water controls Fire, Fire controls Metal, Metal controls Wood).'
+        ]
+      },
+      {
+        title: 'Zang-Fu Organs & Vital Substances',
+        cite: 'Wk 3–4 · Foundation',
+        bullets: [
+          '{{Five Zang (Yin)}} solid organs **store** vital essence: **Heart, Lung, Spleen, Liver, Kidney**.',
+          '{{Six Fu (Yang)}} hollow organs **transform & transport**: **Small Intestine, Large Intestine, Stomach, Gallbladder, Urinary Bladder, San Jiao**.',
+          '{{Qi}} (vital energy/function) commands {{Blood}} (*"Qi is the commander of Blood; Blood is the mother of Qi"*).'
+        ]
+      }
+    ],
+    tables: [
+      {
+        title: 'Five Elements & Organ Correspondences',
+        headers: ['Element', 'Zang (Yin)', 'Fu (Yang)', 'Emotion', 'Season'],
+        rows: [
+          ['Wood', 'Liver', 'Gallbladder', 'Anger', 'Spring'],
+          ['Fire', 'Heart', 'Small Intestine', 'Joy', 'Summer'],
+          ['Earth', 'Spleen', 'Stomach', 'Worry / Pensiveness', 'Late Summer'],
+          ['Metal', 'Lung', 'Large Intestine', 'Grief / Sadness', 'Autumn'],
+          ['Water', 'Kidney', 'Urinary Bladder', 'Fear', 'Winter']
+        ]
+      }
+    ],
+    traps: 'Zang organs are solid and **store** essence (Yin); Fu organs are hollow and **transport/transform** (Yang).',
+    quickCheck: {
+      q: 'In the Five Elements generating (Sheng) cycle, which element is generated directly by Wood?',
+      options: ['Earth', 'Fire', 'Metal', 'Water', 'Air'],
+      ans: 1,
+      explain: 'Wood generates Fire, Fire generates Earth, Earth generates Metal, Metal generates Water, and Water generates Wood.'
+    }
+  },
+  {
+    id: 'L7',
+    num: '07',
+    shortTitle: 'Diagnostics & Herbs',
+    title: 'TCM Diagnostics, Eight Principles & Materia Medica',
+    summary: 'Four diagnostic methods (Si Zhen), Eight Principles (Ba Gang), Four Natures, Five Flavours & Meridian Tropism.',
+    flow: ['Four Diagnostics', 'Eight Principles', 'Four Natures & Five Flavours', 'Meridian Tropism'],
+    sections: [
+      {
+        title: 'Four Diagnostic Methods & Eight Principles',
+        cite: 'Wk 5–6 · Foundation',
+        bullets: [
+          '{{Four Diagnostics (Si Zhen)}}: **Inspection** (tongue coating/colour), **Auscultation & Olfaction** (voice, cough, breath), **Inquiry** (Ten Questions), and **Palpation** (pulse diagnosis).',
+          '{{Eight Principles (Ba Gang)}}: four diagnostic pairs — **Interior / Exterior**, **Cold / Heat**, **Deficiency / Excess**, summarized under **Yin / Yang**.'
+        ]
+      },
+      {
+        title: 'Materia Medica: Four Natures & Five Flavours',
+        cite: 'Wk 6–7 · Foundation',
+        bullets: [
+          '{{Four Natures (Si Qi)}}: **Cold, Cool, Warm, Hot** (plus Neutral) — Cold/Cool clears Heat; Warm/Hot expels Cold.',
+          '{{Five Flavours (Wu Wei)}}: **Pungent** (disperses/moves Qi), **Sweet** (tonifies/harmonizes), **Sour** (astringes/retains), **Bitter** (drains Heat/dries damp), **Salty** (softens hardness/purges).'
+        ]
+      }
+    ],
+    traps: 'Tongue inspection and pulse palpation are core parts of the Four Diagnostics; **Bitter** drains Heat & dampness, while **Sweet** tonifies and harmonizes.',
+    quickCheck: {
+      q: 'Which herb flavour is primarily associated with dispersing exterior pathogens and moving Qi?',
+      options: ['Sweet', 'Sour', 'Bitter', 'Pungent', 'Salty'],
+      ans: 3,
+      explain: 'Pungent (acrid) herbs disperse exterior pathogens and promote the movement of Qi and Blood (e.g., Ma Huang).'
     }
   }
 ];

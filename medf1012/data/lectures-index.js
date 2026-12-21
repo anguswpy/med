@@ -35,6 +35,15 @@ export const LECTURES = [
           '{{Repolarization}}: Na⁺ channel inactivation gates close + slow {{voltage-gated K⁺ channels}} open → K⁺ efflux drives V_m back down, briefly overshooting to E_K ({{after-hyperpolarization}}).',
           '{{Absolute refractory period}}: Na⁺ activation/inactivation gates cannot re-open → limits max firing frequency & ensures unidirectional propagation. {{Relative refractory period}}: requires a stronger-than-normal stimulus while K⁺ conductance remains high.'
         ]
+      },
+      {
+        title: '3. Action Potential Propagation & Myelination',
+        cite: 'S01 p.43–52',
+        bullets: [
+          'Local current spreads passively down the axon to depolarize adjacent membrane to threshold (all-or-none amplitude, unchanged over distance).',
+          'Conduction velocity increases with **larger axon diameter** (lower internal resistance r_i) and **{{myelination}}** (higher membrane resistance r_m, lower capacitance c_m).',
+          '{{Saltatory conduction}}: voltage-gated Na⁺ channels cluster at **Nodes of Ranvier** → AP jumps node-to-node faster and uses less ATP for Na⁺/K⁺-ATPase.'
+        ]
       }
     ],
     tables: [
@@ -79,6 +88,15 @@ export const LECTURES = [
           '{{Glutamate}} (major CNS excitatory), {{GABA / Glycine}} (major CNS inhibitory), {{Acetylcholine}} (NMJ, all preganglionic autonomic, postganglionic parasympathetic), {{Noradrenaline}} (postganglionic sympathetic).',
           'Signal termination occurs via {{reuptake}} (e.g., SSRIs block serotonin reuptake), {{enzymatic breakdown}} (AChE), or diffusion.'
         ]
+      },
+      {
+        title: '3. Reflex Arcs & Electrical vs. Chemical Synapses',
+        cite: 'S02 p.37–46',
+        bullets: [
+          '{{Electrical synapses}} (gap junctions): bidirectional, zero synaptic delay, rapid synchronization (e.g., cardiac muscle, some CNS interneurons).',
+          '{{Chemical synapses}}: unidirectional, ~0.5–1 ms synaptic delay, allow signal amplification, divergence/convergence, and plasticity.',
+          '5 components of a reflex arc: sensory receptor → afferent neuron → CNS integrating center (**monosynaptic** e.g., knee-jerk stretch reflex vs. **polysynaptic** e.g., withdrawal reflex) → efferent neuron → effector.'
+        ]
       }
     ],
     tables: [
@@ -121,6 +139,14 @@ export const LECTURES = [
           '{{Fever}}: exogenous pyrogens (e.g., LPS) → macrophages release {{IL-1, IL-6, TNF-α}} → ↑ {{PGE₂}} in anterior hypothalamus → {{raises set-point}}. Patient feels cold and shivers to reach the new set-point.',
           '{{Heat stroke (hyperthermia)}}: thermoregulatory failure with {{NORMAL set-point}}. Core temp >40°C + CNS dysfunction. Antipyretics (paracetamol/NSAIDs) work for fever (inhibit COX → ↓PGE₂) but NOT for heat stroke.'
         ]
+      },
+      {
+        title: '3. Cold vs. Heat Physiological Responses',
+        cite: 'S03 p.25–27',
+        bullets: [
+          '**Cold defense**: cutaneous vasoconstriction (sympathetic α₁), **shivering thermogenesis** (involuntary skeletal muscle heat), and **non-shivering thermogenesis** (brown adipose tissue via **UCP1/thermogenin**).',
+          '**Heat defense**: cutaneous vasodilation (↓sympathetic tone) + **eccrine sweating** (sympathetic cholinergic M3; cools via latent heat of vaporization).'
+        ]
       }
     ],
     traps: 'During the chill phase of fever, actual core temperature is BELOW the elevated hypothalamic set-point, causing cutaneous vasoconstriction and shivering.'
@@ -151,6 +177,15 @@ export const LECTURES = [
         bullets: [
           '{{Windkessel effect}}: elastic arteries store energy in systole and recoil in diastole, maintaining continuous forward flow and diastolic BP.',
           'Veins are {{capacitance vessels}} (~60–70% of blood volume). Venous return relies on the {{skeletal muscle pump}}, {{respiratory pump}}, one-way valves, and sympathetic venoconstriction.'
+        ]
+      },
+      {
+        title: '3. Series vs. Parallel Resistance & Pulse Pressure',
+        cite: 'S04 p.29–35',
+        bullets: [
+          'Systemic organ beds are arranged in **parallel**: adding a new parallel bed **decreases** total peripheral resistance (1/R_total = Σ 1/R_i).',
+          '{{Pulse pressure (PP = SBP − DBP)}} increases with **↑stroke volume** or **↓arterial compliance** (stiff atherosclerotic arteries in aging).',
+          '{{MAP ≈ DBP + ⅓ (SBP − DBP)}} (diastole lasts ~2/3 of the cardiac cycle at resting HR).'
         ]
       }
     ],
@@ -186,6 +221,15 @@ export const LECTURES = [
         bullets: [
           '{{MAP = CO × TPR}}, where {{CO = HR × SV}} and {{SV = EDV − ESV}}. Ejection fraction ({{EF = SV / EDV}}, normal 55–70%) rises with ↓ESV.',
           '{{Supine → Standing}}: gravitational venous pooling → ↓CVP, ↓venous return, ↓SV, ↓MAP → {{↓baroreceptor firing}} → ↑sympathetic + ↓parasympathetic → ↑HR, ↑contractility, ↑TPR (vasoconstriction).'
+        ]
+      },
+      {
+        title: '3. ECG Waves, Wiggers Cycle & Heart Sounds',
+        cite: 'S05 p.40–48',
+        bullets: [
+          'Conduction order: SA node → internodal tracts → **AV node** (delay ~0.1 s allows ventricular filling) → Bundle of His → R/L bundle branches → Purkinje fibers.',
+          'ECG: **P wave** (atrial depolarization), **PR interval** (0.12–0.20 s; AV delay), **QRS complex** (ventricular depolarization), **ST segment** (plateau; elevation = transmural ischemia/STEMI), **T wave** (ventricular repolarization).',
+          '4 mechanical phases: (1) Isovolumetric contraction (**S₁**: AV valves close), (2) Ventricular ejection, (3) Isovolumetric relaxation (**S₂**: semilunar valves close), (4) Ventricular filling.'
         ]
       }
     ],
@@ -235,6 +279,15 @@ export const LECTURES = [
           '{{Osmolarity}} counts ALL solute particles (penetrating + non-penetrating, ~285–295 mOsm/L).',
           '{{Tonicity}} counts ONLY {{non-penetrating (effective) solutes}} that determine water movement across cell membranes (e.g., 1.8% urea is isosmotic but {{hypotonic}} → RBC lysis!).'
         ]
+      },
+      {
+        title: '3. Glomerular Filtration (GFR) & Autoregulation',
+        cite: 'S06 p.45–54',
+        bullets: [
+          'Normal **GFR ≈ 125 mL/min (~180 L/day)**; >99% of filtered water is reabsorbed along the nephron.',
+          'Starling forces driving GFR: **P_GC** (favours filtration; afferent constriction ↓GFR, efferent constriction moderately ↑GFR) opposed by **π_GC** and Bowman’s **P_BS**.',
+          'Renal autoregulation keeps GFR stable across MAP 80–180 mmHg via **myogenic mechanism** and **tubuloglomerular feedback (macula densa)**.'
+        ]
       }
     ],
     traps: 'Infusing isotonic 5% dextrose (D5W) acts like pure FREE WATER once glucose is metabolized by cells — it expands BOTH ICF and ECF and lowers serum [Na⁺]!'
@@ -264,6 +317,28 @@ export const LECTURES = [
         bullets: [
           'Net Filtration Pressure = {{(P_c − P_i) − σ(π_c − π_i)}}. Arteriolar end filters; venular end reabsorbs; excess (~3 L/day) cleared by lymphatics.',
           'Edema arises from: (1) {{↑P_c}} (heart failure, DVT), (2) {{↓π_c}} (nephrotic syndrome, cirrhosis), (3) {{↑permeability}} (inflammation/histamine), (4) {{lymphatic obstruction}} (filariasis/mastectomy).'
+        ]
+      },
+      {
+        title: '3. Nephron Segment Transport & Renal Clearance',
+        cite: 'S07 p.34–48',
+        bullets: [
+          '{{PCT}} reabsorbs ~65% of filtered Na⁺/water (**isosmotic**), 100% of glucose & amino acids (SGLT2/SGLT1), and ~85% of HCO₃⁻.',
+          '{{Loop of Henle}}: thin descending limb is water-permeable (concentrates filtrate); **thick ascending limb (TAL)** pumps Na⁺-K⁺-2Cl⁻ (NKCC2, **water-impermeable**) to build the corticomedullary gradient.',
+          '{{DCT & Collecting Duct}}: fine-tuning via **aldosterone** (ENaC/ROMK on principal cells) and **ADH** (V₂ → cAMP → AQP2 insertion).',
+          'Clearance formula: {{C_x = (U_x × V) / P_x}}. **Inulin** ≈ GFR; **creatinine** slightly overestimates GFR (minor secretion); **PAH** estimates Renal Plasma Flow (RPF).'
+        ]
+      }
+    ],
+    tables: [
+      {
+        title: 'Key Nephron Segments & Hormones',
+        headers: ['Segment', 'Primary Function', 'Major Hormone / Drug'],
+        rows: [
+          ['PCT', '65% Na⁺/H₂O, 100% glucose/AA, ~85% HCO₃⁻', 'Ang II, PTH (↓Pi)'],
+          ['Thick Ascending Limb', 'NKCC2 active salt pump; impermeable to H₂O', 'Loop diuretics (furosemide)'],
+          ['Early DCT', 'Na⁺-Cl⁻ cotransporter (NCC); Ca²⁺ reabs.', 'Thiazides, PTH (↑Ca²⁺)'],
+          ['Collecting Duct', 'Fine-tuning Na⁺/K⁺/H⁺ & free water', 'Aldosterone, ADH, ANP']
         ]
       }
     ],
@@ -295,6 +370,16 @@ export const LECTURES = [
           '{{Metabolic acidosis}} (↓HCO₃⁻): rapid hyperventilation (↓PaCO₂). Check {{Winter’s formula}}: Expected PaCO₂ = 1.5 × [HCO₃⁻] + 8 ± 2.',
           '{{Metabolic alkalosis}} (↑HCO₃⁻): hypoventilation (↑PaCO₂). {{Respiratory acidosis}} (↑PaCO₂): renal ↑HCO₃⁻ retention. {{Respiratory alkalosis}} (↓PaCO₂): renal HCO₃⁻ excretion.',
           'Compensation shifts pH toward normal but {{rarely overcompensates}} (if pH is completely normal with wildly abnormal HCO₃⁻ & PaCO₂, suspect a mixed disorder!).'
+        ]
+      },
+      {
+        title: '3. Three Lines of Defense & Anion Gap (AG)',
+        cite: 'S08 p.48–56',
+        bullets: [
+          '**3 lines of acid-base defense**: (1) **Chemical buffers** (seconds: HCO₃⁻, phosphate, proteins/Hb), (2) **Respiratory** (minutes: central chemoreceptors adjust ventilation/PaCO₂), (3) **Renal** (hours–days: reclaim filtered HCO₃⁻, secrete H⁺ as titratable acid & NH₄⁺).',
+          '{{Anion Gap = [Na⁺] − ([Cl⁻] + [HCO₃⁻])}} (normal **8–12 mEq/L**; corrects for hypoalbuminemia).',
+          '**High-AG metabolic acidosis** (**MUDPILES**): Methanol, Uremia, DKA, Propylene glycol, Isoniazid/Iron, **Lactic acidosis**, Ethylene glycol, Salicylates.',
+          '**Normal-AG (hyperchloremic) metabolic acidosis**: GI HCO₃⁻ loss (**diarrhea**), Renal Tubular Acidosis (RTA), saline overload.'
         ]
       }
     ],
@@ -339,6 +424,28 @@ export const LECTURES = [
           '{{Surfactant}} (dipalmitoylphosphatidylcholine from Type II pneumocytes) lowers surface tension T proportionally more in {{smaller alveoli}} → equalizes pressure, increases compliance, prevents atelectasis.',
           '{{Compliance (ΔV / ΔP)}}: ↓ in pulmonary fibrosis & NRDS; ↑ in emphysema (loss of elastic recoil → air trapping).'
         ]
+      },
+      {
+        title: '3. Airway Resistance & Spirometry (Obstructive vs. Restrictive)',
+        cite: 'S09 p.45–54',
+        bullets: [
+          '**Poiseuille’s law**: {{R = 8ηL / πr⁴}} — halving airway radius increases resistance **16-fold** (medium-sized bronchi are the major site of resistance!).',
+          '{{Dynamic compression}} during forced expiration: high positive pleural pressure narrows small airways lacking cartilage in emphysema/COPD.',
+          '{{Obstructive}} (asthma, COPD): **FEV₁ ↓ markedly**, FVC normal/↓ → **FEV₁/FVC < 70%**, ↑RV/TLC.',
+          '{{Restrictive}} (fibrosis, scoliosis): **FEV₁ ↓ and FVC ↓ proportionally** → **FEV₁/FVC normal or > 80%**, ↓TLC.'
+        ]
+      }
+    ],
+    tables: [
+      {
+        title: 'Spirometry: Obstructive vs. Restrictive',
+        headers: ['Metric', 'Obstructive (Asthma/COPD)', 'Restrictive (Fibrosis)'],
+        rows: [
+          ['FEV₁', 'Markedly ↓', '↓'],
+          ['FVC', 'Normal or mildly ↓', 'Markedly ↓'],
+          ['FEV₁ / FVC', '< 70% (decreased)', '≥ 80% (normal or increased)'],
+          ['TLC / RV', '↑ (air trapping)', '↓']
+        ]
       }
     ],
     traps: 'A common MCQ trap: emphysema INCREASES lung compliance (easier to inflate), NOT decreases it — the problem is impaired elastic recoil during exhalation.'
@@ -376,6 +483,16 @@ export const LECTURES = [
           '{{Left shift (↓P50, tighter O₂ binding)}}: ↓CO₂, ↑pH, ↓temp, {{HbF}} (fetal), {{CO poisoning}} (also lowers O₂ carrying capacity!).',
           'CO₂ transport: {{70% as HCO₃⁻}} (via carbonic anhydrase + chloride shift), 20–23% carbaminohemoglobin, 7–10% dissolved.'
         ]
+      },
+      {
+        title: '3. V/Q Matching, Haldane Effect & Control of Breathing',
+        cite: 'S10 p.41–55',
+        bullets: [
+          'Normal overall **V/Q ≈ 0.8**. Upright lung: **apex** has higher V/Q (~3, more dead-space-like); **base** has lower V/Q (~0.6, more shunt-like) because gravity increases perfusion more than ventilation.',
+          '{{Hypoxic pulmonary vasoconstriction}}: unlike systemic vessels, pulmonary arterioles **constrict** in local hypoxia to divert blood away from poorly ventilated alveoli.',
+          '{{Haldane effect}}: oxygenation of Hb in the lungs promotes **CO₂ unloading** (oxy-Hb has lower affinity for H⁺ and CO₂).',
+          'Ventilatory drive: {{central chemoreceptors}} (medulla) respond mainly to CSF **H⁺ (via PaCO₂)**; {{peripheral chemoreceptors}} (carotid & aortic bodies) respond to **↓PaO₂ (<60 mmHg)**, ↑PaCO₂, and ↓pH.'
+        ]
       }
     ],
     traps: 'Severe anemia lowers arterial O₂ CONTENT (mL O₂/dL) dramatically, yet PaO₂ and %SpO₂ remain completely normal!'
@@ -405,6 +522,28 @@ export const LECTURES = [
           'Lipids: emulsified by bile salts → micelles → diffuse across apical membrane → re-esterified into {{chylomicrons}} → exit via {{lacteals}} (lymphatics, bypassing portal vein initially!).',
           'Proteins: pancreatic {{zymogens}} (trypsinogen → trypsin by {{enterokinase}}) prevent autodigestion.'
         ]
+      },
+      {
+        title: '3. GI Wall Layers, ENS & Bile Acid Circulation',
+        cite: 'S12 p.43–56',
+        bullets: [
+          'Four GI wall layers (inner → outer): **Mucosa → Submucosa → Muscularis externa → Serosa/Adventitia**.',
+          '{{Enteric Nervous System (ENS)}}: **Meissner’s (submucosal) plexus** regulates secretion & local blood flow; **Auerbach’s (myenteric) plexus** drives **peristalsis & motility**.',
+          '**Gastric acid parietal cell triggers**: {{ACh}} (vagus, M₃), {{Histamine}} (ECL, H₂ — strongest!), and {{Gastrin}} (G cells, CCK-B); inhibited by **somatostatin** (D cells) and **prostaglandins** (PGE₂).',
+          '{{Enterohepatic circulation}}: >95% of conjugated bile salts are actively reabsorbed in the **terminal ileum** and recycled to the liver via the portal vein.'
+        ]
+      }
+    ],
+    tables: [
+      {
+        title: 'Major GI Hormones Summary',
+        headers: ['Hormone', 'Source Cell / Site', 'Primary Stimulus', 'Key Action'],
+        rows: [
+          ['Gastrin', 'G cells (antrum)', 'Peptides, distension, vagus', '↑ HCl, ↑ gastric motility'],
+          ['CCK', 'I cells (duodenum)', 'Fatty acids, peptides', 'Gallbladder contraction, ↑ enzymes, ↓ emptying'],
+          ['Secretin', 'S cells (duodenum)', 'Duodenal acid (pH <4.5)', '↑ pancreatic & biliary HCO₃⁻'],
+          ['GIP / GLP-1', 'K / L cells (gut)', 'Oral glucose / fat', '↑ insulin (incretin effect), ↓ acid']
+        ]
       }
     ],
     traps: 'Loss of terminal ileum impairs BOTH vitamin B₁₂ (IF–B₁₂ complex) and bile salt reabsorption (steatorrhea & gallstones).'
@@ -433,6 +572,28 @@ export const LECTURES = [
           '{{Follicular phase}}: rising FSH → follicle growth → rising estrogen (negative feedback at low levels).',
           '{{Ovulation}}: sustained high estrogen (>200 pg/mL for ~48 h) flips to {{POSITIVE feedback}} → {{LH surge}} → ovulation ~24–36 h later.',
           '{{Luteal phase}}: corpus luteum secretes {{progesterone}} (maintains secretory endometrium, raises basal body temp). Without fertilization, hCG is absent → corpus luteum regresses → menses.'
+        ]
+      },
+      {
+        title: '3. Metabolic & Calcium Homeostasis (Pancreas, Thyroid, Adrenal)',
+        cite: 'S13 p.54–68',
+        bullets: [
+          '{{Insulin}} (β cells, **fed state**): ↑GLUT4 uptake (muscle/adipose), ↑glycogenesis, ↑lipogenesis, ↑protein synthesis; **inhibits** glycogenolysis & ketogenesis.',
+          '{{Glucagon}} (α cells, **fasting state**): ↑hepatic glycogenolysis, ↑gluconeogenesis, ↑lipolysis & ketogenesis.',
+          '{{HPA axis}} (CRH → ACTH → **Cortisol**): permissive for catecholamines, ↑gluconeogenesis, anti-inflammatory; **HPT axis** (TRH → TSH → T₄/T₃): ↑BMR, ↑heat, ↑β₁ expression.',
+          '{{Ca²⁺ homeostasis}}: **PTH** (↑serum Ca²⁺, ↓Pi via bone resorption, renal Ca²⁺ reabsorption & active 1,25-(OH)₂D₃) opposes **calcitonin** (minor lowering effect).'
+        ]
+      }
+    ],
+    tables: [
+      {
+        title: 'Hormone Receptor & Signaling Classes',
+        headers: ['Class', 'Examples', 'Receptor Location', 'Typical Speed'],
+        rows: [
+          ['Peptide / Protein', 'Insulin, PTH, LH/FSH, ADH', 'Cell membrane (GPCR / RTK)', 'Seconds–minutes'],
+          ['Catecholamines', 'Epinephrine, NE', 'Cell membrane (α/β GPCR)', 'Seconds'],
+          ['Steroid', 'Cortisol, Aldosterone, Estrogen', 'Intracellular / Nuclear', 'Hours–days'],
+          ['Thyroid', 'T₃, T₄', 'Nuclear (TR)', 'Hours–days']
         ]
       }
     ],

@@ -28,6 +28,29 @@ export const UNITS = [
           'A coiled tube (e.g., eccrine sweat gland) appears as multiple circular/oval/C-shaped lumina clustered together in a single 2D section.',
           'Oblique cuts of simple epithelium can mimic stratified layers — always check if nuclei sit along a single basement membrane!'
         ]
+      },
+      {
+        title: '3. Routine Tissue Processing & Special Stains',
+        cite: 'S01 p.29–34',
+        bullets: [
+          '**Paraffin processing steps**: Fixation (10% neutral buffered formalin) → Dehydration (graded alcohols) → Clearing (xylene) → Paraffin embedding → Sectioning (4–6 μm) → Staining.',
+          'Artifacts from dehydration/clearing: **lipid droplets** and **glycogen** dissolve, leaving empty clear spaces in adipocytes and hepatocytes.',
+          'Special stains complement H&E by highlighting specific macromolecules (carbohydrates, collagen, elastin, reticular fibers, myelin).'
+        ]
+      }
+    ],
+    tables: [
+      {
+        title: 'High-Yield Histology Special Stains',
+        headers: ['Stain', 'Target Structure', 'Resulting Color'],
+        rows: [
+          ['H&E', 'Nuclei (H) / Cytoplasm & collagen (E)', 'Blue-purple / Pink-red'],
+          ['PAS', 'Glycoproteins, glycogen, basement membrane, mucin', 'Magenta'],
+          ['Masson’s Trichrome', 'Collagen vs muscle / cytoplasm', 'Blue (or green) vs Red'],
+          ['Verhoeff / Orcein', 'Elastic fibers', 'Black / Dark brown'],
+          ['Silver (Reticulin)', 'Type III reticular fibers', 'Black delicate mesh'],
+          ['Toluidine Blue', 'Mast cell granules (metachromasia)', 'Purple-magenta']
+        ]
       }
     ],
     traps: 'Remember: lipid droplets and glycogen wash out during routine paraffin H&E preparation, leaving clear/empty vacuoles inside adipocytes and liver/mucous cells.'
@@ -64,6 +87,26 @@ export const UNITS = [
           '{{Cilia}}: long, uneven/wavy, motile projections (9+2 microtubule axoneme + basal body) for sweeping mucus (trachea, oviduct).',
           '{{Serous acini}}: dark purple/basophilic cytoplasm, round central nuclei, watery proteinaceous secretion (parotid, exocrine pancreas). {{Mucous acini}}: pale foamy cytoplasm, flattened basal nuclei. {{Seromucous}}: pale mucous acini capped by dark {{serous demilunes}} (submandibular/sublingual).'
         ]
+      },
+      {
+        title: '3. Intercellular Junctions & Exocrine Secretion Modes',
+        cite: 'S01–03 p.63–68',
+        bullets: [
+          'Apical-to-basal **junctional complex**: {{Zonula occludens}} (tight junction; claudin/occludin, blocks paracellular leakage) → {{Zonula adherens}} (cadherin + actin belt) → {{Macula adherens / desmosome}} (intermediate filaments/keratin; spot welds resisting shear) → {{Gap junctions}} (connexons; ion/electrical coupling).',
+          '{{Hemidesmosomes}} anchor basal epithelial cells to the **basement membrane** (integrins; vs. desmosomes linking cell-to-cell).',
+          '**Exocrine secretion modes**: {{Merocrine}} (exocytosis, intact cell — sweat/salivary/pancreas), {{Apocrine}} (apical cytoplasm pinched off — mammary lipid), {{Holocrine}} (entire cell disintegrates — sebaceous gland).'
+        ]
+      }
+    ],
+    tables: [
+      {
+        title: 'Apical Specializations Comparison',
+        headers: ['Feature', 'Microvilli', 'Stereocilia', 'Cilia'],
+        rows: [
+          ['Core Filament', 'Actin', 'Actin', 'Microtubules (9+2)'],
+          ['Motility', 'Non-motile', 'Non-motile', 'Motile (dynein)'],
+          ['Key Locations', 'Small intestine, PCT', 'Epididymis, inner ear', 'Trachea, oviduct']
+        ]
       }
     ],
     traps: 'Spot Test Debriefing: Distinguish stratified cuboidal ducts (2 cuboidal layers) from small blood vessels (inner flat simple squamous endothelium!).'
@@ -96,6 +139,15 @@ export const UNITS = [
           '{{Plasma cells}}: eccentric “{{clock-face / cartwheel}}” nucleus + pale perinuclear halo (Golgi) → secrete antibodies.',
           '{{Mast cells}}: basophilic metachromatic granules (histamine, heparin; toluidine blue).'
         ]
+      },
+      {
+        title: '3. Collagen Types I–IV & Adipose Tissue',
+        cite: 'S01–03 p.85–92',
+        bullets: [
+          '**Collagen distribution** (*"Be (I) So (II) Totally (III) Cool (IV)"*): {{Type I}} (bone, tendon, dermis, scar), {{Type II}} (hyaline & elastic cartilage, nucleus pulposus), {{Type III}} (reticular fibers: liver, spleen, lymph nodes, blood vessels), {{Type IV}} (basement membrane / basal lamina).',
+          '{{White (unilocular) adipose}}: single large lipid droplet flattening nucleus to the rim (signet-ring appearance); energy storage & cushioning.',
+          '{{Brown (multilocular) adipose}}: numerous small lipid droplets + abundant mitochondria (**UCP-1 / thermogenin**) for non-shivering thermogenesis in newborns.'
+        ]
       }
     ],
     traps: 'Always state BOTH the cell type AND its hallmark (e.g., plasma cell = eccentric clock-face nucleus + Golgi halo) in Spot Test explanations.'
@@ -117,6 +169,15 @@ export const UNITS = [
           '{{Skeletal}}: long cylindrical unbranched fibers, striated, {{multiple peripheral flattened nuclei}}, voluntary. Regenerates via {{satellite cells}}.',
           '{{Cardiac}}: branched striated fibers, {{1–2 central nuclei}}, {{intercalated discs}} (fascia adherens + desmosomes + gap junctions), involuntary. Minimal regeneration.',
           '{{Smooth}}: fusiform/spindle-shaped, {{NO striations}}, single central nucleus ({{corkscrew/pleated}} when contracted), involuntary. Good regeneration via pericytes/mitosis.'
+        ]
+      },
+      {
+        title: '2. Sarcomere Organization & Connective Tissue Wrappings',
+        cite: 'S04 p.15–26',
+        bullets: [
+          '{{Sarcomere}} (Z-line to Z-line): **A-band** (dark, full myosin length — **stays constant** on contraction), **I-band** (light, actin only — shortens), **H-zone** (central myosin only — shortens), **M-line** (anchors thick filaments).',
+          'Skeletal muscle CT sheaths (outer → inner): {{Epimysium}} (entire muscle) → {{Perimysium}} (fascicle) → {{Endomysium}} (individual muscle fiber).',
+          '{{Purkinje fibers}} (cardiac conduction): larger subendocardial cells with **pale glycogen-rich cytoplasm** and fewer peripheral myofibrils.'
         ]
       }
     ],
@@ -160,6 +221,16 @@ export const UNITS = [
           '{{Sensory (DRG)}}: pseudounipolar neurons, large round {{central}} nuclei, {{complete ring}} of satellite cells, orderly fiber bundles.',
           '{{Autonomic ganglion}}: multipolar neurons, {{eccentric}} nuclei (may contain lipofuscin), {{incomplete/sparse}} satellite cells.'
         ]
+      },
+      {
+        title: '3. CNS Neuroglia & Cerebellar Cortex Layers',
+        cite: 'S05 p.37–46',
+        bullets: [
+          '{{Astrocytes}}: star-shaped, **GFAP+**, form glia limitans & maintain **blood-brain barrier (BBB)**, scar/gliosis.',
+          '{{Microglia}}: **mesodermal (yolk sac) origin**, phagocytic CNS macrophages.',
+          '{{Ependymal cells}}: simple cuboidal–columnar ciliated cells lining ventricles & central canal (CSF circulation).',
+          '{{Cerebellar cortex}} (outer → inner): **Molecular layer** (few cells, parallel fibers) → **Purkinje cell layer** (single row of giant flask-shaped neurons) → **Granular layer** (densely packed dark nuclei).'
+        ]
       }
     ],
     traps: 'Spot Test Debriefing: Cross-section of a myelinated axon bundle shows "circle-dot" rings (pale myelin around dark axon dot) — do NOT confuse with a coiled sweat gland or nucleolus!'
@@ -191,6 +262,16 @@ export const UNITS = [
           '{{Eccrine sweat gland}}: simple coiled tubular; merocrine watery sweat for thermoregulation. Narrow lumen + pale/dark cells + myoepithelial cells.',
           '{{Pacinian corpuscle}}: onion-like concentric lamellae in dermis/hypodermis (vibration/deep pressure). No RBCs/endothelium inside!'
         ]
+      },
+      {
+        title: '3. Non-Keratinocyte Epidermal Cells & Meissner Corpuscle',
+        cite: 'S06 p.34–40',
+        bullets: [
+          '{{Melanocytes}}: neural crest origin, sit in **stratum basale**; synthesize melanin in melanosomes transferred to keratinocytes for UV protection.',
+          '{{Langerhans cells}}: bone-marrow-derived **antigen-presenting (dendritic) cells** in **stratum spinosum** (Birbeck granules on EM).',
+          '{{Merkel cells}}: touch-receptor mechanoreceptors in **stratum basale** paired with free sensory nerve endings.',
+          '{{Meissner’s corpuscle}}: encapsulated oval receptor in **dermal papillae** of glabrous (hairless) skin — detects **fine/light touch** (vs. deep Pacinian vibration).'
+        ]
       }
     ],
     traps: 'Spot Test Debriefing: Distinguish a Pacinian corpuscle (concentric acellular lamellae around a tiny nerve core) from a muscular arteriole (contains endothelial lining & RBCs!).'
@@ -219,6 +300,15 @@ export const UNITS = [
         bullets: [
           '{{Fibrous enthesis}}: tendon inserts directly into periosteum/bone via perforating {{Sharpey’s fibers}}.',
           '{{Fibrocartilaginous enthesis}} (4 zones): (1) Tendon → (2) Uncalcified fibrocartilage → (3) {{Tidemark}} + Calcified fibrocartilage → (4) Bone.'
+        ]
+      },
+      {
+        title: '3. Peritenon Sheaths & Cartilage Growth Mechanisms',
+        cite: 'S07 p.20–26',
+        bullets: [
+          'Tendon connective tissue hierarchy: {{Endotenon}} (wraps individual collagen fascicles, carries tiny vessels) → {{Epitenon}} (surrounds entire tendon) → {{Paratenon}} (loose outer sleeve aiding gliding).',
+          '**Myotendinous junction (MTJ)**: deep sarcolemmal finger-like invaginations increase surface area to transmit tensile force safely from muscle to collagen.',
+          'Tendons are **hypovascular** (slow healing!), making overuse tendinopathy and mid-substance Achilles rupture clinically common.'
         ]
       }
     ],
@@ -253,6 +343,26 @@ export const UNITS = [
           '{{Osteoblasts}}: plump cuboidal basophilic row on bone surface with eccentric nucleus & clear nucleolus; secrete {{osteoid}}.',
           '{{Osteocytes}}: star-shaped mature cells trapped inside {{lacunae}} (communicate via {{canaliculi}}).',
           '{{Osteoclasts}}: giant {{multinucleated}} acidophilic cells sitting in {{Howship’s lacunae}}; resorb bone via ruffled border (monocyte/macrophage lineage).'
+        ]
+      },
+      {
+        title: '3. Osteon Architecture & Cartilage Growth',
+        cite: 'S08 p.33–42',
+        bullets: [
+          '{{Osteon (Haversian system)}}: concentric lamellae surrounding a longitudinal **Haversian canal** (vessels & nerves); transverse **Volkmann’s canals** interconnect adjacent osteons.',
+          '**Cartilage growth**: {{Interstitial growth}} (mitosis of existing chondrocytes → isogenous groups, from inside) vs. {{Appositional growth}} (chondroblasts from inner perichondrium, adding new layers to surface).',
+          '**Intramembranous vs. Endochondral ossification**: flat skull bones & clavicle form directly from mesenchyme (intramembranous); long bones replace a **hyaline cartilage template** (endochondral).'
+        ]
+      }
+    ],
+    tables: [
+      {
+        title: 'Three Types of Cartilage Comparison',
+        headers: ['Type', 'Collagen / Fibers', 'Perichondrium', 'Key Locations'],
+        rows: [
+          ['Hyaline', 'Type II (glassy matrix)', 'Yes (except articular)', 'Trachea, ribs, articular surfaces'],
+          ['Elastic', 'Type II + Elastic fibers', 'Yes', 'Pinna (ear), epiglottis, Eustachian tube'],
+          ['Fibrocartilage', 'Type I + II (dense rows)', 'NO', 'IV discs, pubic symphysis, menisci']
         ]
       }
     ],

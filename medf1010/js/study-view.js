@@ -1,6 +1,6 @@
 // MEDF1010 Lecture-First Study View: Horizontal Chapter Strip, Slide-Grounded Notes, Export PDF & Native 3D/2D
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
-import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
 import { formatStudyText, formatChunkedCore, cleanSourceRef } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 import { mountNative3DScene, mount2DLab, cleanupMedf3D } from './labs-host.js';
@@ -151,6 +151,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 
           <div class="sec-jump-strip">
             <button class="sec-jump-pill" data-jump="#sec-core">Core</button>
+            ${(lec.sections || []).length ? `<button class="sec-jump-pill" data-jump="#sec-notes">Lecture Notes</button>` : ''}
             ${(lec.scenes || []).length ? `<button class="sec-jump-pill" data-jump="#sec-3d">3D Model</button>` : ''}
             ${lec.lab2d ? `<button class="sec-jump-pill" data-jump="#sec-2d">2D Lab</button>` : ''}
             ${lec.diagramSvg ? `<button class="sec-jump-pill" data-jump="#sec-svg">Diagram</button>` : ''}
@@ -184,6 +185,30 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
                 </div>
               ` : ''}
             </section>
+          ` : ''}
+
+          ${(lec.sections || []).length ? `
+            <div id="sec-notes">
+              ${lec.sections.map(sec => `
+                <section class="note-section">
+                  <div class="note-section-head">
+                    <h3 class="note-section-title">${sec.title}</h3>
+                    ${sec.cite ? `<span class="note-cite">${sec.cite}</span>` : ''}
+                  </div>
+                  <ul class="note-bullets">
+                    ${(sec.bullets || []).map(b => `<li>${formatStudyText(b)}</li>`).join('')}
+                  </ul>
+                  ${sec.table ? `
+                    <div class="med-table-wrap" style="margin-top:12px">
+                      <table class="med-table">
+                        <thead><tr>${sec.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+                        <tbody>${sec.table.rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+                      </table>
+                    </div>
+                  ` : ''}
+                </section>
+              `).join('')}
+            </div>
           ` : ''}
 
           ${(lec.scenes || []).length ? `<section id="sec-3d" style="margin-bottom:18px"><div id="medf-inline-3d"></div></section>` : ''}
@@ -254,6 +279,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             </section>
           ` : ''}
 
+          ${renderLecturePagerHtml(LECTURES, lec.id, l => `${l.code} · ${l.title}`)}
           ${renderCrossLinksHtml('medf1010', lec.id)}
         </div>
       </div>
@@ -261,6 +287,10 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   `;
 
   const pane = container.querySelector('#medf-lecture-pane');
+  container.querySelectorAll('[data-pager-id]').forEach(b => b.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    onSelectLecture(b.dataset.pagerId);
+  }));
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
 
@@ -334,6 +364,14 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           figures: l.figures || []
         });
       }
+      (l.sections || []).forEach(sec => {
+        secs.push({
+          title: sec.title,
+          cite: sec.cite || '',
+          bullets: sec.bullets || [],
+          table: sec.table || null
+        });
+      });
       (l.tables || []).forEach(tbl => {
         secs.push({ title: tbl.title, table: tbl });
       });

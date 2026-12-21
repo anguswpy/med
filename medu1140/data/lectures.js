@@ -39,6 +39,15 @@ export const MODULES = [
           '3. {{Quality of Life}} (Beneficence, Non-maleficence, Autonomy)',
           '4. {{Contextual Features}} (Justice, law, family, culture, cost)'
         ]
+      },
+      {
+        title: 'Key Historical Milestones in Bioethics',
+        cite: 'Module 1 · LEC',
+        bullets: [
+          '**Nuremberg Code (1947)**: established **voluntary informed consent** as essential for human experimentation after WWII atrocities.',
+          '**Declaration of Helsinki (1964, WMA)**: ethical principles for medical research involving human subjects.',
+          '**Belmont Report (1979)**: articulated three research ethics pillars — **Respect for Persons, Beneficence, and Justice** (following the Tuskegee Syphilis Study).'
+        ]
       }
     ],
     tables: [
@@ -80,6 +89,7 @@ export const MODULES = [
           'In **advanced dementia**, enteral/NG tube feeding does **NOT** reliably prolong survival, prevent aspiration pneumonia, or improve comfort.',
           'Harms of tube feeding: physical restraint, agitation, discomfort, aspiration risk, loss of social enjoyment of tasting food.',
           '{{Comfort Feeding Only (CFO)}}: careful hand-feeding focused on patient comfort and human connection, stopping if signs of distress occur.',
+          '**HA Guideline on Life-Sustaining Treatment**: carefully weigh **clinical benefit vs. burden** and involve family in shared decision-making while clarifying that withholding futile care is ethically permissible.',
           'Hong Kong cultural context: families often equate food with **filial piety (Xiao)** and love — requiring empathetic communication, not blunt refusal.'
         ]
       }
@@ -109,7 +119,8 @@ export const MODULES = [
         bullets: [
           'A **competent adult** has the legal and ethical right to refuse life-saving treatment (including blood transfusion), even if death results.',
           'Clinical duty: verify capacity, explore acceptable alternatives (e.g. bloodless surgery, erythropoietin, cell salvage), and document clearly.',
-          'Exceptions & limits: autonomy may be constrained when serious **harm to others** arises (e.g. infectious public health measures, isolation/quarantine) or when capacity is absent.'
+          '**Capacity assessment elements**: Understand relevant info, Appreciate consequences to oneself, Reason through options, and Communicate a consistent choice.',
+          '**Broader applications**: **Organ donation** (valid explicit/informed consent vs. opt-out debates) and **public health limits** (autonomy may be constrained during serious **harm to others**, e.g. infectious isolation/quarantine).'
         ]
       }
     ],
@@ -128,10 +139,11 @@ export const MODULES = [
         title: 'Four Categories of Allocation Principles (Persad et al., 2009)',
         cite: 'Module 4 · Reading 1',
         bullets: [
-          '{{Treating people equally}}: lottery (random chance), first-come first-served.',
-          '{{Favouring the worst-off (Prioritarianism)}}: sickest first, youngest first.',
-          '{{Maximising total benefits (Utilitarianism)}}: saving the most lives, saving the most life-years / QALYs.',
-          '{{Promoting social usefulness}}: instrumental value (e.g. frontline workers during a pandemic), reciprocity (past contribution).'
+          '{{Treating people equally}}: **lottery** (random chance), **first-come first-served**.',
+          '{{Favouring the worst-off (Prioritarianism)}}: **sickest first**, **youngest first**.',
+          '{{Maximising total benefits (Utilitarianism)}}: **saving the most lives**, **saving the most life-years / QALYs**.',
+          '{{Promoting social usefulness}}: **instrumental value** (e.g. frontline workers during a pandemic), **reciprocity** (rewarding past contribution).',
+          'Note: Persad et al. argue for the **Complete Lives System** (combining youngest-first, prognosis, save the most lives, lottery, and instrumental value).'
         ]
       },
       {
@@ -183,7 +195,7 @@ export const MODULES = [
         bullets: [
           '{{Implicit bias}} operates **unconsciously**, affecting clinical empathy, pain management, and diagnostic anchoring — even among well-intentioned clinicians.',
           'Survey finding cited in lecture: ~75% of first-year medical students exhibited implicit **anti-fat bias**.',
-          'Mitigation: perspective-taking, structured clinical checklists, humility, and actively checking assumptions.'
+          '**Practical mitigation strategies**: **perspective-taking** (imagining the patient’s lived experience), **individuation** (seeing unique traits instead of group stereotypes), **counter-stereotypic imaging**, structured clinical checklists, and cultural humility.'
         ]
       }
     ],
@@ -203,8 +215,8 @@ export const MODULES = [
         cite: 'Module 6 · LEC',
         bullets: [
           'The Four Principles act as **mid-level tools**; moral theories explain *why* an action is right or wrong when principles conflict.',
-          '{{Consequentialism / Utilitarianism}}: judges actions purely by **outcomes** (maximising total well-being / minimising harm).',
-          '{{Deontology (Kant)}}: judges actions by **moral duty & rules** — never treat a person *merely as a means* to an end.'
+          '{{Consequentialism / Utilitarianism}}: judges actions purely by **outcomes** (**Act Utilitarianism** evaluates each individual act; **Rule Utilitarianism** follows rules that generally maximise well-being).',
+          '{{Deontology (Kant)}}: judges actions by **moral duty & rules** — follow the **Universalizability** test and **Humanity formula** (*never treat a person merely as a means to an end*).'
         ]
       },
       {
@@ -252,9 +264,10 @@ export const MODULES = [
         title: 'Genetic Risk Dilemma (BRCA1/2 Mutation)',
         cite: 'Module 7 · TUT',
         bullets: [
-          'Inherited **BRCA1/2** mutations elevate cancer risk, creating tension between the index patient’s privacy and blood relatives’ **right to know** (and **right NOT to know**).',
-          'For **adult relatives (e.g. 25-year-old)**: actionable screening/prevention exists — encourage voluntary family disclosure first before even considering any breach.',
-          'For **minors (e.g. 16-year-old)**: testing/disclosure is usually deferred until adulthood unless immediate childhood medical intervention changes management — protecting the child’s **future autonomy**.'
+          'Inherited **BRCA1/2** mutations carry substantially elevated lifetime **breast and ovarian cancer risk** (high penetrance, autosomal dominant — 50% chance to first-degree relatives).',
+          'Creates tension between the index patient’s privacy and blood relatives’ **right to know** (and **right NOT to know**).',
+          'For **adult relatives (e.g. 25-year-old)**: actionable screening/prevention exists — encourage **voluntary, supported family disclosure** first before even considering any breach.',
+          'For **minors (e.g. 16-year-old)**: predictive testing/disclosure is usually deferred until adulthood unless immediate childhood medical intervention changes management — protecting the child’s **open future / future autonomy**.'
         ]
       }
     ],

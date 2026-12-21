@@ -1,13 +1,17 @@
 // Rich Contextual Search Index for MEDF1010
 import { LECTURES } from './lectures-index.js';
 
-const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+const clean = (s) => String(s || '').replace(/\{\{|\}\}|\*\*/g, '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 
 function buildLectureSections(l) {
   const c = l.concept || {};
   const list = [];
   if (c.summary) list.push({ label: 'Overview', text: clean(c.summary) });
   if (c.core) list.push({ label: c.title || 'Core', text: clean(c.core) });
+  (l.sections || []).forEach(sec => {
+    const flat = (sec.bullets || []).map(clean).join(' ');
+    if (flat) list.push({ label: clean(sec.title), text: flat });
+  });
   if (c.mechanism) list.push({ label: 'Mechanism', text: clean(c.mechanism) });
   if (c.clinical) list.push({ label: 'Clinical', text: clean(c.clinical) });
   if (c.traps) list.push({ label: 'Exam Trap', text: clean(c.traps) });

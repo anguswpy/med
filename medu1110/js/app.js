@@ -5,7 +5,7 @@ import { mountShell } from '../../shared/js/shell.js';
 import { UNITS } from '../data/units-index.js';
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
-import { renderStudyView } from './study-view.js';
+import { renderStudyView, cleanupStudyView } from './study-view.js';
 import { renderPracticeView } from './practice-view.js';
 
 const courseMeta = COURSES.find(c => c.id === 'medu1110');
@@ -113,6 +113,7 @@ function syncHash(hash, replace = false) {
 }
 
 async function switchTab(tab, opts = {}) {
+  if (tab !== 'study') cleanupStudyView();
   await cleanup3DIfLeaving(tab);
   currentTab = tab;
   shell.setActiveTab(tab);

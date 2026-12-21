@@ -1,6 +1,6 @@
 // MEDU1110 Lecture-First Study View: Horizontal Chapter Strip, Lecture Figures, Export PDF & Split Assist
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
-import { renderCrossLinksHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
@@ -202,6 +202,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           <div id="sec-notes">${sectionsHtml}</div>
           ${seniorHtml}
           ${renderCrossLinksHtml('medu1110', unit.id)}
+          ${renderLecturePagerHtml(UNITS, unit.id, u => `${u.id} · ${u.shortTitle}`)}
         </div>
       </div>
 
@@ -224,6 +225,9 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   container.querySelectorAll('[data-unit]').forEach(btn => {
     btn.addEventListener('click', () => onSelectUnit(btn.dataset.unit));
+  });
+  container.querySelectorAll('[data-pager-id]').forEach(btn => {
+    btn.addEventListener('click', () => onSelectUnit(btn.dataset.pagerId));
   });
 
   const rail = container.querySelector('.chapter-pill-rail');
@@ -376,4 +380,13 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     );
     if (match) openAssist(match);
   }
+}
+
+export function cleanupStudyView() {
+  if (activeScrollHandler) {
+    window.removeEventListener('scroll', activeScrollHandler);
+    activeScrollHandler = null;
+  }
+  activePaneEl = null;
+  activeBlurBtnEl = null;
 }
