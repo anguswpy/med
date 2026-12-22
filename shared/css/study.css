@@ -1277,6 +1277,7 @@ html.dark .schematic-frame {
 /* Progressive-Disclosure Deep Dive / Slide ID Drawers */
 .deep-dive-drawer {
   margin: 14px 0 18px;
+  scroll-margin-top: 68px;
   border: 1px solid var(--border-rule);
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
