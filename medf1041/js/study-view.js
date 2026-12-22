@@ -2,6 +2,7 @@
 import { MODULES, MODULES_BY_ID, INLINE_EXAMPLES } from '../data/modules.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
+import { renderModeToggleHtml, renderLearnPrimerHtml, bindModeToggle } from '../../shared/js/learn-mode.js';
 
 let recallHide = false;
 let showBeyond = false;
@@ -241,6 +242,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
           ${flowHtml}
 
           <div class="sec-jump-strip">
+            ${renderModeToggleHtml()}
             ${beyondCount ? `<button class="btn btn-sm ${showBeyond ? 'btn-primary' : 'btn-secondary'}" id="btn-beyond-toggle">${showBeyond ? 'Hide' : 'Show'} Beyond Revision (+${beyondCount})</button>` : ''}
             <button class="btn btn-sm ${expandAllCtx ? 'btn-primary' : 'btn-secondary'}" id="btn-ctx-toggle">${expandAllCtx ? 'Collapse Context' : 'Expand Context'}</button>
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle">${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}</button>
@@ -248,6 +250,8 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
             <button class="btn btn-sm btn-secondary" id="btn-export-pdf" style="margin-left:auto">Export PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-drill-lec">Practice ${mod.num}</button>
           </div>
+
+          ${renderLearnPrimerHtml('medf1041', mod.id)}
 
           <div id="sec-notes">${revHtml}</div>
           ${beyondHtml}
@@ -260,6 +264,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
   `;
 
   const pane = container.querySelector('#medf41-lecture-pane');
+  bindModeToggle(container);
   container.querySelectorAll('[data-pager-id]').forEach(b => b.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     onSelectLecture(b.dataset.pagerId);

@@ -137,6 +137,13 @@ export function mountShell({
               ${s.theme !== 'light' ? `${ICONS.moon}<span>Dark</span>` : `${ICONS.sun}<span>Light</span>`}
             </button>
           </div>
+          <div class="settings-row">
+            <span>Study Mode</span>
+            <div class="mode-seg-toggle" role="group" aria-label="Study depth mode">
+              <button type="button" class="mode-seg-btn ${s.studyMode === 'learn' ? 'is-active' : ''}" data-set-mode="learn">Learn</button>
+              <button type="button" class="mode-seg-btn ${s.studyMode !== 'learn' ? 'is-active' : ''}" data-set-mode="revise">Revise</button>
+            </div>
+          </div>
           <div class="settings-divider"></div>
           <label class="settings-row">
             <span>Review Retention</span>
@@ -272,6 +279,9 @@ export function mountShell({
     const cur = getSettings();
     updateSettings({ theme: cur.theme === 'light' ? 'dark' : 'light' });
   });
+  header.querySelectorAll('[data-set-mode]').forEach(btn => {
+    btn.addEventListener('click', () => updateSettings({ studyMode: btn.dataset.setMode }));
+  });
   header.querySelector('#set-retention').addEventListener('change', e => updateSettings({ retention: parseFloat(e.target.value) }));
   header.querySelector('#set-goal').addEventListener('change', e => updateSettings({ dailyGoal: parseInt(e.target.value, 10) }));
   header.querySelectorAll('[data-exam-date]').forEach(inp => {
@@ -343,6 +353,8 @@ export function mountShell({
     if (themeBtn) {
       themeBtn.innerHTML = cur.theme !== 'light' ? `${ICONS.moon}<span>Dark</span>` : `${ICONS.sun}<span>Light</span>`;
     }
+    const mode = cur.studyMode === 'learn' ? 'learn' : 'revise';
+    header.querySelectorAll('[data-set-mode]').forEach(b => b.classList.toggle('is-active', b.dataset.setMode === mode));
     updateHud();
   });
 

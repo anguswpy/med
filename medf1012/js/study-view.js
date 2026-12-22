@@ -3,6 +3,7 @@ import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
+import { renderModeToggleHtml, renderLearnPrimerHtml, bindModeToggle } from '../../shared/js/learn-mode.js';
 import { mountPhysiologyLab } from './labs-engine.js';
 
 let recallHide = false;
@@ -97,12 +98,15 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
             ${(lec.figures || []).length ? `<button class="sec-jump-pill" data-jump="#sec-figures">Figures</button>` : ''}
             ${(lec.tables || []).length ? `<button class="sec-jump-pill" data-jump="#sec-tables">Tables</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-traps">Exam Traps</button>
+            ${renderModeToggleHtml()}
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" style="margin-left:auto">
               ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
             </button>
             <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Export PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-drill-lec">Practice ${lec.num}</button>
           </div>
+
+          ${renderLearnPrimerHtml('medf1012', lec.id)}
 
           <div id="sec-notes">${sectionsHtml}</div>
           ${lec.deepDive ? `
@@ -153,6 +157,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
 
   if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
   const pane = container.querySelector('#medf12-lecture-pane');
+  bindModeToggle(container);
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
   keyHandler = (e) => {

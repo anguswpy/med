@@ -3,6 +3,7 @@ const SETTINGS_KEY = 'med_settings_v1';
 
 const DEFAULTS = {
   theme: 'dark',
+  studyMode: 'revise',
   railCollapsed: false,
   retention: 0.9,
   dailyGoal: 50,
@@ -20,6 +21,7 @@ export function getSettings() {
 export function applySettings(s = getSettings()) {
   const isDark = s.theme !== 'light';
   document.documentElement.classList.toggle('dark', isDark);
+  document.documentElement.dataset.studyMode = s.studyMode === 'learn' ? 'learn' : 'revise';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#090C10' : '#F6F5F1');
   try {

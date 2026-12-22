@@ -3,6 +3,7 @@ import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
+import { renderModeToggleHtml, renderLearnPrimerHtml, bindModeToggle } from '../../shared/js/learn-mode.js';
 
 let recallHide = false;
 let activePaneEl = null;
@@ -164,6 +165,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             ${simTool ? `<button class="sec-jump-pill" data-jump="#sec-lab">Lab</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-notes">Notes</button>
             <button class="sec-jump-pill" data-jump="#sec-practical">Practical</button>
+            ${renderModeToggleHtml()}
             ${split3dTool ? `<button class="btn btn-sm btn-secondary" id="btn-split-3d" style="margin-left:auto">Split 3D</button>` : ''}
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" ${split3dTool ? '' : 'style="margin-left:auto"'}>
               ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
@@ -171,6 +173,8 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Export PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-quiz-unit">Practice Unit ${unit.id}</button>
           </div>
+
+          ${renderLearnPrimerHtml('medu1110', unit.id)}
 
           ${outcomesHtml}
           ${radarHtml}
@@ -197,6 +201,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   `;
 
   const pane = container.querySelector('#medu-lecture-pane');
+  bindModeToggle(container);
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
 
