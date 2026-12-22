@@ -209,9 +209,15 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       summary: u.tagline,
       outcomes: [],
       radar: [],
-      sections: (u.sections || []).map(s => ({ title: s.title, cite: s.cite || '', bullets: s.bullets || [], figures: [] })),
+      sections: [
+        ...(u.sections || []).map((s, idx) => ({ title: s.title, cite: s.cite || '', bullets: s.bullets || [], figures: idx === 0 ? (u.figures || []) : [] })),
+        ...(u.tables || []).map(t => ({ title: t.title, table: t }))
+      ],
       diagrams: [],
-      callouts: u.traps ? [{ kind: 'trap', title: 'Spot Test Trap', body: u.traps }] : []
+      callouts: [
+        ...(u.slideGuide ? [{ kind: 'pearl', title: `Slide ID Guide: ${u.slideGuide.title}`, bullets: u.slideGuide.steps || [] }] : []),
+        ...(u.traps ? [{ kind: 'trap', title: 'Spot Test Trap', body: u.traps }] : [])
+      ]
     }));
     openPdfExportModal({ courseCode: 'MEDU1131', items: pdfItems, currentId: unit.id });
   });

@@ -154,7 +154,10 @@ export function renderStudyView(container, { moduleId = 'M1', onSelectModule, on
       courseCode: 'MEDU1140',
       items: MODULES.map(m => ({
         id: m.id, badge: m.num, title: m.title, summary: m.summary, outcomes: [], radar: [],
-        sections: m.sections.map(s => ({ title: s.title, cite: s.cite || '', bullets: s.bullets, figures: [] })),
+        sections: [
+          ...m.sections.map((s, idx) => ({ title: s.title, cite: s.cite || '', bullets: s.bullets, figures: idx === 0 ? (m.figures || []) : [] })),
+          ...(m.tables || []).map(t => ({ title: t.title, table: t }))
+        ],
         diagrams: [],
         callouts: m.takeaway ? [{ kind: 'pearl', title: 'Core Takeaway', body: m.takeaway }] : []
       })),

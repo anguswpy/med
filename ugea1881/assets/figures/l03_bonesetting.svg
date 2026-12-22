@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif">
+  <rect width="960" height="540" rx="16" fill="#10151C" stroke="#243040" stroke-width="2"/>
+  <text x="480" y="48" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">Eight Methods of Bone Setting (Yizong Jinjian)</text>
+  <text x="480" y="74" text-anchor="middle" fill="#9FB0C2" font-size="13">Orthopedics &amp; Traumatology (O&amp;T) — Core Diagnostic, Reduction &amp; Soft-Tissue Techniques</text>
+
+  <!-- Row 1: Assessment & Reduction -->
+  <text x="480" y="114" text-anchor="middle" fill="#EAC06B" font-size="13" font-weight="700" letter-spacing="0.06em">BONE ASSESSMENT &amp; REDUCTION (METHODS 1–4)</text>
+  <g transform="translate(44,132)">
+    <rect width="204" height="148" rx="12" fill="#17202A" stroke="#5CD6EB" stroke-width="2"/>
+    <text x="102" y="42" text-anchor="middle" fill="#5CD6EB" font-size="26" font-weight="700">摸 Mo</text>
+    <text x="102" y="72" text-anchor="middle" fill="#F2F5F7" font-size="14" font-weight="600">Palpate / Feel</text>
+    <text x="102" y="100" text-anchor="middle" fill="#9FB0C2" font-size="12">Assess injury site,</text>
+    <text x="102" y="118" text-anchor="middle" fill="#9FB0C2" font-size="12">tenderness &amp; alignment</text>
+  </g>
+  <g transform="translate(267,132)">
+    <rect width="204" height="148" rx="12" fill="#17202A" stroke="#F88379" stroke-width="2"/>
+    <text x="102" y="42" text-anchor="middle" fill="#F88379" font-size="26" font-weight="700">接 Jie</text>
+    <text x="102" y="72" text-anchor="middle" fill="#F2F5F7" font-size="14" font-weight="600">Join Together</text>
+    <text x="102" y="100" text-anchor="middle" fill="#9FB0C2" font-size="12">Bring separated</text>
+    <text x="102" y="118" text-anchor="middle" fill="#9FB0C2" font-size="12">fracture ends together</text>
+  </g>
+  <g transform="translate(490,132)">
+    <rect width="204" height="148" rx="12" fill="#17202A" stroke="#EAC06B" stroke-width="2"/>
+    <text x="102" y="42" text-anchor="middle" fill="#EAC06B" font-size="26" font-weight="700">端 Duan</text>
+    <text x="102" y="72" text-anchor="middle" fill="#F2F5F7" font-size="14" font-weight="600">Straighten / Set</text>
+    <text x="102" y="100" text-anchor="middle" fill="#9FB0C2" font-size="12">Realign angulated</text>
+    <text x="102" y="118" text-anchor="middle" fill="#9FB0C2" font-size="12">fractures &amp; dislocations</text>
+  </g>
+  <g transform="translate(713,132)">
+    <rect width="204" height="148" rx="12" fill="#17202A" stroke="#5CD0AF" stroke-width="2"/>
+    <text x="102" y="42" text-anchor="middle" fill="#5CD0AF" font-size="26" font-weight="700">提 Ti</text>
+    <text x="102" y="72" text-anchor="middle" fill="#F2F5F7" font-size="14" font-weight="600">Lift Up</text>
+    <text x="102" y="100" text-anchor="middle" fill="#9FB0C2" font-size="12">Elevate depressed or</text>
+    <text x="102" y="118" text-anchor="middle" fill="#9FB0C2" font-size="12">sunken bone fragments</text>
+  </g>
+
+  <!-- Row 2: Soft-Tissue Methods -->
+  <text x="480" y="328" text-anchor="middle" fill="#5CD0AF" font-size="13" font-weight="700" letter-spacing="0.06em">SOFT-TISSUE &amp; SWELLING RELIEF (METHODS 5–8)</text>
+  <g transform="translate(44,346)">
+    <rect width="204" height="128" rx="12" fill="#132220" stroke="#334355"/>
+    <text x="102" y="44" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">按 An</text>
+    <text x="102" y="78" text-anchor="middle" fill="#5CD0AF" font-size="13" font-weight="600">Pressing</text>
+    <text x="102" y="100" text-anchor="middle" fill="#9FB0C2" font-size="12">Gentle downward hold</text>
+  </g>
+  <g transform="translate(267,346)">
+    <rect width="204" height="128" rx="12" fill="#132220" stroke="#334355"/>
+    <text x="102" y="44" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">摩 Mo</text>
+    <text x="102" y="78" text-anchor="middle" fill="#5CD0AF" font-size="13" font-weight="600">Rubbing</text>
+    <text x="102" y="100" text-anchor="middle" fill="#9FB0C2" font-size="12">Disperses swelling</text>
+  </g>
+  <g transform="translate(490,346)">
+    <rect width="204" height="128" rx="12" fill="#132220" stroke="#334355"/>
+    <text x="102" y="44" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">推 Tui</text>
+    <text x="102" y="78" text-anchor="middle" fill="#5CD0AF" font-size="13" font-weight="600">Pushing</text>
+    <text x="102" y="100" text-anchor="middle" fill="#9FB0C2" font-size="12">Moves Qi &amp; stasis</text>
+  </g>
+  <g transform="translate(713,346)">
+    <rect width="204" height="128" rx="12" fill="#132220" stroke="#334355"/>
+    <text x="102" y="44" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">拿 Na</text>
+    <text x="102" y="78" text-anchor="middle" fill="#5CD0AF" font-size="13" font-weight="600">Grasping</text>
+    <text x="102" y="100" text-anchor="middle" fill="#9FB0C2" font-size="12">Lifts soft tissue</text>
+  </g>
+  <text x="480" y="506" text-anchor="middle" fill="#9FB0C2" font-size="12">3 Registered HK CM Streams: General Practice · Acupuncture · Bone-Setting</text>
+</svg>

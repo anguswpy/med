@@ -1,5 +1,5 @@
 // MEDF1012 Course Router & Overview
-import { COURSES } from '../../shared/js/registry.js';
+import { COURSES, resolveCourseHref } from '../../shared/js/registry.js';
 import { CourseStore } from '../../shared/js/fsrs.js';
 import { mountShell } from '../../shared/js/shell.js';
 import { LECTURES } from '../data/lectures-index.js';
@@ -43,7 +43,12 @@ function renderOverview() {
   const mistakes = store.getMistakeIds();
   const mastered = Object.values(store.state.cards).filter(c => c.s >= 3).length;
 
-  const cardsHtml = LECTURES.map(l => `
+  const cardsHtml = LECTURES.map(l => {
+    const lItems = [...MCQS.filter(m => m.topicId === l.id), ...SAQS.filter(s => s.topicId === l.id)];
+    const lMastered = lItems.filter(i => store.state.cards[i.id]?.s >= 3).length;
+    const lMistakes = lItems.filter(i => store.state.mistakes[i.id]).length;
+    const pct = lItems.length ? Math.round((lMastered / lItems.length) * 100) : 0;
+    return `
     <article class="unit-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <span class="pill pill-accent">${l.num}</span>
@@ -51,12 +56,19 @@ function renderOverview() {
       </div>
       <h3 class="display" style="margin:2px 0 0;font-size:1.15rem">${l.title}</h3>
       <p style="margin:0;font-size:.84rem;color:var(--ink-secondary)">${l.summary}</p>
+      <div class="ch-mastery-wrap">
+        <div class="ch-mastery-track"><div class="ch-mastery-fill" style="width:${pct}%"></div></div>
+        <div class="ch-mastery-meta mono">
+          <span>${lMastered}/${lItems.length} mastered</span>
+          ${lMistakes ? `<span class="ch-mistake-tag">${lMistakes} mistake${lMistakes > 1 ? 's' : ''}</span>` : ''}
+        </div>
+      </div>
       <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px">
         <button class="btn btn-sm btn-primary" data-open-lec="${l.id}">Lecture</button>
         <button class="btn btn-sm btn-secondary" data-drill-lec="${l.id}">Practice</button>
       </div>
-    </article>
-  `).join('');
+    </article>`;
+  }).join('');
 
   main.innerHTML = `
     <div style="max-width:1100px;margin:0 auto;padding:38px 20px 64px">
@@ -170,7 +182,7 @@ function handleHash() {
     let fromHref = null, fromLabel = null;
     if (from && from.includes(':')) {
       const [c, u] = from.split(':');
-      fromHref = `/${c}/#${c === 'medu1110' || c === 'medu1131' ? 'unit' : 'lecture'}/${u}`;
+      fromHref = resolveCourseHref(c, u);
       fromLabel = `${c.toUpperCase()} ${u}`;
     }
     switchTab('study', { lecture: currentLecture, section: sec || null, fromHref, fromLabel, fromHash: true });

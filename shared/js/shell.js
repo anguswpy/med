@@ -154,6 +154,14 @@ export function mountShell({
               <option value="100" ${s.dailyGoal === 100 ? 'selected' : ''}>100 XP</option>
             </select>
           </label>
+          <details class="settings-dates">
+            <summary><span>Exam Dates</span><span style="opacity:.6">▾</span></summary>
+            <div class="settings-dates-body">
+              <label class="settings-row"><span>MEDU1110</span><input type="date" data-exam-date="medu1110" value="${s.examDates?.medu1110 || ''}" /></label>
+              <label class="settings-row"><span>MEDF1010</span><input type="date" data-exam-date="medf1010" value="${s.examDates?.medf1010 || ''}" /></label>
+              <label class="settings-row"><span>MEDF1041</span><input type="date" data-exam-date="medf1041" value="${s.examDates?.medf1041 || ''}" /></label>
+            </div>
+          </details>
           <div class="settings-divider"></div>
           <div class="settings-actions">
             <button id="set-export" class="btn btn-sm btn-secondary" style="flex:1">Export</button>
@@ -266,6 +274,19 @@ export function mountShell({
   });
   header.querySelector('#set-retention').addEventListener('change', e => updateSettings({ retention: parseFloat(e.target.value) }));
   header.querySelector('#set-goal').addEventListener('change', e => updateSettings({ dailyGoal: parseInt(e.target.value, 10) }));
+  header.querySelectorAll('[data-exam-date]').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const cur = getSettings();
+      const examDates = { ...(cur.examDates || {}) };
+      if (inp.value) examDates[inp.dataset.examDate] = inp.value;
+      else delete examDates[inp.dataset.examDate];
+      updateSettings({ examDates });
+    });
+  });
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
 
   header.querySelector('#set-export').addEventListener('click', () => {
     const blob = new Blob([exportAllProgress()], { type: 'application/json' });

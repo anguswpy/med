@@ -66,6 +66,7 @@ export const LECTURES = [
     title: 'Acupuncture, Meridian System & Safety',
     summary: 'Channels (Jing) vs Collaterals (Luo), 12 regular meridians (3 Yin / 3 Yang), 8 extraordinary vessels, Deqi & needling safety.',
     flow: ['Jing vs Luo', '12 Regular Meridians', '8 Extra Vessels', 'Acupuncture Safety'],
+    figures: [{ src: './assets/figures/l02_meridians.svg', caption: 'Twelve Regular Meridians (Yin Medial vs. Yang Lateral) & Classic Acupoints' }],
     sections: [
       {
         title: 'Channels (Jing) vs. Collaterals (Luo)',
@@ -122,6 +123,7 @@ export const LECTURES = [
     title: 'Bone Setting (O&T) & Tuina Manipulation',
     summary: 'Three HK registered CM streams, 8 methods of bone setting (Yizong Jinjian), fracture management & history of Tuina.',
     flow: ['3 HK CM Streams', '8 Bone-Setting Methods', 'Tuina History', 'Safety & Indications'],
+    figures: [{ src: './assets/figures/l03_bonesetting.svg', caption: 'Eight Methods of Bone Setting (Yizong Jinjian) — Structural & Soft-Tissue' }],
     sections: [
       {
         title: 'Bone Setting as Chinese Medicine O&T',
@@ -182,6 +184,7 @@ export const LECTURES = [
     title: 'Mind-Body Self-Care, Brainwaves & Baduanjin',
     summary: 'Brainwave bands (Alpha/Theta/Beta/Gamma/Delta), Baduanjin 8 movements mapped to organs, Wuqinxi & Six Healing Sounds (Liuzijue).',
     flow: ['Brainwave Bands', 'Alpha Benefits', 'Baduanjin 8 Moves', 'Wuqinxi & Liuzijue'],
+    figures: [{ src: './assets/figures/l04_baduanjin.svg', caption: 'Baduanjin Eight Movements & Brainwave Frequency Bands' }],
     sections: [
       {
         title: 'Mind-Body Interaction & Brainwaves',

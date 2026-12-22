@@ -134,6 +134,7 @@ export const MODULES = [
     title: 'Justice: Resource Allocation in Healthcare',
     summary: 'Distributive fairness under scarcity, Persad et al. (2009) allocation principles, ventilator triage & moral limits of each criterion.',
     flow: ['Scarcity Reality', 'Persad et al. Criteria', 'Ventilator Triage', 'Evaluating Fairness'],
+    figures: [{ src: './assets/figures/m04_allocation.svg', caption: 'Persad et al. (2009) Resource Allocation Framework & Complete Lives System' }],
     caseId: 'case-ventilator',
     sections: [
       {
@@ -209,6 +210,7 @@ export const MODULES = [
     title: 'Moral Theories in Biomedical Ethics',
     summary: 'Consequentialism (Utilitarianism), Deontology (Kantian duty), Care Ethics & Narrative Ethics — applied via healthcare trolley cases.',
     flow: ['Principles vs Theories', 'Utilitarianism', 'Deontology', 'Care & Narrative Ethics'],
+    figures: [{ src: './assets/figures/m06_theories.svg', caption: 'Core Moral Theories Compared & Applied to the Transplant Case' }],
     caseId: 'case-trolley',
     sections: [
       {

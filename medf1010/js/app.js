@@ -1,14 +1,15 @@
 // MEDF1010 Course Router & Overview
-import { COURSES } from '../../shared/js/registry.js';
+import { COURSES, resolveCourseHref } from '../../shared/js/registry.js';
 import { CourseStore } from '../../shared/js/fsrs.js';
 import { mountShell } from '../../shared/js/shell.js';
 import { LECTURES } from '../data/lectures-index.js';
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
-import { renderStudyView } from './study-view.js';
-import { renderPracticeView } from './practice-view.js';
+import { MEDF_MCQS } from '../data/mcqs.js';
+import { renderStudyView, cleanupStudyView } from './study-view.js';
+import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
 import { cleanupMedf3D } from './labs-host.js';
 
-const ALL_ITEMS = [...BASE_ITEMS, ...EXTRA_SAQ_ITEMS];
+const ALL_ITEMS = [...MEDF_MCQS, ...BASE_ITEMS, ...EXTRA_SAQ_ITEMS];
 const courseMeta = COURSES.find(c => c.id === 'medf1010');
 const store = new CourseStore(courseMeta.storageKey, courseMeta.legacyKey);
 const main = document.getElementById('course-root');
@@ -33,7 +34,12 @@ function renderOverview() {
   const mistakes = store.getMistakeIds();
   const mastered = Object.values(store.state.cards).filter(c => c.s >= 3).length;
 
-  const cardsHtml = LECTURES.map(l => `
+  const cardsHtml = LECTURES.map(l => {
+    const chItems = ALL_ITEMS.filter(i => i.topicId === l.id);
+    const chMastered = chItems.filter(i => store.state.cards[i.id]?.s >= 3).length;
+    const chMistakes = chItems.filter(i => store.state.mistakes[i.id]).length;
+    const pct = chItems.length ? Math.round((chMastered / chItems.length) * 100) : 0;
+    return `
     <article class="unit-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <span class="pill pill-accent">${(l.code || l.id).replace(/^L/i, '').padStart(2, '0')}</span>
@@ -41,12 +47,19 @@ function renderOverview() {
       </div>
       <h3 class="display" style="margin:2px 0 0;font-size:1.15rem">${l.title}</h3>
       <p style="margin:0;font-size:.84rem;color:var(--ink-secondary)">${l.concept?.summary || ''}</p>
+      <div class="ch-mastery-wrap">
+        <div class="ch-mastery-track"><div class="ch-mastery-fill" style="width:${pct}%"></div></div>
+        <div class="ch-mastery-meta mono">
+          <span>${chMastered}/${chItems.length} mastered</span>
+          ${chMistakes ? `<span class="ch-mistake-tag">${chMistakes} mistake${chMistakes > 1 ? 's' : ''}</span>` : ''}
+        </div>
+      </div>
       <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px">
         <button class="btn btn-sm btn-primary" data-open-lec="${l.id}">Lecture</button>
         <button class="btn btn-sm btn-secondary" data-drill-lec="${l.id}">Practice</button>
       </div>
-    </article>
-  `).join('');
+    </article>`;
+  }).join('');
 
   main.innerHTML = `
     <div style="max-width:1100px;margin:0 auto;padding:38px 20px 64px">
@@ -101,6 +114,8 @@ function syncHash(hash, replace = false) {
 }
 
 function switchTab(tab, opts = {}) {
+  if (tab !== 'study') cleanupStudyView();
+  if (tab !== 'practice') cleanupPracticeView();
   if (tab !== 'study' && tab !== 'tools') cleanupMedf3D();
   currentTab = tab;
   shell.setActiveTab(tab);
@@ -157,8 +172,8 @@ function handleHash() {
     let fromLabel = null;
     if (from && from.includes(':')) {
       const [c, u] = from.split(':');
-      fromHref = `/${c}/#unit/${u}`;
-      fromLabel = `${c.toUpperCase()} Unit ${u}`;
+      fromHref = resolveCourseHref(c, u);
+      fromLabel = `${c.toUpperCase()} ${u}`;
     }
     switchTab('study', {
       lecture: currentLecture,

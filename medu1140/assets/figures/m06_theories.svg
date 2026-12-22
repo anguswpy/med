@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif">
+  <rect width="960" height="540" rx="16" fill="#10151C" stroke="#243040" stroke-width="2"/>
+  <text x="480" y="48" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">Core Moral Theories in Biomedical Ethics</text>
+  <text x="480" y="74" text-anchor="middle" fill="#9FB0C2" font-size="13">Complementary Lenses Explaining WHY an Action Is Right When Principles Conflict</text>
+
+  <!-- 4 Cards -->
+  <rect x="44" y="106" width="420" height="170" rx="14" fill="#16212E" stroke="#5CD6EB" stroke-width="2"/>
+  <text x="72" y="140" fill="#5CD6EB" font-size="17" font-weight="700">Utilitarianism (Consequentialism)</text>
+  <text x="72" y="170" fill="#F2F5F7" font-size="13">Judges strictly by <tspan font-weight="700">outcomes</tspan> — maximise net well-being.</text>
+  <text x="72" y="198" fill="#9FB0C2" font-size="12.5">• Act: evaluates each individual action</text>
+  <text x="72" y="218" fill="#9FB0C2" font-size="12.5">• Rule: follows rules that maximise good overall</text>
+  <text x="72" y="248" fill="#5CD6EB" font-size="12" font-weight="600">Q: Which option produces the greatest net good?</text>
+
+  <rect x="496" y="106" width="420" height="170" rx="14" fill="#2A181A" stroke="#FF857D" stroke-width="2"/>
+  <text x="524" y="140" fill="#FF857D" font-size="17" font-weight="700">Deontology (Kantian Duty)</text>
+  <text x="524" y="170" fill="#F2F5F7" font-size="13">Judges by <tspan font-weight="700">moral duty &amp; inviolable rights</tspan>.</text>
+  <text x="524" y="198" fill="#9FB0C2" font-size="12.5">• Universalizability test (act as universal law)</text>
+  <text x="524" y="218" fill="#9FB0C2" font-size="12.5">• Humanity formula: never use people as mere means</text>
+  <text x="524" y="248" fill="#FF857D" font-size="12" font-weight="600">Q: Does this respect dignity &amp; universal duty?</text>
+
+  <rect x="44" y="294" width="420" height="154" rx="14" fill="#132220" stroke="#5CD0AF" stroke-width="2"/>
+  <text x="72" y="328" fill="#5CD0AF" font-size="17" font-weight="700">Care Ethics</text>
+  <text x="72" y="358" fill="#F2F5F7" font-size="13">Centers <tspan font-weight="700">relationships, empathy &amp; vulnerability</tspan>.</text>
+  <text x="72" y="388" fill="#9FB0C2" font-size="12.5">• Prioritises context &amp; trust over rigid abstract rules</text>
+  <text x="72" y="420" fill="#5CD0AF" font-size="12" font-weight="600">Q: What best supports this patient’s relationships?</text>
+
+  <rect x="496" y="294" width="420" height="154" rx="14" fill="#23192D" stroke="#C084FC" stroke-width="2"/>
+  <text x="524" y="328" fill="#C084FC" font-size="17" font-weight="700">Narrative Ethics</text>
+  <text x="524" y="358" fill="#F2F5F7" font-size="13">Treats the patient’s <tspan font-weight="700">lived story &amp; identity</tspan> as central.</text>
+  <text x="524" y="388" fill="#9FB0C2" font-size="12.5">• Connects medical options to personal life values</text>
+  <text x="524" y="420" fill="#C084FC" font-size="12" font-weight="600">Q: What aligns with who this patient truly is?</text>
+
+  <rect x="90" y="468" width="780" height="44" rx="22" fill="#211D15" stroke="#EAC06B"/>
+  <text x="480" y="495" text-anchor="middle" fill="#EAC06B" font-size="12.5" font-weight="600">Transplant Case: Utilitarianism counts 5 saved vs 1 lost — Deontology categorically forbids sacrificing an innocent life</text>
+</svg>

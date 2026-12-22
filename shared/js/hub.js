@@ -2,6 +2,7 @@
 import { COURSES } from './registry.js';
 import { CourseStore } from './fsrs.js';
 import { mountShell } from './shell.js';
+import { getSettings } from './settings.js';
 
 mountShell({ courseId: 'hub' });
 
@@ -17,6 +18,11 @@ function getCourseStats(course) {
   return { due, mistakes, mastered };
 }
 
+let topDueCourse = null;
+let topDueCount = -1;
+let topMistakeCourse = null;
+let topMistakeCount = -1;
+
 function renderCourseCard(c) {
   const showPractice = c.hasPractice !== false;
   const st = showPractice ? getCourseStats(c) : null;
@@ -24,6 +30,8 @@ function renderCourseCard(c) {
     totalDue += st.due;
     totalMistakes += st.mistakes;
     totalMastered += st.mastered;
+    if (st.due > topDueCount) { topDueCount = st.due; topDueCourse = c; }
+    if (st.mistakes > topMistakeCount) { topMistakeCount = st.mistakes; topMistakeCourse = c; }
   }
   const sec = c.secondaryAction || { hash: '#study', label: 'Lectures & Labs' };
   return `
@@ -99,6 +107,22 @@ try {
   }
 } catch { /* ignore */ }
 
+function buildCountdownHtml() {
+  const dates = getSettings().examDates || {};
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const chips = Object.entries(dates).map(([cid, iso]) => {
+    const dt = new Date(`${iso}T00:00:00`);
+    const days = Math.round((dt - today) / 86400000);
+    if (!Number.isFinite(days) || days < 0) return '';
+    return `<span class="hub-countdown-chip">${days === 0 ? 'Today' : `${days}d`} · ${cid.toUpperCase()}</span>`;
+  }).filter(Boolean);
+  return chips.length ? `<div class="hub-countdown-row">${chips.join('')}</div>` : '';
+}
+
+const dueHref = topDueCourse ? `${topDueCourse.path}#practice` : '/medu1110/#practice';
+const mistakeHref = topMistakeCourse ? `${topMistakeCourse.path}#practice` : '/medu1110/#practice';
+
 root.innerHTML = `
   <div class="hub-container">
     <section class="hub-masthead">
@@ -109,10 +133,11 @@ root.innerHTML = `
         <p style="max-width:620px;color:var(--ink-secondary);margin:0;font-size:.98rem">
           Lecture notes, exam practice, 3D anatomy &amp; interactive labs.
         </p>
+        <div id="hub-countdown-host">${buildCountdownHtml()}</div>
       </div>
       <div class="hub-kpi-strip" aria-label="Study Queue Summary">
-        <div class="hub-kpi-cell"><span class="hub-kpi-val">${totalDue}</span><span class="hub-kpi-lbl">Due</span></div>
-        <div class="hub-kpi-cell"><span class="hub-kpi-val">${totalMistakes}</span><span class="hub-kpi-lbl">Mistakes</span></div>
+        <a class="hub-kpi-cell" href="${dueHref}" title="${topDueCourse ? `Open ${topDueCourse.code} practice (${topDueCount} due)` : 'Open practice'}"><span class="hub-kpi-val">${totalDue}</span><span class="hub-kpi-lbl">Due</span></a>
+        <a class="hub-kpi-cell" href="${mistakeHref}" title="${topMistakeCourse ? `Open ${topMistakeCourse.code} mistakes (${topMistakeCount})` : 'Open practice'}"><span class="hub-kpi-val">${totalMistakes}</span><span class="hub-kpi-lbl">Mistakes</span></a>
         <div class="hub-kpi-cell"><span class="hub-kpi-val">${totalMastered}</span><span class="hub-kpi-lbl">Mastered</span></div>
       </div>
     </section>
@@ -148,3 +173,8 @@ root.innerHTML = `
     </section>` : ''}
   </div>
 `;
+
+window.addEventListener('med:settingschange', () => {
+  const host = document.getElementById('hub-countdown-host');
+  if (host) host.innerHTML = buildCountdownHtml();
+});

@@ -1,0 +1,23 @@
+{
+  "name": "CUHK MED Study Hub",
+  "short_name": "CUHK MED",
+  "description": "CUHK MBChB Year 1 lecture notes, spaced-repetition practice, physiology labs, and 3D anatomy atlas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090C10",
+  "theme_color": "#090C10",
+  "icons": [
+    {
+      "src": "/shared/assets/cuhk-med-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/shared/assets/cuhk-med-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

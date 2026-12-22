@@ -419,3 +419,12 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
     mount2DLab(inline2d, lec.lab2d.id);
   }
 }
+
+export function cleanupStudyView() {
+  if (activeScrollHandler) {
+    window.removeEventListener('scroll', activeScrollHandler);
+    activeScrollHandler = null;
+  }
+  activePaneEl = null;
+  activeBlurBtnEl = null;
+}

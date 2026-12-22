@@ -226,9 +226,13 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
       summary: l.summary,
       outcomes: [],
       radar: [],
-      sections: (l.sections || []).map(s => ({ title: s.title, cite: s.cite || '', bullets: s.bullets || [], figures: [] })),
+      sections: [
+        ...(l.sections || []).map((s, idx) => ({ title: s.title, cite: s.cite || '', bullets: s.bullets || [], figures: idx === 0 ? (l.figures || []) : [] })),
+        ...(l.tables || []).map(t => ({ title: t.title, table: t }))
+      ],
       diagrams: [],
       callouts: [
+        ...(l.deepDive ? [{ kind: 'pearl', title: `Worked Example: ${l.deepDive.title}`, bullets: l.deepDive.steps || [] }] : []),
         ...(l.tutorialCase ? [{ kind: 'pearl', title: l.tutorialCase.title, body: l.tutorialCase.body }] : []),
         ...(l.traps ? [{ kind: 'trap', title: 'Exam Trap', body: l.traps }] : [])
       ]

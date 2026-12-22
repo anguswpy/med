@@ -66,32 +66,64 @@ function escapeHtml(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function getMatchPreview(item, q) {
-  if (!q) return escapeHtml(item.sub || '');
+function getMatchPreview(item, tokens) {
+  if (!tokens || !tokens.length) return escapeHtml(item.sub || '');
   const sources = [
     ...(item.sections || []),
     ...(item.sub ? [{ label: '', text: item.sub }] : []),
     ...(item.keywords ? [{ label: '', text: item.keywords }] : [])
   ];
+  const highlightAll = (rawSlice) => {
+    let out = escapeHtml(rawSlice);
+    for (const tok of tokens) {
+      if (!tok) continue;
+      const re = new RegExp(`(${tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      out = out.replace(re, '<mark class="cmd-hit">$1</mark>');
+    }
+    return out;
+  };
   for (const src of sources) {
     const raw = src.text || '';
-    const idx = raw.toLowerCase().indexOf(q);
+    const lower = raw.toLowerCase();
+    const idx = lower.indexOf(tokens[0]);
     if (idx === -1) continue;
     const start = Math.max(0, idx - 38);
-    const end = Math.min(raw.length, idx + q.length + 66);
-    const pre = (start > 0 ? '…' : '') + escapeHtml(raw.slice(start, idx));
-    const hit = `<mark class="cmd-hit">${escapeHtml(raw.slice(idx, idx + q.length))}</mark>`;
-    const post = escapeHtml(raw.slice(idx + q.length, end)) + (end < raw.length ? '…' : '');
+    const end = Math.min(raw.length, idx + Math.max(tokens[0].length, 24) + 74);
+    const snippet = (start > 0 ? '…' : '') + highlightAll(raw.slice(start, end)) + (end < raw.length ? '…' : '');
     const prefix = src.label ? `<strong>${escapeHtml(src.label)}</strong> · ` : '';
-    return `${prefix}${pre}${hit}${post}`;
+    return `${prefix}${snippet}`;
   }
   return escapeHtml(item.sub || '');
+}
+
+const RECENT_KEY = 'med_recent_searches_v1';
+function getRecentSearches() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    return Array.isArray(arr) ? arr.slice(0, 5) : [];
+  } catch { return []; }
+}
+function saveRecentSearch(q) {
+  const clean = String(q || '').trim();
+  if (clean.length < 2) return;
+  try {
+    const next = [clean, ...getRecentSearches().filter(x => x.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+  } catch { /* ignore */ }
 }
 
   async function renderResults() {
     const all = await loadSearchIndex();
     const q = input.value.trim().toLowerCase();
-    if (!q && scope === 'all') {
+    const tokens = q.split(/\s+/).filter(Boolean);
+    if (!tokens.length && scope === 'all') {
+      const recent = getRecentSearches();
+      const recentHtml = recent.length ? `
+        <div class="mono" style="font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted);padding:6px 10px 4px">Recent Searches</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px">
+          ${recent.map(r => `<button type="button" class="cmd-chip" data-recent-q="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}
+        </div>
+      ` : '';
       const quick = [];
       try {
         const lv = JSON.parse(localStorage.getItem('med_last_visit_v1') || 'null');
@@ -105,7 +137,7 @@ function getMatchPreview(item, q) {
       });
       currentMatches = quick;
       selectedIdx = 0;
-      resultsEl.innerHTML = `<div class="mono" style="font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted);padding:6px 10px 4px">Quick Course Jumps</div>` +
+      resultsEl.innerHTML = recentHtml + `<div class="mono" style="font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted);padding:6px 10px 4px">Quick Course Jumps</div>` +
         currentMatches.map((it, idx) => `
           <a class="cmd-item ${idx === 0 ? 'is-selected' : ''}" href="${it.href}" data-idx="${idx}">
             <span class="course-dot" style="background:${COURSE_ACCENT[it.course] || 'var(--accent)'};margin-right:8px"></span>
@@ -119,12 +151,22 @@ function getMatchPreview(item, q) {
       return;
     }
     let list = scope === 'all' ? all : all.filter(it => it.course === scope);
-    if (q) {
-      list = list.filter(it =>
-        it.title.toLowerCase().includes(q) ||
-        (it.sub || '').toLowerCase().includes(q) ||
-        (it.keywords || '').toLowerCase().includes(q)
-      );
+    if (tokens.length) {
+      const scored = [];
+      for (const it of list) {
+        const titleL = it.title.toLowerCase();
+        const subL = (it.sub || '').toLowerCase();
+        const kwL = (it.keywords || '').toLowerCase();
+        const hay = `${titleL} ${subL} ${kwL}`;
+        if (!tokens.every(t => hay.includes(t))) continue;
+        let score = 10;
+        if (titleL.includes(q)) score += 100;
+        else if (tokens.every(t => titleL.includes(t))) score += 60;
+        else if ((it.sections || []).some(s => tokens.every(t => (s.text || '').toLowerCase().includes(t)))) score += 30;
+        scored.push({ it, score });
+      }
+      scored.sort((a, b) => b.score - a.score);
+      list = scored.map(x => x.it);
     }
     currentMatches = list.slice(0, 24);
     selectedIdx = 0;
@@ -137,7 +179,7 @@ function getMatchPreview(item, q) {
         <span class="course-dot" style="background:${COURSE_ACCENT[it.course] || 'var(--accent)'};margin-right:8px"></span>
         <div style="min-width:0;flex:1">
           <div class="cmd-item-title">${escapeHtml(it.title)}</div>
-          <div class="cmd-item-sub">${getMatchPreview(it, q)}</div>
+          <div class="cmd-item-sub">${getMatchPreview(it, tokens)}</div>
         </div>
         <span class="cmd-badge">${escapeHtml(it.course.toUpperCase())} · ${escapeHtml(it.badge || it.kind)}</span>
       </a>
@@ -219,6 +261,7 @@ function getMatchPreview(item, q) {
 
   function navigateTo(href) {
     if (!href) return;
+    saveRecentSearch(input.value);
     if (navTimer) { clearTimeout(navTimer); navTimer = null; }
     const target = new URL(href, location.href);
     close();
@@ -238,6 +281,13 @@ function getMatchPreview(item, q) {
   backdrop.addEventListener('click', () => close(true));
 
   resultsEl.addEventListener('click', e => {
+    const rec = e.target.closest('[data-recent-q]');
+    if (rec) {
+      input.value = rec.dataset.recentQ;
+      renderResults();
+      input.focus();
+      return;
+    }
     const item = e.target.closest('.cmd-item');
     if (!item) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

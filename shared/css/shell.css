@@ -685,6 +685,39 @@ html.dark .tab-indicator {
   gap: 8px;
 }
 
+.settings-dates {
+  margin-top: 2px;
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  background: var(--bg-ground);
+}
+.settings-dates > summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.settings-dates > summary::-webkit-details-marker { display: none; }
+.settings-dates-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.settings-dates-body input[type="date"] {
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-rule);
+  background: var(--bg-sheet);
+  font-size: 0.74rem;
+  color: var(--ink-primary);
+}
+
 @media (max-width: 1120px) {
   .hud-chip { display: none; }
 }

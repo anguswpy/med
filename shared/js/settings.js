@@ -5,7 +5,8 @@ const DEFAULTS = {
   theme: 'dark',
   railCollapsed: false,
   retention: 0.9,
-  dailyGoal: 50
+  dailyGoal: 50,
+  examDates: {}
 };
 
 export function getSettings() {
@@ -75,7 +76,7 @@ export function clearAllData() {
     const toRemove = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && (k === SETTINGS_KEY || k === 'medf1010_theme' || k === 'med_last_visit_v1' || k.startsWith('med_progress_v2_') || k.startsWith('medu1110_') || k.startsWith('medf1010_'))) {
+      if (k && (k === SETTINGS_KEY || k === 'medf1010_theme' || k === 'med_last_visit_v1' || k === 'med_recent_searches_v1' || k.startsWith('med_progress_v2_') || k.startsWith('medu1110_') || k.startsWith('medf1010_'))) {
         toRemove.push(k);
       }
     }

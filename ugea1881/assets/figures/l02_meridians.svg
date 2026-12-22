@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif">
+  <rect width="960" height="540" rx="16" fill="#10151C" stroke="#243040" stroke-width="2"/>
+  <text x="480" y="48" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">12 Regular Meridians: Yin vs. Yang Channels</text>
+  <text x="480" y="74" text-anchor="middle" fill="#9FB0C2" font-size="13">Jing (Channels): deep, vertical main pathways · Luo (Collaterals): superficial, horizontal branches</text>
+
+  <rect x="44" y="106" width="420" height="278" rx="14" fill="#141F2B" stroke="#5CD6EB" stroke-width="2"/>
+  <text x="254" y="142" text-anchor="middle" fill="#5CD6EB" font-size="19" font-weight="700">6 YIN Meridians (Medial)</text>
+  <text x="254" y="166" text-anchor="middle" fill="#9FB0C2" font-size="12.5">5 Zang Organs + Pericardium · Inner Limb / Chest / Abdomen</text>
+  <rect x="74" y="190" width="360" height="72" rx="10" fill="#172836"/>
+  <text x="254" y="216" text-anchor="middle" fill="#5CD6EB" font-size="13" font-weight="700">HAND (UPPER)</text>
+  <text x="254" y="242" text-anchor="middle" fill="#F2F5F7" font-size="13.5">Lung (Taiyin) · Pericardium (Jueyin) · Heart (Shaoyin)</text>
+  <rect x="74" y="280" width="360" height="72" rx="10" fill="#172836"/>
+  <text x="254" y="306" text-anchor="middle" fill="#5CD6EB" font-size="13" font-weight="700">FOOT (LOWER)</text>
+  <text x="254" y="332" text-anchor="middle" fill="#F2F5F7" font-size="13.5">Spleen (Taiyin) · Liver (Jueyin) · Kidney (Shaoyin)</text>
+
+  <rect x="496" y="106" width="420" height="278" rx="14" fill="#2A181A" stroke="#F88379" stroke-width="2"/>
+  <text x="706" y="142" text-anchor="middle" fill="#F88379" font-size="19" font-weight="700">6 YANG Meridians (Lateral)</text>
+  <text x="706" y="166" text-anchor="middle" fill="#9FB0C2" font-size="12.5">6 Fu Organs · Outer Limb / Head / Face / Back</text>
+  <rect x="526" y="190" width="360" height="72" rx="10" fill="#361E22"/>
+  <text x="706" y="216" text-anchor="middle" fill="#F88379" font-size="13" font-weight="700">HAND (UPPER)</text>
+  <text x="706" y="242" text-anchor="middle" fill="#F2F5F7" font-size="13.5">Large Int. (Yangming) · Sanjiao (Shaoyang) · Small Int. (Taiyang)</text>
+  <rect x="526" y="280" width="360" height="72" rx="10" fill="#361E22"/>
+  <text x="706" y="306" text-anchor="middle" fill="#F88379" font-size="13" font-weight="700">FOOT (LOWER)</text>
+  <text x="706" y="332" text-anchor="middle" fill="#F2F5F7" font-size="13.5">Stomach (Yangming) · Gallbladder (Shaoyang) · Bladder (Taiyang)</text>
+
+  <rect x="44" y="408" width="872" height="92" rx="12" fill="#17202A" stroke="#EAC06B" stroke-width="1.5"/>
+  <text x="480" y="438" text-anchor="middle" fill="#EAC06B" font-size="14" font-weight="700">CLASSIC HIGH-YIELD ACUPOINTS</text>
+  <text x="480" y="468" text-anchor="middle" fill="#F2F5F7" font-size="13">LI4 (Hegu): head/face pain · ST36 (Zusanli): digestion/Qi · PC6 (Neiguan): nausea/palpitations · SP6: Yin/gynecology · GV20: calms Shen</text>
+</svg>

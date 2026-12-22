@@ -1,4 +1,10 @@
 // Central Course Registry & Macro <-> Micro Cross-Course Bridges
+export function resolveCourseHref(courseId, topicId) {
+  const c = String(courseId || '').toLowerCase();
+  const route = (c === 'medu1110' || c === 'medu1131') ? 'unit' : 'lecture';
+  return `/${c}/#${route}/${topicId}`;
+}
+
 export const COURSES = [
   // ── Year 1 · Term 1 ──────────────────────────────────────────────────────
   {

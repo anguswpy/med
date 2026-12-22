@@ -17,17 +17,30 @@ const ALL_QUESTIONS = [
   ...PATHWAYS.map(p => ({ ...p, qType: 'Pathway', isPP: true, isMock: false }))
 ];
 
+let practiceKeyHandler = null;
+export function cleanupPracticeView() {
+  if (practiceKeyHandler) { window.removeEventListener('keydown', practiceKeyHandler); practiceKeyHandler = null; }
+}
+
 export function renderPracticeView(container, { store, unitFilter = 'all', onHudUpdate }) {
+  cleanupPracticeView();
   const selUnits = new Set(unitFilter !== 'all' ? [unitFilter] : UNITS.map(u => u.id));
   const selTypes = new Set(['MCQ', 'SAQ', 'Pathway']);
   const selSources = new Set(['pp', 'mock']);
-  const selStatus = new Set(); // optional: 'mistakes', 'due', 'unseen'
+  const selStatus = new Set(); // optional: 'mistakes', 'due', 'unseen', 'flagged'
+  const flaggedSet = new Set(store.state.flaggedIds || []);
+  const answeredMap = new Map();
   let blueprintOpen = false;
   let shuffled = false;
   let index = 0;
   let scoreCorrect = 0;
   let scoreTotal = 0;
   let streak = 0;
+
+  function saveFlags() {
+    store.state.flaggedIds = [...flaggedSet];
+    store.save();
+  }
 
   function getDeck() {
     const mIds = new Set(store.getMistakeIds());
@@ -42,6 +55,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
         if (selStatus.has('mistakes') && mIds.has(q.id)) return true;
         if (selStatus.has('due') && dIds.has(q.id)) return true;
         if (selStatus.has('unseen') && !store.state.cards[q.id]) return true;
+        if (selStatus.has('flagged') && flaggedSet.has(q.id)) return true;
         return false;
       });
     }
@@ -72,7 +86,8 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     const statusOpts = [
       { id: 'mistakes', label: `Mistakes (${mIds.size})` },
       { id: 'due', label: `Due (${dueCount})` },
-      { id: 'unseen', label: `Unseen (${unseenCount})` }
+      { id: 'unseen', label: `Unseen (${unseenCount})` },
+      { id: 'flagged', label: `Flagged (${flaggedSet.size})` }
     ];
     const statusPills = statusOpts.map(s => `
       <button class="ch-pill ${selStatus.has(s.id) ? 'is-active' : ''}" data-fstat="${s.id}">${s.label}</button>
@@ -171,9 +186,8 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     `;
   }
 
-  let keyHandler = null;
   function clearKeys() {
-    if (keyHandler) { window.removeEventListener('keydown', keyHandler); keyHandler = null; }
+    cleanupPracticeView();
   }
 
   function render() {
@@ -195,47 +209,51 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
 
   function renderMcqCard(q, total) {
     const letters = ['A', 'B', 'C', 'D', 'E'];
+    const isFlagged = flaggedSet.has(q.id);
+    const prevChoice = answeredMap.get(q.id);
     container.innerHTML = `
       <div class="practice-wrap">
         ${renderPanel(total)}
         <div class="mcq-card mcq-card-enter" id="active-q-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
             <span class="pill pill-accent">${q.id} · Unit ${q.unit} · MCQ</span>
-            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${total} · ${q.patternTag || ''}</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button type="button" class="btn btn-sm ${isFlagged ? 'btn-primary' : 'btn-ghost'}" id="btn-flag-q" title="Flag question">${isFlagged ? 'Flagged ★' : 'Flag ☆'}</button>
+              <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${total} · ${q.patternTag || ''}</span>
+            </div>
           </div>
           <h2 style="font-size:1.08rem;line-height:1.5;margin:0 0 16px">${q.stem}</h2>
           <div id="mcq-opts">
             ${q.options.map((opt, i) => `
-              <button class="mcq-opt" data-opt="${i}">
+              <button class="mcq-opt ${prevChoice !== undefined ? (i === q.answer ? 'is-correct' : i === prevChoice ? 'is-wrong' : '') : ''}" data-opt="${i}" ${prevChoice !== undefined ? 'disabled' : ''}>
                 <span class="mcq-keycap">${letters[i]}</span>
                 <span>${opt}</span>
               </button>
             `).join('')}
           </div>
-          <div id="mcq-feedback" class="hidden" style="margin-top:14px"></div>
+          <div id="mcq-feedback" class="${prevChoice !== undefined ? '' : 'hidden'}" style="margin-top:14px"></div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn btn-sm btn-secondary" id="mcq-prev">← Prev</button>
+            <button class="btn btn-sm btn-secondary" id="mcq-next-bar" style="margin-left:auto">Next <span class="kbd-only">(Enter)</span> →</button>
+          </div>
         </div>
       </div>
     `;
     bindPanel();
+    container.querySelector('#btn-flag-q')?.addEventListener('click', () => {
+      if (flaggedSet.has(q.id)) flaggedSet.delete(q.id); else flaggedSet.add(q.id);
+      saveFlags();
+      render();
+    });
+    container.querySelector('#mcq-prev')?.addEventListener('click', () => { index = (index - 1 + total) % total; render(); });
+    container.querySelector('#mcq-next-bar')?.addEventListener('click', () => { index = (index + 1) % total; render(); });
 
     const cardEl = container.querySelector('#active-q-card');
     const opts = container.querySelectorAll('.mcq-opt');
     const fb = container.querySelector('#mcq-feedback');
-    let answered = false;
+    let answered = prevChoice !== undefined;
 
-    const choose = (chosen) => {
-      if (answered) return;
-      answered = true;
-      const isRight = chosen === q.answer;
-      scoreTotal++;
-      if (isRight) { scoreCorrect++; streak++; cardEl.classList.add('anim-correct'); }
-      else { streak = 0; cardEl.classList.add('anim-wrong'); }
-
-      opts.forEach((b, i) => {
-        b.disabled = true;
-        if (i === q.answer) b.classList.add('is-correct');
-        else if (i === chosen) b.classList.add('is-wrong');
-      });
+    const showMcqFb = () => {
       fb.classList.remove('hidden');
       const chainHtml = Array.isArray(q.chain) && q.chain.length
         ? `<ul class="note-bullets" style="margin-top:6px;font-size:.84rem;color:var(--ink-secondary)">${q.chain.map(c => `<li>${c}</li>`).join('')}</ul>`
@@ -252,34 +270,55 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
           <button class="btn btn-sm btn-secondary" data-rate="2">Hard</button>
           <button class="btn btn-sm btn-primary" data-rate="3">Good</button>
           <button class="btn btn-sm btn-secondary" data-rate="4">Easy</button>
-          <button class="btn btn-sm btn-secondary" id="mcq-next" style="margin-left:auto">Next (Enter) →</button>
         </div>
       `;
       fb.querySelectorAll('[data-rate]').forEach(rb => {
         rb.addEventListener('click', () => {
           store.reviewCard(q.id, parseInt(rb.dataset.rate, 10));
           if (onHudUpdate) onHudUpdate();
-          index++;
+          index = (index + 1) % total;
           render();
         });
       });
-      fb.querySelector('#mcq-next').addEventListener('click', () => { index++; render(); });
+    };
+
+    if (prevChoice !== undefined) showMcqFb();
+
+    const choose = (chosen) => {
+      if (answered) return;
+      answered = true;
+      answeredMap.set(q.id, chosen);
+      const isRight = chosen === q.answer;
+      scoreTotal++;
+      if (isRight) { scoreCorrect++; streak++; cardEl.classList.add('anim-correct'); }
+      else { streak = 0; cardEl.classList.add('anim-wrong'); }
+
+      opts.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add('is-correct');
+        else if (i === chosen) b.classList.add('is-wrong');
+      });
+      showMcqFb();
     };
 
     opts.forEach(btn => btn.addEventListener('click', () => choose(parseInt(btn.dataset.opt, 10))));
 
-    keyHandler = (e) => {
+    practiceKeyHandler = (e) => {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
       if (!answered && ['1', '2', '3', '4', '5'].includes(e.key)) {
         const idx = parseInt(e.key, 10) - 1;
         if (idx < opts.length) choose(idx);
-      } else if (answered && e.key === 'Enter') {
+      } else if (e.key === 'ArrowRight' || (answered && e.key === 'Enter')) {
         e.preventDefault();
-        index++;
+        index = (index + 1) % total;
+        render();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        index = (index - 1 + total) % total;
         render();
       }
     };
-    window.addEventListener('keydown', keyHandler);
+    window.addEventListener('keydown', practiceKeyHandler);
   }
 
   function renderPathwayCard(pw, total) {
@@ -335,12 +374,31 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
 
   function renderSaqCard(s, total) {
     const totalMarks = computeSaqTotalMarks(s.prompt, s.marks);
-    const rubricHtml = (s.rubric || []).length ? `
+    const isFlagged = flaggedSet.has(s.id);
+    const rubricItems = (s.rubric || []).map(r => ({ text: r.text, pts: Number(r.pts) || 1 }));
+    const rubricMax = rubricItems.reduce((a, r) => a + r.pts, 0);
+    const savedSaq = store.state.saqScores?.[s.id];
+    const rubricHtml = rubricItems.length ? `
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-rule)">
-        <div class="mono" style="font-size:.72rem;font-weight:600;color:var(--ink-muted);text-transform:uppercase;margin-bottom:6px">Marking Scheme (${s.rubric.reduce((a, r) => a + (r.pts || 1), 0)} points)</div>
-        <ul class="note-bullets" style="font-size:.86rem;margin:0">
-          ${s.rubric.map(r => `<li>${r.text} <span class="cite-tag">${r.pts || 1}m</span></li>`).join('')}
-        </ul>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap">
+          <span class="mono" style="font-size:.72rem;font-weight:600;color:var(--ink-muted);text-transform:uppercase">Self-Grade Rubric (${rubricMax} points)</span>
+          <span class="mono" id="saq-tally" style="font-size:.78rem;font-weight:700;color:var(--accent)">${savedSaq ? `Saved: ${savedSaq.score}/${savedSaq.max} (${Math.round((savedSaq.score / Math.max(1, savedSaq.max)) * 100)}%)` : `0 / ${rubricMax} marks`}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${rubricItems.map(r => `
+            <label class="saq-rubric-check">
+              <input type="checkbox" data-pts="${r.pts}" />
+              <span>${r.text} <span class="cite-tag">${r.pts}m</span></span>
+            </label>
+          `).join('')}
+        </div>
+        <div class="fsrs-bar" style="margin-top:10px">
+          <span class="mono" style="font-size:.78rem;color:var(--ink-muted);align-self:center">Rate Recall:</span>
+          <button class="btn btn-sm btn-secondary" data-rate="1">Again</button>
+          <button class="btn btn-sm btn-secondary" data-rate="2">Hard</button>
+          <button class="btn btn-sm btn-primary" data-rate="3">Good</button>
+          <button class="btn btn-sm btn-secondary" data-rate="4">Easy</button>
+        </div>
       </div>
     ` : '';
     container.innerHTML = `
@@ -353,13 +411,17 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
               <span class="saq-mark-pill">${totalMarks} marks</span>
               ${s.pastPaper ? `<span class="pill pill-ochre">${s.pastPaper}</span>` : ''}
             </div>
-            <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${total}</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button type="button" class="btn btn-sm ${isFlagged ? 'btn-primary' : 'btn-ghost'}" id="btn-flag-q" title="Flag question">${isFlagged ? 'Flagged ★' : 'Flag ☆'}</button>
+              <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${index + 1} / ${total}</span>
+            </div>
           </div>
           <h2 style="font-size:1.1rem;margin:0 0 12px">${s.title}</h2>
           ${formatSaqPrompt(s.prompt)}
           <textarea rows="5" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground);color:var(--ink-primary)" placeholder="Draft your structured SAQ answer…"></textarea>
-          <div style="display:flex;gap:8px;margin-top:12px">
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
             <button class="btn btn-sm btn-primary" id="saq-reveal">Reveal Model Answer</button>
+            <button class="btn btn-sm btn-secondary" id="saq-prev">← Prev</button>
             <button class="btn btn-sm btn-secondary" id="saq-next" style="margin-left:auto">Next SAQ →</button>
           </div>
           <div id="saq-model" class="hidden" style="margin-top:14px">
@@ -373,8 +435,39 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
       </div>
     `;
     bindPanel();
+    container.querySelector('#btn-flag-q')?.addEventListener('click', () => {
+      if (flaggedSet.has(s.id)) flaggedSet.delete(s.id); else flaggedSet.add(s.id);
+      saveFlags();
+      render();
+    });
     container.querySelector('#saq-reveal').addEventListener('click', () => container.querySelector('#saq-model').classList.remove('hidden'));
-    container.querySelector('#saq-next').addEventListener('click', () => { index++; render(); });
+    container.querySelector('#saq-prev').addEventListener('click', () => { index = (index - 1 + total) % total; render(); });
+    container.querySelector('#saq-next').addEventListener('click', () => { index = (index + 1) % total; render(); });
+    const cbs = container.querySelectorAll('.saq-rubric-check input');
+    const tallyEl = container.querySelector('#saq-tally');
+    cbs.forEach(cb => cb.addEventListener('change', () => {
+      let got = 0;
+      cbs.forEach(x => { if (x.checked) got += Number(x.dataset.pts) || 0; });
+      const pct = rubricMax ? Math.round((got / rubricMax) * 100) : 0;
+      if (tallyEl) tallyEl.textContent = `${got} / ${rubricMax} marks (${pct}%)`;
+      store.state.saqScores = store.state.saqScores || {};
+      store.state.saqScores[s.id] = { score: got, max: rubricMax, date: new Date().toISOString().slice(0, 10) };
+      store.save();
+      const suggested = pct < 50 ? '1' : pct < 70 ? '2' : pct < 90 ? '3' : '4';
+      container.querySelectorAll('#saq-model [data-rate]').forEach(rb => {
+        const match = rb.dataset.rate === suggested;
+        rb.classList.toggle('btn-primary', match);
+        rb.classList.toggle('btn-secondary', !match);
+      });
+    }));
+    container.querySelectorAll('#saq-model [data-rate]').forEach(rb => {
+      rb.addEventListener('click', () => {
+        store.reviewCard(s.id, parseInt(rb.dataset.rate, 10));
+        if (onHudUpdate) onHudUpdate();
+        index = (index + 1) % total;
+        render();
+      });
+    });
   }
 
   function bindPanel() {

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif">
+  <rect width="960" height="540" rx="16" fill="#10151C" stroke="#243040" stroke-width="2"/>
+  <text x="480" y="46" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">Baduanjin (8 Pieces of Brocade) &amp; Brainwave States</text>
+
+  <!-- 4x2 grid of Baduanjin movements -->
+  <g font-size="12.5">
+    <rect x="44" y="78" width="206" height="114" rx="10" fill="#16212E" stroke="#EAC06B" stroke-width="1.8"/>
+    <text x="58" y="104" fill="#EAC06B" font-weight="700">1. Hold Up the Heavens</text>
+    <text x="58" y="130" fill="#F2F5F7" font-weight="600">Target: San Jiao</text>
+    <text x="58" y="152" fill="#9FB0C2">Regulates Triple Burner</text>
+    <text x="58" y="170" fill="#9FB0C2">meridian &amp; Qi flow</text>
+
+    <rect x="266" y="78" width="206" height="114" rx="10" fill="#16212E" stroke="#5CD6EB" stroke-width="1.8"/>
+    <text x="280" y="104" fill="#5CD6EB" font-weight="700">2. Draw Bow, Shoot Eagle</text>
+    <text x="280" y="130" fill="#F2F5F7" font-weight="600">Target: Lung</text>
+    <text x="280" y="152" fill="#9FB0C2">Expands chest &amp; strengthens</text>
+    <text x="280" y="170" fill="#9FB0C2">upper back / breathing</text>
+
+    <rect x="488" y="78" width="206" height="114" rx="10" fill="#16212E" stroke="#5CD0AF" stroke-width="1.8"/>
+    <text x="502" y="104" fill="#5CD0AF" font-weight="700">3. Separate Heaven &amp; Earth</text>
+    <text x="502" y="130" fill="#F2F5F7" font-weight="600">Target: Spleen &amp; Stomach</text>
+    <text x="502" y="152" fill="#9FB0C2">Harmonizes middle Jiao</text>
+    <text x="502" y="170" fill="#9FB0C2">&amp; digestive function</text>
+
+    <rect x="710" y="78" width="206" height="114" rx="10" fill="#17202A" stroke="#334355"/>
+    <text x="724" y="104" fill="#C084FC" font-weight="700">4. Wise Owl Gazes Back</text>
+    <text x="724" y="130" fill="#F2F5F7" font-weight="600">Target: 5 Strains / 7 Imp.</text>
+    <text x="724" y="152" fill="#9FB0C2">Relieves cervical spine</text>
+    <text x="724" y="170" fill="#9FB0C2">&amp; visual fatigue</text>
+
+    <rect x="44" y="208" width="206" height="114" rx="10" fill="#17202A" stroke="#334355"/>
+    <text x="58" y="234" fill="#F88379" font-weight="700">5. Sway Head, Shake Tail</text>
+    <text x="58" y="260" fill="#F2F5F7" font-weight="600">Target: Heart Fire</text>
+    <text x="58" y="282" fill="#9FB0C2">Extinguishes excess fire,</text>
+    <text x="58" y="300" fill="#9FB0C2">calms stress &amp; mind</text>
+
+    <rect x="266" y="208" width="206" height="114" rx="10" fill="#17202A" stroke="#334355"/>
+    <text x="280" y="234" fill="#5CD6EB" font-weight="700">6. Two Hands Hold Feet</text>
+    <text x="280" y="260" fill="#F2F5F7" font-weight="600">Target: Kidneys &amp; Waist</text>
+    <text x="280" y="282" fill="#9FB0C2">Strengthens lumbar</text>
+    <text x="280" y="300" fill="#9FB0C2">region &amp; Kidney Qi</text>
+
+    <rect x="488" y="208" width="206" height="114" rx="10" fill="#17202A" stroke="#334355"/>
+    <text x="502" y="234" fill="#5CD0AF" font-weight="700">7. Clench Fists &amp; Glare</text>
+    <text x="502" y="260" fill="#F2F5F7" font-weight="600">Target: Liver Qi</text>
+    <text x="502" y="282" fill="#9FB0C2">Boosts vitality, strength</text>
+    <text x="502" y="300" fill="#9FB0C2">&amp; Liver Qi flow</text>
+
+    <rect x="710" y="208" width="206" height="114" rx="10" fill="#17202A" stroke="#334355"/>
+    <text x="724" y="234" fill="#EAC06B" font-weight="700">8. Bounce on the Toes</text>
+    <text x="724" y="260" fill="#F2F5F7" font-weight="600">Target: Whole Body</text>
+    <text x="724" y="282" fill="#9FB0C2">Releases tension &amp;</text>
+    <text x="724" y="300" fill="#9FB0C2">shakes off 100 illnesses</text>
+  </g>
+
+  <!-- Brainwave spectrum bar -->
+  <text x="480" y="366" text-anchor="middle" fill="#F2F5F7" font-size="16" font-weight="700">Brainwave Frequency Bands (Slow Breathing Boosts Alpha &amp; Theta)</text>
+  <rect x="44" y="388" width="166" height="96" rx="10" fill="#17202A" stroke="#334355"/>
+  <text x="127" y="420" text-anchor="middle" fill="#9FB0C2" font-size="14" font-weight="700">Delta · 0.5–4 Hz</text>
+  <text x="127" y="446" text-anchor="middle" fill="#9FB0C2" font-size="12">Deep sleep</text>
+
+  <rect x="220" y="388" width="166" height="96" rx="10" fill="#16212E" stroke="#5CD6EB"/>
+  <text x="303" y="420" text-anchor="middle" fill="#5CD6EB" font-size="14" font-weight="700">Theta · 4–8 Hz</text>
+  <text x="303" y="446" text-anchor="middle" fill="#F2F5F7" font-size="12">Meditation &amp; focus</text>
+
+  <rect x="396" y="388" width="168" height="96" rx="10" fill="#132620" stroke="#5CD0AF" stroke-width="2.5"/>
+  <text x="480" y="418" text-anchor="middle" fill="#5CD0AF" font-size="15" font-weight="700">Alpha · 8–13 Hz ★</text>
+  <text x="480" y="442" text-anchor="middle" fill="#F2F5F7" font-size="11.5">Relaxed reflection · ↓anxiety</text>
+  <text x="480" y="460" text-anchor="middle" fill="#5CD0AF" font-size="11.5">↑sleep, immunity &amp; study</text>
+
+  <rect x="574" y="388" width="166" height="96" rx="10" fill="#17202A" stroke="#334355"/>
+  <text x="657" y="420" text-anchor="middle" fill="#EAC06B" font-size="14" font-weight="700">Beta · 13–35 Hz</text>
+  <text x="657" y="446" text-anchor="middle" fill="#9FB0C2" font-size="12">Active problem solving</text>
+
+  <rect x="750" y="388" width="166" height="96" rx="10" fill="#17202A" stroke="#334355"/>
+  <text x="833" y="420" text-anchor="middle" fill="#F88379" font-size="14" font-weight="700">Gamma · &gt;35 Hz</text>
+  <text x="833" y="446" text-anchor="middle" fill="#9FB0C2" font-size="12">Peak awareness</text>
+</svg>

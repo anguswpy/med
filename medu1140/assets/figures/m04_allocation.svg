@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif">
+  <rect width="960" height="540" rx="16" fill="#10151C" stroke="#243040" stroke-width="2"/>
+  <text x="480" y="48" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">Resource Allocation: Persad et al. (2009) Framework</text>
+  <text x="480" y="74" text-anchor="middle" fill="#9FB0C2" font-size="13">Four Ethical Categories &amp; Eight Principles for Scarce Healthcare Resources</text>
+
+  <!-- 2x2 Matrix -->
+  <rect x="44" y="106" width="420" height="162" rx="14" fill="#16212E" stroke="#5CD6EB" stroke-width="2"/>
+  <text x="72" y="140" fill="#5CD6EB" font-size="16" font-weight="700">1. Treating People Equally</text>
+  <text x="72" y="170" fill="#F2F5F7" font-size="13.5">• Lottery (random chance)</text>
+  <text x="72" y="194" fill="#F2F5F7" font-size="13.5">• First-come, first-served</text>
+  <text x="72" y="232" fill="#9FB0C2" font-size="12">Limit: Ignores urgency &amp; prognosis; favours well-connected</text>
+
+  <rect x="496" y="106" width="420" height="162" rx="14" fill="#211D15" stroke="#EAC06B" stroke-width="2"/>
+  <text x="524" y="140" fill="#EAC06B" font-size="16" font-weight="700">2. Favouring the Worst-Off (Prioritarianism)</text>
+  <text x="524" y="170" fill="#F2F5F7" font-size="13.5">• Sickest first</text>
+  <text x="524" y="194" fill="#F2F5F7" font-size="13.5">• Youngest first</text>
+  <text x="524" y="232" fill="#9FB0C2" font-size="12">Limit: May spend scarce ventilators on lowest survival odds</text>
+
+  <rect x="44" y="288" width="420" height="162" rx="14" fill="#132220" stroke="#5CD0AF" stroke-width="2"/>
+  <text x="72" y="322" fill="#5CD0AF" font-size="16" font-weight="700">3. Maximising Total Benefits (Utilitarianism)</text>
+  <text x="72" y="352" fill="#F2F5F7" font-size="13.5">• Save the most lives</text>
+  <text x="72" y="376" fill="#F2F5F7" font-size="13.5">• Save the most life-years / QALYs</text>
+  <text x="72" y="414" fill="#9FB0C2" font-size="12">Limit: Can systematically disadvantage elderly or disabled</text>
+
+  <rect x="496" y="288" width="420" height="162" rx="14" fill="#23192D" stroke="#C084FC" stroke-width="2"/>
+  <text x="524" y="322" fill="#C084FC" font-size="16" font-weight="700">4. Promoting Social Usefulness</text>
+  <text x="524" y="352" fill="#F2F5F7" font-size="13.5">• Instrumental value (e.g. frontline staff)</text>
+  <text x="524" y="376" fill="#F2F5F7" font-size="13.5">• Reciprocity (rewarding past contribution)</text>
+  <text x="524" y="414" fill="#9FB0C2" font-size="12">Limit: Risk of subjective “social worth” bias (God Committee)</text>
+
+  <rect x="110" y="468" width="740" height="44" rx="22" fill="#17202A" stroke="#334355"/>
+  <text x="480" y="495" text-anchor="middle" fill="#F2F5F7" font-size="13" font-weight="600">Complete Lives System: Combines youngest-first, prognosis, most lives, lottery &amp; instrumental value</text>
+</svg>
