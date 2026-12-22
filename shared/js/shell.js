@@ -4,6 +4,36 @@ import { getSettings, updateSettings, exportAllProgress, importAllProgress, clea
 import { initCommandPalette } from './search.js';
 import { ICONS } from './icons.js';
 
+let clozeKeyBound = false;
+
+export function openLightbox(src, caption = '') {
+  const prevActive = document.activeElement;
+  const lb = document.createElement('div');
+  lb.className = 'med-lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Image preview');
+  const escAttr = (v) => String(v || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  lb.innerHTML = `
+    <img src="${escAttr(src)}" alt="${escAttr(caption)}" decoding="async" />
+    ${caption ? `<div style="color:#EDF1F3;margin-top:12px;font-size:.9rem;text-align:center">${escAttr(caption)}</div>` : ''}
+    <button type="button" class="btn btn-sm btn-secondary" style="margin-top:12px">Close (ESC)</button>
+  `;
+  const closeBtn = lb.querySelector('button');
+  const close = () => {
+    lb.remove();
+    window.removeEventListener('keydown', esc, true);
+    if (prevActive && typeof prevActive.focus === 'function') prevActive.focus();
+  };
+  function esc(ev) {
+    if (ev.key === 'Escape') { ev.preventDefault(); close(); }
+  }
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === closeBtn) close(); });
+  window.addEventListener('keydown', esc, true);
+  document.body.appendChild(lb);
+  closeBtn?.focus({ preventScroll: true });
+}
+
 export function mountShell({
   courseId = 'hub',
   tabs = [],
@@ -53,21 +83,21 @@ export function mountShell({
     renderMenuGroup('Term 2 · Archive', COURSES.filter(c => c.termGroup === 'Term 2'));
 
   const tabsHtml = tabs.map(t => `
-    <button class="course-tab ${t.id === activeTab ? 'is-active' : ''}" data-tab="${t.id}">${t.label}</button>
+    <button class="course-tab ${t.id === activeTab ? 'is-active' : ''}" data-tab="${t.id}" ${t.id === activeTab ? 'aria-current="page"' : ''}>${t.label}</button>
   `).join('');
 
   header.innerHTML = `
     <div class="topbar-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="med-topbar-left">
       <a class="med-brand" href="/" aria-label="CUHK Medicine Home" title="CUHK Medicine">
-        <img class="cuhk-logo-img" src="/shared/assets/cuhk-med-logo.png" alt="CUHK Medicine" />
+        <img class="cuhk-logo-img" src="/shared/assets/cuhk-med-logo.png" alt="CUHK Medicine" width="28" height="28" decoding="async" />
       </a>
       <div class="course-switcher">
-        <button id="course-pill-btn" class="course-pill-btn" aria-expanded="false">
+        <button id="course-pill-btn" class="course-pill-btn" aria-expanded="false" aria-haspopup="true" aria-controls="course-menu">
           <span>${switcherLabel}</span>
-          <span style="display:inline-flex;opacity:.65">${ICONS.chevronDown}</span>
+          <span aria-hidden="true" style="display:inline-flex;opacity:.65">${ICONS.chevronDown}</span>
         </button>
-        <div id="course-menu" class="course-menu">
+        <div id="course-menu" class="course-menu" role="menu">
           <a class="course-menu-item ${courseId === 'hub' ? 'is-current' : ''}" href="/">
             <div>
               <div style="font-weight:600">MED Hub</div>
@@ -91,13 +121,13 @@ export function mountShell({
       ${store ? `<span id="hud-streak" class="hud-chip">${store.state.streakDays || 0}d streak</span>` : ''}
       ${store ? `<span id="hud-xp" class="hud-chip">${store.state.xpToday || 0}/${s.dailyGoal} XP</span>` : ''}
       <button id="cmd-open-btn" class="icon-btn" title="Search across courses (⌘K)">
-        <span style="display:inline-flex">${ICONS.search}</span>
+        <span aria-hidden="true" style="display:inline-flex">${ICONS.search}</span>
         <span>Search</span>
         <span class="kbd-hint">⌘K</span>
       </button>
       <div class="settings-wrap">
-        <button id="settings-open-btn" class="icon-btn" aria-expanded="false" title="System-wide Settings">
-          <span style="display:inline-flex">${ICONS.settings}</span>
+        <button id="settings-open-btn" class="icon-btn" aria-expanded="false" aria-haspopup="true" aria-controls="settings-popover" title="System-wide Settings">
+          <span aria-hidden="true" style="display:inline-flex">${ICONS.settings}</span>
           <span>Settings</span>
         </button>
         <div id="settings-popover" class="settings-popover" role="dialog" aria-label="System Settings">
@@ -144,7 +174,28 @@ export function mountShell({
     </div>
   `;
 
+  const mainId = courseId === 'hub' ? 'hub-root' : 'course-root';
+  const mainEl = document.getElementById(mainId);
+  if (mainEl && !mainEl.hasAttribute('tabindex')) mainEl.setAttribute('tabindex', '-1');
+  if (!document.querySelector('.skip-link')) {
+    const skip = document.createElement('a');
+    skip.className = 'skip-link';
+    skip.href = `#${mainId}`;
+    skip.textContent = 'Skip to main content';
+    document.body.prepend(skip);
+  }
   document.body.prepend(header);
+
+  if (!clozeKeyBound) {
+    clozeKeyBound = true;
+    document.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target?.classList?.contains('cloze-term')) {
+        e.preventDefault();
+        const revealed = e.target.classList.toggle('is-revealed');
+        e.target.setAttribute('aria-pressed', String(revealed));
+      }
+    });
+  }
 
   const cmd = initCommandPalette(courseId === 'hub' ? 'all' : courseId);
   header.querySelector('#cmd-open-btn').addEventListener('click', () => cmd.open());
@@ -195,7 +246,12 @@ export function mountShell({
 
   header.querySelectorAll('.course-tab').forEach(btn => {
     btn.addEventListener('click', () => {
-      header.querySelectorAll('.course-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+      header.querySelectorAll('.course-tab').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        if (active) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
+      });
       moveIndicator(btn);
       if (onTabChange) onTabChange(btn.dataset.tab);
     });
@@ -213,10 +269,12 @@ export function mountShell({
 
   header.querySelector('#set-export').addEventListener('click', () => {
     const blob = new Blob([exportAllProgress()], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = `cuhk-med-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
   header.querySelector('#set-import').addEventListener('change', e => {
@@ -272,7 +330,12 @@ export function mountShell({
       header.querySelectorAll('.course-tab').forEach(b => {
         const active = b.dataset.tab === tabId;
         b.classList.toggle('is-active', active);
-        if (active) moveIndicator(b);
+        if (active) {
+          b.setAttribute('aria-current', 'page');
+          moveIndicator(b);
+        } else {
+          b.removeAttribute('aria-current');
+        }
       });
     },
     updateHud

@@ -1,6 +1,6 @@
 // MEDU1131 Study View: Edge-Fading Unit Rail, Real Micrographs, Spot Debriefing Traps & Export PDF
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
-import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
@@ -16,17 +16,6 @@ export function cleanupStudyView() {
   if (activeScrollHandler) { window.removeEventListener('scroll', activeScrollHandler); activeScrollHandler = null; }
   activePaneEl = null;
   activeBlurBtnEl = null;
-}
-
-function openLightbox(src, caption) {
-  const lb = document.createElement('div');
-  lb.className = 'med-lightbox';
-  lb.innerHTML = `<img src="${src}" alt="${caption}" /><div style="color:#EDF1F3;margin-top:12px;font-size:.9rem;text-align:center">${caption}</div><button class="btn btn-sm btn-secondary" style="margin-top:12px">Close (ESC)</button>`;
-  const close = () => { lb.remove(); window.removeEventListener('keydown', esc, true); };
-  function esc(ev) { if (ev.key === 'Escape') { ev.preventDefault(); close(); } }
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
-  window.addEventListener('keydown', esc, true);
-  document.body.appendChild(lb);
 }
 
 export function renderStudyView(container, { unitId = '01', store, onSelectUnit, onPracticeUnit, onOpenLab, initialSection = null, fromHref = null, fromLabel = null }) {
@@ -59,7 +48,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       <div class="figures-grid">
         ${unit.figures.map(f => `
           <div class="figure-tile" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}">
-            <img src="${f.src}" alt="${f.caption}" loading="lazy" />
+            <img src="${f.src}" alt="${f.caption}" loading="lazy" decoding="async" />
             <div class="figure-caption">${f.caption}</div>
           </div>
         `).join('')}

@@ -1,6 +1,6 @@
 // MEDF1041 Study View: Speed Path, Beyond Revision, eg Popovers, Context Drawers, Quick Check & Export PDF
 import { MODULES, MODULES_BY_ID, INLINE_EXAMPLES } from '../data/modules.js';
-import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
 let recallHide = false;
@@ -13,26 +13,6 @@ let lastRailScrollLeft = null;
 
 let egCleanup = null;
 let keyHandler = null;
-
-function openLightbox(src, caption) {
-  const lb = document.createElement('div');
-  lb.className = 'med-lightbox';
-  lb.innerHTML = `
-    <img src="${src}" alt="${caption}" />
-    <div style="color:#EDF1F3;margin-top:12px;font-size:.9rem;text-align:center">${caption}</div>
-    <button class="btn btn-sm btn-secondary" style="margin-top:12px">Close (ESC)</button>
-  `;
-  const close = () => {
-    lb.remove();
-    window.removeEventListener('keydown', esc, true);
-  };
-  function esc(ev) {
-    if (ev.key === 'Escape') { ev.preventDefault(); close(); }
-  }
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
-  window.addEventListener('keydown', esc, true);
-  document.body.appendChild(lb);
-}
 
 function ensureEgPopover() {
   let pop = document.getElementById('eg-popover');
@@ -186,7 +166,7 @@ function renderCardHtml(c, isBeyond = false) {
       </ul>
       ${c.slideImage?.src ? `
         <figure class="ip-figure" data-zoom-src="${c.slideImage.src}" data-zoom-cap="${(c.slideImage.caption || c.title).replace(/"/g, '&quot;')}">
-          <img src="${c.slideImage.src}" alt="${(c.slideImage.caption || c.title).replace(/"/g, '&quot;')}" loading="lazy" />
+          <img src="${c.slideImage.src}" alt="${(c.slideImage.caption || c.title).replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
           <figcaption>${c.slideImage.caption || c.title}</figcaption>
         </figure>
       ` : ''}

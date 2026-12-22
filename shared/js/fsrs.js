@@ -12,7 +12,7 @@ function todayStr() {
 
 function defaultState() {
   return {
-    settings: { retention: 0.9, dailyGoal: 50, focusMode: false, largeText: false },
+    settings: { retention: 0.9, dailyGoal: 50 },
     streakDays: 0,
     lastActiveDate: null,
     xpToday: 0,

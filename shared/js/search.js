@@ -35,6 +35,7 @@ export function initCommandPalette(currentCourseId = 'all') {
   island.id = 'di-island';
   island.className = 'di-island';
   island.setAttribute('role', 'dialog');
+  island.setAttribute('aria-modal', 'true');
   island.setAttribute('aria-label', 'Search across MED courses');
   island.innerHTML = `
     <div class="di-content">
@@ -95,7 +96,7 @@ function getMatchPreview(item, q) {
       try {
         const lv = JSON.parse(localStorage.getItem('med_last_visit_v1') || 'null');
         const m = lv && COURSES.find(c => c.id === lv.courseId && c.status === 'active');
-        if (m && lv.href) {
+        if (m && typeof lv.href === 'string' && lv.href.startsWith('/') && !lv.href.startsWith('//')) {
           quick.push({ course: m.id, title: `Resume ${m.code} · ${m.title}`, sub: 'Jump back to your last studied page', href: lv.href, badge: 'Last Visited' });
         }
       } catch { /* ignore */ }
@@ -184,7 +185,7 @@ function getMatchPreview(item, q) {
     setTimeout(() => { if (isOpen) input.focus({ preventScroll: true }); }, 190);
   }
 
-  function close() {
+  function close(restoreFocus = false) {
     if (!isOpen) return;
     isOpen = false;
     input.blur();
@@ -204,6 +205,7 @@ function getMatchPreview(item, q) {
           island.style.pointerEvents = 'none';
           island.classList.remove('is-morphing');
           trigger.style.visibility = '';
+          if (restoreFocus) trigger.focus({ preventScroll: true });
         }
       }, 280);
     } else {
@@ -233,7 +235,7 @@ function getMatchPreview(item, q) {
     }
   }
 
-  backdrop.addEventListener('click', close);
+  backdrop.addEventListener('click', () => close(true));
 
   resultsEl.addEventListener('click', e => {
     const item = e.target.closest('.cmd-item');
@@ -253,7 +255,7 @@ function getMatchPreview(item, q) {
 
   input.addEventListener('input', renderResults);
   input.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Escape') { close(true); return; }
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       selectedIdx = Math.min(currentMatches.length - 1, selectedIdx + 1);

@@ -83,7 +83,7 @@ let resumeHtml = '';
 try {
   const lv = JSON.parse(localStorage.getItem('med_last_visit_v1') || 'null');
   const match = lv && COURSES.find(c => c.id === lv.courseId && c.status === 'active');
-  if (match && lv.href) {
+  if (match && typeof lv.href === 'string' && lv.href.startsWith('/') && !lv.href.startsWith('//')) {
     resumeHtml = `
       <a class="hub-resume-bar" href="${lv.href}">
         <div style="display:flex;align-items:center;gap:10px;min-width:0">

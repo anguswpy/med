@@ -19,6 +19,8 @@ export function getSettings() {
 export function applySettings(s = getSettings()) {
   const isDark = s.theme !== 'light';
   document.documentElement.classList.toggle('dark', isDark);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#090C10' : '#F6F5F1');
   try {
     localStorage.setItem('medf1010_theme', isDark ? 'dark' : 'light');
   } catch { /* ignore */ }
@@ -73,7 +75,7 @@ export function clearAllData() {
     const toRemove = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && (k === SETTINGS_KEY || k === 'medf1010_theme' || k.startsWith('med_progress_v2_') || k.startsWith('medu1110_') || k.startsWith('medf1010_'))) {
+      if (k && (k === SETTINGS_KEY || k === 'medf1010_theme' || k === 'med_last_visit_v1' || k.startsWith('med_progress_v2_') || k.startsWith('medu1110_') || k.startsWith('medf1010_'))) {
         toRemove.push(k);
       }
     }
