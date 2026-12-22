@@ -136,6 +136,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             ${lec.lab2d ? `<button class="sec-jump-pill" data-jump="#sec-2d">2D Lab</button>` : ''}
             ${lec.diagramSvg ? `<button class="sec-jump-pill" data-jump="#sec-svg">Diagram</button>` : ''}
             ${(lec.tables || []).length ? `<button class="sec-jump-pill" data-jump="#sec-tables">Tables</button>` : ''}
+            ${lec.mindmap ? `<button class="sec-jump-pill" data-jump="#sec-mindmap">Mindmap</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-traps">Exam Traps</button>
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" style="margin-left:auto">
               ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
@@ -246,12 +247,15 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           </section>
 
           ${lec.mindmap ? `
-            <section class="note-section" id="sec-mindmap">
+            <section class="note-section" id="sec-mindmap" style="margin-top:18px">
               <div class="note-section-head">
-                <h3 class="note-section-title">Concept Mindmap</h3>
-                <button class="btn btn-sm btn-secondary" id="btn-mindmap-toggle">Hide ▴</button>
+                <div>
+                  <h3 class="note-section-title">Concept Mindmap</h3>
+                  <div style="font-size:.78rem;color:var(--ink-muted);margin-top:2px">Visual tree overview — expand for quick big-picture review</div>
+                </div>
+                <button class="btn btn-sm btn-secondary" id="btn-mindmap-toggle">Show ▾</button>
               </div>
-              <div class="ctx-drawer open" id="mindmap-drawer">
+              <div class="ctx-drawer" id="mindmap-drawer">
                 <div class="ctx-inner">
                   ${renderConceptMindmap(lec.mindmap)}
                 </div>
@@ -310,6 +314,14 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   container.querySelectorAll('[data-jump]').forEach(b => {
     b.addEventListener('click', () => {
       const secId = b.dataset.jump.replace(/^#/, '');
+      if (secId === 'sec-mindmap') {
+        const dr = container.querySelector('#mindmap-drawer');
+        const tbtn = container.querySelector('#btn-mindmap-toggle');
+        if (dr && !dr.classList.contains('open')) {
+          dr.classList.add('open');
+          if (tbtn) tbtn.textContent = 'Hide ▴';
+        }
+      }
       try { history.replaceState(null, '', `#lecture/${lec.id}/${secId}`); } catch { /* ignore */ }
       container.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });

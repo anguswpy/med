@@ -7,6 +7,7 @@ export const MODULES = [
     title: 'Overview of Bioethics & Ethical Principles',
     summary: 'Foundations of biomedical ethics, professional vs bioethics, Beauchamp & Childress Four Principles & Jonsen’s Four-Quadrant Approach.',
     flow: ['Professional vs Bioethics', 'Four Principles', 'Four-Quadrant Method', 'Argument Evaluation'],
+    figures: [{ src: './assets/figures/m01_frameworks.jpg', caption: 'Clinical Ethics Analysis: Jonsen’s Four-Quadrant Approach & Four Principles' }],
     caseId: 'case-overview',
     sections: [
       {

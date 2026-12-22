@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9FB0C2"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" rx="16" fill="#10151C" stroke="#243040" stroke-width="2"/>
+  <text x="480" y="46" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">Protein Folding (1° → 4°) &amp; Sickle Cell HbS</text>
+
+  <!-- Top row: 4 levels -->
+  <rect x="44" y="76" width="194" height="170" rx="12" fill="#17202A" stroke="#334355"/>
+  <text x="141" y="102" text-anchor="middle" fill="#5CD6EB" font-size="14" font-weight="700">1° Primary</text>
+  <circle cx="84" cy="148" r="10" fill="#5CD6EB"/><circle cx="108" cy="140" r="10" fill="#EAC06B"/>
+  <circle cx="134" cy="154" r="10" fill="#5CD0AF"/><circle cx="160" cy="142" r="10" fill="#FF857D"/>
+  <circle cx="186" cy="152" r="10" fill="#5CD6EB"/>
+  <text x="141" y="198" text-anchor="middle" fill="#F2F5F7" font-size="12" font-weight="600">Amino acid sequence</text>
+  <text x="141" y="218" text-anchor="middle" fill="#9FB0C2" font-size="11">Covalent peptide bonds</text>
+
+  <line x1="242" y1="160" x2="264" y2="160" stroke="#9FB0C2" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="268" y="76" width="194" height="170" rx="12" fill="#17202A" stroke="#334355"/>
+  <text x="365" y="102" text-anchor="middle" fill="#EAC06B" font-size="14" font-weight="700">2° Secondary</text>
+  <path d="M 304 168 Q 318 122 332 168 Q 346 122 360 168" fill="none" stroke="#EAC06B" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="376,136 424,136 424,128 438,144 424,160 424,152 376,152" fill="#5CD0AF" opacity="0.85"/>
+  <text x="365" y="198" text-anchor="middle" fill="#F2F5F7" font-size="12" font-weight="600">α-Helix &amp; β-Sheet</text>
+  <text x="365" y="218" text-anchor="middle" fill="#9FB0C2" font-size="11">Backbone H-bonds</text>
+
+  <line x1="466" y1="160" x2="488" y2="160" stroke="#9FB0C2" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="492" y="76" width="194" height="170" rx="12" fill="#17202A" stroke="#334355"/>
+  <text x="589" y="102" text-anchor="middle" fill="#5CD0AF" font-size="14" font-weight="700">3° Tertiary</text>
+  <path d="M 544 152 C 538 118, 588 114, 594 146 C 600 176, 636 164, 626 134 C 618 114, 566 178, 544 152 Z" fill="rgba(92,208,175,0.2)" stroke="#5CD0AF" stroke-width="3.5"/>
+  <text x="589" y="198" text-anchor="middle" fill="#F2F5F7" font-size="12" font-weight="600">3D Folded Polypeptide</text>
+  <text x="589" y="218" text-anchor="middle" fill="#9FB0C2" font-size="11">R-group &amp; S–S bonds</text>
+
+  <line x1="690" y1="160" x2="712" y2="160" stroke="#9FB0C2" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="716" y="76" width="200" height="170" rx="12" fill="#17202A" stroke="#334355"/>
+  <text x="816" y="102" text-anchor="middle" fill="#C084FC" font-size="14" font-weight="700">4° Quaternary</text>
+  <circle cx="796" cy="138" r="18" fill="rgba(92,214,235,0.35)" stroke="#5CD6EB" stroke-width="2"/>
+  <circle cx="836" cy="138" r="18" fill="rgba(234,192,107,0.35)" stroke="#EAC06B" stroke-width="2"/>
+  <circle cx="796" cy="166" r="18" fill="rgba(234,192,107,0.35)" stroke="#EAC06B" stroke-width="2"/>
+  <circle cx="836" cy="166" r="18" fill="rgba(92,214,235,0.35)" stroke="#5CD6EB" stroke-width="2"/>
+  <text x="816" y="202" text-anchor="middle" fill="#F2F5F7" font-size="12" font-weight="600">α₂β₂ Tetramer (HbA)</text>
+  <text x="816" y="220" text-anchor="middle" fill="#9FB0C2" font-size="11">Multiple subunits + heme</text>
+
+  <!-- Bottom comparison: HbA vs HbS -->
+  <rect x="44" y="280" width="420" height="222" rx="14" fill="#13222B" stroke="#5CD6EB" stroke-width="2"/>
+  <text x="254" y="314" text-anchor="middle" fill="#5CD6EB" font-size="17" font-weight="700">HbA (Normal Adult)</text>
+  <text x="254" y="340" text-anchor="middle" fill="#F2F5F7" font-size="14" font-weight="600">β-globin position 6: Glu (hydrophilic, −)</text>
+  <ellipse cx="148" cy="404" rx="34" ry="20" fill="rgba(92,214,235,0.22)" stroke="#5CD6EB" stroke-width="2.5"/>
+  <ellipse cx="254" cy="404" rx="34" ry="20" fill="rgba(92,214,235,0.22)" stroke="#5CD6EB" stroke-width="2.5"/>
+  <ellipse cx="360" cy="404" rx="34" ry="20" fill="rgba(92,214,235,0.22)" stroke="#5CD6EB" stroke-width="2.5"/>
+  <text x="254" y="458" text-anchor="middle" fill="#9FB0C2" font-size="13">Soluble tetramers stay separate</text>
+  <text x="254" y="478" text-anchor="middle" fill="#5CD0AF" font-size="13" font-weight="600">Flexible biconcave RBCs flow freely</text>
+
+  <rect x="496" y="280" width="420" height="222" rx="14" fill="#2A181A" stroke="#FF857D" stroke-width="2"/>
+  <text x="706" y="314" text-anchor="middle" fill="#FF857D" font-size="17" font-weight="700">HbS (Sickle Cell Mutation)</text>
+  <text x="706" y="340" text-anchor="middle" fill="#F2F5F7" font-size="14" font-weight="600">Glu6Val: nonpolar hydrophobic patch</text>
+  <!-- Polymerized fibers -->
+  <rect x="538" y="388" width="160" height="16" rx="8" fill="rgba(255,133,125,0.35)" stroke="#FF857D" stroke-width="1.8"/>
+  <rect x="554" y="408" width="160" height="16" rx="8" fill="rgba(255,133,125,0.35)" stroke="#FF857D" stroke-width="1.8"/>
+  <line x1="726" y1="406" x2="758" y2="406" stroke="#FF857D" stroke-width="2.5" marker-end="url(#arr)"/>
+  <!-- Sickle crescent -->
+  <path d="M 812 374 C 770 388, 770 434, 822 440 C 796 422, 796 394, 812 374 Z" fill="rgba(255,133,125,0.35)" stroke="#FF857D" stroke-width="2.5"/>
+  <text x="706" y="460" text-anchor="middle" fill="#9FB0C2" font-size="13">Deoxy-HbS polymerizes into rigid fibers</text>
+  <text x="706" y="480" text-anchor="middle" fill="#FF857D" font-size="13" font-weight="600">Vaso-occlusion &amp; hemolysis</text>
+</svg>

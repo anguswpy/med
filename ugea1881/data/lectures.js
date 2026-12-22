@@ -7,6 +7,7 @@ export const LECTURES = [
     title: 'Chinese Herbal Formulation & Eight Methods',
     summary: 'Formula construction (Chief / Deputy / Assistant / Envoy), 8 treatment methods, Ma Huang Tang, dosage forms & Fu Zi decoction safety.',
     flow: ['8 Treatment Methods', 'C / D / A / E Roles', 'Ma Huang Tang', 'Dosage Forms & Safety'],
+    figures: [{ src: './assets/figures/l01_cdae.jpg', caption: 'Chinese Herbal Formula C/D/A/E Hierarchy — Ma Huang Tang' }],
     sections: [
       {
         title: 'Eight Treatment Methods (Ba Fa)',
@@ -297,6 +298,7 @@ export const LECTURES = [
     title: 'Foundations: Yin-Yang, Five Elements & Zang-Fu',
     summary: 'Core theoretical pillars (Weeks 1–4): Yin-Yang balance, Five Elements generating/controlling cycles, Zang vs Fu organs & Qi/Blood.',
     flow: ['Yin-Yang Theory', 'Five Elements', 'Zang-Fu Organs', 'Qi, Blood & Fluids'],
+    figures: [{ src: './assets/figures/l06_wuxing.jpg', caption: 'Five Elements (Wu Xing) Generating & Controlling Cycles with Zang-Fu Organs' }],
     sections: [
       {
         title: 'Yin-Yang & Five Elements (Wu Xing)',

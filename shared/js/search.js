@@ -253,9 +253,12 @@ function getMatchPreview(item, q) {
     });
   });
 
+  island.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); close(true); }
+  });
   input.addEventListener('input', renderResults);
   input.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { close(true); return; }
+    if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       selectedIdx = Math.min(currentMatches.length - 1, selectedIdx + 1);

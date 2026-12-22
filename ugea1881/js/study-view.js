@@ -1,6 +1,6 @@
 // UGEA1881 Study View: Edge-Fading Chapter Rail, Editorial Title, [B] Cloze Toggle, Quick Check & Export PDF
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures.js';
-import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
@@ -61,6 +61,19 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
     </section>
   `).join('');
 
+  const figsHtml = (lec.figures || []).length ? `
+    <section class="note-section" id="sec-figures">
+      <div class="figures-grid">
+        ${lec.figures.map(f => `
+          <div class="figure-tile" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}">
+            <img src="${f.src}" alt="${f.caption}" loading="lazy" decoding="async" />
+            <div class="figure-caption">${f.caption}</div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  ` : '';
+
   const qcHtml = lec.quickCheck ? `
     <section class="tcm-panel tcm-qc-card" style="margin:18px 0">
       <div><span class="pill pill-ochre">Quick Check · ${lec.num}</span></div>
@@ -94,6 +107,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
             <button class="btn btn-sm btn-primary" id="btn-drill-lec">Practice ${lec.num}</button>
           </div>
           ${sectionsHtml}
+          ${figsHtml}
           ${tablesHtml}
           ${lec.traps ? `<section class="callout-card is-trap"><div class="callout-title" style="color:var(--crimson)">Exam Trap</div><p style="margin:0;font-size:.9rem;line-height:1.56">${formatStudyText(lec.traps)}</p></section>` : ''}
           ${qcHtml}
@@ -122,6 +136,9 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
   document.addEventListener('keydown', keyHandler);
 
   container.querySelectorAll('[data-lec]').forEach(b => b.addEventListener('click', () => onSelectLecture(b.dataset.lec)));
+  container.querySelectorAll('[data-zoom-src]').forEach(tile => {
+    tile.addEventListener('click', () => openLightbox(tile.dataset.zoomSrc, tile.dataset.zoomCap));
+  });
   const rail = container.querySelector('.chapter-pill-rail');
   const activePill = rail?.querySelector('.ch-pill.is-active');
   const syncFade = (el) => {

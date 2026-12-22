@@ -1,6 +1,6 @@
 // MEDU1140 Bioethics I Study View (No exam Practice clutter)
 import { MODULES, MODULES_BY_ID } from '../data/lectures.js';
-import { renderCrossLinksHtml, renderLecturePagerHtml } from '../../shared/js/shell.js';
+import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
 
@@ -59,6 +59,19 @@ export function renderStudyView(container, { moduleId = 'M1', onSelectModule, on
     </section>
   `).join('');
 
+  const figsHtml = (mod.figures || []).length ? `
+    <section class="note-section" id="sec-figures">
+      <div class="figures-grid">
+        ${mod.figures.map(f => `
+          <div class="figure-tile" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}">
+            <img src="${f.src}" alt="${f.caption}" loading="lazy" decoding="async" />
+            <div class="figure-caption">${f.caption}</div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  ` : '';
+
   const prevRail = container.querySelector('.chapter-pill-rail');
   if (prevRail) lastRailScrollLeft = prevRail.scrollLeft;
 
@@ -80,6 +93,7 @@ export function renderStudyView(container, { moduleId = 'M1', onSelectModule, on
             <button class="btn btn-sm btn-primary" id="btn-open-case">Open Case in Ethics Studio →</button>
           </div>
           ${sectionsHtml}
+          ${figsHtml}
           ${tablesHtml}
           ${mod.takeaway ? `<div class="eth-callout" style="margin:16px 0"><strong>Core Takeaway:</strong> ${formatStudyText(mod.takeaway)}</div>` : ''}
           ${renderLecturePagerHtml(MODULES, mod.id)}
@@ -107,6 +121,9 @@ export function renderStudyView(container, { moduleId = 'M1', onSelectModule, on
   document.addEventListener('keydown', keyHandler);
 
   container.querySelectorAll('[data-mod]').forEach(b => b.addEventListener('click', () => onSelectModule(b.dataset.mod)));
+  container.querySelectorAll('[data-zoom-src]').forEach(tile => {
+    tile.addEventListener('click', () => openLightbox(tile.dataset.zoomSrc, tile.dataset.zoomCap));
+  });
   const rail = container.querySelector('.chapter-pill-rail');
   const activePill = rail?.querySelector('.ch-pill.is-active');
   const syncFade = (el) => {

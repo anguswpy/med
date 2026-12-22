@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5CD6EB"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EAC06B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" rx="16" fill="#10151C" stroke="#243040" stroke-width="2"/>
+  <text x="480" y="54" text-anchor="middle" fill="#F2F5F7" font-size="24" font-weight="700">Open Bicarbonate Buffer System</text>
+  <text x="480" y="80" text-anchor="middle" fill="#9FB0C2" font-size="14">Two organs maintain arterial pH at 7.35–7.45 despite pKa 6.1</text>
+
+  <!-- Lungs box -->
+  <rect x="44" y="132" width="210" height="196" rx="14" fill="#16212E" stroke="#5CD6EB" stroke-width="2"/>
+  <text x="149" y="170" text-anchor="middle" fill="#5CD6EB" font-size="18" font-weight="700">LUNGS</text>
+  <rect x="86" y="184" width="126" height="24" rx="12" fill="rgba(92,214,235,0.16)"/>
+  <text x="149" y="200" text-anchor="middle" fill="#92E5F3" font-size="12" font-weight="600">FAST · Minutes</text>
+  <text x="149" y="238" text-anchor="middle" fill="#F2F5F7" font-size="14" font-weight="600">Regulate PaCO₂</text>
+  <text x="149" y="260" text-anchor="middle" fill="#9FB0C2" font-size="12">↑ Ventilation → blows off CO₂</text>
+  <text x="149" y="278" text-anchor="middle" fill="#9FB0C2" font-size="12">↓ [H⁺] → raises pH</text>
+  <text x="149" y="308" text-anchor="middle" fill="#5CD6EB" font-size="12" font-weight="600">Normal: 35–45 mmHg</text>
+
+  <!-- Central equation -->
+  <rect x="292" y="174" width="376" height="112" rx="14" fill="#17202A" stroke="#334355" stroke-width="1.5"/>
+  <text x="480" y="220" text-anchor="middle" fill="#F2F5F7" font-size="22" font-weight="700">CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻</text>
+  <text x="480" y="254" text-anchor="middle" fill="#9FB0C2" font-size="12">Carbonic Anhydrase (CA) accelerates CO₂ + H₂O ⇌ H₂CO₃</text>
+
+  <!-- Arrows -->
+  <line x1="256" y1="230" x2="290" y2="230" stroke="#5CD6EB" stroke-width="2.5" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="670" y1="230" x2="704" y2="230" stroke="#EAC06B" stroke-width="2.5" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+
+  <!-- Kidneys box -->
+  <rect x="706" y="132" width="210" height="196" rx="14" fill="#211D15" stroke="#EAC06B" stroke-width="2"/>
+  <text x="811" y="170" text-anchor="middle" fill="#EAC06B" font-size="18" font-weight="700">KIDNEYS</text>
+  <rect x="742" y="184" width="138" height="24" rx="12" fill="rgba(234,192,107,0.16)"/>
+  <text x="811" y="200" text-anchor="middle" fill="#F5D796" font-size="12" font-weight="600">SLOW · Hours–Days</text>
+  <text x="811" y="238" text-anchor="middle" fill="#F2F5F7" font-size="14" font-weight="600">Regulate HCO₃⁻ &amp; H⁺</text>
+  <text x="811" y="260" text-anchor="middle" fill="#9FB0C2" font-size="12">Reabsorb filtered HCO₃⁻</text>
+  <text x="811" y="278" text-anchor="middle" fill="#9FB0C2" font-size="12">Excrete H⁺ as NH₄⁺ / titratable acid</text>
+  <text x="811" y="308" text-anchor="middle" fill="#EAC06B" font-size="12" font-weight="600">Normal: 22–26 mEq/L</text>
+
+  <!-- Henderson-Hasselbalch pill -->
+  <rect x="160" y="378" width="640" height="76" rx="38" fill="#16212E" stroke="#5CD0AF" stroke-width="2"/>
+  <text x="480" y="410" text-anchor="middle" fill="#5CD0AF" font-size="13" font-weight="700" letter-spacing="0.06em">HENDERSON–HASSELBALCH EQUATION</text>
+  <text x="480" y="438" text-anchor="middle" fill="#F2F5F7" font-size="19" font-weight="700">pH = 6.1 + log₁₀ ( [HCO₃⁻] / (0.03 × PaCO₂) ) ≈ 7.40</text>
+  <text x="480" y="492" text-anchor="middle" fill="#9FB0C2" font-size="12">Ratio of [HCO₃⁻] : dissolved CO₂ ≈ 20 : 1 keeps blood pH stable near 7.40</text>
+</svg>

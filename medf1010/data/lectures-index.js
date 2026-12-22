@@ -9,6 +9,7 @@ const LECTURE_META = {
   L1: {
     lab2d: { id: 'BloodBufferLab', label: 'Blood Buffer 2D Lab' },
     scenes: [{ ch: 'L01', lab: 'L01_water', label: 'Water H-Bonds & Proton Hopping' }],
+    figures: [{ src: './assets/figures/l01_buffer.svg', caption: 'Open Bicarbonate Buffer System: Lungs (PaCO₂) & Kidneys (HCO₃⁻ / H⁺)' }],
     seniorTips: ['Open bicarbonate buffer works at pH 7.4 despite pKa 6.1 because lungs blow off CO₂ and kidneys regulate HCO₃⁻.'],
     cutWatch: 'Focus on physiological buffer & proton hopping; skip memorizing obscure pKa tables.'
   },
@@ -17,6 +18,7 @@ const LECTURE_META = {
       { ch: 'L02', lab: 'L02_folding', label: '1°–4° Protein Folding' },
       { ch: 'L02', lab: 'L02_hb', label: 'Hemoglobin HbA vs Sickle HbS' }
     ],
+    figures: [{ src: './assets/figures/l02_hbs.svg', caption: 'Protein Folding Levels (1°→4°) & HbA vs. Sickle Cell HbS' }],
     tutorialCase: {
       title: 'Tutorial 1: Sickle Cell Anemia (HbS) & Prion Disease (CJD)',
       body: 'Glu6Val (hydrophilic → hydrophobic) on β-globin creates a sticky hydrophobic patch in deoxy-HbS → polymerizes into fibers → rigid sickled RBCs → vaso-occlusion & hemolysis. Prions: α-helix → β-sheet misfolding.'
@@ -26,6 +28,7 @@ const LECTURE_META = {
   L3: {
     lab2d: { id: 'EnzymeKineticsLab', label: 'Enzyme Kinetics 2D Lab' },
     scenes: [{ ch: 'L03', lab: 'L03_enzyme', label: 'Enzyme Catalysis & Inhibition' }],
+    figures: [{ src: './assets/figures/l03_kinetics.svg', caption: 'Enzyme Kinetics: Michaelis–Menten & Lineweaver–Burk Inhibition Curves' }],
     tutorialCase: {
       title: 'Tutorial 2: Alcohol Dehydrogenase & Lineweaver-Burk',
       body: 'Ethanol treats methanol poisoning via competitive inhibition (higher affinity / lower Km for ADH). Competitive: Km↑, Vmax unchanged; Non-competitive: Km unchanged, Vmax↓.'
@@ -34,6 +37,7 @@ const LECTURE_META = {
   },
   L4: {
     scenes: [{ ch: 'L04', lab: 'L04_carbs', label: 'Glucose, Glycogen & Cellulose' }],
+    figures: [{ src: './assets/figures/l04_polysaccharides.svg', caption: 'Glycogen (α-1,4 / α-1,6 Branched) vs. Cellulose (β-1,4 Linear Fiber)' }],
     seniorTips: ['Glycogen: α-1,4 + α-1,6 branches (compact energy store). Cellulose: β-1,4 linear chains (indigestible dietary fiber).']
   },
   L5: {
@@ -59,6 +63,7 @@ const LECTURE_META = {
       { ch: 'L08', lab: 'L08_secretory', label: 'Secretory Pathway & I-Cell Disease' },
       { ch: 'L08', lab: 'L08_kinesin', label: 'Kinesin Walking on Microtubule' }
     ],
+    figures: [{ src: './assets/figures/l08_secretory.svg', caption: 'Secretory Pathway, M6P Lysosomal Tagging & I-Cell Disease' }],
     seniorTips: ['I-Cell Disease: defective GlcNAc phosphotransferase → no Mannose-6-Phosphate (M6P) tag → lysosomal enzymes secreted extracellularly instead of targeted to lysosomes.']
   },
   L9: {
@@ -78,6 +83,7 @@ const LECTURE_META = {
   },
   L11: {
     scenes: [{ ch: 'L10', lab: 'L10_visual', label: 'Vitamin A Rhodopsin Visual Cycle' }],
+    figures: [{ src: './assets/figures/l11_iron.jpg', caption: 'Intestinal Iron Absorption (DMT1 / Ferroportin) & Hepcidin Regulation' }],
     seniorTips: [
       'Hepcidin (from liver) degrades basolateral Ferroportin to block iron absorption; HAMP loss-of-function → hemochromatosis.',
       'Fat-soluble (A, D, E, K) vs Water-soluble (B-complex, C): B12 requires Intrinsic Factor from gastric parietal cells.'

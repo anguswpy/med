@@ -354,6 +354,9 @@ export const LECTURES = [
     labId: 'AcidBaseLab',
     labLabel: 'ABG & Davenport Diagram Lab',
     examWeight: 'Very High',
+    figures: [
+      { src: './assets/figures/l08_acidbase.jpg', caption: 'Three Lines of Acid-Base Defense & Anion Gap Gamblegram' }
+    ],
     sections: [
       {
         title: '1. Henderson–Hasselbalch & Buffers',
@@ -504,6 +507,9 @@ export const LECTURES = [
     title: 'Food Intake & Waste Elimination — Digestive System',
     shortTitle: 'Digestive',
     summary: 'GI motility, gastric acid regulation, pancreatic/biliary secretions, carbohydrate/protein/lipid absorption, and enteric nervous system.',
+    figures: [
+      { src: './assets/figures/l11_gi_hormones.jpg', caption: 'GI Hormone Triad (Gastrin, CCK, Secretin) & Enterohepatic Circulation' }
+    ],
     sections: [
       {
         title: '1. Secretions & Hormonal Control',
@@ -555,6 +561,9 @@ export const LECTURES = [
     title: 'Homeostasis & Perpetuation of Life — Endocrine & Reproductive',
     shortTitle: 'Endocrine & Repro',
     summary: 'HPO/HPA/HPT axes, negative feedback, insulin vs glucagon, ovarian/menstrual cycle, and LH surge.',
+    figures: [
+      { src: './assets/figures/l12_menstrual.jpg', caption: 'Ovarian & Menstrual Cycle Hormones (28-Day Synchronized Profile)' }
+    ],
     sections: [
       {
         title: '1. Hypothalamic–Pituitary Axes & Negative Feedback',
