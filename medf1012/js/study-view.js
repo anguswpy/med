@@ -92,6 +92,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
 
           <div class="sec-jump-strip">
             <button class="sec-jump-pill" data-jump="#sec-notes">Notes</button>
+            ${lec.deepDive ? `<button class="sec-jump-pill" data-jump="#sec-deepdive">Worked Example</button>` : ''}
             ${lec.labId ? `<button class="sec-jump-pill" data-jump="#sec-lab">Interactive Lab</button>` : ''}
             ${(lec.figures || []).length ? `<button class="sec-jump-pill" data-jump="#sec-figures">Figures</button>` : ''}
             ${(lec.tables || []).length ? `<button class="sec-jump-pill" data-jump="#sec-tables">Tables</button>` : ''}
@@ -104,6 +105,22 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
           </div>
 
           <div id="sec-notes">${sectionsHtml}</div>
+          ${lec.deepDive ? `
+            <details class="deep-dive-drawer" id="sec-deepdive">
+              <summary>
+                <span class="deep-dive-summary-left">
+                  <span class="deep-dive-tag">Worked Example</span>
+                  <span>${lec.deepDive.title}</span>
+                </span>
+                <span class="deep-dive-chev" aria-hidden="true">▾</span>
+              </summary>
+              <div class="deep-dive-body">
+                <ol class="deep-dive-steps">
+                  ${(lec.deepDive.steps || []).map(st => `<li>${formatStudyText(st)}</li>`).join('')}
+                </ol>
+              </div>
+            </details>
+          ` : ''}
           ${figsHtml}
           ${lec.labId ? `
             <section id="sec-lab" style="margin:18px 0">
@@ -181,8 +198,10 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
 
   container.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
     const secId = b.dataset.jump.replace(/^#/, '');
+    const target = container.querySelector(b.dataset.jump);
+    if (target && target.tagName === 'DETAILS') target.open = true;
     try { history.replaceState(null, '', `#lecture/${lec.id}/${secId}`); } catch { /* ignore */ }
-    container.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
   if (initialSection) {
     requestAnimationFrame(() => container.querySelector(`#${initialSection}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));

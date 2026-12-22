@@ -58,7 +58,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'Remember: changing [Na⁺]out has minimal effect on RMP because P_Na is tiny at rest, whereas even small changes in [K⁺]out dramatically shift RMP!'
+    traps: 'Remember: changing [Na⁺]out has minimal effect on RMP because P_Na is tiny at rest, whereas even small changes in [K⁺]out dramatically shift RMP!',
+    deepDive: {
+      title: 'Nernst (E_K) & Hyperkalemia Accommodation Block',
+      steps: [
+        '**Normal [K⁺]**: `[K⁺]in = 140 mM`, `[K⁺]out = 4 mM` → `E_K = 61 × log₁₀(4 / 140) = 61 × (−1.54) ≈ −94 mV`.',
+        '**Moderate Hyperkalemia (`[K⁺]out = 8 mM`)**: `E_K = 61 × log₁₀(8 / 140) = 61 × (−1.24) ≈ −76 mV` — resting potential depolarizes significantly!',
+        '**Why weakness follows**: Initial depolarization moves V_m closer to threshold (brief irritability), then sustained depolarization **locks voltage-gated Na⁺ inactivation gates shut** → fewer activatable channels → accommodation block & flaccid paralysis.'
+      ]
+    }
   },
   {
     id: 'L2',
@@ -111,7 +119,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'Sweat glands are innervated by sympathetic postganglionic fibers that unusually release ACh (acting on muscarinic receptors) rather than noradrenaline.'
+    traps: 'Sweat glands are innervated by sympathetic postganglionic fibers that unusually release ACh (acting on muscarinic receptors) rather than noradrenaline.',
+    deepDive: {
+      title: 'Summation & Autonomic Receptor Reasoning',
+      steps: [
+        '**Check threshold at the axon hillock**: Suppose RMP = `−70 mV`, threshold = `−55 mV` (need `+15 mV` net depolarization).',
+        '**Spatial summation**: Synapse A (`+10 mV` EPSP) + Synapse B (`+10 mV` EPSP) − Synapse C (`−6 mV` IPSP) = `+14 mV` (`−56 mV` → **NO AP**).',
+        '**Temporal summation**: Add a second rapid pulse from Synapse A before the first decays → pushes past `−55 mV` → **all-or-none AP fires**. Always sum algebraic potentials before deciding!'
+      ]
+    }
   },
   {
     id: 'L3',
@@ -149,7 +165,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'During the chill phase of fever, actual core temperature is BELOW the elevated hypothalamic set-point, causing cutaneous vasoconstriction and shivering.'
+    traps: 'During the chill phase of fever, actual core temperature is BELOW the elevated hypothalamic set-point, causing cutaneous vasoconstriction and shivering.',
+    deepDive: {
+      title: 'Clinical Triage: Fever vs. Heat Stroke',
+      steps: [
+        '**Step 1 (Check set-point)**: Fever = **elevated set-point** (e.g., 39.5°C via IL-1/IL-6 → COX → PGE₂). Heat stroke = **normal set-point** (37°C) with overwhelmed cooling.',
+        '**Step 2 (Check mental status & skin)**: Heat stroke shows core temp `>40°C` + **CNS dysfunction** (confusion, seizure, coma); skin is hot and often dry (classic) or sweaty (exertional).',
+        '**Step 3 (Why antipyretics differ)**: Paracetamol/NSAIDs inhibit COX → lower PGE₂ → **effective in fever**, **useless in heat stroke** (treat heat stroke with immediate **evaporative/ice-water cooling**!).'
+      ]
+    }
   },
   {
     id: 'L4',
@@ -189,7 +213,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'Velocity (v = Q / A) is LOWEST in capillaries despite small individual radius because total cross-sectional area (A) is greatest there!'
+    traps: 'Velocity (v = Q / A) is LOWEST in capillaries despite small individual radius because total cross-sectional area (A) is greatest there!',
+    deepDive: {
+      title: 'Worked Poiseuille Resistance & MAP Calculations',
+      steps: [
+        '**Poiseuille radius test**: If an arteriole constricts from radius `r` to `0.5r`, resistance changes by `(1 / 0.5⁴) = 1 / 0.0625 = 16×` increase (assuming constant length & viscosity).',
+        '**Flow drop**: At constant pressure gradient `ΔP`, flow `Q = ΔP / R` falls to **`1/16` (6.25%)** of baseline!',
+        '**MAP example**: For BP `120 / 80 mmHg` → `PP = 120 − 80 = 40 mmHg`; `MAP ≈ 80 + (1/3 × 40) = 93.3 mmHg`.'
+      ]
+    }
   },
   {
     id: 'L5',
@@ -244,7 +276,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'Remember 2025–26 MCQ #4: Rapid depolarization of VENTRICULAR muscle = Na⁺ influx; rapid depolarization of SA node = Ca²⁺ influx!'
+    traps: 'Remember 2025–26 MCQ #4: Rapid depolarization of VENTRICULAR muscle = Na⁺ influx; rapid depolarization of SA node = Ca²⁺ influx!',
+    deepDive: {
+      title: 'Worked CO, EF & Orthostatic Baroreceptor Reflex',
+      steps: [
+        '**Given**: `EDV = 120 mL`, `ESV = 50 mL`, `HR = 70 bpm`.',
+        '**Calculate**: `SV = 120 − 50 = 70 mL`; `EF = 70 / 120 = 58.3%` (normal 55–70%); `CO = 70 × 70 = 4,900 mL/min (4.9 L/min)`.',
+        '**Standing up**: ~500 mL pools in leg veins → ↓venous return → ↓EDV → ↓SV → ↓MAP → carotid sinus/aortic arch stretch falls → **↓CN IX/X firing** → medulla increases sympathetic & decreases vagal tone → **↑HR, ↑contractility, ↑TPR** restores MAP.'
+      ]
+    }
   },
   {
     id: 'L6',
@@ -290,7 +330,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'Infusing isotonic 5% dextrose (D5W) acts like pure FREE WATER once glucose is metabolized by cells — it expands BOTH ICF and ECF and lowers serum [Na⁺]!'
+    traps: 'Infusing isotonic 5% dextrose (D5W) acts like pure FREE WATER once glucose is metabolized by cells — it expands BOTH ICF and ECF and lowers serum [Na⁺]!',
+    deepDive: {
+      title: 'Worked Darrow–Yannet Fluid Shift (70 kg Male)',
+      steps: [
+        '**Baseline**: `TBW = 42 L` (`ICF = 28 L`, `ECF = 14 L`), osmolarity = `290 mOsm/L` (total solute: `ICF = 8,120`, `ECF = 4,060 mOsm`).',
+        '**Infuse 2 L isotonic NaCl (0.9%)**: Adds `580 mOsm` strictly to ECF (non-penetrating Na⁺) → **ECF expands to 16 L**, **ICF stays 28 L**, osmolarity unchanged (`290 mOsm/L`).',
+        '**Infuse 2 L D5W (pure free water after metabolism)**: Adds `0` effective solute → equilibrates across both compartments (`2/3` ICF, `1/3` ECF) → **ECF +0.67 L, ICF +1.33 L**, new osmolarity = `12,180 / 44 ≈ 277 mOsm/L` (**hyponatremia**).'
+      ]
+    }
   },
   {
     id: 'L7',
@@ -342,7 +390,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'Sweat is HYPOTONIC relative to plasma — severe sweating raises plasma osmolarity (hypernatremic dehydration), shrinking ICF and activating BOTH thirst and ADH.'
+    traps: 'Sweat is HYPOTONIC relative to plasma — severe sweating raises plasma osmolarity (hypernatremic dehydration), shrinking ICF and activating BOTH thirst and ADH.',
+    deepDive: {
+      title: 'Worked Renal Clearance (C = U×V / P)',
+      steps: [
+        '**Given**: Urine flow `V = 1 mL/min`, Plasma inulin `P_in = 1 mg/mL`, Urine inulin `U_in = 120 mg/mL`.',
+        '**GFR**: `C_in = (120 × 1) / 1 = 120 mL/min` (freely filtered, neither reabsorbed nor secreted).',
+        '**Interpret other solutes**: If `C_x < 120 mL/min`, there is **net reabsorption** (e.g., glucose = `0 mL/min`). If `C_x > 120 mL/min`, there is **net secretion** (e.g., PAH ≈ `600 mL/min` → estimates RPF).'
+      ]
+    }
   },
   {
     id: 'L8',
@@ -398,7 +454,16 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'Intracellular buffering via hemoglobin (deoxy-Hb binds H⁺ better than oxy-Hb) and bone/phosphate plays a major acute role alongside bicarbonate.'
+    traps: 'Intracellular buffering via hemoglobin (deoxy-Hb binds H⁺ better than oxy-Hb) and bone/phosphate plays a major acute role alongside bicarbonate.',
+    deepDive: {
+      title: 'Worked 3-Step ABG Problem (DKA Example)',
+      steps: [
+        '**Labs**: `pH = 7.22`, `PaCO₂ = 26 mmHg`, `HCO₃⁻ = 10 mEq/L`, `Na⁺ = 138`, `Cl⁻ = 100`.',
+        '**Step 1 (Primary disorder)**: `pH < 7.35` = acidemia; `HCO₃⁻` is low (`10 < 22`) → **Primary Metabolic Acidosis**.',
+        '**Step 2 (Winter’s formula)**: Expected `PaCO₂ = (1.5 × 10) + 8 ± 2 = 21–25 mmHg`. Measured `26 mmHg` sits right above upper limit → mild concurrent respiratory retention (or near-appropriate compensation).',
+        '**Step 3 (Anion Gap)**: `AG = 138 − (100 + 10) = 28 mEq/L` (`> 12` = **High-AG Metabolic Acidosis** → suspect DKA / lactic acidosis).'
+      ]
+    }
   },
   {
     id: 'L9',
@@ -451,7 +516,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'A common MCQ trap: emphysema INCREASES lung compliance (easier to inflate), NOT decreases it — the problem is impaired elastic recoil during exhalation.'
+    traps: 'A common MCQ trap: emphysema INCREASES lung compliance (easier to inflate), NOT decreases it — the problem is impaired elastic recoil during exhalation.',
+    deepDive: {
+      title: 'Worked Laplace’s Law & Spirometry Check',
+      steps: [
+        '**Without surfactant (`T` constant)**: Small alveolus (`r = 1`) has `P = 2T / 1 = 2T`; large alveolus (`r = 2`) has `P = 2T / 2 = T`. Higher pressure pushes air from small → large → **small alveolus collapses (atelectasis)**.',
+        '**With surfactant**: Type II pneumocytes pack surfactant denser inside the smaller alveolus, halving `T` → both alveoli equalize at `P = T`!',
+        '**Spirometry shortcut**: Always look at **`FEV₁ / FVC` FIRST**: `< 70%` = **Obstructive** (asthma/COPD); `≥ 80%` with low FVC = **Restrictive** (fibrosis).'
+      ]
+    }
   },
   {
     id: 'L10',
@@ -498,7 +571,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'Severe anemia lowers arterial O₂ CONTENT (mL O₂/dL) dramatically, yet PaO₂ and %SpO₂ remain completely normal!'
+    traps: 'Severe anemia lowers arterial O₂ CONTENT (mL O₂/dL) dramatically, yet PaO₂ and %SpO₂ remain completely normal!',
+    deepDive: {
+      title: 'Worked Alveolar Ventilation (V_A) Comparison',
+      steps: [
+        '**Both patients have identical Minute Ventilation (`V_E = 6,000 mL/min`) and dead space (`V_D = 150 mL`)**:',
+        '**Normal breathing** (`f = 12`, `V_T = 500 mL`): `V_A = 12 × (500 − 150) = 4,200 mL/min` reaches alveoli.',
+        '**Rapid shallow breathing** (`f = 30`, `V_T = 200 mL`): `V_A = 30 × (200 − 150) = 1,500 mL/min` — **64% less fresh alveolar air** despite identical total ventilation!'
+      ]
+    }
   },
   {
     id: 'L11',
@@ -552,7 +633,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'Loss of terminal ileum impairs BOTH vitamin B₁₂ (IF–B₁₂ complex) and bile salt reabsorption (steatorrhea & gallstones).'
+    traps: 'Loss of terminal ileum impairs BOTH vitamin B₁₂ (IF–B₁₂ complex) and bile salt reabsorption (steatorrhea & gallstones).',
+    deepDive: {
+      title: 'Step-by-Step: Terminal Ileum Resection Sequelae',
+      steps: [
+        '**Step 1 (Bile salt depletion)**: >95% of bile salts recycle in the terminal ileum. Resection breaks enterohepatic circulation → hepatic synthesis cannot keep up.',
+        '**Step 2 (Fat malabsorption)**: Insufficient bile salts → poor micelle formation → **steatorrhea** & fat-soluble vitamin (**A, D, E, K**) deficiency.',
+        '**Step 3 (Cholesterol gallstones & B₁₂ anemia)**: Low bile salt pool supersaturates bile with cholesterol (**gallstones**); loss of **IF–B₁₂** receptors leads to **megaloblastic anemia** after liver stores deplete (~2–5 years).'
+      ]
+    }
   },
   {
     id: 'L12',
@@ -606,7 +695,15 @@ export const LECTURES = [
         ]
       }
     ],
-    traps: 'The LH surge is the classic endocrine POSITIVE feedback loop — don’t confuse it with normal tonic estrogen negative feedback during early follicular growth!'
+    traps: 'The LH surge is the classic endocrine POSITIVE feedback loop — don’t confuse it with normal tonic estrogen negative feedback during early follicular growth!',
+    deepDive: {
+      title: 'Step-by-Step: Ovarian Feedback Flip (Days 1–28)',
+      steps: [
+        '**Days 1–12 (Negative feedback)**: Low-to-moderate estrogen from developing follicles inhibits GnRH/FSH/LH → only the **dominant follicle** survives.',
+        '**Days 12–14 (POSITIVE feedback flip)**: Sustained high estrogen (`>200 pg/mL` for ~48 hrs) switches pituitary sensitivity → **massive LH surge** → ovulation ~24–36 hrs later.',
+        '**Days 15–28 (Luteal phase)**: Corpus luteum secretes **progesterone** + estrogen (restores negative feedback). Without fertilization/hCG, corpus luteum regresses → hormone withdrawal → **menses**.'
+      ]
+    }
   }
 ];
 

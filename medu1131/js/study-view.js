@@ -89,6 +89,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
           <div class="sec-jump-strip">
             <button class="sec-jump-pill" data-jump="#sec-notes">Notes</button>
+            ${unit.slideGuide ? `<button class="sec-jump-pill" data-jump="#sec-slideguide">Slide ID Guide</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-figures">Micrographs</button>
             ${(unit.tables || []).length ? `<button class="sec-jump-pill" data-jump="#sec-tables">Tables</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-traps">Spot Traps</button>
@@ -101,6 +102,22 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           </div>
 
           <div id="sec-notes">${sectionsHtml}</div>
+          ${unit.slideGuide ? `
+            <details class="deep-dive-drawer" id="sec-slideguide">
+              <summary>
+                <span class="deep-dive-summary-left">
+                  <span class="deep-dive-tag">Slide ID Guide</span>
+                  <span>${unit.slideGuide.title}</span>
+                </span>
+                <span class="deep-dive-chev" aria-hidden="true">▾</span>
+              </summary>
+              <div class="deep-dive-body">
+                <ol class="deep-dive-steps">
+                  ${(unit.slideGuide.steps || []).map(st => `<li>${formatStudyText(st)}</li>`).join('')}
+                </ol>
+              </div>
+            </details>
+          ` : ''}
           ${figsHtml}
           ${tablesHtml}
           ${unit.traps ? `
@@ -163,8 +180,10 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   container.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
     const secId = b.dataset.jump.replace(/^#/, '');
+    const target = container.querySelector(b.dataset.jump);
+    if (target && target.tagName === 'DETAILS') target.open = true;
     try { history.replaceState(null, '', `#unit/${unit.id}/${secId}`); } catch { /* ignore */ }
-    container.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
   if (initialSection) {
     requestAnimationFrame(() => container.querySelector(`#${initialSection}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));

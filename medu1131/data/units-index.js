@@ -53,7 +53,16 @@ export const UNITS = [
         ]
       }
     ],
-    traps: 'Remember: lipid droplets and glycogen wash out during routine paraffin H&E preparation, leaving clear/empty vacuoles inside adipocytes and liver/mucous cells.'
+    traps: 'Remember: lipid droplets and glycogen wash out during routine paraffin H&E preparation, leaving clear/empty vacuoles inside adipocytes and liver/mucous cells.',
+    slideGuide: {
+      title: '4-Step H&E & Special Stain Identification Algorithm',
+      steps: [
+        '**Step 1 (Scan low power)**: Identify overall tissue architecture (sheet/lining = epithelium, matrix/fibers = CT, bundles = muscle, branching cells/tracts = nerve).',
+        '**Step 2 (Check polarity & color)**: Strong purple/blue = **basophilic** (DNA/RNA/rER); bright pink = **eosinophilic** (protein filaments, mitochondria, collagen).',
+        '**Step 3 (Check clear spaces)**: Empty crisp vacuoles inside cells = washed-out **lipid** or **glycogen**; lumen = duct/gland/vessel.',
+        '**Step 4 (Identify special stain)**: Magenta basement membrane/goblet = **PAS**; blue/green collagen = **Masson’s Trichrome**; black wavy fibers = **Verhoeff/Orcein** (elastic) or **Silver** (reticular).'
+      ]
+    }
   },
   {
     id: '02',
@@ -109,7 +118,16 @@ export const UNITS = [
         ]
       }
     ],
-    traps: 'Spot Test Debriefing: Distinguish stratified cuboidal ducts (2 cuboidal layers) from small blood vessels (inner flat simple squamous endothelium!).'
+    traps: 'Spot Test Debriefing: Distinguish stratified cuboidal ducts (2 cuboidal layers) from small blood vessels (inner flat simple squamous endothelium!).',
+    slideGuide: {
+      title: '4-Step Epithelium & Gland Identification Checklist',
+      steps: [
+        '**Step 1 (Count layers)**: Single row touching basement membrane = **simple** (or **pseudostratified** if nuclei vary in height); ≥2 layers = **stratified**.',
+        '**Step 2 (Inspect topmost layer)**: Flat = **squamous**; square = **cuboidal**; tall = **columnar**; dome-shaped umbrella cells = **transitional (urothelium)**.',
+        '**Step 3 (Check apical border)**: Even short brush border = **microvilli**; wavy motile hair + goblet cells = **cilia**; ultra-long branched tufts = **stereocilia**.',
+        '**Step 4 (Gland acini)**: Dark purple basal cytoplasm + round central nucleus = **serous**; pale foamy + flat basal nucleus = **mucous**; pale capped by dark crescent = **seromucous (demilunes)**.'
+      ]
+    }
   },
   {
     id: '03',
@@ -150,7 +168,15 @@ export const UNITS = [
         ]
       }
     ],
-    traps: 'Always state BOTH the cell type AND its hallmark (e.g., plasma cell = eccentric clock-face nucleus + Golgi halo) in Spot Test explanations.'
+    traps: 'Always state BOTH the cell type AND its hallmark (e.g., plasma cell = eccentric clock-face nucleus + Golgi halo) in Spot Test explanations.',
+    slideGuide: {
+      title: 'Connective Tissue & Key Cell Spot-Test Checklist',
+      steps: [
+        '**Step 1 (Ratio of cells to fibers)**: Lots of white ground substance + varied cells = **loose (areolar) CT**; mostly thick pink collagen = **dense CT**.',
+        '**Step 2 (Fiber alignment)**: Parallel wavy pink ribbons = **dense regular CT** (tendon/ligament); swirling multidirectional chunks = **dense irregular CT** (dermis).',
+        '**Step 3 (Rule in key cells)**: Eccentric **clock-face nucleus + pale Golgi halo** = **plasma cell**; dark purple metachromatic granules = **mast cell**; flattened dark spindle = **fibrocyte**.'
+      ]
+    }
   },
   {
     id: '04',
@@ -193,7 +219,15 @@ export const UNITS = [
         ]
       }
     ],
-    traps: 'Spot Test Debriefing: Branching of cardiac myocytes is NOT obvious in cross-section — look for central nuclei and perinuclear halo instead!'
+    traps: 'Spot Test Debriefing: Branching of cardiac myocytes is NOT obvious in cross-section — look for central nuclei and perinuclear halo instead!',
+    slideGuide: {
+      title: 'Muscle Identification Checklist (Longitudinal & Cross-Section)',
+      steps: [
+        '**Step 1 (Check striations)**: Clear A/I cross-striations = **skeletal** or **cardiac**; completely smooth eosinophilic cytoplasm = **smooth muscle**.',
+        '**Step 2 (Check nuclei position)**: Multiple flat **peripheral** nuclei = **skeletal**; 1–2 round **central** nuclei (often with pale perinuclear halo) = **cardiac**.',
+        '**Step 3 (Confirm hallmark)**: Dark transverse step-like bars (**intercalated discs**) + branching = **cardiac**; tapered **corkscrew** nucleus = contracted **smooth muscle**.'
+      ]
+    }
   },
   {
     id: '05',
@@ -233,7 +267,15 @@ export const UNITS = [
         ]
       }
     ],
-    traps: 'Spot Test Debriefing: Cross-section of a myelinated axon bundle shows "circle-dot" rings (pale myelin around dark axon dot) — do NOT confuse with a coiled sweat gland or nucleolus!'
+    traps: 'Spot Test Debriefing: Cross-section of a myelinated axon bundle shows "circle-dot" rings (pale myelin around dark axon dot) — do NOT confuse with a coiled sweat gland or nucleolus!',
+    slideGuide: {
+      title: 'Nervous Tissue & Ganglia Identification Checklist',
+      steps: [
+        '**Step 1 (Find neuron somas)**: Giant round cells with pale vesicular nucleus + prominent owl-eye nucleolus + purple **Nissl clumps** = neuron cell bodies.',
+        '**Step 2 (DRG vs Autonomic ganglion)**: **Central nucleus + complete ring of satellite cells** + tidy axon bundles = **sensory (DRG)**; **eccentric nucleus + sparse satellite cells** = **autonomic**.',
+        '**Step 3 (Peripheral nerve vs Cerebellum)**: Wavy eosinophilic bundles wrapped by perineurium + "circle-dot" rings in XS = **peripheral nerve**; 3-layer cortex with giant flask-shaped **Purkinje cells** = **cerebellum**.'
+      ]
+    }
   },
   {
     id: '06',
@@ -274,7 +316,15 @@ export const UNITS = [
         ]
       }
     ],
-    traps: 'Spot Test Debriefing: Distinguish a Pacinian corpuscle (concentric acellular lamellae around a tiny nerve core) from a muscular arteriole (contains endothelial lining & RBCs!).'
+    traps: 'Spot Test Debriefing: Distinguish a Pacinian corpuscle (concentric acellular lamellae around a tiny nerve core) from a muscular arteriole (contains endothelial lining & RBCs!).',
+    slideGuide: {
+      title: 'Skin, Glands & Receptors Spot-Test Checklist',
+      steps: [
+        '**Step 1 (Thick vs Thin skin)**: Giant flaky pink **stratum corneum** + glassy **stratum lucidum** + NO hair follicles = **thick skin** (palm/sole).',
+        '**Step 2 (Sebaceous vs Eccrine sweat gland)**: Pale foamy grape-like clusters emptying into hair follicle = **sebaceous (holocrine)**; tight coiled tubular cluster with clear narrow lumen + dark/pale cells = **eccrine sweat**.',
+        '**Step 3 (Pacinian vs Arteriole)**: Onion-skin concentric layers with NO lumen/NO RBCs = **Pacinian corpuscle**; lined by flat endothelium + pink RBCs inside = **blood vessel**.'
+      ]
+    }
   },
   {
     id: '07',
@@ -312,7 +362,14 @@ export const UNITS = [
         ]
       }
     ],
-    traps: 'Spot Test Debriefing: The best way to distinguish tendon from ligament under the microscope is the proportion of resting fibroblasts (lower & more linear in tendon).'
+    traps: 'Spot Test Debriefing: The best way to distinguish tendon from ligament under the microscope is the proportion of resting fibroblasts (lower & more linear in tendon).',
+    slideGuide: {
+      title: 'Tendon vs. Ligament & Enthesis Checklist',
+      steps: [
+        '**Step 1 (Tendon vs Ligament)**: Very parallel Type I collagen + **sparse single-file flat tendinocytes** = **tendon**; slightly wavier bundles + **noticeably higher fibroblast density** = **ligament**.',
+        '**Step 2 (Enthesis zones)**: Scan from fibrous collagen straight into bone — look for the 4-zone transition (**Tendon → Uncalcified fibrocartilage → Tidemark → Calcified fibrocartilage → Bone**).'
+      ]
+    }
   },
   {
     id: '08',
@@ -366,7 +423,15 @@ export const UNITS = [
         ]
       }
     ],
-    traps: 'Spot Test Debriefing: Distinguish articular cartilage (no growth zones, rests on subchondral bone) from epiphyseal growth plate (organized columns of proliferating & hypertrophic chondrocytes!).'
+    traps: 'Spot Test Debriefing: Distinguish articular cartilage (no growth zones, rests on subchondral bone) from epiphyseal growth plate (organized columns of proliferating & hypertrophic chondrocytes!).',
+    slideGuide: {
+      title: 'Cartilage, Bone & Growth Plate Identification Checklist',
+      steps: [
+        '**Step 1 (Cartilage type)**: Glassy smooth purple matrix + isogenous groups = **hyaline**; dark wavy elastic fibers = **elastic**; dense pink collagen rows + NO perichondrium = **fibrocartilage**.',
+        '**Step 2 (Articular vs Growth Plate)**: Random chondrocytes with NO stacked columns = **articular cartilage**; neat vertical stacks (**Resting → Proliferation → Hypertrophy → Calcification → Ossification**) = **epiphyseal plate**.',
+        '**Step 3 (Bone cells)**: Single row of plump purple cuboidal cells on surface = **osteoblasts**; star cells trapped in lacunae = **osteocytes**; giant **multinucleated pink cell** in a pit (**Howship’s lacuna**) = **osteoclast**.'
+      ]
+    }
   }
 ];
 
