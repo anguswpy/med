@@ -2,7 +2,6 @@
 import { COURSES } from './registry.js';
 import { CourseStore } from './fsrs.js';
 import { mountShell } from './shell.js';
-import { getSettings } from './settings.js';
 
 mountShell({ courseId: 'hub' });
 
@@ -107,19 +106,6 @@ try {
   }
 } catch { /* ignore */ }
 
-function buildCountdownHtml() {
-  const dates = getSettings().examDates || {};
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const chips = Object.entries(dates).map(([cid, iso]) => {
-    const dt = new Date(`${iso}T00:00:00`);
-    const days = Math.round((dt - today) / 86400000);
-    if (!Number.isFinite(days) || days < 0) return '';
-    return `<span class="hub-countdown-chip">${days === 0 ? 'Today' : `${days}d`} · ${cid.toUpperCase()}</span>`;
-  }).filter(Boolean);
-  return chips.length ? `<div class="hub-countdown-row">${chips.join('')}</div>` : '';
-}
-
 const dueHref = topDueCourse ? `${topDueCourse.path}#practice` : '/medu1110/#practice';
 const mistakeHref = topMistakeCourse ? `${topMistakeCourse.path}#practice` : '/medu1110/#practice';
 
@@ -133,7 +119,6 @@ root.innerHTML = `
         <p style="max-width:620px;color:var(--ink-secondary);margin:0;font-size:.98rem">
           Lecture notes, exam practice, 3D anatomy &amp; interactive labs.
         </p>
-        <div id="hub-countdown-host">${buildCountdownHtml()}</div>
       </div>
       <div class="hub-kpi-strip" aria-label="Study Queue Summary">
         <a class="hub-kpi-cell" href="${dueHref}" title="${topDueCourse ? `Open ${topDueCourse.code} practice (${topDueCount} due)` : 'Open practice'}"><span class="hub-kpi-val">${totalDue}</span><span class="hub-kpi-lbl">Due</span></a>
@@ -173,8 +158,3 @@ root.innerHTML = `
     </section>` : ''}
   </div>
 `;
-
-window.addEventListener('med:settingschange', () => {
-  const host = document.getElementById('hub-countdown-host');
-  if (host) host.innerHTML = buildCountdownHtml();
-});

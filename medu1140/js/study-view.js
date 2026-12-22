@@ -3,7 +3,7 @@ import { MODULES, MODULES_BY_ID } from '../data/lectures.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
-import { renderModeToggleHtml, renderLearnPrimerHtml, bindModeToggle } from '../../shared/js/learn-mode.js';
+import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 
 let recallHide = false;
 let activePaneEl = null;
@@ -89,7 +89,6 @@ export function renderStudyView(container, { moduleId = 'M1', onSelectModule, on
           </div>
           ${flowHtml}
           <div class="sec-jump-strip">
-            ${renderModeToggleHtml()}
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle">${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}</button>
             <button class="btn btn-sm btn-secondary" id="btn-export-pdf" style="margin-left:auto">Export PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-open-case">Open Case in Ethics Studio →</button>
@@ -107,7 +106,6 @@ export function renderStudyView(container, { moduleId = 'M1', onSelectModule, on
   `;
 
   activePaneEl = container.querySelector('#eth-lecture-pane');
-  bindModeToggle(container);
   container.querySelectorAll('[data-pager-id]').forEach(b => b.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     onSelectModule(b.dataset.pagerId);

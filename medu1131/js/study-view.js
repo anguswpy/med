@@ -3,7 +3,7 @@ import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
-import { renderModeToggleHtml, renderLearnPrimerHtml, bindModeToggle } from '../../shared/js/learn-mode.js';
+import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 
 let recallHide = false;
 let activePaneEl = null;
@@ -94,7 +94,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             <button class="sec-jump-pill" data-jump="#sec-figures">Micrographs</button>
             ${(unit.tables || []).length ? `<button class="sec-jump-pill" data-jump="#sec-tables">Tables</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-traps">Spot Traps</button>
-            ${renderModeToggleHtml()}
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" style="margin-left:auto">
               ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
             </button>
@@ -139,7 +138,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   cleanupStudyView();
   const pane = container.querySelector('#medu1131-lecture-pane');
-  bindModeToggle(container);
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
   keyHandler = (e) => {

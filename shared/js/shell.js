@@ -137,13 +137,6 @@ export function mountShell({
               ${s.theme !== 'light' ? `${ICONS.moon}<span>Dark</span>` : `${ICONS.sun}<span>Light</span>`}
             </button>
           </div>
-          <div class="settings-row">
-            <span>Study Mode</span>
-            <div class="mode-seg-toggle" role="group" aria-label="Study depth mode">
-              <button type="button" class="mode-seg-btn ${s.studyMode === 'learn' ? 'is-active' : ''}" data-set-mode="learn">Learn</button>
-              <button type="button" class="mode-seg-btn ${s.studyMode !== 'learn' ? 'is-active' : ''}" data-set-mode="revise">Revise</button>
-            </div>
-          </div>
           <div class="settings-divider"></div>
           <label class="settings-row">
             <span>Review Retention</span>
@@ -161,14 +154,6 @@ export function mountShell({
               <option value="100" ${s.dailyGoal === 100 ? 'selected' : ''}>100 XP</option>
             </select>
           </label>
-          <details class="settings-dates">
-            <summary><span>Exam Dates</span><span style="opacity:.6">▾</span></summary>
-            <div class="settings-dates-body">
-              <label class="settings-row"><span>MEDU1110</span><input type="date" data-exam-date="medu1110" value="${s.examDates?.medu1110 || ''}" /></label>
-              <label class="settings-row"><span>MEDF1010</span><input type="date" data-exam-date="medf1010" value="${s.examDates?.medf1010 || ''}" /></label>
-              <label class="settings-row"><span>MEDF1041</span><input type="date" data-exam-date="medf1041" value="${s.examDates?.medf1041 || ''}" /></label>
-            </div>
-          </details>
           <div class="settings-divider"></div>
           <div class="settings-actions">
             <button id="set-export" class="btn btn-sm btn-secondary" style="flex:1">Export</button>
@@ -279,20 +264,8 @@ export function mountShell({
     const cur = getSettings();
     updateSettings({ theme: cur.theme === 'light' ? 'dark' : 'light' });
   });
-  header.querySelectorAll('[data-set-mode]').forEach(btn => {
-    btn.addEventListener('click', () => updateSettings({ studyMode: btn.dataset.setMode }));
-  });
   header.querySelector('#set-retention').addEventListener('change', e => updateSettings({ retention: parseFloat(e.target.value) }));
   header.querySelector('#set-goal').addEventListener('change', e => updateSettings({ dailyGoal: parseInt(e.target.value, 10) }));
-  header.querySelectorAll('[data-exam-date]').forEach(inp => {
-    inp.addEventListener('change', () => {
-      const cur = getSettings();
-      const examDates = { ...(cur.examDates || {}) };
-      if (inp.value) examDates[inp.dataset.examDate] = inp.value;
-      else delete examDates[inp.dataset.examDate];
-      updateSettings({ examDates });
-    });
-  });
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -353,8 +326,6 @@ export function mountShell({
     if (themeBtn) {
       themeBtn.innerHTML = cur.theme !== 'light' ? `${ICONS.moon}<span>Dark</span>` : `${ICONS.sun}<span>Light</span>`;
     }
-    const mode = cur.studyMode === 'learn' ? 'learn' : 'revise';
-    header.querySelectorAll('[data-set-mode]').forEach(b => b.classList.toggle('is-active', b.dataset.setMode === mode));
     updateHud();
   });
 

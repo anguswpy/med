@@ -1,5 +1,4 @@
-// Shared Learn-from-Zero Mode Engine & 62 Topic Primers (Zero-Jargon Intuition + Decoded Vocab + Story Roadmap)
-import { getSettings, updateSettings } from './settings.js';
+// Shared Learn-from-Zero Expandable Primers (62 Topics: Zero-Jargon Intuition + Decoded Vocab + Story Roadmap)
 
 const PRIMERS = {
   medu1110: {
@@ -390,71 +389,28 @@ const PRIMERS = {
   }
 };
 
-export function renderModeToggleHtml() {
-  const isLearn = getSettings().studyMode === 'learn';
-  return `
-    <div class="mode-seg-toggle" role="group" aria-label="Study depth mode" title="Learn: plain-English primer + expanded walkthroughs · Revise: concise exam notes">
-      <button type="button" class="mode-seg-btn ${isLearn ? 'is-active' : ''}" data-study-mode-btn="learn">Learn</button>
-      <button type="button" class="mode-seg-btn ${!isLearn ? 'is-active' : ''}" data-study-mode-btn="revise">Revise</button>
-    </div>
-  `;
-}
-
 export function renderLearnPrimerHtml(courseId, topicId) {
   const p = PRIMERS[courseId]?.[topicId];
   if (!p) return '';
   return `
-    <div class="learn-only-drawer" aria-label="Learn from zero primer">
-      <div class="learn-only-inner">
-        <section class="learn-primer-card">
-          <div class="learn-primer-head">
-            <span class="learn-primer-badge">Start Here · Learn from Zero</span>
-          </div>
-          <p class="learn-primer-big">${p.bigPicture}</p>
-          <p class="learn-primer-analogy"><strong>Mental model:</strong> ${p.analogy}</p>
-          <div class="learn-vocab-grid">
-            ${p.vocab.map(([t, d]) => `<div class="learn-vocab-item"><strong>${t}</strong> — ${d}</div>`).join('')}
-          </div>
-          <div class="learn-roadmap">
-            ${p.roadmap.map((s, i) => `<span class="learn-roadmap-step">${i + 1}. ${s}</span>${i < p.roadmap.length - 1 ? '<span class="learn-roadmap-arr">→</span>' : ''}`).join('')}
-          </div>
-        </section>
+    <details class="deep-dive-drawer learn-primer-details">
+      <summary>
+        <span class="deep-dive-summary-left">
+          <span class="deep-dive-tag">Start Here</span>
+          <span>Learn from Zero · Plain-English Intuition &amp; Key Terms</span>
+        </span>
+        <span class="deep-dive-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="deep-dive-body" style="padding-top:12px">
+        <p class="learn-primer-big">${p.bigPicture}</p>
+        <p class="learn-primer-analogy"><strong>Mental model:</strong> ${p.analogy}</p>
+        <div class="learn-vocab-grid">
+          ${p.vocab.map(([t, d]) => `<div class="learn-vocab-item"><strong>${t}</strong> — ${d}</div>`).join('')}
+        </div>
+        <div class="learn-roadmap">
+          ${p.roadmap.map((s, i) => `<span class="learn-roadmap-step">${i + 1}. ${s}</span>${i < p.roadmap.length - 1 ? '<span class="learn-roadmap-arr">→</span>' : ''}`).join('')}
+        </div>
       </div>
-    </div>
+    </details>
   `;
-}
-
-function syncDetailsForMode(container, mode) {
-  const open = mode === 'learn';
-  container.querySelectorAll('.deep-dive-drawer, .ip-ctx-details').forEach(d => {
-    d.open = open;
-  });
-}
-
-let activeModeListener = null;
-
-export function bindModeToggle(container) {
-  const apply = (mode) => {
-    container.querySelectorAll('[data-study-mode-btn]').forEach(b => {
-      b.classList.toggle('is-active', b.dataset.studyModeBtn === mode);
-    });
-    syncDetailsForMode(container, mode);
-  };
-
-  container.querySelectorAll('[data-study-mode-btn]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      updateSettings({ studyMode: btn.dataset.studyModeBtn });
-    });
-  });
-
-  if (activeModeListener) {
-    window.removeEventListener('med:settingschange', activeModeListener);
-  }
-  activeModeListener = (e) => {
-    if (!container.isConnected) return;
-    apply(e.detail?.studyMode === 'learn' ? 'learn' : 'revise');
-  };
-  window.addEventListener('med:settingschange', activeModeListener);
-
-  apply(getSettings().studyMode === 'learn' ? 'learn' : 'revise');
 }

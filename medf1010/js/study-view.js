@@ -3,7 +3,7 @@ import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText, formatChunkedCore, cleanSourceRef } from '../../shared/js/format.js';
 import { openPdfExportModal } from '../../shared/js/pdf-export.js';
-import { renderModeToggleHtml, renderLearnPrimerHtml, bindModeToggle } from '../../shared/js/learn-mode.js';
+import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 import { mountNative3DScene, mount2DLab, cleanupMedf3D } from './labs-host.js';
 
 let recallHide = false;
@@ -139,7 +139,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             ${(lec.tables || []).length ? `<button class="sec-jump-pill" data-jump="#sec-tables">Tables</button>` : ''}
             ${lec.mindmap ? `<button class="sec-jump-pill" data-jump="#sec-mindmap">Mindmap</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-traps">Exam Traps</button>
-            ${renderModeToggleHtml()}
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" style="margin-left:auto">
               ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
             </button>
@@ -275,7 +274,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   `;
 
   const pane = container.querySelector('#medf-lecture-pane');
-  bindModeToggle(container);
   container.querySelectorAll('[data-pager-id]').forEach(b => b.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     onSelectLecture(b.dataset.pagerId);
