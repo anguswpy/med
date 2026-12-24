@@ -111,5 +111,118 @@ export const MCQS = [
     options: ['Osteogenic cell', 'Osteoblast', 'Osteocyte', 'Osteoclast'],
     answer: 3,
     explain: 'Osteoclasts derive from the monocyte/macrophage lineage, contain multiple nuclei, and resorb bone matrix via a ruffled border.'
+  },
+  // ── Basic Pathology Online Assessment Questions ──────────────────────────
+  {
+    id: 'h-q17', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Which of the following is NOT a characteristic feature of apoptosis?',
+    options: ['Cell shrinkage and chromatin condensation', 'Formation of membrane-bound apoptotic bodies', 'Requires ATP and caspase activation', 'Triggers prominent inflammation in surrounding tissue'],
+    answer: 3,
+    explain: 'Apoptosis is programmed cell death with an intact plasma membrane; apoptotic bodies are phagocytosed cleanly without leaking intracellular contents or causing inflammation.'
+  },
+  {
+    id: 'h-q18', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Which family of cysteine-aspartate proteases plays the central execution role in apoptosis?',
+    options: ['Matrix metalloproteinases (MMPs)', 'Caspases', 'Proteasomes', 'DNA polymerases'],
+    answer: 1,
+    explain: 'Initiator (e.g., caspase-8, -9) and executioner (e.g., caspase-3) caspases drive controlled breakdown of nuclear and cytoskeletal proteins during apoptosis.'
+  },
+  {
+    id: 'h-q19', unit: '02', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Chronic tobacco smoking changes bronchial epithelium from pseudostratified ciliated columnar to stratified squamous epithelium. Which cellular adaptation is this?',
+    options: ['Hyperplasia', 'Hypertrophy', 'Metaplasia', 'Atrophy'],
+    answer: 2,
+    explain: 'Metaplasia is the reversible replacement of one differentiated mature cell type by another better able to tolerate chronic stress (here, smoke irritation).'
+  },
+  {
+    id: 'h-q20', unit: '02', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Which of the following BEST defines metaplasia?',
+    options: ['Increase in the number of cells in a tissue', 'Replacement of one differentiated cell type by another', 'Increase in individual cell size', 'Unregulated neoplastic proliferation'],
+    answer: 1,
+    explain: 'Metaplasia involves reprogramming stem/reserve cells to differentiate down a different mature epithelial or mesenchymal lineage.'
+  },
+  {
+    id: 'h-q21', unit: '03', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'A 30-year-old man with acute pancreatitis shows chalky white areas in peripancreatic fat with necrotic adipocytes and basophilic calcium deposits. What is this lesion?',
+    options: ['Coagulative necrosis', 'Liquefactive necrosis', 'Caseous necrosis', 'Enzymatic fat necrosis'],
+    answer: 3,
+    explain: 'Released pancreatic lipases break down triglycerides into free fatty acids, which complex with calcium (saponification) to form chalky white deposits.'
+  },
+  {
+    id: 'h-q22', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Following partial hepatectomy, the remaining liver regenerates back to its original size. Which cellular adaptation drives this?',
+    options: ['Compensatory hyperplasia', 'Hypertrophy', 'Metaplasia', 'Dysplasia'],
+    answer: 0,
+    explain: 'Hepatocytes retain proliferative capacity and undergo compensatory hyperplasia driven by growth factors (e.g., HGF) to restore organ mass.'
+  },
+  {
+    id: 'h-q23', unit: '04', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'A 30-year-old man has his arm immobilized in a plaster cast for two months. Which cellular adaptation occurs in the skeletal muscle?',
+    options: ['Hyperplasia', 'Hypertrophy', 'Atrophy', 'Metaplasia'],
+    answer: 2,
+    explain: 'Disuse reduces workload and protein synthesis while increasing ubiquitin–proteasome degradation, resulting in skeletal muscle atrophy (smaller cell size).'
+  },
+  {
+    id: 'h-q24', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Which of the following is NOT considered a reversible cellular adaptation to stress?',
+    options: ['Hypertrophy', 'Hyperplasia', 'Metaplasia', 'Apoptosis'],
+    answer: 3,
+    explain: 'Apoptosis is a form of programmed cell death, whereas hypertrophy, hyperplasia, atrophy, and metaplasia are adaptive responses to survive altered demand or stress.'
+  },
+  {
+    id: 'h-q25', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'A patient with chronic cough, weight loss, and low-grade fever has pulmonary granulomas with central “cheese-like” necrosis. Which type of necrosis is this?',
+    options: ['Coagulative necrosis', 'Liquefactive necrosis', 'Caseous necrosis', 'Fibrinoid necrosis'],
+    answer: 2,
+    explain: 'Caseous necrosis is classic for tuberculosis granulomas: grossly soft and cheese-like, microscopically amorphous eosinophilic debris ringed by epithelioid macrophages.'
+  },
+  {
+    id: 'h-q26', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Which microscopic nuclear change is a hallmark of IRREVERSIBLE cell injury (necrosis)?',
+    options: ['Mild cellular swelling', 'Fatty change', 'Karyolysis (fading/dissolution of nucleus)', 'Ribosomal detachment from ER'],
+    answer: 2,
+    explain: 'Nuclear breakdown (pyknosis, karyorrhexis, karyolysis) and severe plasma membrane disruption mark irreversible cell injury. Mild cell swelling and fatty change are reversible.'
+  },
+  {
+    id: 'h-q27', unit: '04', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Which cellular adaptation occurs in cardiac muscle in response to long-standing systemic hypertension?',
+    options: ['Hyperplasia', 'Hypertrophy', 'Metaplasia', 'Atrophy'],
+    answer: 1,
+    explain: 'Adult cardiomyocytes are permanent (non-dividing) cells, so increased pressure overload triggers hypertrophy (enlargement of existing myocytes and sarcomeres).'
+  },
+  {
+    id: 'h-q28', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Which statement BEST describes dystrophic calcification?',
+    options: ['Calcium deposition in normal tissues due to hypercalcemia', 'Calcium deposition in necrotic or damaged tissues with normal serum calcium', 'Loss of calcium from trabecular bone matrix', 'Intracellular accumulation of lipid droplets'],
+    answer: 1,
+    explain: 'Dystrophic calcification occurs locally in dead or dying tissues (e.g., atheromas, caseous TB, fat necrosis) despite normal serum calcium levels.'
+  },
+  {
+    id: 'h-q29', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'On H&E microscopy, which type of necrosis features eosinophilic cytoplasm, loss of nuclei, and PRESERVATION of basic tissue architecture for several days?',
+    options: ['Coagulative necrosis', 'Liquefactive necrosis', 'Caseous necrosis', 'Enzymatic fat necrosis'],
+    answer: 0,
+    explain: 'Coagulative necrosis (typical of solid-organ ischemia, e.g., heart/kidney) denatures both structural proteins and lysosomal enzymes, preserving ghostly cell outlines.'
+  },
+  {
+    id: 'h-q30', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Which is the EARLIEST biochemical event in ischemic/hypoxic cell injury?',
+    options: ['Nuclear karyolysis', 'Depletion of intracellular ATP', 'Calcification of mitochondria', 'Lysosomal membrane rupture'],
+    answer: 1,
+    explain: 'Lack of O₂ rapidly halts oxidative phosphorylation, depleting ATP within seconds to minutes → failure of Na⁺/K⁺-ATPase → acute cell swelling.'
+  },
+  {
+    id: 'h-q31', unit: '04', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'At autopsy of an elderly adult, cardiomyocytes show fine yellow-brown perinuclear granular pigment. What is this pigment?',
+    options: ['Hemosiderin', 'Melanin', 'Lipofuscin', 'Bilirubin'],
+    answer: 2,
+    explain: 'Lipofuscin ("wear-and-tear" aging pigment) consists of indigestible lipid-protein complexes from free-radical peroxidation inside lysosomes of aging post-mitotic cells.'
+  },
+  {
+    id: 'h-q32', unit: '01', pastPaper: true, source: 'Pathology Assessment',
+    stem: 'Which of the following BEST describes fatty change (steatosis) in the liver?',
+    options: ['Accumulation of glycogen in hepatocyte nuclei', 'Abnormal accumulation of triglycerides within hepatocytes', 'Extracellular deposition of amyloid fibrils', 'Replacement of hepatocytes by dense collagen'],
+    answer: 1,
+    explain: 'Steatosis is the intracellular accumulation of triglycerides in parenchymal cells (most commonly liver) due to toxins, alcohol, obesity, or hypoxia.'
   }
 ];

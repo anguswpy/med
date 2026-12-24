@@ -51,7 +51,7 @@ export const COURSES = [
     hasPractice: true,
     secondaryAction: { hash: '#lab', label: 'Visual Lab' },
     examSummary: 'Final MCQ Exam (40 MCQs, 60 min · 40% of grade · L5 27%, L1/L8 15%, L6/L2–3 12%, L4/L7 9%)',
-    description: '8 interprofessional modules (L1–L8), Beyond Revision cards, 7 interactive clinical labs, 136 MCQs & 38 flashcards.',
+    description: '8 interprofessional modules (L1–L8), Beyond Revision cards, 7 interactive clinical labs, 146 MCQs & 38 flashcards.',
     storageKey: 'med_progress_v2_medf1041',
     legacyKey: 'medf1041_studio_v1'
   },

@@ -1050,5 +1050,294 @@ export const MEDF_MCQS = [
       core: 'Thrombin cleaves soluble fibrinogen into insoluble fibrin strands to stabilize the platelet plug; plasmin later breaks down fibrin (fibrinolysis) as the vessel heals.',
       mechanism: 'von Willebrand factor (vWF) bridges platelets to exposed subendothelial collagen during primary platelet adhesion.'
     }
+  },
+  // ── 2024–25 Midterm & Final Past-Paper Additions ─────────────────────────
+  {
+    id: 'MEDF-MCQ-61',
+    topicId: 'L1',
+    prompt: 'A nucleoside is composed of which two chemical components?',
+    options: [
+      'A 5-carbon sugar and a nitrogenous base',
+      'A 6-carbon sugar and a nitrogenous base',
+      'A 5-carbon sugar and a phosphate group',
+      'A 6-carbon sugar and a phosphate group',
+      'A nitrogenous base, pentose sugar, and phosphate group'
+    ],
+    answer: 0,
+    source: '2024–25 Midterm Q1',
+    model: {
+      core: 'Nucleoside = pentose (5-carbon) sugar + nitrogenous base. Adding one or more phosphate groups converts it into a nucleotide.',
+      mechanism: 'RNA contains ribose; DNA contains 2′-deoxyribose.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-62',
+    topicId: 'L2',
+    prompt: 'Which amino acid’s side chain is present at the specific peptide cleavage (hydrolysis) site of trypsin?',
+    options: [
+      'Aspartic acid',
+      'Glycine',
+      'Lysine',
+      'Phenylalanine',
+      'Serine'
+    ],
+    answer: 2,
+    source: '2024–25 Final Q4',
+    model: {
+      core: 'Trypsin cleaves peptide bonds on the C-terminal side of positively charged (basic) residues: Lysine (Lys) and Arginine (Arg).',
+      mechanism: 'A negatively charged Asp residue at the bottom of trypsin’s substrate-binding pocket stabilizes Lys/Arg side chains.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-63',
+    topicId: 'L2',
+    prompt: 'Which condition is associated with a POSITIVE nitrogen balance (nitrogen intake > nitrogen excretion)?',
+    options: [
+      'Prolonged starvation',
+      'Severe intestinal malabsorption',
+      'Active growth and tissue repair',
+      'Chronic protein malnutrition (kwashiorkor)',
+      'Advanced cancer cachexia'
+    ],
+    answer: 2,
+    source: '2024–25 Midterm Q5',
+    model: {
+      core: 'Positive nitrogen balance occurs during anabolic states: childhood growth, pregnancy, lactation, and wound/tissue repair.',
+      mechanism: 'Starvation, severe illness, and malabsorption cause negative nitrogen balance (net protein catabolism).'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-64',
+    topicId: 'L2',
+    prompt: 'A higher melting temperature (Tm) of a double-stranded DNA helix is caused by a higher proportion of which base pairs?',
+    options: [
+      'A–G pairs',
+      'U–C pairs',
+      'A–U pairs',
+      'A–T pairs',
+      'G–C pairs'
+    ],
+    answer: 4,
+    source: '2024–25 Midterm Q4',
+    model: {
+      core: 'G–C pairs form 3 hydrogen bonds (and stronger base-stacking interactions), whereas A–T pairs form only 2 hydrogen bonds.',
+      mechanism: 'Therefore, GC-rich DNA requires more thermal energy (higher Tm) to denature.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-65',
+    topicId: 'L2',
+    prompt: 'Sugar-free products sweetened with aspartame are NOT recommended for individuals with a metabolic disorder involving which amino acid?',
+    options: [
+      'Glycine',
+      'Proline',
+      'Phenylalanine',
+      'Alanine',
+      'Histidine'
+    ],
+    answer: 2,
+    source: '2024–25 Midterm Q6',
+    model: {
+      core: 'Aspartame is metabolized into phenylalanine, aspartic acid, and methanol — unsafe in phenylketonuria (PKU), where phenylalanine hydroxylase is deficient.',
+      mechanism: 'Phenylalanine accumulation causes neurotoxicity and intellectual disability if untreated.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-66',
+    topicId: 'L3',
+    prompt: 'How does penicillin irreversibly inhibit bacterial transpeptidase?',
+    options: [
+      'It increases Km without changing Vmax',
+      'It decreases Km by half',
+      'It keeps Km and Vmax unchanged',
+      'It covalently inactivates the active site, dropping Vmax toward zero',
+      'It acts strictly as a reversible allosteric activator'
+    ],
+    answer: 3,
+    source: '2024–25 Midterm Q11',
+    model: {
+      core: 'Penicillin is a suicide/irreversible inhibitor: its β-lactam ring covalently binds the active-site serine of transpeptidase, permanently decreasing active enzyme concentration ([E]_total) and driving Vmax toward zero.',
+      mechanism: 'Unlike competitive inhibitors (which raise apparent Km), irreversible inhibitors reduce effective Vmax.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-67',
+    topicId: 'L3',
+    prompt: 'Vitamin B6 (pyridoxal phosphate, PLP) serves primarily as a coenzyme that transfers which chemical group?',
+    options: [
+      'Protons (H⁺)',
+      'Electrons (e⁻)',
+      'Acyl groups',
+      'Amino groups (transamination)',
+      'Methyl groups'
+    ],
+    answer: 3,
+    source: '2024–25 Midterm Q9',
+    model: {
+      core: 'PLP (active Vitamin B6) is an essential cofactor for aminotransferases (transamination) and decarboxylases in amino acid metabolism.',
+      mechanism: 'It forms a transient Schiff base intermediate with the amino acid substrate.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-68',
+    topicId: 'L4',
+    prompt: 'What does a patient’s glycosylated hemoglobin (HbA1c) test measure?',
+    options: [
+      'Acute hypoglycemia over the past 2 hours',
+      'Average blood glucose over the past 3–5 days',
+      'Average blood glucose over the past 2–3 months',
+      'Serum iron-binding capacity',
+      'Total plasma albumin concentration'
+    ],
+    answer: 2,
+    source: '2024–25 Final Q7',
+    model: {
+      core: 'Non-enzymatic glycation of hemoglobin reflects average blood glucose over the ~120-day lifespan of red blood cells (roughly 2–3 months).',
+      mechanism: 'Glucose condenses reversibly (Schiff base) then irreversibly (Amadori product) with the N-terminal valine of the Hb β-chain.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-69',
+    topicId: 'L5',
+    prompt: 'Which enzyme catalyzes the key committed, rate-limiting step of the investment (preparatory) phase of glycolysis?',
+    options: [
+      'ATP synthase',
+      'Phosphofructokinase-1 (PFK-1)',
+      'Phosphoglycerate kinase',
+      'Pyruvate dehydrogenase',
+      'Succinate dehydrogenase'
+    ],
+    answer: 1,
+    source: '2024–25 Final Q9',
+    model: {
+      core: 'PFK-1 converts fructose-6-phosphate to fructose-1,6-bisphosphate, consuming 1 ATP and committing glucose to glycolysis.',
+      mechanism: 'Activated by AMP and fructose-2,6-bisphosphate; inhibited by ATP and citrate.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-70',
+    topicId: 'L5',
+    prompt: 'The Cori cycle describes the transport of lactate back to the liver for gluconeogenesis primarily from which tissue?',
+    options: [
+      'Skeletal muscle during vigorous exercise',
+      'Brain cortex',
+      'Cardiac myocytes at rest',
+      'Pulmonary alveoli',
+      'Renal glomeruli'
+    ],
+    answer: 0,
+    source: '2024–25 Midterm Q24',
+    model: {
+      core: 'Anaerobic glycolysis in exercising skeletal muscle (and RBCs) exports lactate to the blood; the liver converts it back to glucose via gluconeogenesis (costing 6 ATP) and returns glucose to muscle.',
+      mechanism: 'Shifts the metabolic burden of ATP regeneration from muscle to liver.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-71',
+    topicId: 'L6',
+    prompt: 'What is the direct carbon source for endogenous cholesterol biosynthesis in hepatocytes?',
+    options: [
+      'Acetyl-CoA',
+      'Ketone bodies directly',
+      'Lactate',
+      'Malonyl-CoA',
+      'Serine'
+    ],
+    answer: 0,
+    source: '2024–25 Final Q13',
+    model: {
+      core: 'All 27 carbons of cholesterol originate from cytosolic acetyl-CoA, with HMG-CoA reductase catalyzing the rate-limiting step (inhibited by statins).',
+      mechanism: 'Fatty acid synthesis uses malonyl-CoA for chain elongation, whereas cholesterol synthesis proceeds via mevalonate and isoprene units.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-72',
+    topicId: 'L6',
+    prompt: 'Which structural core molecule defines all sphingolipids (e.g., sphingomyelin, cerebrosides, gangliosides)?',
+    options: [
+      'Ceramide',
+      'Glycerol-3-phosphate',
+      'Choline',
+      'Cholesterol',
+      'Pyruvate'
+    ],
+    answer: 0,
+    source: '2024–25 Final Q19',
+    model: {
+      core: 'Ceramide (sphingosine + one fatty acid in amide linkage) is the hydrophobic backbone of all sphingolipids.',
+      mechanism: 'Adding phosphocholine yields sphingomyelin; adding sugars yields glycolipids (cerebrosides/gangliosides).'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-73',
+    topicId: 'L7',
+    prompt: 'Which cellular defect causes Zellweger syndrome?',
+    options: [
+      'Absence of cytosolic ribosomes',
+      'Hexosaminidase A deficiency',
+      'Impaired degradation of ganglioside GM2',
+      'Mutations impairing peroxisome biogenesis and protein import',
+      'Mitochondrial Complex I deletion'
+    ],
+    answer: 3,
+    source: '2024–25 Final Q23',
+    model: {
+      core: 'Zellweger syndrome is a severe peroxisomal biogenesis disorder (PEX gene mutations), preventing β-oxidation of very-long-chain fatty acids (VLCFAs).',
+      mechanism: 'Hexosaminidase A deficiency causes Tay–Sachs disease (lysosomal GM2 accumulation).'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-74',
+    topicId: 'L8',
+    prompt: 'Which intermediate filament forms the structural meshwork lining the INNER surface of the nuclear envelope?',
+    options: [
+      'Nuclear lamin',
+      'Keratin',
+      'Vimentin',
+      'Desmin',
+      'Neurofilament'
+    ],
+    answer: 0,
+    source: '2024–25 Final Q28',
+    model: {
+      core: 'Nuclear lamins form the nuclear lamina providing mechanical support to the nucleus and anchoring chromatin. Phosphorylation by CDK1 disassembles the lamina during mitosis.',
+      mechanism: 'Keratins occur in epithelia; vimentin in mesenchymal cells.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-75',
+    topicId: 'L9',
+    prompt: 'Which molecule is released from mitochondria into the cytosol to trigger the INTRINSIC pathway of apoptosis?',
+    options: [
+      'Caspase-8',
+      'Cytochrome c',
+      'Fas ligand',
+      'Death receptor',
+      'Cyclin-dependent kinase 2'
+    ],
+    answer: 1,
+    source: '2024–25 Final Q35',
+    model: {
+      core: 'Cytochrome c leaks through BAX/BAK pores in the outer mitochondrial membrane, binds Apaf-1 to form the apoptosome, and activates initiator caspase-9.',
+      mechanism: 'Fas ligand, death receptors, and caspase-8 belong to the extrinsic apoptosis pathway.'
+    }
+  },
+  {
+    id: 'MEDF-MCQ-76',
+    topicId: 'L11',
+    prompt: 'Warfarin produces its anticoagulant effect by directly inhibiting which enzyme?',
+    options: [
+      'Thrombin',
+      'Vitamin K epoxide reductase (VKOR)',
+      'Plasminogen activator',
+      'Cyclooxygenase-1 (COX-1)',
+      'HMG-CoA reductase'
+    ],
+    answer: 1,
+    source: '2024–25 Final Q42',
+    model: {
+      core: 'Warfarin inhibits VKOR, preventing recycling of oxidized vitamin K back to its reduced form required for γ-carboxylation of clotting factors II, VII, IX, and X.',
+      mechanism: 'Without γ-carboxylated Gla residues, these factors cannot bind Ca²⁺ and platelet phospholipid surfaces.'
+    }
   }
 ];

@@ -2273,7 +2273,7 @@ export const MCQS = [
     "why": "Exact statutory accreditation fact from L8."
   },
   {
-    "id": "edge-31",
+    "id": "edge-41",
     "lecture": "L7",
     "type": "edge",
     "source": "Edge · L7 CPR",
@@ -2289,7 +2289,7 @@ export const MCQS = [
     "takeaway": "Check breathing and ONE-sided carotid pulse simultaneously in ≤ 10 seconds (never bilateral carotids!). Occasional gasping is NOT normal breathing — start CPR immediately on a firm surface."
   },
   {
-    "id": "edge-32",
+    "id": "edge-42",
     "lecture": "L7",
     "type": "edge",
     "source": "Edge · L7 CPR",
@@ -2305,7 +2305,7 @@ export const MCQS = [
     "takeaway": "For children aged 1–8 years, if only adult pads are available, use anterior–posterior placement (center of chest + center of back). After any AED shock, immediately resume CPR for 2 minutes until the next prompt."
   },
   {
-    "id": "edge-33",
+    "id": "edge-43",
     "lecture": "L7",
     "type": "edge",
     "source": "Edge · L7 CPR",
@@ -2321,7 +2321,7 @@ export const MCQS = [
     "takeaway": "Bag-mask uses the E-C clamp. One-rescuer pocket mask uses the Lateral technique; two-rescuer pocket mask uses the Cephalic technique. Give breaths slowly over 1 s and never attempt > 2 breaths before returning to compressions."
   },
   {
-    "id": "edge-34",
+    "id": "edge-44",
     "lecture": "L7",
     "type": "edge",
     "source": "Edge · L7 CPR",
@@ -2337,7 +2337,7 @@ export const MCQS = [
     "takeaway": "In drowning cardiac arrest, a lone rescuer gives 5 cycles of CPR BEFORE leaving the victim to call 999, because submersion causes hypoxic arrest requiring immediate oxygenation and circulation."
   },
   {
-    "id": "edge-35",
+    "id": "edge-45",
     "lecture": "L7",
     "type": "edge",
     "source": "Edge · L7 CPR",
@@ -2351,5 +2351,166 @@ export const MCQS = [
     ],
     "ans": 2,
     "takeaway": "Rib fractures are a known complication of CPR. Never stop CPR — simply reassess your hand position (lower half of sternum, heel of hand) and depth (5–6 cm), then continue."
+  },
+  // ── 2026–27 End-term Past-Paper Additions ────────────────────────────────
+  {
+    "id": "pp-2627-01",
+    "lecture": "L4",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "When performing an otoscopic examination on an adult patient, how should you pull the pinna (auricle) to straighten the external auditory canal?",
+    "options": [
+      "Downward and backward",
+      "Upward and backward",
+      "Downward and forward",
+      "Inward toward the tragus",
+      "Leave the pinna in its resting position"
+    ],
+    "ans": 1,
+    "takeaway": "Adult ear canal: pull pinna UPWARD and BACKWARD (for infants/young children < 3 years: downward and backward)."
+  },
+  {
+    "id": "pp-2627-02",
+    "lecture": "L4",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "In which patient is the APICAL pulse preferred over the radial pulse?",
+    "options": [
+      "Healthy adult during a routine annual check-up",
+      "Client returning from mild walking exercise",
+      "Client with an irregular heart rhythm or weak peripheral pulse",
+      "Client with normal blood pressure and steady heart rate",
+      "Client with a minor superficial skin abrasion"
+    ],
+    "ans": 2,
+    "takeaway": "Assess the apical pulse (for a full 60 seconds) when rhythm is irregular, peripheral pulses are weak/absent, or before giving drugs that affect heart rate."
+  },
+  {
+    "id": "pp-2627-03",
+    "lecture": "L4",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "When auscultating the posterior chest for breath sounds at the lung bases, around which thoracic vertebral level do the lower lung borders typically lie during quiet respiration?",
+    "options": [
+      "T4",
+      "T6",
+      "T10",
+      "L2",
+      "L4"
+    ],
+    "ans": 2,
+    "takeaway": "Posteriorly, the inferior lung border sits around T10 during quiet breathing (extending down to T12 on deep inspiration)."
+  },
+  {
+    "id": "pp-2627-04",
+    "lecture": "L7",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "A 40-year-old man collapses and appears unresponsive in a public corridor. As the first rescuer on scene, what is the VERY FIRST action?",
+    "options": [
+      "Start chest compressions immediately",
+      "Run to retrieve an AED",
+      "Deliver two rescue breaths",
+      "Verify that the scene/environment is safe",
+      "Check the carotid pulse"
+    ],
+    "ans": 3,
+    "takeaway": "Always ensure scene safety FIRST before approaching any collapsed victim."
+  },
+  {
+    "id": "pp-2627-05",
+    "lecture": "L7",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "In an unresponsive infant (under 1 year of age) during Basic Life Support, which artery is recommended for checking the pulse?",
+    "options": [
+      "Carotid artery",
+      "Brachial artery",
+      "Radial artery",
+      "Dorsalis pedis artery",
+      "Temporal artery"
+    ],
+    "ans": 1,
+    "takeaway": "Check the BRACHIAL artery (medial upper arm) in infants < 1 year; check the carotid artery in children and adults."
+  },
+  {
+    "id": "pp-2627-06",
+    "lecture": "L7",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "During two-rescuer adult CPR, how often should rescuers switch roles to prevent compression fatigue?",
+    "options": [
+      "Every 5 cycles (~2 minutes)",
+      "Only after a rescuer collapses from exhaustion",
+      "Only when the AED arrives",
+      "Every 10 minutes regardless of fatigue",
+      "Never switch during an arrest"
+    ],
+    "ans": 0,
+    "takeaway": "Switch compressors every 5 cycles (~2 minutes, coinciding with AED rhythm analysis) in < 5 seconds to preserve compression quality."
+  },
+  {
+    "id": "pp-2627-07",
+    "lecture": "L8",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "Which best describes the initial ‘RICE’ first-aid management for an acute ankle sprain?",
+    "options": [
+      "Running, Ice, Compression, Exercise",
+      "Rest, Ice, Compression, Elevation",
+      "Rest, Immobilization, Heat, Exercise",
+      "Rehabilitation, Ice, Cast, Elevation",
+      "Rotation, Injection, Compression, Extension"
+    ],
+    "ans": 1,
+    "takeaway": "RICE = Rest, Ice, Compression, Elevation to reduce acute swelling, pain, and secondary soft-tissue damage."
+  },
+  {
+    "id": "pp-2627-08",
+    "lecture": "L8",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "When performing a neurovascular ‘5 Ps’ check on a patient with a lower-limb cast, which of the following is NOT one of the 5 Ps?",
+    "options": [
+      "Pain",
+      "Pallor",
+      "Pyrexia",
+      "Paresthesia",
+      "Pulselessness"
+    ],
+    "ans": 2,
+    "takeaway": "The neurovascular 5 Ps are Pain, Pallor, Paresthesia, Paralysis, and Pulselessness (sometimes + Poikilothermia) — not Pyrexia."
+  },
+  {
+    "id": "pp-2627-09",
+    "lecture": "L6",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "Which action BEST reflects the principle of Aseptic Non-Touch Technique (ANTT) during a simple wound dressing?",
+    "options": [
+      "Touching sterile dressing pads directly with clean non-sterile gloves",
+      "Using sterile forceps to avoid direct contact with the key site (wound)",
+      "Pouring antiseptic randomly over the wound without control",
+      "Covering the wound first, then cleaning surrounding skin",
+      "Touching the inner sterile field freely as long as gloves are worn"
+    ],
+    "ans": 1,
+    "takeaway": "ANTT protects key parts and key sites from contamination by using sterile instruments/forceps and strict non-touch handling."
+  },
+  {
+    "id": "pp-2627-10",
+    "lecture": "L4",
+    "type": "pp",
+    "source": "26/27 Final",
+    "q": "What does a distance visual acuity result of 6/12 (20/40) on a Snellen chart indicate?",
+    "options": [
+      "The patient sees at 12 m what a normal eye sees at 6 m",
+      "The patient sees at 6 m what a person with normal vision sees at 12 m",
+      "Complete loss of central vision",
+      "Normal 20/20 visual acuity",
+      "Immediate surgical indication"
+    ],
+    "ans": 1,
+    "takeaway": "Numerator = testing distance (6 m); denominator = distance at which a normal eye can read that same line (12 m)."
   }
 ];

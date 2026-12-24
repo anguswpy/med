@@ -3484,5 +3484,445 @@ export const MCQS = [
     "slideRef": "07 Slides - Urogenital System · p.41, 44, 47–48",
     "pastPaper": "",
     "examPriority": "High-Yield Final Pattern"
+  },
+  {
+    "id": "MCQ-00-2425-01",
+    "unit": "00",
+    "typeTag": "Directional Terms MCQ",
+    "patternTag": "Orbit & Cranial Relations",
+    "stem": "In standard anatomical position, which term BEST describes the position of the orbit relative to the nasal cavity?",
+    "options": [
+      "Lateral",
+      "Superolateral",
+      "Medial",
+      "Inferior",
+      "Superficial"
+    ],
+    "answer": 1,
+    "takeaway": "The bony orbit sits both superior AND lateral (superolateral) to the nasal cavity.",
+    "chain": [
+      "Combined anatomical terms provide exact 3D relations.",
+      "The nasal cavity lies in the midline inferior to the frontal bone and between the two orbits."
+    ],
+    "cite": "[2024–25 Midterm Q3]",
+    "slidePages": [1],
+    "slideRef": "00 Terminology Micromodule",
+    "pastPaper": "2024–25 Midterm Q3",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-01-2425-01",
+    "unit": "01",
+    "typeTag": "Clinical Anatomy MCQ",
+    "patternTag": "Larynx & Vocal Cords",
+    "stem": "On a mid-sagittal CT image of the neck, at which anatomical landmark are the true vocal folds (vocal cords) located?",
+    "options": [
+      "First tracheal cartilage ring",
+      "Tip of the epiglottis",
+      "Middle of the thyroid cartilage",
+      "Inferior border of the cricoid cartilage",
+      "Superior border of the hyoid bone"
+    ],
+    "answer": 2,
+    "takeaway": "The vocal folds attach anteriorly to the internal angle at the middle of the thyroid cartilage (laryngeal prominence) and posteriorly to the arytenoid cartilages.",
+    "chain": [
+      "Thyroid cartilage forms the prominent anterior shield of the larynx.",
+      "Its middle level corresponds to the true vocal folds."
+    ],
+    "cite": "[2024–25 Midterm Q8]",
+    "slidePages": [12],
+    "slideRef": "01 Slides - Respiratory System",
+    "pastPaper": "2024–25 Midterm Q8",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-01-2425-02",
+    "unit": "01",
+    "typeTag": "Gross Relation MCQ",
+    "patternTag": "Right vs Left Lung",
+    "stem": "When inspecting the medial/mediastinal surface of an isolated lung specimen, which feature definitively confirms it is the RIGHT lung?",
+    "options": [
+      "Cardiac notch",
+      "Opening of pulmonary veins",
+      "Oblique fissure",
+      "Horizontal fissure",
+      "Lingula"
+    ],
+    "answer": 3,
+    "takeaway": "Only the right lung possesses a horizontal fissure (separating superior and middle lobes), giving it 3 lobes instead of 2.",
+    "chain": [
+      "Both lungs have an oblique fissure and pulmonary venous openings.",
+      "Cardiac notch and lingula are exclusive to the left lung."
+    ],
+    "cite": "[2024–25 Midterm Q7]",
+    "slidePages": [18],
+    "slideRef": "01 Slides - Respiratory System",
+    "pastPaper": "2024–25 Midterm Q7",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-01-2425-03",
+    "unit": "01",
+    "typeTag": "Histology–Anatomy MCQ",
+    "patternTag": "Conducting vs Respiratory Zone",
+    "stem": "Which structural component is completely ABSENT from the respiratory zone of the lung (respiratory bronchioles, alveolar ducts, alveoli)?",
+    "options": [
+      "Pulmonary capillaries",
+      "Hyaline cartilage",
+      "Elastic fibers",
+      "Thin smooth muscle fibers",
+      "Type I pneumocytes"
+    ],
+    "answer": 1,
+    "takeaway": "Cartilage disappears once airways narrow to bronchioles (<1 mm) and is completely absent in the respiratory zone.",
+    "chain": [
+      "Bronchi have hyaline cartilage plates/rings to keep airways patent.",
+      "Bronchioles and respiratory zone rely on smooth muscle and elastic recoil."
+    ],
+    "cite": "[2024–25 Midterm Q6]",
+    "slidePages": [16],
+    "slideRef": "01 Slides - Respiratory System",
+    "pastPaper": "2024–25 Midterm Q6",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-02-2425-01",
+    "unit": "02",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Parasternal Stab Wound",
+    "stem": "A 34-year-old man sustains a stab wound immediately to the RIGHT of the sternum in the 4th intercostal space. Which cardiac chamber is MOST likely injured?",
+    "options": [
+      "Aortic arch",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Right ventricle",
+      "Right atrium"
+    ],
+    "answer": 4,
+    "takeaway": "The right border of the heart (right 3rd–6th costal cartilages, just right of the sternum) is formed by the right atrium.",
+    "chain": [
+      "The right atrium forms the right parasternal border at the 4th intercostal space.",
+      "The right ventricle lies centrally behind the sternum; the left ventricle lies more laterally toward the left 5th ICS."
+    ],
+    "cite": "[2024–25 Final Q5]",
+    "slidePages": [14],
+    "slideRef": "02 Slides - Cardiovascular System",
+    "pastPaper": "2024–25 Final Q5",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-02-2425-02",
+    "unit": "02",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Coronary Artery Territory",
+    "stem": "A 62-year-old man presents with substernal chest pain and imaging shows transmural infarction of the POSTERIOR one-third of the interventricular septum. Which vessel is MOST likely occluded?",
+    "options": [
+      "Anterior interventricular artery (LAD)",
+      "Left circumflex artery",
+      "Coronary sinus",
+      "Posterior interventricular artery (PDA)",
+      "Right marginal artery"
+    ],
+    "answer": 3,
+    "takeaway": "The posterior interventricular artery (usually a branch of the RCA) supplies the posterior one-third of the interventricular septum.",
+    "chain": [
+      "LAD supplies the anterior two-thirds of the IV septum.",
+      "Posterior interventricular (descending) artery supplies the posterior one-third."
+    ],
+    "cite": "[2024–25 Final Q6]",
+    "slidePages": [22],
+    "slideRef": "02 Slides - Cardiovascular System",
+    "pastPaper": "2024–25 Final Q6",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-02-2425-03",
+    "unit": "02",
+    "typeTag": "Vessel Order MCQ",
+    "patternTag": "Abdominal Aorta Unpaired Branches",
+    "stem": "A drop of arterial blood leaving the abdominal aorta via its FIRST (most superior) unpaired midline branch enters which vessel?",
+    "options": [
+      "Celiac trunk",
+      "Common carotid artery",
+      "Inferior mesenteric artery",
+      "Renal artery",
+      "Superior mesenteric artery"
+    ],
+    "answer": 0,
+    "takeaway": "Unpaired midline branches of the abdominal aorta from superior to inferior: Celiac trunk (T12) → SMA (L1) → IMA (L3).",
+    "chain": [
+      "The celiac trunk supplies foregut organs (liver, stomach, spleen, proximal duodenum).",
+      "Renal arteries are paired lateral branches."
+    ],
+    "cite": "[2024–25 Final Q7]",
+    "slidePages": [34],
+    "slideRef": "02 Slides - Cardiovascular System",
+    "pastPaper": "2024–25 Final Q7",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-03-2425-01",
+    "unit": "03",
+    "typeTag": "Lymphatic Drainage MCQ",
+    "patternTag": "Right Lymphatic Duct",
+    "stem": "Complete blockage of the right lymphatic duct is MOST likely to produce which clinical finding?",
+    "options": [
+      "Massively enlarged cisterna chyli",
+      "Edema of the right upper chest, right upper limb, and right head/neck",
+      "Edema of the right lower limb",
+      "Ascites (abdominal swelling)",
+      "Bilateral swelling inferior to the diaphragm"
+    ],
+    "answer": 1,
+    "takeaway": "The right lymphatic duct drains the right upper quadrant of the body only (right head/neck, right arm, right thorax); the thoracic duct drains the rest.",
+    "chain": [
+      "Obstruction traps interstitial fluid upstream in the right upper quadrant.",
+      "Cisterna chyli and lower limbs drain via the thoracic duct."
+    ],
+    "cite": "[2024–25 Final Q12]",
+    "slidePages": [9],
+    "slideRef": "03 Slides - Lymphatic System",
+    "pastPaper": "2024–25 Final Q12",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-03-2425-02",
+    "unit": "03",
+    "typeTag": "Lymphoid Order MCQ",
+    "patternTag": "Lymphatic Pathway",
+    "stem": "Which sequence correctly lists the order of lymph flow from tissues back toward the venous circulation?",
+    "options": [
+      "Lymphatic capillary → collecting vessel → lymphatic duct → lymphatic trunk",
+      "Lymphatic capillary → collecting vessel → lymphatic trunk → lymphatic duct",
+      "Lymphatic capillary → lymphatic duct → lymphatic trunk → collecting vessel",
+      "Collecting vessel → lymphatic capillary → lymphatic trunk → lymphatic duct",
+      "Lymphatic trunk → collecting vessel → lymphatic capillary → lymphatic duct"
+    ],
+    "answer": 1,
+    "takeaway": "Lymph flows from blind-ended capillaries → collecting vessels (with valves/nodes) → trunks → right lymphatic or thoracic duct → subclavian veins.",
+    "chain": [
+      "Vessels progressively merge and increase in caliber moving centrally toward the venous angle."
+    ],
+    "cite": "[2024–25 Midterm Q18]",
+    "slidePages": [7],
+    "slideRef": "03 Slides - Lymphatic System",
+    "pastPaper": "2024–25 Midterm Q18",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-04-2425-01",
+    "unit": "04",
+    "typeTag": "Meninges MCQ",
+    "patternTag": "Dural Venous Sinuses",
+    "stem": "The superior sagittal sinus is located between which two meningeal layers?",
+    "options": [
+      "Arachnoid mater and pia mater",
+      "Arachnoid mater and dura mater",
+      "Inner dura mater and pia mater",
+      "Two layers of pia mater",
+      "Periosteal and meningeal layers of dura mater"
+    ],
+    "answer": 4,
+    "takeaway": "Dural venous sinuses (e.g., superior sagittal sinus) are endothelium-lined channels formed where the periosteal and meningeal layers of dura mater split apart.",
+    "chain": [
+      "Arachnoid granulations project into the superior sagittal sinus to return CSF to venous blood."
+    ],
+    "cite": "[2024–25 Final Q10]",
+    "slidePages": [16],
+    "slideRef": "04 Slides - Nervous System",
+    "pastPaper": "2024–25 Final Q10",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-04-2425-02",
+    "unit": "04",
+    "typeTag": "Neuroanatomy MCQ",
+    "patternTag": "Brainstem & Cranial Nerves",
+    "stem": "Which cranial nerve emerges specifically from the MID-lateral aspect of the pons?",
+    "options": [
+      "Abducens nerve (CN VI)",
+      "Olfactory nerve (CN I)",
+      "Optic nerve (CN II)",
+      "Trigeminal nerve (CN V)",
+      "Vagus nerve (CN X)"
+    ],
+    "answer": 3,
+    "takeaway": "CN V (trigeminal) is the largest cranial nerve arising from the mid-pons; CN VI emerges at the pontomedullary junction.",
+    "chain": [
+      "CN I & II attach to forebrain; CN III–IV midbrain; CN V mid-pons; CN VI–VIII pontomedullary junction; CN IX–XII medulla."
+    ],
+    "cite": "[2024–25 Final Q29]",
+    "slidePages": [28],
+    "slideRef": "04 Slides - Nervous System",
+    "pastPaper": "2024–25 Final Q29",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-04-2425-03",
+    "unit": "04",
+    "typeTag": "Neuroanatomy MCQ",
+    "patternTag": "CSF Circulation",
+    "stem": "Cerebrospinal fluid (CSF) enters the subarachnoid space directly through apertures in which ventricular structure?",
+    "options": [
+      "Central canal of spinal cord",
+      "Cerebral aqueduct",
+      "Fourth ventricle",
+      "Lateral ventricle",
+      "Third ventricle"
+    ],
+    "answer": 2,
+    "takeaway": "CSF exits the fourth ventricle into the subarachnoid space via the median aperture (Magendie) and two lateral apertures (Luschka).",
+    "chain": [
+      "Flow: Lateral ventricles → interventricular foramen → 3rd ventricle → cerebral aqueduct → 4th ventricle → subarachnoid space."
+    ],
+    "cite": "[2024–25 Final Q30]",
+    "slidePages": [18],
+    "slideRef": "04 Slides - Nervous System",
+    "pastPaper": "2024–25 Final Q30",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-04-2425-04",
+    "unit": "04",
+    "typeTag": "Neuroanatomy MCQ",
+    "patternTag": "Motor Pathways",
+    "stem": "At which CNS level do the majority (~85–90%) of descending corticospinal tract fibers cross the midline (decussate)?",
+    "options": [
+      "Corpus callosum",
+      "Medulla oblongata",
+      "Midbrain",
+      "Cervical spinal cord",
+      "Thalamus"
+    ],
+    "answer": 1,
+    "takeaway": "Most corticospinal fibers cross at the pyramidal decussation in the lower medulla oblongata to form the lateral corticospinal tract.",
+    "chain": [
+      "This explains why a left motor cortex stroke causes contralateral (right-sided) weakness."
+    ],
+    "cite": "[2024–25 Final Q31]",
+    "slidePages": [24],
+    "slideRef": "04 Slides - Nervous System",
+    "pastPaper": "2024–25 Final Q31",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-05-2425-01",
+    "unit": "05",
+    "typeTag": "Joints MCQ",
+    "patternTag": "Synovial Articular Discs",
+    "stem": "An articular fibrocartilage disc dividing the joint cavity into two compartments is a classic feature of which joint?",
+    "options": [
+      "Syndesmosis (e.g., distal tibiofibular joint)",
+      "Gomphosis (e.g., tooth in alveolar socket)",
+      "Symphysis (e.g., intervertebral disc joint)",
+      "Temporomandibular joint (TMJ)",
+      "Shoulder (glenohumeral) joint"
+    ],
+    "answer": 3,
+    "takeaway": "Certain synovial joints (notably TMJ and sternoclavicular joint) contain a complete articular disc separating hinge and gliding compartments.",
+    "chain": [
+      "TMJ upper compartment allows protraction/gliding; lower compartment allows hinge rotation."
+    ],
+    "cite": "[2024–25 Final Q14]",
+    "slidePages": [22],
+    "slideRef": "05 Slides - Musculoskeletal System",
+    "pastPaper": "2024–25 Final Q14",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-05-2425-02",
+    "unit": "05",
+    "typeTag": "Clinical Vignette MCQ",
+    "patternTag": "Femoral Nerve Compression",
+    "stem": "A patient has markedly enlarged left inguinal lymph nodes and is unable to flex the left thigh or extend the left knee. Which nerve is MOST likely compressed?",
+    "options": [
+      "Sciatic nerve (posterior thigh)",
+      "Femoral nerve (anterior thigh / quadriceps)",
+      "Obturator nerve (medial thigh)",
+      "Tibial nerve (posterior leg)",
+      "Common fibular nerve"
+    ],
+    "answer": 1,
+    "takeaway": "The femoral nerve supplies the anterior thigh compartment (quadriceps femoris for knee extension, plus pectineus/iliopsoas contribution to hip flexion).",
+    "chain": [
+      "It enters the thigh lateral to the femoral artery in the femoral triangle (NAVEL)."
+    ],
+    "cite": "[2024–25 Final Q16]",
+    "slidePages": [38],
+    "slideRef": "05 Slides - Musculoskeletal System",
+    "pastPaper": "2024–25 Final Q16",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-06-2425-01",
+    "unit": "06",
+    "typeTag": "Gross Anatomy MCQ",
+    "patternTag": "Biliary Tract",
+    "stem": "Which duct of the hepatobiliary tree carries bile in a BIDIRECTIONAL (bilateral) flow?",
+    "options": [
+      "Bile canaliculus",
+      "Left hepatic duct",
+      "Common hepatic duct",
+      "Cystic duct",
+      "Main pancreatic duct"
+    ],
+    "answer": 3,
+    "takeaway": "Bile enters the gallbladder through the cystic duct for storage between meals and exits through the same cystic duct after CCK-induced contraction.",
+    "chain": [
+      "All hepatic and pancreatic ducts carry unidirectional flow."
+    ],
+    "cite": "[2024–25 Final Q33]",
+    "slidePages": [28],
+    "slideRef": "06 Slides - Digestive System",
+    "pastPaper": "2024–25 Final Q33",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-06-2425-02",
+    "unit": "06",
+    "typeTag": "Gross Anatomy MCQ",
+    "patternTag": "Liver Lobes",
+    "stem": "Viewing the visceral (posteroinferior) surface of the liver, which lobe lies IMMEDIATELY to the LEFT of the gallbladder fossa?",
+    "options": [
+      "Bare area",
+      "Inferior vena cava",
+      "Caudate lobe",
+      "Right lobe",
+      "Quadrate lobe"
+    ],
+    "answer": 4,
+    "takeaway": "Anteriorly on the visceral surface, the quadrate lobe sits between the gallbladder (right) and the ligamentum teres (left).",
+    "chain": [
+      "Posteriorly, the caudate lobe sits between the IVC (right) and ligamentum venosum (left)."
+    ],
+    "cite": "[2024–25 Final Q39]",
+    "slidePages": [26],
+    "slideRef": "06 Slides - Digestive System",
+    "pastPaper": "2024–25 Final Q39",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "MCQ-07-2425-01",
+    "unit": "07",
+    "typeTag": "Embryology / Homologue MCQ",
+    "patternTag": "Female Inguinal Canal",
+    "stem": "Which female pelvic structure is the embryological homologue of the male gubernaculum and travels through the inguinal canal?",
+    "options": [
+      "Ovarian artery",
+      "Suspensory ligament of ovary",
+      "Round ligament of uterus",
+      "Broad ligament",
+      "Uterine tube"
+    ],
+    "answer": 2,
+    "takeaway": "The gubernaculum gives rise in females to the ovarian ligament and the round ligament of the uterus (which passes through the inguinal canal to the labia majora).",
+    "chain": [
+      "In males, the gubernaculum guides testicular descent into the scrotum."
+    ],
+    "cite": "[2024–25 Final Q50]",
+    "slidePages": [42],
+    "slideRef": "07 Slides - Urogenital System",
+    "pastPaper": "2024–25 Final Q50",
+    "examPriority": "Past Paper Tested"
   }
 ];

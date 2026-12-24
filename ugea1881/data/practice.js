@@ -1087,5 +1087,166 @@ export const MCQS = [
     ],
     "ans": 0,
     "explain": "CM emphasizes holistic view, unity of nature and humans, and syndrome differentiation (Bian Zheng Lun Zhi); WM emphasizes disease differentiation, anatomy/biomarkers, and EBM."
+  },
+  // ── 2024–25 Final Exam Past-Paper Additions ──────────────────────────────
+  {
+    "id": "ugea-pp2425-q01",
+    "topicId": "L1",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "Which herb role in a Chinese herbal formula directs the therapeutic action to the intended meridian or anatomical region?",
+    "options": [
+      "Chief herb (Jun)",
+      "Deputy herb (Chen)",
+      "Assistant herb (Zuo)",
+      "Envoy herb (Shi)",
+      "Tonic herb"
+    ],
+    "ans": 3,
+    "explain": "Envoy (Shi) herbs act as guiding drugs directing the formula to the target meridian/organ or harmonizing the other herbs."
+  },
+  {
+    "id": "ugea-pp2425-q02",
+    "topicId": "L1",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "Which herb role directly treats the principal pathogenesis and main symptoms of a syndrome?",
+    "options": [
+      "Chief herb (Jun)",
+      "Deputy herb (Chen)",
+      "Assistant herb (Zuo)",
+      "Envoy herb (Shi)",
+      "Harmonizing herb"
+    ],
+    "ans": 0,
+    "explain": "The Chief (Jun / Monarch) herb provides the primary therapeutic effect against the main cause or cardinal symptoms of the pattern."
+  },
+  {
+    "id": "ugea-pp2425-q03",
+    "topicId": "L1",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "Which vessel material should generally be AVOIDED when preparing a traditional herbal decoction?",
+    "options": [
+      "Earthenware pot",
+      "Ceramic pot",
+      "Glass pot",
+      "Iron pot",
+      "Stainless steel pot"
+    ],
+    "ans": 3,
+    "explain": "Iron (and reactive aluminum/copper) pots can react chemically with tannins, alkaloids, and organic acids in herbs, altering efficacy or causing discoloration."
+  },
+  {
+    "id": "ugea-pp2425-q04",
+    "topicId": "L1",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "How should aromatic or pungent herbs (whose volatile oils evaporate easily) be handled during decoction?",
+    "options": [
+      "Decocted first for 1–2 hours",
+      "Decocted later (added near the end for 5–10 minutes)",
+      "Wrapped in gauze and discarded before boiling",
+      "Boiled exclusively in an iron vessel",
+      "Soaked in ethanol after cooling"
+    ],
+    "ans": 1,
+    "explain": "Aromatic/pungent herbs are decocted later (hou xia) to prevent loss of active volatile oils through prolonged boiling."
+  },
+  {
+    "id": "ugea-pp2425-q05",
+    "topicId": "L1",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "How should Yi Tang (maltose) be prepared during decoction?",
+    "options": [
+      "Decocted first",
+      "Decocted later",
+      "Wrapped in gauze",
+      "Decocted separately",
+      "Dissolved/mixed in after straining the decoction"
+    ],
+    "ans": 4,
+    "explain": "Sticky, viscous sugars like maltose (Yi Tang) are dissolved into the warm strained decoction (chong fu) so they do not stick to or char the pot or hinder extraction of other herbs."
+  },
+  {
+    "id": "ugea-pp2425-q06",
+    "topicId": "L2",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "How many regular (primary) meridians run through the human body in Chinese Medicine?",
+    "options": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "15"
+    ],
+    "ans": 2,
+    "explain": "There are 12 regular meridians (3 hand yin, 3 hand yang, 3 foot yin, 3 foot yang), plus 8 extraordinary vessels (bringing the classic counting of main channels with points to 14 when adding Ren and Du)."
+  },
+  {
+    "id": "ugea-pp2425-q07",
+    "topicId": "L2",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "What is the direction of Qi flow in the three YANG meridians of the hand?",
+    "options": [
+      "Hand to head",
+      "Foot to hand",
+      "Zang organ to hand",
+      "Hand to Zang organ",
+      "Head to hand"
+    ],
+    "ans": 0,
+    "explain": "Hand Yin runs chest → hand; Hand Yang runs hand → head; Foot Yang runs head → foot; Foot Yin runs foot → abdomen/chest."
+  },
+  {
+    "id": "ugea-pp2425-q08",
+    "topicId": "L2",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "Which acupoint on the umbilicus is strictly CONTRAINDICATED for direct needle puncture?",
+    "options": [
+      "Qihai (CV6)",
+      "Guanyuan (CV4)",
+      "Shenque (CV8)",
+      "Dazhui (GV14)",
+      "Baihui (GV20)"
+    ],
+    "ans": 2,
+    "explain": "Shenque (CV8, center of the umbilicus) is contraindicated for needling due to infection/perforation risk; moxibustion (often with salt or ginger) is used instead."
+  },
+  {
+    "id": "ugea-pp2425-q09",
+    "topicId": "L5",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "Who authored the classic medical text Treatise on Cold Damage and Miscellaneous Diseases (傷寒雜病論)?",
+    "options": [
+      "Shen Nong",
+      "Zhang Zhongjing",
+      "Ge Hong",
+      "Sun Simiao",
+      "Zhang Congzheng"
+    ],
+    "ans": 1,
+    "explain": "Zhang Zhongjing (Eastern Han dynasty) authored Shanghan Zabing Lun, establishing the foundational framework of syndrome differentiation and formula prescribing."
+  },
+  {
+    "id": "ugea-pp2425-q10",
+    "topicId": "L5",
+    "source": "2024–25 Final",
+    "pastPaper": true,
+    "q": "Which statement explains why Koch’s postulates CANNOT be applied universally as an exact rule to all infectious diseases?",
+    "options": [
+      "Microorganisms can never be viewed under a microscope",
+      "Some pathogens (e.g., viruses, obligate intracellular bacteria) cannot be grown easily in pure cell-free culture",
+      "Isolated pathogens never cause disease in animal models",
+      "Bacterial infections are completely unrelated to symptoms",
+      "Postulates only apply to fungal spores"
+    ],
+    "ans": 1,
+    "explain": "Viruses, prions, and certain bacteria (e.g., Mycobacterium leprae, Treponema pallidum) cannot be cultured in standard cell-free media, limiting strict application of Koch’s original postulates."
   }
 ];
