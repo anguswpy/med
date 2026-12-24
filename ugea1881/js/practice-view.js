@@ -69,6 +69,8 @@ export function renderPracticeView(container, { store, topicFilter = 'all', onHu
     const q = deck[index];
     const picked = q ? answered.get(q.id) : undefined;
     const isAns = picked !== undefined;
+    const ppCount = MCQS.filter(x => x.pastPaper).length;
+    const mockCount = MCQS.length - ppCount;
     const mCount = store.getMistakeIds().filter(id => MCQS.some(x => x.id === id)).length;
     const dCount = store.getDueIds(MCQS.map(x => x.id)).length;
     const uCount = MCQS.filter(x => !store.state.cards[x.id]).length;
@@ -77,7 +79,7 @@ export function renderPracticeView(container, { store, topicFilter = 'all', onHu
       <div class="practice-wrap">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px">
           <h1 class="display" style="margin:0;font-size:1.75rem">UGEA1881 Practice</h1>
-          <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">60 Verified 2025–26 Final MCQs + 8 Mocks</span>
+          <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${ppCount} Verified Past-Paper MCQs + ${mockCount} Mocks</span>
         </div>
         <div class="builder-panel" style="margin-bottom:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--border-rule);background:var(--bg-sheet)">
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
@@ -88,8 +90,8 @@ export function renderPracticeView(container, { store, topicFilter = 'all', onHu
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
             <span class="mono" style="font-size:.7rem;color:var(--ink-muted);min-width:64px">SOURCE</span>
-            <button class="ch-pill ${selSources.has('pp') ? 'is-active' : ''}" data-fsrc="pp" style="padding:3px 10px;font-size:.74rem">2025–26 Final (60)</button>
-            <button class="ch-pill ${selSources.has('mock') ? 'is-active' : ''}" data-fsrc="mock" style="padding:3px 10px;font-size:.74rem">Mock (8)</button>
+            <button class="ch-pill ${selSources.has('pp') ? 'is-active' : ''}" data-fsrc="pp" style="padding:3px 10px;font-size:.74rem">Past Paper (${ppCount})</button>
+            <button class="ch-pill ${selSources.has('mock') ? 'is-active' : ''}" data-fsrc="mock" style="padding:3px 10px;font-size:.74rem">Mock (${mockCount})</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
             <span class="mono" style="font-size:.7rem;color:var(--ink-muted);min-width:64px">STATUS</span>
