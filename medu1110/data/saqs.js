@@ -1313,5 +1313,78 @@ export const SAQS = [
     "slideRef": "07 Slides - Urogenital System · p.11, 29–31, 44, 48",
     "pastPaper": "2022-23 Q54",
     "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "SAQ-2425-02",
+    "unit": "05",
+    "title": "Patellar Reflex Arc & UMN vs. LMN Lesions",
+    "marks": 10,
+    "cite": "[2024–25 Final SQ2]",
+    "prompt": "(a) In the patellar (knee-jerk) reflex, describe the resulting leg motion and name the primary muscle, tendon, and peripheral nerve involved (4 marks). (b) Name the specialized stretch receptor involved (1 mark). (c) Outline the sequence of the monosynaptic reflex arc (3 marks). (d) Name the clinical term for an exaggerated patellar reflex and state whether it indicates an upper motor neuron (UMN) or lower motor neuron (LMN) lesion (2 marks).",
+    "rubric": [
+      { "criterion": "Point 1", "pts": 1, "text": "(a) Motion: involuntary extension of the knee (leg kicks forward)" },
+      { "criterion": "Point 2", "pts": 1, "text": "(a) Muscle: quadriceps femoris" },
+      { "criterion": "Point 3", "pts": 1, "text": "(a) Tendon: patellar ligament (continuation of quadriceps tendon)" },
+      { "criterion": "Point 4", "pts": 1, "text": "(a) Nerve: femoral nerve (spinal levels L2–L4)" },
+      { "criterion": "Point 5", "pts": 1, "text": "(b) Receptor: muscle spindle (intrafusal stretch receptor)" },
+      { "criterion": "Point 6", "pts": 1, "text": "(c) Tap stretches quadriceps → activates muscle spindle → Ia sensory afferent to dorsal horn (L2–L4)" },
+      { "criterion": "Point 7", "pts": 1, "text": "(c) Direct synapse onto α-motor neuron in ventral horn → efferent signal via femoral nerve" },
+      { "criterion": "Point 8", "pts": 1, "text": "(c) Quadriceps contracts (reciprocal inhibition relaxes hamstrings)" },
+      { "criterion": "Point 9", "pts": 1, "text": "(d) Term: hyperreflexia" },
+      { "criterion": "Point 10", "pts": 1, "text": "(d) Lesion: upper motor neuron (UMN) lesion (loss of descending inhibition)" }
+    ],
+    "modelAnswer": "(a) Tapping the patellar ligament (continuation of the quadriceps tendon) causes involuntary knee extension (leg kicks forward) driven by contraction of the quadriceps femoris innervated by the femoral nerve (L2–L4). (b) The specialized stretch receptor is the muscle spindle. (c) Stretch excites muscle spindle → sensory afferent enters spinal cord (L2–L4) via dorsal root → synapses directly on α-motor neuron in the ventral horn → efferent impulse returns via femoral nerve to contract the quadriceps (with inhibitory interneuron relaxing the hamstrings). (d) An exaggerated reflex is called hyperreflexia and indicates an upper motor neuron (UMN) lesion (loss of tonic descending inhibition).",
+    "slidePages": [38],
+    "slideRef": "05 Slides - Musculoskeletal System · p.38",
+    "pastPaper": "2024–25 Final SQ2",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "SAQ-2425-03",
+    "unit": "06",
+    "title": "GI Tract Wall Layers & Small Intestine Absorption",
+    "marks": 8,
+    "cite": "[2024–25 Final SQ3]",
+    "prompt": "(a) List the four basic histological layers of the gastrointestinal tract wall from innermost (luminal) to outermost (4 marks). (b) Name FOUR anatomical/histological features of the small intestine that maximize surface area and efficiency for nutrient absorption (4 marks).",
+    "rubric": [
+      { "criterion": "Point 1", "pts": 1, "text": "(a) Mucosa (epithelium, lamina propria, muscularis mucosae)" },
+      { "criterion": "Point 2", "pts": 1, "text": "(a) Submucosa (dense irregular CT, vessels, submucosal plexus)" },
+      { "criterion": "Point 3", "pts": 1, "text": "(a) Muscularis externa (inner circular + outer longitudinal smooth muscle)" },
+      { "criterion": "Point 4", "pts": 1, "text": "(a) Serosa (visceral peritoneum) or adventitia (retroperitoneal segments)" },
+      { "criterion": "Point 5", "pts": 1, "text": "(b) Circular folds (plicae circulares) slow chyme & expand surface area" },
+      { "criterion": "Point 6", "pts": 1, "text": "(b) Villi (finger-like mucosal projections with capillaries & central lacteal)" },
+      { "criterion": "Point 7", "pts": 1, "text": "(b) Microvilli (apical brush border of enterocytes)" },
+      { "criterion": "Point 8", "pts": 1, "text": "(b) Great length (~6 m) and rich capillary + lymphatic lacteal drainage" }
+    ],
+    "modelAnswer": "(a) From innermost to outermost: (1) Mucosa (epithelium, lamina propria, muscularis mucosae), (2) Submucosa (connective tissue, blood/lymph vessels, Meissner’s plexus), (3) Muscularis externa (inner circular & outer longitudinal smooth muscle with Auerbach’s myenteric plexus), and (4) Serosa (or adventitia where retroperitoneal). (b) Absorption is maximized by: (1) great intestinal length, (2) permanent circular folds (plicae circulares), (3) finger-like villi containing capillary beds and a central lacteal, and (4) dense apical microvilli (brush border) on enterocytes.",
+    "slidePages": [16, 22],
+    "slideRef": "06 Slides - Digestive System · p.16–22",
+    "pastPaper": "2024–25 Final SQ3",
+    "examPriority": "Past Paper Tested"
+  },
+  {
+    "id": "SAQ-2425-04",
+    "unit": "07",
+    "title": "Ovary Position, Ligamentous Support vs. Testis",
+    "marks": 10,
+    "cite": "[2024–25 Final SQ4]",
+    "prompt": "(a) Describe the anatomical position of the ovary relative to the uterus and the broad ligament in the female pelvic cavity (2 marks). (b) Describe how the ovary is supported and anchored in the pelvic cavity, naming its three main peritoneal/ligamentous attachments (5 marks). (c) Contrast the position and support of the adult testis with the ovary (3 marks).",
+    "rubric": [
+      { "criterion": "Point 1", "pts": 1, "text": "(a) Paired almond-shaped organs lateral to the uterus within the true pelvis" },
+      { "criterion": "Point 2", "pts": 1, "text": "(a) Suspended from the posterior aspect of the broad ligament via the mesovarium" },
+      { "criterion": "Point 3", "pts": 1, "text": "(b) Suspensory ligament of ovary (infundibulopelvic) anchors laterally to pelvic wall" },
+      { "criterion": "Point 4", "pts": 1, "text": "(b) Suspensory ligament transmits ovarian artery, vein, lymphatics, and nerves" },
+      { "criterion": "Point 5", "pts": 1, "text": "(b) Ovarian ligament (proper) anchors medially to the lateral uterus" },
+      { "criterion": "Point 6", "pts": 1, "text": "(b) Mesovarium (fold of broad ligament) attaches the ovary posteriorly" },
+      { "criterion": "Point 7", "pts": 1, "text": "(b) Ovarian surface is exposed to peritoneal cavity (not covered by visceral peritoneum)" },
+      { "criterion": "Point 8", "pts": 1, "text": "(c) Testis descends via inguinal canal into the external scrotum (cooler temperature)" },
+      { "criterion": "Point 9", "pts": 1, "text": "(c) Supported by spermatic cord, dartos/cremaster muscles, and gubernacular remnant" },
+      { "criterion": "Point 10", "pts": 1, "text": "(c) Surrounded by tunica vaginalis (closed peritoneal sac) & fibrous tunica albuginea" }
+    ],
+    "modelAnswer": "(a) The ovaries lie bilaterally on the lateral pelvic wall, lateral to the uterus, suspended from the posterior surface of the broad ligament by the mesovarium. (b) Key supports: (1) suspensory ligament of the ovary anchors the ovary laterally to the pelvic wall and carries ovarian vessels/nerves; (2) ovarian ligament anchors it medially to the uterus; (3) mesovarium (a fold of the broad ligament) suspends it posteriorly. (c) Unlike the pelvic ovary, the testis descends through the inguinal canal into the external scrotum (keeping spermatogenesis ~2–3°C cooler than core temperature). It is suspended by the spermatic cord (with cremaster muscle) and encased in the fibrous tunica albuginea and a closed peritoneal sac (tunica vaginalis).",
+    "slidePages": [42, 44],
+    "slideRef": "07 Slides - Urogenital System · p.42–44",
+    "pastPaper": "2024–25 Final SQ4",
+    "examPriority": "Past Paper Tested"
   }
 ];

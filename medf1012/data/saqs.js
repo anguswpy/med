@@ -39,5 +39,21 @@ export const SAQS = [
     id: 'f12-saq8', topicId: 'L12', pastPaper: true, source: 'PP Style',
     prompt: 'Explain how the ovarian cycle transitions from negative feedback to positive feedback around Day 12–14, and state the physiological consequence. [5 marks]',
     answer: 'During the early follicular phase, moderate estrogen exerts negative feedback on FSH/LH. As the dominant follicle matures, sustained high estrogen (>200 pg/mL for ~48 h) flips to positive feedback on the hypothalamus and anterior pituitary → triggers the LH surge (with smaller FSH surge) → induces ovulation ~24–36 hours later.'
+  },
+  // ── 2024–25 Final Exam SAQ Additions ─────────────────────────────────────
+  {
+    id: 'f12-saq9', topicId: 'L8', pastPaper: true, source: '2024–25 Final SQ2',
+    prompt: 'A patient presents with uncontrolled diabetic ketoacidosis (DKA).\n(a) Write the Henderson–Hasselbalch equation for the blood bicarbonate buffer system. [2 marks]\n(b) Using a clear step-by-step flow chart, explain how the respiratory and renal systems respond to compensate for ketoacidosis. [6 marks]\n(c) State why metabolic acidosis from DKA cannot be fully corrected by respiration alone. [2 marks]',
+    answer: '(a) pH = 6.1 + log₁₀([HCO₃⁻] / (0.03 × PaCO₂)).\n(b) Excess ketoacids (β-hydroxybutyrate, acetoacetate) → ↑[H⁺] buffers with HCO₃⁻ → ↓[HCO₃⁻] & ↓pH → peripheral/central chemoreceptors stimulate medullary respiratory center → hyperventilation (Kussmaul breathing) → ↓PaCO₂ → pulls [HCO₃⁻]/PaCO₂ ratio back toward normal. Over hours–days, kidneys reabsorb filtered HCO₃⁻ and secrete excess H⁺ (titratable acid & NH₄⁺) while generating new HCO₃⁻.\n(c) Hyperventilation lowers PaCO₂ but cannot regenerate depleted HCO₃⁻ or eliminate fixed non-volatile ketoacids; full correction requires insulin to stop ketogenesis plus renal HCO₃⁻ regeneration.'
+  },
+  {
+    id: 'f12-saq10', topicId: 'L7', pastPaper: true, source: '2024–25 Final SQ3',
+    prompt: 'A patient presents with dark, scanty (concentrated) urine after spending several hours outdoors in summer.\n(a) Name the primary hormone responsible for conserving water in this scenario and state its site of synthesis and release. [3 marks]\n(b) Briefly describe its mechanism of action on the renal collecting duct. [3 marks]\n(c) Give TWO clinical conditions that can produce dark, concentrated urine. [2 marks]',
+    answer: '(a) Antidiuretic hormone (ADH / vasopressin): synthesized in the supraoptic and paraventricular nuclei of the hypothalamus and released from the posterior pituitary.\n(b) ADH binds V2 receptors on principal cells of the late distal tubule and collecting duct → Gs/cAMP/PKA cascade → insertion of aquaporin-2 (AQP2) water channels into the apical membrane → water is reabsorbed along the hyperosmotic medullary gradient, yielding small volumes of concentrated urine.\n(c) Dehydration / heat-related fluid loss, acute hemorrhage or hypovolemia, heart failure, or SIADH (also note dark urine from jaundice/cholestasis or rhabdomyolysis as differential).'
+  },
+  {
+    id: 'f12-saq11', topicId: 'L12', pastPaper: true, source: '2024–25 Final SQ4',
+    prompt: 'Define neuroendocrine integration and describe ONE named physiological example showing: stimulus, sensory afferent, hypothalamic/pituitary mediator, target organ, and effector response. [6 marks]',
+    answer: 'Neuroendocrine integration couples neural sensory input directly to endocrine hormone release to coordinate systemic homeostasis.\nExample — Milk let-down reflex: Stimulus = infant suckling at nipple → Sensory afferent = mechanoreceptors send impulses to the hypothalamus (paraventricular/supraoptic nuclei) → Neurohormone = oxytocin released from the posterior pituitary into blood → Target = mammary myoepithelial cells → Response = contraction of myoepithelial cells causing milk ejection (positive feedback loop until suckling stops).'
   }
 ];
