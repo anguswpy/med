@@ -1,4 +1,257 @@
 // Shared Learn-from-Zero Expandable Primers (62 Topics: Zero-Jargon Intuition + Decoded Vocab + Story Roadmap)
+// Plus nested IB / DSE High-School Biology Background (Gap-Filler) for all 40 biology-heavy Year 1 topics.
+import { formatStudyText } from './format.js';
+
+const BIO_BRIDGE = {
+  medu1110: {
+    '00': [
+      '**Levels of organization (IB / DSE)**: Atom → molecule → organelle → **cell** → **tissue** (4 basic: epithelial, connective, muscle, nervous) → **organ** → **organ system** → organism.',
+      '**Major body cavities**: Dorsal (**cranial** + **vertebral**) vs. ventral (**thoracic** + **abdominopelvic**), separated by the **diaphragm**.',
+      '**Serous membranes**: Double-walled slippery sacs reducing friction around organs — **pleura** (lungs), **pericardium** (heart), **peritoneum** (abdominal organs).',
+      '**Anatomical planes shortcut**: Sagittal splits L/R; coronal (frontal) splits anterior/posterior; transverse splits superior/inferior — always pictured facing *you* (patient’s left is on your right).'
+    ],
+    '01': [
+      '**Ventilation mechanics (Boyle’s law)**: Inhalation — diaphragm contracts/flattens + external intercostals lift ribs → thoracic volume ↑ → pressure ↓ below atmospheric → air flows in.',
+      '**Alveoli gas-exchange adaptations**: Huge total surface area, **one-cell-thick** squamous wall, moist surfactant film, and dense capillary bed maintaining a steep `O₂`/`CO₂` gradient.',
+      '**Trachea & bronchi basics**: C-shaped **hyaline cartilage rings** hold the airway open while **ciliated epithelium + goblet cells** trap and sweep dust/mucus upward (mucociliary escalator).',
+      '**Cellular link**: Breathing supplies `O₂` for aerobic respiration inside mitochondria and removes waste `CO₂` produced by the Krebs cycle.'
+    ],
+    '02': [
+      '**Double circulation (IB / DSE)**: **Pulmonary loop** (Right ventricle → lungs → Left atrium) re-oxygenates blood at lower pressure; **Systemic loop** (Left ventricle → body → Right atrium) drives oxygenated blood at higher pressure.',
+      '**Heart wall asymmetry**: Left ventricle has a much thicker muscular wall than the right ventricle because it must pump blood to the entire body, not just the nearby lungs.',
+      '**Vessel structure comparison**: **Arteries** (thick smooth muscle + elastic recoil, narrow lumen, high pressure, no valves) vs. **Veins** (thin walls, wide lumen, low pressure, **one-way valves**) vs. **Capillaries** (1-cell-thick endothelium for exchange).',
+      '**One-way flow rule**: Valves (tricuspid, pulmonary, mitral, aortic) open and close passively in response to pressure gradients to prevent backflow.'
+    ],
+    '03': [
+      '**Tissue fluid formation**: High hydrostatic pressure at the arterial end of a capillary pushes plasma fluid out (filtration); lower pressure + plasma proteins pull most back in at the venous end.',
+      '**Why lymphatics exist**: Roughly ~10% of filtered tissue fluid stays outside — **lymph capillaries** collect that excess (plus absorbed gut fats) and return it to the subclavian veins so tissues don’t swell (**edema**).',
+      '**Immune role**: **Lymph nodes** sit along vessels as checkpoints filled with **lymphocytes** and **macrophages** that trap pathogens before lymph rejoins blood.',
+      '**One-way valves**: Like veins, lymphatic vessels rely on skeletal muscle squeezing and internal valves to keep lymph flowing toward the chest.'
+    ],
+    '04': [
+      '**CNS vs. PNS**: **CNS** (brain + spinal cord) integrates information; **PNS** (cranial + spinal nerves) connects receptors and effectors to the CNS.',
+      '**Three neuron types**: **Sensory (afferent)** carries signals *to* CNS; **Relay (interneuron)** connects inside CNS; **Motor (efferent)** carries commands *out* to muscles/glands.',
+      '**Basic reflex arc**: Stimulus → receptor → sensory neuron → CNS relay (or direct synapse) → motor neuron → effector (fast, involuntary, protects the body).',
+      '**Grey vs. White matter**: **Grey matter** holds neuron cell bodies & synapses; **White matter** holds **myelinated axons** (fatty myelin speeds up impulses).'
+    ],
+    '05': [
+      '**Antagonistic muscle pairs**: Muscles can only **pull**, never push — movement needs opposing pairs (e.g., biceps flexes elbow, triceps extends elbow).',
+      '**Tendon vs. Ligament**: **Tendons** anchor muscle to bone (non-elastic force transfer); **Ligaments** tie bone to bone (stabilize joints).',
+      '**Sliding filament basics**: **Myosin** (thick) heads bind **actin** (thin) using **ATP** and **`Ca²⁺`**, pulling thin filaments inward to shorten the **sarcomere** (Z-line to Z-line).',
+      '**Joint & bone essentials**: Compact bone resists bending; spongy bone lightens ends; **synovial fluid + hyaline cartilage** cut friction inside movable joints.'
+    ],
+    '06': [
+      '**Mechanical vs. Chemical digestion**: Teeth/stomach churning break food physically (↑ surface area); **enzymes** hydrolyze polymers into absorbable monomers (**starch → glucose**, **protein → amino acids**, **triglycerides → fatty acids + glycerol**).',
+      '**Digestive enzyme sites**: Salivary/pancreatic **amylase** (carbs), **pepsin/trypsin** (proteins), **lipase** (fats, aided by **bile** emulsification — bile is *not* an enzyme!).',
+      '**Villus adaptations**: Finger-like folds, 1-cell-thick lining, **microvilli**, rich capillary network (absorbs sugars & amino acids → **hepatic portal vein**), and central **lacteal** (absorbs fats).',
+      '**Large intestine**: Mainly reabsorbs remaining water and electrolytes and forms feces.'
+    ],
+    '07': [
+      '**Excretion vs. Egestion**: **Excretion** removes metabolic wastes made by cells (e.g., **urea** from liver amino acid breakdown, `CO₂`); **egestion** removes undigested food (feces).',
+      '**Nephron basics**: **Ultrafiltration** at glomerulus pushes small solutes + water into Bowman’s capsule (proteins/RBCs stay in blood) → **selective reabsorption** reclaims glucose, amino acids & needed water → waste exits as urine.',
+      '**Osmoregulation**: High blood solute concentration triggers **ADH** → collecting duct reabsorbs more water → small volume of concentrated urine.',
+      '**Gametes & meiosis**: Testes/ovaries form haploid gametes (**sperm/ova, `n = 23`**) via **meiosis** so fertilization restores the diploid chromosome count (**`2n = 46`**).'
+    ]
+  },
+  medf1010: {
+    'L1': [
+      '**Water polarity & H-bonds (IB A1.1 / DSE Ch2)**: Oxygen (`δ⁻`) pulls electrons closer than hydrogen (`δ⁺`), creating **hydrogen bonds** between adjacent water molecules.',
+      '**Why water drives life**: Excellent **solvent** for polar/ionic solutes (blood transport & cytoplasm), high **specific heat capacity** (stabilizes ~37°C body temp), high **latent heat of vaporization** (sweat cooling), and **cohesion** (continuous fluid columns).',
+      '**Hydrophilic vs. Hydrophobic**: Polar/charged molecules dissolve in water (**hydrophilic**); non-polar fats/oils repel water (**hydrophobic**) and require carriers.',
+      '**pH & buffers basics**: `pH = −log₁₀[H⁺]`. Low pH = acidic (high `H⁺`); high pH = basic. **Buffers** absorb or release `H⁺` to keep blood near **pH 7.4**.'
+    ],
+    'L2': [
+      '**Amino acid blueprint**: Central α-carbon bonded to an **amino group (`–NH₂`)**, **carboxyl group (`–COOH`)**, hydrogen, and a variable **R-group** (20 types; 9 essential from diet).',
+      '**Condensation vs. Hydrolysis**: **Condensation** joins monomers and *removes* `H₂O` (forming a **peptide bond**); **hydrolysis** splits polymers by *adding* `H₂O`.',
+      '**1° → 4° structure hierarchy**: **1°** amino acid sequence (peptide bonds); **2°** α-helix/β-sheet (backbone H-bonds); **3°** 3D fold (R-group H-bonds, ionic, **disulfide `S–S`**, hydrophobic core); **4°** multiple subunits (e.g., HbA `α₂β₂`).',
+      '**Denaturation**: Extreme heat or pH breaks weak non-covalent bonds → protein unfolds and loses active-site shape (usually irreversible).'
+    ],
+    'L3': [
+      '**Activation energy (`Eₐ`)**: Enzymes are biological protein catalysts that lower `Eₐ` via the **induced-fit model** (active site molds slightly around substrate), speeding reactions without being consumed.',
+      '**Temp & pH curves**: Rising temp increases collision rate up to optimum, then denatures the enzyme; extreme pH alters R-group charges and disrupts substrate binding.',
+      '**Substrate saturation**: Reaction rate rises with `[S]` until every active site is occupied (**`Vmax`** — plateau).',
+      '**Inhibition basics**: **Competitive** mimics substrate at active site (overcome by high `[S]`; `Vmax` unchanged); **Non-competitive** binds elsewhere/allosterically (changes shape; `Vmax` drops).'
+    ],
+    'L4': [
+      '**Three sugar tiers**: **Monosaccharides** (glucose, fructose, galactose — soluble, quick energy) → **Disaccharides** (maltose = glu+glu, sucrose = glu+fru, lactose = glu+gal) → **Polysaccharides** (starch, **glycogen**, cellulose).',
+      '**α vs. β glucose**: Flipping the **C1 `–OH`** group changes the bond geometry completely: humans digest **α-glycosidic** links (glycogen/starch) but **cannot** digest **β-glycosidic** links (**cellulose** fiber).',
+      '**Why store glucose as glycogen?**: **Glycogen** (liver/muscle, branched α-1,4 + α-1,6) is compact and **insoluble**, so it exerts **no osmotic drag** (would otherwise pull water in and burst cells!).',
+      '**Condensation & hydrolysis**: Joining sugars forms **glycosidic bonds** (+ `H₂O` released); digestion breaks them by hydrolysis.'
+    ],
+    'L5': [
+      '**4 stages of aerobic respiration** (per glucose): **Glycolysis** (cytoplasm, 2 net ATP + 2 NADH) → **Link reaction** (matrix, 2 Acetyl-CoA + 2 `CO₂` + 2 NADH) → **Krebs cycle** (matrix, 4 `CO₂` + 2 ATP + 6 NADH + 2 FADH₂) → **Oxidative phosphorylation / ETC** (cristae, ~26–28 ATP).',
+      '**Role of oxygen**: `O₂` sits at the end of the **electron transport chain (ETC)** as the final electron acceptor, combining with `H⁺` to form **`H₂O`**.',
+      '**Chemiosmosis**: Energy from electrons pumps `H⁺` into the intermembrane space; `H⁺` rushes back through **ATP synthase** to phosphorylate ADP → ATP.',
+      '**Anaerobic fallback (humans)**: Without `O₂`, ETC stalls; muscle cells convert pyruvate → **lactate** to regenerate **`NAD⁺`**, keeping glycolysis running for **2 ATP/glucose**.'
+    ],
+    'L6': [
+      '**Main lipid classes**: **Triglycerides** (1 glycerol + 3 fatty acids via **ester bonds**, energy storage), **Phospholipids** (hydrophilic phosphate head + 2 hydrophobic tails, membranes), and **Steroids** (4-ring cholesterol backbone, hormones).',
+      '**Saturated vs. Unsaturated**: **Saturated** fatty acids have *no* `C=C` double bonds (straight chains pack tightly, solid at room temp); **cis-unsaturated** have kinks from `C=C` bonds (keeps membranes fluid).',
+      '**Energy density**: Lipids yield roughly **~2× more energy per gram** than carbohydrates because they hold more reduced C–H bonds.',
+      '**Solubility rule**: Lipids are hydrophobic, so blood must wrap them inside **lipoprotein** carriers (chylomicrons, VLDL, LDL, HDL) instead of dissolving them freely.'
+    ],
+    'L7': [
+      '**Prokaryote vs. Eukaryote**: Prokaryotes (bacteria) have **no nucleus**, no membrane-bound organelles, circular naked DNA, and **70S ribosomes**; eukaryotes have a nucleus, organelles, linear DNA + histones, and **80S ribosomes**.',
+      '**Cell size & SA:V ratio**: As cells grow, volume (`r³`) outpaces surface area (`r²`), slowing diffusion — solved by **microvilli**, flattened shapes, and compartmentalization.',
+      '**Fluid mosaic membrane**: **Phospholipid bilayer** blocks ions/polar molecules; **cholesterol** buffers fluidity; integral proteins act as channels, pumps, and receptors.',
+      '**5 transport modes**: **Simple diffusion** (down, `O₂`/`CO₂`), **Facilitated diffusion** (down, channel/carrier), **Osmosis** (water high→low water potential `Ψ`), **Active transport** (against gradient, uses ATP), **Bulk transport** (vesicles: endo-/exocytosis).'
+    ],
+    'L8': [
+      '**Protein shipping line**: **rER** (makes secretory/membrane proteins) → transport vesicle → **Golgi apparatus** (modifies, sorts, tags) → secretory vesicle → **exocytosis** at plasma membrane.',
+      '**Compartmentalization payoff**: Organelles isolate incompatible chemistry (e.g., **lysosomes** keep destructive acid hydrolases safely at **pH ~5**) and concentrate reactants.',
+      '**Endosymbiosis clue**: Mitochondria keep their own **circular DNA** and **70S ribosomes** and divide independently — evidence they evolved from engulfed prokaryotes.',
+      '**Cytoskeleton basics**: Internal protein scaffolding providing shape, guiding vesicle highways, and pulling chromosomes apart during division.'
+    ],
+    'L9': [
+      '**DNA vs. RNA**: **DNA** is double-stranded **antiparallel** (`5′→3′` / `3′→5′`) with deoxyribose + `A–T` (2 H-bonds), `C–G` (3 H-bonds). **RNA** is single-stranded with ribose + `A–U`, `C–G`.',
+      '**Semiconservative replication**: Each daughter DNA keeps 1 old template strand + 1 new strand. Key team: **helicase** (unzips), **DNA Pol** (builds **`5′→3′` only**; leading continuous, lagging Okazaki fragments), **ligase** (seals nicks).',
+      '**Central Dogma**: **Transcription** (nucleus: DNA → mRNA via RNA Pol) → **Translation** (ribosome: mRNA codons → amino acid chain via tRNA anticodons).',
+      '**Mitosis vs. Meiosis**: **Mitosis** makes **2 identical diploid (`2n`)** cells for growth/repair; **Meiosis** makes **4 unique haploid (`n`)** gametes (crossing over + independent assortment).'
+    ],
+    'L10': [
+      '**Hydrophilic vs. Hydrophobic ligands**: Water-soluble hormones (insulin, adrenaline) **cannot** cross the lipid bilayer, so they bind **surface receptors** and use **second messengers**; steroid hormones (cortisol, estrogen) diffuse right inside to **intracellular/nuclear receptors**.',
+      '**Signaling range**: **Autocrine** (same cell), **Paracrine** (nearby neighbors), **Endocrine** (travels in bloodstream to distant organs).',
+      '**Signal amplification**: One outside hormone molecule can activate hundreds of relay enzymes inside, producing a massive, fast cellular response.',
+      '**Negative vs. Positive feedback**: Most pathways use **negative feedback** (output turns down input) to maintain steady state.'
+    ],
+    'L11': [
+      '**Micronutrients (DSE Ch6)**: Required in tiny amounts — unlike carbs/fats/proteins they provide **no direct energy (ATP)**, yet act as essential structural parts or enzyme helpers.',
+      '**Key mineral roles**: **`Fe²⁺`** (core of **hemoglobin**; deficiency → anemia), **`Ca²⁺`** (bone/teeth, muscle contraction, clotting), **`Na⁺`/`K⁺`** (nerve impulses & fluid balance).',
+      '**Classic vitamin deficiencies**: **Vit A** (night blindness), **Vit C** (scurvy — defective collagen), **Vit D** (rickets/osteomalacia — poor `Ca²⁺` uptake), **Vit K** (bleeding — clotting factors).',
+      '**Solubility rule**: **Fat-soluble (A, D, E, K)** are stored in liver/fat (can accumulate); **water-soluble (B, C)** wash out in urine and need regular intake.'
+    ],
+    'L12': [
+      '**Blood components**: **Plasma** (liquid water + salts + albumin/clotting proteins), **RBCs** (biconcave, no nucleus, packed with Hb for `O₂`), **WBCs** (defense), **Platelets** (cell fragments initiating clotting).',
+      '**Innate vs. Adaptive immunity**: **Innate** (skin, mucus, phagocytes, inflammation — fast, non-specific) vs. **Adaptive** (**B cells** making specific **antibodies** + **T cells** killing infected cells — slower first time, builds **memory cells**).',
+      '**Antigen–Antibody match**: Each **antibody** (Y-shaped protein) binds a specific **antigen** shape to neutralize, clump (agglutinate), or flag pathogens for phagocytes.',
+      '**Vaccination principle**: Exposes the immune system to a harmless antigen so **memory B/T cells** form — future real infection triggers a much faster, stronger secondary response.'
+    ]
+  },
+  medf1012: {
+    'L1': [
+      '**Active ion pumping**: Cells stay negatively charged inside at rest (~`−70 mV`) because the **`Na⁺/K⁺` pump** actively pushes **3 `Na⁺` out** and **2 `K⁺` in** using ATP, while `K⁺` leaks out faster than `Na⁺` leaks in.',
+      '**Action potential shortcut**: **Depolarization** = voltage-gated **`Na⁺` channels open** (`Na⁺` rushes in → spike up). **Repolarization** = **`K⁺` channels open** (`K⁺` rushes out → drop back down).',
+      '**All-or-none law**: Any stimulus past threshold fires the *exact same* peak amplitude; stronger stimuli are coded by **higher firing frequency**, not taller spikes.',
+      '**Refractory period**: Ensures impulses travel **one way only** down the axon and prevents continuous tetanic firing.'
+    ],
+    'L2': [
+      '**Neuron anatomy**: **Dendrites** receive signals → **cell body (soma)** → **axon** carries impulse away → **axon terminal** passes signal to next cell.',
+      '**Myelin sheath**: Fatty insulating layer speeding conduction via **saltatory conduction** (AP jumps between **Nodes of Ranvier**).',
+      '**Synapse sequence**: AP arrives → **`Ca²⁺` enters** terminal → vesicles fuse & release **neurotransmitter** → diffuses across synaptic cleft → binds receptor on next cell.',
+      '**CNS vs. Autonomic split**: **Somatic** controls voluntary skeletal muscle; **Autonomic** (**Sympathetic** “fight/flight” vs. **Parasympathetic** “rest/digest”) balances involuntary organs.'
+    ],
+    'L3': [
+      '**Homeostasis definition**: Keeping the internal environment (temperature, blood glucose, pH, water) relatively **constant** despite changing outside conditions.',
+      '**Negative feedback loop**: **Stimulus** → **Receptor (sensor)** → **Control center (brain/hypothalamus)** → **Effector** → reverses the original change back to **set-point**.',
+      '**Thermoregulation basics**: Skin & core blood thermoreceptors detect shifts. Too hot → **sweating** + **vasodilation**; too cold → **shivering** + **vasoconstriction**.',
+      '**Heat loss modes**: **Evaporation** (sweat turning to vapor absorbs heat), **radiation** (IR glow), **conduction** (direct contact), **convection** (moving air/water).'
+    ],
+    'L4': [
+      '**Pipe-flow intuition**: Blood flows from **high pressure → low pressure**. Narrowing a tube (**vasoconstriction**) sharply increases **resistance**, slowing flow and raising upstream pressure.',
+      '**Arteries vs. Veins**: Arteries hold thick **elastic + smooth muscle** walls to cushion heartbeats; veins hold **thin walls + valves** and rely on **skeletal muscle squeezing** to lift blood back to the heart.',
+      '**Capillary exchange**: Capillaries form vast branching networks giving slow flow speed and short diffusion distance for `O₂`, nutrients, and waste.',
+      '**Pulse & BP basics**: **Systolic BP** = peak pressure during ventricular contraction; **Diastolic BP** = resting pressure between beats.'
+    ],
+    'L5': [
+      '**Myogenic heartbeat**: Heart muscle beats on its own without nerves — the **SA node** (pacemaker in right atrium) fires first, followed by **AV node** (slight delay so atria finish emptying) → bundle branches → **Purkinje fibers**.',
+      '**Cardiac cycle phases**: **Systole** = contraction (pushes blood out); **Diastole** = relaxation (chambers fill). **“Lub–dub”** sounds come from **AV valves** closing then **semilunar valves** closing.',
+      '**Cardiac output equation**: `CO = HR × SV` (beats per minute × blood pumped per beat). Exercise raises both HR and SV.',
+      '**Nervous control**: **Sympathetic** speeds HR up; **Parasympathetic (vagus nerve)** slows HR down.'
+    ],
+    'L6': [
+      '**Osmosis & water potential (`Ψ`)**: Water moves passively across a selectively permeable membrane from **higher `Ψ` (dilute/less solute)** → **lower `Ψ` (concentrated/more solute)**.',
+      '**Animal cell tonicity rule** (no cell wall!): **Isotonic** = normal shape; **Hypotonic** = water enters → RBC swells & **bursts (hemolysis)**; **Hypertonic** = water leaves → RBC shrinks (**crenates**).',
+      '**Never use plant words**: Because animal cells lack rigid cell walls, never call RBCs *“turgid”* or *“plasmolyzed”*!',
+      '**Body compartments**: Water crosses cell membranes freely, so any solute that *cannot* cross pulls water between **ICF** (inside cells) and **ECF** (outside cells).'
+    ],
+    'L7': [
+      '**Nephron 3-step summary (DSE Ch32)**: (1) **Ultrafiltration** (glomerulus → Bowman’s capsule), (2) **Selective reabsorption** (100% of glucose & amino acids + needed water/salts returned to blood), (3) **Osmoregulation** (collecting duct water fine-tuning).',
+      '**ADH feedback**: Dehydration → blood osmolarity ↑ → **hypothalamus** signals posterior pituitary to release **ADH** → collecting duct becomes **more permeable** to water → concentrated urine.',
+      '**Capillary fluid rule**: Blood pressure pushes fluid **out** of capillaries; blood proteins (**albumin**) pull water back **in** by osmosis — low protein causes tissue swelling (**edema**).',
+      '**Nitrogenous waste**: Excess amino acids are converted by the **liver** into less-toxic **urea**, which kidneys excrete.'
+    ],
+    'L8': [
+      '**Acid–base basics**: Acids donate **`H⁺`** (lower pH); bases accept **`H⁺`** (raise pH). Every **1-unit pH drop** means **`10×` more `H⁺`**!',
+      '**CO₂ makes blood acidic**: `CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻`. Holding breath traps `CO₂` → pushes right → **more `H⁺` (lower pH)**; hyperventilating blows off `CO₂` → **higher pH**.',
+      '**Buffers**: Weak acid/base pairs absorb small surges of `H⁺` or `OH⁻` immediately to protect enzyme shape.',
+      '**Organ teamwork**: Lungs adjust `CO₂` within minutes; kidneys adjust `HCO₃⁻` and `H⁺` excretion over hours to days.'
+    ],
+    'L9': [
+      '**Boyle’s Law (`P ∝ 1/V`)**: Expanding chest volume lowers pressure inside the lungs below atmospheric pressure, so air rushes in passively; shrinking volume raises pressure and pushes air out.',
+      '**Inhalation vs. Exhalation**: Quiet inhalation is **active** (diaphragm & external intercostals contract); quiet exhalation is **passive** (muscles relax & elastic lungs recoil).',
+      '**Why lungs don’t stick shut**: A slippery double membrane (**pleura**) keeps lungs coupled to the chest wall, and **surfactant** lowers water surface tension inside tiny alveoli.',
+      '**Lung volume terms**: **Tidal volume** = normal quiet breath; **Vital capacity** = max air exhaled after a deepest breath.'
+    ],
+    'L10': [
+      '**Simple diffusion drives gas exchange**: `O₂` moves alveolus → blood; `CO₂` moves blood → alveolus down partial-pressure gradients across a **2-cell barrier** (alveolar wall + capillary wall).',
+      '**Hemoglobin (`HbA`)**: Iron-containing protein inside RBCs (`4` heme sites = `4 O₂` max). Binding the first `O₂` makes the next bind easier (**cooperative binding → S-shaped curve**).',
+      '**Bohr effect intuition**: Working muscles make more **`CO₂` and acid (↓ pH)** → shifts the curve **right** → Hb lets go of `O₂` more generously right where it is needed.',
+      '**How `CO₂` travels**: Mostly as **`HCO₃⁻` (bicarbonate)** dissolved in plasma (~70%), plus some bound to Hb (~23%) and dissolved `CO₂` (~7%).'
+    ],
+    'L11': [
+      '**Mechanical vs. Chemical digestion**: Physical breakdown (chewing, bile emulsifying fat droplets) speeds **enzymatic hydrolysis** of carbs, proteins, and lipids into tiny monomers.',
+      '**Nutrient absorption split**: Sugars and amino acids enter **blood capillaries** → **hepatic portal vein** → liver first; fatty acids & monoglycerides re-pack into **chylomicrons** and enter **lacteals (lymph)**.',
+      '**Small intestine lining**: Folds + **villi** + **microvilli** multiply surface area; **mucus** protects the wall from acid and digestive enzymes.',
+      '**Liver role**: Makes **bile** (stored in gallbladder), regulates blood glucose, deaminates excess amino acids to **urea**, and detoxifies drugs.'
+    ],
+    'L12': [
+      '**Endocrine vs. Exocrine**: **Endocrine** glands are **ductless** and secrete hormones into **blood**; **exocrine** glands (sweat, salivary, digestive) release through **ducts**.',
+      '**Blood glucose balance**: High glucose → pancreas releases **insulin** (liver/muscle store glycogen). Low glucose → **glucagon** (liver breaks glycogen → glucose).',
+      '**Menstrual cycle core 4 (IB / DSE)**: **FSH** matures follicle → **Estrogen** thickens uterus & flips to positive feedback → **LH surge** triggers **ovulation (Day 14)** → **Progesterone** (from corpus luteum) maintains lining.',
+      '**Feedback principle**: Almost all hormone axes use **negative feedback** to keep levels inside a safe range.'
+    ]
+  },
+  medu1131: {
+    '01': [
+      '**Magnification formula (`I = A × M`)**: `Image = Actual × Magnification`. Common units: `1 mm = 1,000 μm`; `1 μm = 1,000 nm`.',
+      '**Light vs. Electron microscope**: **LM** (cheap, portable, **living & colored** specimens, lower resolution); **EM** (beams of electrons, dead/fixed, B&W, **far higher resolution** to see ribosomes & membranes).',
+      '**Resolution vs. Magnification**: Magnification only enlarges; **resolution** is the ability to distinguish two close points as separate.',
+      '**Why stain tissues?**: Most unstained cells are nearly transparent — dyes like H&E bind specific acidic/basic structures so organelles stand out.'
+    ],
+    '02': [
+      '**Structure fits function**: **Single flat cells** (simple squamous) minimize diffusion distance (alveoli, capillaries); **multiple stacked layers** (stratified squamous) protect against friction (skin, esophagus).',
+      '**Secretion & absorption**: **Cuboidal/columnar** cells carry abundant cytoplasm, ER, and Golgi for making mucus/enzymes or pumping nutrients.',
+      '**Cilia vs. Microvilli**: **Cilia** are long, wavy, and motile (sweep mucus); **microvilli** are short, even brush borders (maximize **surface area** for absorption).',
+      '**Gland types**: **Exocrine** glands release via ducts (sweat, salivary); **endocrine** glands release hormones straight into blood.'
+    ],
+    '03': [
+      '**What makes connective tissue different?**: Unlike packed epithelia, connective tissues have **widely spaced cells** surrounded by abundant **extracellular matrix (fibers + ground substance)**.',
+      '**Main fiber roles**: **Collagen** resists pulling/stretching (high tensile strength); **elastic fibers** recoil after stretch; **reticular fibers** form delicate internal organ meshes.',
+      '**Key cell workers**: **Fibroblasts** build matrix; **adipocytes** store fat (energy + insulation); **macrophages/mast/plasma cells** defend against microbes.',
+      '**Energy & cushioning**: Fat tissue stores ~2× energy/g vs carbs and pads delicate organs like kidneys.'
+    ],
+    '04': [
+      '**Three muscle types overview**: **Skeletal** (voluntary, moves bones), **Cardiac** (involuntary, myogenic heart wall), **Smooth** (involuntary, squeezes gut/airways/vessels).',
+      '**Sarcomere shortcut (IB 13)**: During contraction, actin slides past myosin → **I-band and H-zone shorten**, Z-lines pull closer, while **A-band (myosin length) stays constant**.',
+      '**Energy demand**: Muscle cells are packed with **mitochondria** and glycogen granules to keep making ATP for cross-bridge cycling.',
+      '**Calcium trigger**: `Ca²⁺` release uncovers binding sites on actin so myosin heads can latch and pull.'
+    ],
+    '05': [
+      '**Neuron shape basics**: **Dendrites** (short branches receiving signals) → **cell body** (houses nucleus + RER for protein synthesis) → **long axon** (sends signals fast).',
+      '**Why myelin matters**: Fatty wrapping insulates the axon so electrical impulses jump rapidly from node to node (**saltatory conduction**) and waste less energy.',
+      '**PNS vs. CNS bundles**: A peripheral **nerve** is a cable of many bundled axons wrapped in protective connective tissue — just like copper wires inside an insulated cable.',
+      '**Support cells (glia)**: Outnumber neurons and handle insulation, nutrient delivery, and immune defense.'
+    ],
+    '06': [
+      '**Skin as first-line defense (DSE Ch26)**: Dead, dry, tightly packed outer **keratinized layer** acts as a physical and waterproof barrier blocking bacteria, fungi, and water loss.',
+      '**Skin thermoregulation**: **Sweat glands** cool by evaporation; **blood vessels** dilate to dump heat or constrict to conserve it; hair/erector pili trap insulating air.',
+      '**Sensory organ**: Contains specialized nerve endings detecting light touch, deep pressure, temperature, and pain.',
+      '**Living renewal**: Deeper basal stem cells divide constantly by **mitosis** to replace surface cells shed every day.'
+    ],
+    '07': [
+      '**Tendon vs. Ligament**: **Tendons** attach **muscle → bone** (very tough, parallel collagen to transfer pull); **ligaments** attach **bone → bone** (slightly more elastic to stabilize joints without tearing).',
+      '**Why slow to heal?**: Dense fibrous tissues have **very few blood vessels**, so oxygen, nutrients, and repair cells arrive slowly after sprains or tears.',
+      '**Fibroblasts maintain the rope**: Flattened living cells sit between collagen bundles to slowly repair and remodel worn fibers.',
+      '**Synovial joint teamwork**: Tendons + ligaments work alongside cartilage and synovial fluid to give strong, low-friction movement.'
+    ],
+    '08': [
+      '**Cartilage vs. Bone**: **Cartilage** is smooth, flexible, and **avascular** (shock absorber on joint ends); **bone** is hard, rigid (mineralized **calcium phosphate** + **collagen**), and richly vascularized.',
+      '**Living tissue**: Bone is *not* dead rock — living cells continuously deposit new mineral (**osteoblasts**) and dissolve old bone (**osteoclasts**) to repair cracks and respond to exercise.',
+      '**Long bone growth**: Childhood height grows at the **epiphyseal growth plate**, where cartilage multiplies first and is gradually replaced by bone.',
+      '**Mineral reserve**: Bones act as the body’s main storage bank for **`Ca²⁺` and phosphate** needed for muscles, nerves, and clotting.'
+    ]
+  }
+};
 
 const PRIMERS = {
   medu1110: {
@@ -392,6 +645,23 @@ const PRIMERS = {
 export function renderLearnPrimerHtml(courseId, topicId) {
   const p = PRIMERS[courseId]?.[topicId];
   if (!p) return '';
+  const bio = BIO_BRIDGE[courseId]?.[topicId] || [];
+  const bioHtml = bio.length ? `
+    <details class="learn-bio-bridge">
+      <summary>
+        <span class="deep-dive-summary-left">
+          <span class="learn-bio-tag">IB / DSE Bio</span>
+          <span>High-School Biology Background (Gap-Filler)</span>
+        </span>
+        <span class="deep-dive-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="learn-bio-body">
+        <ul class="learn-bio-list">
+          ${bio.map(item => `<li>${formatStudyText(item)}</li>`).join('')}
+        </ul>
+      </div>
+    </details>
+  ` : '';
   return `
     <details class="deep-dive-drawer learn-primer-details">
       <summary>
@@ -410,6 +680,7 @@ export function renderLearnPrimerHtml(courseId, topicId) {
         <div class="learn-roadmap">
           ${p.roadmap.map((s, i) => `<span class="learn-roadmap-step">${i + 1}. ${s}</span>${i < p.roadmap.length - 1 ? '<span class="learn-roadmap-arr">→</span>' : ''}`).join('')}
         </div>
+        ${bioHtml}
       </div>
     </details>
   `;
