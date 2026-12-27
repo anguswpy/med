@@ -25,18 +25,22 @@ let topMistakeCount = -1;
 function renderCourseCard(c) {
   const showPractice = c.hasPractice !== false;
   const st = showPractice ? getCourseStats(c) : null;
+  let seen = 0;
   if (showPractice) {
     totalDue += st.due;
     totalMistakes += st.mistakes;
     totalMastered += st.mastered;
+    const store = new CourseStore(c.storageKey, c.legacyKey);
+    seen = Object.keys(store.state.cards || {}).length;
     if (st.due > topDueCount) { topDueCount = st.due; topDueCourse = c; }
     if (st.mistakes > topMistakeCount) { topMistakeCount = st.mistakes; topMistakeCourse = c; }
   }
+  const masteryPct = seen > 0 ? Math.min(100, Math.round((st.mastered / seen) * 100)) : 0;
   const sec = c.secondaryAction || { hash: '#study', label: 'Lectures & Labs' };
   return `
-    <article class="course-feature-card" data-course="${c.id}">
+    <article class="course-feature-card" data-course="${c.id}" style="--card-accent:${c.accent}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill pill-accent">${c.code}</span>
+        <span class="pill pill-accent" style="background:color-mix(in srgb, ${c.accent} 14%, transparent);color:color-mix(in srgb, ${c.accent} 72%, var(--ink-primary))">${c.code}</span>
         <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${c.term}</span>
       </div>
       <h2 class="display" style="margin:2px 0 0;font-size:1.5rem">${c.title}</h2>
@@ -45,10 +49,12 @@ function renderCourseCard(c) {
         ${c.examSummary}
       </div>
       ${showPractice ? `
-        <div style="display:flex;gap:14px;font-size:.8rem;color:var(--ink-secondary)" class="mono">
-          <span><strong>${st.due}</strong> due</span>
-          <span><strong>${st.mistakes}</strong> mistakes</span>
-          <span><strong>${st.mastered}</strong> mastered</span>
+        <div class="hub-card-mastery">
+          <div style="display:flex;justify-content:space-between;gap:10px;font-size:.79rem;color:var(--ink-secondary)" class="mono">
+            <span><strong>${st.due}</strong> due · <strong>${st.mistakes}</strong> mistakes</span>
+            <span><strong>${st.mastered}</strong> mastered${seen > 0 ? ` (${masteryPct}%)` : ''}</span>
+          </div>
+          <div class="ch-mastery-track" style="margin-top:5px"><div class="ch-mastery-fill" style="width:${masteryPct}%;background:${c.accent}"></div></div>
         </div>
       ` : ''}
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px">
@@ -62,6 +68,20 @@ function renderCourseCard(c) {
       </div>
     </article>
   `;
+}
+
+function formatResumeLocation(href) {
+  const hash = (href.split('#')[1] || '').trim();
+  if (!hash || hash === 'overview') return 'Overview';
+  if (hash.startsWith('unit/')) return `Unit ${hash.split('/')[1]}`;
+  if (hash.startsWith('lecture/')) return `Lecture ${hash.split('/')[1]}`;
+  if (hash === 'practice') return 'Practice';
+  if (hash === 'anatomy') return 'Anatomy Lab';
+  if (hash === 'lab' || hash === 'labs') return 'Lab';
+  if (hash === 'studio') return 'Studio';
+  if (hash === 'study') return 'Lecture';
+  if (hash === 'syllabus') return 'Course Outline';
+  return '';
 }
 
 const activeCourses = COURSES.filter(c => c.status === 'active');
@@ -91,13 +111,14 @@ try {
   const lv = JSON.parse(localStorage.getItem('med_last_visit_v1') || 'null');
   const match = lv && COURSES.find(c => c.id === lv.courseId && c.status === 'active');
   if (match && typeof lv.href === 'string' && lv.href.startsWith('/') && !lv.href.startsWith('//')) {
+    const loc = formatResumeLocation(lv.href);
     resumeHtml = `
       <a class="hub-resume-bar" href="${lv.href}">
         <div style="display:flex;align-items:center;gap:10px;min-width:0">
           <span class="course-dot" style="background:${match.accent};width:10px;height:10px"></span>
           <div style="min-width:0">
             <div class="mono" style="font-size:.68rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.05em">Continue Studying</div>
-            <div style="font-weight:600;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${match.code} · ${match.title}</div>
+            <div style="font-weight:600;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${match.code} · ${match.title}${loc ? ` <span style="color:var(--ink-muted);font-weight:500">· ${loc}</span>` : ''}</div>
           </div>
         </div>
         <span class="btn btn-sm btn-secondary">Resume →</span>
@@ -129,7 +150,13 @@ root.innerHTML = `
 
     ${resumeHtml}
 
-    <section style="margin-bottom:32px">
+    <div class="hub-term-filter" role="tablist" aria-label="Filter courses by term">
+      <button class="ch-pill is-active" role="tab" aria-selected="true" data-term-filter="all">All (${activeCourses.length})</button>
+      <button class="ch-pill" role="tab" aria-selected="false" data-term-filter="term1">Term 1 (${term1Courses.length})</button>
+      <button class="ch-pill" role="tab" aria-selected="false" data-term-filter="term2">Term 2 (${term2Courses.length})</button>
+    </div>
+
+    <section data-term-section="term1" style="margin-bottom:32px">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
         <h2 class="display" style="margin:0;font-size:1.35rem">Year 1 · Term 1</h2>
         <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${term1Courses.length} courses · 2026–27</span>
@@ -139,7 +166,7 @@ root.innerHTML = `
       </div>
     </section>
 
-    <section style="margin-bottom:32px">
+    <section data-term-section="term2" style="margin-bottom:32px">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
         <h2 class="display" style="margin:0;font-size:1.35rem">Year 1 · Term 2</h2>
         <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${term2Courses.length} courses · 2025–26 Archive</span>
@@ -158,3 +185,17 @@ root.innerHTML = `
     </section>` : ''}
   </div>
 `;
+
+root.querySelectorAll('[data-term-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = btn.dataset.termFilter;
+    root.querySelectorAll('[data-term-filter]').forEach(b => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    root.querySelectorAll('[data-term-section]').forEach(sec => {
+      sec.style.display = (val === 'all' || sec.dataset.termSection === val) ? '' : 'none';
+    });
+  });
+});

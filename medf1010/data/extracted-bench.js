@@ -22334,6 +22334,34 @@ export const EXTRA_SAQ_ITEMS = [
         mechanism: 'β-AR (GPCR): Catecholamine → Gs → AC → cAMP → Protein kinases (seconds). Insulin-R (Kinase-linked): Insulin → Tyr autophosphorylation → IRS → PI3K/Akt (GLUT4) & MAPK/ERK (hours).',
         clinical: 'Impaired insulin receptor → IRS → PI3K/Akt → GLUT4 signaling underlies insulin resistance in Type 2 diabetes, while beta-adrenergic agonists/blockers target GPCR–cAMP signaling in asthma and cardiovascular disease.'
       }
+    },
+    {
+      id: 'pp_2425_q1_vitb12',
+      topicId: 'L11',
+      mode: 'drill',
+      type: 'free_recall',
+      isSaq: true,
+      highYield: true,
+      ppYears: ['24-25 Q1'],
+      source: '2024-25 Part B Q1 (10 marks) · L11 (Vitamins & Minerals — Vitamin B12)',
+      prompt: 'Describe the biological function, absorption pathway, and deficiency consequences of vitamin B12 (cobalamin). (10 marks)',
+      saqStem: 'Describe the biological function, absorption pathway, and deficiency consequences of vitamin B12 (cobalamin). (10 marks)',
+      saqParts: [
+        { key: 'a', label: '(a) Biological functions (two key coenzyme reactions)', marks: 4, placeholder: 'Required as a coenzyme for methionine synthase (homocysteine → methionine, regenerating THF for DNA synthesis) and methylmalonyl-CoA mutase (odd-chain fatty acid / amino acid catabolism → succinyl-CoA)...' },
+        { key: 'b', label: '(b) Absorption pathway from stomach to terminal ileum', marks: 4, placeholder: 'Released from dietary protein by gastric acid/pepsin → binds haptocorrin → pancreatic proteases cleave it in duodenum → binds Intrinsic Factor (IF, secreted by gastric parietal cells) → B12–IF complex absorbed in the terminal ileum...' },
+        { key: 'c', label: '(c) Major source / storage & classic deficiency signs', marks: 2, placeholder: 'Found almost exclusively in animal-derived foods (stored in liver for years). Deficiency causes megaloblastic (pernicious) anemia and peripheral/subacute combined degeneration neuropathy...' }
+      ],
+      conceptUnits: [
+        { id: 'b12_func', label: '(a) Coenzyme for methionine synthase (DNA/THF regeneration) & methylmalonyl-CoA mutase (succinyl-CoA)', groups: [['methionine synthase', 'homocysteine', 'thf', 'dna'], ['methylmalonyl', 'succinyl']] },
+        { id: 'b12_abs', label: '(b) Gastric acid releases B12 → binds Intrinsic Factor (parietal cells) → absorbed at terminal ileum', groups: [['intrinsic factor', 'parietal'], ['terminal ileum', 'ileum']] },
+        { id: 'b12_def', label: '(c) Deficiency: megaloblastic anemia + neurological deficits (neuropathy); animal sources & hepatic stores', groups: [['megaloblastic', 'pernicious', 'anemia'], ['neuropath', 'neurolog', 'nerve']] }
+      ],
+      misconceptions: [],
+      model: {
+        core: '(a) Functions: Active vitamin B12 (cobalamin) serves as a coenzyme for (1) methionine synthase (converts homocysteine → methionine while regenerating tetrahydrofolate needed for thymidylate/DNA synthesis) and (2) methylmalonyl-CoA mutase (converts L-methylmalonyl-CoA → succinyl-CoA for odd-chain fatty acid/amino acid metabolism). (b) Absorption: Gastric acid/pepsin release B12 from food proteins → binds salivary haptocorrin → pancreatic proteases free B12 in the duodenum → binds Intrinsic Factor (IF) secreted by gastric parietal cells → B12–IF complex is absorbed via receptor-mediated endocytosis in the terminal ileum. (c) Deficiency: Megaloblastic (pernicious) anemia plus neurological deficits (myelin/dorsal column neuropathy). Found primarily in animal foods and stored in the liver for years.',
+        mechanism: 'HCl/Pepsin release → Haptocorrin → Duodenal protease cleavage → IF binding → Terminal ileum uptake → Transcobalamin transport → Liver store.',
+        clinical: 'Terminal ileum resection, strict vegan diet without supplementation, or autoimmune destruction of parietal cells (loss of IF) causes pernicious/megaloblastic anemia and neuropathy.'
+      }
     }
   ];
 export const MINDMAP_TREES = {

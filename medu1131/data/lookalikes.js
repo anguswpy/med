@@ -49,6 +49,26 @@ export const LOOKALIKES = [
     id: 'la10', title: 'Articular Cartilage vs. Epiphyseal Plate', unit: '08',
     aName: 'Articular Cartilage', aBody: 'Hyaline cartilage on joint surface; NO growth zones, NO perichondrium, rests on subchondral bone.',
     bName: 'Epiphyseal Growth Plate', bBody: 'Ordered vertical columns: Resting → Proliferation → Hypertrophy → Calcification → Ossification.'
+  },
+  {
+    id: 'la11', title: 'Apoptosis vs. Necrosis', unit: '01',
+    aName: 'Apoptosis', aBody: 'Programmed, ATP-dependent cell death via caspases. Cell shrinks, intact membrane, apoptotic bodies, NO inflammation.',
+    bName: 'Necrosis', bBody: 'Pathological cell death. Cell swells, membrane ruptures, karyolysis/pyknosis, triggers strong INFLAMMATION.'
+  },
+  {
+    id: 'la12', title: 'Hypertrophy vs. Hyperplasia', unit: '01',
+    aName: 'Hypertrophy', aBody: 'Increase in CELL SIZE (e.g., adult cardiomyocytes in hypertension — permanent cells cannot divide).',
+    bName: 'Hyperplasia', bBody: 'Increase in CELL NUMBER via mitosis (e.g., liver regeneration after partial hepatectomy, uterine endometrium).'
+  },
+  {
+    id: 'la13', title: 'Sensory (DRG) vs. Autonomic Ganglion', unit: '05',
+    aName: 'Sensory (DRG)', aBody: 'Pseudounipolar neurons with round CENTRAL nucleus, COMPLETE ring of satellite cells, orderly fiber bundles.',
+    bName: 'Autonomic Ganglion', bBody: 'Multipolar neurons with ECCENTRIC nucleus (often lipofuscin) and INCOMPLETE/sparse satellite cells.'
+  },
+  {
+    id: 'la14', title: 'Compact vs. Spongy Bone', unit: '08',
+    aName: 'Compact (Cortical) Bone', aBody: 'Dense concentric lamellae (osteons / Haversian systems) around vascular canals; outer shaft resisting bending.',
+    bName: 'Spongy (Trabecular) Bone', bBody: 'Branching bony trabeculae enclosing marrow cavities; no true osteons, resists multidirectional stress.'
   }
 ];
 

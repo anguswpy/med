@@ -84,7 +84,7 @@ export const COURSES = [
     hasPractice: true,
     secondaryAction: { hash: '#labs', label: 'Physiology Labs' },
     examSummary: 'Final: MCQs + Multi-Part SAQs (Neuro, CVS, Fluids, Acid-Base, Resp, GI, Endo)',
-    description: '12 physiology lectures (excitable cells to endocrine), 4 tutorials, 5 interactive physiology labs & past-paper practice.',
+    description: '12 physiology lectures (excitable cells to endocrine), 4 tutorials, 5 interactive physiology labs, 65 MCQs & 11 SAQs.',
     storageKey: 'med_progress_v2_medf1012',
     legacyKey: 'medf1012_v1'
   },
@@ -100,7 +100,7 @@ export const COURSES = [
     hasPractice: true,
     secondaryAction: { hash: '#lab', label: 'Histology Lab' },
     examSummary: 'Spot Test (Identify / Example / Function) + MCQ (8 Core Tissue Units)',
-    description: '8 histology units with real micrographs, Virtual Spot Test simulator, Look-Alike Arena & Stain Matrix.',
+    description: '8 histology units with real micrographs, Virtual Spot Test simulator, 14 Look-Alikes, Stain Matrix & 32 MCQs.',
     storageKey: 'med_progress_v2_medu1131',
     legacyKey: 'medu1131_v1'
   },
@@ -133,7 +133,7 @@ export const COURSES = [
     hasPractice: true,
     secondaryAction: { hash: '#studio', label: 'TCM Studio' },
     examSummary: 'Final Exam 50% (60 MCQs, 90 min · Wk 8–15) · Coursera 25% · Group Project 25%',
-    description: 'Herbal formulation (C/D/A/E), Meridians & Acupuncture, Bone-setting & Tuina, Baduanjin/Mind-Body, CM vs WM & 25–26 Final MCQs.',
+    description: 'Herbal formulation (C/D/A/E), Meridians & Acupuncture, Bone-setting & Tuina, Baduanjin/Mind-Body, CM vs WM & 78 MCQs.',
     storageKey: 'med_progress_v2_ugea1881',
     legacyKey: 'ugea1881_v1'
   }

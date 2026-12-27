@@ -1586,3 +1586,20 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
   border: 1px solid var(--border-rule);
   color: var(--ink-primary);
 }
+
+/* Hub Polish: Accent Hairline, Term Filter Bar & Compact Card Mastery */
+.course-feature-card[style*="--card-accent"] {
+  border-top: 3px solid var(--card-accent);
+}
+.hub-term-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.hub-card-mastery {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

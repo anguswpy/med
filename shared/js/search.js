@@ -17,7 +17,8 @@ async function loadSearchIndex() {
     import('../../medf1041/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
     import('../../medu1140/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
     import('../../ugea1881/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
-    import('../../medf1042/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {})
+    import('../../medf1042/data/search-index.js').then(m => items.push(...(m.SEARCH_ITEMS || []))).catch(() => {}),
+    import('./learn-mode.js').then(m => items.push(...(m.getBioBridgeSearchItems?.() || []))).catch(() => {})
   ];
   await Promise.all(loaders);
   cachedIndex = items;

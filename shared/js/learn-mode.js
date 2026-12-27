@@ -1,6 +1,7 @@
 // Shared Learn-from-Zero Expandable Primers (62 Topics: Zero-Jargon Intuition + Decoded Vocab + Story Roadmap)
 // Plus nested IB / DSE High-School Biology Background (Gap-Filler) for all 40 biology-heavy Year 1 topics.
 import { formatStudyText } from './format.js';
+import { resolveCourseHref } from './registry.js';
 
 const BIO_BRIDGE = {
   medu1110: {
@@ -684,4 +685,26 @@ export function renderLearnPrimerHtml(courseId, topicId) {
       </div>
     </details>
   `;
+}
+
+export function getBioBridgeSearchItems() {
+  const out = [];
+  for (const [courseId, topics] of Object.entries(BIO_BRIDGE)) {
+    for (const [topicId, bullets] of Object.entries(topics)) {
+      const plainBullets = bullets.map(b => b.replace(/\*\*|`|\*/g, ''));
+      const joined = plainBullets.join(' ');
+      const unitLabel = (courseId === 'medu1110' || courseId === 'medu1131') ? `Unit ${topicId}` : `Lecture ${topicId}`;
+      out.push({
+        course: courseId,
+        badge: 'IB/DSE Bio',
+        kind: 'IB/DSE Bio',
+        title: `${unitLabel} — High-School Bio Background`,
+        sub: plainBullets[0].slice(0, 125) + (plainBullets[0].length > 125 ? '…' : ''),
+        keywords: `ib dse biology bridge foundation gap ${joined}`,
+        href: resolveCourseHref(courseId, topicId),
+        sections: plainBullets.map((t, i) => ({ label: `Bio ${i + 1}`, text: t }))
+      });
+    }
+  }
+  return out;
 }
