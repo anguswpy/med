@@ -1,4 +1,4 @@
-/* MEDF1010 2D Labs & Mindmap Tree Styles (Dark + Light Theme Aware) */
+/* MEDF1010 2D Lab Styles (Dark + Light Theme Aware) */
 .lab2d-host {
   padding: 18px;
   background: var(--bg-sheet);
@@ -24,16 +24,6 @@
 
 .lab2d-host input[type="range"] {
   accent-color: var(--accent);
-}
-
-.mindmap-list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 0.9rem;
-}
-
-.mindmap-list li {
-  margin-bottom: 5px;
 }
 
 .lab2d-host [style*="display:grid"] > div,
@@ -165,86 +155,6 @@
 .metric-chip span {
   font-size: 0.72rem;
   color: var(--ink-muted);
-}
-
-/* Interactive Concept Mindmap Grid */
-.mm-root-card {
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--bg-ground);
-  border: 1px solid var(--border-rule);
-  border-left: 4px solid var(--accent);
-  margin-bottom: 12px;
-}
-.mm-root-head, .mm-branch-head, .mm-child-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.mm-sub {
-  font-size: 0.82rem;
-  color: var(--ink-secondary);
-  margin-top: 3px;
-}
-.mm-note {
-  font-size: 0.86rem;
-  color: var(--ink-primary);
-  margin-top: 6px;
-  line-height: 1.55;
-}
-.mm-bullets {
-  margin-top: 6px;
-  font-size: 0.84rem;
-}
-.mm-bullets li { margin-bottom: 4px; line-height: 1.55; }
-.mm-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 10px;
-}
-.mm-branch-card {
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--bg-ground);
-  border: 1px solid var(--border-rule);
-  border-left: 3px solid var(--mc, var(--accent));
-}
-.mm-clinical {
-  margin-top: 8px;
-  padding: 6px 9px;
-  border-radius: 7px;
-  background: var(--sage-soft);
-  color: var(--sage);
-  font-size: 0.8rem;
-  line-height: 1.48;
-}
-.mm-children {
-  margin-top: 8px;
-  padding-top: 6px;
-  border-top: 1px dashed var(--border-rule);
-}
-.mm-children summary {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--accent);
-  cursor: pointer;
-  user-select: none;
-}
-.mm-child-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
-}
-.mm-child-item {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--bg-sheet);
-  border: 1px solid var(--border-rule);
-  font-size: 0.82rem;
 }
 
 /* Unified 3D Simulator Timeline Scrubber & Guided Learning Card */

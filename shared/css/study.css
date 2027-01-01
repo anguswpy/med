@@ -631,7 +631,7 @@
 @media print {
   @page { size: A4; margin: 13mm 12mm; }
   body { background: #fff !important; color: #111 !important; }
-  .med-topbar, .read-progress-track, .chapter-pill-rail, .sec-jump-strip, .assist-bar, .native-stage-card, .assist-drawer, .bridge-strip, .recall, .recall-panel, .recall-summary {
+  .med-topbar, .read-progress-track, .chapter-pill-rail, .sec-jump-strip, .assist-bar, .native-stage-card, .assist-drawer, .bridge-strip, .recall, .recall-panel {
     display: none !important;
   }
   .lecture-pane { padding: 0 !important; }
@@ -1683,13 +1683,8 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
 .recall-warm { margin-top: 10px; font-size: .88rem; color: var(--ink-secondary); }
 .recall-deck { padding-top: 14px; }
 .recall-due { margin-bottom: 18px; }
-.recall-sum-body { margin: 8px 0 12px; font-size: .92rem; color: var(--ink-secondary); }
-.recall-sum-body p { margin: 0 0 6px; }
-.recall-missed { margin: 0; padding: 0; list-style: none; }
-.recall-missed button { min-height: 36px; padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (pointer: coarse) {
-  .recall .btn, .recall-panel .btn, .recall-summary .btn, .recall-missed button { min-height: 44px; padding-inline: 16px; }
-  .recall-missed button { padding-inline: 0; }
+  .recall .btn, .recall-panel .btn { min-height: 44px; padding-inline: 16px; }
 }
 
 /* Subheadings in the PDF preview */

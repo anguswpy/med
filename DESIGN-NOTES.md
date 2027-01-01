@@ -13,6 +13,7 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 ## Layout
 - Contents on the left edge, text in the middle, reading panel on the right from 1280 px. Below 1080 px the contents are a drawer.
 - Plain article look: headings, rules and text. Avoid boxes around text.
+- Each lecture ends its notes with one mind map (`shared/js/mindmaps.js`, drawn by `shared/js/mindmap.js`): about 6 branches, 2–6 points each, written only from the notes. Each point carries its section number.
 - Colours and spacing come from `shared/css/tokens.css`. Green means recalled, ochre means revisit.
 
 ## Motivation

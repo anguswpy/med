@@ -80,22 +80,6 @@ export function renderRecallPanelHtml(RECALL, topic) {
     </section>`;
 }
 
-// Goes after the last section of a lecture
-export function renderRecallSummaryHtml(RECALL, topic) {
-  if (!RECALL[topic]?.length) return '';
-  return `
-    <section class="note-section recall-summary" id="sec-recall">
-      <div class="note-section-head"><h2 class="note-section-title">Recall summary</h2></div>
-      <div class="recall-sum-body" aria-live="polite"></div>
-      <div class="recall-actions">
-        <button type="button" class="btn btn-sm btn-primary" data-retry hidden></button>
-        <button type="button" class="btn btn-sm btn-secondary" data-mixed>Test me in mixed order</button>
-        <button type="button" class="btn btn-sm btn-secondary" data-practice>Exam questions</button>
-      </div>
-      <div class="recall-fold" data-deck="end" inert><div></div></div>
-    </section>`;
-}
-
 function setFold(fold, open) {
   fold.classList.toggle('is-open', open);
   fold.inert = !open;
@@ -166,12 +150,11 @@ function runDeck(fold, checks, { store, onRate, onClose }) {
   setFold(fold, true);
 }
 
-// Wires the checks, panel and summary of one lecture
-export function mountRecall(pane, { store, checks, topic, sections, onPractice, onHudUpdate }) {
+// Wires the checks, and panel of one lecture
+export function mountRecall(pane, { store, checks, topic, onHudUpdate }) {
   const mine = checks.filter(c => c.topic === topic);
   const panel = pane.querySelector('#recall-panel');
-  const summary = pane.querySelector('#sec-recall');
-  if (!mine.length || !panel || !summary) return;
+  if (!mine.length || !panel) return;
   const order = [...new Set(checks.map(c => c.topic))];
   const warm = dueChecks(store, checks.filter(c => order.indexOf(c.topic) < order.indexOf(topic)))
     .sort((a, b) => store.state.checks[a.id].due - store.state.checks[b.id].due).slice(0, 3);
@@ -181,7 +164,6 @@ export function mountRecall(pane, { store, checks, topic, sections, onPractice, 
   const refresh = () => {
     const states = mine.map(c => checkState(store, c.id));
     const got = recalledCount(store, mine);
-    const missed = mine.filter((c, i) => states[i] === 'missed');
     const fresh = states.filter(s => s === 'new').length;
 
     pane.querySelectorAll('.recall[data-check]').forEach(el => {
@@ -202,17 +184,9 @@ export function mountRecall(pane, { store, checks, topic, sections, onPractice, 
     nextIdx = states.findIndex(s => s === 'new');
     if (nextIdx < 0) nextIdx = states.findIndex(s => s === 'missed' || s === 'due');
     const cont = panel.querySelector('[data-continue]');
-    cont.textContent = nextIdx < 0 ? 'See summary' : states[nextIdx] === 'new'
+    cont.hidden = nextIdx < 0;
+    if (nextIdx >= 0) cont.textContent = states[nextIdx] === 'new'
       ? (fresh === mine.length ? 'Start' : `Continue at ${nextIdx + 1}`) : `Revisit ${nextIdx + 1}`;
-
-    const next = mine.map(c => store.state.checks[c.id]?.due).filter(Boolean).sort((a, b) => a - b)[0];
-    summary.querySelector('.recall-sum-body').innerHTML = fresh === mine.length
-      ? '<p>Answer the question at the end of each section. Your results and review dates appear here.</p>'
-      : `<p><strong>${got} of ${mine.length}</strong> recalled${fresh ? `, ${fresh} not tried` : ''}. Next review ${whenText(next)}.</p>
-         ${missed.length ? `<p>Read again:</p><ul class="recall-missed">${missed.map(c => `<li><button type="button" data-goto="${c.i}">${esc(c.title)}</button></li>`).join('')}</ul>` : ''}`;
-    const retry = summary.querySelector('[data-retry]');
-    retry.hidden = !missed.length;
-    retry.textContent = `Retry ${missed.length} missed`;
   };
   const rated = () => { refresh(); onHudUpdate?.(); };
   const deckRated = () => { rated(); pane.dispatchEvent(new CustomEvent('recall:rated', { bubbles: true, detail: {} })); };
@@ -246,19 +220,11 @@ export function mountRecall(pane, { store, checks, topic, sections, onPractice, 
       return;
     }
     if (btn.hasAttribute('data-continue')) {
-      if (nextIdx < 0) goTo(summary);
-      else jump(nextIdx);
+      if (nextIdx >= 0) jump(nextIdx);
     } else if (btn.hasAttribute('data-warm')) {
       const row = btn.closest('.recall-warm');
       row.hidden = true;
       runDeck(panel.querySelector('[data-deck]'), warm, { store, onRate: deckRated });
-    } else if (btn.dataset.goto) {
-      jump(Number(btn.dataset.goto));
-    } else if (btn.hasAttribute('data-retry') || btn.hasAttribute('data-mixed')) {
-      const list = btn.hasAttribute('data-retry') ? mine.filter(c => checkState(store, c.id) === 'missed') : mine;
-      runDeck(summary.querySelector('[data-deck]'), shuffle(list), { store, onRate: deckRated });
-    } else if (btn.hasAttribute('data-practice')) {
-      onPractice?.();
     }
   });
   refresh();

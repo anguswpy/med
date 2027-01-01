@@ -89,7 +89,7 @@ export function mountReader(layout, { store, course, topic, hashBase, initialSec
       const next = nav.querySelector('[data-step="1"]');
       nav.querySelector('[data-step="-1"]').hidden = step === 0;
       next.hidden = step === last;
-      next.textContent = step === secs.length ? 'Finish: recall summary' : `Next: ${titles[step]}`;
+      next.textContent = step === secs.length ? 'Finish: mind map' : `Next: ${titles[step]}`;
       next.className = `btn ${answered ? 'btn-primary' : 'btn-secondary'}`;
       bar.querySelector('.step-count').textContent = step === 0 ? 'Opening' : step === last ? 'Wrap-up' : `${step} of ${secs.length}`;
     }
@@ -119,7 +119,7 @@ export function mountReader(layout, { store, course, topic, hashBase, initialSec
     paint();
     if (!on() || !scroll) return;
     window.scrollTo(0, 0);
-    try { history.replaceState(null, '', `#${hashBase}${step === 0 ? '' : step === last ? '/sec-recall' : `/note-${step}`}`); } catch { /* ignore */ }
+    try { history.replaceState(null, '', `#${hashBase}${step === 0 ? '' : step === last ? '/sec-map' : `/note-${step}`}`); } catch { /* ignore */ }
     if (!calm()) inner.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
     window.dispatchEvent(new Event('scroll'));
   };

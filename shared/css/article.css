@@ -268,3 +268,36 @@ path[data-abd].xp-muscle { fill: color-mix(in srgb, var(--red) 12%, var(--bg-she
 
 /* Link sentence to the next lecture */
 .lec-bridge { max-width: 65ch; margin: 32px 0 0; color: var(--ink-secondary); }
+
+/* Mind map (mindmap.js). Scoped to .mm-stage so the PDF preview keeps its own print colours. */
+.mm-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 16px; }
+.mm-tools p { margin: 0; font-size: .88rem; color: var(--ink-secondary); }
+.mm-tools .btn { flex: none; }
+.mm-stage { --red: #b3372f; --blue: #2b66a5; --ochre-l: #8a5a12; --violet: #6b47a8; --green: #2c7a5b; --teal: #0e6a7d; }
+@media screen { html.dark .mm-stage { --red: #f08a80; --blue: #82b4ee; --ochre-l: #e0b164; --violet: #b99bf0; --green: #7fc9a4; --teal: #6cc4d6; } }
+.mm-stage svg { display: block; width: 100%; height: auto; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.mm-stage [data-hue="0"] { --c: var(--red); }
+.mm-stage [data-hue="1"] { --c: var(--blue); }
+.mm-stage [data-hue="2"] { --c: var(--ochre-l); }
+.mm-stage [data-hue="3"] { --c: var(--violet); }
+.mm-stage [data-hue="4"] { --c: var(--green); }
+.mm-stage [data-hue="5"] { --c: var(--teal); }
+.mm-stage .mm-line { fill: none; stroke: var(--c); stroke-linecap: round; opacity: .75; }
+.mm-stage .mm-stem { stroke: var(--border-strong); opacity: 1; }
+.mm-stage .mm-branch { fill: color-mix(in srgb, var(--c) 16%, var(--bg-sheet)); stroke: var(--c); stroke-width: 1.5; }
+.mm-stage .mm-name, .mm-stage .mm-detail { fill: var(--ink-primary); }
+.mm-stage .mm-detail { fill: var(--ink-secondary); }
+.mm-stage .mm-term { fill: var(--c); }
+.mm-stage .mm-root { fill: var(--ink-primary); }
+.mm-stage text.mm-root { fill: var(--bg-sheet); }
+.mm-stage .mm-leaf { cursor: pointer; outline: none; }
+.mm-stage .mm-hit { pointer-events: all; }
+.mm-stage .mm-leaf:hover .mm-hit { fill: var(--bg-subtle); }
+.mm-stage .mm-leaf:focus-visible .mm-hit { stroke: var(--accent); stroke-width: 2; }
+.mm-stage .mm-cover { display: none; fill: var(--bg-subtle); stroke: var(--border-strong); stroke-dasharray: 3 3; }
+@media screen {
+  .mm-stage.is-testing .mm-leaf:not(.is-shown) .mm-cover { display: block; }
+  .mm-stage.is-testing .mm-leaf:not(.is-shown) .mm-detail { visibility: hidden; }
+}
+@media (pointer: coarse) { .mm-tools .btn { min-height: 44px; } }
+@media print { .mm-tools { display: none; } .mm-stage { break-inside: avoid; } .mm-stage svg { max-height: 235mm; } }

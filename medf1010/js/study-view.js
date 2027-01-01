@@ -4,7 +4,8 @@ import { LECTURE_BRIDGES } from '../../shared/js/lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText, formatChunkedCore, cleanSourceRef, renderNotesHtml, renderSectionTablesHtml, LOAD_ERROR_HTML } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
-import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml, renderRecallSummaryHtml } from '../../shared/js/recall.js';
+import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } from '../../shared/js/recall.js';
+import { mindmapDiagrams, mountMindmap, renderMindmapHtml } from '../../shared/js/mindmap.js';
 import { RECALL } from '../data/recall.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from '../../shared/js/article.js';
 import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
@@ -53,65 +54,6 @@ document.addEventListener('keydown', e => {
   }
 });
 
-function renderConceptMindmap(mm) {
-  if (!mm) return '';
-  if (!mm.root && !mm.branches) return '';
-  const root = mm.root || {};
-  const branches = mm.branches || [];
-  const colorMap = {
-    plum: '#a855f7',
-    sage: 'var(--sage)',
-    ochre: 'var(--ochre)',
-    slate: 'var(--accent)'
-  };
-  const rootHtml = `
-    <div class="mm-root-card">
-      <div class="mm-root-head">
-        <strong>${root.label || mm.title || ''}</strong>
-        ${root.slides ? `<span class="cite-tag">${root.slides}</span>` : ''}
-      </div>
-      ${root.sub ? `<div class="mm-sub">${root.sub}</div>` : ''}
-      ${root.note ? `<div class="mm-note">${formatStudyText(root.note)}</div>` : ''}
-      ${(root.bullets || []).length ? `<ul class="note-bullets mm-bullets">${root.bullets.map(b => `<li>${formatStudyText(b)}</li>`).join('')}</ul>` : ''}
-    </div>
-  `;
-  const branchesHtml = branches.map(b => {
-    const col = colorMap[b.color] || 'var(--accent)';
-    const kidsHtml = (b.children || []).length ? `
-      <details class="mm-children">
-        <summary>Sub-topics (${b.children.length})</summary>
-        <div class="mm-child-list">
-          ${b.children.map(ch => `
-            <div class="mm-child-item">
-              <div class="mm-child-head">
-                <strong>${ch.label || ''}</strong>
-                ${ch.slides ? `<span class="cite-tag">${ch.slides}</span>` : ''}
-              </div>
-              ${ch.sub ? `<div class="mm-sub">${ch.sub}</div>` : ''}
-              ${ch.note ? `<div class="mm-note">${formatStudyText(ch.note)}</div>` : ''}
-              ${(ch.bullets || []).length ? `<ul class="note-bullets mm-bullets">${ch.bullets.map(x => `<li>${formatStudyText(x)}</li>`).join('')}</ul>` : ''}
-            </div>
-          `).join('')}
-        </div>
-      </details>
-    ` : '';
-    return `
-      <div class="mm-branch-card" style="--mc:${col}">
-        <div class="mm-branch-head">
-          <strong>${b.label || ''}</strong>
-          ${b.slides ? `<span class="cite-tag">${b.slides}</span>` : ''}
-        </div>
-        ${b.sub ? `<div class="mm-sub">${b.sub}</div>` : ''}
-        ${b.note ? `<div class="mm-note">${formatStudyText(b.note)}</div>` : ''}
-        ${(b.bullets || []).length ? `<ul class="note-bullets mm-bullets">${b.bullets.map(x => `<li>${formatStudyText(x)}</li>`).join('')}</ul>` : ''}
-        ${b.clinical ? `<div class="mm-clinical"><strong>Clinical:</strong> ${formatStudyText(b.clinical)}</div>` : ''}
-        ${kidsHtml}
-      </div>
-    `;
-  }).join('');
-  return `${rootHtml}<div class="mm-grid">${branchesHtml}</div>`;
-}
-
 export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, onHudUpdate, initialSection = null, fromHref = null, fromLabel = null }) {
   cleanupLabs();
   const lec = LECTURES_BY_ID[lectureId] || LECTURES[0];
@@ -152,8 +94,8 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   const traps = [c.traps && prose(c.traps), (lec.seniorTips || []).length && `<h3 style="font-size:1rem;margin:16px 0 6px">High-yield points</h3><ul class="note-bullets">${lec.seniorTips.map(t => `<li>${formatStudyText(t)}</li>`).join('')}</ul>`].filter(Boolean).join('');
   const tables = lec.tables || [];
   const extras = [
-    coreHtml && ['sec-core', 'Putting it together'], ['sec-recall', 'Recall summary'], tables.length && ['sec-tables', 'Reference tables'], c.analogy && ['sec-hook', 'Memory hook'],
-    clinical && ['sec-clinical', 'In the clinic'], traps && ['sec-traps', 'In the exam'], lec.mindmap && ['sec-mindmap', 'Concept map']
+    ['sec-map', 'Mind map'], coreHtml && ['sec-core', 'Putting it together'], tables.length && ['sec-tables', 'Reference tables'], c.analogy && ['sec-hook', 'Memory hook'],
+    clinical && ['sec-clinical', 'In the clinic'], traps && ['sec-traps', 'In the exam']
   ].filter(Boolean);
 
   container.innerHTML = `
@@ -172,6 +114,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             <button type="button" class="toc-link" data-toc-open>Contents</button>
             <button type="button" id="btn-drill-lec">Practice questions</button>
             <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
+            <button type="button" data-jump="#sec-map">Mind map</button>
             <button type="button" id="btn-export-pdf">Export PDF</button>
           </div>
           <p class="lec-sub">${c.summary || ''}</p>
@@ -180,13 +123,12 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           ${renderRecallPanelHtml(RECALL, lec.id)}
           ${renderLearnPrimerHtml('medf1010', lec.id).replace('deep-dive-drawer learn-primer-details', 'fold').replace(/<summary>[\s\S]*?<\/summary>/, '<summary>New to this? Start with the basics</summary>')}
           <div id="sec-notes">${sectionsHtml}</div>
+          ${renderMindmapHtml('medf1010', lec.id)}
           ${coreHtml}
-          ${renderRecallSummaryHtml(RECALL, lec.id)}
           ${tables.length ? part('sec-tables', 'Reference tables', renderSectionTablesHtml({ tables })) : ''}
           ${c.analogy ? part('sec-hook', 'Memory hook', `<p style="margin:0;line-height:1.68">${formatStudyText(c.analogy)}</p>${c.analogyBreak ? `<p style="margin:10px 0 0;line-height:1.68"><strong>Where it breaks down:</strong> ${formatStudyText(c.analogyBreak)}</p>` : ''}`) : ''}
           ${clinical ? part('sec-clinical', 'In the clinic', clinical) : ''}
           ${traps ? part('sec-traps', 'In the exam', traps) : ''}
-          ${lec.mindmap ? `<details class="fold" id="sec-mindmap"><summary>Concept map</summary><div>${renderConceptMindmap(lec.mindmap)}</div></details>` : ''}
           ${renderCrossLinksHtml('medf1010', lec.id)}
           ${renderLecturePagerHtml(LECTURES, lec.id, l => `${l.code} · ${l.title}`, LECTURE_BRIDGES.medf1010[lec.id])}
           ${renderStepNavHtml()}
@@ -219,8 +161,9 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   pane.addEventListener('click', e => {
     if (e.target.classList.contains('cloze-term')) e.target.classList.toggle('is-revealed');
   });
-  mountRecall(pane, { store, checks: CHECKS, topic: lec.id, onPractice: () => onDrillLecture(lec.id), onHudUpdate });
+  mountRecall(pane, { store, checks: CHECKS, topic: lec.id, onHudUpdate });
   const layout = container.querySelector('.article-layout');
+  mountMindmap(layout, 'medf1010', lec.id);
   mountReader(layout, { store, course: 'medf1010', topic: lec.id, hashBase: `lecture/${lec.id}`, initialSection });
   mountArticle(layout, { hashBase: `lecture/${lec.id}`, onSelect: onSelectLecture });
   activeBlurBtnEl.addEventListener('click', () => {
@@ -270,7 +213,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
         outcomes: [],
         radar: [],
         sections: secs,
-        diagrams: l.diagramSvg ? [{ title: l.diagramTitle || 'Pathway Schematic', svg: l.diagramSvg }] : [],
+        diagrams: [...mindmapDiagrams('medf1010', l.id), ...(l.diagramSvg ? [{ title: l.diagramTitle || 'Pathway Schematic', svg: l.diagramSvg }] : [])],
         callouts
       };
     });

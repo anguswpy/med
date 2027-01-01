@@ -4,7 +4,8 @@ import { LECTURE_BRIDGES } from '../../shared/js/lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText, renderNotesHtml, renderSectionTablesHtml } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
-import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml, renderRecallSummaryHtml } from '../../shared/js/recall.js';
+import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } from '../../shared/js/recall.js';
+import { mindmapDiagrams, mountMindmap, renderMindmapHtml } from '../../shared/js/mindmap.js';
 import { RECALL } from '../data/recall.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from '../../shared/js/article.js';
 import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
@@ -89,7 +90,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       ${renderArticleNavHtml({
         kind: 'Unit', current: unit.id, sections: unit.sections,
         topics: UNITS.map(u => ({ id: u.id, no: u.id, title: u.shortTitle })),
-        extras: [['sec-recall', 'Recall summary'], ...(unit.examRadar?.patterns?.length ? [['sec-radar', 'In the exam']] : []), ...(unit.seniorTips?.length ? [['sec-practical', 'Practical tips']] : [])]
+        extras: [['sec-map', 'Mind map'], ...(unit.examRadar?.patterns?.length ? [['sec-radar', 'In the exam']] : []), ...(unit.seniorTips?.length ? [['sec-practical', 'Practical tips']] : [])]
       })}
       <div class="lecture-pane article ${recallHide ? 'recall-hide' : ''}" id="medu-lecture-pane">
         <article class="article-inner" id="article-top">
@@ -101,6 +102,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             <button type="button" id="btn-quiz-unit">Practice questions</button>
             ${split3dTool ? `<button type="button" id="btn-split-3d">3D body</button>` : ''}
             <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
+            <button type="button" data-jump="#sec-map">Mind map</button>
             <button type="button" id="btn-export-pdf">Export PDF</button>
           </div>
           <p class="lec-sub">${unit.tagline || ''}</p>
@@ -110,7 +112,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           ${renderLearnPrimerHtml('medu1110', unit.id).replace('deep-dive-drawer learn-primer-details', 'fold').replace(/<summary>[\s\S]*?<\/summary>/, '<summary>New to this? Start with the basics</summary>')}
           ${outcomesHtml}
           <div id="sec-notes">${sectionsHtml}</div>
-          ${renderRecallSummaryHtml(RECALL, unit.id)}
+          ${renderMindmapHtml('medu1110', unit.id)}
           ${listSection('sec-radar', 'In the exam', unit.examRadar?.patterns)}
           ${listSection('sec-practical', 'Practical tips', unit.seniorTips)}
           ${renderCrossLinksHtml('medu1110', unit.id)}
@@ -136,8 +138,9 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   const pane = container.querySelector('#medu-lecture-pane');
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
-  mountRecall(pane, { store, checks: CHECKS, topic: unit.id, onPractice: () => onPracticeUnit(unit.id), onHudUpdate });
+  mountRecall(pane, { store, checks: CHECKS, topic: unit.id, onHudUpdate });
   const layout = container.querySelector('.article-layout');
+  mountMindmap(layout, 'medu1110', unit.id);
   mountReader(layout, { store, course: 'medu1110', topic: unit.id, hashBase: `unit/${unit.id}`, initialSection });
   mountArticle(layout, { hashBase: `unit/${unit.id}`, onSelect: onSelectUnit });
 
@@ -187,6 +190,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
         figures: (u.figures || []).filter(f => (f.secIdx ?? 0) === idx),
         pearl: sec.pearl || null
       })),
+      diagrams: mindmapDiagrams('medu1110', u.id),
       callouts: (u.seniorTips || []).length ? [{ kind: 'pearl', title: 'Practical Tips', bullets: u.seniorTips }] : []
     }));
     openPdfExportModal({ courseCode: 'MEDU1110', items: pdfItems, currentId: unit.id });
