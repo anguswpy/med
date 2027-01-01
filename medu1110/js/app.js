@@ -6,6 +6,10 @@ import { UNITS } from '../data/units-index.js';
 import { QUESTION_IDS } from '../data/question-index.js';
 import { renderStudyView, cleanupStudyView } from './study-view.js';
 import { LOADING_HTML, LOAD_ERROR_HTML } from '../../shared/js/format.js';
+import { buildChecks, mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
+import { RECALL } from '../data/recall.js';
+
+const CHECKS = buildChecks(RECALL, UNITS, u => `Unit ${u.id}`);
 
 // Questions and 3D tools load only when needed. Overview counts use the small generated id list.
 let practiceMod = null;
@@ -49,6 +53,7 @@ function renderOverview() {
     const uItems = ALL_ITEMS.filter(i => i.unit === u.id);
     const uMastered = uItems.filter(i => store.state.cards[i.id]?.s >= 3).length;
     const uMistakes = uItems.filter(i => store.state.mistakes[i.id]).length;
+    const mine = CHECKS.filter(k => k.topic === u.id);
     const pct = uItems.length ? Math.round((uMastered / uItems.length) * 100) : 0;
     return `
       <article class="unit-card">
@@ -63,6 +68,7 @@ function renderOverview() {
           <div class="ch-mastery-meta mono">
             <span>${uMastered}/${uItems.length} mastered</span>
             ${uMistakes ? `<span class="ch-mistake-tag">${uMistakes} mistake${uMistakes > 1 ? 's' : ''}</span>` : ''}
+            <span>${recalledCount(store, mine)}/${mine.length} recalled</span>
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px">
@@ -100,10 +106,12 @@ function renderOverview() {
         </div>
       </section>
 
+      ${renderRecallDueHtml(store, CHECKS)}
       <div class="overview-grid">${cardsHtml}</div>
     </div>
   `;
 
+  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => shell.updateHud() });
   main.querySelector('#ov-start-practice').addEventListener('click', () => switchTab('practice'));
   main.querySelector('#ov-open-atlas').addEventListener('click', () => switchTab('tools', { tool: 'atlas' }));
   main.querySelectorAll('[data-open-unit]').forEach(b => b.addEventListener('click', () => {
@@ -160,6 +168,7 @@ async function switchTab(tab, opts = {}) {
       initialSection: opts.section || null,
       fromHref: opts.fromHref || null,
       fromLabel: opts.fromLabel || null,
+      onHudUpdate: () => shell.updateHud(),
       onSelectUnit: (uid) => { currentUnit = uid; switchTab('study', { unit: uid }); },
       onPracticeUnit: (uid) => switchTab('practice', { mode: 'mcq', unit: uid }),
       onOpenFullTool: (tool) => switchTab('tools', { tool })

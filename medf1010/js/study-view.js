@@ -3,6 +3,10 @@ import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText, formatChunkedCore, cleanSourceRef, renderContentsHtml, renderSectionTablesHtml, LOAD_ERROR_HTML } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
+import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml, renderRecallSummaryHtml } from '../../shared/js/recall.js';
+import { RECALL } from '../data/recall.js';
+
+const CHECKS = buildChecks(RECALL, LECTURES, l => `Lecture ${l.id.slice(1)}`);
 
 // The 3D engine downloads only when a model or lab is about to scroll into view.
 let labsMod = null;
@@ -100,7 +104,7 @@ function renderConceptMindmap(mm) {
   return `${rootHtml}<div class="mm-grid">${branchesHtml}</div>`;
 }
 
-export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, initialSection = null, fromHref = null, fromLabel = null }) {
+export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, onHudUpdate, initialSection = null, fromHref = null, fromLabel = null }) {
   cleanupLabs();
   const lec = LECTURES_BY_ID[lectureId] || LECTURES[0];
   store.state.lastTopic = lec.id;
@@ -152,7 +156,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 
           <div class="sec-jump-strip">
             <button class="sec-jump-pill" data-jump="#sec-core">Core</button>
-            ${(lec.sections || []).length ? `<button class="sec-jump-pill" data-jump="#sec-notes">Lecture Notes</button>` : ''}
+            ${(lec.sections || []).length ? `<button class="sec-jump-pill" data-jump="#sec-notes">Lecture Notes</button><button class="sec-jump-pill" data-jump="#sec-recall">Recall</button>` : ''}
             ${(lec.scenes || []).length ? `<button class="sec-jump-pill" data-jump="#sec-3d">3D Model</button>` : ''}
             ${lec.lab2d ? `<button class="sec-jump-pill" data-jump="#sec-2d">2D Lab</button>` : ''}
             ${lec.diagramSvg ? `<button class="sec-jump-pill" data-jump="#sec-svg">Diagram</button>` : ''}
@@ -166,6 +170,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             <button class="btn btn-sm btn-primary" id="btn-drill-lec">Practice ${lec.code}</button>
           </div>
 
+          ${renderRecallPanelHtml(RECALL, lec.id)}
           ${renderContentsHtml(lec.sections)}
           ${renderLearnPrimerHtml('medf1010', lec.id)}
 
@@ -204,9 +209,11 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
                     ${(sec.bullets || []).map(b => `<li>${formatStudyText(b)}</li>`).join('')}
                   </ul>
                   ${renderSectionTablesHtml(sec)}
+                  ${renderRecallHtml(RECALL, lec.id, i)}
                 </section>
               `).join('')}
             </div>
+            ${renderRecallSummaryHtml(RECALL, lec.id)}
           ` : ''}
 
           ${(lec.scenes || []).length ? `<section id="sec-3d" style="margin-bottom:18px"><div id="medf-inline-3d" class="lab-slot"></div></section>` : ''}
@@ -354,6 +361,10 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
     tile.addEventListener('click', () => openLightbox(tile.dataset.zoomSrc, tile.dataset.zoomCap));
   });
 
+  pane.addEventListener('click', e => {
+    if (e.target.classList.contains('cloze-term')) e.target.classList.toggle('is-revealed');
+  });
+  mountRecall(pane, { store, checks: CHECKS, topic: lec.id, onPractice: () => onDrillLecture(lec.id), onHudUpdate });
   activeBlurBtnEl.addEventListener('click', () => {
     recallHide = !recallHide;
     pane.classList.toggle('recall-hide', recallHide);

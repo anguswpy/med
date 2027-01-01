@@ -26,6 +26,7 @@ function defaultState() {
     readSections: {},
     cards: {},      // id -> { d, s, reps, lapses, due }
     mistakes: {},   // id -> count
+    checks: {},     // lecture recall checks: id -> card + { last }
     saqScores: {}   // id -> { score, max, date }
   };
 }
@@ -87,8 +88,33 @@ export class CourseStore {
 
   // FSRS-4.5 rating: 1=Again, 2=Hard, 3=Good, 4=Easy
   reviewCard(id, rating) {
+    const { card, intervalDays } = this.schedule(this.state.cards[id], rating);
+    this.state.cards[id] = card;
+    if (rating === 1) {
+      this.state.mistakes[id] = (this.state.mistakes[id] || 0) + 1;
+    } else if (rating >= 3 && this.state.mistakes[id]) {
+      delete this.state.mistakes[id];
+    }
+    this.addXp(rating === 1 ? 4 : 10);
+    return intervalDays;
+  }
+
+  // Lecture recall checks use the same schedule but fall due at the start of the day, so an evening session returns next morning.
+  reviewCheck(id, rating) {
+    const prev = this.state.checks[id];
+    const { card, intervalDays } = this.schedule(prev, rating);
+    const due = new Date();
+    due.setHours(0, 0, 0, 0);
+    due.setDate(due.getDate() + intervalDays);
+    this.state.checks[id] = { ...card, due: due.getTime(), last: rating };
+    // A second try on the same day earns no extra XP
+    if (prev && new Date(prev.lastReview).toDateString() === new Date().toDateString()) this.save();
+    else this.addXp(rating === 1 ? 4 : 10);
+    return intervalDays;
+  }
+
+  schedule(prev, rating) {
     const now = Date.now();
-    const prev = this.state.cards[id];
     let d, s, reps, lapses;
     if (!prev) {
       d = Math.min(10, Math.max(1, FSRS_W[4] - Math.exp(FSRS_W[5] * (rating - 1)) + 1));
@@ -113,14 +139,7 @@ export class CourseStore {
     }
     const reqR = getSettings().retention || 0.9;
     const intervalDays = Math.max(1, Math.round((s / FACTOR) * (Math.pow(reqR, 1 / DECAY) - 1)));
-    this.state.cards[id] = { d, s, reps, lapses, lastReview: now, due: now + intervalDays * 86400000 };
-    if (rating === 1) {
-      this.state.mistakes[id] = (this.state.mistakes[id] || 0) + 1;
-    } else if (rating >= 3 && this.state.mistakes[id]) {
-      delete this.state.mistakes[id];
-    }
-    this.addXp(rating === 1 ? 4 : 10);
-    return intervalDays;
+    return { card: { d, s, reps, lapses, lastReview: now, due: now + intervalDays * 86400000 }, intervalDays };
   }
 
   getDueIds(allIds = null) {

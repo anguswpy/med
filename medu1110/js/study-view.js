@@ -3,6 +3,10 @@ import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText, renderContentsHtml, renderSectionTablesHtml } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
+import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml, renderRecallSummaryHtml } from '../../shared/js/recall.js';
+import { RECALL } from '../data/recall.js';
+
+const CHECKS = buildChecks(RECALL, UNITS, u => `Unit ${u.id}`);
 
 let recallHide = false;
 let activePaneEl = null;
@@ -23,7 +27,7 @@ function formatCloze(text) {
   return formatStudyText(text);
 }
 
-export function renderStudyView(container, { unitId = '01', store, onSelectUnit, onPracticeUnit, onOpenFullTool, initialTool = null, initialSection = null, fromHref = null, fromLabel = null }) {
+export function renderStudyView(container, { unitId = '01', store, onSelectUnit, onPracticeUnit, onOpenFullTool, onHudUpdate, initialTool = null, initialSection = null, fromHref = null, fromLabel = null }) {
   const unit = UNITS_BY_ID[unitId] || UNITS[0];
   store.state.lastTopic = unit.id;
   store.save();
@@ -88,6 +92,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             <div style="font-size:.9rem">${formatCloze(sec.pearl.body)}</div>
           </div>
         ` : ''}
+        ${renderRecallHtml(RECALL, unit.id, idx)}
       </section>
     `;
   }).join('');
@@ -152,9 +157,10 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           <p class="lec-sub">${unit.tagline || ''}</p>
 
           <div class="sec-jump-strip">
-            <button class="sec-jump-pill" data-jump="#sec-radar">Exam Radar</button>
-            ${simTool ? `<button class="sec-jump-pill" data-jump="#sec-lab">Lab</button>` : ''}
             <button class="sec-jump-pill" data-jump="#sec-notes">Notes</button>
+            <button class="sec-jump-pill" data-jump="#sec-recall">Recall</button>
+            ${simTool ? `<button class="sec-jump-pill" data-jump="#sec-lab">Lab</button>` : ''}
+            <button class="sec-jump-pill" data-jump="#sec-radar">Exam Radar</button>
             <button class="sec-jump-pill" data-jump="#sec-practical">Practical</button>
             ${split3dTool ? `<button class="btn btn-sm btn-secondary" id="btn-split-3d" style="margin-left:auto">Split 3D</button>` : ''}
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" ${split3dTool ? '' : 'style="margin-left:auto"'}>
@@ -164,14 +170,16 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             <button class="btn btn-sm btn-primary" id="btn-quiz-unit">Practice Unit ${unit.id}</button>
           </div>
 
+          ${renderRecallPanelHtml(RECALL, unit.id)}
           ${renderContentsHtml(unit.sections)}
           ${renderLearnPrimerHtml('medu1110', unit.id)}
 
           ${outcomesHtml}
-          ${radarHtml}
           ${schematicHtml}
-          ${inlineLabHtml}
           <div id="sec-notes">${sectionsHtml}</div>
+          ${renderRecallSummaryHtml(RECALL, unit.id)}
+          ${inlineLabHtml}
+          ${radarHtml}
           ${seniorHtml}
           ${renderCrossLinksHtml('medu1110', unit.id)}
           ${renderLecturePagerHtml(UNITS, unit.id, u => `${u.id} · ${u.shortTitle}`)}
@@ -194,6 +202,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   const pane = container.querySelector('#medu-lecture-pane');
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
+  mountRecall(pane, { store, checks: CHECKS, topic: unit.id, onPractice: () => onPracticeUnit(unit.id), onHudUpdate });
 
   container.querySelectorAll('[data-unit]').forEach(btn => {
     btn.addEventListener('click', () => onSelectUnit(btn.dataset.unit));

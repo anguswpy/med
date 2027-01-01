@@ -1,5 +1,6 @@
 // Writes the small question-id lists that the MEDU1110 and MEDF1010 overviews use for their counts.
 // Run after adding or removing questions:  node scripts/build-question-index.mjs
+// Also checks that each lecture section has one recall question (data/recall.js).
 // Check only, without writing:             node scripts/build-question-index.mjs --check
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +15,7 @@ const courses = [
   { out: 'medf1010/data/question-index.js', topic: 'topicId', banks: [['medf1010/data/mcqs.js', 'MEDF_MCQS'], ['medf1010/data/extracted-bench.js', 'BASE_ITEMS'], ['medf1010/data/extracted-bench.js', 'EXTRA_SAQ_ITEMS']] }
 ];
 
+globalThis.window ??= {}; // the unit files expect a browser
 let stale = false;
 for (const { out, topic, banks } of courses) {
   const ids = {};
@@ -26,4 +28,17 @@ for (const { out, topic, banks } of courses) {
   if (process.argv.includes('--check')) { if (!same) stale = true; console.log(`${same ? 'ok   ' : 'STALE'} ${out} (${total} questions)`); }
   else { fs.writeFileSync(file, text); console.log(`wrote ${out} (${total} questions, ${Math.round(text.length / 1024)} KB)`); }
 }
+
+// Every lecture section needs exactly one recall question, in the same order.
+const same = (name, got, want) => { const ok = got === want; if (!ok) stale = true; if (!ok) console.log(`MISMATCH ${name}: ${got} recall questions for ${want} sections`); return ok; };
+const medu = (await load('medu1110/data/recall.js')).RECALL;
+const medf = (await load('medf1010/data/recall.js')).RECALL;
+const notes = (await load('medf1010/data/lecture-notes.js')).LECTURE_SECTIONS;
+let ok = true;
+for (const f of fs.readdirSync(path.join(root, 'medu1110/data/units')).sort()) {
+  const u = (await load(`medu1110/data/units/${f}`)).UNIT;
+  ok = same(`MEDU1110 ${u.id}`, medu[u.id]?.length || 0, u.sections.length) && ok;
+}
+for (const [id, secs] of Object.entries(notes)) ok = same(`MEDF1010 ${id}`, medf[id]?.length || 0, secs.length) && ok;
+if (ok) console.log(`ok    recall questions (${[...Object.values(medu), ...Object.values(medf)].flat().length}, one per section)`);
 if (stale) process.exit(1);

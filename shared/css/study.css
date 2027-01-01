@@ -631,7 +631,7 @@
 @media print {
   @page { size: A4; margin: 13mm 12mm; }
   body { background: #fff !important; color: #111 !important; }
-  .med-topbar, .read-progress-track, .chapter-pill-rail, .sec-jump-strip, .sec-contents, .assist-bar, .native-stage-card, .assist-drawer, .bridge-strip {
+  .med-topbar, .read-progress-track, .chapter-pill-rail, .sec-jump-strip, .sec-contents, .assist-bar, .native-stage-card, .assist-drawer, .bridge-strip, .recall, .recall-panel, .recall-summary {
     display: none !important;
   }
   .lecture-pane { padding: 0 !important; }
@@ -1653,4 +1653,45 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+/* Lecture recall checks (shared/js/recall.js) */
+.recall-actions .btn[hidden], .recall-row .btn[hidden] { display: none; }
+.recall { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-strong); }
+.recall-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.recall-label { font-size: .8rem; font-weight: 600; color: var(--accent); }
+.recall-status { font-size: .78rem; color: var(--ink-muted); }
+.recall[data-state="ok"] .recall-status { color: var(--sage); }
+.recall[data-state="missed"] .recall-status, .recall[data-state="due"] .recall-status { color: var(--ochre); }
+.recall-q { margin: 4px 0 10px; font-weight: 600; line-height: 1.5; text-wrap: pretty; outline: none; }
+.recall-a { margin: 0; padding-top: 12px; line-height: 1.6; color: var(--ink-secondary); }
+.recall-a strong { color: var(--ink-primary); }
+.recall-rate, .recall-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.recall-rate { padding: 12px 0 2px; }
+.recall-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--dur-med) var(--ease-out), opacity var(--dur-med) var(--ease-out); }
+.recall-fold.is-open { grid-template-rows: 1fr; opacity: 1; }
+.recall-fold > div { min-height: 0; overflow: hidden; }
+/* Room for focus rings inside the clipped area */
+.recall-fold > div { margin: 0 -4px; padding: 0 4px; }
+
+.recall-panel { padding: 12px 16px; margin-bottom: 12px; border: 1px solid var(--border-rule); border-radius: var(--radius-md); background: var(--bg-sheet); }
+.recall-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.recall-row[hidden] { display: none; }
+.recall-count { font-size: .9rem; color: var(--ink-secondary); }
+.recall-count strong { color: var(--ink-primary); }
+.recall-track { height: 4px; margin-top: 10px; border-radius: 2px; background: var(--bg-subtle); overflow: hidden; }
+.recall-track span { display: block; height: 100%; background: var(--sage); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-slow) var(--ease-out); }
+.recall-warm { margin-top: 10px; font-size: .88rem; color: var(--ink-secondary); }
+.recall-deck { padding-top: 14px; }
+.recall-due { margin-bottom: 18px; }
+.recall-sum-body { margin: 8px 0 12px; font-size: .92rem; color: var(--ink-secondary); }
+.recall-sum-body p { margin: 0 0 6px; }
+.recall-missed { margin: 0; padding: 0; list-style: none; }
+.recall-missed button { min-height: 36px; padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sec-contents-list button { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sec-state { flex: none; font-size: .74rem; color: var(--sage); }
+.sec-state[data-state="missed"], .sec-state[data-state="due"] { color: var(--ochre); }
+@media (pointer: coarse) {
+  .recall .btn, .recall-panel .btn, .recall-summary .btn, .recall-missed button { min-height: 44px; padding-inline: 16px; }
+  .recall-missed button { padding-inline: 0; }
 }

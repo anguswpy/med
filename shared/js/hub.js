@@ -14,7 +14,8 @@ function getCourseStats(course) {
   const due = store.getDueIds().length;
   const mistakes = store.getMistakeIds().length;
   const mastered = cards.filter(c => c.s >= 3).length;
-  return { due, mistakes, mastered };
+  const recall = Object.values(store.state.checks || {}).filter(c => c.due <= Date.now()).length;
+  return { due, mistakes, mastered, recall };
 }
 
 let topDueCourse = null;
@@ -51,7 +52,7 @@ function renderCourseCard(c) {
       ${showPractice ? `
         <div class="hub-card-mastery">
           <div style="display:flex;justify-content:space-between;gap:10px;font-size:.79rem;color:var(--ink-secondary)" class="mono">
-            <span><strong>${st.due}</strong> due · <strong>${st.mistakes}</strong> mistakes</span>
+            <span><strong>${st.due}</strong> due · <strong>${st.mistakes}</strong> mistakes${st.recall ? ` · <strong>${st.recall}</strong> to recall` : ''}</span>
             <span><strong>${st.mastered}</strong> mastered${seen > 0 ? ` (${masteryPct}%)` : ''}</span>
           </div>
           <div class="ch-mastery-track" style="margin-top:5px"><div class="ch-mastery-fill" style="width:${masteryPct}%;background:${c.accent}"></div></div>

@@ -6,6 +6,10 @@ import { LECTURES } from '../data/lectures-index.js';
 import { QUESTION_IDS } from '../data/question-index.js';
 import { renderStudyView, cleanupStudyView } from './study-view.js';
 import { LOADING_HTML, LOAD_ERROR_HTML } from '../../shared/js/format.js';
+import { buildChecks, mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
+import { RECALL } from '../data/recall.js';
+
+const CHECKS = buildChecks(RECALL, LECTURES, l => `Lecture ${l.id.slice(1)}`);
 
 // The question bank (about 1 MB) loads only for Practice. Overview counts use the small generated id list.
 let practiceMod = null;
@@ -43,6 +47,7 @@ function renderOverview() {
     const chItems = ALL_ITEMS.filter(i => i.topicId === l.id);
     const chMastered = chItems.filter(i => store.state.cards[i.id]?.s >= 3).length;
     const chMistakes = chItems.filter(i => store.state.mistakes[i.id]).length;
+    const mine = CHECKS.filter(k => k.topic === l.id);
     const pct = chItems.length ? Math.round((chMastered / chItems.length) * 100) : 0;
     return `
     <article class="unit-card">
@@ -57,6 +62,7 @@ function renderOverview() {
         <div class="ch-mastery-meta mono">
           <span>${chMastered}/${chItems.length} mastered</span>
           ${chMistakes ? `<span class="ch-mistake-tag">${chMistakes} mistake${chMistakes > 1 ? 's' : ''}</span>` : ''}
+            <span>${recalledCount(store, mine)}/${mine.length} recalled</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px">
@@ -93,10 +99,12 @@ function renderOverview() {
         </div>
       </section>
 
+      ${renderRecallDueHtml(store, CHECKS)}
       <div class="overview-grid">${cardsHtml}</div>
     </div>
   `;
 
+  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => shell.updateHud() });
   main.querySelector('#ov-drill-saq').addEventListener('click', () => switchTab('practice', { mode: 'saq' }));
   main.querySelector('#ov-open-lec').addEventListener('click', () => switchTab('study'));
   main.querySelectorAll('[data-open-lec]').forEach(b => b.addEventListener('click', () => {
@@ -149,6 +157,7 @@ async function switchTab(tab, opts = {}) {
       initialSection: opts.section || null,
       fromHref: opts.fromHref || null,
       fromLabel: opts.fromLabel || null,
+      onHudUpdate: () => shell.updateHud(),
       onSelectLecture: (lid) => { currentLecture = lid; switchTab('study', { lecture: lid }); },
       onDrillLecture: (lid) => switchTab('practice', { mode: 'drill', topic: lid })
     });

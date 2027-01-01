@@ -28,4 +28,4 @@ Open `http://127.0.0.1:8100/`.
 3. **Add `data/search-index.js`** exporting `SEARCH_ITEMS` so the global `⌘K` Command Palette indexes the new course automatically.
 
 ## Updating MEDU1110 or MEDF1010 Questions
-After adding or removing questions, run `node scripts/build-question-index.mjs` so the overview counts stay right. Add `--check` to test without writing.
+After adding or removing questions, run `node scripts/build-question-index.mjs` so the overview counts stay right. Add `--check` to test without writing. The same script checks that each lecture section has one recall question in `data/recall.js`, in section order.

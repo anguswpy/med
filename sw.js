@@ -1,5 +1,5 @@
 // CUHK MED Study Hub — Lightweight Offline Service Worker
-const CACHE_NAME = 'cuhk-med-v7';
+const CACHE_NAME = 'cuhk-med-v8';
 const CORE_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -11,6 +11,7 @@ const CORE_SHELL = [
   '/shared/js/registry.js',
   '/shared/js/format.js',
   '/shared/js/fsrs.js',
+  '/shared/js/recall.js',
   '/shared/js/search.js',
   '/shared/js/hub.js',
   '/shared/js/icons.js',
