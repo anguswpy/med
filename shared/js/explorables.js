@@ -1,8 +1,8 @@
 // Small interactive figures placed beside the lecture text they explain. Plain SVG, no libraries.
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const r1 = (n) => Math.round(n * 10) / 10;
+export const r1 = (n) => Math.round(n * 10) / 10;
 
-function frame(el, { title, view, art, controls, wideStage = false }) {
+export function frame(el, { title, view, art, controls, wideStage = false }) {
   el.innerHTML = `
     <figure class="xp ${wideStage ? 'is-wide' : ''}">
       <h4 class="xp-title">${title}</h4>
@@ -14,19 +14,19 @@ function frame(el, { title, view, art, controls, wideStage = false }) {
   const q = (s) => el.querySelector(s);
   return { q, all: (s) => [...el.querySelectorAll(s)], svg: q('svg'), read: q('.xp-read') };
 }
-const seg = (name, label, opts) => `
+export const seg = (name, label, opts) => `
   <div class="xp-seg" role="group" aria-label="${label}">
     <span class="xp-label">${label}</span>
     <div>${opts.map(([v, t]) => `<button type="button" data-${name}="${v}" aria-pressed="false">${t}</button>`).join('')}</div>
   </div>`;
-const range = (id, label, min, max, val) => `
+export const range = (id, label, min, max, val) => `
   <label class="xp-range"><span><span class="xp-label">${label}</span><output data-out="${id}"></output></span>
   <input type="range" data-in="${id}" min="${min}" max="${max}" value="${val}"></label>`;
-const press = (f, name, value) => f.all(`[data-${name}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[name] === value));
-const facts = (rows) => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+export const press = (f, name, value) => f.all(`[data-${name}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[name] === value));
+export const facts = (rows) => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 
 // Moves a number to a target, stopping if the figure leaves the page
-function glide(from, to, ms, draw, done) {
+export function glide(from, to, ms, draw, done) {
   if (calm()) { draw(to); done?.(); return () => {}; }
   let raf; const t0 = performance.now();
   const step = (t) => {
@@ -446,5 +446,10 @@ function cycle(el) {
 
 const FIGURES = { breathing, heart, lymph, tracts, elbow, portal, enzyme, cycle };
 export function mountExplorables(root) {
-  root.querySelectorAll('[data-explore]').forEach(el => FIGURES[el.dataset.explore]?.(el));
+  const later = [...root.querySelectorAll('[data-explore]')].filter(el => {
+    const draw = FIGURES[el.dataset.explore];
+    draw?.(el);
+    return !draw;
+  });
+  if (later.length) import('./explorables-more.js').then(({ MORE }) => later.forEach(el => el.isConnected && MORE[el.dataset.explore]?.(el))).catch(() => {});
 }

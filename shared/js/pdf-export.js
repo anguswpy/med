@@ -1,8 +1,8 @@
 // Customizable Export PDF Studio with Live Paginated Preview, Page Numbers & Clean Print Output
 import { formatStudyText } from './format.js';
 
-function formatPdfText(raw, { refs = true, keyTerms = 'highlight' } = {}) {
-  let html = formatStudyText(raw);
+function formatPdfText(raw, { refs = true, keyTerms = 'highlight' } = {}, lead = true) {
+  let html = formatStudyText(raw, lead);
   if (!refs) {
     html = html.replace(/<span class="cite-tag">[\s\S]*?<\/span>/g, '');
   }
@@ -93,7 +93,7 @@ function renderItemBlocks(item, opts) {
         </div>
         ${sec.text ? `<p class="pdf-para">${formatPdfText(sec.text, opts)}</p>` : ''}
         ${sec.subtext ? `<p class="pdf-para pdf-para-muted"><strong>Mechanism:</strong> ${formatPdfText(sec.subtext, opts)}</p>` : ''}
-        ${sec.intro ? `<p class="pdf-para pdf-para-muted">${formatPdfText(sec.intro, opts)}</p>` : ''}
+        ${sec.intro ? `<p class="pdf-para pdf-para-muted">${formatPdfText(sec.intro, opts, false)}</p>` : ''}
         ${bulletSlices(sec, Infinity).map(s => bulletsHtml(s, opts)).join('')}
         ${tableHtmlList.join('')}
         ${figsHtml}
@@ -165,7 +165,7 @@ function renderPreviewChunks(item, opts) {
         <h2>${sec.title}</h2>
         ${opts.refs && sec.cite ? `<span class="pdf-cite">${sec.cite}</span>` : ''}
       </div>
-      ${sec.intro ? `<p class="pdf-para pdf-para-muted">${formatPdfText(sec.intro, opts)}</p>` : ''}
+      ${sec.intro ? `<p class="pdf-para pdf-para-muted">${formatPdfText(sec.intro, opts, false)}</p>` : ''}
       ${sec.text ? `<p class="pdf-para">${formatPdfText(sec.text, opts)}</p>` : ''}
       ${sec.subtext ? `<p class="pdf-para pdf-para-muted"><strong>Mechanism:</strong> ${formatPdfText(sec.subtext, opts)}</p>` : ''}
     `;
@@ -282,11 +282,12 @@ function getPrintCss(opts) {
     .pdf-para { margin: 0 0 6px; }
     .pdf-para-muted { color: #334155; }
     .pdf-key { font-weight: 700; color: #0d424e; background: #eaf4f6; padding: 0 3px; border-radius: 2px; }
-    .pdf-list li > :is(strong, .pdf-key):not(:first-child), td :is(strong, .pdf-key) { font-weight: 400; }
+    .pdf-list li > :is(strong, .pdf-key):not(:first-child), td :is(strong, .pdf-key) { font-weight: 400; color: inherit; background: none; padding: 0; }
+    .pdf-list li > :is(strong, .pdf-key):first-child, .pdf-list li > :first-child :is(strong, .pdf-key) { font-weight: 700; color: #0e5a6a; background: none; padding: 0; }
     .pdf-blank { display: inline-block; min-width: 64px; border-bottom: 1px solid #334155; color: transparent; }
     .cite-tag { font-family: ui-monospace, Menlo, monospace; font-size: 7pt; color: #64748b; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 3px; padding: 0 4px; }
     .flow-arrow { color: #145e6e; font-weight: 700; }
-    .lead-key { color: #0f172a; }
+    .lead-key { color: #0e5a6a; font-weight: 700; }
     .lead-sep { color: #64748b; }
     .pdf-table { width: 100%; border-collapse: collapse; margin-top: 7px; font-size: 8.5pt; }
     .pdf-table thead { break-after: avoid; page-break-after: avoid; }

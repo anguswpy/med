@@ -35,7 +35,7 @@ export const COURSES = [
     hasPractice: true,
     secondaryAction: { hash: '#study', label: 'Lectures & Labs' },
     examSummary: 'Final: 60 MCQ (L01–L05: 11, L06–L12: 49) + 4×10-mark SAQ (L06–L12)',
-    description: '12 molecular & cellular lectures, 3 SAQ tutorials, 440+ practice questions, 16 3D molecular scenes & 3 2D labs.',
+    description: '12 molecular & cellular lectures, 3 SAQ tutorials, 440+ practice questions, 10 interactive figures & 6 3D molecular models.',
     storageKey: 'med_progress_v2_medf1010',
     legacyKey: 'medf1010_study_bench_v1'
   },

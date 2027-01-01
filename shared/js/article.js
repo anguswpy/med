@@ -110,7 +110,9 @@ export function mountArticle(root, { hashBase, onSelect }) {
 }
 
 // Slide figures: thumbnails at the right of the text, like an encyclopedia
-export function renderThumbsHtml(figs = []) {
+// Figures marked printOnly repeat an interactive one, so they appear only in the PDF
+export function renderThumbsHtml(all = []) {
+  const figs = all.filter(f => !f.printOnly);
   if (!figs.length) return '';
   return `<div class="thumbs">${figs.map(f => `
     <figure class="thumb">

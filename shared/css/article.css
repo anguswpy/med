@@ -144,6 +144,25 @@ path[data-abd].xp-muscle { fill: color-mix(in srgb, var(--red) 12%, var(--bg-she
 .xp-tract { stroke: var(--blue); stroke-width: 4; stroke-dasharray: 9 7; animation: xp-run 1s linear infinite; } .xp-tract.is-alt { stroke: var(--violet); } .xp-tract.is-down { animation-direction: reverse; }
 .xp-tract.is-lost { stroke: color-mix(in srgb, var(--ink-muted) 50%, transparent); animation: none; stroke-dasharray: 2 8; }
 .xp-end { fill: var(--blue); } .xp-end.is-alt { fill: var(--violet); } .xp-cut { stroke: var(--red); stroke-width: 7; }
+.xp-cell rect, .xp-cellbody { fill: var(--bg-subtle); stroke: var(--border-strong); stroke-width: 1.5; transition: fill var(--dur-med), stroke var(--dur-med); }
+.xp svg .xp-cell text { fill: var(--ink-muted); } .xp-cell.is-on rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; } .xp svg .xp-cell.is-on text { fill: var(--ink-primary); font-weight: 600; }
+.xp-cellbody { fill: color-mix(in srgb, var(--bg-subtle) 55%, var(--bg-sheet)); }
+.xp-link { fill: none; stroke: color-mix(in srgb, var(--ink-muted) 55%, transparent); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.xp-link.is-on { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 8 6; animation: xp-run 1s linear infinite; }
+.xp-head { fill: color-mix(in srgb, var(--ink-muted) 60%, var(--bg-sheet)); } .xp-head.is-on { fill: var(--accent); }
+.xp-membrane { fill: color-mix(in srgb, var(--ochre) 20%, var(--bg-sheet)); } .xp-blood { fill: color-mix(in srgb, var(--red) 11%, var(--bg-sheet)); }
+.xp-dot { stroke: var(--bg-sheet); stroke-width: 1; } .xp-dot.is-h { fill: var(--blue); } .xp-dot.is-fe { fill: var(--ochre); } .xp-dot.is-chol { fill: var(--violet); }
+.xp-part { stroke: var(--ink-primary); stroke-width: 3; transition: r var(--dur-med); } .xp-part.is-tag { fill: var(--ochre); } .xp-part.is-prot { fill: var(--blue); }
+.xp-beam { stroke: var(--ink-primary); stroke-width: 5; stroke-linecap: round; } .xp-acid { fill: color-mix(in srgb, var(--red) 65%, var(--bg-sheet)); } .xp-base { fill: color-mix(in srgb, var(--blue) 65%, var(--bg-sheet)); }
+.xp-strip { fill: var(--bg-subtle); stroke: var(--border-strong); } .xp-okband { fill: var(--sage); }
+.xp-gatebar { fill: var(--sage); } .xp-gatebar.is-shut { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 3 3; }
+.xp-slice { fill: color-mix(in srgb, var(--ink-muted) 26%, var(--bg-sheet)); stroke: color-mix(in srgb, var(--ink-muted) 50%, var(--bg-sheet)); stroke-width: .7; } .xp-near { opacity: .5; }
+.xp-face { fill: color-mix(in srgb, var(--red) 62%, var(--bg-sheet)); stroke: color-mix(in srgb, var(--red) 62%, var(--bg-sheet)); stroke-width: .6; }
+.xp-plane { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+.xp-skin { fill: color-mix(in srgb, var(--ochre) 12%, var(--bg-sheet)); stroke: var(--ink-muted); stroke-width: 2; } .xp-layer { fill: none; stroke-width: 4; stroke-linejoin: round; }
+.xp-layer.is-tf { stroke: var(--blue); } .xp-layer.is-ta { stroke: color-mix(in srgb, var(--ink-muted) 60%, var(--bg-sheet)); } .xp-layer.is-io { stroke: var(--red); } .xp-layer.is-eo { stroke: var(--violet); } .xp-layer.is-pv { stroke: var(--sage); stroke-width: 2.5; }
+.xp-testis { fill: color-mix(in srgb, var(--ochre) 45%, var(--bg-sheet)); stroke: var(--ink-primary); stroke-width: 2; } .xp-cordline { stroke: var(--ink-primary); stroke-width: 2.5; } .xp-bowel { stroke: color-mix(in srgb, var(--red) 70%, var(--bg-sheet)); stroke-width: 11; stroke-linecap: round; }
+.xp [hidden] { display: none; }
 @keyframes xp-run { to { stroke-dashoffset: -16; } }
 .xp-bone { stroke: color-mix(in srgb, var(--ink-muted) 50%, var(--bg-sheet)); stroke-width: 13; } .xp-joint { fill: var(--bg-sheet); stroke: var(--ink-primary); stroke-width: 3; }
 .xp-belly { fill: color-mix(in srgb, var(--red) 22%, var(--bg-sheet)); stroke: color-mix(in srgb, var(--red) 45%, var(--bg-sheet)); stroke-width: 1.5; } .xp-belly.is-on { fill: color-mix(in srgb, var(--red) 72%, var(--bg-sheet)); }
@@ -185,7 +204,7 @@ path[data-abd].xp-muscle { fill: color-mix(in srgb, var(--red) 12%, var(--bg-she
   .xp-body { grid-template-columns: minmax(0, 1fr); }
   .xp svg { max-height: 420px; }
 }
-@media (prefers-reduced-motion: reduce) { .xp-tract { animation: none; } .toc, .toc-shade { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .xp-tract, .xp-link.is-on { animation: none; } .toc, .toc-shade { transition: none !important; } }
 @media print { .toc, .toc-open, .toc-shade, .article-tools, .xp-side .xp-seg { display: none !important; } .article-layout { display: block; } }
 
 /* Link sentence to the next lecture */

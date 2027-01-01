@@ -17,8 +17,7 @@ let activeBlurBtnEl = null;
 let activeScrollHandler = null;
 
 // Which section (0-based) each interactive figure and overview diagram sits in
-const EXPLORE = { '01': { 6: 'breathing' }, '02': { 0: 'heart' }, '03': { 1: 'lymph' }, '04': { 3: 'tracts' }, '05': { 7: 'elbow' }, '06': { 6: 'portal' } };
-const SCHEMATIC_AT = { '00': 3, '01': 0, '02': 1, '03': 3, '04': 8, '05': 3, '06': 6, '07': 3 };
+const EXPLORE = { '00': { 3: 'planes' }, '01': { 6: 'breathing' }, '02': { 0: 'heart' }, '03': { 1: 'lymph' }, '04': { 3: 'tracts' }, '05': { 7: 'elbow' }, '06': { 6: 'portal' }, '07': { 5: 'canal' } };
 const KIDNEY_AT = 1;
 
 document.addEventListener('keydown', e => {
@@ -50,7 +49,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       </div>
       <div id="medu-inline-lab-body" class="hidden" style="padding:14px;background:var(--bg-ground);color:var(--ink-primary)"></div>
     </div>` : '';
-  const schematicHtml = unit.schematicSvg ? `<div class="schematic-frame" role="group" aria-label="${unit.schematicTitle || 'Diagram'}">${unit.schematicSvg}</div>` : '';
 
   const sectionsHtml = (unit.sections || []).map((sec, idx) => {
     const readKey = `${unit.id}_${idx}`;
@@ -64,7 +62,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
         ${renderNotesHtml(sec)}
         ${tableHtml}
         ${explore ? `<div ${unit.id === '07' ? '' : 'id="sec-lab"'} data-explore="${explore}"></div>` : ''}
-        ${SCHEMATIC_AT[unit.id] === idx ? schematicHtml : ''}
         ${simTool && idx === KIDNEY_AT ? labHtml : ''}
         ${sec.pearl ? `<p class="pearl"><strong>${sec.pearl.title.replace(/([^?!.])$/, '$1.')}</strong> ${formatCloze(sec.pearl.body)}</p>` : ''}
         ${sec.cite ? `<p class="sec-source">Source: ${sec.cite}</p>` : ''}
@@ -182,7 +179,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
         figures: (u.figures || []).filter(f => (f.secIdx ?? 0) === idx),
         pearl: sec.pearl || null
       })),
-      diagrams: u.schematicSvg ? [{ title: u.schematicTitle || 'Schematic Overview', svg: u.schematicSvg }] : [],
       callouts: (u.seniorTips || []).length ? [{ kind: 'pearl', title: 'Practical Tips', bullets: u.seniorTips }] : []
     }));
     openPdfExportModal({ courseCode: 'MEDU1110', items: pdfItems, currentId: unit.id });

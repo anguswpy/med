@@ -1,5 +1,5 @@
 // Rich Readability Formatter for Lecture Notes, Exam Radar & Clinical Correlations
-export function formatStudyText(raw) {
+export function formatStudyText(raw, lead = true) {
   let s = String(raw || '');
 
   // 1. Cloze key terms {{term}}
@@ -21,7 +21,7 @@ export function formatStudyText(raw) {
   // 4. Bold lead-in phrase before the first colon (if concise and free of HTML tags)
   // Skip colons inside ratios such as 30:2 or 20:1.
   const colonIdx = s.search(/(?<!\d):|:(?!\d)/);
-  if (colonIdx > 2 && colonIdx <= 68) {
+  if (lead && colonIdx > 2 && colonIdx <= 68) {
     const head = s.slice(0, colonIdx);
     if (!head.includes('<') && !head.includes('http')) {
       const rest = s.slice(colonIdx + 1).trimStart();
@@ -171,7 +171,7 @@ export function renderNotesHtml(sec) {
     if (sec.heads?.[i] || !groups.length) groups.push({ head: sec.heads?.[i], items: [] });
     groups.at(-1).items.push(b);
   });
-  return `${sec.intro ? `<p class="sec-intro">${formatStudyText(sec.intro)}</p>` : ''}${groups.map(g => `
+  return `${sec.intro ? `<p class="sec-intro">${formatStudyText(sec.intro, false)}</p>` : ''}${groups.map(g => `
     ${g.head ? `<h3 class="sec-sub">${g.head}</h3>` : ''}
     <ul class="note-bullets">${g.items.map(b => `<li>${formatStudyText(b)}</li>`).join('')}</ul>`).join('')}`;
 }

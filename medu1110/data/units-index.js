@@ -68,7 +68,7 @@ const ENRICHMENTS = {
     systemId: 'lymphatic',
     simId: 'lym',
     figures: [
-      { src: './assets/figures/u03_p03.jpg', w: 317, h: 402, caption: 'Right Lymphatic vs. Thoracic Duct Territories (L03 p.3)', secIdx: 1 },
+      { printOnly: true, src: './assets/figures/u03_p03.jpg', w: 317, h: 402, caption: 'Right Lymphatic vs. Thoracic Duct Territories (L03 p.3)', secIdx: 1 },
       { src: './assets/figures/u03_p03b.jpg', w: 414, h: 404, caption: 'Thoracic Duct & Cisterna Chyli Relations (L03 p.3)', secIdx: 1 },
       { src: './assets/figures/u03_p05.jpg', w: 924, h: 505, caption: 'Lymph Node Structure & Lymph Flow (L03 p.5)', secIdx: 3 }
     ],

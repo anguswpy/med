@@ -39,11 +39,9 @@ let activeBlurBtnEl = null;
 let activeScrollHandler = null;
 
 // Which section (0-based) each model, graph and diagram sits in
-const SCENE_AT = { L1: 2, L2: 4, L3: 0, L4: 3, L5: 3, L6: 2, L7: 1, L8: 2, L9: 1, L10: 5, L11: 1, L12: 3 };
-const LAB_AT = { L1: 4 };
-const EXPLORE = { L3: { 4: 'enzyme' }, L9: { 6: 'cycle' } };
+const SCENE_AT = { L1: 2, L2: 4, L4: 3, L7: 1, L9: 1 };
+const EXPLORE = { L1: { 4: 'buffer' }, L3: { 4: 'enzyme' }, L5: { 3: 'etc', 6: 'fuel' }, L6: { 3: 'lipo' }, L8: { 2: 'sorting' }, L9: { 6: 'cycle' }, L10: { 8: 'cascade' }, L11: { 6: 'iron' }, L12: { 4: 'clot' } };
 const FIGURE_AT = { L1: 3, L2: 4, L3: 4, L4: 3, L5: 3, L6: 2, L7: 2, L8: 2, L9: 6, L10: 4, L11: 6, L12: 3 };
-const DIAGRAM_AT = { L5: 6, L6: 2, L12: 4 };
 
 document.addEventListener('keydown', e => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
@@ -122,8 +120,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   const num = (l) => (l.code || l.id).replace(/^L/i, '').replace(/^0/, '');
   const c = lec.concept || {};
   const figure3d = (lec.scenes || []).length ? '<div id="sec-3d"><div id="medf-inline-3d" class="lab-slot"></div></div>' : '';
-  const figure2d = lec.lab2d && LAB_AT[lec.id] !== undefined ? '<div id="sec-2d"><div id="medf-inline-2d" class="lab-slot"></div></div>' : '';
-  const diagramHtml = lec.diagramSvg ? `<div id="sec-svg" role="group" aria-label="${lec.diagramTitle || 'Diagram'}" style="overflow-x:auto;margin:16px 0">${lec.diagramSvg}</div>` : '';
   const prose = (text) => (text.length > 200 ? formatChunkedCore(text) : `<p style="margin:0;line-height:1.68">${formatStudyText(text)}</p>`);
   const part = (id, title, body) => `
     <section class="note-section" id="${id}">
@@ -145,9 +141,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
         ${renderNotesHtml(sec)}
         ${renderSectionTablesHtml(sec)}
         ${SCENE_AT[lec.id] === i ? figure3d : ''}
-        ${LAB_AT[lec.id] === i ? figure2d : ''}
-        ${explore ? `<div id="sec-2d" data-explore="${explore}"></div>` : ''}
-        ${DIAGRAM_AT[lec.id] === i ? diagramHtml : ''}
+        ${explore ? `<div data-explore="${explore}"></div>` : ''}
         ${sec.cite ? `<p class="sec-source">Source: ${sec.cite}</p>` : ''}
         ${renderRecallHtml(RECALL, lec.id, i)}
       </section>`;
@@ -287,10 +281,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   const inline3d = container.querySelector('#medf-inline-3d');
   if (inline3d && (lec.scenes || []).length) {
     mountWhenNear(inline3d, labs => labs.mountNative3DScene(inline3d, { scenes: lec.scenes, initialLab: lec.scenes[0].lab, height: '380px' }));
-  }
-  const inline2d = container.querySelector('#medf-inline-2d');
-  if (inline2d && lec.lab2d) {
-    mountWhenNear(inline2d, labs => labs.mount2DLab(inline2d, lec.lab2d.id));
   }
 }
 

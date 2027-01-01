@@ -1,13 +1,15 @@
 // Native SceneManager & 2D Labs Host for MEDF1010 (Full Scenario, Legend, Telemetry, Guided Tour & Hover Support)
 import { SceneManager } from '../atlas/src/engine/SceneManager.js';
-import { LABS_3D } from '../atlas/src/scenes/index.js';
 import { ICONS } from '../../shared/js/icons.js';
 
-const LAB_LOADERS = {
-  BloodBufferLab: () => import('../atlas/src/labs2d/BloodBufferLab.js'),
-  EnzymeKineticsLab: () => import('../atlas/src/labs2d/EnzymeKineticsLab.js'),
-  LipoproteinLab: () => import('../atlas/src/labs2d/LipoproteinLab.js'),
-  CellCycleLab: () => import('../atlas/src/labs2d/CellCycleLab.js')
+// Each model downloads only when it is shown
+const LABS_3D = {
+  L01_water: () => import('../atlas/src/scenes/Sim_WaterHBonds.js').then(m => m.createWaterHBondsSim),
+  L02_folding: () => import('../atlas/src/scenes/Sim_ProteinFolding.js').then(m => m.createProteinFoldingSim),
+  L04_carbs: () => import('../atlas/src/scenes/Sim_Carbohydrates.js').then(m => m.createCarbohydratesSim),
+  L07_membrane: () => import('../atlas/src/scenes/Sim_Membrane.js').then(m => m.createMembraneSim),
+  L07_cell: () => import('../atlas/src/scenes/Sim_CellExplorer.js').then(m => m.createCellExplorerSim),
+  L09_dna: () => import('../atlas/src/scenes/Sim_DNAHelix.js').then(m => m.createDNAHelixSim)
 };
 
 let persistentMgr = null;
@@ -336,9 +338,12 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     syncTimelineUi(true);
   }
 
-  function loadLab(labKey) {
-    if (!LABS_3D[labKey] || !activeMgr) return;
-    activeSim = LABS_3D[labKey]();
+  let wanted = null;
+  async function loadLab(labKey) {
+    wanted = labKey;
+    const create = await LABS_3D[labKey]();
+    if (wanted !== labKey || !container.isConnected || activeMgr !== persistentMgr) return;
+    activeSim = create();
     activeMgr.paused = false;
     activeMgr.loadModule(activeSim);
     buildControls();
@@ -355,17 +360,4 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
       loadLab(btn.dataset.slab);
     });
   });
-}
-
-export async function mount2DLab(container, labId) {
-  const loader = LAB_LOADERS[labId];
-  if (!loader) {
-    container.innerHTML = `<div style="padding:20px;color:var(--stage-muted)">Lab "${labId}" not found.</div>`;
-    return;
-  }
-  container.innerHTML = `<div class="native-stage-card" style="background:var(--bg-sheet);color:var(--ink-primary)"><div id="lab2d-mount" class="lab2d-host"></div></div>`;
-  const mod = await loader();
-  const mount = container.querySelector('#lab2d-mount');
-  const fn = Object.values(mod).find(v => typeof v === 'function');
-  if (fn) fn(mount);
 }

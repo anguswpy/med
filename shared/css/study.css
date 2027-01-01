@@ -635,7 +635,11 @@
     display: none !important;
   }
   .lecture-pane { padding: 0 !important; }
-  .note-section, .callout-card { break-inside: avoid; border-color: #cbd5e1 !important; background: #fff !important; color: #111 !important; }
+  .note-section { break-inside: auto; }
+  .note-section h2, .note-section h3, .note-section h4, .note-section .sec-intro, .note-section .sec-sub { break-after: avoid; }
+  .note-bullets li, .med-table tr, .callout-card, .xp, figure { break-inside: avoid; }
+  .skip-link, .article details:not([open]) { display: none !important; }
+  .note-section, .callout-card { border-color: #cbd5e1 !important; background: #fff !important; color: #111 !important; }
 }
 
 /* Cross-Course Bridge */
@@ -1183,7 +1187,7 @@ html.dark .schematic-frame {
   line-height: 1.5;
 }
 .pdf-sheet * { box-shadow: none !important; }
-.pdf-sheet .lead-key { color: #0f172a !important; font-weight: 700; }
+.pdf-sheet .lead-key { color: #0e5a6a !important; font-weight: 700; }
 .pdf-sheet .lead-sep { color: #64748b !important; }
 .pdf-sheet .flow-arrow { color: #0e5a6a !important; font-weight: 700; }
 .pdf-sheet .cite-tag { background: #f1f5f9 !important; color: #475569 !important; border-color: #cbd5e1 !important; }
@@ -1698,6 +1702,13 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
 .lecture-pane :is(.note-bullets li, .ip-card-bullets li, p) > :is(strong, b, .cloze-term):first-child,
 .lecture-pane :is(.note-bullets li, .ip-card-bullets li, p) > :is(strong, b, .cloze-term):first-child :is(strong, b, .cloze-term),
 .lecture-pane .med-table:not(.is-grid) td:first-child,
-.lecture-pane .med-table:not(.is-grid) td:first-child :is(strong, b, .cloze-term) { font-weight: 600; color: var(--accent); }
+.lecture-pane .med-table:not(.is-grid) td:first-child :is(strong, b, .cloze-term) { font-weight: 700; color: var(--accent); }
 .lecture-pane:not(.recall-hide) :is(.note-bullets, .ip-card-bullets, .med-table) .cloze-term { background: none; padding: 0; cursor: inherit; }
-.pdf-sheet .pdf-list li > :is(strong, .pdf-key):not(:first-child), .pdf-sheet td :is(strong, .pdf-key) { font-weight: 400; }
+.pdf-sheet .pdf-list li > :is(strong, .pdf-key):not(:first-child), .pdf-sheet td :is(strong, .pdf-key) { font-weight: 400; color: inherit; background: none; padding: 0; }
+.pdf-sheet .pdf-list li > :is(strong, .pdf-key):first-child, .pdf-sheet .pdf-list li > :first-child :is(strong, .pdf-key) { font-weight: 700; color: #0e5a6a; background: none; padding: 0; }
+
+/* Printing the page itself: always dark ink on white, even from the dark theme. Key words stay bold, so they survive black and white. */
+@media print {
+  html, html.dark { --bg-ground: #fff; --bg-sheet: #fff; --bg-subtle: #f3f5f7; --ink-primary: #0f172a; --ink-secondary: #334155; --ink-muted: #475569; --accent: #0b4654 !important; --accent-soft: #e3f0f3; --border-rule: #cbd5e1; --border-strong: #94a3b8; }
+  html.dark .xp { --red: #C2413A; --blue: #2F6FB5; --violet: #7A55B8; }
+}
