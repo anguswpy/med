@@ -1,6 +1,6 @@
 // Made by scripts/build-slides.py
 export const SLIDES = {
- "check": "U7U6y3aiQD389QEF/q7+kCiy5+tgP6FYG8MvUeKJ",
+ "key": "CSFAR7InBVbKmZnesxCRCg",
  "decks": {
   "medu1110/01": [
    "Respiratory System",

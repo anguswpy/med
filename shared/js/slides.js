@@ -1,8 +1,7 @@
 // Slide viewer: turns citations such as "S02 p.8–9" into buttons that open the cited slide pages.
-// The slides are the lecturers' work, so the files are locked and open only with the slide key (once per device).
+// The page files are encrypted; the key is in slides/index.js, so they open without asking.
 import { SLIDES } from '../../slides/index.js';
 
-const STORE = 'med_slide_key';
 const RANGE = String.raw`\d+(?:[–-]\d+)?(?:, ?(?:p\.)?\d+(?:[–-]\d+)?(?![\d/ ]*Q))*`;
 const CITE = new RegExp(String.raw`S(\d\d)(?:[–-]\d\d)? p\.(${RANGE})|(ETC extra slides)(?: p\.(${RANGE}))?|(Key Notes) p\.(${RANGE})|Module (\d) · (LEC|TUT)|(\d\d) Slides - [^(]*\(S(\d+[–-])S(\d+)\)`, 'g');
 const SKIP = 'button, a, script, style, svg, input, textarea, summary, dialog';
@@ -12,28 +11,10 @@ const pagesOf = (text) => (text || '1').split(',').flatMap(part => {
   return Array.from({ length: Math.max(1, b - a + 1) }, (_, i) => a + i);
 });
 
-const read = () => { try { return localStorage.getItem(STORE) || ''; } catch { return ''; } };
-const bytes = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-let box = null;
-async function unlock(code) {
-  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`med-slides:${code.trim()}`));
-  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
-  await open(key, bytes(SLIDES.check));
-  box = key;
-  try { localStorage.setItem(STORE, code.trim()); } catch { /* private window: unlocked for this visit */ }
-}
-const open = (key, data) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, key, data.slice(12));
-
-// A link ending in #slides=KEY unlocks this device (read in shell.js, before the page changes its address)
-export const useKey = (code) => unlock(code).then(() => toast('Slides unlocked on this device'), () => toast('That slide link did not work'));
-function toast(text) {
-  const t = document.createElement('div');
-  t.className = 'slide-toast';
-  t.setAttribute('role', 'status');
-  t.textContent = text;
-  document.body.append(t);
-  setTimeout(() => t.remove(), 4000);
-}
+let ready = null;
+const unlock = () => ready ||= crypto.subtle.digest('SHA-256', new TextEncoder().encode(`med-slides:${SLIDES.key}`))
+  .then(raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']));
+const open = async (data) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, await unlock(), data.slice(12));
 
 const cache = new Map();
 async function page(deck, n) {
@@ -41,7 +22,7 @@ async function page(deck, n) {
   if (!cache.has(id)) {
     const job = fetch(new URL(`../../slides/${id}.bin`, import.meta.url)).then(async r => {
       if (!r.ok) throw new Error('offline');
-      return URL.createObjectURL(new Blob([await open(box, new Uint8Array(await r.arrayBuffer()))], { type: 'image/webp' }));
+      return URL.createObjectURL(new Blob([await open(new Uint8Array(await r.arrayBuffer()))], { type: 'image/webp' }));
     });
     job.catch(() => cache.delete(id));
     cache.set(id, job);
@@ -51,7 +32,7 @@ async function page(deck, n) {
 }
 
 let box$ = null;
-async function view(deck, cited) {
+function view(deck, cited) {
   const [name, total] = SLIDES.decks[deck];
   let at = Math.min(cited[0], total);
   box$?.remove();
@@ -79,19 +60,12 @@ async function view(deck, cited) {
       if (want < total) page(deck, want + 1).catch(() => {});
     } catch { if (want === at) body.innerHTML = '<p class="sv-msg">This page could not be loaded. Check your connection and try again.</p>'; }
   };
-  const ready = () => {
-    d.classList.remove('is-locked');
-    const list = cited.filter(n => n <= total);
-    d.querySelector('.sv-cited').innerHTML = list.length > 1 && list.length <= 24 ? list.map(n => `<button type="button" data-p="${n}" aria-label="Cited page ${n}">${n}</button>`).join('') : '';
-    show(at);
-  };
   d.addEventListener('click', e => {
     if (e.target === d || e.target.closest('.sv-x')) return d.close();
     const b = e.target.closest('[data-d], [data-p]');
     if (b) show(b.dataset.p ? +b.dataset.p : at + +b.dataset.d);
   });
   d.addEventListener('keydown', e => {
-    if (e.target.matches('input')) return e.stopPropagation();
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (step) { e.preventDefault(); show(at + step); }
     if (e.key !== 'Escape') e.stopPropagation();
@@ -104,19 +78,9 @@ async function view(deck, cited) {
   }, { passive: true });
   d.addEventListener('close', () => { d.remove(); if (box$ === d) box$ = null; });
   d.showModal();
-
-  if (!box && read()) await unlock(read()).catch(() => {});
-  if (box) return ready();
-  d.classList.add('is-locked');
-  d.querySelector('.sv-count').textContent = `Page ${at} of ${total}`;
-  body.innerHTML = `<form class="sv-lock"><strong>Enter the slide key</strong><p>The lecture slides belong to the lecturers, so they are locked on this public site. You enter the key once on each device.</p>
-    <input aria-label="Slide key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Slide key"><button>Unlock slides</button><p class="sv-err" role="alert"></p></form>`;
-  body.querySelector('input').focus();
-  body.querySelector('form').addEventListener('submit', async e => {
-    e.preventDefault();
-    const v = body.querySelector('input').value.trim().replace(/^.*#slides=/, '');
-    try { await unlock(v); ready(); } catch { body.querySelector('.sv-err').textContent = 'That key did not work. Check for a missing letter.'; }
-  });
+  const list = cited.filter(n => n <= total);
+  d.querySelector('.sv-cited').innerHTML = list.length > 1 && list.length <= 24 ? list.map(n => `<button type="button" data-p="${n}" aria-label="Cited page ${n}">${n}</button>`).join('') : '';
+  show(at);
 }
 
 const deckFor = (course, m, before) => {

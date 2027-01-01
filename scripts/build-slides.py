@@ -1,7 +1,7 @@
 """Turns the course slide PDFs into locked page images for the slide viewer (shared/js/slides.js).
 
-The slides belong to the lecturers, so every page is encrypted (AES-256-GCM) before it is put in this public
-repository. Keep the key out of this folder.
+Every page is encrypted (AES-256-GCM), but the key is written to slides/index.js, so the site opens the slides
+without asking. Anyone with the site address can therefore read them.
 
   pip install pymupdf pillow cryptography
   python3 scripts/build-slides.py <folder with the slide PDFs> <key file>      (the key file is made if missing)
@@ -40,7 +40,7 @@ def lock(data):
     return iv + box.encrypt(iv, data, None)
 
 
-index, total = {'check': base64.b64encode(lock(b'ok')).decode(), 'decks': {}}, 0
+index, total = {'key': code, 'decks': {}}, 0
 for course, decks in DECKS.items():
     for deck, pattern in sorted(decks.items()):
         found = sorted(f for f in glob.glob(os.path.join(SRC, pattern)) if 'Ventilator' not in f)

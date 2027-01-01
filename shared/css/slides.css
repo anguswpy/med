@@ -7,12 +7,9 @@
 .sv-head > div { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; min-width: 0; font-size: .92rem; } .sv-count { color: var(--ink-muted); font-size: .84rem; font-variant-numeric: tabular-nums; }
 .slide-view button { min-height: 44px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-ground); color: var(--ink-primary); font: 600 .86rem var(--font-sans); cursor: pointer; flex: none; }
 .slide-view button:disabled { opacity: .4; cursor: default; } .slide-view .sv-x { border-color: transparent; background: none; }
-.sv-body { flex: 1; min-height: 180px; overflow: auto; display: grid; justify-items: center; align-items: start; background: #fff; } .is-locked .sv-body { background: none; } .is-locked .sv-foot { display: none; }
+.sv-body { flex: 1; min-height: 180px; overflow: auto; display: grid; justify-items: center; align-items: start; background: #fff; }
 .sv-body img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 160px); } .sv-msg { align-self: center; padding: 24px; color: #334155; }
 .sv-cited { display: flex; gap: 4px; overflow-x: auto; min-width: 0; } .sv-cited button { min-width: 34px; min-height: 34px; padding: 0 6px; font-size: .8rem; border-color: transparent; color: var(--ink-secondary); } .slide-view .sv-cited [aria-current] { background: var(--accent); color: var(--bg-ground); }
-.slide-view .sv-lock button { background: var(--accent); color: var(--bg-ground); }
-.sv-lock { max-width: 400px; padding: 32px 20px 40px; display: grid; gap: 12px; } .sv-lock p { margin: 0; color: var(--ink-secondary); font-size: .9rem; } .sv-lock input { min-height: 44px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-ground); color: inherit; font: 1rem var(--font-mono); } .sv-lock .sv-err { color: var(--crimson, #c0392b); min-height: 1.4em; }
-.slide-toast { position: fixed; z-index: 300; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 18px; border-radius: 10px; background: var(--ink-primary); color: var(--bg-ground); font-weight: 600; }
 @media (max-width: 640px) {
   .slide-view { width: 100vw; max-height: 100dvh; border-radius: 0; border-inline: 0; }
   .sv-body img { width: 100%; max-height: none; }

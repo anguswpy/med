@@ -37,17 +37,14 @@ export function openLightbox(src, caption = '') {
 // Courses whose citations open the lecture slides
 const SLIDE_COURSES = ['medu1110', 'medf1010', 'medf1012', 'medu1131', 'medu1140'];
 function startSlides(courseId) {
-  const code = location.hash.match(/^#slides=([\w-]+)/)?.[1];
-  if (code) history.replaceState(null, '', location.pathname);
-  if (!code && !SLIDE_COURSES.includes(courseId)) return;
+  if (!SLIDE_COURSES.includes(courseId)) return;
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = new URL('../css/slides.css', import.meta.url).href;
   document.head.append(css);
   import('./slides.js').then(m => {
-    if (code) m.useKey(code);
     const main = document.querySelector('main');
-    if (main && SLIDE_COURSES.includes(courseId)) m.mountSlideLinks(main, courseId);
+    if (main) m.mountSlideLinks(main, courseId);
   }).catch(() => { /* citations stay as plain text */ });
 }
 
