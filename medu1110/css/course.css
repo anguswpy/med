@@ -1507,3 +1507,4 @@
   .tools-toolbar-extra .ca-select { flex: 0 1 130px; min-width: 0; }
   .ca-slicer-popover { top: calc(var(--topbar-h) + 142px); right: 12px; }
 }
+.lab-select { max-width: 100%; min-width: 0; }

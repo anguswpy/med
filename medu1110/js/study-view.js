@@ -1,10 +1,12 @@
-// MEDU1110 Lecture-First Study View: Horizontal Chapter Strip, Lecture Figures, Export PDF & Split Assist
+// MEDU1110 lecture page: an article with contents on the left, figures beside the text they explain
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
-import { formatStudyText, renderContentsHtml, renderSectionTablesHtml } from '../../shared/js/format.js';
+import { formatStudyText, renderSectionTablesHtml } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml, renderRecallSummaryHtml } from '../../shared/js/recall.js';
 import { RECALL } from '../data/recall.js';
+import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from '../../shared/js/article.js';
+import { mountExplorables } from '../../shared/js/explorables.js';
 
 const CHECKS = buildChecks(RECALL, UNITS, u => `Unit ${u.id}`);
 
@@ -12,14 +14,18 @@ let recallHide = false;
 let activePaneEl = null;
 let activeBlurBtnEl = null;
 let activeScrollHandler = null;
-let lastRailScrollLeft = null;
+
+// Which section (0-based) each interactive figure and overview diagram sits in
+const EXPLORE = { '01': { 7: 'breathing' }, '02': { 0: 'heart' }, '03': { 1: 'lymph' }, '04': { 4: 'tracts' }, '05': { 6: 'elbow' }, '06': { 6: 'portal' } };
+const SCHEMATIC_AT = { '00': 4, '01': 0, '02': 1, '03': 4, '04': 6, '05': 3, '06': 5, '07': 3 };
+const KIDNEY_AT = 2;
 
 document.addEventListener('keydown', e => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
   if (e.key.toLowerCase() === 'b' && !e.metaKey && !e.ctrlKey && !e.altKey && activePaneEl) {
     recallHide = !recallHide;
     activePaneEl.classList.toggle('recall-hide', recallHide);
-    if (activeBlurBtnEl) activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
+    if (activeBlurBtnEl) activeBlurBtnEl.textContent = recallHide ? 'Show key terms' : 'Hide key terms';
   }
 });
 
@@ -32,158 +38,84 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   store.state.lastTopic = unit.id;
   store.save();
 
-  const chapterStripHtml = UNITS.map(u => `
-    <button class="ch-pill ${u.id === unit.id ? 'is-active' : ''}" data-unit="${u.id}">
-      <span class="mono" style="font-size:.74rem;opacity:.8">${u.id}</span>
-      <span>${u.shortTitle}</span>
-    </button>
-  `).join('');
-
-  const simTool = (unit.assistTools || []).find(t => t.type === 'simulator');
+  const simTool = unit.id === '07' ? (unit.assistTools || []).find(t => t.type === 'simulator') : null;
   const split3dTool = (unit.assistTools || []).find(t => t.type !== 'simulator');
 
-  const inlineLabHtml = simTool ? `
-    <section class="native-stage-card" id="sec-lab">
+  const labHtml = simTool ? `
+    <div class="native-stage-card" id="sec-lab">
       <div class="native-stage-head">
-        <div>
-          <span class="pill pill-accent" style="margin-right:6px">Interactive Organ Lab</span>
-          <strong style="font-size:.94rem">${simTool.label}</strong>
-        </div>
-        <div style="display:flex;gap:6px">
-          ${split3dTool ? `<button class="btn btn-sm btn-secondary" id="btn-lab-split-3d">Split 3D</button>` : ''}
-          <button class="btn btn-sm btn-secondary" id="btn-inline-lab-3d">3D-Synced ↗</button>
-          <button class="btn btn-sm btn-primary" id="btn-inline-lab-toggle">Launch Lab</button>
-        </div>
+        <strong style="font-size:.94rem">Kidney and nephron lab</strong>
+        <button class="btn btn-sm btn-primary" id="btn-inline-lab-toggle" aria-expanded="false">Open lab</button>
       </div>
       <div id="medu-inline-lab-body" class="hidden" style="padding:14px;background:var(--bg-ground);color:var(--ink-primary)"></div>
-    </section>
-  ` : '';
+    </div>` : '';
+  const schematicHtml = unit.schematicSvg ? `<div class="schematic-frame" role="group" aria-label="${unit.schematicTitle || 'Diagram'}">${unit.schematicSvg}</div>` : '';
 
   const sectionsHtml = (unit.sections || []).map((sec, idx) => {
     const readKey = `${unit.id}_${idx}`;
     const secFigs = (unit.figures || []).filter(f => (f.secIdx ?? 0) === idx);
     const tableHtml = renderSectionTablesHtml(sec);
-    const figsHtml = secFigs.length ? `
-      <div class="sec-figures-wrap">
-        <div class="figures-grid">
-          ${secFigs.map(f => `
-            <div class="figure-tile" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}">
-              <img src="${f.src}" width="${f.w}" height="${f.h}" alt="${f.caption}" loading="lazy" decoding="async" />
-              <div class="figure-caption">${f.caption}</div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    ` : '';
+    const explore = EXPLORE[unit.id]?.[idx];
     return `
       <section class="note-section" id="note-${idx + 1}" data-sec-key="${readKey}">
-        <div class="note-section-head">
-          <h3 class="note-section-title">${sec.title}</h3>
-          <span class="note-cite">${sec.cite || ''}</span>
-        </div>
+        <div class="note-section-head"><h2 class="note-section-title">${sectionTitle(sec.title)}</h2></div>
+        ${renderThumbsHtml(secFigs)}
         <ul class="note-bullets">
           ${(sec.bullets || []).map(b => `<li>${formatCloze(b)}</li>`).join('')}
         </ul>
         ${tableHtml}
-        ${figsHtml}
-        ${sec.pearl ? `
-          <div class="callout-card is-pearl" style="margin-top:12px;margin-bottom:0">
-            <div class="callout-title" style="color:var(--ochre)">${sec.pearl.title}</div>
-            <div style="font-size:.9rem">${formatCloze(sec.pearl.body)}</div>
-          </div>
-        ` : ''}
+        ${explore ? `<div ${unit.id === '07' ? '' : 'id="sec-lab"'} data-explore="${explore}"></div>` : ''}
+        ${SCHEMATIC_AT[unit.id] === idx ? schematicHtml : ''}
+        ${simTool && idx === KIDNEY_AT ? labHtml : ''}
+        ${sec.pearl ? `<p class="pearl"><strong>${sec.pearl.title.replace(/([^?!.])$/, '$1.')}</strong> ${formatCloze(sec.pearl.body)}</p>` : ''}
+        ${sec.cite ? `<p class="sec-source">Source: ${sec.cite}</p>` : ''}
         ${renderRecallHtml(RECALL, unit.id, idx)}
       </section>
     `;
   }).join('');
 
   const outcomesHtml = (unit.learningOutcomes || []).length ? `
-    <div class="callout-card" style="padding:12px 16px">
-      <div class="callout-title" style="color:var(--accent)">2026–27 Learning Outcomes</div>
-      <ul class="note-bullets" style="font-size:.88rem;color:var(--ink-secondary)">
-        ${unit.learningOutcomes.map(o => `<li>${o}</li>`).join('')}
-      </ul>
-    </div>
-  ` : '';
+    <details class="fold">
+      <summary>What you should be able to do</summary>
+      <ul class="note-bullets">${unit.learningOutcomes.map(o => `<li>${o}</li>`).join('')}</ul>
+    </details>` : '';
 
-  const radarHtml = unit.examRadar ? `
-    <section id="sec-radar">
-      <div class="callout-card is-radar">
-        <div class="callout-title" style="color:var(--accent)">Exam Radar</div>
-        <ul class="note-bullets" style="font-size:.9rem">
-          ${(unit.examRadar.patterns || []).map(p => `<li>${formatCloze(p)}</li>`).join('')}
-        </ul>
-      </div>
-    </section>
-  ` : '';
-
-  const schematicHtml = unit.schematicSvg ? `
-    <div class="note-section">
-      <div class="note-section-head">
-        <h3 class="note-section-title">${unit.schematicTitle || 'Schematic Overview'}</h3>
-      </div>
-      <div class="schematic-frame">${unit.schematicSvg}</div>
-    </div>
-  ` : '';
-
-
-
-  const seniorHtml = (unit.seniorTips || []).length ? `
-    <section class="callout-card is-pearl" id="sec-practical">
-      <div class="callout-title" style="color:var(--ochre)">Practical Tips</div>
-      <ul class="note-bullets" style="font-size:.9rem">
-        ${unit.seniorTips.map(t => `<li>${formatCloze(t)}</li>`).join('')}
-      </ul>
-    </section>
-  ` : '';
-
-  const prevRail = container.querySelector('.chapter-pill-rail');
-  if (prevRail) lastRailScrollLeft = prevRail.scrollLeft;
+  const listSection = (id, title, items) => (items || []).length ? `
+    <section class="note-section" id="${id}">
+      <div class="note-section-head"><h2 class="note-section-title">${title}</h2></div>
+      <ul class="note-bullets">${items.map(t => `<li>${formatCloze(t)}</li>`).join('')}</ul>
+    </section>` : '';
 
   container.innerHTML = `
     <div class="read-progress-track"><div class="read-progress-fill" id="medu-read-prog"></div></div>
-    <div class="course-main">
-      <div class="lecture-pane ${recallHide ? 'recall-hide' : ''}" id="medu-lecture-pane">
-        <div class="lecture-inner" style="max-width:920px">
-          <div class="chapter-pill-rail" role="navigation" aria-label="MEDU1110 Units">
-            ${chapterStripHtml}
-          </div>
-
+    <div class="course-main article-layout">
+      ${renderArticleNavHtml({
+        kind: 'Unit', current: unit.id, sections: unit.sections,
+        topics: UNITS.map(u => ({ id: u.id, no: u.id, title: u.shortTitle })),
+        extras: [['sec-recall', 'Recall summary'], ...(unit.examRadar?.patterns?.length ? [['sec-radar', 'In the exam']] : []), ...(unit.seniorTips?.length ? [['sec-practical', 'Practical tips']] : [])]
+      })}
+      <div class="lecture-pane article ${recallHide ? 'recall-hide' : ''}" id="medu-lecture-pane">
+        <article class="article-inner" id="article-top">
           ${fromHref ? `<div class="lec-eyebrow"><a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a></div>` : ''}
-          <div class="lec-title-row">
-            <span class="lec-title-badge" aria-label="Unit ${unit.id}">${unit.id}</span>
-            <h1 class="lec-title">${unit.title}</h1>
+          <h1 class="lec-title">${unit.title}</h1>
+          <div class="article-tools">
+            <button type="button" class="toc-link" data-toc-open>Contents</button>
+            <button type="button" id="btn-quiz-unit">Practice questions</button>
+            ${split3dTool ? `<button type="button" id="btn-split-3d">3D body</button>` : ''}
+            <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
+            <button type="button" id="btn-export-pdf">Export PDF</button>
           </div>
           <p class="lec-sub">${unit.tagline || ''}</p>
-
-          <div class="sec-jump-strip">
-            <button class="sec-jump-pill" data-jump="#sec-notes">Notes</button>
-            <button class="sec-jump-pill" data-jump="#sec-recall">Recall</button>
-            ${simTool ? `<button class="sec-jump-pill" data-jump="#sec-lab">Lab</button>` : ''}
-            <button class="sec-jump-pill" data-jump="#sec-radar">Exam Radar</button>
-            <button class="sec-jump-pill" data-jump="#sec-practical">Practical</button>
-            ${split3dTool ? `<button class="btn btn-sm btn-secondary" id="btn-split-3d" style="margin-left:auto">Split 3D</button>` : ''}
-            <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" ${split3dTool ? '' : 'style="margin-left:auto"'}>
-              ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
-            </button>
-            <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Export PDF</button>
-            <button class="btn btn-sm btn-primary" id="btn-quiz-unit">Practice Unit ${unit.id}</button>
-          </div>
-
           ${renderRecallPanelHtml(RECALL, unit.id)}
-          ${renderContentsHtml(unit.sections)}
-          ${renderLearnPrimerHtml('medu1110', unit.id)}
-
+          ${renderLearnPrimerHtml('medu1110', unit.id).replace('deep-dive-drawer learn-primer-details', 'fold').replace(/<summary>[\s\S]*?<\/summary>/, '<summary>New to this? Start with the basics</summary>')}
           ${outcomesHtml}
-          ${schematicHtml}
           <div id="sec-notes">${sectionsHtml}</div>
           ${renderRecallSummaryHtml(RECALL, unit.id)}
-          ${inlineLabHtml}
-          ${radarHtml}
-          ${seniorHtml}
+          ${listSection('sec-radar', 'In the exam', unit.examRadar?.patterns)}
+          ${listSection('sec-practical', 'Practical tips', unit.seniorTips)}
           ${renderCrossLinksHtml('medu1110', unit.id)}
           ${renderLecturePagerHtml(UNITS, unit.id, u => `${u.id} · ${u.shortTitle}`)}
-        </div>
+        </article>
       </div>
 
       <aside class="assist-drawer hidden" id="medu-assist-drawer">
@@ -204,48 +136,11 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
   mountRecall(pane, { store, checks: CHECKS, topic: unit.id, onPractice: () => onPracticeUnit(unit.id), onHudUpdate });
 
-  container.querySelectorAll('[data-unit]').forEach(btn => {
-    btn.addEventListener('click', () => onSelectUnit(btn.dataset.unit));
-  });
+  mountArticle(container.querySelector('.article-layout'), { hashBase: `unit/${unit.id}`, onSelect: onSelectUnit });
+  mountExplorables(pane);
+
   container.querySelectorAll('[data-pager-id]').forEach(btn => {
     btn.addEventListener('click', () => onSelectUnit(btn.dataset.pagerId));
-  });
-
-  const rail = container.querySelector('.chapter-pill-rail');
-  const activePill = rail?.querySelector('.ch-pill.is-active');
-  const syncRailFade = (el) => {
-    if (!el) return;
-    el.classList.toggle('fade-left', el.scrollLeft > 4);
-    el.classList.toggle('fade-right', el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  };
-  if (rail) {
-    if (lastRailScrollLeft !== null) {
-      rail.scrollLeft = lastRailScrollLeft;
-      if (activePill) {
-        const left = activePill.offsetLeft;
-        const right = left + activePill.offsetWidth;
-        if (left < rail.scrollLeft + 12 || right > rail.scrollLeft + rail.clientWidth - 12) {
-          const target = Math.max(0, left - (rail.clientWidth - activePill.offsetWidth) / 2);
-          rail.scrollTo({ left: target, behavior: 'smooth' });
-        }
-      }
-    } else if (activePill) {
-      rail.scrollLeft = Math.max(0, activePill.offsetLeft - (rail.clientWidth - activePill.offsetWidth) / 2);
-    }
-    lastRailScrollLeft = rail.scrollLeft;
-    syncRailFade(rail);
-    rail.addEventListener('scroll', () => {
-      lastRailScrollLeft = rail.scrollLeft;
-      syncRailFade(rail);
-    }, { passive: true });
-  }
-
-  container.querySelectorAll('[data-jump]').forEach(b => {
-    b.addEventListener('click', () => {
-      const secId = b.dataset.jump.replace(/^#/, '');
-      try { history.replaceState(null, '', `#unit/${unit.id}/${secId}`); } catch { /* ignore */ }
-      container.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
   });
 
   if (initialSection) {
@@ -266,7 +161,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   activeBlurBtnEl.addEventListener('click', () => {
     recallHide = !recallHide;
     pane.classList.toggle('recall-hide', recallHide);
-    activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
+    activeBlurBtnEl.textContent = recallHide ? 'Show key terms' : 'Hide key terms';
   });
 
   container.querySelector('#btn-export-pdf').addEventListener('click', async () => {
@@ -316,18 +211,15 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   }
 
   const inlineLabBtn = container.querySelector('#btn-inline-lab-toggle');
-  const inlineLab3dBtn = container.querySelector('#btn-inline-lab-3d');
   const inlineLabBody = container.querySelector('#medu-inline-lab-body');
-  if (inlineLab3dBtn && simTool) {
-    inlineLab3dBtn.addEventListener('click', () => onOpenFullTool(`sim:${simTool.simId}`));
-  }
   if (inlineLabBtn && inlineLabBody && simTool) {
     let labOpen = false;
     let labMounted = false;
     inlineLabBtn.addEventListener('click', async () => {
       labOpen = !labOpen;
       inlineLabBody.classList.toggle('hidden', !labOpen);
-      inlineLabBtn.textContent = labOpen ? 'Hide Lab' : 'Launch Lab';
+      inlineLabBtn.textContent = labOpen ? 'Close lab' : 'Open lab';
+      inlineLabBtn.setAttribute('aria-expanded', labOpen);
       inlineLabBtn.className = `btn btn-sm ${labOpen ? 'btn-secondary' : 'btn-primary'}`;
       if (labOpen && !labMounted) {
         labMounted = true;
@@ -340,7 +232,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   if (split3dTool) {
     container.querySelector('#btn-split-3d')?.addEventListener('click', () => openAssist(split3dTool));
-    container.querySelector('#btn-lab-split-3d')?.addEventListener('click', () => openAssist(split3dTool));
   }
 
   container.querySelector('#assist-close-btn').addEventListener('click', async () => {
@@ -365,6 +256,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 }
 
 export function cleanupStudyView() {
+  cleanupArticle();
   if (activeScrollHandler) {
     window.removeEventListener('scroll', activeScrollHandler);
     activeScrollHandler = null;

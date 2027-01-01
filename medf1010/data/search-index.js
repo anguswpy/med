@@ -39,7 +39,7 @@ export const SEARCH_ITEMS = [
       href: `/medf1010/#lecture/${l.id}`
     };
   }),
-  { course: 'medf1010', kind: '2D Lab', badge: 'L01 · Lab', title: 'Blood Bicarbonate Buffer Lab', sub: 'L01 · pH, CO₂ & Renal Compensation', keywords: 'acidosis alkalosis henderson hasselbalch', href: '/medf1010/#lecture/L1?tool=lab2d' },
-  { course: 'medf1010', kind: '2D Lab', badge: 'L03 · Lab', title: 'Enzyme Kinetics & Lineweaver-Burk Lab', sub: 'L03 · Competitive vs Non-Competitive', keywords: 'km vmax inhibitor statin', href: '/medf1010/#lecture/L3?tool=lab2d' },
-  { course: 'medf1010', kind: '2D Lab', badge: 'L06 · Lab', title: 'Lipoprotein Metabolism & LDL Receptor Lab', sub: 'L06 · Chylomicrons, VLDL, LDL & Familial Hypercholesterolemia', keywords: 'hypercholesterolemia ldl hdl statin pcsk9 apob', href: '/medf1010/#lecture/L6?tool=lab2d' }
+  { course: 'medf1010', kind: '2D Lab', badge: 'L01 · Lab', title: 'Blood Bicarbonate Buffer Lab', sub: 'L01 · pH, CO₂ & Renal Compensation', keywords: 'acidosis alkalosis henderson hasselbalch', href: '/medf1010/#lecture/L1/sec-2d' },
+  { course: 'medf1010', kind: '2D Lab', badge: 'L03 · Lab', title: 'Enzyme Kinetics & Lineweaver-Burk Lab', sub: 'L03 · Competitive vs Non-Competitive', keywords: 'km vmax inhibitor statin', href: '/medf1010/#lecture/L3/sec-2d' },
+  { course: 'medf1010', kind: 'Diagram', badge: 'L06 · Diagram', title: 'Lipoprotein Metabolism Diagram', sub: 'L06 · Chylomicrons, VLDL, LDL & Familial Hypercholesterolemia', keywords: 'hypercholesterolemia ldl hdl statin pcsk9 apob', href: '/medf1010/#lecture/L6/sec-svg' }
 ];

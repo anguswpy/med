@@ -52,7 +52,7 @@ export function renderRecallHtml(RECALL, topic, i) {
   const id = recallId(topic, i);
   return `
     <div class="recall" data-check="${id}">
-      <div class="recall-head"><span class="recall-label">From memory</span><span class="recall-status" aria-live="polite"></span></div>
+      <div class="recall-head"><span class="recall-label">Check yourself</span><span class="recall-status" aria-live="polite"></span></div>
       <p class="recall-q">${rich(item[0])}</p>
       <button type="button" class="btn btn-sm btn-secondary" data-reveal aria-expanded="false" aria-controls="${id}-a">Show answer</button>
       <div class="recall-fold" id="${id}-a" inert><div><p class="recall-a">${rich(item[1])}</p>${rateHtml}</div></div>
@@ -82,7 +82,7 @@ export function renderRecallSummaryHtml(RECALL, topic) {
   if (!RECALL[topic]?.length) return '';
   return `
     <section class="note-section recall-summary" id="sec-recall">
-      <h3 class="note-section-title">Recall summary</h3>
+      <div class="note-section-head"><h2 class="note-section-title">Recall summary</h2></div>
       <div class="recall-sum-body" aria-live="polite"></div>
       <div class="recall-actions">
         <button type="button" class="btn btn-sm btn-primary" data-retry hidden></button>
@@ -186,11 +186,12 @@ export function mountRecall(pane, { store, checks, topic, sections, onPractice, 
       el.dataset.state = st;
       el.querySelector('.recall-status').textContent = st === 'due' ? 'Time to recall again' : statusText(store, el.dataset.check);
     });
-    pane.querySelectorAll('.sec-contents-list button').forEach((b, i) => {
+    document.querySelectorAll('.toc-list [data-sec]').forEach((b, k) => {
       let tag = b.querySelector('.sec-state');
-      if (!tag) { tag = document.createElement('span'); tag.className = 'sec-state'; b.append(tag); }
-      tag.dataset.state = states[i] || 'new';
-      tag.textContent = { ok: 'Recalled', due: 'Due', missed: 'Revisit' }[states[i]] || '';
+      if (!tag) { tag = document.createElement('span'); tag.className = 'sec-state'; tag.setAttribute('role', 'img'); b.append(tag); }
+      tag.dataset.state = states[k] || 'new';
+      tag.title = { ok: 'Recalled', due: 'Due again', missed: 'Revisit' }[states[k]] || '';
+      tag.setAttribute('aria-label', tag.title);
     });
 
     panel.querySelector('.recall-count').innerHTML = `<strong>${got} of ${mine.length}</strong> sections recalled`;

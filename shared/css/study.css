@@ -631,7 +631,7 @@
 @media print {
   @page { size: A4; margin: 13mm 12mm; }
   body { background: #fff !important; color: #111 !important; }
-  .med-topbar, .read-progress-track, .chapter-pill-rail, .sec-jump-strip, .sec-contents, .assist-bar, .native-stage-card, .assist-drawer, .bridge-strip, .recall, .recall-panel, .recall-summary {
+  .med-topbar, .read-progress-track, .chapter-pill-rail, .sec-jump-strip, .assist-bar, .native-stage-card, .assist-drawer, .bridge-strip, .recall, .recall-panel, .recall-summary {
     display: none !important;
   }
   .lecture-pane { padding: 0 !important; }
@@ -647,6 +647,7 @@
   background: var(--bg-subtle);
 }
 
+.bridge-title { margin: 0; font-size: 1rem; }
 .bridge-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -697,12 +698,6 @@ html.dark .schematic-frame {
 .view-status { padding: 48px 20px; text-align: center; color: var(--ink-secondary); }
 .lab-slot:empty { min-height: 480px; }
 .note-section { scroll-margin-top: calc(var(--topbar-h) + 22px); }
-.sec-contents { border: 1px solid var(--border-rule); border-radius: var(--radius-md); background: var(--bg-sheet); margin-bottom: 16px; }
-.sec-contents summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; cursor: pointer; font-weight: 600; font-size: .9rem; }
-.sec-contents summary .mono { font-size: .74rem; color: var(--ink-muted); font-weight: 500; }
-.sec-contents-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); padding: 0 8px 8px; }
-.sec-contents-list button { min-height: 44px; padding: 8px; border: 0; border-radius: 6px; background: none; color: var(--ink-secondary); font: inherit; font-size: .88rem; text-align: left; cursor: pointer; }
-.sec-contents-list button:hover { background: var(--bg-ground); color: var(--accent-ink); }
 .med-table {
   width: 100%;
   border-collapse: collapse;
@@ -1688,9 +1683,6 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
 .recall-sum-body p { margin: 0 0 6px; }
 .recall-missed { margin: 0; padding: 0; list-style: none; }
 .recall-missed button { min-height: 36px; padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.sec-contents-list button { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.sec-state { flex: none; font-size: .74rem; color: var(--sage); }
-.sec-state[data-state="missed"], .sec-state[data-state="due"] { color: var(--ochre); }
 @media (pointer: coarse) {
   .recall .btn, .recall-panel .btn, .recall-summary .btn, .recall-missed button { min-height: 44px; padding-inline: 16px; }
   .recall-missed button { padding-inline: 0; }

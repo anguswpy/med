@@ -209,7 +209,7 @@ export function renderKidneySim(containerEl, viewer) {
           </div>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <h3 style="margin:0;font-family:var(--font-display)">Kidney &amp; Nephron Simulator</h3>
           ${state.mode !== 'quiz' ? `
             <select id="ksim-cond" class="lab-select" aria-label="Kidney Condition">

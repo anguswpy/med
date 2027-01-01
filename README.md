@@ -29,3 +29,7 @@ Open `http://127.0.0.1:8100/`.
 
 ## Updating MEDU1110 or MEDF1010 Questions
 After adding or removing questions, run `node scripts/build-question-index.mjs` so the overview counts stay right. Add `--check` to test without writing. The same script checks that each lecture section has one recall question in `data/recall.js`, in section order.
+
+## Lecture pages
+
+MEDU1110 and MEDF1010 lectures read like an encyclopedia article. `shared/js/article.js` draws the contents list (left side on a computer, slide-in panel on a phone), `shared/css/article.css` holds the layout, and `shared/js/explorables.js` holds the interactive figures. Each course's `js/study-view.js` says which section a figure, model or diagram sits in.

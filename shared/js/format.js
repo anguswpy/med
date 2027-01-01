@@ -173,15 +173,3 @@ export function renderSectionTablesHtml(sec) {
       </table>
     </div>`).join('');
 }
-
-// Tap-to-open list of the sections in one lecture
-export function renderContentsHtml(sections = []) {
-  if (sections.length < 3) return '';
-  return `
-    <details class="sec-contents">
-      <summary>In this lecture <span class="mono">${sections.length} sections</span></summary>
-      <div class="sec-contents-list">
-        ${sections.map((s, i) => `<button type="button" data-jump="#note-${i + 1}">${s.title}</button>`).join('')}
-      </div>
-    </details>`;
-}

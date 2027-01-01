@@ -1134,12 +1134,22 @@ function _renderUrogenitalLab(containerEl, viewer) {
 
 /* ---------------- Live Animated Waveform Canvases ---------------- */
 
+// Match the drawing size to the size on screen so the trace is not stretched or blurred
+function fitCanvas(canvas) {
+  const W = canvas.clientWidth || 280;
+  const H = canvas.clientHeight || canvas.height;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  return { ctx, W, H };
+}
+
 function _startCvCanvas(canvas, state, cond) {
   if (!canvas) return;
   if (waveRaf) cancelAnimationFrame(waveRaf);
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width;
-  const H = canvas.height;
+  const { ctx, W, H } = fitCanvas(canvas);
   let phase = 0;
 
   const ecg = (p) => {
@@ -1225,9 +1235,7 @@ function _startCvCanvas(canvas, state, cond) {
 function _startRespCanvas(canvas, cond) {
   if (!canvas) return;
   if (waveRaf) cancelAnimationFrame(waveRaf);
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width;
-  const H = canvas.height;
+  const { ctx, W, H } = fitCanvas(canvas);
   let phase = 0;
 
   const draw = () => {
@@ -1258,9 +1266,7 @@ function _startRespCanvas(canvas, cond) {
 function _startNervCanvas(canvas, state, drug) {
   if (!canvas) return;
   if (waveRaf) cancelAnimationFrame(waveRaf);
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width;
-  const H = canvas.height;
+  const { ctx, W, H } = fitCanvas(canvas);
   let pos = 0;
 
   const draw = () => {

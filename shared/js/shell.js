@@ -358,7 +358,7 @@ export function renderCrossLinksHtml(courseId, topicId) {
   if (!links.length) return '';
   const cards = links.map(l => `
     <a class="bridge-card" href="${l.href}">
-      <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--accent);font-weight:600">
+      <div style="font-size:.78rem;color:var(--ink-muted)">
         ${l.tag}
       </div>
       <div style="font-weight:600;font-size:.9rem;margin:2px 0">${l.label}</div>
@@ -368,9 +368,7 @@ export function renderCrossLinksHtml(courseId, topicId) {
 
   return `
     <section class="bridge-strip">
-      <div style="font-family:var(--font-mono);font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-secondary)">
-        Related Cross-Course Topics
-      </div>
+      <h2 class="bridge-title">Related in other courses</h2>
       <div class="bridge-grid">${cards}</div>
     </section>
   `;
