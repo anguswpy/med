@@ -160,7 +160,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
   keyHandler = (e) => {
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-    if (e.key.toLowerCase() === 'b' && activePaneEl) {
+    if (e.key.toLowerCase() === 'b' && !e.metaKey && !e.ctrlKey && !e.altKey && activePaneEl) {
       recallHide = !recallHide;
       activePaneEl.classList.toggle('recall-hide', recallHide);
       if (activeBlurBtnEl) activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';

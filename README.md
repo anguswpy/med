@@ -3,8 +3,14 @@
 Unified, lecture-notes-first & exam-oriented medical study platform for **CUHK MBChB** courses, combining structured study sheets, FSRS-4.5 active recall, past-paper & SAQ studios, interactive 3D anatomy/molecular models, and physiological simulators.
 
 ## Courses
-- **`/medu1110/` — MEDU1110 Systemic Anatomy**: 8 units (00–07), Exam Radar & Cut Watch, 110+ exam-authentic MCQs, 16 SAQs, 16 Pathway Sequencers, Practical Checklists, Z-Anatomy 3D Atlas with clipping slicer & CT slab, 8 Organ Simulators, and 3D Recall.
-- **`/medf1010/` — MEDF1010 Health Sciences I**: 12 lectures (L01–L12), Exam Breakdown (L01–L05 Pre-Midterm Core vs L06–L12 High-Yield SAQ Pool), Tutorial Cases, ~991+ FSRS Drill & SAQ items, 16 procedural 3D molecular/cellular scenes, 4 interactive 2D labs, and 12 Chapter Mastery Studios.
+- **`/medu1110/` — MEDU1110 Systemic Anatomy**: 8 units (00–07), Exam Radar & Cut Watch, 138 exam-authentic MCQs, 25 SAQs, 24 Pathway Sequencers, Practical Checklists, Z-Anatomy 3D Atlas with clipping slicer & CT slab, 8 Organ Simulators, and 3D Recall.
+- **`/medf1010/` — MEDF1010 Health Sciences I**: 12 lectures (L01–L12), Exam Breakdown (L01–L05 Pre-Midterm Core vs L06–L12 High-Yield SAQ Pool), Tutorial Cases, 516 practice items (76 MCQs, 440 recall & SAQ), 16 procedural 3D molecular/cellular scenes, 4 interactive 2D labs, and 12 Chapter Mastery Studios.
+- **`/medf1041/` — MEDF1041 Interprofessional Healthcare I**: 8 modules, 7 clinical labs, 146 MCQs, 38 flashcards.
+- **`/medu1140/` — MEDU1140 Bioethics I**: bioethics modules and 7 cases.
+- **`/medf1012/` — MEDF1012**: 65 MCQs, 11 SAQs, physiology labs.
+- **`/medu1131/` — MEDU1131**: 32 MCQs, 6 SAQs, histology spot items and look-alikes.
+- **`/ugea1881/` — UGEA1881 Everyday Chinese Medicine**: 70 past-paper MCQs and 8 mocks.
+- **`/medf1042/` — MEDF1042**: course outline.
 
 ## Launch Locally
 Double-click `Launch MED Hub.command` or run:

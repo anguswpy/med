@@ -60,12 +60,13 @@ export function exportAllProgress() {
 
 export function importAllProgress(jsonStr) {
   const data = JSON.parse(jsonStr);
+  if (!data || typeof data !== 'object' || !data.courses || typeof data.courses !== 'object') {
+    throw new Error('This file is not a CUHK MED progress export.');
+  }
   if (data.settings) updateSettings(data.settings);
-  if (data.courses && typeof data.courses === 'object') {
-    for (const [k, v] of Object.entries(data.courses)) {
-      if (k.startsWith('med_progress_v2_')) {
-        localStorage.setItem(k, JSON.stringify(v));
-      }
+  for (const [k, v] of Object.entries(data.courses)) {
+    if (k.startsWith('med_progress_v2_') && v && typeof v === 'object' && !Array.isArray(v)) {
+      localStorage.setItem(k, JSON.stringify(v));
     }
   }
 }
@@ -75,7 +76,7 @@ export function clearAllData() {
     const toRemove = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && (k === SETTINGS_KEY || k === 'medf1010_theme' || k === 'med_last_visit_v1' || k === 'med_recent_searches_v1' || k.startsWith('med_progress_v2_') || k.startsWith('medu1110_') || k.startsWith('medf1010_'))) {
+      if (k && (k === SETTINGS_KEY || k === 'medf1010_theme' || k === 'med_last_visit_v1' || k === 'med_recent_searches_v1' || k.startsWith('med_progress_v2_') || /^(med[uf]1\d{3}|ugea1881)_/.test(k))) {
         toRemove.push(k);
       }
     }

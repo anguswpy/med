@@ -5,9 +5,14 @@ const FSRS_W = [0.4072, 1.1829, 3.1262, 15.4722, 7.2102, 0.5316, 1.0651, 0.0234,
 const DECAY = -0.5;
 const FACTOR = 19 / 81;
 
-function todayStr() {
+function dayStr(offset) {
   const d = new Date();
+  d.setDate(d.getDate() + offset);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function todayStr() {
+  return dayStr(0);
 }
 
 function defaultState() {
@@ -30,6 +35,10 @@ export class CourseStore {
     this.storageKey = storageKey;
     this.legacyKey = legacyKey;
     this.state = this.load();
+    // Another tab saved this course: take its copy so the two tabs do not overwrite each other.
+    window.addEventListener?.('storage', e => {
+      if (e.key === this.storageKey && e.newValue) this.state = this.load();
+    });
   }
 
   load() {
@@ -39,6 +48,7 @@ export class CourseStore {
         const parsed = JSON.parse(raw);
         const st = { ...defaultState(), ...parsed, settings: { ...defaultState().settings, ...(parsed.settings || {}) } };
         if (st.xpDate !== todayStr()) { st.xpToday = 0; st.xpDate = todayStr(); }
+        if (![todayStr(), dayStr(-1)].includes(st.lastActiveDate)) st.streakDays = 0;
         return st;
       }
       if (this.legacyKey) {
@@ -55,7 +65,8 @@ export class CourseStore {
   }
 
   save() {
-    try { localStorage.setItem(this.storageKey, JSON.stringify(this.state)); } catch { /* ignore */ }
+    try { localStorage.setItem(this.storageKey, JSON.stringify(this.state)); }
+    catch (err) { console.warn('Progress could not be saved', err); }
   }
 
   reset() {
@@ -68,9 +79,7 @@ export class CourseStore {
     if (this.state.xpDate !== t) { this.state.xpToday = 0; this.state.xpDate = t; }
     this.state.xpToday += amount;
     if (this.state.lastActiveDate !== t) {
-      const y = new Date(Date.now() - 86400000);
-      const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
-      this.state.streakDays = this.state.lastActiveDate === yStr ? (this.state.streakDays || 0) + 1 : 1;
+      this.state.streakDays = this.state.lastActiveDate === dayStr(-1) ? (this.state.streakDays || 0) + 1 : 1;
       this.state.lastActiveDate = t;
     }
     this.save();
@@ -91,7 +100,8 @@ export class CourseStore {
       const r = Math.pow(1 + FACTOR * elapsedDays / Math.max(0.1, prev.s), DECAY);
       d = Math.min(10, Math.max(1, prev.d - FSRS_W[6] * (rating - 3)));
       if (rating === 1) {
-        s = Math.max(0.1, FSRS_W[11] * Math.pow(d, -FSRS_W[12]) * (Math.pow(prev.s + 1, FSRS_W[13]) - 1) * Math.exp(FSRS_W[14] * (1 - r)));
+        // A lapse never lengthens the interval
+        s = Math.max(0.1, Math.min(prev.s, FSRS_W[11] * Math.pow(d, -FSRS_W[12]) * (Math.pow(prev.s + 1, FSRS_W[13]) - 1) * Math.exp(FSRS_W[14] * (1 - r))));
         lapses = (prev.lapses || 0) + 1;
       } else {
         const hardPen = rating === 2 ? FSRS_W[15] : 1;

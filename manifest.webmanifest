@@ -15,8 +15,8 @@
       "purpose": "any"
     },
     {
-      "src": "/shared/assets/cuhk-med-logo.png",
-      "sizes": "192x192",
+      "src": "/shared/assets/cuhk-med-favicon.png",
+      "sizes": "256x256",
       "type": "image/png"
     }
   ]

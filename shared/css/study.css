@@ -776,14 +776,12 @@ html.dark .schematic-frame {
 }
 .hub-kpi-lbl {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
 }
 
 .course-feature-card {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--bg-sheet)) 0%, var(--bg-sheet) 36%);
+  background: var(--bg-sheet);
   border: 1px solid var(--border-rule);
   border-top: 3px solid var(--accent);
   border-radius: 14px;
@@ -845,13 +843,18 @@ html.dark .schematic-frame {
 .filter-row + .filter-row {
   border-top: 1px solid var(--border-rule);
 }
+/* Base layout for every course's practice page; course.css may override it. */
+.practice-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
 .filter-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   min-width: 68px;
 }
 

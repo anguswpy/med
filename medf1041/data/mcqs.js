@@ -1,4 +1,4 @@
-// MEDF1041 MCQ Bank (136 questions) & 25/26 Exam Blueprint
+// MEDF1041 MCQ Bank (146 questions) & 25/26 Exam Blueprint
 export const EXAM_BLUEPRINT = [
   {
     "id": "L5",
@@ -648,12 +648,12 @@ export const MCQS = [
     "q": "In the WHO Framework for Action on IPE and Collaborative Practice, what directly connects Interprofessional Education to Collaborative Practice?",
     "options": [
       "A fragmented health system",
-      "A collaborative practice-ready health workforce",
+      "Post-discharge follow-up calls",
       "Local health needs alone",
       "Autonomous specialty training",
-      "Post-discharge follow-up calls"
+      "A collaborative practice-ready health workforce"
     ],
-    "ans": 1,
+    "ans": 4,
     "takeaway": "IPE produces a \"collaborative practice-ready health workforce\", which then enables Collaborative Practice (Rev. S4).",
     "why": "Follow the diagonal arrow: Fragmented system → IPE → Practice-ready workforce → Collaborative practice → Optimal services."
   },
@@ -665,12 +665,12 @@ export const MCQS = [
     "q": "A newly formed MEDF1041 group is arguing over differing work styles and deadlines. According to Tuckman’s model, which stage are they in and why does it matter?",
     "options": [
       "Forming — the easiest stage focused on celebrating completion.",
-      "Storming — the most critical and challenging stage requiring early conflict resolution.",
       "Norming — where roles are permanently fixed without friction.",
+      "Storming — the most critical and challenging stage requiring early conflict resolution.",
       "Performing — where team members first learn each other’s names.",
       "Adjourning — where ground rules and strategy are first drafted."
     ],
-    "ans": 1,
+    "ans": 2,
     "takeaway": "Storming is the most critical and challenging stage; conflicts must be addressed early to stay on pace (Rev. S6).",
     "why": "Forming sets goals/rules; Norming settles roles (polls help); Performing hits peak alignment."
   },
@@ -716,12 +716,12 @@ export const MCQS = [
     "q": "A medical student searches Ovid MEDLINE for \"gynecological cancer\" and checks \"Focus\" on the MeSH term. What effect does this have?",
     "options": [
       "Includes all narrower subtypes of gynecological cancer automatically.",
-      "Limits results to articles where the MeSH term is considered the major point.",
-      "Switches the search from MeSH vocabulary to free-text keywords.",
       "Combines multiple MeSH terms using the Boolean OR operator.",
+      "Switches the search from MeSH vocabulary to free-text keywords.",
+      "Limits results to articles where the MeSH term is considered the major point.",
       "Excludes all articles published before 2020 automatically."
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Focus narrows your search to articles where that MeSH heading is the major point (Rev. S7).",
     "why": "Explode widens to narrower child terms; Focus narrows to major-point articles."
   },
@@ -732,13 +732,13 @@ export const MCQS = [
     "source": "Hot · Rev. S7",
     "q": "In Ovid MEDLINE, which symbols are used for keyword truncation (e.g. searching \"therap*\" for therapy, therapeutic, therapies)?",
     "options": [
-      "# or @",
       "* or $",
+      "# or @",
       "% or &",
       "! or ?",
       "+ or ~"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Ovid MEDLINE uses * or $ for truncation (Rev. S7).",
     "why": "Look right under \"Enter keyword or phrase (* or $ for truncation)\" on Slide 7."
   },
@@ -767,12 +767,12 @@ export const MCQS = [
     "q": "In the Thomas-Kilmann model, which style sits at the centre with moderate assertiveness and moderate cooperativeness (\"Let’s find the middle ground\")?",
     "options": [
       "Collaborating",
-      "Compromising",
-      "Accommodating",
       "Competing",
+      "Accommodating",
+      "Compromising",
       "Avoiding"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Compromising sits in the middle (\"Let’s find the middle ground\" / quoted \"WIN:WIN\") (Rev. S10).",
     "why": "Collaborating is top-right (high both) for true unquoted WIN:WIN."
   },
@@ -800,13 +800,13 @@ export const MCQS = [
     "source": "Hot · Rev. S12",
     "q": "Your course tutor emails detailed comments on your group draft. Under post-communication etiquette, what is expected?",
     "options": [
-      "No reply is needed unless you disagree with the tutor’s comments.",
       "Send a simple acknowledgement reply (e.g. \"Thank you for your feedback\").",
+      "No reply is needed unless you disagree with the tutor’s comments.",
       "Wait two weeks until final submission before replying.",
       "React immediately with a defensive rebuttal if comments are unfavourable.",
       "Reply via casual WhatsApp even though feedback was sent by email."
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Always send a simple acknowledgement reply to feedback; ignoring it is unprofessional and rude (Rev. S12).",
     "why": "Also avoid reacting impulsively to unfavourable replies."
   },
@@ -903,12 +903,12 @@ export const MCQS = [
     "q": "Where should a clinician place the stethoscope diaphragm to auscultate an adult’s apical pulse?",
     "options": [
       "2nd intercostal space at the right sternal border",
-      "5th intercostal space just medial to the mid-clavicular line",
+      "Over the carotid triangle lateral to the trachea",
       "Medially in the antecubital space of the arm",
       "Thumb side of the inner aspect of the wrist",
-      "Over the carotid triangle lateral to the trachea"
+      "5th intercostal space just medial to the mid-clavicular line"
     ],
-    "ans": 1,
+    "ans": 4,
     "takeaway": "Apical pulse = apex of heart at the 5th intercostal space, just medial to the mid-clavicular line (Rev. S17).",
     "why": "Antecubital space = Brachial pulse; thumb side of inner wrist = Radial pulse."
   },
@@ -988,12 +988,12 @@ export const MCQS = [
     "q": "Before discharging an elderly patient on 6 new medications, the nurse asks the patient and caregiver to explain the dosing schedule and red-flag symptoms in their own words. Which transition strategy is this?",
     "options": [
       "Early Discharge Planning",
-      "Teach-Back Method",
       "Shared Digital Records (eHealth)",
+      "Teach-Back Method",
       "Post-Discharge Follow-Up Call",
       "Provider-to-provider audit"
     ],
-    "ans": 1,
+    "ans": 2,
     "takeaway": "Teach-Back validates patient and caregiver comprehension of complex medication schedules and red flags (Rev. S20).",
     "why": "Simply handing out a leaflet does not confirm understanding."
   },
@@ -1005,12 +1005,12 @@ export const MCQS = [
     "q": "As part of seamless care transition, within what timeframe should a structured post-discharge follow-up phone call be conducted?",
     "options": [
       "Within 6 hours",
-      "Within 48 hours",
-      "Within 7 days",
       "Within 14 days",
+      "Within 7 days",
+      "Within 48 hours",
       "Within 30 days"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Conduct structured phone follow-ups within 48 hours post-discharge (Rev. S20).",
     "why": "Early 48-hour outreach catches dosing errors and symptom red flags before A&E bounce-back."
   },
@@ -1021,13 +1021,13 @@ export const MCQS = [
     "source": "Hot · Rev. S21",
     "q": "A patient with a common cold has aversion to cold, clear thin phlegm, no sweating, thin white tongue coating, and a floating tight pulse. How does TCM diagnose and treat this?",
     "options": [
-      "Heat syndrome — remove the heat",
       "Cold syndrome — expel the cold",
+      "Heat syndrome — remove the heat",
       "Deficiency of blood — supplement blood",
       "Qi excess — prescribe paracetamol",
       "Same herbal formula as yellow-phlegm cold"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Clear thin phlegm + no sweating + thin white tongue + floating tight pulse = Cold syndrome → Expel cold (同病異治, Rev. S21).",
     "why": "Heat syndrome has fever, sore throat, yellow thick phlegm, sweating, thin yellow coating, and floating rapid pulse."
   },
@@ -1039,12 +1039,12 @@ export const MCQS = [
     "q": "Two patients — one with anemia (treated with iron in WM) and one with amenorrhea (treated with hormones in WM) — both receive \"supplement blood\" therapy in TCM for Blood Deficiency. Which principle is illustrated?",
     "options": [
       "Same disease, different treatment (同病異治)",
-      "Different disease, same treatment (異病同治)",
-      "Standardised linear treatment",
       "Complementary side-effect reduction",
+      "Standardised linear treatment",
+      "Different disease, same treatment (異病同治)",
       "Preventive epidemiology"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Different Western diseases sharing the same TCM syndrome receive the same treatment — 異病同治 (Rev. S22).",
     "why": "Common cold split into Heat vs Cold is 同病異治; Anemia + Amenorrhea unified as Blood Deficiency is 異病同治."
   },
@@ -1089,13 +1089,13 @@ export const MCQS = [
     "source": "Hot · Rev. S26",
     "q": "Under WHO hand hygiene technique rules for staff with direct patient contact, which statement is CORRECT?",
     "options": [
-      "Artificial fingernails are acceptable if covered by sterile gloves.",
       "Natural fingernails should be kept short with tips < 0.5 cm.",
+      "Artificial fingernails are acceptable if covered by sterile gloves.",
       "Wrist-watches may be worn during hand rubbing if waterproof.",
       "Palms are the most frequently missed area during hand decontamination.",
       "Nail extenders are permitted as long as alcohol rub is used."
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Keep natural nails short (< 0.5 cm), prohibit artificial nails/extenders, and remove rings, watches & bracelets (Rev. S26).",
     "why": "Fingertips (not palms) are the most frequently missed area."
   },
@@ -1124,12 +1124,12 @@ export const MCQS = [
     "q": "Which hand technique is CORRECT during adult chest compressions?",
     "options": [
       "Press flat palms with fingers resting firmly across the ribs.",
-      "Use the heel of the hands with interlocked fingers kept off the chest wall.",
+      "Maintain slight downward pressure between beats to keep rhythm.",
       "Lift both hands completely off the sternum during every upstroke.",
       "Bend the elbows slightly to absorb force during each compression.",
-      "Maintain slight downward pressure between beats to keep rhythm."
+      "Use the heel of the hands with interlocked fingers kept off the chest wall."
     ],
-    "ans": 1,
+    "ans": 4,
     "takeaway": "Use the heel of the hands, interlock fingers off the chest wall, keep arms straight, stay on sternum during upstroke, and allow full recoil (Rev. S29).",
     "why": "Leaning prevents full chest recoil; lifting hands off sternum risks losing proper placement."
   },
@@ -1158,12 +1158,12 @@ export const MCQS = [
     "q": "Which pair of advanced therapies is highlighted as requiring close teamwork between biomedical scientists, clinicians, lab professionals, and geneticists?",
     "options": [
       "Electrotherapy and dry needling",
-      "CAR-T and gene therapy",
       "DASH diet and motivational interviewing",
+      "CAR-T and gene therapy",
       "Acupuncture and herbal decoctions",
       "Tympanic thermometry and pulse oximetry"
     ],
-    "ans": 1,
+    "ans": 2,
     "takeaway": "CAR-T and gene therapy are flagship bench-to-bedside advanced therapies requiring strict QC, ethics & long-term monitoring (Rev. S32).",
     "why": "Biomedical scientists translate disease mechanisms into advanced therapies."
   },
@@ -1192,12 +1192,12 @@ export const MCQS = [
     "q": "An occupational therapist designs a sensory integration and fine-motor play program for a 6-year-old with autism, and a work-hardening ergonomic plan for an injured factory worker. Which two OT domains are shown?",
     "options": [
       "Mental Health and Medical/Geriatric Rehab",
-      "Child & Adolescent and Work Rehabilitation",
-      "Physical Rehab and Cardiopulmonary Care",
       "Work Rehab and Community Geriatric Assessment",
+      "Physical Rehab and Cardiopulmonary Care",
+      "Child & Adolescent and Work Rehabilitation",
       "Medical Social Work and Physical Rehab"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Autism/sensory integration/play = Child & Adolescent; work hardening/ergonomics = Work Rehabilitation (Rev. S34).",
     "why": "OT spans 5 domains: Mental Health, Physical, Medical/Geriatric, Work, and Child & Adolescent."
   },
@@ -1225,13 +1225,13 @@ export const MCQS = [
     "source": "Hot · Rev. S37",
     "q": "When a patient is admitted to a ward and referred to a Medical Social Worker, which issue is specifically screened during the Risk Assessment step?",
     "options": [
-      "Mid-upper arm circumference and lipid profile",
       "Suicidal ideation and family violence",
+      "Mid-upper arm circumference and lipid profile",
       "Electrotherapy and dry needling suitability",
       "Antibiotic allergy and renal clearance",
       "Blood pressure and oxygen saturation"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "MSW Risk Assessment screens for suicidal ideation and family violence, escalating to CP/PSY when needed (Rev. S37).",
     "why": "Ward flow: Psychosocial assessment → Risk assessment → Emotional support/Counseling → Tangible services/discharge."
   },
@@ -1260,12 +1260,12 @@ export const MCQS = [
     "q": "How does \"transdisciplinary\" collaboration differ from \"interdisciplinary\" collaboration?",
     "options": [
       "Transdisciplinary teams exclude patients and societal partners from planning.",
-      "Transdisciplinary teams collaborate across disciplines AND include societal partners to create new knowledge/solutions.",
-      "Interdisciplinary teams never share methods across professions.",
       "Transdisciplinary teams only exist in laboratory research.",
+      "Interdisciplinary teams never share methods across professions.",
+      "Transdisciplinary teams collaborate across disciplines AND include societal partners to create new knowledge/solutions.",
       "Both terms mean professionals work strictly independently in parallel."
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Transdisciplinary extends beyond integrating disciplines by actively including societal partners to co-create new solutions.",
     "why": "Interdisciplinary integrates knowledge/methods across disciplines; transdisciplinary brings in societal partners too."
   },
@@ -1276,13 +1276,13 @@ export const MCQS = [
     "source": "Edge · L1",
     "q": "Which type of epidemiologist is primarily responsible for responding rapidly to urgent public health outbreaks in the community?",
     "options": [
-      "Applied epidemiologist",
       "Field epidemiologist",
+      "Applied epidemiologist",
       "Molecular epidemiologist",
       "Pharmaco-epidemiologist",
       "Dental epidemiologist"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Field epidemiologists respond to urgent public health issues/outbreaks; applied epidemiologists develop health policies and measures.",
     "why": "High-yield distinction from Lecture 1 Public Health notes."
   },
@@ -1311,12 +1311,12 @@ export const MCQS = [
     "q": "Which sequence correctly orders the four stages of conflict communication management?",
     "options": [
       "Resolution → Containment → Prevention → De-escalation",
-      "Prevention → Containment → De-escalation → Resolution",
+      "Forming → Storming → Norming → Adjourning",
       "De-escalation → Prevention → Resolution → Containment",
       "Containment → Resolution → Prevention → De-escalation",
-      "Forming → Storming → Norming → Adjourning"
+      "Prevention → Containment → De-escalation → Resolution"
     ],
-    "ans": 1,
+    "ans": 4,
     "takeaway": "Conflict management flows: Prevention → Containment → De-escalation → Resolution.",
     "why": "Also state emotions objectively and write messages as if anyone could read them."
   },
@@ -1328,12 +1328,12 @@ export const MCQS = [
     "q": "Two drugs with nearly identical names (e.g. hydralazine vs. hydroxyzine) cause a ward communication mix-up. What acronym describes these drugs and what visual strategy reduces confusion?",
     "options": [
       "SBAR drugs; italic font",
-      "LASA drugs; TALL man lettering",
       "ANTT drugs; bold underlines",
+      "LASA drugs; TALL man lettering",
       "CGAT drugs; colour-blind labels",
       "MeSH drugs; truncation symbols"
     ],
-    "ans": 1,
+    "ans": 2,
     "takeaway": "LASA = Look-Alike Sound-Alike drugs; TALL man lettering (e.g. hydrALAzine vs hydrOXYzine) highlights differing syllables.",
     "why": "Key communication barrier & medication safety link across L3 and L5."
   },
@@ -1345,12 +1345,12 @@ export const MCQS = [
     "q": "When inserting an electronic tympanic thermometer probe to straighten the ear canal, how should the pinna be pulled in an ADULT versus a child under 3 years old?",
     "options": [
       "Adult: down & back; Child <3: up & back",
-      "Adult: up, back & out; Child <3: down, back & out",
-      "Both adult and child <3: straight forward",
       "Adult: straight down; Child <3: straight up",
+      "Both adult and child <3: straight forward",
+      "Adult: up, back & out; Child <3: down, back & out",
       "Never touch the pinna in either age group"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Adult pinna = Up, Back, Out; Child <3 years = Down, Back, Out.",
     "why": "Anatomical orientation of the external auditory canal changes after age 3."
   },
@@ -1361,13 +1361,13 @@ export const MCQS = [
     "source": "Edge · L4",
     "q": "Why should you NEVER use your thumb to palpate a patient’s radial pulse?",
     "options": [
-      "The thumb cannot detect pressures below 100 mmHg.",
       "The thumb has its own prominent pulse artery that can be mistaken for the patient’s pulse.",
+      "The thumb cannot detect pressures below 100 mmHg.",
       "The thumb blocks arterial blood flow even with light touch.",
       "The thumb is too cold and causes reflex vasoconstriction.",
       "Only the little finger has adequate tactile receptors."
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Use the pads of the index, middle, and ring fingers — NEVER the thumb (it has its own palpable pulse).",
     "why": "Also avoid excessive pressure which obliterates downstream radial blood flow."
   },
@@ -1413,12 +1413,12 @@ export const MCQS = [
     "q": "Which statement accurately describes Hong Kong’s first Chinese Medicine Hospital?",
     "options": [
       "Located in Sha Tin and operated exclusively as a Western hospital.",
-      "Located in Tseung Kwan O, predominantly CM with WM collaboration for clinical care, training, and research.",
-      "Offers only outpatient herbal dispensing with no inpatient beds.",
       "Prohibits collaboration with Western medicine specialists.",
+      "Offers only outpatient herbal dispensing with no inpatient beds.",
+      "Located in Tseung Kwan O, predominantly CM with WM collaboration for clinical care, training, and research.",
       "Operated solely as a private cosmetic clinic."
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "HK’s Chinese Medicine Hospital in Tseung Kwan O (operated with HKBU) is predominantly CM while collaborating with WM in service, training & research.",
     "why": "Part of HK’s major CM infrastructure alongside the 18 CMCTRs."
   },
@@ -1463,13 +1463,13 @@ export const MCQS = [
     "source": "Edge · L6",
     "q": "What is the key difference between \"asepsis\" and \"sterility\"?",
     "options": [
-      "Asepsis eliminates all microbes; sterility only removes bacteria.",
       "Asepsis means absence of pathogens; sterility means complete elimination of ALL microorganisms.",
+      "Asepsis eliminates all microbes; sterility only removes bacteria.",
       "Sterility is only used for handwashing; asepsis is only for surgery.",
       "Both terms mean reducing microbes by 50%.",
       "Asepsis applies only to viruses; sterility applies only to fungi."
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Asepsis = absence of pathogens; Sterility = complete elimination of ALL microorganisms (used in invasive high-risk procedures).",
     "why": "Medical asepsis reduces transmission; surgical asepsis eliminates all microorganisms in the sterile area."
   },
@@ -1532,12 +1532,12 @@ export const MCQS = [
     "q": "An unconscious adult has a palpable carotid pulse but is NOT breathing (respiratory arrest). What is the correct management?",
     "options": [
       "Start 30:2 chest compressions immediately.",
-      "Give rescue breaths only (no chest compressions) and recheck pulse (<10s) every 2 minutes.",
+      "Wait 5 minutes to see if spontaneous breathing returns.",
       "Place in recovery position and do not give breaths.",
       "Deliver an immediate AED shock before checking breathing.",
-      "Wait 5 minutes to see if spontaneous breathing returns."
+      "Give rescue breaths only (no chest compressions) and recheck pulse (<10s) every 2 minutes."
     ],
-    "ans": 1,
+    "ans": 4,
     "takeaway": "Pulse present + no breathing = Respiratory arrest → deliver rescue breaths (1 every 6s) WITHOUT compressions, rechecking pulse every 2 min.",
     "why": "Chest compressions are only for cardiac arrest (absent pulse)."
   },
@@ -1549,12 +1549,12 @@ export const MCQS = [
     "q": "When placing an unconscious but breathing patient into the recovery position, which direction should you roll them?",
     "options": [
       "Away from you",
-      "Towards you",
       "Flat onto their stomach (prone)",
+      "Towards you",
       "Upright into a sitting position",
       "Direction does not matter"
     ],
-    "ans": 1,
+    "ans": 2,
     "takeaway": "Roll the patient TOWARDS you so you maintain full control of their body and airway, reducing obstruction/aspiration risk.",
     "why": "Key practical safety point from Lecture 7 CPR."
   },
@@ -1566,12 +1566,12 @@ export const MCQS = [
     "q": "Which statement about direct access (self-referral) to physiotherapy in Hong Kong is accurate?",
     "options": [
       "Hong Kong has always allowed unlimited direct access without a doctor’s referral.",
-      "Traditionally required a doctor’s referral (except emergencies), with recent legislation (July 2025) introducing limited direct access for faster care.",
-      "Direct access increases hospital burden and healthcare costs.",
       "Direct access allows physiotherapists to prescribe oral steroids.",
+      "Direct access increases hospital burden and healthcare costs.",
+      "Traditionally required a doctor’s referral (except emergencies), with recent legislation (July 2025) introducing limited direct access for faster care.",
       "Direct access applies only to hospital ICU inpatients."
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "HK introduced limited direct access (16/7/2025) to enable timelier physiotherapy, better outcomes, lower hospital burden, and reduced cost.",
     "why": "High-yield Hong Kong healthcare policy point from Lecture 8."
   },
@@ -1582,13 +1582,13 @@ export const MCQS = [
     "source": "Edge · L8",
     "q": "A high-risk elderly patient living in an old-age home needs ongoing nutrition support. Which two community teams on Rev. Slide 36 do dietitians work through?",
     "options": [
-      "DECC and IFSC",
       "CGAT (Community Geriatric Assessment Team) and ICM (Integrated Care Model)",
+      "DECC and IFSC",
       "ICCMW and NEC",
       "ANTT and SBAR",
       "Ovid and MeSH"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Dietitians work through CGAT & ICM to support high-risk elders in old-age homes and home-dwelling settings (Rev. S36).",
     "why": "DECC/NEC/IFSC/ICCMW are community social work centres (Rev. S38)."
   },
@@ -1600,12 +1600,12 @@ export const MCQS = [
     "q": "Which statement best captures the two core pillars of healthcare \"professionalism\" emphasized on Revision Slide 2?",
     "options": [
       "Strict obedience to senior doctors and avoiding all interdisciplinary debate.",
-      "Skill, good judgment, and polite behaviour, plus adherence to accepted standards and a code of conduct.",
-      "Holding a postgraduate research degree and publishing clinical trials.",
       "Working independently without consulting patients or allied health colleagues.",
+      "Holding a postgraduate research degree and publishing clinical trials.",
+      "Skill, good judgment, and polite behaviour, plus adherence to accepted standards and a code of conduct.",
       "Memorising all statutory ordinances without clinical training."
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Professionalism combines (1) skill, good judgment & polite behaviour with (2) adherence to accepted standards and a code of conduct (Rev. S2).",
     "why": "Tests core concept recall directly from Rev. S2."
   },
@@ -1616,13 +1616,13 @@ export const MCQS = [
     "source": "Hot Mock · Rev. S3",
     "q": "In the Patient Complexity unifying framework, which outer layer surrounds all five interacting patient domains?",
     "options": [
-      "Hospital governance and billing framework",
       "Socio-political and physical environment",
+      "Hospital governance and billing framework",
       "Genetic and epigenetic baseline",
       "Acute inpatient care pathway",
       "Primary care referral network"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "All 5 patient complexity domains sit inside the overarching Socio-political and physical environment (Rev. S3).",
     "why": "Directly tests the diagram architecture on Rev. S3."
   },
@@ -1651,12 +1651,12 @@ export const MCQS = [
     "q": "In Ovid MEDLINE, what happens when you check \"Explode\" on a MeSH subject heading?",
     "options": [
       "It deletes narrower subheadings from your results.",
-      "It automatically includes all narrower, more specific MeSH terms nested under that heading.",
+      "It excludes randomized controlled trials.",
       "It restricts results to articles where the term is the sole major topic.",
       "It converts your search into a free-text .mp. query.",
-      "It excludes randomized controlled trials."
+      "It automatically includes all narrower, more specific MeSH terms nested under that heading."
     ],
-    "ans": 1,
+    "ans": 4,
     "takeaway": "Explode broadens your search by pulling in all narrower MeSH terms beneath the chosen heading (Rev. S7).",
     "why": "Pairs with Focus (which narrows to major-point articles) — high-yield Ovid trap."
   },
@@ -1719,12 +1719,12 @@ export const MCQS = [
     "q": "Which feature distinguishes the Transactional Model of communication from the Linear Model?",
     "options": [
       "Information flows strictly one-way from sender to passive receiver.",
-      "Both participants simultaneously act as sender and receiver with continuous interdependent feedback.",
       "Noise cannot interfere with message transmission.",
+      "Both participants simultaneously act as sender and receiver with continuous interdependent feedback.",
       "Non-verbal cues are excluded from clinical exchanges.",
       "A single broadcast channel is used without reply."
     ],
-    "ans": 1,
+    "ans": 2,
     "takeaway": "In the Transactional Model, both people are simultaneously speaker and listener with continuous feedback and shared noise/context (Rev. S14).",
     "why": "Classic comparison MCQ directly from Rev. S13–S14."
   },
@@ -1753,12 +1753,12 @@ export const MCQS = [
     "q": "Which factor directly impairs the accuracy of an electronic tympanic thermometer reading?",
     "options": [
       "Checking radial pulse on the opposite arm",
-      "Presence of impacted earwax, a dirty probe lens, or a torn probe cover",
-      "Measuring temperature while the patient is seated upright",
       "Asking the patient to breathe quietly through their nose",
+      "Measuring temperature while the patient is seated upright",
+      "Presence of impacted earwax, a dirty probe lens, or a torn probe cover",
       "Using a newly calibrated thermometer"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Earwax, probe lens cleanliness, and intactness/smoothness of the probe cover are the 3 key tympanic accuracy factors (Rev. S16).",
     "why": "Direct test of Rev. S16 accuracy checklist."
   },
@@ -1820,13 +1820,13 @@ export const MCQS = [
     "source": "Hot Mock · Rev. S21–S22",
     "q": "A patient with a common cold presents with fever, sore throat, yellow sticky phlegm, sweating, and a thin yellow tongue coating. Which TCM syndrome fits best?",
     "options": [
-      "Wind-Cold syndrome",
       "Wind-Heat syndrome",
+      "Wind-Cold syndrome",
       "Blood Deficiency syndrome",
       "Qi Stagnation syndrome",
       "Yang Deficiency syndrome"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Fever + sore throat + yellow sticky phlegm + yellow tongue coating = Wind-Heat syndrome (contrast with Wind-Cold: aversion to cold, clear thin phlegm, white coat) (Rev. S21).",
     "why": "Pairs with hot-25 to test both common-cold syndromes on Rev. S21."
   },
@@ -1838,12 +1838,12 @@ export const MCQS = [
     "q": "A patient taking warfarin for atrial fibrillation asks if they can add blood-circulating Chinese herbs (e.g. Danshen) to boost recovery. What is the key clinical concern?",
     "options": [
       "Complete loss of warfarin absorption causing immediate clotting",
-      "Increased risk of bleeding due to additive anticoagulant / antiplatelet effects",
-      "Sudden severe hypoglycaemia",
       "Permanent renal stone formation within 24 hours",
+      "Sudden severe hypoglycaemia",
+      "Increased risk of bleeding due to additive anticoagulant / antiplatelet effects",
       "No interaction exists between herbal medicine and Western drugs"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Combining blood-circulating Chinese herbs with Western anticoagulants (e.g., warfarin) elevates bleeding risk — always check CM–WM herb–drug interactions (Rev. S23, 25/26 Q9).",
     "why": "Reinforces 25/26 Q9 in a realistic clinical scenario."
   },
@@ -1871,13 +1871,13 @@ export const MCQS = [
     "source": "Hot Mock · Rev. S26",
     "q": "Which areas of the hand are most frequently missed during hand hygiene, and what is the maximum natural fingernail length for clinical staff?",
     "options": [
-      "Palms and wrists; < 1.5 cm",
       "Fingertips, back of thumb, and spaces between fingers; < 0.5 cm",
+      "Palms and wrists; < 1.5 cm",
       "Forearms and elbows; < 1.0 cm",
       "Back of palm only; artificial nails permitted if short",
       "Only the dominant thumb; no length limit"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Fingertips, thumbs, and interdigital spaces are most missed; natural nails must be < 0.5 cm with NO artificial nails, extenders, or wrist jewellery (Rev. S26, 25/26 Q19).",
     "why": "Combines the two highest-yield L6 numbers/facts."
   },
@@ -1906,12 +1906,12 @@ export const MCQS = [
     "q": "Which set of adult chest compression parameters is COMPLETELY CORRECT according to AHA BLS guidelines?",
     "options": [
       "Rate 80–100/min, depth 4–5 cm, lean lightly on chest between compressions",
-      "Rate 100–120/min, depth 5–6 cm (2–2.4 inches), allow complete chest recoil",
+      "Rate 60–80/min, depth 3–4 cm, 15:2 ratio",
       "Rate 100–120/min, depth 2–2.8 inches, allow complete chest recoil",
       "Rate 120–140/min, depth ≥ 7 cm, minimize recoil",
-      "Rate 60–80/min, depth 3–4 cm, 15:2 ratio"
+      "Rate 100–120/min, depth 5–6 cm (2–2.4 inches), allow complete chest recoil"
     ],
-    "ans": 1,
+    "ans": 4,
     "takeaway": "Adult CPR = 100–120/min, depth 5–6 cm (2–2.4 in, NOT 2–2.8 in!), and full chest recoil (Rev. S28, 25/26 Q14).",
     "why": "Directly replicates the infamous 25/26 Q14 2–2.8 in trap."
   },
@@ -1923,12 +1923,12 @@ export const MCQS = [
     "q": "In a Medical Social Worker’s structured bereavement follow-up timeline, what happens at the 6th month post-loss?",
     "options": [
       "Initial ward admission screening only",
-      "Formal review and referral to specialised bereavement services if prolonged/complicated grief persists",
       "Automatic closure of all family contact with no assessment",
+      "Formal review and referral to specialised bereavement services if prolonged/complicated grief persists",
       "Prescription of antidepressant medication by the MSW",
       "Transfer of the case to a physiotherapist"
     ],
-    "ans": 1,
+    "ans": 2,
     "takeaway": "MSW bereavement timeline: Month 0 (risk assessment) → 3rd month (review & intervention) → 6th month (review & refer to bereavement service if needed) (Rev. S37–S38).",
     "why": "High-yield exact timeline from the final revision slides."
   },
@@ -1940,12 +1940,12 @@ export const MCQS = [
     "q": "In Hong Kong’s public healthcare system, which agency is primarily responsible for Port Health, Tobacco Control, Maternal & Child Health, and TB/HIV prevention?",
     "options": [
       "Hospital Authority (HA)",
-      "Department of Health (DH)",
-      "Chinese Medicine Council of Hong Kong",
       "Social Workers Registration Board",
+      "Chinese Medicine Council of Hong Kong",
+      "Department of Health (DH)",
       "Hong Kong Medical Council"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Department of Health (DH) leads Public Health services (prevention, port health, tobacco control, MCH, TB/HIV), whereas Hospital Authority (HA) runs public hospitals/GOPCs/SOPCs (L1 Slide p.47).",
     "why": "Classic Hong Kong health system distinction from L1."
   },
@@ -1973,13 +1973,13 @@ export const MCQS = [
     "source": "Edge · L1 Notes",
     "q": "Which type of epidemiologist focuses primarily on developing long-term health policies and preventive measures rather than immediate outbreak fieldwork?",
     "options": [
-      "Field epidemiologist",
       "Applied epidemiologist",
+      "Field epidemiologist",
       "Veterinary epidemiologist",
       "Forensic epidemiologist",
       "Surgical epidemiologist"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Applied epidemiologist = develops health policies & measures; Field epidemiologist = responds rapidly to urgent outbreaks (L1).",
     "why": "Pairs with edge-2 to test both epidemiologist roles."
   },
@@ -1991,12 +1991,12 @@ export const MCQS = [
     "q": "Under professional email etiquette in Lecture 2, what is the recommended length for an email Subject line?",
     "options": [
       "A complete paragraph explaining the entire background",
-      "A concise phrase of ≤ 10 words",
-      "Left blank so the recipient opens it faster",
       "Always written in ALL CAPS with exclamation marks",
+      "Left blank so the recipient opens it faster",
+      "A concise phrase of ≤ 10 words",
       "Exact copy of the sender’s full name and student ID only"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Professional email subjects should be a clear, concise phrase of ≤ 10 words, sent from an official account (L2).",
     "why": "Tests concrete L2 email etiquette threshold."
   },
@@ -2041,13 +2041,13 @@ export const MCQS = [
     "source": "Edge · L3 Slide",
     "q": "In the extended iSoBAR handover framework taught in Lecture 3, what does the final \"R\" stand for?",
     "options": [
-      "Referral only",
       "Readback (confirming shared understanding of the agreed plan)",
+      "Referral only",
       "Record deletion",
       "Routine discharge",
       "Risk avoidance"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "iSoBAR = Identify, Situation, Observation, Background, Agreed Plan, Readback (L3 Slide p.47).",
     "why": "Tests the exact extension of SBAR covered in L3."
   },
@@ -2093,12 +2093,12 @@ export const MCQS = [
     "q": "Why can a standard pulse oximeter give a dangerously misleading normal SpO2 reading in carbon monoxide (CO) poisoning?",
     "options": [
       "It measures arterial CO2 instead of oxygen.",
-      "It compares oxyhaemoglobin to deoxyhaemoglobin only and cannot easily distinguish carboxyhaemoglobin from oxyhaemoglobin.",
+      "CO permanently dissolves red blood cells within seconds.",
       "CO poisoning cools the fingertips to 30°C immediately.",
       "Pulse oximeters only function below 80% saturation.",
-      "CO permanently dissolves red blood cells within seconds."
+      "It compares oxyhaemoglobin to deoxyhaemoglobin only and cannot easily distinguish carboxyhaemoglobin from oxyhaemoglobin."
     ],
-    "ans": 1,
+    "ans": 4,
     "takeaway": "SpO2 (pulse oximeter) compares oxyHb to deoxyHb; SaO2 (arterial CO-oximeter) compares oxyHb to ALL Hb types — so CO poisoning falsely elevates SpO2 (L4).",
     "why": "Classic physiology trap from L4 Pulse Oximetry table."
   },
@@ -2110,12 +2110,12 @@ export const MCQS = [
     "q": "Which method is recommended in Lecture 4 when a peripheral arterial pulse is too weak or difficult to palpate with finger pads?",
     "options": [
       "Palpating firmly with the thumb",
-      "Using a Doppler ultrasound device",
       "Estimating pulse from respiratory rate",
+      "Using a Doppler ultrasound device",
       "Using a tympanic probe over the wrist",
       "Skipping pulse assessment altogether"
     ],
-    "ans": 1,
+    "ans": 2,
     "takeaway": "Three arterial pulse methods: Palpation (finger pads), Doppler ultrasound (for hard-to-palpate pulses), and Auscultation (apical pulse) (L4).",
     "why": "Direct recall from L4 Pulse assessment."
   },
@@ -2127,12 +2127,12 @@ export const MCQS = [
     "q": "Which classic, potentially fatal medication administration error is highlighted in Lecture 5 as a \"Wrong Route\" catastrophe?",
     "options": [
       "Giving paracetamol with food instead of water",
-      "Accidentally administering Vincristine intrathecally instead of intravenously",
-      "Taking vitamin C in the evening instead of morning",
       "Applying hydrocortisone cream thinly",
+      "Taking vitamin C in the evening instead of morning",
+      "Accidentally administering Vincristine intrathecally instead of intravenously",
       "Swallowing a chewable antacid with water"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Administering Vincristine intrathecally instead of intravenously is the classic fatal Wrong-Route medication error from Lecture 5.",
     "why": "Unforgettable clinical safety example from L5."
   },
@@ -2143,13 +2143,13 @@ export const MCQS = [
     "source": "Edge · L5 Notes",
     "q": "Under Hong Kong’s 2021–24 Policy Address initiatives for Chinese Medicine, which new clinical authority was highlighted for CM practitioners?",
     "options": [
-      "Authority to perform open-heart bypass surgery",
       "Right to prescribe diagnostic imaging and laboratory tests",
+      "Authority to perform open-heart bypass surgery",
       "Replacement of all Western emergency departments",
       "Mandatory herbal therapy for all surgical patients",
       "Elimination of the Chinese Medicine Council of HK"
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "2021–24 Policy Address milestones: 30% increase in subsidised CM outpatient quotas, right to prescribe diagnostic imaging & lab tests, and GBA collaboration (L5).",
     "why": "High-yield HK CM policy update from L5."
   },
@@ -2161,12 +2161,12 @@ export const MCQS = [
     "q": "Which three partners collaborate to operate Hong Kong’s 18 Chinese Medicine Centres for Training and Research (CMCTRs)?",
     "options": [
       "Private insurance firms, airlines, and pharmacies",
-      "Hospital Authority (HA), local universities, and NGOs",
-      "WHO, FDA, and EMA",
       "Department of Health, Fire Services, and Police",
+      "WHO, FDA, and EMA",
+      "Hospital Authority (HA), local universities, and NGOs",
       "Private clinics only"
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "The 18 CMCTRs run on a tripartite collaboration model between the Hospital Authority (HA), local universities, and NGOs (L5).",
     "why": "Tests HK CM public infrastructure from L5."
   },
@@ -2194,13 +2194,13 @@ export const MCQS = [
     "source": "Edge · L6 Notes",
     "q": "How does \"Medical Asepsis\" differ from \"Surgical Asepsis\"?",
     "options": [
-      "Medical asepsis eliminates ALL microbes; surgical asepsis only reduces them.",
       "Medical asepsis reduces the number and transmission risk of microorganisms; surgical asepsis eliminates ALL microorganisms in an area.",
+      "Medical asepsis eliminates ALL microbes; surgical asepsis only reduces them.",
       "Both terms mean identical handwashing with plain water.",
       "Surgical asepsis is only for oral medications.",
       "Medical asepsis requires an operating theatre."
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "Medical asepsis = clean technique (reduces microbial count & transmission); Surgical asepsis = sterile technique (eliminates ALL microbes for invasive procedures) (L6).",
     "why": "Classic L6 definition pair."
   },
@@ -2246,12 +2246,12 @@ export const MCQS = [
     "q": "A severely malnourished inpatient starts nasogastric (enteral) tube feeding. Which life-threatening metabolic complication is specifically flagged on Lecture 8 Dietitian Slide 22?",
     "options": [
       "Hypertensive crisis",
-      "Refeeding syndrome",
+      "Tension pneumothorax",
       "Anaphylactic shock to penicillin",
       "Carbon monoxide poisoning",
-      "Tension pneumothorax"
+      "Refeeding syndrome"
     ],
-    "ans": 1,
+    "ans": 4,
     "takeaway": "Initiating enteral nutrition (NG/ND/NJ/gastrostomy/jejunostomy) in malnourished patients carries a critical risk of Refeeding syndrome (L8 Dietitian Slide p.22).",
     "why": "Directly flagged with \"Refeeding syndrome!!!\" on the L8 Dietitian slide."
   },
@@ -2263,12 +2263,12 @@ export const MCQS = [
     "q": "How frequently must a Registered Social Worker (RSW) in Hong Kong renew their registration with the Social Workers Registration Board?",
     "options": [
       "Once for life with no renewal",
-      "Every year",
       "Every 5 years",
+      "Every year",
       "Every 10 years",
       "Only when changing hospitals"
     ],
-    "ans": 1,
+    "ans": 2,
     "takeaway": "MSWs must renew their registration EVERY YEAR with the Social Workers Registration Board (L8 MSW Slide p.4).",
     "why": "Exact statutory accreditation fact from L8."
   },
@@ -2280,12 +2280,12 @@ export const MCQS = [
     "q": "When assessing an unresponsive collapsed adult for sudden cardiac arrest, which statement about checking the carotid pulse is CORRECT?",
     "options": [
       "Palpate both carotid arteries simultaneously for 15 seconds to confirm absence of pulse.",
-      "Check breathing and a unilateral carotid pulse simultaneously for no more than 10 seconds; if not definitely felt, start compressions.",
-      "Wait 20 seconds to see if occasional gasping resolves into normal breathing before starting CPR.",
       "Skip chest compressions if the victim is gasping slowly, since gasping provides adequate oxygenation.",
+      "Wait 20 seconds to see if occasional gasping resolves into normal breathing before starting CPR.",
+      "Check breathing and a unilateral carotid pulse simultaneously for no more than 10 seconds; if not definitely felt, start compressions.",
       "Always move the victim off the floor onto a soft bed before checking the carotid pulse."
     ],
-    "ans": 1,
+    "ans": 3,
     "takeaway": "Check breathing and ONE-sided carotid pulse simultaneously in ≤ 10 seconds (never bilateral carotids!). Occasional gasping is NOT normal breathing — start CPR immediately on a firm surface."
   },
   {
@@ -2295,13 +2295,13 @@ export const MCQS = [
     "source": "Edge · L7 CPR",
     "q": "You need to use an AED on a 5-year-old child in cardiac arrest, but ONLY adult-sized pads are available. Where should you place the pads, and what should you do right after a shock is delivered?",
     "options": [
-      "Place both pads side-by-side on the upper chest; then check the carotid pulse for 10 seconds.",
       "Place one pad on the center of the child’s chest and the other on the center of the child’s back (anterior–posterior); immediately resume CPR for 2 minutes after the shock.",
+      "Place both pads side-by-side on the upper chest; then check the carotid pulse for 10 seconds.",
       "Do not use the AED at all until child-sized pads arrive; continue compressions only.",
       "Place one pad below the right collarbone and one below the left nipple overlapping slightly; wait 1 minute for rhythm re-analysis.",
       "Place one pad on the abdomen and one on the left thigh; immediately give 5 rescue breaths."
     ],
-    "ans": 1,
+    "ans": 0,
     "takeaway": "For children aged 1–8 years, if only adult pads are available, use anterior–posterior placement (center of chest + center of back). After any AED shock, immediately resume CPR for 2 minutes until the next prompt."
   },
   {

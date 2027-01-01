@@ -19,7 +19,8 @@ export function formatStudyText(raw) {
   });
 
   // 4. Bold lead-in phrase before the first colon (if concise and free of HTML tags)
-  const colonIdx = s.indexOf(':');
+  // Skip colons inside ratios such as 30:2 or 20:1.
+  const colonIdx = s.search(/(?<!\d):|:(?!\d)/);
   if (colonIdx > 2 && colonIdx <= 68) {
     const head = s.slice(0, colonIdx);
     if (!head.includes('<') && !head.includes('http')) {

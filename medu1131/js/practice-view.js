@@ -3,6 +3,7 @@ import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
 import { UNITS } from '../data/units-index.js';
 import { formatSaqPrompt, formatSaqAnswer } from '../../shared/js/format.js';
+import { createDeck, isForeignKey, recordAnswer } from '../../shared/js/practice-deck.js';
 
 const ALL_ITEMS = [
   ...MCQS.map(q => ({ ...q, qType: 'MCQ', isPP: Boolean(q.pastPaper), isMock: !q.pastPaper })),
@@ -26,6 +27,7 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
   let scoreTotal = 0;
   let streak = 0;
   const answeredMap = new Map();
+  const ratedMap = new Map(); // SAQ id -> { rating, rerate }
   const flaggedSet = new Set(store.state.flaggedIds || []);
   let currentDeck = [];
 
@@ -34,7 +36,7 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
     store.save();
   }
 
-  function getDeck() {
+  const deckFor = createDeck(() => {
     const mIds = new Set(store.getMistakeIds());
     const dIds = new Set(store.getDueIds(ALL_ITEMS.map(i => i.id)));
     let list = ALL_ITEMS.filter(it =>
@@ -51,9 +53,8 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
         return false;
       });
     }
-    if (shuffled) list = [...list].sort(() => Math.random() - 0.5);
     return list;
-  }
+  });
 
   function answerMcq(picked) {
     const item = currentDeck[index];
@@ -70,7 +71,7 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
   function bindKeys() {
     cleanupPracticeView();
     keyHandler = (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) || !currentDeck.length) return;
+      if (isForeignKey(e) || !currentDeck.length) return;
       const item = currentDeck[index];
       const k = e.key.toLowerCase();
       const map = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
@@ -86,7 +87,7 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
   }
 
   function render() {
-    currentDeck = getDeck();
+    currentDeck = deckFor([selUnits, selTypes, selSources, selStatus], shuffled);
     if (index >= currentDeck.length) index = 0;
     const item = currentDeck[index];
     const mCount = store.getMistakeIds().length;
@@ -176,8 +177,12 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
           <div style="font-size:.98rem;line-height:1.65;margin-bottom:12px">${formatSaqPrompt(item.prompt)}</div>
           <textarea style="width:100%;min-height:90px;padding:10px 12px;border-radius:8px;border:1px solid var(--border-rule);background:var(--bg-ground);color:var(--ink-primary);font-size:.9rem" placeholder="Draft your answer here…"></textarea>
           <div style="margin-top:10px"><button class="btn btn-primary" id="saq-reveal">Reveal Model Answer</button></div>
-          <div id="saq-ans" class="hidden" style="margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--sage-soft);border-left:3px solid var(--sage);font-size:.9rem;line-height:1.6">
+          <div id="saq-ans" class="${ratedMap.has(item.id) ? '' : 'hidden'}" style="margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--sage-soft);border-left:3px solid var(--sage);font-size:.9rem;line-height:1.6">
             ${formatSaqAnswer(item.answer)}
+          </div>
+          <div id="saq-rate" class="fsrs-bar ${ratedMap.has(item.id) ? '' : 'hidden'}" style="margin-top:10px">
+            <span style="font-size:.82rem;color:var(--ink-muted);align-self:center">How well did you recall it?</span>
+            ${[[1, 'Again'], [2, 'Hard'], [3, 'Good'], [4, 'Easy']].map(([r, label]) => `<button class="btn btn-sm ${ratedMap.get(item.id)?.rating === r ? 'btn-primary' : 'btn-secondary'}" data-rate="${r}" aria-pressed="${ratedMap.get(item.id)?.rating === r}">${label}</button>`).join('')}
           </div>
           <div style="display:flex;justify-content:space-between;margin-top:16px">
             <button class="btn btn-sm btn-secondary" id="q-prev">← Prev</button>
@@ -223,9 +228,16 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
     container.querySelectorAll('[data-opt]').forEach(btn => btn.addEventListener('click', () => answerMcq(parseInt(btn.dataset.opt, 10))));
     container.querySelector('#saq-reveal')?.addEventListener('click', () => {
       container.querySelector('#saq-ans')?.classList.remove('hidden');
-      store.reviewCard(item.id, 3);
-      onHudUpdate?.();
+      container.querySelector('#saq-rate')?.classList.remove('hidden');
     });
+    container.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => {
+      const rating = Number(b.dataset.rate);
+      const rated = ratedMap.get(item.id);
+      if (rated) { rated.rerate(rating); rated.rating = rating; }
+      else ratedMap.set(item.id, { rating, rerate: recordAnswer(store, item.id, rating) });
+      onHudUpdate?.();
+      render();
+    }));
     bindKeys();
   }
 

@@ -1,5 +1,5 @@
 // CUHK MED Study Hub — Lightweight Offline Service Worker
-const CACHE_NAME = 'cuhk-med-v5';
+const CACHE_NAME = 'cuhk-med-v6';
 const CORE_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -13,6 +13,10 @@ const CORE_SHELL = [
   '/shared/js/fsrs.js',
   '/shared/js/search.js',
   '/shared/js/hub.js',
+  '/shared/js/icons.js',
+  '/shared/js/theme.js',
+  '/shared/js/learn-mode.js',
+  '/shared/js/practice-deck.js',
   '/shared/assets/cuhk-med-favicon.svg',
   '/shared/assets/cuhk-med-logo.png'
 ];
@@ -20,7 +24,7 @@ const CORE_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_SHELL).catch(() => {}))
+      .then(cache => Promise.allSettled(CORE_SHELL.map(path => cache.add(path))))
       .then(() => self.skipWaiting())
   );
 });

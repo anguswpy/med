@@ -1,4 +1,4 @@
-/* MEDU1110 Systemic Anatomy — Exam-Authentic 5-Option (A–E) MCQ Bank (88 Questions)
+/* MEDU1110 Systemic Anatomy — Exam-Authentic 5-Option (A–E) MCQ Bank (138 Questions)
    With verified Lecture Slide page references & CUHK Past Paper Year + Q# tags */
 export const MCQS = [
   {

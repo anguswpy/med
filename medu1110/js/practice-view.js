@@ -1,17 +1,21 @@
 // MEDU1110 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
+import { createDeck, isForeignKey, recordAnswer } from '../../shared/js/practice-deck.js';
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
 import { PATHWAYS } from '../data/pathways.js';
 import { UNITS } from '../data/units-index.js';
 import { formatSaqPrompt, formatSaqAnswer, computeSaqTotalMarks } from '../../shared/js/format.js';
 
+// Whole words in the citation only, so "opposite" or "upper" in a stem is not read as "PP".
+const PAST_PAPER_CITE = /\b(PP|MT|Midterm|Final)\b/;
+
 const ALL_QUESTIONS = [
   ...MCQS.map(q => {
-    const isPP = Boolean(q.pastPaper) || /PP|MT|Midterm|Final/i.test(`${q.cite || ''} ${q.patternTag || ''} ${q.stem || ''}`);
+    const isPP = Boolean(q.pastPaper) || PAST_PAPER_CITE.test(q.cite || '');
     return { ...q, qType: 'MCQ', isPP, isMock: !isPP };
   }),
   ...SAQS.map(s => {
-    const isPP = Boolean(s.pastPaper) || /PP|MT|Midterm|Final/i.test(`${s.cite || ''} ${s.stem || ''}`);
+    const isPP = Boolean(s.pastPaper) || PAST_PAPER_CITE.test(s.cite || '');
     return { ...s, qType: 'SAQ', isPP, isMock: !isPP };
   }),
   ...PATHWAYS.map(p => ({ ...p, qType: 'Pathway', isPP: true, isMock: false }))
@@ -30,6 +34,14 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
   const selStatus = new Set(); // optional: 'mistakes', 'due', 'unseen', 'flagged'
   const flaggedSet = new Set(store.state.flaggedIds || []);
   const answeredMap = new Map();
+  const rerateMap = new Map(); // question id -> replaces the result saved this session
+
+  // Every answer is saved at once; rating buttons then adjust that result instead of adding a second one.
+  function saveResult(id, rating) {
+    if (rerateMap.has(id)) rerateMap.get(id)(rating);
+    else rerateMap.set(id, recordAnswer(store, id, rating));
+    onHudUpdate?.();
+  }
   let blueprintOpen = false;
   let shuffled = false;
   let index = 0;
@@ -42,7 +54,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     store.save();
   }
 
-  function getDeck() {
+  const deckFor = createDeck(() => {
     const mIds = new Set(store.getMistakeIds());
     const dIds = new Set(store.getDueIds(ALL_QUESTIONS.map(q => q.id)));
     let list = ALL_QUESTIONS.filter(q =>
@@ -59,9 +71,8 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
         return false;
       });
     }
-    if (shuffled) list = [...list].sort(() => Math.random() - 0.5);
     return list;
-  }
+  });
 
   function renderPanel(deckLen) {
     const mIds = new Set(store.getMistakeIds());
@@ -192,7 +203,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
 
   function render() {
     clearKeys();
-    const deck = getDeck();
+    const deck = deckFor([selUnits, selTypes, selSources, selStatus], shuffled);
     if (index >= deck.length) index = 0;
 
     if (!deck.length) {
@@ -274,8 +285,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
       `;
       fb.querySelectorAll('[data-rate]').forEach(rb => {
         rb.addEventListener('click', () => {
-          store.reviewCard(q.id, parseInt(rb.dataset.rate, 10));
-          if (onHudUpdate) onHudUpdate();
+          saveResult(q.id, parseInt(rb.dataset.rate, 10));
           index = (index + 1) % total;
           render();
         });
@@ -289,6 +299,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
       answered = true;
       answeredMap.set(q.id, chosen);
       const isRight = chosen === q.answer;
+      saveResult(q.id, isRight ? 3 : 1);
       scoreTotal++;
       if (isRight) { scoreCorrect++; streak++; cardEl.classList.add('anim-correct'); }
       else { streak = 0; cardEl.classList.add('anim-wrong'); }
@@ -304,7 +315,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     opts.forEach(btn => btn.addEventListener('click', () => choose(parseInt(btn.dataset.opt, 10))));
 
     practiceKeyHandler = (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (isForeignKey(e)) return;
       if (!answered && ['1', '2', '3', '4', '5'].includes(e.key)) {
         const idx = parseInt(e.key, 10) - 1;
         if (idx < opts.length) choose(idx);
@@ -337,10 +348,11 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
           <div class="pathway-bank" id="pw-bank">
             ${(pw.bank || []).map((item, i) => `<button class="pw-chip" data-pw="${i}">${item}</button>`).join('')}
           </div>
-          <div style="display:flex;gap:8px;margin-top:12px">
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
             <button class="btn btn-sm btn-primary" id="pw-check">Check Order</button>
             <button class="btn btn-sm btn-secondary" id="pw-clear">Clear</button>
-            <button class="btn btn-sm btn-secondary" id="pw-next" style="margin-left:auto">Next →</button>
+            <button class="btn btn-sm btn-secondary" id="pw-prev" style="margin-left:auto">← Prev</button>
+            <button class="btn btn-sm btn-secondary" id="pw-next">Next →</button>
           </div>
           <div id="pw-fb" style="margin-top:12px"></div>
         </div>
@@ -352,6 +364,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     const bankBtns = container.querySelectorAll('.pw-chip');
     bankBtns.forEach(b => {
       b.addEventListener('click', () => {
+        if (b.classList.contains('is-used')) return;
         b.classList.add('is-used');
         picked.push(b.textContent);
         selEl.innerHTML = picked.map(x => `<span class="pill pill-accent">${x}</span>`).join(' → ');
@@ -364,12 +377,19 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
       container.querySelector('#pw-fb').innerHTML = '';
     });
     container.querySelector('#pw-check').addEventListener('click', () => {
+      if (!picked.length) {
+        container.querySelector('#pw-fb').innerHTML = '<div class="callout-card">Tap the steps in order first.</div>';
+        return;
+      }
       const ok = JSON.stringify(picked) === JSON.stringify(pw.correctOrder);
+      // The first check counts: a retry after seeing the answer is not recall.
+      if (!rerateMap.has(pw.id)) saveResult(pw.id, ok ? 3 : 1);
       container.querySelector('#pw-fb').innerHTML = ok
         ? `<div class="callout-card is-tutorial"><strong style="color:var(--sage)">Exact Match!</strong></div>`
         : `<div class="callout-card is-cut"><strong>Expected:</strong> ${pw.correctOrder.join(' → ')}</div>`;
     });
-    container.querySelector('#pw-next').addEventListener('click', () => { index++; render(); });
+    container.querySelector('#pw-prev').addEventListener('click', () => { index = (index - 1 + total) % total; render(); });
+    container.querySelector('#pw-next').addEventListener('click', () => { index = (index + 1) % total; render(); });
   }
 
   function renderSaqCard(s, total) {
@@ -462,8 +482,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     }));
     container.querySelectorAll('#saq-model [data-rate]').forEach(rb => {
       rb.addEventListener('click', () => {
-        store.reviewCard(s.id, parseInt(rb.dataset.rate, 10));
-        if (onHudUpdate) onHudUpdate();
+        saveResult(s.id, parseInt(rb.dataset.rate, 10));
         index = (index + 1) % total;
         render();
       });

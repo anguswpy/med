@@ -1,11 +1,12 @@
 // MEDF1010 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
+import { createDeck, isForeignKey, recordAnswer } from '../../shared/js/practice-deck.js';
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { MEDF_MCQS } from '../data/mcqs.js';
 import { LECTURES } from '../data/lectures-index.js';
 import { formatSaqPrompt, formatSaqAnswer, computeSaqTotalMarks } from '../../shared/js/format.js';
 
 const ALL_ITEMS = [...MEDF_MCQS, ...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => {
-  const isPP = !!(it.ppYears?.length || /PP|Past Paper|202[0-5]|Part B/i.test(it.source || ''));
+  const isPP = !!(it.ppYears?.length || (!/mock/i.test(it.source || '') && /\bPP\b|Past Paper|202[0-5]|Part B/i.test(it.source || '')));
   return {
     ...it,
     qType: it.isSaq ? 'SAQ' : Array.isArray(it.options) ? 'MCQ' : 'Free Recall',
@@ -27,6 +28,14 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
   const selStatus = new Set(); // optional: 'saqpool', 'mistakes', 'due', 'unseen', 'flagged'
   const flaggedSet = new Set(store.state.flaggedIds || []);
   const answeredMap = new Map();
+  const rerateMap = new Map(); // question id -> replaces the result saved this session
+
+  // Every answer is saved at once; rating buttons then adjust that result instead of adding a second one.
+  function saveResult(id, rating) {
+    if (rerateMap.has(id)) rerateMap.get(id)(rating);
+    else rerateMap.set(id, recordAnswer(store, id, rating));
+    onHudUpdate?.();
+  }
   let blueprintOpen = false;
   let shuffled = false;
   let index = 0;
@@ -39,7 +48,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
     store.save();
   }
 
-  function getDeck() {
+  const deckFor = createDeck(() => {
     const mIds = new Set(store.getMistakeIds());
     const dIds = new Set(store.getDueIds(ALL_ITEMS.map(i => i.id)));
     let list = ALL_ITEMS.filter(it =>
@@ -57,9 +66,8 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
         return false;
       });
     }
-    if (shuffled) list = [...list].sort(() => Math.random() - 0.5);
     return list;
-  }
+  });
 
   function renderPanel(deckLen) {
     const mIds = new Set(store.getMistakeIds());
@@ -178,7 +186,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
 
   function render() {
     clearKeys();
-    const deck = getDeck();
+    const deck = deckFor([selTopics, selTypes, selSources, selStatus], shuffled);
     if (index >= deck.length) index = 0;
 
     if (!deck.length) {
@@ -317,9 +325,8 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
       }
       fb.querySelectorAll('[data-rate]').forEach(rb => {
         rb.addEventListener('click', () => {
-          store.reviewCard(it.id, parseInt(rb.dataset.rate, 10));
-          if (onHudUpdate) onHudUpdate();
-          index++;
+          saveResult(it.id, parseInt(rb.dataset.rate, 10));
+          index = (index + 1) % deck.length;
           render();
         });
       });
@@ -337,6 +344,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
       answered = true;
       answeredMap.set(it.id, chosen);
       const isRight = chosen === it.answer;
+      saveResult(it.id, isRight ? 3 : 1);
       scoreTotal++;
       if (isRight) { scoreCorrect++; streak++; cardEl.classList.add('anim-correct'); }
       else { streak = 0; cardEl.classList.add('anim-wrong'); }
@@ -350,7 +358,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
     mcqOpts.forEach(btn => btn.addEventListener('click', () => chooseMcq(parseInt(btn.dataset.opt, 10))));
 
     practiceKeyHandler = (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (isForeignKey(e)) return;
       if (isMcq && !answered && ['1', '2', '3', '4', '5'].includes(e.key)) {
         const idx = parseInt(e.key, 10) - 1;
         if (idx < mcqOpts.length) chooseMcq(idx);

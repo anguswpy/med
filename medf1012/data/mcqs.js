@@ -3,8 +3,8 @@ export const MCQS = [
   {
     id: 'f12-q01', topicId: 'L1', pastPaper: true, source: 'PP 25-26 Style',
     stem: 'Which ion concentration change outside an excitable neuron causes the GREATEST depolarization of resting membrane potential (RMP)?',
-    options: ['Increasing extracellular [Na⁺] from 145 to 160 mM', 'Increasing extracellular [K⁺] from 4 to 8 mM', 'Increasing extracellular [Ca²⁺] from 1.2 to 2.4 mM', 'Decreasing extracellular [Cl⁻] by 5%'],
-    answer: 1,
+    options: ['Increasing extracellular [K⁺] from 4 to 8 mM', 'Increasing extracellular [Na⁺] from 145 to 160 mM', 'Increasing extracellular [Ca²⁺] from 1.2 to 2.4 mM', 'Decreasing extracellular [Cl⁻] by 5%'],
+    answer: 0,
     explain: 'At rest, P_K >> P_Na, so RMP sits closest to E_K (GHK equation). Doubling [K⁺]out from 4 to 8 mM markedly shifts E_K less negative and depolarizes RMP.'
   },
   {
@@ -17,22 +17,22 @@ export const MCQS = [
   {
     id: 'f12-q03', topicId: 'L1', pastPaper: true, source: 'PP Style',
     stem: 'During which period can a SECOND action potential be initiated ONLY if a stronger-than-normal depolarizing stimulus is applied?',
-    options: ['Absolute refractory period', 'Relative refractory period', 'Threshold latency', 'Phase 0 upstroke'],
-    answer: 1,
+    options: ['Relative refractory period', 'Absolute refractory period', 'Threshold latency', 'Phase 0 upstroke'],
+    answer: 0,
     explain: 'During the relative refractory period, some Na⁺ channels have recovered from inactivation, but K⁺ conductance remains elevated (after-hyperpolarization), requiring a larger stimulus.'
   },
   {
     id: 'f12-q04', topicId: 'L2', pastPaper: true, source: 'PP Style',
     stem: 'A single presynaptic neuron fires 5 rapid impulses in succession, pushing the postsynaptic axon hillock past threshold. This is an example of:',
-    options: ['Spatial summation', 'Temporal summation', 'Presynaptic inhibition', 'Saltatory conduction'],
-    answer: 1,
+    options: ['Spatial summation', 'Presynaptic inhibition', 'Temporal summation', 'Saltatory conduction'],
+    answer: 2,
     explain: 'Temporal summation adds rapid successive graded potentials from the same presynaptic terminal before the previous potential decays.'
   },
   {
     id: 'f12-q05', topicId: 'L2', pastPaper: false, source: 'Mock',
     stem: 'Which autonomic receptor–neurotransmitter pairing mediates bronchoconstriction?',
-    options: ['Noradrenaline on β2 receptors', 'Acetylcholine on M3 muscarinic receptors', 'Noradrenaline on α1 receptors', 'Acetylcholine on nicotinic Nm receptors'],
-    answer: 1,
+    options: ['Noradrenaline on β2 receptors', 'Acetylcholine on nicotinic Nm receptors', 'Noradrenaline on α1 receptors', 'Acetylcholine on M3 muscarinic receptors'],
+    answer: 3,
     explain: 'Parasympathetic postganglionic fibers release ACh acting on M3 muscarinic receptors to contract airway smooth muscle.'
   },
   {
@@ -80,22 +80,22 @@ export const MCQS = [
   {
     id: 'f12-q12', topicId: 'L5', pastPaper: true, source: 'PP 25-26 Q3',
     stem: 'When there is a decrease in mean arterial pressure (MAP), which immediate compensatory response is elicited?',
-    options: ['Decreased conductance of AV node', 'Decreased baroreceptor firing', 'Decreased frequency of SA node firing', 'Decreased venous return', 'Decreased heart rate'],
-    answer: 1,
+    options: ['Decreased baroreceptor firing', 'Decreased conductance of AV node', 'Decreased frequency of SA node firing', 'Decreased venous return', 'Decreased heart rate'],
+    answer: 0,
     explain: 'Lower MAP causes less stretch on carotid sinus/aortic arch baroreceptors → decreased baroreceptor afferent firing → ↑sympathetic & ↓parasympathetic outflow.'
   },
   {
     id: 'f12-q13', topicId: 'L5', pastPaper: true, source: 'PP 25-26 Q4',
     stem: 'Which phase is mainly caused by rapid INFLUX of sodium ions (Na⁺)?',
-    options: ['Rapid depolarization of SA node', 'Rapid depolarization of ventricular muscle cell', 'Small repolarization of ventricular cardiac cell', 'Plateau of ventricular cardiac cell', 'Pacemaker potential of SA node'],
-    answer: 1,
+    options: ['Rapid depolarization of SA node', 'Plateau of ventricular cardiac cell', 'Small repolarization of ventricular cardiac cell', 'Rapid depolarization of ventricular muscle cell', 'Pacemaker potential of SA node'],
+    answer: 3,
     explain: 'Ventricular myocytes have fast voltage-gated Na⁺ channels for Phase 0. SA nodal Phase 0 depolarization is driven by L-type Ca²⁺ influx.'
   },
   {
     id: 'f12-q14', topicId: 'L6', pastPaper: true, source: 'T02 Fluid Compartments',
     stem: 'A healthy 70 kg man receives 1 L of ISOTONIC NaCl (0.9%) intravenously. After equilibration, what happens to ICF volume and ECF osmolarity?',
-    options: ['ICF ↑, ECF osmolarity ↓', 'ICF unchanged, ECF osmolarity unchanged', 'ICF ↓, ECF osmolarity ↑', 'ICF unchanged, ECF osmolarity ↑'],
-    answer: 1,
+    options: ['ICF unchanged, ECF osmolarity unchanged', 'ICF ↑, ECF osmolarity ↓', 'ICF ↓, ECF osmolarity ↑', 'ICF unchanged, ECF osmolarity ↑'],
+    answer: 0,
     explain: 'Isotonic NaCl stays strictly in the ECF (Na⁺ is an effective non-penetrating solute), expanding ECF volume by +1 L with zero change in osmolarity or ICF volume.'
   },
   {
@@ -108,22 +108,22 @@ export const MCQS = [
   {
     id: 'f12-q16', topicId: 'L7', pastPaper: true, source: 'PP Style',
     stem: 'Which Starling force change explains edema in nephrotic syndrome (severe proteinuria / hypoalbuminemia)?',
-    options: ['Increased capillary hydrostatic pressure (P_c)', 'Decreased capillary oncotic pressure (π_c)', 'Increased interstitial hydrostatic pressure (P_i)', 'Decreased capillary permeability'],
-    answer: 1,
+    options: ['Decreased capillary oncotic pressure (π_c)', 'Increased capillary hydrostatic pressure (P_c)', 'Increased interstitial hydrostatic pressure (P_i)', 'Decreased capillary permeability'],
+    answer: 0,
     explain: 'Loss of plasma albumin decreases capillary colloid osmotic (oncotic) pressure (π_c), reducing fluid reabsorption and promoting interstitial edema.'
   },
   {
     id: 'f12-q17', topicId: 'L7', pastPaper: true, source: 'PP Style',
     stem: 'After severe prolonged sweating without water replacement, which hormone changes occur?',
-    options: ['↓ADH, ↓Aldosterone', '↑ADH, ↑Aldosterone', '↑ADH, ↓Aldosterone', '↓ADH, ↑Aldosterone'],
-    answer: 1,
+    options: ['↓ADH, ↓Aldosterone', '↑ADH, ↓Aldosterone', '↑ADH, ↑Aldosterone', '↓ADH, ↑Aldosterone'],
+    answer: 2,
     explain: 'Sweat is hypotonic → ECF volume falls (activating RAAS/aldosterone) AND ECF osmolarity rises (activating osmoreceptors → ↑ADH & thirst).'
   },
   {
     id: 'f12-q18', topicId: 'L8', pastPaper: true, source: 'PP Style',
     stem: 'ABG shows: pH 7.28, PaCO₂ 28 mmHg, HCO₃⁻ 13 mEq/L. What is the primary acid-base disturbance?',
-    options: ['Primary respiratory acidosis with metabolic compensation', 'Primary metabolic acidosis with respiratory compensation', 'Primary respiratory alkalosis', 'Primary metabolic alkalosis'],
-    answer: 1,
+    options: ['Primary respiratory acidosis with metabolic compensation', 'Primary metabolic alkalosis', 'Primary respiratory alkalosis', 'Primary metabolic acidosis with respiratory compensation'],
+    answer: 3,
     explain: 'pH < 7.35 (acidemia) with low HCO₃⁻ (13 mEq/L) = primary metabolic acidosis. PaCO₂ 28 mmHg matches Winter’s formula (1.5×13 + 8 ± 2 = 27.5 ± 2) → appropriate respiratory compensation.'
   },
   {
@@ -136,15 +136,15 @@ export const MCQS = [
   {
     id: 'f12-q20', topicId: 'L9', pastPaper: true, source: 'PP Style',
     stem: 'In a traumatic open pneumothorax, air enters the pleural space. What happens to the lung and chest wall immediately?',
-    options: ['Both collapse inward', 'Lung collapses inward; chest wall springs outward', 'Both spring outward', 'Lung expands outward; chest wall collapses inward'],
-    answer: 1,
+    options: ['Lung collapses inward; chest wall springs outward', 'Both collapse inward', 'Both spring outward', 'Lung expands outward; chest wall collapses inward'],
+    answer: 0,
     explain: 'P_ip rises to atmospheric (0), abolishing transpulmonary pressure (P_tp = 0). The lung’s elastic recoil collapses it inward, and the chest wall springs outward.'
   },
   {
     id: 'f12-q21', topicId: 'L9', pastPaper: true, source: 'PP Style',
     stem: 'How does pulmonary surfactant prevent small alveoli from collapsing into large alveoli (Laplace’s law: P = 2T/r)?',
-    options: ['By increasing alveolar radius directly', 'By lowering surface tension (T) proportionally more in smaller alveoli', 'By raising intrapleural pressure', 'By increasing elastic recoil in small airways'],
-    answer: 1,
+    options: ['By increasing alveolar radius directly', 'By increasing elastic recoil in small airways', 'By raising intrapleural pressure', 'By lowering surface tension (T) proportionally more in smaller alveoli'],
+    answer: 3,
     explain: 'Surfactant molecules pack more densely in smaller alveoli, lowering surface tension T more sharply there and equalizing collapsing pressure across sizes.'
   },
   {
@@ -171,8 +171,8 @@ export const MCQS = [
   {
     id: 'f12-q25', topicId: 'L11', pastPaper: true, source: 'PP Style',
     stem: 'Resection of the terminal ileum directly causes deficiency of which vitamin and impaired absorption of which lipid factor?',
-    options: ['Vitamin C & chylomicrons', 'Vitamin B₁₂ & bile salts', 'Vitamin D & glucose', 'Folate & iron'],
-    answer: 1,
+    options: ['Vitamin B₁₂ & bile salts', 'Vitamin C & chylomicrons', 'Vitamin D & glucose', 'Folate & iron'],
+    answer: 0,
     explain: 'The terminal ileum is the exclusive site for Intrinsic Factor–B₁₂ complex absorption and enterohepatic bile salt recycling.'
   },
   {
@@ -207,8 +207,8 @@ export const MCQS = [
   {
     id: 'f12-q30', topicId: 'L1', pastPaper: true, source: '2024–25 Midterm',
     stem: 'The concentration gradient of which ion drives the MAJORITY of secondary active transport across mammalian plasma membranes?',
-    options: ['H⁺', 'Na⁺', 'K⁺', 'Cl⁻', 'Ca²⁺'],
-    answer: 1,
+    options: ['H⁺', 'Ca²⁺', 'K⁺', 'Cl⁻', 'Na⁺'],
+    answer: 4,
     explain: 'The Na⁺/K⁺-ATPase maintains a steep inward Na⁺ gradient that powers Na⁺-coupled symporters (e.g., SGLT) and antiporters (e.g., NCX, NHE).'
   },
   {
@@ -228,15 +228,15 @@ export const MCQS = [
   {
     id: 'f12-q33', topicId: 'L1', pastPaper: true, source: '2024–25 Midterm',
     stem: 'What occurs in a typical neuron when voltage-gated Na⁺ channels are PARTIALLY blocked by a drug?',
-    options: ['Repolarization is markedly prolonged', 'Action potential amplitude becomes smaller', 'Rate of repolarization increases sharply', 'Time to reach peak shortens', 'Threshold potential becomes more negative'],
-    answer: 1,
+    options: ['Repolarization is markedly prolonged', 'Rate of repolarization increases sharply', 'Action potential amplitude becomes smaller', 'Time to reach peak shortens', 'Threshold potential becomes more negative'],
+    answer: 2,
     explain: 'Partial Na⁺ channel blockade reduces inward Na⁺ current during Phase 0, slowing depolarization and reducing the action potential peak amplitude.'
   },
   {
     id: 'f12-q34', topicId: 'L1', pastPaper: true, source: '2024–25 Midterm',
     stem: 'In a myelinated axon, which site has the HIGHEST density of voltage-gated Na⁺ channels?',
-    options: ['Dendrites', 'Nodes of Ranvier', 'Axon terminal', 'Soma', 'Schwann cell cytoplasm'],
-    answer: 1,
+    options: ['Dendrites', 'Soma', 'Axon terminal', 'Nodes of Ranvier', 'Schwann cell cytoplasm'],
+    answer: 3,
     explain: 'Voltage-gated Na⁺ channels cluster densely at Nodes of Ranvier to regenerate the action potential during rapid saltatory conduction.'
   },
   {
@@ -277,8 +277,8 @@ export const MCQS = [
   {
     id: 'f12-q40', topicId: 'L3', pastPaper: true, source: '2024–25 Midterm',
     stem: 'How does an endogenous pyrogen (e.g., IL-1, IL-6) trigger fever?',
-    options: ['Directly lysing invading bacteria', 'Raising the hypothalamic thermoregulatory set-point via PGE₂', 'Causing cutaneous vasodilation to dissipate heat', 'Suppressing basal metabolic rate', 'Blocking skeletal muscle shivering'],
-    answer: 1,
+    options: ['Raising the hypothalamic thermoregulatory set-point via PGE₂', 'Directly lysing invading bacteria', 'Causing cutaneous vasodilation to dissipate heat', 'Suppressing basal metabolic rate', 'Blocking skeletal muscle shivering'],
+    answer: 0,
     explain: 'Endogenous pyrogens induce PGE₂ synthesis in the preoptic hypothalamus, raising the set-point so the body actively generates and conserves heat.'
   },
   {
@@ -319,8 +319,8 @@ export const MCQS = [
   {
     id: 'f12-q46', topicId: 'L5', pastPaper: true, source: '2024–25 Final',
     stem: 'Which ion channel is primarily responsible for the RAPID depolarization (Phase 0) of an SA nodal pacemaker action potential?',
-    options: ['Funny (If) Na⁺ channels', 'L-type Ca²⁺ channels', 'T-type Ca²⁺ channels', 'Fast voltage-gated Na⁺ channels', 'Delayed rectifier K⁺ channels'],
-    answer: 1,
+    options: ['Funny (If) Na⁺ channels', 'Fast voltage-gated Na⁺ channels', 'T-type Ca²⁺ channels', 'L-type Ca²⁺ channels', 'Delayed rectifier K⁺ channels'],
+    answer: 3,
     explain: 'In SA/AV nodal cells, funny channels (If) and T-type Ca²⁺ channels drive slow Phase 4 prepotential drift, while L-type Ca²⁺ channels produce the Phase 0 upstroke.'
   },
   {
@@ -368,8 +368,8 @@ export const MCQS = [
   {
     id: 'f12-q53', topicId: 'L7', pastPaper: true, source: '2024–25 Final',
     stem: 'Which stimulus MOST directly increases the release of atrial natriuretic peptide (ANP)?',
-    options: ['Fall in systemic arterial pressure', 'Atrial stretch from increased blood volume', 'Decreased plasma [Na⁺]', 'Renal ischemia', 'Sympathetic vasoconstriction'],
-    answer: 1,
+    options: ['Atrial stretch from increased blood volume', 'Fall in systemic arterial pressure', 'Decreased plasma [Na⁺]', 'Renal ischemia', 'Sympathetic vasoconstriction'],
+    answer: 0,
     explain: 'Elevated blood volume/venous return stretches atrial myocytes, releasing ANP to promote natriuresis, diuresis, and vasodilation.'
   },
   {
@@ -389,15 +389,15 @@ export const MCQS = [
   {
     id: 'f12-q56', topicId: 'L9', pastPaper: true, source: '2024–25 Final',
     stem: 'Which of the following conditions INCREASES static lung compliance?',
-    options: ['Pulmonary fibrosis', 'Emphysema', 'Neonatal respiratory distress syndrome (surfactant deficiency)', 'Cystic fibrosis with severe scarring', 'Restrictive chest wall deformity'],
-    answer: 1,
+    options: ['Pulmonary fibrosis', 'Restrictive chest wall deformity', 'Neonatal respiratory distress syndrome (surfactant deficiency)', 'Cystic fibrosis with severe scarring', 'Emphysema'],
+    answer: 4,
     explain: 'Emphysema destroys elastin fibers, reducing elastic recoil and increasing lung compliance (easier to inflate, harder to passively deflate).'
   },
   {
     id: 'f12-q57', topicId: 'L9', pastPaper: true, source: '2024–25 Final',
     stem: 'Which pressure values (P_alv | P_ip | P_tp in cmH₂O) best represent the END of a normal quiet inspiration (zero airflow)?',
-    options: ['+1 | −5 | +6', '0 | −7 | +7', '−1 | −6 | +5', '0 | −4 | +4', '+2 | −2 | +4'],
-    answer: 1,
+    options: ['+1 | −5 | +6', '−1 | −6 | +5', '0 | −7 | +7', '0 | −4 | +4', '+2 | −2 | +4'],
+    answer: 2,
     explain: 'At end-inspiration airflow stops so P_alv = 0 cmH₂O. Because the lung is expanded above FRC, P_ip is more negative (−7 cmH₂O), giving P_tp = P_alv − P_ip = +7 cmH₂O.'
   },
   {
@@ -424,15 +424,15 @@ export const MCQS = [
   {
     id: 'f12-q61', topicId: 'L11', pastPaper: true, source: '2024–25 Final',
     stem: 'Inside enterocytes, re-esterified long-chain fatty acids and monoglycerides are packaged into chylomicrons and released primarily into the:',
-    options: ['Portal blood capillary', 'Intestinal lacteal (lymphatic vessel)', 'Apical brush border lumen', 'Gastric mucosa', 'Hepatic artery'],
-    answer: 1,
+    options: ['Portal blood capillary', 'Gastric mucosa', 'Apical brush border lumen', 'Intestinal lacteal (lymphatic vessel)', 'Hepatic artery'],
+    answer: 3,
     explain: 'Chylomicrons are too large to cross blood capillary basement membranes, so they enter the central lacteal of the villus and travel via lymphatics to the thoracic duct.'
   },
   {
     id: 'f12-q62', topicId: 'L11', pastPaper: true, source: '2024–25 Final',
     stem: 'Which secretory cell of the gastrointestinal system produces bile salts?',
-    options: ['Enterocyte', 'Hepatocyte', 'Gastric parietal cell', 'Gallbladder epithelium', 'Pancreatic ductal cell'],
-    answer: 1,
+    options: ['Hepatocyte', 'Enterocyte', 'Gastric parietal cell', 'Gallbladder epithelium', 'Pancreatic ductal cell'],
+    answer: 0,
     explain: 'Hepatocytes synthesize bile salts from cholesterol and secrete bile; the gallbladder only stores and concentrates it.'
   },
   {

@@ -242,6 +242,13 @@ export function mountShell({
     if (!ind || !btn) return;
     ind.style.width = `${btn.offsetWidth}px`;
     ind.style.transform = `translateX(${btn.offsetLeft}px)`;
+    // On phones the tab strip scrolls; keep the current tab in sight.
+    const strip = btn.closest('.med-topbar-center');
+    if (strip && strip.scrollWidth > strip.clientWidth) {
+      const r = btn.getBoundingClientRect();
+      const box = strip.getBoundingClientRect();
+      strip.scrollLeft += r.left + r.width / 2 - (box.left + box.width / 2);
+    }
   }
 
   header.querySelectorAll('.course-tab').forEach(btn => {

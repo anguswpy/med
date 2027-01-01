@@ -1480,3 +1480,30 @@
 .speed-label { font-size: 0.72rem; color: var(--ink-muted); }
 .speed-target-name { font-size: 1rem; color: var(--ink-primary); }
 .full-w { width: 100%; justify-content: center; }
+
+/* Phones: stack the 3D Body tabs, search and icons so nothing runs off screen. */
+@media (max-width: 640px) {
+  .tools-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .tools-toolbar > :first-child { align-self: flex-start; }
+  .tools-toolbar-extra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+  .tools-toolbar-extra .ca-search-group {
+    display: flex;
+    flex-wrap: nowrap;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .tools-toolbar-extra .atlas-search-wrap { flex: 1 1 0; min-width: 0; }
+  .tools-toolbar-extra .ca-select { flex: 0 1 130px; min-width: 0; }
+  .ca-slicer-popover { top: calc(var(--topbar-h) + 142px); right: 12px; }
+}

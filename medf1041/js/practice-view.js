@@ -1,4 +1,5 @@
 // MEDF1041 Practice View: 136 MCQs (with 25/26 Exam Blueprint) + 38 3D-Flip Flashcards
+import { createDeck, isForeignKey } from '../../shared/js/practice-deck.js';
 import { MCQS, EXAM_BLUEPRINT } from '../data/mcqs.js';
 import { FLASHCARDS } from '../data/flashcards.js';
 import { MODULES } from '../data/modules.js';
@@ -41,7 +42,7 @@ export function renderPracticeView(container, { store, mode = 'mcq', topicFilter
     store.save();
   }
 
-  function buildMcqDeck() {
+  const deckFor = createDeck(() => {
     const mIds = new Set(store.getMistakeIds());
     const dIds = new Set(store.getDueIds(MCQS.map(q => q.id)));
     let list = MCQS.filter(q => selChapters.has(q.lecture) && selTypes.has(q.type));
@@ -54,8 +55,11 @@ export function renderPracticeView(container, { store, mode = 'mcq', topicFilter
         return false;
       });
     }
-    if (shuffled) list = [...list].sort(() => Math.random() - 0.5);
-    currentDeck = list;
+    return list;
+  });
+
+  function buildMcqDeck() {
+    currentDeck = deckFor([selChapters, selTypes, selStatus], shuffled);
     if (mcqIndex >= currentDeck.length) mcqIndex = 0;
   }
 
@@ -80,7 +84,7 @@ export function renderPracticeView(container, { store, mode = 'mcq', topicFilter
   function bindKeys() {
     cleanupPracticeView();
     keyHandler = (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (isForeignKey(e)) return;
       if (subMode === 'mcq' && currentDeck.length) {
         const k = e.key.toLowerCase();
         const map = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, a: 0, b: 1, c: 2, d: 3, e: 4 };

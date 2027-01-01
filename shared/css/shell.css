@@ -545,13 +545,12 @@ html.dark .tab-indicator {
 .btn:active:not(:disabled) { transform: scale(0.97); }
 .btn:hover { text-decoration: none; }
 .btn-primary {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--btn-primary-bg, var(--accent)) 88%, #ffffff), var(--btn-primary-bg, var(--accent)));
+  background: var(--btn-primary-bg, var(--accent));
   color: var(--btn-primary-ink, #fff);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--btn-primary-hover, var(--accent-hover)) 88%, #ffffff), var(--btn-primary-hover, var(--accent-hover)));
+    background: var(--btn-primary-hover, var(--accent-hover));
   }
   .btn-secondary:hover { background: var(--btn-sec-hover); border-color: var(--border-strong); }
   .btn-ghost:hover { background: var(--bg-subtle); color: var(--ink-primary); }

@@ -1,6 +1,7 @@
-// UGEA1881 Practice Engine: 60 Verified 2025–26 Final MCQs + 8 High-Yield Mocks
+// UGEA1881 Practice Engine: past-paper and mock MCQs
 import { MCQS } from '../data/practice.js';
 import { LECTURES } from '../data/lectures.js';
+import { createDeck, isForeignKey } from '../../shared/js/practice-deck.js';
 
 let keyHandler = null;
 export function cleanupPracticeView() {
@@ -20,7 +21,7 @@ export function renderPracticeView(container, { store, topicFilter = 'all', onHu
   const answered = new Map();
   let deck = [];
 
-  function buildDeck() {
+  const deckFor = createDeck(() => {
     const mIds = new Set(store.getMistakeIds());
     const dIds = new Set(store.getDueIds(MCQS.map(q => q.id)));
     let list = MCQS.filter(q =>
@@ -34,10 +35,8 @@ export function renderPracticeView(container, { store, topicFilter = 'all', onHu
         (selStatus.has('unseen') && !store.state.cards[q.id])
       );
     }
-    if (shuffled) list = [...list].sort(() => Math.random() - 0.5);
-    deck = list;
-    if (index >= deck.length) index = 0;
-  }
+    return list;
+  });
 
   function answer(optIdx) {
     const q = deck[index];
@@ -54,7 +53,7 @@ export function renderPracticeView(container, { store, topicFilter = 'all', onHu
   function bindKeys() {
     cleanupPracticeView();
     keyHandler = (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) || !deck.length) return;
+      if (isForeignKey(e) || !deck.length) return;
       const map = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
       const k = e.key.toLowerCase();
       if (map[k] !== undefined && !answered.has(deck[index].id)) { e.preventDefault(); answer(map[k]); }
@@ -65,7 +64,8 @@ export function renderPracticeView(container, { store, topicFilter = 'all', onHu
   }
 
   function render() {
-    buildDeck();
+    deck = deckFor([selTopics, selSources, selStatus], shuffled);
+    if (index >= deck.length) index = 0;
     const q = deck[index];
     const picked = q ? answered.get(q.id) : undefined;
     const isAns = picked !== undefined;

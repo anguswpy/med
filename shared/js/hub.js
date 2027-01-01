@@ -40,7 +40,7 @@ function renderCourseCard(c) {
   return `
     <article class="course-feature-card" data-course="${c.id}" style="--card-accent:${c.accent}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill pill-accent" style="background:color-mix(in srgb, ${c.accent} 14%, transparent);color:color-mix(in srgb, ${c.accent} 72%, var(--ink-primary))">${c.code}</span>
+        <span class="pill pill-accent" style="background:color-mix(in srgb, ${c.accent} 14%, transparent);color:color-mix(in srgb, ${c.accent} 42%, var(--ink-primary))">${c.code}</span>
         <span class="mono" style="font-size:.76rem;color:var(--ink-muted)">${c.term}</span>
       </div>
       <h2 class="display" style="margin:2px 0 0;font-size:1.5rem">${c.title}</h2>
@@ -161,7 +161,7 @@ root.innerHTML = `
         <h2 class="display" style="margin:0;font-size:1.35rem">Year 1 · Term 1</h2>
         <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${term1Courses.length} courses · 2026–27</span>
       </div>
-      <div class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+      <div class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">
         ${term1Cards}
       </div>
     </section>
@@ -171,7 +171,7 @@ root.innerHTML = `
         <h2 class="display" style="margin:0;font-size:1.35rem">Year 1 · Term 2</h2>
         <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${term2Courses.length} courses · 2025–26 Archive</span>
       </div>
-      <div class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+      <div class="overview-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">
         ${term2Cards}
       </div>
     </section>

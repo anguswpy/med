@@ -14,7 +14,7 @@ export const MCQS = [
       "All of the above"
     ],
     "ans": 3,
-    "explain": "Verified answer: D ((i), (ii), (iii) and (v) only). Mapped to Week 8–15 lecture material."
+    "explain": "Emesis, resolving, purgation and diaphoresis all drive out evil qi. Tonifying does the opposite job: it reinforces vital qi in deficiency, so any option that includes (iv) is out."
   },
   {
     "id": "ugea-pp2526-q02",
@@ -30,7 +30,7 @@ export const MCQS = [
       "Drawing the Bow to Shoot the Eagle"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Two Hands Hold up the Heavens). Mapped to Week 8–15 lecture material."
+    "explain": "Two Hands Hold up the Heavens stretches the whole trunk and regulates the San Jiao. Separate Heaven and Earth targets the Spleen and Stomach instead."
   },
   {
     "id": "ugea-pp2526-q03",
@@ -46,11 +46,11 @@ export const MCQS = [
       "None of the above."
     ],
     "ans": 0,
-    "explain": "Verified answer: A (They both emphasize medical ethics.). Mapped to Week 8–15 lecture material."
+    "explain": "Medical ethics is shared by both. Unity of nature and humans, holism and syndrome differentiation belong to Chinese medicine; disease differentiation and EBM belong to Western medicine."
   },
   {
     "id": "ugea-pp2526-q04",
-    "topicId": "L2",
+    "topicId": "L1",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following elements of formula composition usually directs the action to the intended meridian or region?",
@@ -62,7 +62,7 @@ export const MCQS = [
       "Supporting CM"
     ],
     "ans": 3,
-    "explain": "Verified answer: D (Envoy CM). Mapped to Week 8–15 lecture material."
+    "explain": "The Envoy (Shi) guides the formula to the target meridian or region and harmonizes the herbs. Chief treats the main pathogenesis, Deputy supports the Chief, and Assistant treats secondary symptoms or moderates harshness."
   },
   {
     "id": "ugea-pp2526-q05",
@@ -78,7 +78,7 @@ export const MCQS = [
       "All of the above"
     ],
     "ans": 4,
-    "explain": "Verified answer: E (All of the above). Mapped to Week 8–15 lecture material."
+    "explain": "Every listed item is an alpha-wave benefit in the lecture: study habits, sleep, creativity, pain tolerance, stress resilience, mood, anxiety, immunity and relaxation."
   },
   {
     "id": "ugea-pp2526-q06",
@@ -94,7 +94,7 @@ export const MCQS = [
       "Wise Owl Gazes Backwards"
     ],
     "ans": 3,
-    "explain": "Verified answer: D (Drawing the Bow to Shoot the Eagle). Mapped to Week 8–15 lecture material."
+    "explain": "Drawing the Bow opens the chest and upper back, which benefits the Lung and its meridian. Clench the Fists is the Liver movement, and Two Hands Hold the Feet is the Kidney movement."
   },
   {
     "id": "ugea-pp2526-q07",
@@ -110,7 +110,7 @@ export const MCQS = [
       "It is usually sweet and more readily accepted by patients."
     ],
     "ans": 4,
-    "explain": "Verified answer: E (It is usually sweet and more readily accepted by patients.). Mapped to Week 8–15 lecture material."
+    "explain": "Decoctions are often bitter, not sweet, which is their main drawback along with preparation time. Fast absorption, strong effect and easy modification are their advantages."
   },
   {
     "id": "ugea-pp2526-q08",
@@ -126,7 +126,7 @@ export const MCQS = [
       "None of the above."
     ],
     "ans": 3,
-    "explain": "Verified answer: D (Both ancient Chinese medicine and ancient Western medicine involved the use of empirical knowledge.). Mapped to Week 8–15 lecture material."
+    "explain": "Both traditions began with experience gathered at the bedside. Ancient Western medicine had several competing schools, and the two traditions arose in different places."
   },
   {
     "id": "ugea-pp2526-q09",
@@ -142,7 +142,7 @@ export const MCQS = [
       "Drawing the Bow to Shoot the Eagle"
     ],
     "ans": 3,
-    "explain": "Verified answer: D (Clench the Fists and Glare Fiercely). Mapped to Week 8–15 lecture material."
+    "explain": "Clench the Fists and Glare Fiercely works on Liver qi, vitality and muscular strength. Link: the Liver opens into the eyes and governs the sinews, hence glaring and clenching."
   },
   {
     "id": "ugea-pp2526-q10",
@@ -158,7 +158,7 @@ export const MCQS = [
       "Granules"
     ],
     "ans": 4,
-    "explain": "Verified answer: E (Granules). Mapped to Week 8–15 lecture material."
+    "explain": "Granules are a modern, standardized extract. Decoctions, pills, powders and pastes are all traditional forms."
   },
   {
     "id": "ugea-pp2526-q11",
@@ -174,7 +174,7 @@ export const MCQS = [
       "Relieving food retention"
     ],
     "ans": 1,
-    "explain": "Verified answer: B (Clearing heat). Mapped to Week 8–15 lecture material."
+    "explain": "Shi Gao is a cold mineral that clears heat. Swapping it for the warm Gui Zhi turns a wind-cold formula into one for heat in the Lung with cough and wheeze."
   },
   {
     "id": "ugea-pp2526-q12",
@@ -190,7 +190,7 @@ export const MCQS = [
       "External plaster"
     ],
     "ans": 1,
-    "explain": "Verified answer: B (Pills). Mapped to Week 8–15 lecture material."
+    "explain": "Pills are absorbed slowly and act gently for longer, so they suit chronic illness and deficiency. Decoctions act quickly and suit acute illness."
   },
   {
     "id": "ugea-pp2526-q13",
@@ -205,12 +205,12 @@ export const MCQS = [
       "With raw and spicy food",
       "Cold, mixed with alcohol"
     ],
-    "ans": 1,
-    "explain": "Verified answer: B (After meals). Mapped to Week 8–15 lecture material."
+    "ans": 0,
+    "explain": "Middle and lower jiao herbs, tonics and downward-draining herbs are taken before meals, so they pass down quickly. Upper jiao herbs (Heart, Lung) and herbs that irritate the stomach are taken after meals. Key corrected: this question was previously marked \"After meals\", which conflicted with Q36 of the same paper."
   },
   {
     "id": "ugea-pp2526-q14",
-    "topicId": "L1",
+    "topicId": "L2",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following acupoints is an extraordinary point specifically used to treat asthma?",
@@ -222,7 +222,7 @@ export const MCQS = [
       "Wailaogong (EX-UE8)"
     ],
     "ans": 0,
-    "explain": "Verified answer: A (Dingchuan (EX-B1)). Mapped to Week 8–15 lecture material."
+    "explain": "Dingchuan (定喘) means \"calm wheezing\", so the name gives the answer. Yaotongdian is for low back pain, Dannang for the gallbladder, Taiyang for headache and Wailaogong for stiff neck."
   },
   {
     "id": "ugea-pp2526-q15",
@@ -238,11 +238,11 @@ export const MCQS = [
       "An (Pressing)"
     ],
     "ans": 3,
-    "explain": "Verified answer: D (Ti (Lifting)). Mapped to Week 8–15 lecture material."
+    "explain": "Ti (提) means to lift, and it raises sunken fragments. Mo feels the injury, Jie joins broken bones, Duan straightens them and An presses to disperse swelling."
   },
   {
     "id": "ugea-pp2526-q16",
-    "topicId": "L1",
+    "topicId": "L4",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following practices help achieve a balance between body and mind? (i) Getting enough rest (ii) Being optimistic (iii) Eating a healthy diet (iv) Staying socially active (v) Exercising regularly",
@@ -254,7 +254,7 @@ export const MCQS = [
       "All of the above"
     ],
     "ans": 4,
-    "explain": "Verified answer: E (All of the above). Mapped to Week 8–15 lecture material."
+    "explain": "Rest, optimism, diet, social contact and exercise all support balance of body and mind, so none can be excluded."
   },
   {
     "id": "ugea-pp2526-q17",
@@ -270,7 +270,7 @@ export const MCQS = [
       "Abolishing witchcraft and preserving medicine"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Anatomical morphology). Mapped to Week 8–15 lecture material."
+    "explain": "Both classics share a holistic view, clinical practice, philosophical speculation and the move away from witchcraft. Detailed anatomical morphology is not a shared feature."
   },
   {
     "id": "ugea-pp2526-q18",
@@ -286,7 +286,7 @@ export const MCQS = [
       "Mixed after cooking"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Decocted in gauze). Mapped to Week 8–15 lecture material."
+    "explain": "Hairy or irritating herbs are wrapped in gauze so that fine fibres stay out of the liquid and cannot irritate the throat or gut."
   },
   {
     "id": "ugea-pp2526-q19",
@@ -302,7 +302,7 @@ export const MCQS = [
       "Expensive herbs (e.g., Ren Shen)"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Aromatic and pungent herbs (e.g., Bo He)). Mapped to Week 8–15 lecture material."
+    "explain": "Aromatic herbs such as Bo He are added in the last 5–10 minutes because their volatile oils evaporate. Minerals, shells and toxic herbs go in first; E Jiao is melted separately; Ren Shen is decocted separately."
   },
   {
     "id": "ugea-pp2526-q20",
@@ -318,7 +318,7 @@ export const MCQS = [
       "All of the above"
     ],
     "ans": 2,
-    "explain": "Verified answer: C ((i), (iii) and (iv) only). Mapped to Week 8–15 lecture material."
+    "explain": "Baduanjin needs no special clothing or equipment, which rules out (ii) and (v). It is easy to learn, suits all ages and can be done indoors or outdoors."
   },
   {
     "id": "ugea-pp2526-q21",
@@ -330,11 +330,11 @@ export const MCQS = [
       "Ge Hong (葛洪)",
       "Shen Nong (神農)",
       "Sun Simiao (孫思邈)",
-      "Zhang Zhongjing (張仲 景)",
+      "Zhang Zhongjing (張仲景)",
       "Zhang Congzheng (張從正)"
     ],
     "ans": 3,
-    "explain": "Verified answer: D (Zhang Zhongjing (張仲 景)). Mapped to Week 8–15 lecture material."
+    "explain": "Zhang Zhongjing (Eastern Han) wrote Shang Han Za Bing Lun and founded treatment by syndrome differentiation. Ge Hong and Sun Simiao were later physicians."
   },
   {
     "id": "ugea-pp2526-q22",
@@ -350,7 +350,7 @@ export const MCQS = [
       "Around 1–2 hours"
     ],
     "ans": 1,
-    "explain": "Verified answer: B (Around 10–20 minutes). Mapped to Week 8–15 lecture material."
+    "explain": "Exterior-releasing herbs are light and aromatic, so a short boil of about 10–20 minutes keeps their volatile oils. Tonics need much longer."
   },
   {
     "id": "ugea-pp2526-q23",
@@ -366,7 +366,7 @@ export const MCQS = [
       "Inhale when lifting hands upward and inward; exhale when lowering hands downward and outward."
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Inhale when lifting hands upward and outward; exhale when lowering hands downward and inward.). Mapped to Week 8–15 lecture material."
+    "explain": "Inhale as the hands rise and open, which expands the chest; exhale as they lower and close. Breath-holding is never part of the exercise."
   },
   {
     "id": "ugea-pp2526-q24",
@@ -382,11 +382,11 @@ export const MCQS = [
       "Mutual inhibition"
     ],
     "ans": 1,
-    "explain": "Verified answer: B (Restraint). Mapped to Week 8–15 lecture material."
+    "explain": "Restraint means one herb reduces the toxicity or side effects of another, e.g. ginger with Ban Xia. Mutual inhibition weakens the therapeutic effect, and antagonism produces new toxicity."
   },
   {
     "id": "ugea-pp2526-q25",
-    "topicId": "L2",
+    "topicId": "L6",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following theories of Chinese medicine is a teleological system?",
@@ -398,7 +398,7 @@ export const MCQS = [
       "Unity of heaven and man"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Five Elements theory). Mapped to Week 8–15 lecture material."
+    "explain": "Five Elements theory explains each part by its purpose in keeping the whole in balance, through the generating and controlling cycles. Yin-Yang describes opposing pairs rather than a goal-directed system."
   },
   {
     "id": "ugea-pp2526-q26",
@@ -414,7 +414,7 @@ export const MCQS = [
       "Prescribing broad-spectrum antibiotics for fever with presumed bacterial infection without bacterial culture results"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Using Koch's postulates to assess whether a microorganism causes a disease). Mapped to Week 8–15 lecture material."
+    "explain": "Koch’s postulates are a fixed set of criteria that prove cause, so they are exact science. The other options act on experience or presumption without proving the cause."
   },
   {
     "id": "ugea-pp2526-q27",
@@ -430,11 +430,11 @@ export const MCQS = [
       "Assistant herb"
     ],
     "ans": 0,
-    "explain": "Verified answer: A (Chief herb). Mapped to Week 8–15 lecture material."
+    "explain": "Ma Huang is the Chief herb: it induces sweating and opens Lung qi. Gui Zhi is Deputy, Xing Ren is Assistant and Gan Cao is Envoy."
   },
   {
     "id": "ugea-pp2526-q28",
-    "topicId": "L1",
+    "topicId": "L5",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following was NOT a medical discovery or development of the 16th to 18th centuries?",
@@ -446,7 +446,7 @@ export const MCQS = [
       "Edward Jenner's smallpox vaccination"
     ],
     "ans": 0,
-    "explain": "Verified answer: A (Discovery of DNA). Mapped to Week 8–15 lecture material."
+    "explain": "DNA was first isolated in 1869 and its structure was solved in 1953. Vesalius (1543), the early microscope, pathology and Jenner’s vaccine (1796) all fall within the 16th–18th centuries."
   },
   {
     "id": "ugea-pp2526-q29",
@@ -462,7 +462,7 @@ export const MCQS = [
       "All of the above"
     ],
     "ans": 4,
-    "explain": "Verified answer: E (All of the above). Mapped to Week 8–15 lecture material."
+    "explain": "Each condition limits loading, balance or spinal movement, so the exercise should be adapted in all five, for example with a smaller range or a seated version."
   },
   {
     "id": "ugea-pp2526-q30",
@@ -478,7 +478,7 @@ export const MCQS = [
       "Cook for 3–5 minutes before adding other ingredients."
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Cook for 1.5–2 hours before adding other ingredients.). Mapped to Week 8–15 lecture material."
+    "explain": "Fu Zi contains toxic aconitine. Boiling it first for 1.5–2 hours breaks the toxin down before the other herbs are added."
   },
   {
     "id": "ugea-pp2526-q31",
@@ -494,7 +494,7 @@ export const MCQS = [
       "Drawing the Bow to Shoot the Eagle"
     ],
     "ans": 0,
-    "explain": "Verified answer: A (Two Hands Hold the Feet). Mapped to Week 8–15 lecture material."
+    "explain": "Two Hands Hold the Feet stretches the lumbar region and strengthens the Kidney. In Chinese medicine the Kidney governs the lower back, urination and reproduction."
   },
   {
     "id": "ugea-pp2526-q32",
@@ -510,7 +510,7 @@ export const MCQS = [
       "They require the microorganism to be extracted and isolated from the diseased animal and grown in culture."
     ],
     "ans": 0,
-    "explain": "Verified answer: A (Microbial pathogenesis caused by any pathogen, including viruses, can be examined by them.). Mapped to Week 8–15 lecture material."
+    "explain": "The postulates cannot be applied to every pathogen: viruses, for example, do not grow in pure cell-free culture. The other four options describe the criteria themselves."
   },
   {
     "id": "ugea-pp2526-q33",
@@ -526,7 +526,7 @@ export const MCQS = [
       "Drawing the Bow to Shoot the Eagle"
     ],
     "ans": 3,
-    "explain": "Verified answer: D (Sway the Head and Shake the Tail). Mapped to Week 8–15 lecture material."
+    "explain": "Sway the Head and Shake the Tail clears Heart fire and turns the waist and spine. Two Hands Hold the Feet also works the back, but its target is the Kidney."
   },
   {
     "id": "ugea-pp2526-q34",
@@ -538,15 +538,15 @@ export const MCQS = [
       "Empirical medicine plays no role in TCM treatment of epidemics.",
       "TCM has little clinical experience in treating epidemics in past dynasties.",
       "In the 12th–13th centuries, Western medicine was more effective than TCM when treating epidemic diseases.",
-      "The use of 'Human Pox Inoculation' originated from the TCM classic Huang Di Nei Jing (《 黃 帝內 經》).",
+      "The use of 'Human Pox Inoculation' originated from the TCM classic Huang Di Nei Jing (《黃帝內經》).",
       "In the Jin and Yuan dynasties, there were different schools of TCM scholars and practitioners with different emphases on herbal treatment methods."
     ],
     "ans": 4,
-    "explain": "Verified answer: E (In the Jin and Yuan dynasties, there were different schools of TCM scholars and practitioners with different emphases on herbal treatment methods.). Mapped to Week 8–15 lecture material."
+    "explain": "The Jin–Yuan period had four main schools: cooling, purgation, spleen-tonifying and yin-nourishing. Variolation was recorded much later than Huang Di Nei Jing, and TCM had long experience with epidemics."
   },
   {
     "id": "ugea-pp2526-q35",
-    "topicId": "L1",
+    "topicId": "L5",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "In which year did Western-trained returned medical students form the National Medical Association of China (NMAC)?",
@@ -558,11 +558,11 @@ export const MCQS = [
       "1928"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (1915). Mapped to Week 8–15 lecture material."
+    "explain": "The National Medical Association of China was founded in 1915 by Western-trained doctors."
   },
   {
     "id": "ugea-pp2526-q36",
-    "topicId": "L2",
+    "topicId": "L1",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following statements about the use of Chinese herbs are INCORRECT? (i) Herbs that need to be 'used with caution' can be prescribed to pregnant women if there is a special need. (ii) Chinese medicine should always be prescribed together with Western medicine. (iii) Chinese medicine administered before meals helps treat diseases related to the Heart and Lung. (iv) Patients should eat raw, cold, and spicy food during TCM administration. (v) Powdered herbs (e.g., San Qi 三七, Notoginseng) can be added to a prepared decoction without cooking.",
@@ -574,7 +574,7 @@ export const MCQS = [
       "All of the above"
     ],
     "ans": 2,
-    "explain": "Verified answer: C ((ii), (iii) and (iv) only). Mapped to Week 8–15 lecture material."
+    "explain": "(ii), (iii) and (iv) are incorrect. Combination with Western medicine is not always needed, Heart and Lung medicine is taken after meals, and raw, cold or spicy food should be avoided."
   },
   {
     "id": "ugea-pp2526-q37",
@@ -590,7 +590,7 @@ export const MCQS = [
       "Jing refers to the main trunks of the meridian system."
     ],
     "ans": 4,
-    "explain": "Verified answer: E (Jing refers to the main trunks of the meridian system.). Mapped to Week 8–15 lecture material."
+    "explain": "Jing (channels) are the deep, vertical main trunks. Luo (collaterals) are the superficial, horizontal branches."
   },
   {
     "id": "ugea-pp2526-q38",
@@ -606,7 +606,7 @@ export const MCQS = [
       "It runs from the back up to the head and face."
     ],
     "ans": 4,
-    "explain": "Verified answer: E (It runs from the back up to the head and face.). Mapped to Week 8–15 lecture material."
+    "explain": "The Ren meridian runs up the front midline. The Du meridian runs up the back to the head and face, so the last option describes Du."
   },
   {
     "id": "ugea-pp2526-q39",
@@ -622,7 +622,7 @@ export const MCQS = [
       "18"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (12). Mapped to Week 8–15 lecture material."
+    "explain": "3 Yin + 3 Yang on the hand and 3 Yin + 3 Yang on the foot make 12. Adding Ren and Du gives the 14 meridians that have their own acupoints."
   },
   {
     "id": "ugea-pp2526-q40",
@@ -638,7 +638,7 @@ export const MCQS = [
       "12"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (6). Mapped to Week 8–15 lecture material."
+    "explain": "One upper limb carries 3 hand Yin (Lung, Pericardium, Heart) and 3 hand Yang (Large Intestine, San Jiao, Small Intestine) meridians."
   },
   {
     "id": "ugea-pp2526-q41",
@@ -654,7 +654,7 @@ export const MCQS = [
       "From the Zang organs to the hand"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (From the hand to the head). Mapped to Week 8–15 lecture material."
+    "explain": "Circuit: hand Yin runs chest to hand, hand Yang hand to head, foot Yang head to foot, and foot Yin foot to abdomen and chest."
   },
   {
     "id": "ugea-pp2526-q42",
@@ -670,7 +670,7 @@ export const MCQS = [
       "They are specific sites located on the body surface."
     ],
     "ans": 4,
-    "explain": "Verified answer: E (They are specific sites located on the body surface.). Mapped to Week 8–15 lecture material."
+    "explain": "Acupoints are specific sites on the body surface used for diagnosis and treatment. Extra points and Ashi points lie outside the 14 meridians, and only a few points are forbidden for needling."
   },
   {
     "id": "ugea-pp2526-q43",
@@ -686,7 +686,7 @@ export const MCQS = [
       "Sway the Head and Shake the Tail"
     ],
     "ans": 1,
-    "explain": "Verified answer: B (Separate Heaven and Earth). Mapped to Week 8–15 lecture material."
+    "explain": "Separate Heaven and Earth targets the Spleen and Stomach, which govern digestion. One hand presses up while the other presses down, stretching the abdomen."
   },
   {
     "id": "ugea-pp2526-q44",
@@ -702,7 +702,7 @@ export const MCQS = [
       "Trigger points or reactive locations"
     ],
     "ans": 4,
-    "explain": "Verified answer: E (Trigger points or reactive locations). Mapped to Week 8–15 lecture material."
+    "explain": "Ashi points have no fixed location or name. They are found by pressing for tenderness, so they match trigger points."
   },
   {
     "id": "ugea-pp2526-q45",
@@ -718,7 +718,7 @@ export const MCQS = [
       "Qi, blood, and body fluids"
     ],
     "ans": 4,
-    "explain": "Verified answer: E (Qi, blood, and body fluids). Mapped to Week 8–15 lecture material."
+    "explain": "Meridians carry qi, blood and body fluids, linking the Zang-Fu with the limbs and the body surface. Options that list only one or two are incomplete."
   },
   {
     "id": "ugea-pp2526-q46",
@@ -734,7 +734,7 @@ export const MCQS = [
       "Remote therapeutic effect"
     ],
     "ans": 4,
-    "explain": "Verified answer: E (Remote therapeutic effect). Mapped to Week 8–15 lecture material."
+    "explain": "A remote effect reaches distant tissue along the meridian, e.g. Hegu (LI4) on the hand for face pain. Local and adjacent effects stay at or near the needle."
   },
   {
     "id": "ugea-pp2526-q47",
@@ -750,7 +750,7 @@ export const MCQS = [
       "Drawing the Bow to Shoot the Eagle"
     ],
     "ans": 1,
-    "explain": "Verified answer: B (Wise Owl Gazes Backwards). Mapped to Week 8–15 lecture material."
+    "explain": "Wise Owl Gazes Backwards rotates the neck, so it relieves neck, shoulder and spine strain."
   },
   {
     "id": "ugea-pp2526-q48",
@@ -766,11 +766,11 @@ export const MCQS = [
       "Urinary Bladder meridian of the foot Taiyang"
     ],
     "ans": 1,
-    "explain": "Verified answer: B (Stomach meridian of the foot Yangming). Mapped to Week 8–15 lecture material."
+    "explain": "Forehead = Yangming (Stomach). Sides = Shaoyang (Gallbladder), back of the head = Taiyang (Bladder), vertex = Jueyin (Liver)."
   },
   {
     "id": "ugea-pp2526-q49",
-    "topicId": "L1",
+    "topicId": "L2",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following acupoints is prohibited from puncture?",
@@ -782,7 +782,7 @@ export const MCQS = [
       "Baihui (GV20)"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Shenque (CV8)). Mapped to Week 8–15 lecture material."
+    "explain": "Shenque (CV8) is the navel and is not needled because of infection and perforation risk. Moxibustion over salt or ginger is used instead."
   },
   {
     "id": "ugea-pp2526-q50",
@@ -798,11 +798,11 @@ export const MCQS = [
       "Plum blossom needle"
     ],
     "ans": 0,
-    "explain": "Verified answer: A (Filiform needle). Mapped to Week 8–15 lecture material."
+    "explain": "The filiform needle is the fine, solid needle used in most sessions. The other types have narrower uses, such as tapping the skin or bloodletting."
   },
   {
     "id": "ugea-pp2526-q51",
-    "topicId": "L2",
+    "topicId": "L5",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Professor Zhou Daihan, Master of Traditional Chinese Medicine, promotes the integration of Chinese and Western medicine. Which TCM theory did he propose from a new perspective as an epigenetic regulator in treating tumors?",
@@ -814,11 +814,11 @@ export const MCQS = [
       "Homology of medicine and food"
     ],
     "ans": 3,
-    "explain": "Verified answer: D (Syndrome differentiation and treatment). Mapped to Week 8–15 lecture material."
+    "explain": "Zhou Daihan’s proposal concerns syndrome differentiation and treatment (辨證論治): treatment matched to the patient’s pattern is viewed as acting like an epigenetic regulator in tumours."
   },
   {
     "id": "ugea-pp2526-q52",
-    "topicId": "L1",
+    "topicId": "L2",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following statements regarding cupping is INCORRECT?",
@@ -830,7 +830,7 @@ export const MCQS = [
       "Cupping is a technique that can involve placing heated cups on the skin surface."
     ],
     "ans": 1,
-    "explain": "Verified answer: B (Cupping is only used for treating muscle pain.). Mapped to Week 8–15 lecture material."
+    "explain": "The word \"only\" makes the statement wrong. Cupping is also used for other problems, such as respiratory complaints and removing stagnant blood."
   },
   {
     "id": "ugea-pp2526-q53",
@@ -846,7 +846,7 @@ export const MCQS = [
       "(i), (ii), (iii) and (iv) only"
     ],
     "ans": 3,
-    "explain": "Verified answer: D ((i), (ii), (iv) and (v) only). Mapped to Week 8–15 lecture material."
+    "explain": "(iii) is incorrect: if function is clearly impaired, the area should be rested and assessed, not mobilized. Stopping, cold compress, leaving a small bruise alone and relaxing the joint beforehand are right."
   },
   {
     "id": "ugea-pp2526-q54",
@@ -862,7 +862,7 @@ export const MCQS = [
       "It exerts force by swaying the forearm to drive extension and flexion of the wrist."
     ],
     "ans": 0,
-    "explain": "Verified answer: A (It exerts force by rotating the thumb, major thenar, or palm root slowly and softly.). Mapped to Week 8–15 lecture material."
+    "explain": "Kneading is a soft, slow rotation. Rectilinear or arc movement describes pushing or wiping, to-and-fro describes scrubbing, lifting and pinching describes grasping, and forearm swaying describes rolling."
   },
   {
     "id": "ugea-pp2526-q55",
@@ -878,7 +878,7 @@ export const MCQS = [
       "Patting"
     ],
     "ans": 3,
-    "explain": "Verified answer: D (Grasping). Mapped to Week 8–15 lecture material."
+    "explain": "Grasping (拿) opposes the thumb and fingers to lift and pinch tissue. Rolling uses the back of the hand, and kneading rotates on the spot."
   },
   {
     "id": "ugea-pp2526-q56",
@@ -894,7 +894,7 @@ export const MCQS = [
       "Yinbai (SP1) and Zhiyin (BL67)"
     ],
     "ans": 0,
-    "explain": "Verified answer: A (Fengchi (GB20) and Jianjing (GB21)). Mapped to Week 8–15 lecture material."
+    "explain": "Fengchi (GB20) and Jianjing (GB21) lie on the neck and shoulder, so they are the local points. Houxi and Wailaogong also treat stiff neck, but they are on the hand."
   },
   {
     "id": "ugea-pp2526-q57",
@@ -910,11 +910,11 @@ export const MCQS = [
       "Yu Yunxiu (余雲岫)"
     ],
     "ans": 2,
-    "explain": "Verified answer: C (Zhang Dazhao (張大釗)). Mapped to Week 8–15 lecture material."
+    "explain": "The ten-character summary 外內法、整體觀及辨證論治 is attributed to Zhang Dazhao (張大釗) in this paper. This is a name to memorize."
   },
   {
     "id": "ugea-pp2526-q58",
-    "topicId": "L1",
+    "topicId": "L3",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following statements about patting manipulation is INCORRECT?",
@@ -926,7 +926,7 @@ export const MCQS = [
       "Patting manipulation relaxes the wrist and passes forearm strength to the empty palm."
     ],
     "ans": 3,
-    "explain": "Verified answer: D (It includes patting, tapping, pounding, and flicking.). Mapped to Week 8–15 lecture material."
+    "explain": "The paper’s key marks the list of techniques as the incorrect statement; the other four match standard patting technique. The lecture’s exact list is not in these notes, so check it against the Tuina slides."
   },
   {
     "id": "ugea-pp2526-q59",
@@ -942,11 +942,11 @@ export const MCQS = [
       "(i), (iii) and (iv) only"
     ],
     "ans": 3,
-    "explain": "Verified answer: D ((i), (ii) and (iv) only). Mapped to Week 8–15 lecture material."
+    "explain": "(iii) is incorrect because plaster is one of the common fixation methods, along with splintage and continuous traction. Circulation must be checked after any fixation."
   },
   {
     "id": "ugea-pp2526-q60",
-    "topicId": "L1",
+    "topicId": "L5",
     "source": "2025–26 Final",
     "pastPaper": true,
     "q": "Which of the following are correct explanations for why Traditional Chinese Medicine came under threat in the early 20th century?",
@@ -955,10 +955,10 @@ export const MCQS = [
       "It was difficult for TCM to incorporate modern scientific knowledge into its traditional system.",
       "Medical missionaries brought new clinical practices into China that were popular with the public.",
       "Physicians returning from studying medicine overseas were often against TCM, and their clinical views were influential.",
-      "All of the above. ~ End of Paper ~"
+      "All of the above."
     ],
     "ans": 4,
-    "explain": "Verified answer: E (All of the above. ~ End of Paper ~). Mapped to Week 8–15 lecture material."
+    "explain": "All four pressures acted together: the drive for science, the difficulty of fitting TCM into it, popular missionary medicine and influential doctors trained overseas."
   },
   {
     "id": "ugea-mock-01",
