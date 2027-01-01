@@ -5,7 +5,8 @@ import { AnatomyViewer, LAYER_DEFS } from '../engine/viewer3d.js';
 import { renderLab, stopActiveLab } from '../engine/labs.js';
 import { renderSimulatorsHub, stopSimulatorsHub } from '../engine/simulators-hub.js';
 import { RecallQuiz } from '../engine/quiz.js';
-import { SYSTEMS, LECTURE_STRUCTURES, GUIDED_STEPS } from '../data/medu1110-curriculum.js';
+import { mountTour, tourMenuHtml, savedStop } from './tour.js';
+import { SYSTEMS, LECTURE_STRUCTURES } from '../data/medu1110-curriculum.js';
 import { getSettings } from '../../shared/js/settings.js';
 
 const SIM_TO_SYSTEM = {
@@ -197,7 +198,10 @@ window.addEventListener('med:settingschange', e => {
   }
 });
 
+let activeTourStop = null;
 export function cleanupTools() {
+  activeTourStop?.();
+  activeTourStop = null;
   if (activeQuiz && typeof activeQuiz.destroy === 'function') {
     activeQuiz.destroy();
   }
@@ -349,6 +353,20 @@ export async function mountStepViewer(stage, step) {
   return next => viewer.focusGuidedStep(next);
 }
 
+// The guided tour player with its own 3D model
+export function mountTourPlayer(stage, opts) {
+  cleanupTools();
+  const seq = ++mountSeq;
+  return mountTour(stage, {
+    ...opts,
+    async openViewer(canvas, pins, box) {
+      box.innerHTML = createLoaderHtml('tour-loader', 'Opening the 3D model');
+      const viewer = await ensureViewer(canvas, { onPinsUpdate: p => renderPinsOverlay(pins, p) }, bindLoaderProgress(box.firstElementChild), seq);
+      return viewer;
+    }
+  }).then(t => { if (t && seq === mountSeq) activeTourStop = t.stop; else t?.stop(); return t; });
+}
+
 function createLoaderHtml(id, title) {
   return `
     <div id="${id}" class="atlas-loader" role="status" aria-live="polite">
@@ -399,6 +417,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       <div class="tools-toolbar">
         <div class="tools-seg-track" role="tablist" aria-label="Anatomy Lab Mode">
           <div id="tools-tab-indicator" class="tab-indicator"></div>
+          <button class="course-tab ${initialTool.startsWith('tour') ? 'is-active' : ''}" data-tmode="tour">Guided Tour</button>
           <button class="course-tab ${isAtlasInit ? 'is-active' : ''}" data-tmode="atlas">3D Body</button>
           <button class="course-tab ${initialTool.startsWith('sim') ? 'is-active' : ''}" data-tmode="sim">Simulators</button>
           <button class="course-tab ${initialTool === 'recall' ? 'is-active' : ''}" data-tmode="recall">3D Recall</button>
@@ -423,12 +442,24 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     const mySeq = ++mountSeq;
     cleanupTools();
     if (toolbarExtra) toolbarExtra.innerHTML = '';
-    const targetMode = mode.startsWith('sim') ? 'sim' : mode.startsWith('atlas') ? 'atlas' : mode;
+    const targetMode = mode.startsWith('sim') ? 'sim' : mode.startsWith('atlas') ? 'atlas' : mode.startsWith('tour') ? 'tour' : mode;
     container.querySelectorAll('[data-tmode]').forEach(b => {
       const active = b.dataset.tmode === targetMode;
       b.classList.toggle('is-active', active);
       if (active) moveToolsIndicator(b);
     });
+
+    if (mode.startsWith('tour')) {
+      const [, sys, stop] = mode.split(':');
+      const go = (id) => { location.hash = `#anatomy/${id ? `tour:${id}` : 'tour'}`; };
+      if (!sys) {
+        stage.innerHTML = tourMenuHtml();
+        stage.querySelectorAll('[data-tour]').forEach(b => b.addEventListener('click', () => go(b.dataset.tour)));
+        return;
+      }
+      await mountTourPlayer(stage, { system: sys, start: stop ? +stop - 1 : savedStop(sys), onExit: () => go(''), onNextSystem: go, onLecture: u => { location.hash = `#unit/${u}`; } });
+      return;
+    }
 
     if (mode.startsWith('sim')) {
       const simId = mode.includes(':') ? mode.split(':')[1] : null;
@@ -518,9 +549,6 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
 
 async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = false, toolbarExtraEl = null, expectedSeq = null } = {}) {
     let activeSysId = initialSystemId || 'all';
-    let guidedOpen = false;
-    let guidedIdx = 0;
-    let guidedDetailsOpen = false;
     let openLayerPop = null;
     let slicerOpen = false;
 
@@ -606,7 +634,6 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
         <aside id="atlas-inspector" class="atlas-inspector hidden" aria-live="polite"></aside>
 
         <div class="ca-dock-wrap">
-          <div id="ca-guided-bar" class="ca-guided-bar hidden"></div>
           <div id="ca-liquid-dock" class="ca-liquid-dock"></div>
         </div>
 
@@ -620,7 +647,6 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     const inspEl = stage.querySelector('#atlas-inspector');
     const subfocusRow = stage.querySelector('#ca-subfocus-row');
     const dockEl = stage.querySelector('#ca-liquid-dock');
-    const guidedEl = stage.querySelector('#ca-guided-bar');
     const slicerPop = stage.querySelector('#ca-slicer-popover');
     const slicerBtn = hudScope.querySelector('#ca-slicer-btn');
 
@@ -831,11 +857,10 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           `;
         }).join('');
 
-        const hasGuided = activeSysId !== 'all' && (GUIDED_STEPS[activeSysId] || []).length > 0;
         dockEl.innerHTML = `
           <div class="ca-dock-bar">
+            <button class="stage-chip is-tour" id="ca-tour">Guided tour</button>
             ${layerPills}
-            ${hasGuided ? `<button class="stage-chip ${guidedOpen ? 'is-active' : ''}" id="ca-guided-toggle" style="margin-left:4px;flex-shrink:0">Guided</button>` : ''}
           </div>
         `;
 
@@ -864,81 +889,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           renderDock({ animate: true });
         }));
 
-        dockEl.querySelector('#ca-guided-toggle')?.addEventListener('click', () => {
-          guidedOpen = !guidedOpen;
-          openLayerPop = null;
-          if (guidedOpen) {
-            if (activeSysId === 'all') {
-              activeSysId = 'respiratory';
-              const sel = hudScope.querySelector('#ca-system-select');
-              if (sel) sel.value = 'respiratory';
-              renderSubFocus();
-            }
-            guidedIdx = 0;
-            const steps = GUIDED_STEPS[activeSysId] || [];
-            if (steps[0]) viewer.focusGuidedStep(steps[0]);
-          } else {
-            viewer.clearGuidedDissection();
-          }
-          renderGuidedBar();
-          renderDock({ animate: false });
-        });
+        dockEl.querySelector('#ca-tour')?.addEventListener('click', () => { location.hash = activeSysId === 'all' ? '#anatomy/tour' : `#anatomy/tour:${activeSysId}`; });
       }, animate);
-    }
-
-    function renderGuidedBar() {
-      const sysKey = activeSysId === 'all' ? 'respiratory' : activeSysId;
-      const steps = GUIDED_STEPS[sysKey] || [];
-      if (!guidedOpen || !steps.length) {
-        guidedEl.classList.add('hidden');
-        return;
-      }
-      if (guidedIdx >= steps.length) guidedIdx = 0;
-      const step = steps[guidedIdx];
-      guidedEl.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-          <div style="min-width:0">
-            <span class="mono" style="font-size:.68rem;color:var(--accent);font-weight:600">GUIDED ${guidedIdx + 1}/${steps.length}</span>
-            <strong style="font-size:.88rem;margin-left:6px">${step.title}</strong>
-          </div>
-          <div style="display:flex;gap:4px;flex-shrink:0">
-            <button class="btn btn-sm btn-secondary" id="g-details" style="font-size:.72rem;padding:3px 8px">${guidedDetailsOpen ? 'Hide' : 'Notes ▾'}</button>
-            <button class="btn btn-sm btn-secondary" id="g-prev" ${guidedIdx === 0 ? 'disabled' : ''} style="padding:3px 8px">←</button>
-            <button class="btn btn-sm btn-primary" id="g-next" style="padding:3px 9px">${guidedIdx + 1 < steps.length ? 'Next →' : 'Restart'}</button>
-            <button class="btn btn-sm btn-ghost" id="g-exit" style="padding:2px 6px">×</button>
-          </div>
-        </div>
-        <div style="font-size:.78rem;color:var(--stage-muted);margin-top:4px;line-height:1.4">${step.concept}</div>
-        ${guidedDetailsOpen ? `
-          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--stage-border);font-size:.76rem">
-            ${step.bullets?.length ? `<ul class="note-bullets" style="padding-left:16px;margin:0 0 6px">${step.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
-            ${step.clinicalPearl ? `<div style="color:var(--ochre)"><strong>Clinical:</strong> ${step.clinicalPearl}</div>` : ''}
-          </div>
-        ` : ''}
-      `;
-      guidedEl.classList.remove('hidden');
-      guidedEl.querySelector('#g-details')?.addEventListener('click', () => {
-        guidedDetailsOpen = !guidedDetailsOpen;
-        renderGuidedBar();
-      });
-      guidedEl.querySelector('#g-prev')?.addEventListener('click', () => {
-        guidedIdx = Math.max(0, guidedIdx - 1);
-        viewer.focusGuidedStep(steps[guidedIdx]);
-        renderGuidedBar();
-        renderDock();
-      });
-      guidedEl.querySelector('#g-next')?.addEventListener('click', () => {
-        guidedIdx = guidedIdx + 1 < steps.length ? guidedIdx + 1 : 0;
-        viewer.focusGuidedStep(steps[guidedIdx]);
-        renderGuidedBar();
-        renderDock();
-      });
-      guidedEl.querySelector('#g-exit')?.addEventListener('click', () => {
-        guidedOpen = false;
-        viewer.clearGuidedDissection();
-        renderGuidedBar();
-        renderDock();
-      });
     }
 
     const pinsBtn = hudScope.querySelector('#ca-pins-btn');
@@ -957,12 +909,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
         pinsEl.innerHTML = '';
         return;
       }
-      if (!guidedOpen) {
-        const sys = SYSTEMS.find(s => s.id === activeSysId);
-        if (sys?.focusMeshes?.length) {
-          viewer.setPinsFromKeys(sys.focusMeshes.slice(0, 4));
-        }
-      }
+      const sys = SYSTEMS.find(s => s.id === activeSysId);
+      if (sys?.focusMeshes?.length) viewer.setPinsFromKeys(sys.focusMeshes.slice(0, 4));
     }
 
     // Apply initial system preset if launched from Split 3D or hash
@@ -975,23 +923,16 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     // Top HUD Controls
     hudScope.querySelector('#ca-system-select')?.addEventListener('change', e => {
       activeSysId = e.target.value;
-      guidedIdx = 0;
       if (activeSysId === 'all') {
-        guidedOpen = false;
         viewer.clearGuidedDissection();
         viewer.setLayers(['skeleton', 'visceral', 'cardiovascular']);
         viewer.resetView();
       } else {
         applySystemPreset(viewer, activeSysId);
         viewer.pinsEnabled = true;
-        if (guidedOpen) {
-          const steps = GUIDED_STEPS[activeSysId] || [];
-          if (steps[0]) viewer.focusGuidedStep(steps[0]);
-        }
       }
       syncSystemPins();
       renderSubFocus();
-      renderGuidedBar();
       renderDock();
     });
 
@@ -1099,7 +1040,6 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     });
 
     hudScope.querySelector('#atlas-reset-cam')?.addEventListener('click', () => {
-      guidedOpen = false;
       openLayerPop = null;
       slicerOpen = false;
       slicerPop?.classList.remove('is-open');
@@ -1113,7 +1053,6 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       inspEl.classList.add('hidden');
       if (activeSysId !== 'all') applySystemPreset(viewer, activeSysId);
       else viewer.resetView();
-      renderGuidedBar();
       renderDock();
     });
 

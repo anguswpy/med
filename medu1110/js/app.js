@@ -102,7 +102,7 @@ function renderOverview() {
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn-primary" id="ov-start-practice">Start Practice</button>
-            <button class="btn btn-secondary" id="ov-open-atlas">Open 3D Atlas</button>
+            <button class="btn btn-secondary" id="ov-open-atlas">Guided 3D tours</button>
           </div>
         </div>
       </section>
@@ -129,7 +129,7 @@ function renderOverview() {
   });
   mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => { shell.updateHud(); refreshPath(); } });
   main.querySelector('#ov-start-practice').addEventListener('click', () => switchTab('practice'));
-  main.querySelector('#ov-open-atlas').addEventListener('click', () => switchTab('tools', { tool: 'atlas' }));
+  main.querySelector('#ov-open-atlas').addEventListener('click', () => switchTab('tools', { tool: 'tour' }));
   main.querySelectorAll('[data-open-unit]').forEach(b => b.addEventListener('click', () => {
     currentUnit = b.dataset.openUnit;
     switchTab('study');
@@ -169,7 +169,7 @@ async function switchTab(tab, opts = {}) {
       const u = opts.unit && opts.unit !== 'all' ? `/${opts.unit}` : '';
       syncHash(m === 'mcq' && !u ? 'practice' : `practice/${m}${u}`, opts.replace);
     } else if (tab === 'tools') {
-      const t = opts.tool && opts.tool !== 'atlas' ? `/${opts.tool}` : '';
+      const t = opts.tool && opts.tool !== 'tour' ? `/${opts.tool}` : '';
       syncHash(`anatomy${t}`, opts.replace);
     }
   }
@@ -206,7 +206,7 @@ async function switchTab(tab, opts = {}) {
     let host;
     try { host = await import('./tools-host.js'); } catch { if (token === viewToken) main.innerHTML = LOAD_ERROR_HTML; return; }
     if (token !== viewToken) return;
-    await host.mountFullToolsHub(main, opts.tool || 'atlas');
+    await host.mountFullToolsHub(main, opts.tool || 'tour');
   }
 }
 
@@ -242,8 +242,8 @@ function handleHash() {
       fromHash: true
     });
   } else if (h.startsWith('anatomy')) {
-    const rest = h.startsWith('anatomy/') ? h.slice(8) : 'atlas';
-    switchTab('tools', { tool: rest || 'atlas', fromHash: true });
+    const rest = h.startsWith('anatomy/') ? h.slice(8) : 'tour';
+    switchTab('tools', { tool: rest || 'tour', fromHash: true });
   } else if (h.startsWith('tools')) {
     const rest = h.startsWith('tools/') ? h.slice(6) : 'atlas';
     switchTab('tools', { tool: rest || 'atlas', fromHash: true });

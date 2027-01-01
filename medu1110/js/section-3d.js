@@ -1,4 +1,4 @@
-// The Anatomy Lab inside the lecture: each section shows a still of the matching 3D view, which opens in place.
+// The Anatomy Lab inside the lecture: each section shows a still of the matching 3D view, which opens as a short guided tour in place.
 // The stills are made by scripts/build-3d-stills.mjs.
 import { GUIDED_STEPS } from '../data/medu1110-curriculum.js';
 
@@ -17,6 +17,7 @@ export const SECTION_3D = {
 };
 const SIMS = { resp: 'Breathing simulator', cv: 'Heart cycle simulator', lym: 'Lymph flow simulator', nerv: 'Reflex simulator', msk: 'Joint simulator', gi: 'Digestion simulator' };
 
+export const SYSTEM_OF = { '00': 'terminology', '01': 'respiratory', '02': 'cardiovascular', '03': 'lymphatic', '04': 'nervous', '05': 'musculoskeletal', '06': 'digestive', '07': 'urogenital' };
 export const stepById = (id) => STEPS[id];
 const short = (t) => t.replace(/\s*\(.*?\)/g, '');
 
@@ -31,9 +32,9 @@ export function renderSection3dHtml(unitId, idx) {
   return `
     <figure class="sec3d" data-step="${first.id}">
       ${views.length > 1 ? `<div class="sec3d-tabs" role="group" aria-label="3D views">${views.map((id, i) => `<button type="button" data-view="${id}" aria-pressed="${i === 0}">${short(STEPS[id].title)}</button>`).join('')}</div>` : ''}
-      <div class="sec3d-stage"><button type="button" class="sec3d-open" aria-label="Open in 3D: ${short(first.title)}"><img src="./assets/3d/${first.id}.webp" width="720" height="450" loading="lazy" decoding="async" alt="3D view: ${short(first.title)}"><span>Turn it in 3D</span></button></div>
+      <div class="sec3d-stage"><button type="button" class="sec3d-open" aria-label="Open in 3D: ${short(first.title)}"><img src="./assets/3d/${first.id}.webp" width="720" height="450" loading="lazy" decoding="async" alt="3D view: ${short(first.title)}"><span>Guide me in 3D</span></button></div>
       <figcaption><span class="sec3d-text"><strong>${short(first.title)}.</strong> ${first.lookFor || first.concept}</span>
-        <span class="sec3d-foot"><button type="button" class="sec3d-link" data-lab>Open in Anatomy Lab</button>${simBtn}<button type="button" class="sec3d-link" data-shut hidden>Close 3D</button></span></figcaption>
+        <span class="sec3d-foot"><button type="button" class="sec3d-link" data-tour>Full guided tour</button><button type="button" class="sec3d-link" data-lab>Explore freely</button>${simBtn}<button type="button" class="sec3d-link" data-shut hidden>Close 3D</button></span></figcaption>
     </figure>`;
 }
 
@@ -45,6 +46,7 @@ export function closeSection3d() {
   current = null;
   import('./tools-host.js').then(h => { if (!current) h.cleanupTools(); });
   const stage = fig.querySelector('.sec3d-stage');
+  fig.classList.remove('is-tour');
   stage.replaceChildren(still);
   fig.querySelector('[data-shut]').hidden = true;
   paint(fig);
@@ -67,12 +69,13 @@ async function openView(fig) {
   const stage = fig.querySelector('.sec3d-stage');
   const me = current = { fig, go: null, still: stage.firstElementChild };
   fig.querySelector('[data-shut]').hidden = false;
+  fig.classList.add('is-tour');
   try {
     const host = await import('./tools-host.js');
-    const go = await host.mountStepViewer(stage, STEPS[fig.dataset.step]);
-    if (current !== me) return;
-    me.go = go;
-    if (go) go(STEPS[fig.dataset.step]);
+    const ids = [...fig.querySelectorAll('[data-view]')].map(b => b.dataset.view);
+    const views = ids.length ? ids : [fig.dataset.step];
+    const tour = await host.mountTourPlayer(stage, { system: STEPS[views[0]].system, stops: views, start: views.indexOf(fig.dataset.step) });
+    if (current === me) me.go = tour?.jump;
   } catch {
     if (current !== me) return;
     closeSection3d();
@@ -88,12 +91,13 @@ export function mountSection3d(root, { onOpenFullTool }) {
     if (!fig) return;
     if (e.target.closest('.sec3d-open')) return openView(fig);
     if (e.target.closest('[data-shut]')) return closeSection3d();
+    if (e.target.closest('[data-tour]')) return onOpenFullTool(`tour:${STEPS[fig.dataset.step].system}`);
     if (e.target.closest('[data-lab]')) return onOpenFullTool(`atlas:${STEPS[fig.dataset.step].system}`);
     const view = e.target.closest('[data-view]');
     if (view) {
       fig.dataset.step = view.dataset.view;
       paint(fig);
-      if (current?.fig === fig) current.go?.(STEPS[fig.dataset.step]);
+      if (current?.fig === fig) current.go?.(fig.dataset.step);
     }
   });
 }

@@ -1318,7 +1318,7 @@ export const GUIDED_STEPS = {
       lookFor: 'The heart wall is rendered translucent so you can clearly inspect the solid internal papillary muscles, valve leaflets, ascending aorta, and pulmonary trunk.',
       layers: ['cardiovascular'], ghostLayers: [], supplemental: [],
       showOnlyFromLayer: { cardiovascular: ['*atrium*', '*ventricle*', '*papillary*', '*leaflet*', '*valve*', 'ascending aorta', 'pulmonary trunk'] },
-      translucentKeys: ['*atrium*', '*ventricle*'],
+      translucentKeys: ['right atrium', 'left atrium', 'right ventricle', 'left ventricle'],
       hideKeys: [],
       focusKeys: ['anterior papillary muscle of right ventricle', 'inferior papillary muscle of left ventricle', 'anterior semilunar leaflet of pulmonary valve', 'inferior leaflet of right atrioventricular valve', 'posterior leaflet of left atrioventricular valve'],
       labelKeys: ['anterior papillary muscle of right ventricle', 'inferior papillary muscle of left ventricle', 'anterior semilunar leaflet of pulmonary valve', 'inferior leaflet of right atrioventricular valve', 'posterior leaflet of left atrioventricular valve'],
@@ -1338,7 +1338,7 @@ export const GUIDED_STEPS = {
       clinicalPearl: 'LAD occlusion ("widowmaker") causes anterior LV infarction.',
       layers: ['cardiovascular', 'visceral', 'skeleton'], ghostLayers: [], supplemental: [],
       context: { skeleton: ['body of sternum', 'manubrium of sternum'], visceral: ['*lung*'] },
-      showOnlyFromLayer: { cardiovascular: ['*atrium*', '*ventricle*', '*coronary*', 'circumflex artery of heart', '*cardiac vein*', 'ascending aorta'] },
+      showOnlyFromLayer: { cardiovascular: ['*atrium*', '*ventricle*', '*coronary*', 'circumflex artery of heart', '*interventricular artery*', '*cardiac vein*', 'ascending aorta'] },
       hideKeys: [], focusKeys: ['left coronary artery', 'right coronary artery', 'circumflex artery of heart', 'coronary sinus'],
       labelKeys: ['left coronary artery', 'right coronary artery', 'circumflex artery of heart', 'coronary sinus'],
       cameraOffset: [0.2, 0.03, 0.36]
@@ -1549,13 +1549,13 @@ export const GUIDED_STEPS = {
       lookFor: 'Isolated brain with each cerebral lobe color-coded and labeled.',
       layers: ['nervous'], ghostLayers: [], supplemental: [],
       noHighlight: true,
-      showOnlyFromLayer: { nervous: ['*frontal*', '*parietal*', '*temporal*', '*occipital*', '*precentral*', '*postcentral*', '*precuneus*', '*cuneus*', '*calcarine*', '*cerebell*', '*gyrus*', '*sulcus*', '*pole*'] },
+      showOnlyFromLayer: { nervous: ['*frontal*', '*parietal*', '*temporal*', '*occipital*', '*precentral*', '*postcentral*', '*precuneus*', '*cuneus*', '*calcarine*', '*semilunar lobule*', '*quadrangular lobule*', 'biventral lobule', 'gracile lobule', '*central lobule*', '*of vermis*', '*of cerebellum*', 'flocculus', 'culmen', 'declive', '*gyrus*', '*sulcus*', '*pole*'] },
       colorGroups: [
         { keys: ['*frontal*', '*precentral*'], color: '#3B82F6' },
         { keys: ['*parietal*', '*postcentral*', '*precuneus*'], color: '#10B981' },
         { keys: ['*temporal*'], color: '#F59E0B' },
         { keys: ['*occipital*', '*cuneus*', '*calcarine*'], color: '#A855F7' },
-        { keys: ['*cerebell*'], color: '#EC4899' }
+        { keys: ['*semilunar lobule*', '*quadrangular lobule*', 'biventral lobule', 'gracile lobule', '*central lobule*', '*of vermis*', '*of cerebellum*', 'flocculus', 'culmen', 'declive'], color: '#EC4899' }
       ],
       hideKeys: [], focusKeys: ['superior frontal gyrus', 'postcentral gyrus', 'superior temporal gyrus (lateral part)', 'inferior occipital gyrus and sulcus', 'superior semilunar lobule', 'inferior semilunar lobule', 'posterior quadrangular lobule'],
       labelKeys: ['superior frontal gyrus', 'postcentral gyrus', 'superior temporal gyrus (lateral part)', 'inferior occipital gyrus and sulcus', 'superior semilunar lobule', 'inferior semilunar lobule', 'posterior quadrangular lobule'],
@@ -2113,7 +2113,7 @@ export const GUIDED_STEPS = {
       clinicalPearl: 'Indirect hernias pass through the deep ring (lateral to the inferior epigastric vessels); direct hernias pass medial to them.',
       layers: ['skeleton', 'muscular', 'visceral', 'nervous'], ghostLayers: [], supplemental: [], femalePelvis: false,
       noHighlight: true,
-      showOnlyFromLayer: { skeleton: ['inguinal ligament'], visceral: ['ductus deferens', 'testis', 'epididymis', 'urinary bladder'], nervous: ['ilio-inguinal nerve'] },
+      showOnlyFromLayer: { skeleton: [], muscular: ['inguinal ligament'], visceral: ['ductus deferens', 'testis', 'epididymis', 'urinary bladder'], nervous: ['ilio-inguinal nerve'] },
       context: { skeleton: ['*hip bone*', 'sacrum'], muscular: ['external abdominal oblique muscle', 'internal abdominal oblique muscle', '*transversus abdominis*', '*rectus abdominis*'] },
       colorGroups: [
         { keys: ['inguinal ligament'], color: '#F59E0B' },

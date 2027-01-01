@@ -9,7 +9,7 @@ import { mindmapDiagrams, mountMindmap, renderMindmapHtml } from '../../shared/j
 import { RECALL } from '../data/recall.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from '../../shared/js/article.js';
 import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
-import { closeSection3d, mountSection3d, renderSection3dHtml } from './section-3d.js';
+import { closeSection3d, mountSection3d, SYSTEM_OF, renderSection3dHtml } from './section-3d.js';
 import { mountExplorables } from '../../shared/js/explorables.js';
 
 const CHECKS = buildChecks(RECALL, UNITS, u => `Unit ${u.id}`);
@@ -100,6 +100,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           <div class="article-tools">
             <button type="button" class="toc-link" data-toc-open>Contents</button>
             <button type="button" id="btn-quiz-unit">Practice questions</button>
+            <button type="button" id="btn-tour">Guided 3D tour</button>
             ${split3dTool ? `<button type="button" id="btn-split-3d">3D body</button>` : ''}
             <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
             <button type="button" data-jump="#sec-map">Mind map</button>
@@ -146,6 +147,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   mountExplorables(pane);
   mountSection3d(pane, { onOpenFullTool });
+  container.querySelector('#btn-tour').addEventListener('click', () => onOpenFullTool(`tour:${SYSTEM_OF[unit.id]}`));
 
   container.querySelectorAll('[data-pager-id]').forEach(btn => {
     btn.addEventListener('click', () => onSelectUnit(btn.dataset.pagerId));

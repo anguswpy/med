@@ -915,7 +915,7 @@ const ARM_BONES = /^(radius|ulna)$|of hand|metacarpal bone|scaphoid|lunate|triqu
 const LEG_BONES = /^(tibia|fibula|patella|talus|calcaneus)$|of foot|navicular|cuboid|cuneiform|metatarsal bone/;
 
 // Move the bones of both limbs to match the angle slider
-function _poseJoint(viewer, joint, deg) {
+export function poseJoint(viewer, joint, deg) {
   if (!viewer.poseBones) return;
   viewer.resetPose();
   const pivotBone = joint.id === 'knee' ? 'femur' : 'humerus';
@@ -973,7 +973,7 @@ function _renderMusculoskeletalLab(containerEl, viewer) {
     viewer.guidedHideKeys = new Set(['*bursa*', '*fascia*']);
     viewer.focusByKeys(cur.meshes, cur.offset, false);
     _colourJoint(viewer, cur, state.angle);
-    _poseJoint(viewer, cur, state.angle);
+    poseJoint(viewer, cur, state.angle);
 
     const effortN = Math.round(state.loadKg * 9.81 * 7 * Math.sin(Math.max(0.2, (state.angle * Math.PI) / 180)));
     const forceStr = state.unit === 'SI' ? `${effortN} N` : `${(effortN * 0.2248).toFixed(1)} lbf`;
@@ -1023,7 +1023,7 @@ function _renderMusculoskeletalLab(containerEl, viewer) {
     });
     const updateMskInPlace = () => {
       _colourJoint(viewer, cur, state.angle);
-      _poseJoint(viewer, cur, state.angle);
+      poseJoint(viewer, cur, state.angle);
       const effN = Math.round(state.loadKg * 9.81 * 7 * Math.sin(Math.max(0.2, (state.angle * Math.PI) / 180)));
       const fStr = state.unit === 'SI' ? `${effN} N` : `${(effN * 0.2248).toFixed(1)} lbf`;
       const lStr = state.unit === 'SI' ? `${state.loadKg} kg` : `${(state.loadKg * 2.205).toFixed(1)} lb`;

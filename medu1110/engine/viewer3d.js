@@ -283,7 +283,9 @@ export class AnatomyViewer {
     this.canvas.addEventListener('pointerup', (e) => {
       const dx = e.clientX - this.pointerDownPos.x;
       const dy = e.clientY - this.pointerDownPos.y;
-      if (Math.hypot(dx, dy) < 5) {
+      if (Math.hypot(dx, dy) < (e.pointerType === 'touch' ? 12 : 5)) {
+        const rect = this.canvas.getBoundingClientRect();
+        this.pointer.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
         this._handleClick();
       }
     });
@@ -320,6 +322,7 @@ export class AnatomyViewer {
   }
 
   _updateHover(clientX, clientY) {
+    if (this.tour) return;
     const hits = this._raycastPickable();
     const hitMesh = hits.length ? hits[0].object : null;
 
@@ -357,6 +360,7 @@ export class AnatomyViewer {
   }
 
   _handleClick() {
+    if (this.tour) return this._tourTap();
     const hits = this._raycastPickable();
     if (!hits.length) {
       this.clearSelection();
@@ -920,6 +924,7 @@ export class AnatomyViewer {
       endPos: camPos.clone(),
       startTarget: this.controls.target.clone(),
       endTarget: target.clone(),
+      at: performance.now(),
       t: 0
     };
   }
@@ -1374,10 +1379,90 @@ export class AnatomyViewer {
         mat.depthWrite = !m.userData.origTransparent;
       }
     }
+    if (this.tour?.lit?.size) this._dimRest();
     this._needsRender = true;
   }
 
+  // ---- Guided tour (js/tour.js): set the scene once, then light up one part at a time ----
+  tourScene(step, { hide = [], hidePlane = false } = {}) {
+    this.tour.lit = null;
+    this.resetPose();
+    this.focusGuidedStep({ ...step, noHighlight: true, labelKeys: [], hideKeys: [...(step.hideKeys || []), ...hide], supplemental: hidePlane ? [] : step.supplemental, activePlane: hidePlane ? null : step.activePlane });
+    this.guidedColorMap = new Map();
+    for (const g of step.colorGroups || []) {
+      const col = new THREE.Color(g.color);
+      for (const m of this.matchKeys(g.keys)) this.guidedColorMap.set(m, col);
+    }
+    this.applyVisibilityAndStyles();
+  }
 
+  matchKeys(keys, side = 0) {
+    const allow = new Set(keys.map(k => k.toLowerCase()));
+    const all = this.allMeshes.filter(m => matchesLayerAllow(allow, m.userData.resolvedKey || m.userData.supplementalId) && !m.userData.isPlane);
+    const near = side ? all.filter(m => Math.sign(this._bbox(m).getCenter(new THREE.Vector3()).x) === side) : all;
+    return near.length ? near : all;
+  }
+
+  tourLight(meshes, color = null) {
+    this.tour.lit = new Set(meshes);
+    for (const m of meshes) {
+      const own = m.userData.layerId === 'cardiovascular' && !/atrium|ventricle$|papillary|leaflet/.test(m.userData.resolvedKey) ? this.guidedColorMap.get(m) || m.userData.origColor : SELECT_COLOR;
+      m.userData.tourColor = color ? new THREE.Color(color) : own;
+    }
+    this.applyVisibilityAndStyles();
+  }
+
+  _dimRest() {
+    for (const m of this.allMeshes) {
+      if (!m.visible || m.userData.isPlane) continue;
+      const on = this.tour.lit.has(m);
+      if (on && m.material === this._fresnelMat && m.userData.origMaterial) m.material = m.userData.origMaterial;
+      const mat = m.material;
+      if (mat === this._fresnelMat) continue;
+      if (on) {
+        mat.color.copy(m.userData.tourColor);
+        mat.emissive?.copy(m.userData.tourColor);
+        mat.emissiveIntensity = 0.4;
+        mat.opacity = 1;
+        if (mat.transparent) mat.needsUpdate = true;
+        mat.transparent = false;
+        mat.depthWrite = true;
+      } else {
+        mat.opacity = Math.min(mat.opacity, 0.2);
+        if (!mat.transparent) mat.needsUpdate = true;
+        mat.transparent = true;
+        mat.depthWrite = false;
+      }
+    }
+  }
+
+  // Fits the parts in view whatever the shape of the canvas
+  tourLook(meshes, dir, zoom = 1) {
+    if (!meshes.length) return;
+    const box = new THREE.Box3();
+    meshes.forEach(m => box.union(this._bbox(m)));
+    const target = box.getCenter(new THREE.Vector3());
+    const r = Math.max(box.getSize(new THREE.Vector3()).length() * 0.5, 0.028);
+    const half = THREE.MathUtils.degToRad(this.camera.fov / 2);
+    const dist = (r / Math.sin(half)) * 1.12 * zoom / Math.min(1, this.camera.aspect * 1.1);
+    this.flyTo(target.clone().addScaledVector(new THREE.Vector3(...dir).normalize(), dist), target);
+  }
+
+  // What lies under the tap, nearest first, allowing for a fingertip's width
+  _tourTap() {
+    const rect = this.canvas.getBoundingClientRect();
+    const at = this.pointer.clone();
+    const first = this._raycastPickable()[0]?.object || null;
+    const near = new Set(first ? [first] : []);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      this.pointer.set(at.x + (Math.cos(a) * 24) / rect.width, at.y + (Math.sin(a) * 24) / rect.height);
+      const hit = this._raycastPickable()[0]?.object;
+      if (hit) near.add(hit);
+    }
+    this.pointer.copy(at);
+    this.tour.onTap?.(first, near);
+  }
 
   resize() {
     const parent = this.canvas.parentElement;
@@ -1406,13 +1491,16 @@ export class AnatomyViewer {
       if (this._disposed) return;
       this._rafId = requestAnimationFrame(tick);
       if (this.animCam) {
-        this.animCam.t = Math.min(1, this.animCam.t + 0.07);
-        const ease = 1 - Math.pow(1 - this.animCam.t, 3);
+        // A tour flies slowly enough to follow; elsewhere the view just settles
+        this.animCam.t = this.tour ? Math.min(1, (performance.now() - this.animCam.at) / (this.tour.flyMs || 1)) : Math.min(1, this.animCam.t + 0.07);
+        const x = this.animCam.t;
+        const ease = this.tour ? x * x * (3 - 2 * x) : 1 - Math.pow(1 - x, 3);
         this.camera.position.lerpVectors(this.animCam.startPos, this.animCam.endPos, ease);
         this.controls.target.lerpVectors(this.animCam.startTarget, this.animCam.endTarget, ease);
         if (this.animCam.t >= 1) this.animCam = null;
         this._needsRender = true;
       }
+      this.tour?.frame?.(performance.now());
       const moved = this.controls.update() || (this.slabControls ? this.slabControls.update() : false);
       if (!moved && !this._needsRender) return;
       this._needsRender = false;
@@ -1516,7 +1604,7 @@ export class AnatomyViewer {
 
       if (this.cb.onPinsUpdate) {
         const camDist = this.camera.position.distanceTo(this.controls.target);
-        if (!this.pinsEnabled || !this.pins.length || camDist > 2.35) {
+        if (!this.pinsEnabled || !this.pins.length || (camDist > 2.35 && !this.tour)) {
           this.cb.onPinsUpdate([]);
         } else {
           const w = this.canvas.clientWidth;

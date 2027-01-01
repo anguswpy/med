@@ -41,3 +41,7 @@ MEDU1110 and MEDF1010 lectures read like an encyclopedia article. `shared/js/art
 - `node scripts/build-pdfs.mjs` rebuilds the ready-made lecture PDFs in each course's `pdf/` folder. Run it after changing notes, then `python scripts/shrink-pdfs.py` (needs PyMuPDF and Pillow) to make the files small.
 - `scripts/build-slides.py` turns lecture decks into the encrypted pages in `slides/`. Citations such as "S01 p.17" open them through `shared/js/slides.js`. The pages need a key because the slides belong to the lecturers. Never commit the key.
 - `medu1110/js/section-3d.js` says which lecture section shows which 3D view. `node scripts/build-3d-stills.mjs` redraws the still pictures, or pass ids to redraw a few.
+
+## Guided 3D tours
+
+The stops and sentences are in `medu1110/data/tours.js`, the player is `medu1110/js/tour.js`. Open `medu1110/#anatomy/tour`. After editing a stop, play it once: every named part must be visible from its camera.
