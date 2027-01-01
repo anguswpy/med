@@ -1245,8 +1245,12 @@ html.dark .schematic-frame {
 .pdf-density-spacious { font-size: 13px; line-height: 1.62; }
 @media (max-width: 860px) {
   .pdf-modal-body { grid-template-columns: 1fr; }
-  .pdf-controls { max-height: 280px; border-right: none; border-bottom: 1px solid var(--border-rule); }
+  .pdf-controls { border-right: none; }
+  /* A4 preview is unreadable at this width */
+  .pdf-modal-body > :not(.pdf-controls) { display: none; }
+  .pdf-modal { height: auto; max-height: 88vh; }
 }
+.pdf-hint { margin: 0; font-size: .82rem; color: var(--ink-secondary); }
 @media print {
   * { box-shadow: none !important; text-shadow: none !important; }
 }

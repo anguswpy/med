@@ -246,7 +246,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
             <button class="btn btn-sm ${expandAllCtx ? 'btn-primary' : 'btn-secondary'}" id="btn-ctx-toggle">${expandAllCtx ? 'Collapse Context' : 'Expand Context'}</button>
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle">${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}</button>
             ${mod.labId ? `<button class="btn btn-sm btn-secondary" id="btn-open-lab">Visual Lab ↗</button>` : ''}
-            <button class="btn btn-sm btn-secondary" id="btn-export-pdf" style="margin-left:auto">Export PDF</button>
+            <button class="btn btn-sm btn-secondary" id="btn-export-pdf" style="margin-left:auto">Download PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-drill-lec">Practice ${mod.num}</button>
           </div>
 

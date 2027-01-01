@@ -35,3 +35,9 @@ After adding or removing questions, run `node scripts/build-question-index.mjs` 
 MEDU1110 and MEDF1010 lectures read like an encyclopedia article. `shared/js/article.js` draws the contents list (left side on a computer, slide-in panel on a phone), `shared/css/article.css` holds the layout, and `shared/js/explorables.js` holds the interactive figures. Each course's `js/study-view.js` says which section a figure, model or diagram sits in. A section can have an `intro` sentence and `heads` (subheadings keyed by the bullet they come before). `shared/js/lecture-bridges.js` holds the sentence that links each lecture to the next.
 
 `shared/js/reader.js` adds the opening question (`shared/js/hooks.js`), the one-section-at-a-time mode and the reading panel on the right. `shared/js/path.js` draws the lecture path on the course overview. `shared/js/mindmap.js` draws the mind maps from the plain-text data in `shared/js/mindmaps.js`. The content and design rules are in `DESIGN-NOTES.md`.
+
+## PDFs, slides and 3D pictures
+
+- `node scripts/build-pdfs.mjs` rebuilds the ready-made lecture PDFs in each course's `pdf/` folder. Run it after changing notes.
+- `scripts/build-slides.py` turns lecture decks into the encrypted pages in `slides/`. Citations such as "S01 p.17" open them through `shared/js/slides.js`. The pages need a key because the slides belong to the lecturers. Never commit the key.
+- `medu1110/js/section-3d.js` says which lecture section shows which 3D view. `node scripts/build-3d-stills.mjs` redraws the still pictures, or pass ids to redraw a few.

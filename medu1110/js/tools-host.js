@@ -5,7 +5,7 @@ import { AnatomyViewer, LAYER_DEFS } from '../engine/viewer3d.js';
 import { renderLab, stopActiveLab } from '../engine/labs.js';
 import { renderSimulatorsHub, stopSimulatorsHub } from '../engine/simulators-hub.js';
 import { RecallQuiz } from '../engine/quiz.js';
-import { SYSTEMS, LECTURE_STRUCTURES, GUIDED_STEPS, VIEW_PRESETS } from '../data/medu1110-curriculum.js';
+import { SYSTEMS, LECTURE_STRUCTURES, GUIDED_STEPS } from '../data/medu1110-curriculum.js';
 import { getSettings } from '../../shared/js/settings.js';
 
 const SIM_TO_SYSTEM = {
@@ -214,6 +214,17 @@ export function cleanupTools() {
   activeViewer = null;
 }
 
+// What each system view should leave out, so the organs being studied are not covered
+const SYSTEM_VIEWS = {
+  respiratory: { subs: ['respiratory'], only: { muscular: ['diaphragm'] } },
+  digestive: { subs: ['digestive'], hide: ['*omentum*'] },
+  urogenital: { subs: ['uro_urinary', 'uro_repro'], hide: ['*omentum*'] }
+};
+
+export function getActiveViewer() {
+  return activeViewer;
+}
+
 function applySystemPreset(viewer, systemId) {
   const sys = SYSTEMS.find(s => s.id === systemId);
   if (sys) {
@@ -224,16 +235,11 @@ function applySystemPreset(viewer, systemId) {
     } else {
       viewer.flyTo(new THREE.Vector3(...(sys.cameraOffset || [0, 0.08, 2.35])), new THREE.Vector3(0, 0, 0));
     }
+    const view = SYSTEM_VIEWS[systemId];
+    if (view) viewer.refineView(view);
     return;
   }
-  const p = VIEW_PRESETS[systemId];
-  if (!p) {
-    viewer.resetView();
-    return;
-  }
-  if (p.layers) viewer.setLayers(p.layers, p.ghost || [], p.supplemental || []);
-  if (p.camera && p.target) viewer.flyTo(new THREE.Vector3(...p.camera), new THREE.Vector3(...p.target));
-  else viewer.resetView();
+  viewer.resetView();
 }
 
 async function ensureViewer(canvas, callbacks = {}, onProgress = null, expectedSeq = null) {
@@ -262,10 +268,21 @@ async function ensureViewer(canvas, callbacks = {}, onProgress = null, expectedS
 
 function renderPinsOverlay(pinsEl, projected) {
   if (!pinsEl) return;
-  pinsEl.innerHTML = (projected || [])
-    .filter(p => p.visible)
-    .map(p => `<div class="atlas-pin" style="left:${p.x}px;top:${p.y}px">${p.label}</div>`)
-    .join('');
+  // Labels that would land on top of each other are moved down, so each one can be read
+  const placed = [];
+  const W = pinsEl.clientWidth || 800;
+  for (const p of (projected || []).filter(q => q.visible).sort((a, b) => a.y - b.y)) {
+    const w = Math.min(190, p.label.length * 6.6 + 18) / 2;
+    const x = Math.min(W - w - 4, Math.max(w + 4, p.x));
+    let y = p.y;
+    for (let i = 0; i < 8; i++) {
+      const hit = placed.find(o => Math.abs(o.x - x) < o.w + w && Math.abs(o.y - y) < 22);
+      if (!hit) break;
+      y = hit.y + 23;
+    }
+    placed.push({ x, y, w, label: p.label });
+  }
+  pinsEl.innerHTML = placed.map(p => `<div class="atlas-pin" style="left:${p.x}px;top:${p.y}px">${p.label}</div>`).join('');
 }
 
 function renderInspectorHtml(info, viewer) {
@@ -316,6 +333,20 @@ export async function mountSplitTool(container, tool) {
 
   // Full Complete Anatomy-powered Split 3D Specimen Drawer
   await mountAnatomyStage(container, { initialSystemId: tool.systemId || 'all', compact: true });
+}
+
+// One 3D view inside a lecture section. Returns a function that moves it to another step.
+export async function mountStepViewer(stage, step) {
+  cleanupTools();
+  const seq = ++mountSeq;
+  stage.innerHTML = `<canvas class="sec3d-canvas" aria-label="3D model. Drag to turn it, pinch or scroll to zoom."></canvas><div class="atlas-pins-layer"></div>${createLoaderHtml('sec3d-loader', 'Opening the 3D model')}`;
+  const loader = stage.querySelector('#sec3d-loader');
+  const pins = stage.querySelector('.atlas-pins-layer');
+  const viewer = await ensureViewer(stage.querySelector('canvas'), { onPinsUpdate: p => renderPinsOverlay(pins, p) }, bindLoaderProgress(loader), seq);
+  if (!viewer) return null;
+  finishLoader(loader);
+  viewer.focusGuidedStep(step);
+  return next => viewer.focusGuidedStep(next);
 }
 
 function createLoaderHtml(id, title) {
@@ -820,6 +851,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
             const next = new Set(viewer.activeLayers);
             if (next.has(id)) next.delete(id);
             else next.add(id);
+            viewer.showOnlyFromLayer?.delete(id);
             viewer.setLayers([...next], [...viewer.ghostLayers], [...viewer.activeSupplemental]);
           }
           renderDock({ animate: false });

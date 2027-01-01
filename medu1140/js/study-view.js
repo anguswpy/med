@@ -90,7 +90,7 @@ export function renderStudyView(container, { moduleId = 'M1', onSelectModule, on
           ${flowHtml}
           <div class="sec-jump-strip">
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle">${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}</button>
-            <button class="btn btn-sm btn-secondary" id="btn-export-pdf" style="margin-left:auto">Export PDF</button>
+            <button class="btn btn-sm btn-secondary" id="btn-export-pdf" style="margin-left:auto">Download PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-open-case">Open Case in Ethics Studio →</button>
           </div>
           ${renderLearnPrimerHtml('medu1140', mod.id)}

@@ -21,18 +21,17 @@ export function renderHookHtml(course, topic) {
     </section>`;
 }
 
+// Sits at the end of the tool row under the title
 export const renderModeHtml = () => `
-  <div class="read-mode">
-    <div class="read-seg" role="group" aria-label="How to read">
-      <button type="button" data-mode="page">Full page</button><button type="button" data-mode="steps">One section at a time</button>
-    </div>
-    <span class="read-time"></span>
+  <div class="read-seg" role="group" aria-label="How to read">
+    <button type="button" data-mode="page">Full page</button><button type="button" data-mode="steps">One section</button>
   </div>`;
 
-export const renderStepBarHtml = (title) => `
-  <div class="step-bar">
-    <div class="step-bar-row"><span class="step-title">${title}</span><button type="button" data-mode="page">Show full page</button></div>
-    <div class="step-row"><span class="step-segs" aria-hidden="true"></span><span class="step-count" tabindex="-1"></span></div>
+// Progress at the top of a lecture: one block per section, filled as it is read, ticked once its question is answered
+export const renderStepBarHtml = () => `
+  <div class="lec-prog" role="group" aria-label="Progress through this lecture">
+    <div class="lp-segs"></div>
+    <div class="lp-row"><span class="lp-now" tabindex="-1"></span><span class="lp-done"></span><button type="button" data-mode="page">Show full page</button></div>
   </div>`;
 
 export const renderStepNavHtml = () => `
@@ -45,7 +44,6 @@ export const renderRailHtml = () => `
   <aside class="rail" aria-label="Reading companion">
     <p class="rail-where"></p>
     <p class="rail-title"></p>
-    <div class="step-segs" aria-hidden="true"></div>
     <div class="rail-part rail-words"><h2>Key words here</h2><ul></ul></div>
     <div class="rail-part rail-check"><h2>Can you answer this?</h2><p></p><button type="button" data-rail-check>Go to the question</button></div>
   </aside>`;
@@ -54,7 +52,7 @@ export function mountReader(layout, { store, course, topic, hashBase, initialSec
   const inner = layout.querySelector('.article-inner');
   const notes = inner.querySelector('#sec-notes');
   const secs = [...notes.querySelectorAll(':scope > .note-section')];
-  const bar = inner.querySelector('.step-bar');
+  const bar = inner.querySelector('.lec-prog');
   const nav = inner.querySelector('.step-nav');
   const rail = layout.querySelector('.rail');
   const kids = [...inner.children].filter(el => el !== bar && el !== nav && el !== notes);
@@ -72,7 +70,10 @@ export function mountReader(layout, { store, course, topic, hashBase, initialSec
     return c.textContent.trim().split(/\s+/).length / 120;
   });
   const total = Math.max(1, Math.round(mins.reduce((a, b) => a + b, 0)));
-  inner.querySelector('.read-time').textContent = `${secs.length} sections, about ${total} min`;
+  const segs = bar.querySelector('.lp-segs');
+  segs.innerHTML = secs.map((_, i) => `<button type="button" data-jump="#note-${i + 1}"><i><b></b></i></button>`).join('');
+  const fills = [...segs.querySelectorAll('b')];
+  [...segs.children].forEach((b, i) => { b.title = titles[i]; });
 
   const stepOf = (el) => Math.max(0, steps.findIndex(g => g.some(x => x === el || x.contains(el))));
   const states = () => secs.map(s => { const r = s.querySelector('.recall[data-check]'); return r ? checkState(store, r.dataset.check) : 'new'; });
@@ -81,9 +82,17 @@ export function mountReader(layout, { store, course, topic, hashBase, initialSec
   const paint = () => {
     const st = states();
     const here = at.startsWith('#note-') ? Number(at.slice(6)) - 1 : -1;
-    layout.querySelectorAll('.step-segs').forEach(box => {
-      box.innerHTML = st.map((s, i) => `<i data-state="${s}"${i === (on() ? step - 1 : here) ? ' class="is-here"' : ''}></i>`).join('');
+    const now = on() ? step - 1 : here;
+    [...segs.children].forEach((b, i) => {
+      b.dataset.state = st[i];
+      b.toggleAttribute('aria-current', i === now);
+      b.setAttribute('aria-label', `Section ${i + 1}: ${titles[i]}${st[i] === 'new' ? '' : ', question answered'}`);
     });
+    const done = st.filter(x => x !== 'new').length;
+    bar.querySelector('.lp-now').textContent = titles[now] ? `${now + 1} of ${secs.length} · ${titles[now]}`
+      : on() ? (step === 0 ? 'Start' : 'Wrap-up')
+      : at && at !== '#article-top' ? 'After the notes' : `${secs.length} sections, about ${total} min`;
+    bar.querySelector('.lp-done').textContent = done ? `${done} answered` : '';
     if (on()) {
       const answered = step < 1 || step > secs.length || st[step - 1] !== 'new';
       const next = nav.querySelector('[data-step="1"]');
@@ -91,7 +100,6 @@ export function mountReader(layout, { store, course, topic, hashBase, initialSec
       next.hidden = step === last;
       next.textContent = step === secs.length ? 'Finish: mind map' : `Next: ${titles[step]}`;
       next.className = `btn ${answered ? 'btn-primary' : 'btn-secondary'}`;
-      bar.querySelector('.step-count').textContent = step === 0 ? 'Opening' : step === last ? 'Wrap-up' : `${step} of ${secs.length}`;
     }
   };
 
@@ -111,6 +119,23 @@ export function mountReader(layout, { store, course, topic, hashBase, initialSec
     box.hidden = !q;
     if (q) box.querySelector('p').innerHTML = q.innerHTML;
   };
+
+  // Fill each block by how far its section has passed the middle of the screen
+  let frame = 0;
+  const fill = () => {
+    frame = 0;
+    if (!bar.isConnected) return window.removeEventListener('scroll', onScroll);
+    const line = innerHeight * 0.62;
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    secs.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      const f = r.height ? Math.min(1, Math.max(0, (line - r.top) / r.height)) : i < step - 1 ? 1 : 0;
+      fills[i].style.transform = `scaleX(${r.height && end ? 1 : f.toFixed(3)})`;
+    });
+  };
+  const onScroll = () => { frame ||= requestAnimationFrame(fill); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  requestAnimationFrame(fill);
 
   const show = (i, { scroll = true } = {}) => {
     step = Math.min(last, Math.max(0, i));
@@ -150,7 +175,7 @@ export function mountReader(layout, { store, course, topic, hashBase, initialSec
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.mode) return setMode(b.dataset.mode);
-    if (b.dataset.step) { show(step + Number(b.dataset.step)); return bar.querySelector('.step-count').focus({ preventScroll: true }); }
+    if (b.dataset.step) { show(step + Number(b.dataset.step)); return bar.querySelector('.lp-now').focus({ preventScroll: true }); }
     if (b.dataset.word) {
       const li = secs[Number(at.slice(6)) - 1]?.querySelectorAll('.note-bullets > li')[b.dataset.word];
       if (!li) return;

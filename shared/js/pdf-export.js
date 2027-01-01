@@ -215,12 +215,9 @@ function renderPreviewChunks(item, opts) {
   return chunks;
 }
 
-function getPrintCss(opts) {
+// Page size, header and page numbers
+function getPageCss(opts) {
   const size = opts.paper === 'Letter' ? 'letter' : 'A4';
-  const fontSize = opts.density === 'compact' ? '9.2pt' : opts.density === 'spacious' ? '10.6pt' : '9.8pt';
-  const pad = opts.density === 'compact' ? '8px 11px' : opts.density === 'spacious' ? '14px 16px' : '10px 13px';
-  const gap = opts.density === 'compact' ? '8px' : opts.density === 'spacious' ? '14px' : '11px';
-
   let pageNumRule = 'content: none;';
   if (opts.showPageNumbers) {
     if (opts.pageNumFormat === '1 / N') pageNumRule = 'content: counter(page) " / " counter(pages);';
@@ -245,8 +242,18 @@ function getPrintCss(opts) {
       ${headerBox}
       ${posBox} { ${pageNumRule} font-family: ui-monospace, Menlo, monospace; font-size: 8pt; color: #475569; }
     }
+  `;
+}
+
+function getPrintCss(opts) {
+  const fontSize = opts.density === 'compact' ? '9.2pt' : opts.density === 'spacious' ? '10.6pt' : '9.8pt';
+  const pad = opts.density === 'compact' ? '8px 11px' : opts.density === 'spacious' ? '14px 16px' : '10px 13px';
+  const gap = opts.density === 'compact' ? '8px' : opts.density === 'spacious' ? '14px' : '11px';
+
+  return `
     * { box-sizing: border-box; box-shadow: none !important; text-shadow: none !important; }
-    body {
+    :host, body {
+      display: block;
       margin: 0;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: ${fontSize};
@@ -305,12 +312,25 @@ function getPrintCss(opts) {
   `;
 }
 
+const docHtml = (items, opts) => items.map((item, idx) => `<section class="${idx > 0 ? 'pdf-unit-break' : ''} pdf-doc">${renderItemBlocks(item, opts).join('')}</section>`).join('');
+
+const defaults = () => ({
+  outcomes: true, radar: true, figures: true, tables: true, pearls: true, refs: true, keyTerms: 'highlight', paper: 'A4', density: 'standard',
+  showPageNumbers: true, pageNumFormat: 'Page {n} of {total}', pageNumPos: 'bottom-right', runningHeader: true
+});
+
+// Used by scripts/build-pdfs.mjs to make the ready-made files in each course's pdf folder
+export let lastExport = null;
+export function buildPdfPage(items, filename) {
+  const opts = { ...defaults(), filename };
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${filename}</title><style>${getPageCss(opts)}${getPrintCss(opts)}</style></head><body>${docHtml(items, opts)}</body></html>`;
+}
+
 export function openPdfExportModal({ courseCode, items, currentId }) {
+  lastExport = { courseCode, items };
   document.querySelector('#med-pdf-modal')?.remove();
 
   const prevDocTitle = document.title;
-  let activePrintIframe = null;
-  let printCleanTimer = null;
 
   const curItem = items.find(i => i.id === currentId) || items[0];
   let userEditedName = false;
@@ -318,19 +338,7 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
     scope: 'current',
     selectedIds: new Set([curItem.id]),
     filename: `${courseCode} ${curItem.badge} Study Notes`.replace(/\s+/g, ' ').trim(),
-    outcomes: true,
-    radar: true,
-    figures: true,
-    tables: true,
-    pearls: true,
-    refs: true,
-    keyTerms: 'highlight',
-    paper: 'A4',
-    density: 'standard',
-    showPageNumbers: true,
-    pageNumFormat: 'Page {n} of {total}',
-    pageNumPos: 'bottom-right',
-    runningHeader: true
+    ...defaults()
   };
 
   const getSafeTitle = () => {
@@ -346,19 +354,21 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
   modal.id = 'med-pdf-modal';
   modal.className = 'pdf-modal-backdrop';
   modal.innerHTML = `
-    <div class="pdf-modal" role="dialog" aria-label="Export PDF Studio">
+    <div class="pdf-modal" role="dialog" aria-label="Save as PDF">
       <div class="pdf-modal-head">
         <div>
-          <strong style="font-size:1rem">Export Study Notes PDF</strong>
+          <strong style="font-size:1rem">Save as PDF</strong>
           <span class="mono" style="font-size:.74rem;color:var(--ink-muted);margin-left:8px" id="pdf-page-count">1 page</span>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <button class="btn btn-sm btn-secondary" id="pdf-close-btn">Cancel</button>
-          <button class="btn btn-sm btn-primary" id="pdf-print-btn">Save / Print PDF</button>
+          <button class="btn btn-sm btn-secondary" id="pdf-print-btn">Print</button>
+          <a class="btn btn-sm btn-primary" id="pdf-save-btn">Download</a>
         </div>
       </div>
       <div class="pdf-modal-body">
         <aside class="pdf-controls">
+          <p class="pdf-hint" id="pdf-hint"></p>
           <label class="pdf-field">
             <span>File Name</span>
             <input type="text" id="pdf-filename" value="${opts.filename}" />
@@ -470,8 +480,22 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
     return chosen.length ? chosen : [curItem];
   }
 
+  // The ready-made file matches the standard settings. Anything else goes through the print window.
+  const saveBtn = modal.querySelector('#pdf-save-btn');
+  function syncSave() {
+    const std = Object.entries(defaults()).every(([k, v]) => opts[k] === v);
+    const only = opts.scope === 'current' || (opts.scope === 'custom' && getActiveItems().length === 1);
+    const ready = std && (only || opts.scope === 'all');
+    saveBtn.hidden = !ready;
+    saveBtn.href = new URL(`pdf/${opts.scope === 'all' ? 'all' : getActiveItems()[0].id}.pdf`, location.href.split('#')[0]).href;
+    saveBtn.download = `${getSafeTitle()}.pdf`;
+    modal.querySelector('#pdf-print-btn').className = `btn btn-sm ${ready ? 'btn-secondary' : 'btn-primary'}`;
+    modal.querySelector('#pdf-hint').textContent = ready ? 'Download saves a ready-made PDF. Change a setting below to print your own version.' : 'These settings need the print window. Press Print, then choose Save as PDF.';
+  }
+
   function renderLivePreview() {
     const activeItems = getActiveItems();
+    syncSave();
     const isLetter = opts.paper === 'Letter';
     const pageW = isLetter ? 680 : 660;
     const pageH = isLetter ? 880 : 933;
@@ -531,52 +555,20 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
     }).join('');
   }
 
-  async function printPdf() {
-    if (printCleanTimer) { clearTimeout(printCleanTimer); printCleanTimer = null; }
-    if (activePrintIframe) { activePrintIframe.remove(); activePrintIframe = null; }
-
-    const activeItems = getActiveItems();
-    const docHtml = activeItems.map((item, idx) => {
-      const blocks = renderItemBlocks(item, opts).join('');
-      return `<section class="${idx > 0 ? 'pdf-unit-break' : ''} pdf-doc">${blocks}</section>`;
-    }).join('');
-
-    const iframe = document.createElement('iframe');
-    iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
-    document.body.appendChild(iframe);
-    activePrintIframe = iframe;
-
-    const safeTitle = getSafeTitle();
+  // Print from this page, in the same tap, because phones and some browsers ignore printing from a hidden frame
+  function printPdf() {
+    document.querySelector('#pdf-print-root')?.remove();
+    document.querySelector('#pdf-print-style')?.remove();
     syncDocTitle();
-
-    const idoc = iframe.contentWindow.document;
-    idoc.open();
-    idoc.write(`<!doctype html><html><head><meta charset="utf-8"/><title>${safeTitle}</title><style>${getPrintCss(opts)}</style></head><body>${docHtml}</body></html>`);
-    idoc.close();
-
-    const imgs = Array.from(idoc.images || []);
-    if (imgs.length) {
-      await Promise.race([
-        Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => {
-          img.onload = res;
-          img.onerror = res;
-        }))),
-        new Promise(res => setTimeout(res, 1500))
-      ]);
-    } else {
-      await new Promise(res => setTimeout(res, 150));
-    }
-
-    if (!iframe.isConnected) return;
-    const cleanupIframe = () => {
-      if (activePrintIframe === iframe) activePrintIframe = null;
-      iframe.remove();
-    };
-    iframe.contentWindow.addEventListener('afterprint', cleanupIframe, { once: true });
-    printCleanTimer = setTimeout(cleanupIframe, 60000);
-
-    iframe.contentWindow.focus();
-    iframe.contentWindow.print();
+    const root = document.createElement('div');
+    root.id = 'pdf-print-root';
+    root.attachShadow({ mode: 'open' }).innerHTML = `<style>${getPrintCss(opts)}</style>${docHtml(getActiveItems(), opts)}`;
+    const style = document.createElement('style');
+    style.id = 'pdf-print-style';
+    style.textContent = `${getPageCss(opts)} @media screen { #pdf-print-root { display: none; } } @media print { html, body { background: #fff !important; height: auto !important; overflow: visible !important; } body > *:not(#pdf-print-root) { display: none !important; } }`;
+    document.head.append(style);
+    document.body.append(root);
+    window.print();
   }
 
   // Event bindings
@@ -628,8 +620,8 @@ export function openPdfExportModal({ courseCode, items, currentId }) {
   modal.querySelector('#pdf-header-on').addEventListener('change', e => { opts.runningHeader = e.target.checked; renderLivePreview(); });
 
   const closeModal = () => {
-    if (printCleanTimer) { clearTimeout(printCleanTimer); printCleanTimer = null; }
-    if (activePrintIframe) { activePrintIframe.remove(); activePrintIframe = null; }
+    document.querySelector('#pdf-print-root')?.remove();
+    document.querySelector('#pdf-print-style')?.remove();
     document.title = prevDocTitle;
     modal.remove();
     window.removeEventListener('keydown', onEsc, true);

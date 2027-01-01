@@ -98,7 +98,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
               ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
             </button>
             <button class="btn btn-sm btn-secondary" id="btn-open-spot">Spot Test</button>
-            <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Export PDF</button>
+            <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Download PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-quiz-unit">Practice ${unit.id}</button>
           </div>
 

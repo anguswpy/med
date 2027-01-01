@@ -31,6 +31,7 @@ export function stopActiveLab(viewer) {
     activeInterval = null;
   }
   if (viewer) {
+    viewer.resetPose?.();
     if (savedDiaphragmY !== null) {
       const list = viewer.meshIndex.get('diaphragm');
       if (list) list.forEach((m) => { m.position.y = savedDiaphragmY; });
@@ -251,7 +252,7 @@ function _renderCardiovascularLab(containerEl, viewer) {
   viewer.showOnlyFromLayer = new Map([
     ['cardiovascular', new Set(['*atrium*', '*ventricle*', '*papillary*', '*leaflet*', '*valve*', 'ascending aorta', 'pulmonary trunk'])]
   ]);
-  viewer.translucentKeys = new Set(['*atrium*', '*ventricle*']);
+  viewer.translucentKeys = new Set(['right atrium', 'left atrium', 'right ventricle', 'left ventricle']);
   viewer.focusByKeys(['anterior papillary muscle of right ventricle', 'anterior semilunar leaflet of pulmonary valve'], [0.06, 0.02, 0.36], false);
 
   const fmtP = (mmhg) => (state.unit === 'SI' ? `${(mmhg * 0.1333).toFixed(1)} kPa` : `${mmhg} mmHg`);
@@ -476,6 +477,7 @@ function _renderRespiratoryLab(containerEl, viewer) {
     unit: 'US',
     condKey: 'healthy',
     o2Mask: false,
+    ribMuscles: false,
     phase: 0,
     playing: false,
     notebook: [],
@@ -484,13 +486,25 @@ function _renderRespiratoryLab(containerEl, viewer) {
 
   viewer.clearGuidedDissection();
   viewer.setLayers(['muscular', 'visceral', 'skeleton'], ['skeleton'], []);
-  viewer.showOnlyFromLayer = new Map([
-    ['muscular', new Set(['diaphragm', '*intercostal muscles*'])],
-    ['visceral', new Set(['*lung*'])]
-  ]);
-  viewer.translucentKeys = new Set(['*lung*']);
-  viewer.guidedHideKeys = new Set(['*fascia*']);
-  viewer.focusByKeys(['diaphragm', 'external intercostal muscles'], [0.22, 0.04, 0.78], false);
+  const LUNGS = ['superior lobe of right lung', 'middle lobe of right lung', 'inferior lobe of right lung', 'superior lobe of left lung', 'inferior lobe of left lung'];
+  const showChest = () => {
+    viewer.showOnlyFromLayer = new Map([
+      ['muscular', new Set(state.ribMuscles ? ['diaphragm', '*intercostal muscles*'] : ['diaphragm'])],
+      ['visceral', new Set([...LUNGS, 'trachea', '*bronchus*'])]
+    ]);
+    viewer.translucentKeys = new Set(state.ribMuscles ? LUNGS : []);
+    viewer.applyVisibilityAndStyles();
+  };
+  viewer.focusByKeys(['diaphragm', 'trachea', ...LUNGS], [0.16, 0.05, 0.8], false);
+  showChest();
+  const lungMeshes = LUNGS.flatMap((k) => viewer.meshIndex.get(k) || []);
+  let lungTop = null;
+  if (lungMeshes.length) {
+    const box = new THREE.Box3();
+    lungMeshes.forEach((m) => box.expandByObject(m));
+    lungTop = box.getCenter(new THREE.Vector3());
+    lungTop.y = box.max.y;
+  }
   const dList = viewer.meshIndex.get('diaphragm');
   if (dList?.length) savedDiaphragmY = dList[0].position.y;
 
@@ -536,6 +550,7 @@ function _renderRespiratoryLab(containerEl, viewer) {
       <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
         <button type="button" class="btn-primary" id="lab-resp-play" style="padding:4px 10px;font-size:11.5px">${state.playing ? 'Pause' : 'Play Cycle'}</button>
         <button type="button" class="btn-ghost ${state.o2Mask ? 'active' : ''}" id="lab-resp-o2" style="padding:4px 10px;font-size:11.5px">O₂ Mask (40%)</button>
+        <button type="button" class="btn-ghost ${state.ribMuscles ? 'active' : ''}" id="lab-resp-ribs" aria-pressed="${state.ribMuscles}" style="padding:4px 10px;font-size:11.5px">Rib muscles</button>
         ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-resp-record" style="padding:4px 10px;font-size:11.5px">Record</button>` : ''}
       </div>
       <div style="margin-bottom:6px">
@@ -567,6 +582,10 @@ function _renderRespiratoryLab(containerEl, viewer) {
         const offset = cond.lesion ? 0.015 : -insp * 0.032;
         dList.forEach((m) => { m.position.y = savedDiaphragmY + offset; });
       }
+      if (lungTop) {
+        const fill = insp * (cond.lesion ? 0.45 : 1);
+        viewer.scaleAbout(lungMeshes, lungTop, new THREE.Vector3(1 + fill * 0.045, 1 + fill * 0.11, 1 + fill * 0.06));
+      }
       viewer.guidedColorMap = new Map();
       for (const m of viewer.allMeshes) {
         const k = m.userData.resolvedKey || '';
@@ -591,6 +610,11 @@ function _renderRespiratoryLab(containerEl, viewer) {
       }
     };
 
+    bodyEl.querySelector('#lab-resp-ribs')?.addEventListener('click', () => {
+      state.ribMuscles = !state.ribMuscles;
+      showChest();
+      render();
+    });
     const slider = bodyEl.querySelector('#lab-resp-slider');
     const pausePlaybackInPlace = () => {
       if (!state.playing) return;
@@ -873,10 +897,61 @@ function _renderLymphaticLab(containerEl, viewer) {
 
 /* ---------------- 5. Musculoskeletal Lab ---------------- */
 
+function _colourJoint(viewer, joint, angle) {
+  const on = new THREE.Color('#10B981');
+  const resting = new THREE.Color('#3B82F6');
+  viewer.guidedColorMap = new Map();
+  for (const m of viewer.allMeshes) {
+    const k = m.userData.resolvedKey || '';
+    if (/bursa|fascia/.test(k)) continue;
+    // Supraspinatus and deltoid work together: the deltoid joins in after about 15 degrees
+    if (k.includes(joint.agonist)) viewer.guidedColorMap.set(m, on);
+    else if (k.includes(joint.antagonist)) viewer.guidedColorMap.set(m, joint.synergists && angle >= 15 ? on : resting);
+  }
+  viewer.applyVisibilityAndStyles();
+}
+
+const ARM_BONES = /^(radius|ulna)$|of hand|metacarpal bone|scaphoid|lunate|triquetr|pisiform|trapezi|trapezoid|capitate|hamate/;
+const LEG_BONES = /^(tibia|fibula|patella|talus|calcaneus)$|of foot|navicular|cuboid|cuneiform|metatarsal bone/;
+
+// Move the bones of both limbs to match the angle slider
+function _poseJoint(viewer, joint, deg) {
+  if (!viewer.poseBones) return;
+  viewer.resetPose();
+  const pivotBone = joint.id === 'knee' ? 'femur' : 'humerus';
+  const moving = viewer.allMeshes.filter((m) => {
+    const k = m.userData.resolvedKey || '';
+    if (joint.id === 'knee') return LEG_BONES.test(k);
+    if (joint.id === 'elbow') return m.userData.layerId === 'skeleton' && ARM_BONES.test(k);
+    return m.userData.layerId === 'skeleton' && (k === 'humerus' || ARM_BONES.test(k));
+  });
+  const rad = (deg * Math.PI) / 180;
+  const sideOf = (m) => Math.sign(viewer._bbox(m).getCenter(new THREE.Vector3()).x);
+  for (const bone of viewer.meshIndex.get(pivotBone) || []) {
+    const side = sideOf(bone);
+    const box = viewer._bbox(bone);
+    const pivot = box.getCenter(new THREE.Vector3());
+    const mine = moving.filter((m) => sideOf(m) === side);
+    if (joint.id === 'shoulder') {
+      pivot.set(side > 0 ? box.min.x + 0.022 : box.max.x - 0.022, box.max.y - 0.022, pivot.z);
+      viewer.poseBones(mine, pivot, new THREE.Vector3(0, 0, 1), side * rad);
+      const delt = viewer.allMeshes.filter((m) => /part of deltoid/.test(m.userData.resolvedKey || '') && sideOf(m) === side);
+      viewer.poseBones(delt, pivot, new THREE.Vector3(0, 0, 1), side * rad * 0.55);
+    } else {
+      const next = (viewer.meshIndex.get(joint.id === 'knee' ? 'tibia' : 'ulna') || []).find((m) => sideOf(m) === side);
+      const top = next ? viewer._bbox(next) : box;
+      if (joint.id === 'elbow') pivot.set(side > 0 ? box.max.x - 0.03 : box.min.x + 0.03, top.max.y - 0.022, top.max.z - 0.02);
+      else pivot.set(top.getCenter(new THREE.Vector3()).x, box.min.y + 0.022, box.getCenter(new THREE.Vector3()).z);
+      if (joint.id === 'elbow' && next) pivot.z = viewer._bbox(bone).getCenter(new THREE.Vector3()).z;
+      viewer.poseBones(mine, pivot, new THREE.Vector3(1, 0, 0), joint.id === 'knee' ? rad : -rad);
+    }
+  }
+}
+
 function _renderMusculoskeletalLab(containerEl, viewer) {
   const JOINTS = [
-    { id: 'elbow', label: 'Elbow Flexion', meshes: ['humerus', 'radius', 'ulna', '*biceps brachii*', '*triceps brachii*'], agonist: 'biceps brachii', antagonist: 'triceps brachii', offset: [0.24, 0.04, 0.62], lever: 'Class 3 Lever (MA ≈ 0.14)', nerve: 'Musculocutaneous vs Radial', note: 'Biceps brachii contracts as agonist; triceps brachii relaxes as antagonist.' },
-    { id: 'shoulder', label: 'Shoulder Abduction', meshes: ['scapula', 'humerus', 'supraspinatus muscle', '*deltoid*'], agonist: 'supraspinatus', antagonist: 'deltoid', offset: [0.28, 0.06, 0.72], lever: 'Rotator Cuff + Deltoid', nerve: 'Suprascapular & Axillary', note: 'Supraspinatus initiates 0–15° abduction; deltoid powers 15–90°.' },
+    { id: 'elbow', label: 'Elbow Flexion', meshes: ['humerus', 'radius', 'ulna', '*biceps brachii*', '*triceps brachii*'], agonist: 'biceps brachii', antagonist: 'triceps brachii', offset: [0.72, 0.08, 0.72], lever: 'Class 3 Lever (MA ≈ 0.14)', nerve: 'Musculocutaneous vs Radial', note: 'Biceps brachii contracts as agonist; triceps brachii relaxes as antagonist.' },
+    { id: 'shoulder', label: 'Shoulder Abduction', meshes: ['scapula', 'humerus', 'supraspinatus muscle', '*deltoid*'], agonist: 'supraspinatus', antagonist: 'deltoid', synergists: true, offset: [0.12, 0.06, 1.15], lever: 'Rotator Cuff + Deltoid', nerve: 'Suprascapular & Axillary', note: 'Supraspinatus initiates 0–15° abduction; deltoid powers 15–90°.' },
     { id: 'knee', label: 'Knee Extension', meshes: ['femur', 'tibia', '*rectus femoris*', '*biceps femoris*'], agonist: 'rectus femoris', antagonist: 'biceps femoris', offset: [0.28, 0.06, 0.85], lever: 'Patellar Pulley', nerve: 'Femoral vs Sciatic', note: 'Quadriceps femoris extends the knee; hamstrings act as antagonist.' }
   ];
 
@@ -892,16 +967,13 @@ function _renderMusculoskeletalLab(containerEl, viewer) {
     const cur = JOINTS.find((j) => j.id === state.jointId) || JOINTS[0];
 
     viewer.clearGuidedDissection();
-    viewer.setLayers(['skeleton', 'muscular'], ['muscular'], []);
-    viewer.spotlightKeys(cur.meshes, cur.offset, false);
-    viewer.guidedColorMap = new Map();
-    const activeAgonist = state.angle >= 15;
-    for (const m of viewer.allMeshes) {
-      const k = m.userData.resolvedKey || '';
-      if (k.includes(cur.agonist)) viewer.guidedColorMap.set(m, new THREE.Color(activeAgonist ? '#10B981' : '#64748B'));
-      else if (k.includes(cur.antagonist)) viewer.guidedColorMap.set(m, new THREE.Color(activeAgonist ? '#3B82F6' : '#F59E0B'));
-    }
-    viewer.applyVisibilityAndStyles();
+    viewer.resetPose?.();
+    viewer.setLayers(['skeleton', 'muscular'], [], []);
+    viewer.showOnlyFromLayer = new Map([['muscular', new Set([`*${cur.agonist}*`, `*${cur.antagonist}*`])]]);
+    viewer.guidedHideKeys = new Set(['*bursa*', '*fascia*']);
+    viewer.focusByKeys(cur.meshes, cur.offset, false);
+    _colourJoint(viewer, cur, state.angle);
+    _poseJoint(viewer, cur, state.angle);
 
     const effortN = Math.round(state.loadKg * 9.81 * 7 * Math.sin(Math.max(0.2, (state.angle * Math.PI) / 180)));
     const forceStr = state.unit === 'SI' ? `${effortN} N` : `${(effortN * 0.2248).toFixed(1)} lbf`;
@@ -936,6 +1008,7 @@ function _renderMusculoskeletalLab(containerEl, viewer) {
         <div class="lab-metric-pill"><span>Innervation</span><strong>${cur.nerve}</strong></div>
       </div>
       ${state.mode === 'experiment' ? `<button type="button" class="btn-ghost" id="lab-msk-record" style="padding:4px 10px;font-size:11.5px;margin-top:6px">Record</button>` : ''}
+      <p style="font-size:11.5px;color:var(--ink-muted);margin:6px 0 0">Green: working muscle. Blue: relaxing muscle. Move the angle slider to bend the joint.</p>
       <div class="clinical-box" style="font-size:12px;margin-top:6px">
         <strong>${cur.lever}:</strong> ${cur.note}
       </div>
@@ -948,19 +1021,9 @@ function _renderMusculoskeletalLab(containerEl, viewer) {
         render();
       });
     });
-    let lastActiveAg = state.angle >= 15;
     const updateMskInPlace = () => {
-      const activeAg = state.angle >= 15;
-      if (activeAg !== lastActiveAg) {
-        lastActiveAg = activeAg;
-        viewer.guidedColorMap = new Map();
-        for (const m of viewer.allMeshes) {
-          const k = m.userData.resolvedKey || '';
-          if (k.includes(cur.agonist)) viewer.guidedColorMap.set(m, new THREE.Color(activeAg ? '#10B981' : '#64748B'));
-          else if (k.includes(cur.antagonist)) viewer.guidedColorMap.set(m, new THREE.Color(activeAg ? '#3B82F6' : '#F59E0B'));
-        }
-        viewer.applyVisibilityAndStyles();
-      }
+      _colourJoint(viewer, cur, state.angle);
+      _poseJoint(viewer, cur, state.angle);
       const effN = Math.round(state.loadKg * 9.81 * 7 * Math.sin(Math.max(0.2, (state.angle * Math.PI) / 180)));
       const fStr = state.unit === 'SI' ? `${effN} N` : `${(effN * 0.2248).toFixed(1)} lbf`;
       const lStr = state.unit === 'SI' ? `${state.loadKg} kg` : `${(state.loadKg * 2.205).toFixed(1)} lb`;
@@ -1008,8 +1071,8 @@ function _renderDigestiveLab(containerEl, viewer) {
     { id: 'duodenum', label: '2. Duodenum', keys: ['duodenum'], ph: '6.0 – 7.0', enzymes: 'Secretin, CCK, Brush-border', func: 'Neutralises acid chyme; receives bile &amp; pancreatic juice at Ampulla of Vater.' },
     { id: 'liver', label: '3. Liver &amp; GB', keys: ['liver', 'gallbladder', 'bile duct'], ph: '7.6 – 8.6', enzymes: 'Bile Salts (emulsification)', func: 'Emulsifies lipids into micelles; gallbladder concentrates &amp; stores bile.' },
     { id: 'pancreas', label: '4. Pancreas', keys: ['pancreas'], ph: '7.8 – 8.4', enzymes: 'Amylase, Lipase, Trypsin', func: 'Exocrine acini secrete HCO₃⁻ and digestive enzymes.' },
-    { id: 'small', label: '5. Small Intestine', keys: ['jejunum', 'ileum'], ph: '7.0 – 7.5', enzymes: 'Maltase, Lactase, Peptidases', func: 'Primary site of nutrient absorption via villi &amp; microvilli.' },
-    { id: 'large', label: '6. Large Intestine', keys: ['caecum', 'ascending colon', 'transverse colon', 'descending colon'], ph: '5.5 – 7.0', enzymes: 'Bacterial flora (Vit K, B12)', func: 'Reabsorbs water &amp; electrolytes; compacts faeces.' }
+    { id: 'small', label: '5. Small Intestine', keys: ['jejunum'], ph: '7.0 – 7.5', enzymes: 'Maltase, Lactase, Peptidases', func: 'Primary site of nutrient absorption via villi &amp; microvilli.' },
+    { id: 'large', label: '6. Large Intestine', keys: ['ascending colon', 'transverse colon', 'descending colon', 'sigmoid colon'], ph: '5.5 – 7.0', enzymes: 'Bacterial flora (Vit K, B12)', func: 'Reabsorbs water &amp; electrolytes; compacts faeces.' }
   ];
 
   const SITES = [

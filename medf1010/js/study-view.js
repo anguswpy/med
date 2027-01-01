@@ -38,7 +38,6 @@ function mountWhenNear(el, mount) {
 let recallHide = false;
 let activePaneEl = null;
 let activeBlurBtnEl = null;
-let activeScrollHandler = null;
 
 // Which section (0-based) each model, graph and diagram sits in
 const SCENE_AT = { L1: 2, L2: 4, L4: 3, L7: 1, L9: 1 };
@@ -99,7 +98,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   ].filter(Boolean);
 
   container.innerHTML = `
-    <div class="read-progress-track"><div class="read-progress-fill" id="medf-read-prog"></div></div>
     <div class="course-main article-layout">
       ${renderArticleNavHtml({
         kind: 'Lecture', current: lec.id, sections: lec.sections, extras,
@@ -107,7 +105,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
       })}
       <div class="lecture-pane article ${recallHide ? 'recall-hide' : ''}" id="medf-lecture-pane">
         <article class="article-inner" id="article-top">
-          ${renderStepBarHtml(lec.title)}
+          ${renderStepBarHtml()}
           ${fromHref ? `<div class="lec-eyebrow"><a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a></div>` : ''}
           <h1 class="lec-title">${lec.title}</h1>
           <div class="article-tools">
@@ -115,11 +113,11 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             <button type="button" id="btn-drill-lec">Practice questions</button>
             <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
             <button type="button" data-jump="#sec-map">Mind map</button>
-            <button type="button" id="btn-export-pdf">Export PDF</button>
+            <button type="button" id="btn-export-pdf">Download PDF</button>
+            ${renderModeHtml()}
           </div>
           <p class="lec-sub">${c.summary || ''}</p>
           ${renderHookHtml('medf1010', lec.id)}
-          ${renderModeHtml()}
           ${renderRecallPanelHtml(RECALL, lec.id)}
           ${renderLearnPrimerHtml('medf1010', lec.id).replace('deep-dive-drawer learn-primer-details', 'fold').replace(/<summary>[\s\S]*?<\/summary>/, '<summary>New to this? Start with the basics</summary>')}
           <div id="sec-notes">${sectionsHtml}</div>
@@ -221,13 +219,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   });
   container.querySelector('#btn-drill-lec').addEventListener('click', () => onDrillLecture(lec.id));
 
-  const prog = container.querySelector('#medf-read-prog');
-  if (activeScrollHandler) window.removeEventListener('scroll', activeScrollHandler);
-  activeScrollHandler = () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    if (prog && h > 0) prog.style.width = `${Math.min(100, Math.round((window.scrollY / h) * 100))}%`;
-  };
-  window.addEventListener('scroll', activeScrollHandler, { passive: true });
 
   const inline3d = container.querySelector('#medf-inline-3d');
   if (inline3d && (lec.scenes || []).length) {
@@ -238,10 +229,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 export function cleanupStudyView() {
   cleanupArticle();
   cleanupLabs();
-  if (activeScrollHandler) {
-    window.removeEventListener('scroll', activeScrollHandler);
-    activeScrollHandler = null;
-  }
   activePaneEl = null;
   activeBlurBtnEl = null;
 }

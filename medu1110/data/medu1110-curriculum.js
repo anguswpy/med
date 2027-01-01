@@ -692,7 +692,7 @@ export const LECTURE_STRUCTURES = [
     systemId: 'nervous',
     subregion: 'Brain',
     inPractical: true,
-    meshKeys: ['superior frontal gyrus', 'postcentral gyrus', 'inferior occipital gyrus and sulcus', 'superior temporal gyrus'],
+    meshKeys: ['superior frontal gyrus', 'postcentral gyrus', 'inferior occipital gyrus and sulcus', 'superior temporal gyrus (lateral part)'],
     aliases: ['cerebrum', 'frontal lobe', 'parietal lobe', 'occipital lobe', 'temporal lobe', 'central sulcus', 'lateral fissure'],
     summary: 'Highly folded outer gray matter (cerebral cortex) divided into frontal, parietal, occipital, and temporal lobes by the central sulcus and lateral fissure.',
     spatialRelations: 'Central sulcus separates motor frontal lobe from sensory parietal lobe; lateral fissure separates temporal lobe below.',
@@ -1135,21 +1135,13 @@ export const LECTURE_STRUCTURES = [
     systemId: 'urogenital',
     subregion: 'Female Reproductive',
     inPractical: true,
-    meshKeys: ['sup:uterus', 'sup:ovary', 'sup:uterine_tube'],
+    meshKeys: ['sup:uterus'],
     aliases: ['uterus', 'ovary', 'ovaries', 'uterine tube', 'fallopian tube', 'cervix', 'vagina', 'pouch of douglas'],
     summary: 'Inverted pear-shaped anteverted/anteflexed uterus supported by broad, cardinal, uterosacral, and round ligaments, plus levator ani.',
     spatialRelations: 'Lies between the urinary bladder (vesicouterine pouch) and rectum (rectouterine Pouch of Douglas).',
     clinicalPearl: 'Distal uterine tube opens into the peritoneal cavity, allowing pelvic inflammatory disease (PID) to spread into the peritoneum.',
     relatedIds: ['ug_bladder']
   }
-];
-
-export const VIEW_PRESETS = [
-  { id: 'full', label: 'Full Body', layers: ['skeleton', 'visceral', 'cardiovascular'], target: [0, 0, 0], offset: [0, 0.08, 2.35] },
-  { id: 'head_neck', label: 'Head & Neck', layers: ['skeleton', 'nervous', 'visceral'], target: [0, 0.68, 0], offset: [0.22, 0.72, 0.45] },
-  { id: 'thorax', label: 'Thorax', layers: ['skeleton', 'visceral', 'cardiovascular'], target: [0, 0.25, 0], offset: [0.18, 0.28, 0.72] },
-  { id: 'abdomen', label: 'Abdomen', layers: ['skeleton', 'visceral', 'cardiovascular'], target: [0, 0.02, 0], offset: [0.16, 0.04, 0.68] },
-  { id: 'pelvis', label: 'Pelvis', layers: ['skeleton', 'visceral'], target: [0, -0.22, 0], offset: [0.2, -0.18, 0.56] }
 ];
 
 export const GUIDED_STEPS = {
@@ -1209,7 +1201,7 @@ export const GUIDED_STEPS = {
       cameraOffset: [0.36, 0.03, 0.12]
     },
     {
-      id: 'resp_g2',
+      id: 'resp_g2', zoom: 1,
       title: 'Laryngeal Cartilages & Epiglottis',
       slideRef: 'Slides p. 13',
       concept: 'The larynx houses 9 cartilages. The epiglottis attaches to the thyroid cartilage and folds over the laryngeal inlet during swallowing; cricoid is the only complete ring.',
@@ -1247,7 +1239,7 @@ export const GUIDED_STEPS = {
       lookFor: 'Only the two lungs and their lobes are shown, color-coded by lobe (blue = right, rose = left) with labels.',
       layers: ['visceral'], ghostLayers: [], supplemental: [],
       noHighlight: true,
-      showOnlyFromLayer: { visceral: ['*lung*', '*lobe*lung*'] },
+      showOnlyFromLayer: { visceral: ['*lung*'] },
       colorGroups: [
         { keys: ['superior lobe of right lung'], color: '#2563EB' },
         { keys: ['middle lobe of right lung'], color: '#38BDF8' },
@@ -1363,7 +1355,7 @@ export const GUIDED_STEPS = {
       cameraOffset: [0.22, 0.06, 0.62]
     },
     {
-      id: 'cv_g4',
+      id: 'cv_g4', colorGroups: [{ keys: ['hepatic portal vein', 'superior mesenteric vein', 'splenic vein', 'inferior mesenteric vein'], color: '#A78BFA' }],
       title: 'Hepatic Portal Vein & Abdominal Tributaries',
       slideRef: 'Slides p. 24',
       concept: 'SMV + splenic vein (receiving IMV) form the hepatic portal vein, delivering nutrient-rich GI blood to the liver before entering the IVC via hepatic veins.',
@@ -1374,7 +1366,7 @@ export const GUIDED_STEPS = {
       cameraOffset: [0.16, 0.04, 0.54]
     },
     {
-      id: 'cv_g5',
+      id: 'cv_g5', zoom: 1.15, cameraKeys: ['pulmonary trunk', 'right pulmonary artery', 'left pulmonary artery', '*pulmonary vein*'],
       title: 'Pulmonary vs Systemic Circuit',
       slideRef: 'Slides p. 16',
       concept: 'Right heart pumps deoxygenated blood through the pulmonary trunk and arteries to the lungs; pulmonary veins return oxygenated blood to the left atrium, which feeds the aorta (systemic circuit).',
@@ -1388,11 +1380,11 @@ export const GUIDED_STEPS = {
       lookFor: 'Blue pulmonary arteries vs red pulmonary veins, with heart and lungs shaded for position.',
       layers: ['cardiovascular', 'visceral'], ghostLayers: [], supplemental: [],
       noHighlight: true,
-      showOnlyFromLayer: { cardiovascular: ['pulmonary trunk', 'left pulmonary artery', 'right pulmonary artery', '*pulmonary vein*', 'pulmonary veins', 'ascending aorta'] },
+      showOnlyFromLayer: { cardiovascular: ['pulmonary trunk', 'left pulmonary artery', 'right pulmonary artery', '*pulmonary vein*', 'right superior pulmonary vein', 'right inferior pulmonary vein', 'left superior pulmonary vein', 'left inferior pulmonary vein', 'ascending aorta'] },
       context: { cardiovascular: ['*atrium*', '*ventricle*'], visceral: ['*lung*'] },
       colorGroups: [
         { keys: ['pulmonary trunk', 'left pulmonary artery', 'right pulmonary artery'], color: '#2B6CB0' },
-        { keys: ['*pulmonary vein*', 'pulmonary veins'], color: '#E53E3E' }
+        { keys: ['*pulmonary vein*', 'right superior pulmonary vein', 'right inferior pulmonary vein', 'left superior pulmonary vein', 'left inferior pulmonary vein'], color: '#E53E3E' }
       ],
       hideKeys: [],
       focusKeys: ['pulmonary trunk', 'right pulmonary artery', 'left pulmonary artery'],
@@ -1418,12 +1410,12 @@ export const GUIDED_STEPS = {
       context: { cardiovascular: ['*atrium*', '*ventricle*', '*aorta*', 'aortic arch', '*common carotid artery*', '*subclavian artery*', '*common iliac artery*', 'femoral artery'] },
       colorGroups: [
         { keys: ['superior vena cava', '*brachiocephalic vein*'], color: '#3B82F6' },
-        { keys: ['inferior vena cava'], color: '#6366F1' },
+        { keys: ['inferior vena cava (abdominal part)', 'inferior vena cava (thoracic part)'], color: '#6366F1' },
         { keys: ['azygos vein', 'hemi-azygos vein', 'accessory hemi-azygos vein'], color: '#14B8A6' }
       ],
       hideKeys: [],
-      focusKeys: ['superior vena cava', 'inferior vena cava', 'azygos vein'],
-      labelKeys: ['superior vena cava', 'inferior vena cava', 'azygos vein', 'hemi-azygos vein'],
+      focusKeys: ['superior vena cava', 'inferior vena cava (abdominal part)', 'inferior vena cava (thoracic part)', 'azygos vein'],
+      labelKeys: ['superior vena cava', 'inferior vena cava (abdominal part)', 'inferior vena cava (thoracic part)', 'azygos vein', 'hemi-azygos vein'],
       cameraOffset: [0.1, 0.0, 0.9]
     },
     {
@@ -1440,7 +1432,7 @@ export const GUIDED_STEPS = {
       layers: ['cardiovascular', 'skeleton'], ghostLayers: ['skeleton'], supplemental: [],
       noHighlight: true,
       showOnlyFromLayer: { cardiovascular: ['aortic arch', '*common carotid artery*', '*internal carotid artery*', '*vertebral artery*', '*subclavian artery*', 'axillary artery', 'brachial artery', 'deep brachial artery', 'radial artery', 'ulnar artery', '*common iliac artery*', '*external iliac artery*', 'femoral artery', 'deep femoral artery', 'popliteal artery', '*tibial artery*'] },
-      context: { cardiovascular: ['*atrium*', '*ventricle*', 'superior vena cava', 'inferior vena cava', '*internal jugular vein*', '*subclavian vein*', '*brachial vein*', '*femoral vein*', 'great saphenous vein'] },
+      context: { cardiovascular: ['*atrium*', '*ventricle*', 'superior vena cava', 'inferior vena cava (abdominal part)', 'inferior vena cava (thoracic part)', '*internal jugular vein*', '*subclavian vein*', '*brachial vein*', '*femoral vein*', 'great saphenous vein'] },
       hideKeys: [],
       focusKeys: ['brachial artery', 'femoral artery', 'popliteal artery'],
       labelKeys: ['axillary artery', 'brachial artery', 'radial artery', 'ulnar artery', 'femoral artery', 'popliteal artery'],
@@ -1458,7 +1450,7 @@ export const GUIDED_STEPS = {
       lookFor: 'All major systemic arteries (red) and veins (blue) displayed together with the heart and skeleton lightly shaded.',
       layers: ['cardiovascular', 'skeleton'], ghostLayers: ['skeleton'], supplemental: [],
       noHighlight: true,
-      showOnlyFromLayer: { cardiovascular: ['*atrium*', '*ventricle*', '*aorta*', 'aortic arch', '*common carotid artery*', '*subclavian artery*', 'axillary artery', 'brachial artery', 'radial artery', 'ulnar artery', '*common iliac artery*', 'femoral artery', 'popliteal artery', 'superior vena cava', 'inferior vena cava', '*brachiocephalic vein*', '*internal jugular vein*', '*subclavian vein*', '*common iliac vein*', '*femoral vein*', 'great saphenous vein', 'azygos vein'] },
+      showOnlyFromLayer: { cardiovascular: ['*atrium*', '*ventricle*', '*aorta*', 'aortic arch', '*common carotid artery*', '*subclavian artery*', 'axillary artery', 'brachial artery', 'radial artery', 'ulnar artery', '*common iliac artery*', 'femoral artery', 'popliteal artery', 'superior vena cava', 'inferior vena cava (abdominal part)', 'inferior vena cava (thoracic part)', '*brachiocephalic vein*', '*internal jugular vein*', '*subclavian vein*', '*common iliac vein*', '*femoral vein*', 'great saphenous vein', 'azygos vein'] },
       context: { cardiovascular: ['*atrium*', '*ventricle*'] },
       colorGroups: [
         { keys: ['*aorta*', 'aortic arch', '*artery*'], color: '#E11D48' },
@@ -1470,7 +1462,7 @@ export const GUIDED_STEPS = {
       cameraOffset: [0.3, 0.05, 1.75]
     },
     {
-      id: 'cv_g9',
+      id: 'cv_g9', zoom: 0.95,
       title: '3D Spatial: Posterior Heart & Mediastinal Relations',
       slideRef: 'Slides p. 7',
       concept: 'Viewed posteriorly, the Left Atrium forms the base of the heart directly anterior to the Oesophagus and Descending Thoracic Aorta, receiving 4 Pulmonary Veins.',
@@ -1565,8 +1557,8 @@ export const GUIDED_STEPS = {
         { keys: ['*occipital*', '*cuneus*', '*calcarine*'], color: '#A855F7' },
         { keys: ['*cerebell*'], color: '#EC4899' }
       ],
-      hideKeys: [], focusKeys: ['superior frontal gyrus', 'postcentral gyrus', 'superior temporal gyrus', 'inferior occipital gyrus and sulcus', 'cerebellum'],
-      labelKeys: ['superior frontal gyrus', 'postcentral gyrus', 'superior temporal gyrus', 'inferior occipital gyrus and sulcus', 'cerebellum'],
+      hideKeys: [], focusKeys: ['superior frontal gyrus', 'postcentral gyrus', 'superior temporal gyrus (lateral part)', 'inferior occipital gyrus and sulcus', 'superior semilunar lobule', 'inferior semilunar lobule', 'posterior quadrangular lobule'],
+      labelKeys: ['superior frontal gyrus', 'postcentral gyrus', 'superior temporal gyrus (lateral part)', 'inferior occipital gyrus and sulcus', 'superior semilunar lobule', 'inferior semilunar lobule', 'posterior quadrangular lobule'],
       cameraOffset: [0.26, 0.05, 0.38]
     },
     {
@@ -1660,9 +1652,9 @@ export const GUIDED_STEPS = {
       lookFor: 'Spinal cord with its roots, ganglia and spinal nerves, vertebral column shaded.',
       layers: ['nervous', 'skeleton'], ghostLayers: ['skeleton'], supplemental: [],
       noHighlight: true,
-      showOnlyFromLayer: { nervous: ['*spinal cord*', '*spinal nerve*', 'spinal nerves', 'spinal ganglion', '*root of spinal nerve*', 'cauda equina', 'conus medullaris', 'meninges'] },
+      showOnlyFromLayer: { nervous: ['*spinal cord*', '*spinal nerve*', 'anterior root of spinal nerve', 'posterior root of spinal nerve', 'spinal ganglion', '*root of spinal nerve*', 'cauda equina', 'spinal dura'] },
       colorGroups: [
-        { keys: ['*spinal cord*', 'conus medullaris'], color: '#F59E0B' },
+        { keys: ['*spinal cord*', 'cauda equina'], color: '#F59E0B' },
         { keys: ['posterior root of spinal nerve', 'spinal ganglion'], color: '#3B82F6' },
         { keys: ['anterior root of spinal nerve'], color: '#EF4444' }
       ],
@@ -1685,7 +1677,7 @@ export const GUIDED_STEPS = {
       lookFor: 'Cranial nerves emerging from the brainstem; vagus nerve descending the neck.',
       layers: ['nervous', 'skeleton'], ghostLayers: ['skeleton'], supplemental: [],
       noHighlight: true,
-      showOnlyFromLayer: { nervous: ['*nerve (i*', '*nerve (v*', '*nerve (x*', 'cranial nerves', '*gyrus*', '*cerebell*', 'pons', 'medulla oblongata', 'midbrain'] },
+      showOnlyFromLayer: { nervous: ['*nerve (i*', '*nerve (v*', '*nerve (x*', 'optic nerve (ii)', 'trigeminal nerve (v)', 'facial nerve (vii)', 'vagus nerve (x)', '*gyrus*', '*cerebell*', 'pons', 'medulla oblongata', 'midbrain'] },
       translucentKeys: ['*gyrus*', '*cerebell*', 'pons', 'medulla oblongata', 'midbrain'],
       colorGroups: [
         { keys: ['vagus nerve (x)'], color: '#F59E0B' },
@@ -1700,13 +1692,13 @@ export const GUIDED_STEPS = {
       id: 'ns_g9',
       title: '3D Trajectories: Long Nerve Courses',
       slideRef: 'Slides p. 28',
-      concept: 'Unlike flat slides, 3D reveals how Vagus (X), Phrenic (C3-C5), and Sciatic nerves traverse multiple body regions from CNS to target organs.',
+      concept: 'Unlike flat slides, 3D shows how the vagus (X) and sciatic nerves cross multiple body regions from CNS to target organs.',
       bullets: [
         '<strong>Vagus Nerve (X) (Amber):</strong> Carotid sheath &rarr; posterior lung root &rarr; oesophageal plexus &rarr; abdomen (T10).',
-        '<strong>Phrenic Nerve (C3-C5) (Emerald):</strong> Anterior scalene &rarr; lateral pericardium &rarr; Diaphragm.',
+        '<strong>Phrenic Nerve (C3-C5) (not in this model):</strong> Anterior scalene &rarr; lateral pericardium &rarr; Diaphragm.',
         '<strong>Sciatic Nerve (Blue):</strong> Greater sciatic foramen (below piriformis) &rarr; posterior thigh &rarr; popliteal fossa.'
       ],
-      lookFor: 'Full multi-region 3D trajectories of Vagus, Phrenic, and Sciatic nerves against shaded skeleton.',
+      lookFor: 'Full multi-region 3D paths of the vagus and sciatic nerves against a shaded skeleton. The phrenic nerve is not in this model.',
       layers: ['nervous', 'skeleton'], ghostLayers: ['skeleton'], supplemental: [],
       noHighlight: true,
       showOnlyFromLayer: { nervous: ['vagus nerve (x)', '*phrenic nerve*', 'sciatic nerve'] },
@@ -1733,7 +1725,7 @@ export const GUIDED_STEPS = {
       cameraOffset: [0.28, 0.1, 1.35]
     },
     {
-      id: 'msk_g2',
+      id: 'msk_g2', cameraSide: 1, zoom: 1, cameraKeys: ['scapula', 'clavicle', 'humerus'],
       title: 'Shoulder Girdle & Rotator Cuff',
       slideRef: 'Slides p. 7',
       concept: 'SITS muscles (Supraspinatus, Infraspinatus, Teres minor, Subscapularis) stabilize the glenohumeral ball-and-socket joint.',
@@ -1745,7 +1737,7 @@ export const GUIDED_STEPS = {
       cameraOffset: [0.28, 0.06, 0.65]
     },
     {
-      id: 'msk_g3',
+      id: 'msk_g3', cameraSide: 1, zoom: 1, cameraKeys: ['scaphoid bone', '*metacarpal*', '*phalanx*', 'lunate bone'],
       title: 'Hand, Carpals, Carpal Tunnel & Nerves',
       slideRef: 'Slides p. 6',
       concept: '8 carpal bones form the wrist arch; the flexor retinaculum roofs the carpal tunnel, transmitting flexor tendons and the median nerve, while the ulnar and radial nerves supply adjacent compartments.',
@@ -1753,8 +1745,8 @@ export const GUIDED_STEPS = {
       clinicalPearl: 'Median nerve compression in the carpal tunnel causes numbness in the lateral 3.5 digits.',
       layers: ['skeleton', 'nervous'], ghostLayers: [], supplemental: [],
       showOnlyFromLayer: { skeleton: ['radius', 'ulna', 'scaphoid bone', 'lunate bone', 'triquetrum bone', 'pisiform bone', 'trapezium bone', 'trapezoid bone', 'capitate bone', 'hamate bone', '*metacarpal*', '*phalanx*'], nervous: ['*median nerve*', '*ulnar nerve*', '*radial nerve*'] },
-      hideKeys: ['*foot*', '*toe*', '*hallux*'], focusKeys: ['scaphoid bone', 'lunate bone', 'median nerve', 'ulnar nerve', 'radial nerve'],
-      labelKeys: ['scaphoid bone', 'lunate bone', '3rd metacarpal bone', 'proximal phalanx of index finger of hand', 'median nerve', 'ulnar nerve', 'radial nerve'],
+      hideKeys: ['*foot*', '*finger of foot*', 'first metatarsal bone'], focusKeys: ['scaphoid bone', 'lunate bone', 'median nerve', 'ulnar nerve', 'radial nerve'],
+      labelKeys: ['scaphoid bone', 'lunate bone', 'third metacarpal bone', 'proximal phalanx of second finger of hand', 'median nerve', 'ulnar nerve', 'radial nerve'],
       cameraOffset: [0.35, -0.08, 0.58]
     },
     {
@@ -1769,7 +1761,7 @@ export const GUIDED_STEPS = {
       cameraOffset: [0.3, 0.06, 1.05]
     },
     {
-      id: 'msk_g5',
+      id: 'msk_g5', cameraSide: 1, zoom: 2.6, cameraKeys: ['patella'],
       title: 'Knee Joint & Patella',
       slideRef: 'Slides p. 22',
       concept: 'Synovial hinge-like joint between femur, tibia, and patella (sesamoid bone embedded in the quadriceps tendon), stabilized by cruciate/collateral ligaments and menisci.',
@@ -1952,19 +1944,19 @@ export const GUIDED_STEPS = {
         '<strong>Large intestine:</strong> framed around the small bowel; taeniae coli, haustra, appendices epiploicae.',
         '<strong>Omenta (shaded):</strong> greater omentum ("policeman of the abdomen") and lesser omentum.'
       ],
-      lookFor: 'Bowel loops solid with the omenta shaded so the underlying layout is visible.',
+      lookFor: 'Duodenum yellow, jejunum pink, colon green. The greater omentum is cleared away so you can see them.',
       layers: ['visceral', 'skeleton'], ghostLayers: ['skeleton'], supplemental: [],
       noHighlight: true,
-      showOnlyFromLayer: { visceral: ['duodenum', 'jejunum', 'small intestine', '*ileum*', '*colon*', 'greater omentum', 'lesser omentum', 'stomach'] },
+      showOnlyFromLayer: { visceral: ['duodenum', 'jejunum', '*colon*', 'greater omentum', 'lesser omentum', 'stomach'] },
       translucentKeys: ['greater omentum', 'lesser omentum'],
       colorGroups: [
         { keys: ['duodenum'], color: '#F59E0B' },
-        { keys: ['jejunum', 'small intestine', '*ileum*'], color: '#EC4899' },
+        { keys: ['jejunum'], color: '#EC4899' },
         { keys: ['*colon*'], color: '#10B981' }
       ],
       hideKeys: [],
       focusKeys: ['jejunum', 'transverse colon', 'duodenum'],
-      labelKeys: ['duodenum', 'jejunum', 'transverse colon', 'greater omentum', 'stomach'],
+      labelKeys: ['duodenum', 'jejunum', 'transverse colon', 'stomach'],
       cameraOffset: [0.15, 0.02, 0.55]
     },
     {
@@ -2008,14 +2000,14 @@ export const GUIDED_STEPS = {
       noHighlight: true,
       showOnlyFromLayer: {
         visceral: ['stomach', 'liver', 'spleen', 'transverse colon', 'pancreas', 'duodenum', 'kidney'],
-        cardiovascular: ['abdominal aorta', 'inferior vena cava']
+        cardiovascular: ['abdominal aorta', 'inferior vena cava (abdominal part)', 'inferior vena cava (thoracic part)']
       },
       translucentKeys: ['stomach', 'liver', 'spleen', 'transverse colon'],
       colorGroups: [
         { keys: ['pancreas', 'duodenum'], color: '#F59E0B' },
         { keys: ['kidney'], color: '#10B981' },
         { keys: ['abdominal aorta'], color: '#EF4444' },
-        { keys: ['inferior vena cava'], color: '#3B82F6' }
+        { keys: ['inferior vena cava (abdominal part)', 'inferior vena cava (thoracic part)'], color: '#3B82F6' }
       ],
       hideKeys: [],
       focusKeys: ['pancreas', 'duodenum', 'kidney'],
@@ -2039,11 +2031,11 @@ export const GUIDED_STEPS = {
       context: { skeleton: ['*rib*', '*vertebra*'], visceral: ['liver', 'spleen', 'stomach'] },
       showOnlyFromLayer: {
         visceral: ['kidney', 'renal pelvis', 'ureter', '*suprarenal*'],
-        cardiovascular: ['*renal artery*', '*renal vein*', 'abdominal aorta', 'inferior vena cava']
+        cardiovascular: ['*renal artery*', '*renal vein*', 'abdominal aorta', 'inferior vena cava (abdominal part)', 'inferior vena cava (thoracic part)']
       },
       hideKeys: [],
-      focusKeys: ['kidney', 'renal pelvis', 'renal artery', 'renal vein'],
-      labelKeys: ['kidney', 'renal pelvis', 'renal artery', 'renal vein', 'abdominal aorta', 'inferior vena cava'],
+      focusKeys: ['kidney', 'renal pelvis', 'left renal artery', 'right renal artery', 'left renal vein', 'right renal vein'],
+      labelKeys: ['kidney', 'renal pelvis', 'left renal artery', 'right renal artery', 'left renal vein', 'right renal vein', 'abdominal aorta', 'inferior vena cava (abdominal part)', 'inferior vena cava (thoracic part)'],
       cameraOffset: [0.16, 0.04, 0.5]
     },
     {
@@ -2088,7 +2080,7 @@ export const GUIDED_STEPS = {
       cameraOffset: [0.2, 0.04, 0.45]
     },
     {
-      id: 'ug_g4',
+      id: 'ug_g4', colorGroups: [{ keys: ['urinary bladder', 'ureter'], color: '#E9C46A' }],
       title: 'Female Urogenital Tract (Bladder, Uterus, Ovaries & Tubes)',
       slideRef: 'Slides p. 24',
       concept: 'Anteverted/anteflexed uterus sits between the bladder (vesicouterine pouch) and rectum (rectouterine Pouch of Douglas), supported by broad/cardinal/uterosacral ligaments.',
@@ -2102,7 +2094,7 @@ export const GUIDED_STEPS = {
       layers: ['skeleton', 'visceral'], ghostLayers: ['skeleton'], supplemental: ['female_pelvis'], femalePelvis: true,
       showOnlyFromLayer: { visceral: ['urinary bladder', 'ureter', 'kidney'] },
       hideKeys: [],
-      focusKeys: ['sup:uterus', 'sup:ovary', 'sup:uterine_tube', 'urinary bladder'],
+      focusKeys: ['sup:uterus', 'urinary bladder'],
       labelKeys: ['sup:uterus', 'urinary bladder', 'ureter'],
       cameraOffset: [0.42, 0.04, 0.14]
     },
@@ -2122,7 +2114,7 @@ export const GUIDED_STEPS = {
       layers: ['skeleton', 'muscular', 'visceral', 'nervous'], ghostLayers: [], supplemental: [], femalePelvis: false,
       noHighlight: true,
       showOnlyFromLayer: { skeleton: ['inguinal ligament'], visceral: ['ductus deferens', 'testis', 'epididymis', 'urinary bladder'], nervous: ['ilio-inguinal nerve'] },
-      context: { skeleton: ['*hip bone*', 'sacrum'], muscular: ['*external oblique*', '*internal oblique*', '*transversus abdominis*', '*rectus abdominis*'] },
+      context: { skeleton: ['*hip bone*', 'sacrum'], muscular: ['external abdominal oblique muscle', 'internal abdominal oblique muscle', '*transversus abdominis*', '*rectus abdominis*'] },
       colorGroups: [
         { keys: ['inguinal ligament'], color: '#F59E0B' },
         { keys: ['ductus deferens'], color: '#10B981' },
@@ -2134,7 +2126,7 @@ export const GUIDED_STEPS = {
       cameraOffset: [0.2, 0.04, 0.5]
     },
     {
-      id: 'ug_g6',
+      id: 'ug_g6', zoom: 1,
       title: 'Pelvic Floor & Pelvic Organs',
       slideRef: 'Slides p. 50',
       concept: 'The pelvic diaphragm (levator ani + coccygeus) forms a muscular sling that supports the pelvic organs and surrounds the urethra, vagina/prostate and anorectal junction.',
@@ -2144,17 +2136,17 @@ export const GUIDED_STEPS = {
         '<strong>Bony frame (shaded):</strong> hip bones, sacrum and coccyx.',
         '<strong>Clinical:</strong> weakening causes pelvic organ prolapse and stress incontinence.'
       ],
-      lookFor: 'Levator ani sling solid, with bony pelvis and bladder shaded above it.',
+      lookFor: 'Levator ani sling solid, with the bony pelvis shaded around it.',
       layers: ['muscular', 'skeleton', 'visceral'], ghostLayers: [], supplemental: [],
       noHighlight: true,
-      showOnlyFromLayer: { muscular: ['*levator ani*', '*puborectalis*', '*pubococcygeus*', '*iliococcygeus*', '*coccygeus*', '*pelvic diaphragm*'] },
+      showOnlyFromLayer: { muscular: ['*levator ani*', 'pubo-analis muscle', '*pubococcygeus*', '*iliococcygeus*', '*coccygeus*', 'tendinous arch of levator ani'] },
       context: { skeleton: ['*hip bone*', 'sacrum', 'coccyx'], visceral: ['urinary bladder', 'prostate'] },
       colorGroups: [
-        { keys: ['*levator ani*', '*puborectalis*', '*pubococcygeus*', '*iliococcygeus*', '*coccygeus*', '*pelvic diaphragm*'], color: '#EF4444' }
+        { keys: ['*levator ani*', 'pubo-analis muscle', '*pubococcygeus*', '*iliococcygeus*', '*coccygeus*', 'tendinous arch of levator ani'], color: '#EF4444' }
       ],
       hideKeys: ['*fascia*'],
-      focusKeys: ['pubococcygeus', 'iliococcygeus', 'levator ani', 'pelvic diaphragm'],
-      labelKeys: ['pubococcygeus', 'iliococcygeus', 'urinary bladder', 'sacrum'],
+      focusKeys: ['pubococcygeus muscle', 'iliococcygeus muscle', 'coccygeus muscle', 'tendinous arch of levator ani'],
+      labelKeys: ['pubococcygeus muscle', 'iliococcygeus muscle', 'sacrum'],
       cameraOffset: [0.25, 0.18, 0.5]
     }
   ]

@@ -74,7 +74,7 @@ function renderSyllabus() {
           <h1 class="display" style="margin:0 0 4px;font-size:1.85rem">Course Outline &amp; Schedule</h1>
           <p style="margin:0;color:var(--ink-secondary);font-size:.9rem">${COURSE_INFO.units} · ${COURSE_INFO.term}</p>
         </div>
-        <button class="btn btn-sm btn-secondary" id="btn-export-outline">Export PDF</button>
+        <button class="btn btn-sm btn-secondary" id="btn-export-outline">Download PDF</button>
       </div>
 
       <section class="ip2-panel">

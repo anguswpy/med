@@ -9,6 +9,7 @@ import { mindmapDiagrams, mountMindmap, renderMindmapHtml } from '../../shared/j
 import { RECALL } from '../data/recall.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from '../../shared/js/article.js';
 import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
+import { closeSection3d, mountSection3d, renderSection3dHtml } from './section-3d.js';
 import { mountExplorables } from '../../shared/js/explorables.js';
 
 const CHECKS = buildChecks(RECALL, UNITS, u => `Unit ${u.id}`);
@@ -16,7 +17,6 @@ const CHECKS = buildChecks(RECALL, UNITS, u => `Unit ${u.id}`);
 let recallHide = false;
 let activePaneEl = null;
 let activeBlurBtnEl = null;
-let activeScrollHandler = null;
 
 // Which section (0-based) each interactive figure and overview diagram sits in
 const EXPLORE = { '00': { 3: 'planes' }, '01': { 6: 'breathing' }, '02': { 0: 'heart' }, '03': { 1: 'lymph' }, '04': { 3: 'tracts' }, '05': { 7: 'elbow' }, '06': { 6: 'portal' }, '07': { 5: 'canal' } };
@@ -63,6 +63,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
         ${renderThumbsHtml(secFigs)}
         ${renderNotesHtml(sec)}
         ${tableHtml}
+        ${renderSection3dHtml(unit.id, idx)}
         ${explore ? `<div ${unit.id === '07' ? '' : 'id="sec-lab"'} data-explore="${explore}"></div>` : ''}
         ${simTool && idx === KIDNEY_AT ? labHtml : ''}
         ${sec.pearl ? `<p class="pearl"><strong>${sec.pearl.title.replace(/([^?!.])$/, '$1.')}</strong> ${formatCloze(sec.pearl.body)}</p>` : ''}
@@ -85,7 +86,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     </section>` : '';
 
   container.innerHTML = `
-    <div class="read-progress-track"><div class="read-progress-fill" id="medu-read-prog"></div></div>
     <div class="course-main article-layout">
       ${renderArticleNavHtml({
         kind: 'Unit', current: unit.id, sections: unit.sections,
@@ -94,7 +94,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       })}
       <div class="lecture-pane article ${recallHide ? 'recall-hide' : ''}" id="medu-lecture-pane">
         <article class="article-inner" id="article-top">
-          ${renderStepBarHtml(unit.title)}
+          ${renderStepBarHtml()}
           ${fromHref ? `<div class="lec-eyebrow"><a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a></div>` : ''}
           <h1 class="lec-title">${unit.title}</h1>
           <div class="article-tools">
@@ -103,11 +103,11 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             ${split3dTool ? `<button type="button" id="btn-split-3d">3D body</button>` : ''}
             <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
             <button type="button" data-jump="#sec-map">Mind map</button>
-            <button type="button" id="btn-export-pdf">Export PDF</button>
+            <button type="button" id="btn-export-pdf">Download PDF</button>
+            ${renderModeHtml()}
           </div>
           <p class="lec-sub">${unit.tagline || ''}</p>
           ${renderHookHtml('medu1110', unit.id)}
-          ${renderModeHtml()}
           ${renderRecallPanelHtml(RECALL, unit.id)}
           ${renderLearnPrimerHtml('medu1110', unit.id).replace('deep-dive-drawer learn-primer-details', 'fold').replace(/<summary>[\s\S]*?<\/summary>/, '<summary>New to this? Start with the basics</summary>')}
           ${outcomesHtml}
@@ -145,6 +145,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   mountArticle(layout, { hashBase: `unit/${unit.id}`, onSelect: onSelectUnit });
 
   mountExplorables(pane);
+  mountSection3d(pane, { onOpenFullTool });
 
   container.querySelectorAll('[data-pager-id]').forEach(btn => {
     btn.addEventListener('click', () => onSelectUnit(btn.dataset.pagerId));
@@ -197,13 +198,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   });
   container.querySelector('#btn-quiz-unit').addEventListener('click', () => onPracticeUnit(unit.id));
 
-  const prog = container.querySelector('#medu-read-prog');
-  if (activeScrollHandler) window.removeEventListener('scroll', activeScrollHandler);
-  activeScrollHandler = () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    if (prog && h > 0) prog.style.width = `${Math.min(100, Math.round((window.scrollY / h) * 100))}%`;
-  };
-  window.addEventListener('scroll', activeScrollHandler, { passive: true });
 
   const drawer = container.querySelector('#medu-assist-drawer');
   const drawerBody = container.querySelector('#assist-drawer-body');
@@ -211,6 +205,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   let currentTool = null;
 
   async function openAssist(tool) {
+    closeSection3d();
     currentTool = tool;
     drawerTitle.textContent = tool.label;
     drawer.classList.remove('hidden');
@@ -232,6 +227,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       inlineLabBtn.className = `btn btn-sm ${labOpen ? 'btn-secondary' : 'btn-primary'}`;
       if (labOpen && !labMounted) {
         labMounted = true;
+        closeSection3d();
         inlineLabBody.innerHTML = `<div style="padding:16px;color:var(--ink-muted)">Loading ${simTool.label}…</div>`;
         const host = await import('./tools-host.js');
         await host.mountSplitTool(inlineLabBody, simTool);
@@ -265,11 +261,8 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 }
 
 export function cleanupStudyView() {
+  closeSection3d();
   cleanupArticle();
-  if (activeScrollHandler) {
-    window.removeEventListener('scroll', activeScrollHandler);
-    activeScrollHandler = null;
-  }
   activePaneEl = null;
   activeBlurBtnEl = null;
 }

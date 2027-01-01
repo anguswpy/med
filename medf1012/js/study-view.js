@@ -101,7 +101,7 @@ export function renderStudyView(container, { lectureId = 'L1', store, onSelectLe
             <button class="btn btn-sm ${recallHide ? 'btn-primary' : 'btn-secondary'}" id="btn-blur-toggle" style="margin-left:auto">
               ${recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]'}
             </button>
-            <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Export PDF</button>
+            <button class="btn btn-sm btn-secondary" id="btn-export-pdf">Download PDF</button>
             <button class="btn btn-sm btn-primary" id="btn-drill-lec">Practice ${lec.num}</button>
           </div>
 

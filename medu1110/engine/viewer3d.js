@@ -69,22 +69,28 @@ function isMajorStructure(key, layerId, lectureKeySet) {
 
 function classifySubLayer(layerId, k) {
   if (layerId === 'muscular') {
-    if (/sternocleidomastoid|temporalis|masseter|pterygoid|scalene|hyoid|orbicularis|buccinator|zygomaticus|frontalis|occipitalis|pharyn|laryn|tongue|glossus|mylohyoid|digastric|splenius|longus colli|longus capitis/.test(k)) return 'musc_head_neck';
-    if (/fascia|aponeurosis|retinaculum|pectoralis major|latissimus dorsi|trapezius|rectus abdominis|external oblique|platysma/.test(k)) return 'musc_superficial';
-    if (/diaphragm|intercostal|transversus abdominis|internal oblique|erector|iliocostalis|longissimus|spinalis|multifidus|psoas|iliacus|quadratus lumborum|levator ani|pelvic|serratus|pectoralis minor|rhomboid|subcostalis|transversus thoracis/.test(k)) return 'musc_deep_trunk';
-    if (/deltoid|supraspinatus|infraspinatus|teres|subscapularis|biceps brachii|brachialis|coracobrachialis|triceps|anconeus|pronator|supinator|brachioradialis|carpi|pollicis|digiti|lumbrical|palmaris|flexor digitorum|extensor digitorum/.test(k)) return 'musc_upper_limb';
+    if (/sternocleidomastoid|tempor(al|oparietal)is|masseter|pterygoid|scalen|hyoid|orbicularis|bucc?inator|zygomatic|frontalis|occipitalis|pharyn|laryn|tongue|glossus|digastric|splenius|longus colli|longus capitis|capitis|(superior|inferior|lateral|medial) rectus|(superior|inferior) oblique|tendinous ring|tarsus|palpebrae|nasalis|supercilii|depressor|levator (anguli|labii|nasolabialis)|procerus|risorius|mentalis|sternothyroid|cricothyroid|arytenoid|palat|stapedi|tympani/.test(k)) return 'musc_head_neck';
+    if (/of foot|hallucis|digitorum (longus|brevis)|ankle|popliteal|crural|fasciae latae|plantar|calcaneal|fibular|tibial|femor|glute|patell|sartori/.test(k)) return 'musc_lower_limb';
+    if (/hand|carpi|metacarpal|digitorum superficialis|digitorum profundus|extensor indicis/.test(k)) return 'musc_upper_limb';
+    if (/fascia lata|intermuscular septum of leg/.test(k)) return 'musc_lower_limb';
+    if (/fascia|aponeurosis|retinaculum|pectoralis major|latissimus dorsi|trapezius|rectus abdominis|external (abdominal )?oblique|platysma|linea alba|pyramidalis|inguinal ligament/.test(k)) return 'musc_superficial';
+    if (/diaphragm|intercostal|transversus abdominis|internal (abdominal )?oblique|erector|iliocostalis|longissimus|spinales|spinalis|multifidus|rotatores|intertransvers|costarum|subclavius|levator scapulae|psoas|iliacus|quadratus lumborum|levator ani|coccygeus|pubo-analis|anal sphincter|pelvic|perine|serratus|pectoralis minor|rhomboid|subcostal|transversus thoracis/.test(k)) return 'musc_deep_trunk';
+    if (/deltoid|supraspinatus|infraspinatus|teres|subscapularis|biceps brachii|bicipito|brachialis|brachial|acromial|triceps|anconeus|pronator|supinator|brachioradialis|carpi|pollicis|digiti|lumbrical|palmar|septum of arm|intertubercular|common flexor|flexor digitorum|extensor digitorum/.test(k)) return 'musc_upper_limb';
     return 'musc_lower_limb';
   }
   if (layerId === 'skeleton') {
     if (/cartilage|costal/.test(k)) return 'skel_cartilage';
     if (/frontal|parietal|temporal|occipital|sphenoid|ethmoid|maxilla|mandible|zygomatic|nasal|lacrimal|palatine|vomer|concha|hyoid|malleus|incus|stapes|cranium|skull/.test(k)) return 'skel_skull';
     if (/sternum|manubrium|xiphoid|rib/.test(k)) return 'skel_thorax';
+    if (/incisor|canine|premolar|molar tooth/.test(k)) return 'skel_skull';
+    if (/of hand/.test(k)) return 'skel_upper';
+    if (/of foot/.test(k)) return 'skel_lower';
     if (/clavicle|scapula|humerus|radius|ulna|carpal|scaphoid|lunate|trapez|triquetrum|pisiform|hamate|capitate|metacarpal/.test(k)) return 'skel_upper';
     if (/hip bone|ilium|ischium|pubis|femur|patella|tibia|fibula|tarsal|calcaneus|talus|navicular|cuboid|cuneiform|metatarsal|phalanx|pelvi/.test(k)) return 'skel_lower';
     return 'skel_spine';
   }
   if (layerId === 'nervous') {
-    if (/gyrus|sulcus|cerebell|cortex|corpus callosum|thalamus|hypothalamus|hippocampus|caudate|putamen|globus|midbrain|pons|medulla|ventricle|aqueduct|pituitary|pineal|amygdal|fornix|internal capsule/.test(k)) {
+    if (/gyrus|sulcus|cerebell|cortex|lobule|vermis|flocculus|declive|culmen|lingula|choroid|tonsil|parietal lobe|peduncle|corpus callosum|thalamus|hypothalamus|hippocampus|caudate|putamen|globus|midbrain|pons|medulla|ventricle|aqueduct|pituitary|pineal|amygdal|fornix|internal capsule/.test(k)) {
       return 'nerv_brain';
     }
     if (/spinal cord|spinal dura|cauda equina|conus medullaris|horn of spinal/.test(k)) {
@@ -93,6 +99,8 @@ function classifySubLayer(layerId, k) {
     if (/olfactory|optic|oculomotor|trochlear|trigeminal|ophthalmic|maxillary nerve|mandibular nerve|abducens|facial nerve|vestibulocochlear|glossopharyngeal|vagus|recurrent laryngeal|accessory nerve|hypoglossal|nerve \(i|nerve \(v|nerve \(x/.test(k)) {
       return 'nerv_cranial';
     }
+    if (/alveolar nerve|mental nerve|nerve to mylohyoid|buccal nerve|lingual nerve|chorda tympani|vestibular nerve|cochlear nerve/.test(k)) return 'nerv_cranial';
+    if (!/nerve|plexus|root|ramus|rami|branch|trunk|ganglion|ganglia|sympath|splanchnic|cutaneous/.test(k)) return 'nerv_brain';
     return 'nerv_spinal';
   }
   if (layerId === 'cardiovascular') {
@@ -104,7 +112,7 @@ function classifySubLayer(layerId, k) {
   }
   if (layerId === 'visceral') {
     if (/lung|bronch|trachea|larynx|epiglottis|pleura|nasal|pharynx|palate|uvula/.test(k)) return 'respiratory';
-    if (/kidney|renal|ureter|bladder|urethra/.test(k)) return 'uro_urinary';
+    if (/kidney|renal|ureter|urinary bladder|urethra/.test(k)) return 'uro_urinary';
     if (/prostate|testis|epididymis|ductus deferens|seminal|ejaculatory|penis|corpus cavernosum|corpus spongiosum|uterus|ovary|vagina|uterine/.test(k)) return 'uro_repro';
     return 'digestive';
   }
@@ -126,7 +134,7 @@ function getAnatomicalColor(subLayer, k) {
   } else if (subLayer === 'veins_major' || subLayer === 'veins_periph') {
     hex = '#2B5EA8';
   } else if (subLayer === 'nerv_brain') {
-    if (/gyrus|sulcus|cerebell|cortex/.test(k)) hex = '#D8B4A0';
+    if (/gyrus|sulcus|cerebell|cortex|lobule|vermis|flocculus|declive|culmen|pole|cuneus|gyri|lat_fis|temporal plane/.test(k)) hex = '#D8B4A0';
     else hex = '#C88A32';
   } else if (subLayer.startsWith('nerv_')) {
     hex = '#D99B26';
@@ -585,6 +593,18 @@ export class AnatomyViewer {
     this.applyVisibilityAndStyles();
   }
 
+  // Narrow the visible structures within the current layers without touching the selection
+  refineView({ subs = null, only = null, hide = null } = {}) {
+    if (subs) {
+      for (const list of Object.values(LAYER_TO_SUBS)) {
+        if (list.some((x) => subs.includes(x))) list.forEach((x) => { if (!subs.includes(x)) this.activeSubLayers.delete(x); });
+      }
+    }
+    if (only) this.showOnlyFromLayer = new Map(Object.entries(only).map(([l, k]) => [l, new Set(k)]));
+    if (hide) this.guidedHideKeys = new Set(hide);
+    this.applyVisibilityAndStyles();
+  }
+
   toggleSubLayer(subId, enabled) {
     if (enabled) this.activeSubLayers.add(subId);
     else this.activeSubLayers.delete(subId);
@@ -770,10 +790,14 @@ export class AnatomyViewer {
       }
       this.applyVisibilityAndStyles();
     }
-    if (step.noHighlight) {
-      this.selectedMeshes.clear();
-      this.applyVisibilityAndStyles();
+    // Vessels stay red or blue, and colour-coded parts keep their colour, instead of the highlight pink
+    for (const m of res) {
+      if (m.userData.layerId === 'cardiovascular' && !this.guidedColorMap.has(m) && m.userData.origColor && !/heart|atri|ventric|valve|papillary/.test(m.userData.resolvedKey || '')) this.guidedColorMap.set(m, m.userData.origColor);
+      if (this.guidedColorMap.has(m)) { this.selectedMeshes.delete(m); this.guidedFocusMeshes.delete(m); }
     }
+    if (step.noHighlight) this.selectedMeshes.clear();
+    this.applyVisibilityAndStyles();
+    if (step.cameraKeys || step.zoom) this._frameStep(step, res);
     if (step.clip) {
       this.clipExcludedMeshes = new Set(res);
       this.setClipping(step.clip.axis, step.clip.pos ?? 0, Boolean(step.clip.flip), false);
@@ -782,12 +806,25 @@ export class AnatomyViewer {
     }
     const labelList = step.labelKeys || step.focusKeys || [];
     if (labelList.length) {
-      this.setPinsFromKeys(labelList);
+      this.setPinsFromKeys(labelList, step.cameraSide);
       this.showLabels = true;
     } else {
       this.pins = [];
     }
     return res;
+  }
+
+  // Closer framing for a step: cameraKeys to look at, one body side only if cameraSide is set, zoom < 1 moves in
+  _frameStep(step, res) {
+    let list = step.cameraKeys ? this.allMeshes.filter((m) => m.visible && matchesLayerAllow(new Set(step.cameraKeys), m.userData.resolvedKey)) : res;
+    if (step.cameraSide) list = list.filter((m) => Math.sign(this._bbox(m).getCenter(new THREE.Vector3()).x) === step.cameraSide);
+    if (!list.length) return;
+    const box = new THREE.Box3();
+    list.forEach((m) => box.expandByObject(m));
+    const target = box.getCenter(new THREE.Vector3());
+    const radius = Math.max(box.getSize(new THREE.Vector3()).length() * 0.5, 0.04);
+    const dir = new THREE.Vector3(...(step.cameraOffset || [0.2, 0.06, 0.55])).normalize();
+    this.flyTo(target.clone().addScaledVector(dir, radius * 2.6 * (step.zoom || 1)), target);
   }
 
   selectByKeys(keys) {
@@ -1024,6 +1061,49 @@ export class AnatomyViewer {
     );
   }
 
+  // Turn a set of bones about a joint. side: -1 right, 1 left (model space). Call resetPose() to undo.
+  poseBones(meshes, pivot, axis, angle) {
+    if (!this._posed) this._posed = new Map();
+    const q = new THREE.Quaternion().setFromAxisAngle(axis, angle);
+    const c = new THREE.Vector3();
+    for (const m of meshes) {
+      if (!this._posed.has(m)) this._posed.set(m, { p: m.position.clone(), q: m.quaternion.clone(), s: m.scale.clone() });
+      const o = this._posed.get(m);
+      m.updateWorldMatrix(true, false);
+      c.copy(pivot);
+      m.parent.worldToLocal(c);
+      m.position.copy(o.p).sub(c).applyQuaternion(q).add(c);
+      m.quaternion.copy(q).multiply(o.q);
+    }
+    this._needsRender = true;
+  }
+
+  // Grow or shrink structures about a fixed point, e.g. lungs filling with air
+  scaleAbout(meshes, pivot, f) {
+    if (!this._posed) this._posed = new Map();
+    const c = new THREE.Vector3();
+    for (const m of meshes) {
+      if (!this._posed.has(m)) this._posed.set(m, { p: m.position.clone(), q: m.quaternion.clone(), s: m.scale.clone() });
+      const o = this._posed.get(m);
+      c.copy(pivot);
+      m.parent.worldToLocal(c);
+      m.position.copy(o.p).sub(c).multiply(f).add(c);
+      m.scale.copy(o.s).multiply(f);
+    }
+    this._needsRender = true;
+  }
+
+  resetPose() {
+    if (!this._posed) return;
+    for (const [m, o] of this._posed) {
+      m.position.copy(o.p);
+      m.quaternion.copy(o.q);
+      m.scale.copy(o.s);
+    }
+    this._posed = null;
+    this._needsRender = true;
+  }
+
   stopKneeAnimation() {
     if (this._kneeAnimRaf) {
       cancelAnimationFrame(this._kneeAnimRaf);
@@ -1107,14 +1187,14 @@ export class AnatomyViewer {
     return this.cardiacPhase;
   }
 
-  setPinsFromKeys(keys) {
+  setPinsFromKeys(keys, side = 0) {
     this.pins = [];
     for (const raw of keys) {
       if (raw.startsWith('*')) continue;
       const k = raw.toLowerCase();
       const list = this.meshIndex.get(k);
       if (!list || !list.length) continue;
-      const anchor = list[0];
+      const anchor = (side && list.find((m) => Math.sign(this._bbox(m).getCenter(new THREE.Vector3()).x) === side)) || list[0];
       anchor.updateWorldMatrix(true, false);
       const info = this.lookup.lookupMesh(anchor);
       const box = new THREE.Box3().setFromObject(anchor);
@@ -1200,7 +1280,7 @@ export class AnatomyViewer {
 
       if (hasSpotlight && !isHighlighted) {
         const mk = m.userData.resolvedKey || '';
-        if (mk.includes('fascia') || mk.includes('aponeurosis')) {
+        if (mk.includes('fascia') || mk.includes('aponeurosis') || mk.includes('omentum')) {
           m.visible = false;
           continue;
         }

@@ -25,3 +25,5 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 - No build step. In one-section mode other sections are hidden on screen only, so print and PDF always hold the whole lecture.
 - To jump to a section use `goTo` in `shared/js/article.js`; it reveals the section first.
 - After any change, raise the cache version in `sw.js` and list new files there.
+- The strip above a lecture shows one block per section. It fills while reading and turns green or ochre after the section question is answered.
+- 3D views start as a still picture and load the model only when opened, so lectures stay fast on a phone.
