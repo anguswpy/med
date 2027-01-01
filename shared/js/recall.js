@@ -1,3 +1,5 @@
+import { goTo } from './article.js';
+
 // Recall checks: one question per lecture section, answered from memory and brought back by spaced repetition.
 // Ratings live in store.state.checks, apart from practice cards, so practice counts stay unchanged.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -173,7 +175,7 @@ export function mountRecall(pane, { store, checks, topic, sections, onPractice, 
   const order = [...new Set(checks.map(c => c.topic))];
   const warm = dueChecks(store, checks.filter(c => order.indexOf(c.topic) < order.indexOf(topic)))
     .sort((a, b) => store.state.checks[a.id].due - store.state.checks[b.id].due).slice(0, 3);
-  const jump = (i) => pane.querySelector(`#note-${i + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const jump = (i) => goTo(pane.querySelector(`#note-${i + 1}`));
   let nextIdx = -1;
 
   const refresh = () => {
@@ -213,6 +215,7 @@ export function mountRecall(pane, { store, checks, topic, sections, onPractice, 
     retry.textContent = `Retry ${missed.length} missed`;
   };
   const rated = () => { refresh(); onHudUpdate?.(); };
+  const deckRated = () => { rated(); pane.dispatchEvent(new CustomEvent('recall:rated', { bubbles: true, detail: {} })); };
 
   if (warm.length) {
     const row = panel.querySelector('.recall-warm');
@@ -233,25 +236,27 @@ export function mountRecall(pane, { store, checks, topic, sections, onPractice, 
       };
       if (btn === toggle) return setOpen(toggle.getAttribute('aria-expanded') !== 'true');
       if (btn.dataset.rate) {
+        const before = store.state.xpToday;
         store.reviewCheck(box.dataset.check, Number(btn.dataset.rate));
         toggle.focus({ preventScroll: true });
         setOpen(false);
         rated();
+        box.dispatchEvent(new CustomEvent('recall:rated', { bubbles: true, detail: { el: box.querySelector('.recall-head'), xp: Math.max(0, store.state.xpToday - before) } }));
       }
       return;
     }
     if (btn.hasAttribute('data-continue')) {
-      if (nextIdx < 0) summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (nextIdx < 0) goTo(summary);
       else jump(nextIdx);
     } else if (btn.hasAttribute('data-warm')) {
       const row = btn.closest('.recall-warm');
       row.hidden = true;
-      runDeck(panel.querySelector('[data-deck]'), warm, { store, onRate: rated });
+      runDeck(panel.querySelector('[data-deck]'), warm, { store, onRate: deckRated });
     } else if (btn.dataset.goto) {
       jump(Number(btn.dataset.goto));
     } else if (btn.hasAttribute('data-retry') || btn.hasAttribute('data-mixed')) {
       const list = btn.hasAttribute('data-retry') ? mine.filter(c => checkState(store, c.id) === 'missed') : mine;
-      runDeck(summary.querySelector('[data-deck]'), shuffle(list), { store, onRate: rated });
+      runDeck(summary.querySelector('[data-deck]'), shuffle(list), { store, onRate: deckRated });
     } else if (btn.hasAttribute('data-practice')) {
       onPractice?.();
     }

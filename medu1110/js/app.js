@@ -7,6 +7,7 @@ import { QUESTION_IDS } from '../data/question-index.js';
 import { renderStudyView, cleanupStudyView } from './study-view.js';
 import { LOADING_HTML, LOAD_ERROR_HTML } from '../../shared/js/format.js';
 import { buildChecks, mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
+import { mountPath, renderPathHtml } from '../../shared/js/path.js';
 import { RECALL } from '../data/recall.js';
 
 const CHECKS = buildChecks(RECALL, UNITS, u => `Unit ${u.id}`);
@@ -107,11 +108,26 @@ function renderOverview() {
       </section>
 
       ${renderRecallDueHtml(store, CHECKS)}
+      ${renderPathHtml()}
       <div class="overview-grid">${cardsHtml}</div>
     </div>
   `;
 
-  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => shell.updateHud() });
+  const refreshPath = mountPath(main, {
+    store, course: 'medu1110', checks: CHECKS, current: currentUnit,
+    topics: UNITS.map(t => {
+      const items = ALL_ITEMS.filter(i => i.unit === t.id);
+      return {
+        id: t.id, no: t.id, title: t.shortTitle, questions: items.length,
+        mastered: items.filter(i => store.state.cards[i.id]?.s >= 3).length,
+        mistakes: items.filter(i => store.state.mistakes[i.id]).length
+      };
+    }),
+    onOpen: (id, section) => { currentUnit = id; switchTab('study', { section }); },
+    onPractice: (id) => switchTab('practice', { unit: id }),
+    onExam: () => switchTab('practice')
+  });
+  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => { shell.updateHud(); refreshPath(); } });
   main.querySelector('#ov-start-practice').addEventListener('click', () => switchTab('practice'));
   main.querySelector('#ov-open-atlas').addEventListener('click', () => switchTab('tools', { tool: 'atlas' }));
   main.querySelectorAll('[data-open-unit]').forEach(b => b.addEventListener('click', () => {

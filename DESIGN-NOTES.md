@@ -1,0 +1,26 @@
+# Design notes
+
+Short rules for anyone editing the lecture pages, so choices do not need to be worked out again.
+
+## Content
+- Lecture slides come first. Anything else is marked as general knowledge.
+- One idea per bullet. The first highlighted words in a bullet are its key words, and they also fill the right panel.
+- Key words are bold and coloured, so they still stand out in black and white print.
+- Section intros are one or two quiet sentences that link to the previous section. No highlights in them.
+- Each section ends with one recall question (`data/recall.js`). Each lecture opens with one guess (`shared/js/hooks.js`) that a named section answers.
+- Keep a figure only if using it teaches something the text cannot. Otherwise use a slide picture or nothing.
+
+## Layout
+- Contents on the left edge, text in the middle, reading panel on the right from 1280 px. Below 1080 px the contents are a drawer.
+- Plain article look: headings, rules and text. Avoid boxes around text.
+- Colours and spacing come from `shared/css/tokens.css`. Green means recalled, ochre means revisit.
+
+## Motivation
+- The path on the course overview suggests the next lecture and locks nothing.
+- Rewards stay small: a brief XP note, no sounds, no pop-ups, no lost lives.
+- All motion stops under reduced motion.
+
+## Technical
+- No build step. In one-section mode other sections are hidden on screen only, so print and PDF always hold the whole lecture.
+- To jump to a section use `goTo` in `shared/js/article.js`; it reveals the section first.
+- After any change, raise the cache version in `sw.js` and list new files there.

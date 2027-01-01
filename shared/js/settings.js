@@ -76,7 +76,7 @@ export function clearAllData() {
     const toRemove = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && (k === SETTINGS_KEY || k === 'medf1010_theme' || k === 'med_last_visit_v1' || k === 'med_recent_searches_v1' || k.startsWith('med_progress_v2_') || /^(med[uf]1\d{3}|ugea1881)_/.test(k))) {
+      if (k && (k === SETTINGS_KEY || k === 'medf1010_theme' || k === 'med_last_visit_v1' || k === 'med_read_mode' || k === 'med_overview_view' || k === 'med_recent_searches_v1' || k.startsWith('med_progress_v2_') || /^(med[uf]1\d{3}|ugea1881)_/.test(k))) {
         toRemove.push(k);
       }
     }

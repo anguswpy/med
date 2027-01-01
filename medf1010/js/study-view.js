@@ -7,6 +7,7 @@ import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml, renderRecallSummaryHtml } from '../../shared/js/recall.js';
 import { RECALL } from '../data/recall.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from '../../shared/js/article.js';
+import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
 import { mountExplorables } from '../../shared/js/explorables.js';
 
 const CHECKS = buildChecks(RECALL, LECTURES, l => `Lecture ${l.id.slice(1)}`);
@@ -164,6 +165,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
       })}
       <div class="lecture-pane article ${recallHide ? 'recall-hide' : ''}" id="medf-lecture-pane">
         <article class="article-inner" id="article-top">
+          ${renderStepBarHtml(lec.title)}
           ${fromHref ? `<div class="lec-eyebrow"><a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a></div>` : ''}
           <h1 class="lec-title">${lec.title}</h1>
           <div class="article-tools">
@@ -173,6 +175,8 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             <button type="button" id="btn-export-pdf">Export PDF</button>
           </div>
           <p class="lec-sub">${c.summary || ''}</p>
+          ${renderHookHtml('medf1010', lec.id)}
+          ${renderModeHtml()}
           ${renderRecallPanelHtml(RECALL, lec.id)}
           ${renderLearnPrimerHtml('medf1010', lec.id).replace('deep-dive-drawer learn-primer-details', 'fold').replace(/<summary>[\s\S]*?<\/summary>/, '<summary>New to this? Start with the basics</summary>')}
           <div id="sec-notes">${sectionsHtml}</div>
@@ -185,8 +189,10 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           ${lec.mindmap ? `<details class="fold" id="sec-mindmap"><summary>Concept map</summary><div>${renderConceptMindmap(lec.mindmap)}</div></details>` : ''}
           ${renderCrossLinksHtml('medf1010', lec.id)}
           ${renderLecturePagerHtml(LECTURES, lec.id, l => `${l.code} · ${l.title}`, LECTURE_BRIDGES.medf1010[lec.id])}
+          ${renderStepNavHtml()}
         </article>
       </div>
+      ${renderRailHtml()}
     </div>
   `;
 
@@ -198,7 +204,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
 
-  mountArticle(container.querySelector('.article-layout'), { hashBase: `lecture/${lec.id}`, onSelect: onSelectLecture });
   mountExplorables(pane);
 
   if (initialSection) {
@@ -215,6 +220,9 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
     if (e.target.classList.contains('cloze-term')) e.target.classList.toggle('is-revealed');
   });
   mountRecall(pane, { store, checks: CHECKS, topic: lec.id, onPractice: () => onDrillLecture(lec.id), onHudUpdate });
+  const layout = container.querySelector('.article-layout');
+  mountReader(layout, { store, course: 'medf1010', topic: lec.id, hashBase: `lecture/${lec.id}`, initialSection });
+  mountArticle(layout, { hashBase: `lecture/${lec.id}`, onSelect: onSelectLecture });
   activeBlurBtnEl.addEventListener('click', () => {
     recallHide = !recallHide;
     pane.classList.toggle('recall-hide', recallHide);

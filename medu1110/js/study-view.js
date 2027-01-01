@@ -7,6 +7,7 @@ import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml, renderRecallSummaryHtml } from '../../shared/js/recall.js';
 import { RECALL } from '../data/recall.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from '../../shared/js/article.js';
+import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
 import { mountExplorables } from '../../shared/js/explorables.js';
 
 const CHECKS = buildChecks(RECALL, UNITS, u => `Unit ${u.id}`);
@@ -92,6 +93,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       })}
       <div class="lecture-pane article ${recallHide ? 'recall-hide' : ''}" id="medu-lecture-pane">
         <article class="article-inner" id="article-top">
+          ${renderStepBarHtml(unit.title)}
           ${fromHref ? `<div class="lec-eyebrow"><a class="pill pill-ochre" href="${fromHref}">← Back to ${fromLabel}</a></div>` : ''}
           <h1 class="lec-title">${unit.title}</h1>
           <div class="article-tools">
@@ -102,6 +104,8 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             <button type="button" id="btn-export-pdf">Export PDF</button>
           </div>
           <p class="lec-sub">${unit.tagline || ''}</p>
+          ${renderHookHtml('medu1110', unit.id)}
+          ${renderModeHtml()}
           ${renderRecallPanelHtml(RECALL, unit.id)}
           ${renderLearnPrimerHtml('medu1110', unit.id).replace('deep-dive-drawer learn-primer-details', 'fold').replace(/<summary>[\s\S]*?<\/summary>/, '<summary>New to this? Start with the basics</summary>')}
           ${outcomesHtml}
@@ -111,8 +115,10 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           ${listSection('sec-practical', 'Practical tips', unit.seniorTips)}
           ${renderCrossLinksHtml('medu1110', unit.id)}
           ${renderLecturePagerHtml(UNITS, unit.id, u => `${u.id} · ${u.shortTitle}`, LECTURE_BRIDGES.medu1110[unit.id])}
+          ${renderStepNavHtml()}
         </article>
       </div>
+      ${renderRailHtml()}
 
       <aside class="assist-drawer hidden" id="medu-assist-drawer">
         <div class="assist-drawer-head">
@@ -131,8 +137,10 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   activePaneEl = pane;
   activeBlurBtnEl = container.querySelector('#btn-blur-toggle');
   mountRecall(pane, { store, checks: CHECKS, topic: unit.id, onPractice: () => onPracticeUnit(unit.id), onHudUpdate });
+  const layout = container.querySelector('.article-layout');
+  mountReader(layout, { store, course: 'medu1110', topic: unit.id, hashBase: `unit/${unit.id}`, initialSection });
+  mountArticle(layout, { hashBase: `unit/${unit.id}`, onSelect: onSelectUnit });
 
-  mountArticle(container.querySelector('.article-layout'), { hashBase: `unit/${unit.id}`, onSelect: onSelectUnit });
   mountExplorables(pane);
 
   container.querySelectorAll('[data-pager-id]').forEach(btn => {

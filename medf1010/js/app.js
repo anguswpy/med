@@ -7,6 +7,7 @@ import { QUESTION_IDS } from '../data/question-index.js';
 import { renderStudyView, cleanupStudyView } from './study-view.js';
 import { LOADING_HTML, LOAD_ERROR_HTML } from '../../shared/js/format.js';
 import { buildChecks, mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
+import { mountPath, renderPathHtml } from '../../shared/js/path.js';
 import { RECALL } from '../data/recall.js';
 
 const CHECKS = buildChecks(RECALL, LECTURES, l => `Lecture ${l.id.slice(1)}`);
@@ -100,11 +101,26 @@ function renderOverview() {
       </section>
 
       ${renderRecallDueHtml(store, CHECKS)}
+      ${renderPathHtml()}
       <div class="overview-grid">${cardsHtml}</div>
     </div>
   `;
 
-  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => shell.updateHud() });
+  const refreshPath = mountPath(main, {
+    store, course: 'medf1010', checks: CHECKS, current: currentLecture,
+    topics: LECTURES.map(t => {
+      const items = ALL_ITEMS.filter(i => i.topicId === t.id);
+      return {
+        id: t.id, no: Number(t.id.slice(1)), title: t.title, questions: items.length,
+        mastered: items.filter(i => store.state.cards[i.id]?.s >= 3).length,
+        mistakes: items.filter(i => store.state.mistakes[i.id]).length
+      };
+    }),
+    onOpen: (id, section) => { currentLecture = id; switchTab('study', { section }); },
+    onPractice: (id) => switchTab('practice', { mode: 'drill', topic: id }),
+    onExam: () => switchTab('practice')
+  });
+  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => { shell.updateHud(); refreshPath(); } });
   main.querySelector('#ov-drill-saq').addEventListener('click', () => switchTab('practice', { mode: 'saq' }));
   main.querySelector('#ov-open-lec').addEventListener('click', () => switchTab('study'));
   main.querySelectorAll('[data-open-lec]').forEach(b => b.addEventListener('click', () => {

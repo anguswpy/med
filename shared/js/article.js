@@ -31,11 +31,21 @@ export function renderArticleNavHtml({ kind, topics, current, sections = [], ext
 
 let cleanup = null;
 let lastBase = '';
-export function cleanupArticle() { cleanup?.(); cleanup = null; }
+export function cleanupArticle() { cleanup?.(); cleanup = null; revealer = null; }
+
+// In one-section mode the target may be hidden, so the reader shows its section before we scroll to it
+let revealer = null;
+export function setRevealer(fn) { revealer = fn; }
+export function goTo(el) {
+  if (!el) return;
+  revealer?.(el);
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+}
 
 // hashBase: e.g. "unit/02"
 export function mountArticle(root, { hashBase, onSelect }) {
-  cleanupArticle();
+  cleanup?.();
   const nav = root.querySelector('#article-toc');
   const shade = root.querySelector('.toc-shade');
   const openBtn = root.querySelector('.toc-open');
@@ -61,21 +71,23 @@ export function mountArticle(root, { hashBase, onSelect }) {
     const el = root.querySelector(sel);
     if (!el) return;
     if (el.tagName === 'DETAILS') el.open = true;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    goTo(el);
     try { history.replaceState(null, '', `#${hashBase}${sel === '#article-top' ? '' : `/${sel.slice(1)}`}`); } catch { /* ignore */ }
   };
 
   const spy = () => {
     frame = 0;
     const line = innerHeight * 0.3;
-    let best = 0;
-    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) best = i; });
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) best = targets.length - 1;
+    // Hidden sections have no boxes. The article itself stands for "Top" only while its opening is on show.
+    const seen = targets.map((t, i) => (i === 0 ? root.querySelector('.lec-title') : t)).map((t, i) => (t?.getClientRects().length ? i : -1)).filter(i => i >= 0);
+    let best = seen[0] ?? 0;
+    seen.forEach(i => { if (targets[i].getBoundingClientRect().top <= line) best = i; });
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) best = seen.at(-1) ?? best;
     if (best === current) return;
     links[current]?.removeAttribute('aria-current');
     current = best;
     links[current].setAttribute('aria-current', 'true');
+    root.dispatchEvent(new CustomEvent('article:at', { detail: links[current].dataset.jump }));
     if (wide.matches) {
       const b = links[current];
       if (b.offsetTop < nav.scrollTop + 60 || b.offsetTop + b.offsetHeight > nav.scrollTop + nav.clientHeight - 30) nav.scrollTop = b.offsetTop - nav.clientHeight / 2;
