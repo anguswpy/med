@@ -57,7 +57,7 @@ export const UNIT = {
         "Blood flow: {{afferent arteriole}} → glomerulus → {{efferent arteriole}} → {{peritubular capillaries}}, where useful substances are reabsorbed (S07 p.14).",
         "Urine flow: nephron → {{collecting duct}} → papillary duct → {{renal papilla}} → {{minor calyx}} → {{major calyx}} → {{renal pelvis}} → ureter (S07 p.12–14).",
         "{{Juxtaglomerular apparatus}}: {{macula densa}} (DCT Na+ sensor), {{JG cells}} (renin) and {{mesangial cells}}, which support glomerular capillaries and adjust their diameter (S07 p.15).",
-        "Blood pressure falls → {{JG cells}} release {{renin}} → arterioles constrict → pressure rises (S07 p.15)."
+        "**Blood pressure falls** → {{JG cells}} release {{renin}} → arterioles constrict → pressure rises (S07 p.15)."
       ],
       "pearl": {
         "title": "Blood or Protein in Urine",
@@ -75,10 +75,10 @@ export const UNIT = {
       },
       "bullets": [
         "{{Ureters}} (retroperitoneal on psoas major) have 3 stone-impaction sites: {{ureteropelvic junction}}, {{pelvic brim}} (crossing external iliac vessels), and {{ureterovesical junction}} (oblique entry prevents reflux).",
-        "Ureters move urine by {{peristalsis}}. A full bladder presses their oblique wall segment shut (S07 p.16).",
-        "Obstruction by stone, tumor or enlarged prostate → {{hydronephrosis}} and kidney dysfunction. Ureteric stone pain ({{renal colic}}) can radiate to the inguinal region (S07 p.17).",
-        "Bladder wall = {{detrusor}} smooth muscle; the smooth triangular {{trigone}} has no rugae.",
-        "Bladder lining is {{transitional epithelium}}; {{rugae}} let it distend. {{Cystitis}} may cause blood in urine (S07 p.18).",
+        "**Ureters** move urine by {{peristalsis}}. A full bladder presses their oblique wall segment shut (S07 p.16).",
+        "**Obstruction** by stone, tumor or enlarged prostate → {{hydronephrosis}} and kidney dysfunction. Ureteric stone pain ({{renal colic}}) can radiate to the inguinal region (S07 p.17).",
+        "**Bladder wall** = {{detrusor}} smooth muscle; the smooth triangular {{trigone}} has no rugae.",
+        "**Bladder lining** is {{transitional epithelium}}; {{rugae}} let it distend. {{Cystitis}} may cause blood in urine (S07 p.18).",
         "{{Internal urethral sphincter}} = smooth, involuntary. {{External urethral sphincter}} = skeletal, voluntary (S07 p.20).",
         "Female urethra: ~4 cm, short → higher {{UTI}} risk. Male urethra = {{prostatic}}, {{membranous}}, {{penile/spongy}} (runs in corpus spongiosum)."
       ]
@@ -169,7 +169,7 @@ export const UNIT = {
         "3": "When bowel follows"
       },
       "bullets": [
-        "Testes develop in the lumbar retroperitoneum and descend via {{gubernaculum}} & {{processus vaginalis}} through the {{inguinal canal}}. Failure = {{cryptorchidism}}.",
+        "**Testes** develop in the lumbar retroperitoneum and descend via {{gubernaculum}} & {{processus vaginalis}} through the {{inguinal canal}}. Failure = {{cryptorchidism}}.",
         "Inguinal canal: 3–4 cm, above the medial half of the inguinal ligament, from the {{deep ring}} in transversalis fascia to the {{superficial ring}} in the external oblique aponeurosis.",
         "The cut-off end of the processus vaginalis becomes the {{tunica vaginalis}} around the testis (S07 p.27).",
         "{{Indirect inguinal hernia}}: bowel enters the deep ring and follows the canal. Trapped bowel may be obstructed or {{strangulated}} (blood supply cut off) (S07 p.31)."
@@ -212,10 +212,10 @@ export const UNIT = {
         "Path: {{seminiferous tubules}} → {{epididymis}} → {{ductus deferens}} → {{ejaculatory duct}} → prostatic → membranous → penile {{urethra}} (S07 p.33–39).",
         "{{Ejaculatory duct}} = ductus deferens + seminal vesicle duct; about 2 cm, passing through the prostate (S07 p.34).",
         "Accessory glands: {{seminal vesicles}} (~60–70% fructose-rich alkaline semen; join ductus deferens → {{ejaculatory duct}}), {{prostate}} (posterior lobe palpable on {{digital rectal exam}}), {{bulbourethral (Cowper's) glands}}.",
-        "Prostate fluid is ~{{30%}} of semen: thin, milky and alkaline, it neutralizes vaginal acidity and aids motility (S07 p.35).",
-        "The prostate sits below the bladder and in front of the rectum, so cancer can spread to both. Enlargement squeezes the {{prostatic urethra}} (S07 p.3, p.25, p.36).",
+        "**Prostate fluid** is ~{{30%}} of semen: thin, milky and alkaline, it neutralizes vaginal acidity and aids motility (S07 p.35).",
+        "The **prostate** sits below the bladder and in front of the rectum, so cancer can spread to both. Enlargement squeezes the {{prostatic urethra}} (S07 p.3, p.25, p.36).",
         "Penis: paired {{corpora cavernosa}} + single {{corpus spongiosum}} (forms glans, houses penile urethra); supplied by {{internal pudendal artery}} (from internal iliac).",
-        "Root of penis = two {{crura}} + the {{bulb}}. In erection, blood-filled sinusoids also {{limit venous return}} (S07 p.37–38)."
+        "**Root of penis** = two {{crura}} + the {{bulb}}. In erection, blood-filled sinusoids also {{limit venous return}} (S07 p.37–38)."
       ],
       "pearl": {
         "title": "SEVEN UP",

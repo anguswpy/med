@@ -1691,13 +1691,13 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
 /* Subheadings in the PDF preview */
 .pdf-sheet .pdf-sub { margin: 4px 0 3px; font-size: 12px; line-height: 1.35; font-weight: 600; color: #0f172a; }
 
-/* One bold anchor per line. Only the first emphasis in a bullet, paragraph or table row is bold, so the
+/* One highlight per line. Only the first emphasis in a bullet, paragraph or table row is coloured and bold, so the
    left edge can be skimmed. Other key terms keep their markup for "Hide key terms" but read as normal text. */
-.lecture-pane .note-bullets li, .lecture-pane .ip-card-bullets li, .article .med-table td, .article .pearl { color: var(--ink-secondary); }
+.lecture-pane .note-bullets li, .lecture-pane .ip-card-bullets li, .article .med-table td { color: var(--ink-primary); }
 .lecture-pane :is(.note-bullets li, .ip-card-bullets li, p, .med-table td) :is(strong, b, .cloze-term) { font-weight: 400; color: inherit; }
 .lecture-pane :is(.note-bullets li, .ip-card-bullets li, p) > :is(strong, b, .cloze-term):first-child,
 .lecture-pane :is(.note-bullets li, .ip-card-bullets li, p) > :is(strong, b, .cloze-term):first-child :is(strong, b, .cloze-term),
 .lecture-pane .med-table:not(.is-grid) td:first-child,
-.lecture-pane .med-table:not(.is-grid) td:first-child :is(strong, b, .cloze-term) { font-weight: 600; color: var(--ink-primary); }
+.lecture-pane .med-table:not(.is-grid) td:first-child :is(strong, b, .cloze-term) { font-weight: 600; color: var(--accent); }
 .lecture-pane:not(.recall-hide) :is(.note-bullets, .ip-card-bullets, .med-table) .cloze-term { background: none; padding: 0; cursor: inherit; }
 .pdf-sheet .pdf-list li > :is(strong, .pdf-key):not(:first-child), .pdf-sheet td :is(strong, .pdf-key) { font-weight: 400; }

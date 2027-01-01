@@ -68,17 +68,17 @@ export const UNIT = {
       },
       "bullets": [
         "The heart is about {{fist-sized}}, anterior to the vertebral column and posterior to the sternum (S02 p.6).",
-        "Heart sits in the {{mediastinum}} between 2nd rib and 5th ICS, resting on diaphragm, {{2/3 left of midsternal line}} with apex pointing left.",
-        "Receiving chambers = {{atria}} (each has an anterior {{auricle}}); discharging chambers = {{ventricles}} ({{left ventricle}} has thicker myocardium for high-pressure systemic circuit).",
+        "**Heart** sits in the {{mediastinum}} between 2nd rib and 5th ICS, resting on diaphragm, {{2/3 left of midsternal line}} with apex pointing left.",
+        "**Receiving chambers** = {{atria}} (each has an anterior {{auricle}}); discharging chambers = {{ventricles}} ({{left ventricle}} has thicker myocardium for high-pressure systemic circuit).",
         "The {{interventricular septum}} separates the ventricles (S02 p.7).",
         "Right atrium receives 3 venous inlets: {{SVC}}, {{IVC}}, and {{coronary sinus}} (draining cardiac veins on posterior heart).",
-        "All valves open and close in response to {{pressure changes}}, keeping flow one-way (S02 p.10–12).",
+        "**All valves** open and close in response to {{pressure changes}}, keeping flow one-way (S02 p.10–12).",
         "{{AV valves}} (tricuspid right, bicuspid/mitral left): atrial pressure {{higher}} than ventricular → open. When ventricles contract, pressure reverses → they {{close}}, which prevents backflow into the atria (S02 p.11).",
         "{{Chordae tendineae}} + {{papillary muscles}} anchor the AV cusps to prevent eversion/prolapse.",
         "{{Semilunar valves}} (aortic, pulmonary): ventricles contract → pushed {{open}}. Ventricles {{relax}} → blood falls back, fills the cusps and {{closes}} them, which stops backflow into the ventricles (S02 p.10–12).",
         "Heart sounds: S1 (\"lub\") = {{AV valves closing}}; S2 (\"dup\") = {{semilunar (aortic & pulmonary) valves closing}}.",
         "{{Coronary arteries}} arise directly from the {{ascending aorta}} (just above the aortic valve) to supply the myocardium.",
-        "Coronary arteries and {{cardiac veins}} run next to each other; cardiac veins empty into the {{coronary sinus}} → right atrium (S02 p.22).",
+        "**Coronary arteries** and {{cardiac veins}} run next to each other; cardiac veins empty into the {{coronary sinus}} → right atrium (S02 p.22).",
         "{{Atherosclerosis}}: plaques of {{cholesterol, fat, fiber and white blood cells}}, often at {{branching points or curves}} → ischemia → {{myocardial infarction}} (S02 p.21)."
       ],
       "table": {
@@ -125,7 +125,7 @@ export const UNIT = {
         "{{Veins}} act as blood reservoirs, with {{venous valves}} in the limbs against gravity.",
         "{{Deep veins}} accompany arteries, often as paired {{venae comitantes}}. {{Superficial veins}} run independently in subcutaneous tissue.",
         "{{Arteriovenous pump}}: artery expands with each heartbeat and flattens its paired veins, pushing blood back. {{Musculovenous pump}}: contracting muscle squeezes veins while valves stop backflow (S02 p.24–25).",
-        "Weak valves cause {{varicose veins}}, most common in the {{great saphenous vein}}; in the scrotum this is a {{varicocele}}."
+        "**Weak valves** cause {{varicose veins}}, most common in the {{great saphenous vein}}; in the scrotum this is a {{varicocele}}."
       ],
       "pearl": {
         "title": "Aneurysm & Hemorrhagic Stroke",

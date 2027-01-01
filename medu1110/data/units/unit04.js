@@ -43,7 +43,7 @@ export const UNIT = {
         "Shapes: {{pseudounipolar}} (sensory), {{bipolar}}, {{multipolar}} (motor), {{pyramidal}} (cortex) and {{Purkinje}} (cerebellum) (S04 p.6).",
         "{{Gray matter}} = predominantly neuronal cell bodies; {{White matter}} = predominantly myelinated axons. Cell-body cluster in PNS = {{ganglion}}; in CNS = {{nucleus}}.",
         "Myelination: {{Oligodendrocytes}} in CNS (damaged in {{multiple sclerosis}}); {{Schwann cells}} in PNS.",
-        "Myelin speeds conduction; gaps between segments are {{nodes of Ranvier}}. Changes in synapse number are linked to learning and memory (S04 p.7–8).",
+        "**Myelin** speeds conduction; gaps between segments are {{nodes of Ranvier}}. Changes in synapse number are linked to learning and memory (S04 p.7–8).",
         "{{Astrocytes}}: structural support, form the {{blood-brain barrier}}, and reuptake/recycle synaptic neurotransmitters.",
         "{{Microglia}}: CNS resident immune cells that act as {{brain macrophages}} to clear neuronal debris after injury."
       ]
@@ -77,8 +77,8 @@ export const UNIT = {
       "bullets": [
         "Sensory receptors: {{free nerve endings}} (pain/temp/crude touch), {{Merkel disk}} (fine touch), {{Meissner's corpuscle}} (crude & fine touch), {{Pacinian corpuscle}} (vibration), {{muscle spindle}} (muscle length & rate of change → proprioception).",
         "{{Proprioception}} = sense of body position, movement and force without looking. {{Discriminative touch}} separates two close stimuli; crude touch only detects contact (S04 p.17).",
-        "Both sensory pathways use {{three neurons}}, cross the midline, relay in the {{thalamus}} and end in the {{primary somatosensory cortex}} (S04 p.19).",
-        "Voluntary movement uses an {{upper motor neuron}} (cortex → brainstem/cord) and a {{lower motor neuron}} (→ muscle at the motor end plate) (S04 p.16–20).",
+        "Both **sensory pathways** use {{three neurons}}, cross the midline, relay in the {{thalamus}} and end in the {{primary somatosensory cortex}} (S04 p.19).",
+        "**Voluntary movement** uses an {{upper motor neuron}} (cortex → brainstem/cord) and a {{lower motor neuron}} (→ muscle at the motor end plate) (S04 p.16–20).",
         "Other cord tracts to recognise: {{spinocerebellar}} (ascending); rubrospinal, reticulospinal, {{vestibulospinal}} and tectospinal (descending) (S04 p.21)."
       ],
       "table": {
@@ -238,7 +238,7 @@ export const UNIT = {
       "intro": "Finish with what surrounds and protects everything above: three coverings, a fluid cushion and the veins that drain it.",
       "bullets": [
         "Outside → inside: {{dura mater}} → {{arachnoid mater}} → {{pia mater}}. CSF fills the {{subarachnoid space}} (S04 p.31).",
-        "CSF cushions the brain and cord. It is made by the {{choroid plexus}} (S04 p.33).",
+        "**CSF** cushions the brain and cord. It is made by the {{choroid plexus}} (S04 p.33).",
         "CSF route: lateral ventricles → {{interventricular foramina}} → third ventricle → {{cerebral aqueduct}} → fourth ventricle → median and lateral {{apertures}} → subarachnoid space → {{arachnoid granulations}} → dural sinuses (S04 p.32–33).",
         "Venous route: cerebral veins → {{dural sinuses}} → mainly internal jugular vein → brachiocephalic vein → SVC → right atrium. Major sinuses: superior sagittal, transverse, sigmoid, {{cavernous}} (S04 p.34)."
       ],

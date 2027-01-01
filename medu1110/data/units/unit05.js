@@ -36,7 +36,7 @@ export const UNIT = {
         "Long bone structure: {{epiphysis}} (covered by hyaline articular cartilage), {{diaphysis}} (compact bone shell + spongy/trabecular bone + marrow cavity), {{periosteum}} (outer membrane forming new bone cells).",
         "{{Red marrow}} makes blood cells; in the shaft it is gradually replaced by fatty {{yellow marrow}}. Adults keep red marrow in the skull, hip bones, ribs, vertebrae, sternum and proximal humerus and femur (S05 p.10).",
         "{{Endochondral ossification}} elongates long bones via the cartilaginous {{epiphyseal plate}} (childhood injury stunts growth); {{intramembranous ossification}} forms flat skull bones.",
-        "Periosteum and marrow contain cells that can form new bone during {{repair}} (S05 p.11)."
+        "**Periosteum and marrow** contain cells that can form new bone during {{repair}} (S05 p.11)."
       ],
       "table": {
         "headers": [
@@ -73,7 +73,7 @@ export const UNIT = {
       "cite": "S05 p.12",
       "intro": "Muscles and ligaments attach at bumps and ridges, which have their own set of names.",
       "bullets": [
-        "These words tell you the shape, so a landmark’s name describes what to look for."
+        "These words tell you the **shape**, so a landmark’s name describes what to look for."
       ],
       "table": {
         "headers": [
@@ -124,10 +124,10 @@ export const UNIT = {
         "4": "How a synovial joint is built"
       },
       "bullets": [
-        "Cartilage matrix combines {{collagen fibers}} with hydrophilic {{aggrecan (CSPG)}} on {{hyaluronic acid}} to resist shock/compression (avascular).",
+        "**Cartilage matrix** combines {{collagen fibers}} with hydrophilic {{aggrecan (CSPG)}} on {{hyaluronic acid}} to resist shock/compression (avascular).",
         "{{Chondrocytes}} sit in spaces called {{lacunae}} (S05 p.16).",
         "{{Hyaline}} (articular ends, costal, most airway); {{Elastic}} ({{epiglottis}}, external ear); {{Fibrocartilage}} (thick parallel collagen; {{IV disc annulus fibrosus}}, {{menisci}}, {{labrum}}, pubic symphysis).",
-        "Cartilage heals poorly because it is {{avascular}} or poorly vascular; part of the knee meniscus is an exception with a good supply (S05 p.15).",
+        "**Cartilage heals poorly** because it is {{avascular}} or poorly vascular; part of the knee meniscus is an exception with a good supply (S05 p.15).",
         "Synovial joint parts: {{fibrous capsule}}, {{synovial membrane}}, articular cartilage and fluid-filled cavity (S05 p.19).",
         "{{Synovial membrane}} lines the inner joint capsule (does NOT cover articular cartilage or menisci) and secretes {{hyaluronic acid}}-rich synovial fluid for lubrication and nutrition."
       ]
@@ -138,8 +138,8 @@ export const UNIT = {
       "intro": "Not every joint is synovial. Joints are classed by what joins the bones, and that decides how far they move.",
       "bullets": [
         "{{IV disc}}: outer {{annulus fibrosus}} (ring) around a gel-like {{nucleus pulposus}} (pulp), which becomes fibrocartilaginous with age (S05 p.21).",
-        "Synovial joints may have no disc (shoulder, hip, elbow, ankle), an {{articular disc}} (sternoclavicular, temporomandibular), or disc plus internal ligaments (knee) (S05 p.22).",
-        "Knee {{menisci}} deepen the poorly matched tibial surface; {{ACL and PCL}} are intracapsular ligaments (S05 p.23)."
+        "**Synovial joints** may have no disc (shoulder, hip, elbow, ankle), an {{articular disc}} (sternoclavicular, temporomandibular), or disc plus internal ligaments (knee) (S05 p.22).",
+        "**Knee** {{menisci}} deepen the poorly matched tibial surface; {{ACL and PCL}} are intracapsular ligaments (S05 p.23)."
       ],
       "table": {
         "headers": [
@@ -241,7 +241,7 @@ export const UNIT = {
       "cite": "S05 p.24–25",
       "intro": "Each joint disorder attacks one of the parts you have just met.",
       "bullets": [
-        "After anterior dislocation the shoulder is flattened, the {{acromion}} is prominent and the patient supports the forearm with the other hand. Nearby {{brachial plexus and subclavian vessels}} are at risk (S05 p.25)."
+        "After **anterior dislocation** the shoulder is flattened, the {{acromion}} is prominent and the patient supports the forearm with the other hand. Nearby {{brachial plexus and subclavian vessels}} are at risk (S05 p.25)."
       ],
       "table": {
         "headers": [

@@ -48,7 +48,7 @@
 .article .note-cite { display: none; }
 .article .sec-source { margin: 10px 0 0; font-size: .78rem; color: var(--ink-muted); clear: none; }
 /* Link sentence and subheadings that carry the reader from one idea to the next */
-.article .sec-intro { margin: 0 0 12px; max-width: 68ch; font-size: 1.02rem; line-height: 1.68; color: var(--ink-primary); text-wrap: pretty; }
+.article .sec-intro { margin: 0 0 12px; max-width: 68ch; font-size: .9rem; line-height: 1.6; color: var(--ink-muted); text-wrap: pretty; }
 .article .sec-sub { margin: 18px 0 6px; font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; font-weight: 600; color: var(--ink-primary); }
 .article .sec-intro + .sec-sub { margin-top: 0; }
 .article .note-bullets { padding-left: 1.15em; }

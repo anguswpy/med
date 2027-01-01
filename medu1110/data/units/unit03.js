@@ -24,7 +24,7 @@ export const UNIT = {
       "cite": "L03 Post p.1–2",
       "intro": "Capillaries leak more fluid than they take back. The lymphatic system returns the rest and checks it on the way.",
       "bullets": [
-        "Plasma leaves capillaries → {{tissue (interstitial) fluid}}. Part re-enters the venous end; the excess enters lymphatic capillaries and is now called {{lymph}} (L03 Post p.1–2).",
+        "**Plasma leaves capillaries** → {{tissue (interstitial) fluid}}. Part re-enters the venous end; the excess enters lymphatic capillaries and is now called {{lymph}} (L03 Post p.1–2).",
         "Three jobs: {{fluid return}} (leaked fluid and proteins back to blood), {{body defense}} (nodes filter pathogens) and {{fat absorption}} (lacteals) (L03 Post p.1)."
       ],
       "pearl": {
@@ -60,7 +60,7 @@ export const UNIT = {
       "bullets": [
         "{{Red bone marrow}}: {{B-cells}} mature here; it stays active in adults.",
         "{{Thymus}} (bi-lobed, between the sternum and upper heart): immature {{T-cells}} enter the outer {{cortex}}, multiply and become immunocompetent by the {{medulla}}. It degenerates to yellow fat after puberty (L03 Post p.4).",
-        "Mature lymphocytes leave the primary organs in {{blood}} and settle in secondary organs: spleen, nodes, tonsils and nodules (L03 Post p.3).",
+        "**Mature lymphocytes** leave the primary organs in {{blood}} and settle in secondary organs: spleen, nodes, tonsils and nodules (L03 Post p.3).",
         "Encapsulated organs (fibrous capsule): {{spleen}}, {{lymph nodes}}, and {{thymus}}."
       ]
     },
@@ -77,7 +77,7 @@ export const UNIT = {
         "Nodes are bean-shaped, {{1 mm–2 cm}}, in clusters or chains, superficial and deep (L03 Post p.5).",
         "Flow: several {{afferent vessels}} (convex surface) → {{subcapsular sinus}} → {{trabecular sinuses}} → {{medullary sinuses}} → 1–2 {{efferent vessels}} (at hilum).",
         "The {{reticular meshwork}} slows lymph in the sinuses, improving filtration (L03 Post p.5).",
-        "Outer cortex = {{B-cell follicles}}; {{germinal centers}} form where B-cells are actively proliferating. Deep cortex (paracortex) = {{T-cells}} (L03 Post p.5).",
+        "**Outer cortex** = {{B-cell follicles}}; {{germinal centers}} form where B-cells are actively proliferating. Deep cortex (paracortex) = {{T-cells}} (L03 Post p.5).",
         "{{Medullary cords}} between the medullary sinuses hold B-cells, macrophages, antigen-presenting cells and plasma cells (updated notes p.1).",
         "Immune chain: macrophage engulfs antigen → becomes an {{antigen-presenting cell}} → activates {{helper T-cells}} → B-cells become {{plasma cells}} (antibodies) and {{memory B-cells}} (updated notes p.2).",
         "{{Cytotoxic T-cells}} open pores in target cell membranes → {{apoptosis}} (updated notes p.2)."
@@ -97,7 +97,7 @@ export const UNIT = {
       },
       "bullets": [
         "{{Spleen}}: largest lymphoid organ, ~12 cm, upper left abdomen.",
-        "Diaphragmatic surface is {{smooth and convex}}. The other surfaces touch the {{left kidney, tail of pancreas, left colic flexure and stomach}}.",
+        "**Diaphragmatic surface** is {{smooth and convex}}. The other surfaces touch the {{left kidney, tail of pancreas, left colic flexure and stomach}}.",
         "Blood route: celiac trunk → wavy {{splenic artery}} above the pancreas → central arteries.",
         "{{White pulp}}: lymphocytes around central arteries → blood-borne immunity.",
         "{{Red pulp}}: splenic sinuses & cords. The cords hold {{macrophages}}, lymphocytes and plasma cells. Aged or damaged red cells are broken down and recycled here, and ~100 mL of blood/platelets is stored."

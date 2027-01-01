@@ -165,7 +165,7 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "{{20 amino acids}} share an amino group and a carboxyl group and differ in the {{R group}}; condensation joins them by {{peptide bonds}} (S01 p.32).",
         "Structure: {{1°}} sequence → {{2°}} α-helix or β-sheet → {{3°}} 3D fold → {{4°}} two or more chains (S01 p.34–35).",
-        "Gene or environmental fault → misfolded protein → {{aggregation}} → wrong location and inflammation. Examples: {{Alzheimer’s, Huntington’s and Parkinson’s}} diseases (S01 p.36)."
+        "Gene or environmental fault → **misfolded protein** → {{aggregation}} → wrong location and inflammation. Examples: {{Alzheimer’s, Huntington’s and Parkinson’s}} diseases (S01 p.36)."
       ]
     },
     {
@@ -334,7 +334,7 @@ export const LECTURE_SECTIONS = {
         "The fold also creates the {{active site}} where an enzyme binds its substrate (S02 p.32).",
         "{{Fibrous}} = long, repetitive structure; {{globular}} = compact fold (S02 p.30).",
         "{{Collagen}}: fibrous structural protein; repeating **Gly–X–Y** motif (X often Pro, Y often **hydroxyproline/hydroxylysine** requiring **Vitamin C**). Failure → scurvy (fragile vessels, bleeding gums).",
-        "Protein denaturation (heat, extreme pH, urea) breaks non-covalent bonds (and reducing agents like β-ME break S–S bonds) while preserving 1° sequence. {{Molecular chaperones}} (e.g., Hsp70) assist proper folding."
+        "**Protein denaturation** (heat, extreme pH, urea) breaks non-covalent bonds (and reducing agents like β-ME break S–S bonds) while preserving 1° sequence. {{Molecular chaperones}} (e.g., Hsp70) assist proper folding."
       ]
     },
     {
@@ -350,7 +350,7 @@ export const LECTURE_SECTIONS = {
         "Sickle cell: only the {{β subunit}} is abnormal. HbS aggregates → sickled cells carry less oxygen and block small vessels (S02 p.35).",
         "{{Prion}} = proteinaceous infectious particle, not a bacterium, virus or parasite. PrPᶜ on neurons normally aids adhesion and protects against oxidative stress (S02 p.36–37).",
         "{{Prion diseases (CJD)}}: infectious protein misfolding where normal α-helix-rich **PrPᶜ** converts to β-sheet-rich **PrPˢᶜ** aggregates resistant to proteases.",
-        "Eating infected cattle brain or spinal cord brings in PrPˢᶜ, which converts normal PrPᶜ → neuron death and “sponge-like” holes: {{spongiform encephalopathy}} (S02 p.36–38)."
+        "Eating infected cattle brain or spinal cord brings in **PrPˢᶜ**, which converts normal PrPᶜ → neuron death and “sponge-like” holes: {{spongiform encephalopathy}} (S02 p.36–38)."
       ]
     }
   ],
@@ -436,7 +436,7 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "{{Apoenzyme}} (inactive protein only) + {{cofactor}} (metal ion or organic {{coenzyme}}, often vitamin-derived) = active **{{holoenzyme}}**.",
         "On these slides {{coenzyme}} = organic helper; {{cofactor}} = inorganic ion (Ca²⁺, Fe, Cu, Mn). A tightly bound helper is a {{prosthetic group}} (S03 p.8).",
-        "Most B vitamins matter because the body converts them into helper molecules for enzymes.",
+        "Most **B vitamins** matter because the body converts them into helper molecules for enzymes.",
         "{{Vitamin B6}} carries amino groups in amino acid metabolism; need rises with protein intake. Lack → neurologic symptoms and anemia (S03 p.9–10).",
         "Mineral lack also causes disease: {{iron → anemia}}, {{iodine → goiter}} (S03 p.11)."
       ],
@@ -489,11 +489,11 @@ export const LECTURE_SECTIONS = {
       },
       "bullets": [
         "{{Michaelis–Menten equation}}: **v = (V_max [S]) / (K_m + [S])** (hyperbolic curve for non-allosteric enzymes).",
-        "At [S] = 0, v = 0. As [S] rises, v approaches {{V_max}}. K_m has the {{same unit as [S]}} (S03 p.21, p.25).",
+        "At [S] = 0, v = 0. As **[S] rises**, v approaches {{V_max}}. K_m has the {{same unit as [S]}} (S03 p.21, p.25).",
         "{{V_max}}: maximal velocity when all enzyme active sites are saturated with substrate (proportional to [E]_total).",
         "{{K_m}}: substrate concentration yielding **½ V_max** — inverse measure of apparent affinity (**low K_m = high affinity**).",
         "{{Lineweaver–Burk plot}} (1/v vs 1/[S]): straight line with **y-intercept = 1/V_max**, **x-intercept = −1/K_m**, and **slope = K_m/V_max**.",
-        "E + S ⇌ ES → E + P. If product release is slow, K_m ≈ {{dissociation constant}} of ES, so a small K_m means tight binding (S03 p.28–30).",
+        "E + S ⇌ ES → E + P. If product release is slow, **K_m** ≈ {{dissociation constant}} of ES, so a small K_m means tight binding (S03 p.28–30).",
         "Brain {{hexokinase}} binds glucose far better than fructose: K_m {{0.05 mM}} vs. 1.5 mM (S03 p.31).",
         "{{k_cat}} = V_max ÷ [E]total: substrate molecules converted per second by one saturated enzyme (S03 p.34–35).",
         "{{k_cat / K_m}} = catalytic efficiency, combining fast conversion with good binding (S03 p.36)."
@@ -619,7 +619,7 @@ export const LECTURE_SECTIONS = {
       "cite": "S03 p.62–65",
       "intro": "Because each tissue has its own enzymes, finding them in blood points to where cells are damaged.",
       "bullets": [
-        "Cell damage leaks enzymes into blood. {{ALT}} was called SGPT and {{AST}} was called SGOT (S03 p.62–63).",
+        "**Cell damage** leaks enzymes into blood. {{ALT}} was called SGPT and {{AST}} was called SGOT (S03 p.62–63).",
         "{{Alteplase (t-PA)}}: a serine protease that binds fibrin and dissolves clots, given intravenously for acute ischemic stroke and myocardial infarction (S03 p.65).",
         "Industrial uses: detergents, biofuels, food and drink, animal feed, medicines, diagnostics and research (S03 p.64).",
         "The slide lists AST, CPK and LDH for heart attack; hospitals now mainly use {{troponin}}, which is not an enzyme (general knowledge)."
@@ -820,7 +820,7 @@ export const LECTURE_SECTIONS = {
       "intro": "Sugars are not only fuel. Long charged chains hold water and cushion joints.",
       "bullets": [
         "{{GAGs}} (e.g., **hyaluronic acid, chondroitin sulfate, heparan sulfate**): long negatively charged repeating disaccharides that trap water → compressible shock-absorbing gel in cartilage & ECM.",
-        "GAGs are found in bone, cartilage, tendon, cornea, skin and {{synovial fluid}} (S04 p.44).",
+        "**GAGs** are found in bone, cartilage, tendon, cornea, skin and {{synovial fluid}} (S04 p.44).",
         "{{Proteoglycans}}: core protein + covalently linked GAG chains (e.g., **aggrecan** in articular cartilage)."
       ]
     },
@@ -834,7 +834,7 @@ export const LECTURE_SECTIONS = {
       },
       "bullets": [
         "{{Glycoproteins & Glycolipids}}: short branched oligosaccharides mediating cell recognition — e.g., **ABO blood group antigens** differ by their terminal sugar on RBC surface (O = fucose only, A = +GalNAc, B = +Gal).",
-        "Wrong blood type → {{immune reaction}} → clumping, blocked vessels and hemolysis (S04 p.45).",
+        "**Wrong blood type** → {{immune reaction}} → clumping, blocked vessels and hemolysis (S04 p.45).",
         "{{Glycosphingolipids}} are abundant in neurons and help nerve conduction and myelin (S04 p.43).",
         "Influenza {{hemagglutinin (HA)}} binds {{sialic acid}} → entry. {{Neuraminidase (NA)}} cuts sialic acid → release of new virus (S04 p.46).",
         "{{Cholera toxin}} binds ganglioside {{GM1}} to enter intestinal cells (S04 p.46)."
@@ -961,7 +961,7 @@ export const LECTURE_SECTIONS = {
       "intro": "Add up the three stages to see where the ATP really comes from.",
       "bullets": [
         "The lecture uses {{1 NADH = 3 ATP}} and {{1 FADH₂ = 2 ATP}}. The total is 38, or {{36}} when moving cytosolic NADH into mitochondria costs 2 ATP.",
-        "Modern textbooks using 2.5 and 1.5 ATP give about 30–32. Use the lecture’s 38 for this course unless told otherwise."
+        "Modern textbooks using 2.5 and 1.5 ATP give about **30–32**. Use the lecture’s 38 for this course unless told otherwise."
       ],
       "table": {
         "title": "ATP tally",
@@ -1001,7 +1001,7 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "{{Glycogenesis}} builds glycogen; {{glycogenolysis}} breaks it; {{gluconeogenesis}} makes glucose from lactate, glycerol and amino acids, except {{leucine and lysine}} (S05 p.24).",
         "{{Cori cycle}}: muscle glucose → lactate → blood → liver → glucose → muscle (S05 p.25–26).",
-        "Glycolysis makes 2 ATP; gluconeogenesis uses 6 → net cost {{4 ATP}}. Its benefit is clearing lactate from muscle (S05 p.25–26)."
+        "Glycolysis makes 2 ATP; **gluconeogenesis uses 6** → net cost {{4 ATP}}. Its benefit is clearing lactate from muscle (S05 p.25–26)."
       ]
     },
     {
@@ -1052,7 +1052,7 @@ export const LECTURE_SECTIONS = {
       "cite": "S05 p.32–37; Key Notes p.2",
       "intro": "When glucose runs short, fat and amino acids join the same central pathway.",
       "bullets": [
-        "Triglyceride → {{glycerol}} (enters glycolysis) + 3 fatty acids (β-oxidation → acetyl-CoA). Palmitic acid gives {{129 ATP}} (S05 p.32–33).",
+        "**Triglyceride** → {{glycerol}} (enters glycolysis) + 3 fatty acids (β-oxidation → acetyl-CoA). Palmitic acid gives {{129 ATP}} (S05 p.32–33).",
         "Amino acids: {{9 essential}}, 11 non-essential. The {{amino group}} must be removed before the carbon skeleton is burned (S05 p.34).",
         "{{Urea cycle}} (liver): NH₄⁺ + HCO₃⁻ → carbamoyl phosphate (2 ATP) → … → argininosuccinate (2 ATP equivalents) → arginine → {{urea + ornithine}} by {{arginase}} (S05 p.36).",
         "{{Glucose–alanine cycle}} in starvation: muscle protein → {{alanine}} → liver pyruvate → glucose → muscle (S05 p.37)."
@@ -1082,8 +1082,8 @@ export const LECTURE_SECTIONS = {
         "Fatty acids: hydrocarbon chain + carboxyl group. **Saturated** (no C=C, straight, packs tightly → solid); ***cis*-unsaturated** (kinked, ↑ fluidity); ***trans*-unsaturated** (straight like saturated → raises LDL, lowers HDL).",
         "Essential polyunsaturated FAs (humans cannot synthesize beyond Δ9): **ω-6 (linoleic)** and **ω-3 (α-linolenic)**.",
         "{{Triglycerides (TAGs)}} = glycerol + 3 FAs (compact anhydrous energy store). {{Cholesterol}} = 4-ring steroid core (membrane fluidity buffer; precursor for **bile acids, steroid hormones & Vitamin D**).",
-        "TAG is made mainly in {{liver, adipose tissue and intestine}}; most molecules mix saturated and unsaturated chains (S06 p.10).",
-        "Adipocytes store TAG as droplets. Fasting → {{lipolysis}}; energy excess → {{TAG synthesis}}. Liver TAG is packed into lipoproteins (S06 p.11)."
+        "**TAG** is made mainly in {{liver, adipose tissue and intestine}}; most molecules mix saturated and unsaturated chains (S06 p.10).",
+        "**Adipocytes** store TAG as droplets. Fasting → {{lipolysis}}; energy excess → {{TAG synthesis}}. Liver TAG is packed into lipoproteins (S06 p.11)."
       ]
     },
     {
@@ -1091,7 +1091,7 @@ export const LECTURE_SECTIONS = {
       "cite": "S06 p.14–16",
       "intro": "The liver builds cholesterol from the same two-carbon unit that feeds the Krebs cycle.",
       "bullets": [
-        "The liver makes about {{1 g per day}}, ~70% of the body’s total. Inputs: {{acetyl-CoA, NADPH and ATP}} (S06 p.14, p.16).",
+        "The **liver** makes about {{1 g per day}}, ~70% of the body’s total. Inputs: {{acetyl-CoA, NADPH and ATP}} (S06 p.14, p.16).",
         "27 carbons: 17 in four rings, 2 methyl groups and 8 in the side chain (S06 p.15).",
         "Carbon count through four stages: {{mevalonate C6}} → C15 → C30 (ring closure) → {{cholesterol C27}} (S06 p.16)."
       ]
@@ -1105,7 +1105,7 @@ export const LECTURE_SECTIONS = {
         "1": "The particles"
       },
       "bullets": [
-        "Dietary lipids are emulsified by **bile salts**, hydrolyzed by pancreatic lipase, absorbed into enterocytes, and packaged into **{{chylomicrons}}** → lymphatics (lacteals) → thoracic duct → bloodstream.",
+        "**Dietary lipids** are emulsified by **bile salts**, hydrolyzed by pancreatic lipase, absorbed into enterocytes, and packaged into **{{chylomicrons}}** → lymphatics (lacteals) → thoracic duct → bloodstream.",
         "Lipoprotein shell: {{phospholipid, free cholesterol and protein}}. Core: {{TAG and cholesteryl ester}} (S06 p.19).",
         "Lipoprotein **density** rises and **diameter** shrinks as **protein:lipid ratio increases**: **Chylomicron < VLDL < IDL < LDL < HDL**.",
         "{{LDL}} (cholesterol-rich, ApoB-100) delivers cholesterol to peripheral tissues via **clathrin receptor-mediated endocytosis**. {{HDL}} (protein-rich, ApoA-I) performs **reverse cholesterol transport** back to liver.",
@@ -1198,7 +1198,7 @@ export const LECTURE_SECTIONS = {
         "**FA synthesis** (fed state, cytosol, uses **NADPH**): mitochondrial **Acetyl-CoA + OAA → Citrate** exits via **{{citrate shuttle}}** → **ATP-citrate lyase** regenerates Acetyl-CoA → **ACC** (rate-limiting, activated by insulin/citrate) converts to **malonyl-CoA** → Fatty Acid Synthase.",
         "Load acetyl (2C) and malonyl (3C) onto the enzyme’s two {{–SH groups}} (S06 p.6).",
         "Four-step loop: {{condense}} (releases CO₂) → {{reduce}} (NADPH) → {{dehydrate}} → {{reduce}} (NADPH) (S06 p.7–8).",
-        "Each loop adds {{2 carbons}}; the chain is released at {{C16 palmitic acid}} (S06 p.9)."
+        "**Each loop** adds {{2 carbons}}; the chain is released at {{C16 palmitic acid}} (S06 p.9)."
       ],
       "table": {
         "title": "Synthesis is the near-reverse of β-oxidation",
@@ -1263,7 +1263,7 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "In prolonged fasting or **T1DM**, gluconeogenesis depletes hepatic **OAA** → excess Acetyl-CoA from β-oxidation is diverted into **{{ketone bodies}}** (acetoacetate, β-hydroxybutyrate, acetone) → fuels brain/heart, but excess causes **DKA**.",
         "{{Insulin}} inhibits ketogenesis; {{glucagon and adrenaline}} promote it (S06 p.32).",
-        "Ketone bodies cross the {{blood–brain barrier}}. The liver makes them but {{cannot use them}}; heart, brain and muscle can (S06 p.31).",
+        "**Ketone bodies** cross the {{blood–brain barrier}}. The liver makes them but {{cannot use them}}; heart, brain and muscle can (S06 p.31).",
         "{{Ketosis}} = using ketones for fuel (e.g. low-carbohydrate diet). {{Ketonuria}} = ketones in urine. {{Ketoacidosis}} = severe acid build-up, mostly type 1 diabetes, with hyperventilation to remove CO₂ (S06 p.33–34)."
       ]
     }
@@ -1315,7 +1315,7 @@ export const LECTURE_SECTIONS = {
       },
       "bullets": [
         "Plasma membrane = **amphipathic phospholipid bilayer** with laterally mobile proteins and **leaflet asymmetry** (glycolipids strictly extracellular; **phosphatidylserine** strictly inner leaflet — flips outward during **apoptosis** as an \"eat-me\" signal!).",
-        "Sugar chains point {{outward}} as glycolipids and glycoproteins (S07 p.24).",
+        "**Sugar chains** point {{outward}} as glycolipids and glycoproteins (S07 p.24).",
         "Lipids {{rotate and move sideways}} quickly but flip between layers ({{flip-flop}}) very slowly. Proteins also drift sideways (S07 p.25).",
         "Fluidity rises with {{higher temperature}}, **shorter acyl chains** & more ***cis*-double bonds**; long saturated chains decrease it. The slide also lists “less cholesterol” as raising fluidity, which applies at {{body temperature}} (S07 p.26).",
         "{{Cholesterol}} = **bidirectional fluidity buffer**: prevents tight crystalline packing at **low** temperature (keeps fluid) and restrains excessive acyl-chain motion at **high** temperature (reduces fluidity)."
@@ -1440,7 +1440,7 @@ export const LECTURE_SECTIONS = {
       "cite": "S07 p.42, p.50–51",
       "intro": "Test what you know of each organelle by asking what happens when one part fails.",
       "bullets": [
-        "Lysosome enzymes work at {{pH 4.5–5.5}}; an H⁺ pump keeps it acidic. They digest old organelles ({{autophagy}}) and material taken in (S07 p.48–49)."
+        "**Lysosome enzymes** work at {{pH 4.5–5.5}}; an H⁺ pump keeps it acidic. They digest old organelles ({{autophagy}}) and material taken in (S07 p.48–49)."
       ],
       "table": {
         "title": "Match the disease to the organelle",
@@ -1547,7 +1547,7 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "1) LDL binds its receptor → 2) {{adaptor}} and {{clathrin}} form a coated pit → 3) coated vesicle forms.",
         "4) Clathrin coat comes off → 5) low pH in the {{late endosome}} frees LDL → 6) receptor {{recycles}} → 7) {{lysosome}} breaks LDL into amino acids, cholesterol and fatty acids.",
-        "Clathrin unit = {{triskelion}}, three heavy + three light chains; {{36}} form one cage (S08 p.24, p.32)."
+        "**Clathrin unit** = {{triskelion}}, three heavy + three light chains; {{36}} form one cage (S08 p.24, p.32)."
       ]
     },
     {
@@ -1558,7 +1558,7 @@ export const LECTURE_SECTIONS = {
         "{{Actin}}: G-actin → dimer → trimer → filament. The plus ({{barbed}}) end grows faster than the minus ({{pointed}}) end (S08 p.41).",
         "{{Intermediate filaments}}: staggered antiparallel dimers → tetramers → about 8 protofilaments. Both ends are the same, so there is {{no polarity}} (S08 p.52).",
         "{{Microtubule}} = 13 protofilaments around a hollow center; {{β-tubulin}} is exposed at the plus end, α-tubulin at the minus end (S08 p.53–54).",
-        "Compare NTP requirements carefully — frequent exam trap: **Actin = {{ATP}}**, **Microtubules = {{GTP}}**, **Intermediate filaments = NO nucleotide**!"
+        "NTP requirements (a frequent exam trap): **Actin = {{ATP}}**, **Microtubules = {{GTP}}**, **Intermediate filaments = NO nucleotide**!"
       ],
       "table": {
         "title": "Cytoskeleton Filaments Compared",
@@ -1606,7 +1606,7 @@ export const LECTURE_SECTIONS = {
       "intro": "Look closer at two of them. Actin changes with its cross-linker, intermediate filaments change with the tissue.",
       "bullets": [
         "{{α-Actinin}}: loose {{contractile bundle}}, so myosin fits in. {{Fimbrin}}: tight {{parallel bundle}}, so myosin is kept out (S08 p.47).",
-        "Use the tissue to recall the intermediate filament; pathologists use the same logic to trace a tumor’s origin (application)."
+        "Use the **tissue** to recall the intermediate filament; pathologists use the same logic to trace a tumor’s origin (application)."
       ],
       "tables": [
         {
@@ -1671,7 +1671,7 @@ export const LECTURE_SECTIONS = {
         "2": "Drugs"
       },
       "bullets": [
-        "Microtubules grow from the **MTOC**: the {{centrosome}} in most cells, the {{basal body}} in cilia and flagella. Minus (−) ends are anchored and plus (+) ends radiate outward, undergoing **dynamic instability** (S08 p.53).",
+        "**Microtubules** grow from the **MTOC**: the {{centrosome}} in most cells, the {{basal body}} in cilia and flagella. Minus (−) ends are anchored and plus (+) ends radiate outward, undergoing **dynamic instability** (S08 p.53).",
         "Motor directions: **{{Kinesin}}** walks toward **plus (+) / cell periphery** (anterograde); **{{Dynein}}** walks toward **minus (−) / nucleus** (retrograde) & drives ciliary beating.",
         "Anticancer mitotic inhibitors: **{{Taxol (paclitaxel)}}** stabilizes microtubules (**blocks depolymerization**); **{{Vincristine / Vinblastine}}** bind tubulin (**block polymerization**) → G2/M arrest & apoptosis.",
         "{{Colchicine}} (used in gout) also blocks tubulin assembly (S08 p.59, p.61)."
@@ -1688,11 +1688,11 @@ export const LECTURE_SECTIONS = {
         "2": "Information"
       },
       "bullets": [
-        "Bases sit {{inside}}, protected; the negative {{sugar–phosphate backbone}} is outside (S09 p.4).",
-        "Proteins read DNA mostly in the {{major groove}}, where the pattern differs for each base pair: G–C reads {{AADH}} (A acceptor, D donor, H hydrogen). Minor groove G–C reads ADA in both directions (S09 p.5–7).",
+        "**Bases** sit {{inside}}, protected; the negative {{sugar–phosphate backbone}} is outside (S09 p.4).",
+        "**Proteins read DNA** mostly in the {{major groove}}, where the pattern differs for each base pair: G–C reads {{AADH}} (A acceptor, D donor, H hydrogen). Minor groove G–C reads ADA in both directions (S09 p.5–7).",
         "{{Central dogma}}: DNA → (transcription) → mRNA → (translation) → protein. {{Reverse transcription}} goes RNA → DNA (S09 p.9).",
         "{{61 codons}} code for 20 amino acids; {{AUG}} starts; three codons stop. {{Met and Trp}} have only one codon each (S09 p.10).",
-        "The code is nearly universal, so {{E. coli}} can make human insulin. Mitochondria use some different codons (S09 p.11)."
+        "The code is **nearly universal**, so {{E. coli}} can make human insulin. Mitochondria use some different codons (S09 p.11)."
       ]
     },
     {
@@ -1721,8 +1721,8 @@ export const LECTURE_SECTIONS = {
       "cite": "S09 p.23–25",
       "intro": "Copying this fast makes errors, so the enzyme checks its own work.",
       "bullets": [
-        "A wrong pair, e.g. {{G–T}}, distorts the helix → {{3′→5′ exonuclease}} removes the wrong base → polymerase adds the correct one (S09 p.23–24).",
-        "Proofreading removes the base just added at the {{growing 3′ end}}, so the daughter strand is corrected. In later E. coli mismatch repair, {{methylation}} marks the parental strand (answer not printed on S09 p.25; general knowledge)."
+        "A **wrong pair**, e.g. {{G–T}}, distorts the helix → {{3′→5′ exonuclease}} removes the wrong base → polymerase adds the correct one (S09 p.23–24).",
+        "**Proofreading** removes the base just added at the {{growing 3′ end}}, so the daughter strand is corrected. In later E. coli mismatch repair, {{methylation}} marks the parental strand (answer not printed on S09 p.25; general knowledge)."
       ]
     },
     {
@@ -1737,7 +1737,7 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "Sequence: **G₁** (growth, organelle duplication) → **S** (**DNA replication**) → **G₂** (prep for mitosis) → **M** (mitosis + cytokinesis), or exit to quiescent **G₀** (e.g., mature neurons).",
         "{{G₁}} is usually the longest and most variable phase: hours to years. {{Tubulin}} is made in G₂ (S09 p.31–32).",
-        "Heart and nerve cells stay in {{G₀}}; {{liver cells}} can re-enter the cycle with growth factors (S09 p.33).",
+        "**Heart and nerve cells** stay in {{G₀}}; {{liver cells}} can re-enter the cycle with growth factors (S09 p.33).",
         "Three key checkpoints: **G₁/S (Restriction point)** — checks DNA integrity/growth factors; **G₂/M** — confirms complete DNA replication; **Spindle assembly checkpoint (M)** — confirms kinetochore attachment.",
         "Checkpoint questions: G₁ — enough {{ATP}}? G₂ — all {{DNA replicated}}? M — all {{chromosomes aligned}}? (S09 p.35).",
         "{{Cell senescence}}: after a limited number of divisions, normal cells stop permanently, even when well nourished (S09 p.38)."
@@ -1821,8 +1821,8 @@ export const LECTURE_SECTIONS = {
         "{{Necrosis}}: accidental/acute injury → cell swelling, organelle rupture, membrane lysis → leaks intracellular contents → **strong inflammation**.",
         "{{Caspases}} have cysteine in the active site and cut after {{aspartic acid}}. They start as {{procaspases}} and activate each other in an irreversible cascade (S09 p.42–43).",
         "Two apoptotic pathways: **Intrinsic (mitochondrial)** — cellular stress → **cytochrome c** release → apoptosome → **Caspase-9 → 3**; **Extrinsic (death receptor)** — FasL/TNF → **Caspase-8 → 3**.",
-        "Intrinsic complex = cytochrome c + {{Apaf-1}} → procaspase-9. Extrinsic = {{Fas ligand}} from lymphocytes → procaspase-8 (S09 p.44–45).",
-        "Some caspases cut {{nuclear lamin}} and free {{DNAse}} to cut DNA (S09 p.43)."
+        "**Intrinsic complex** = cytochrome c + {{Apaf-1}} → procaspase-9. Extrinsic = {{Fas ligand}} from lymphocytes → procaspase-8 (S09 p.44–45).",
+        "Some **caspases** cut {{nuclear lamin}} and free {{DNAse}} to cut DNA (S09 p.43)."
       ]
     }
   ],
@@ -1833,7 +1833,7 @@ export const LECTURE_SECTIONS = {
       "intro": "Every pathway in this lecture follows the same three steps, so learn them once.",
       "bullets": [
         "{{Reception}} (ligand binds receptor) → {{transduction}} (signal converted and passed on) → {{response}}.",
-        "The same ligand can give different responses, depending on the receptor and cell context (S11 p.19, p.39)."
+        "The **same ligand** can give different responses, depending on the receptor and cell context (S11 p.19, p.39)."
       ]
     },
     {
@@ -1966,7 +1966,7 @@ export const LECTURE_SECTIONS = {
       "cite": "S11 p.34–42",
       "intro": "The slowest family has no need of the cell surface. Its ligands cross the membrane and change gene transcription.",
       "bullets": [
-        "Lipophilic hormones (steroids, thyroid, **retinoic acid, calcitriol**) diffuse across plasma membrane → bind **intracellular/nuclear receptors** → directly regulate **gene transcription** (slow, sustained).",
+        "**Lipophilic hormones** (steroids, thyroid, **retinoic acid, calcitriol**) diffuse across plasma membrane → bind **intracellular/nuclear receptors** → directly regulate **gene transcription** (slow, sustained).",
         "Three domains: {{ligand-binding}}, {{DNA-binding}} and {{transactivation}} (S11 p.34)."
       ],
       "table": {
@@ -2044,11 +2044,11 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "{{β-Carotene}} (vegetables) → retinal → retinol; {{retinyl ester}} (animal food) → retinol. Liver stores retinyl ester (S10 p.7).",
         "**{{Vitamin A}}**: **11-*cis* retinal + opsin = rhodopsin** (night vision); **retinoic acid** controls epithelial cell differentiation & gene expression. Stored in liver; travels bound to **RBP + transthyretin** (prevents glomerular filtration loss!). Deficiency → **night blindness (nyctalopia)**; Excess → hair loss, hepatomegaly, **teratogenicity**.",
-        "Light turns {{11-cis retinal → all-trans retinal}}, which separates from opsin; it is then recycled (S10 p.8).",
-        "Lack of A also {{keratinizes the cornea}} → vision loss (S10 p.10). Adult RDA: 700 μg (F), 900 μg (M) (S10 p.10).",
+        "**Light** turns {{11-cis retinal → all-trans retinal}}, which separates from opsin; it is then recycled (S10 p.8).",
+        "**Lack of A** also {{keratinizes the cornea}} → vision loss (S10 p.10). Adult RDA: 700 μg (F), 900 μg (M) (S10 p.10).",
         "{{D₂}} mainly from plants; {{D₃}} from animals and skin. Both are inactive until hydroxylated twice. RDA 15–20 μg (S10 p.12–15).",
         "**{{Vitamin D}}**: skin 7-dehydrocholesterol + UVB → D₃ (or diet D₂/D₃) → **LIVER 25-hydroxylase** → 25(OH)D₃ (main storage/lab form) → **KIDNEY 1α-hydroxylase** (activated by PTH) → active **{{1,25-(OH)₂D₃ (Calcitriol)}}** → induces intestinal **Calbindin** (↑Ca²⁺ absorption) & bone mineralization.",
-        "Deficiency / **Chronic Kidney Disease (CKD)** → **rickets** (children) / **osteomalacia** (adults); Excess → hypercalcemia & kidney stones."
+        "**Deficiency** / **Chronic Kidney Disease (CKD)** → **rickets** (children) / **osteomalacia** (adults); Excess → hypercalcemia & kidney stones."
       ]
     },
     {
@@ -2064,8 +2064,8 @@ export const LECTURE_SECTIONS = {
         "**Vitamin E**: lipid-phase **antioxidant** protecting membrane PUFAs from free-radical peroxidation.",
         "**Vitamin K**: cofactor for **γ-carboxylation** of clotting factors **{{II, VII, IX, X}}** (+ proteins C & S). Antagonized by **warfarin**.",
         "{{K₁}} from green vegetables; {{K₂}} from gut bacteria. {{VKOR}} recycles vitamin K and is the enzyme blocked by warfarin (S10 p.17–19).",
-        "Newborns have a {{sterile intestine}} and little vitamin K → one {{vitamin K injection}} prevents hemorrhage. Antibiotics can also cause lack (S10 p.20).",
-        "All four fat-soluble vitamins (A, D, E, K) need dietary fat to be absorbed; the slides cover A, D and K in detail."
+        "**Newborns** have a {{sterile intestine}} and little vitamin K → one {{vitamin K injection}} prevents hemorrhage. Antibiotics can also cause lack (S10 p.20).",
+        "All four fat-soluble vitamins (A, D, E, K) need **dietary fat** to be absorbed; the slides cover A, D and K in detail."
       ],
       "table": {
         "title": "Too little or too much",
@@ -2163,7 +2163,7 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "{{B12 route}}: R-protein protects it in the stomach → pancreatic proteases remove R-protein in the duodenum → {{intrinsic factor}} binds → {{ileum}} absorbs (S10 p.31).",
         "**Vitamin B12**: requires **{{Intrinsic Factor (IF)}}** from gastric parietal cells for ileal absorption; deficiency → **megaloblastic (pernicious) anemia** + neuropathy.",
-        "B12 is only in {{animal foods}}, so strict vegans need supplements. Gastrectomy or autoimmune loss of parietal cells → {{pernicious anemia}} (S10 p.29–30)."
+        "**B12** is only in {{animal foods}}, so strict vegans need supplements. Gastrectomy or autoimmune loss of parietal cells → {{pernicious anemia}} (S10 p.29–30)."
       ]
     },
     {
@@ -2171,8 +2171,8 @@ export const LECTURE_SECTIONS = {
       "cite": "S10 p.26–28",
       "intro": "B12 and folate work together to make DNA. Lack of either shows first in red cells.",
       "bullets": [
-        "Folate → {{THF}} takes one-carbon units from {{serine, glycine, histidine}} to build amino acids, purines and pyrimidines (S10 p.26).",
-        "No folate or B12 → DNA cannot be made → cells grow but do not divide → {{megaloblasts}} (S10 p.27).",
+        "**Folate** → {{THF}} takes one-carbon units from {{serine, glycine, histidine}} to build amino acids, purines and pyrimidines (S10 p.26).",
+        "**No folate or B12** → DNA cannot be made → cells grow but do not divide → {{megaloblasts}} (S10 p.27).",
         "{{Neural tube defects}}: spina bifida (spine) and anencephaly (skull and brain) (S10 p.28)."
       ],
       "table": {
@@ -2211,11 +2211,11 @@ export const LECTURE_SECTIONS = {
       },
       "bullets": [
         "Other key minerals: **Ca²⁺** (bone, coagulation, signaling), **I⁻** (thyroid T₃/T₄), **Zn²⁺** (enzyme cofactor, wound healing), **Cu²⁺** (cytochrome c oxidase, lysyl oxidase).",
-        "Iron is used in {{hemoglobin, myoglobin}}, cytochromes (complex III) and {{iron–sulfur proteins}} (complex I) (S10 p.33).",
+        "**Iron** is used in {{hemoglobin, myoglobin}}, cytochromes (complex III) and {{iron–sulfur proteins}} (complex I) (S10 p.33).",
         "About {{90%}} of iron needs come from recycled red cells (by {{splenic macrophages}}) and 10% from diet (S10 p.33, p.37).",
         "{{Heme iron}} (animal, Fe²⁺): heme carrier protein → heme oxygenase frees Fe²⁺. {{Non-heme}} (plant, Fe³⁺): duodenal cytochrome b + {{vitamin C}} → Fe²⁺ → DMT1 (S10 p.34–35).",
         "Iron absorption in duodenum: Fe³⁺ reduced to **Fe²⁺** → enters enterocyte via **DMT1** → stored as **ferritin** OR exported via **{{ferroportin}}** → carried in blood by **transferrin**.",
-        "In blood Fe²⁺ is oxidized and travels as {{Fe³⁺ on transferrin}}; stored as Fe³⁺ in {{ferritin}} (S10 p.34).",
+        "**In blood** Fe²⁺ is oxidized and travels as {{Fe³⁺ on transferrin}}; stored as Fe³⁺ in {{ferritin}} (S10 p.34).",
         "**{{Hepcidin}}** (secreted by liver when iron stores/inflammation are high): binds and **degrades ferroportin** → blocks intestinal iron export. Loss-of-function → **hereditary hemochromatosis** (iron overload)."
       ]
     },
@@ -2351,11 +2351,11 @@ export const LECTURE_SECTIONS = {
         "4": "Step 3: coagulation"
       },
       "bullets": [
-        "Healthy endothelium releases {{NO and PGI₂}}, so platelets do not stick (S12 p.20).",
+        "**Healthy endothelium** releases {{NO and PGI₂}}, so platelets do not stick (S12 p.20).",
         "**Vascular spasm**: immediate smooth muscle constriction (neural reflex plus {{endothelin}}, serotonin and noradrenaline). It slows but does not stop bleeding (S12 p.19).",
-        "2. **Platelet plug formation**: **platelets** (cell fragments from megakaryocytes) **adhere** to exposed collagen via **{{vWF}}** → **activate** (release ADP, serotonin, **TXA₂**) → **aggregate** into temporary plug.",
-        "ADP {{recruits}} platelets; TXA₂ and serotonin increase spasm and aggregation → {{positive feedback}} (S12 p.23).",
-        "3. **Coagulation (secondary hemostasis)**: intrinsic + extrinsic pathways converge at **Factor X → Thrombin (IIa) → Fibrinogen → cross-linked {{fibrin mesh}}**."
+        "**Platelet plug formation**: **platelets** (cell fragments from megakaryocytes) **adhere** to exposed collagen via **{{vWF}}** → **activate** (release ADP, serotonin, **TXA₂**) → **aggregate** into temporary plug.",
+        "**ADP** {{recruits}} platelets; TXA₂ and serotonin increase spasm and aggregation → {{positive feedback}} (S12 p.23).",
+        "**Coagulation (secondary hemostasis)**: intrinsic + extrinsic pathways converge at **Factor X → Thrombin (IIa) → Fibrinogen → cross-linked {{fibrin mesh}}**."
       ]
     },
     {
@@ -2397,7 +2397,7 @@ export const LECTURE_SECTIONS = {
         "4": "Too little: von Willebrand disease"
       },
       "bullets": [
-        "DVT causes ({{Virchow’s triad}}, name added): {{hypercoagulability, endothelial damage, venous stasis}} (S12 p.29).",
+        "**DVT causes** ({{Virchow’s triad}}, name added): {{hypercoagulability, endothelial damage, venous stasis}} (S12 p.29).",
         "Risks for **DVT**: immobility, leg injury, long travel, pregnancy, oral contraceptives, intravascular devices, obesity and cancer (S12 p.29).",
         "Signs: {{one swollen}}, warm, red, painful leg; worse walking and better raised (S12 p.30).",
         "Tests: {{D-dimer}} and leg {{venous ultrasound}}. Treatment: {{anticoagulants}} (**warfarin, rivaroxaban**); advanced cases may need catheter-directed thrombolysis (S12 p.30).",
@@ -2459,7 +2459,7 @@ export const LECTURE_SECTIONS = {
         "{{First line}}: skin, mucous membranes, cilia, stomach acid, and enzymes in tears, saliva and sweat. {{Second line}}: neutrophils, macrophages, NK cells (S12 p.39–40).",
         "Rapid, non-specific, **NO immunological memory**: physical/chemical barriers, complement, **neutrophils** (first responders), **macrophages** (APC + phagocytosis), **eosinophils** (parasites/allergy), **basophils/mast cells** (histamine), **NK cells** (induce **apoptosis** in virus-infected & tumor cells).",
         "{{Extravasation}}: white cells leave the blood to reach infected tissue. {{Monocytes}} become macrophages in tissue (S12 p.42, p.44).",
-        "Macrophages use {{pattern recognition receptors}} such as toll-like receptors to detect microbial patterns such as {{LPS}} (S12 p.41).",
+        "**Macrophages** use {{pattern recognition receptors}} such as toll-like receptors to detect microbial patterns such as {{LPS}} (S12 p.41).",
         "Phagocytosis in 5 steps: {{attach}} → {{engulf}} (phagosome) → {{fuse}} with lysosome (phagolysosome) → {{digest}} (residual body) → {{exocytosis}} of waste (S12 p.41)."
       ]
     },
@@ -2475,7 +2475,7 @@ export const LECTURE_SECTIONS = {
         "Slower initial onset, antigen-specific, generates **immunological memory**.",
         "**Humoral (B cells → plasma cells)**: secrete antibodies (**{{IgG}}** most abundant, crosses placenta; **IgA** mucosal/breast milk; **IgM** first response pentamer; **IgE** allergy/parasites; **IgD** BCR).",
         "{{Antibody}} = Y shape: two {{Fab}} arms bind antigen; the {{Fc}} stem activates host defense (S12 p.48).",
-        "IgG {{opsonizes}} pathogens and is the only class to cross the placenta; IgE triggers {{mast cell}} degranulation (S12 p.48).",
+        "**IgG** {{opsonizes}} pathogens and is the only class to cross the placenta; IgE triggers {{mast cell}} degranulation (S12 p.48).",
         "**Cell-mediated (T cells)**: **CD4⁺ Helper T cells** (recognize **MHC II** on APCs; coordinate immune response) and **CD8⁺ Cytotoxic T cells** (recognize **MHC I** on all nucleated cells; kill infected/tumor cells)."
       ]
     },

@@ -102,13 +102,13 @@ export const UNIT = {
         "8": "Pharynx"
       },
       "bullets": [
-        "Roof of the mouth = {{hard palate}} + {{soft palate}}, ending in the {{uvula}}. The {{lingual frenulum}} ties the tongue to the floor (S06 p.6–7).",
+        "**Roof of the mouth** = {{hard palate}} + {{soft palate}}, ending in the {{uvula}}. The {{lingual frenulum}} ties the tongue to the floor (S06 p.6–7).",
         "The {{terminal (V-shaped) sulcus}} ({{sulcus terminalis}}) separates the root of the tongue (lingual tonsil) from the body (papillae). Circumvallate papillae lie along it and the {{foramen cecum}} sits at the tip of the V (S06 p.7; practical slides p.2).",
         "Papillae: {{filiform}} (most abundant, NO taste buds); fungiform, foliate, and {{circumvallate}} (all have taste buds).",
         "{{Intrinsic}} tongue muscles have no bony attachment and change its shape: superior longitudinal, inferior longitudinal, transverse, vertical (practical slides p.2, 8).",
         "{{Extrinsic}} tongue muscles have bony origins and change its position: {{genioglossus, hyoglossus, styloglossus, palatoglossus}} (practical slides p.2, 8).",
         "{{Hyoid}} = body + 2 greater horns + 2 lesser horns, between mandible and larynx (practical slides p.8).",
-        "Saliva {{lubricates}}, moistens food and {{dissolves chemicals for taste}}. Minor glands are scattered over tongue, palate, lips and cheeks (S06 p.8).",
+        "**Saliva** {{lubricates}}, moistens food and {{dissolves chemicals for taste}}. Minor glands are scattered over tongue, palate, lips and cheeks (S06 p.8).",
         "{{Mumps}}: fever, headache, muscle pain and poor appetite come first, then {{painful parotid swelling}} = {{parotitis}}. It spreads by droplets; the vaccine cut cases by 99% (practical slides p.5).",
         "{{Palatine tonsil}} sits between the {{palatoglossal arch}} (front) and {{palatopharyngeal arch}} (back) (practical slides p.3).",
         "Pharynx: nasopharynx → oropharynx → laryngopharynx. The {{pharyngotympanic (Eustachian) tube}} opens into the nasopharynx; the {{salpingopharyngeal fold}} runs down from it (practical slides p.4).",
@@ -164,7 +164,7 @@ export const UNIT = {
         "The {{Z line}} marks where esophageal lining meets gastric lining (practical slides p.7).",
         "{{Gastric rugae}} allow expansion and flatten as it fills; capacity is about {{1.5–4 L}} (S06 p.20).",
         "An extra {{inner oblique muscle layer}} churns food. The {{pyloric sphincter}} (thickened circular muscle) controls chyme release (hypertrophy → {{pyloric stenosis}}).",
-        "Gastric glands empty into {{gastric pits}}, which open into the stomach cavity (S06 p.22).",
+        "**Gastric glands** empty into {{gastric pits}}, which open into the stomach cavity (S06 p.22).",
         "Gastric gland cells: {{mucous neck}} (mucus), {{parietal}} ({{HCl}}), {{chief}} ({{pepsinogen}}), {{enteroendocrine}} (gastrin).",
         "{{Peptic ulcer}}: acid leaks through a damaged mucosal barrier and erodes the wall. It may perforate into neighbouring organs such as the {{pancreas}} or liver (S06 p.16, p.22)."
       ]
@@ -174,8 +174,8 @@ export const UNIT = {
       "cite": "S06 p.16–26",
       "intro": "Chyme now meets the longest surface in the gut, built for absorption.",
       "bullets": [
-        "Small intestine maximizes surface area via {{plicae circulares}}, {{villi}} (containing central {{lacteal}} for lipids), and {{microvilli}}.",
-        "Small-bowel villi are about 1 mm tall. {{Absorptive cells}} carry microvilli; {{goblet cells}} secrete protective mucus (S06 p.26)."
+        "**Small intestine** maximizes surface area via {{plicae circulares}}, {{villi}} (containing central {{lacteal}} for lipids), and {{microvilli}}.",
+        "**Small-bowel villi** are about 1 mm tall. {{Absorptive cells}} carry microvilli; {{goblet cells}} secrete protective mucus (S06 p.26)."
       ],
       "table": {
         "headers": [
@@ -257,11 +257,11 @@ export const UNIT = {
         "3": "Pancreas"
       },
       "bullets": [
-        "Right + left hepatic ducts → {{common hepatic duct}}; joined by the {{cystic duct}} → {{common bile duct}} → hepatopancreatic ampulla → duodenum (S06 p.35).",
+        "**Right + left hepatic ducts** → {{common hepatic duct}}; joined by the {{cystic duct}} → {{common bile duct}} → hepatopancreatic ampulla → duodenum (S06 p.35).",
         "{{Between meals}}: sphincter of Oddi closed → bile backs up the cystic duct and is stored in the gallbladder (S06 p.36).",
         "{{After a meal}}: gallbladder contracts and the sphincter opens → bile enters the duodenum (S06 p.36).",
         "{{Pancreas}}: retroperitoneal behind the stomach; head in the duodenal curve, tail reaches the splenic hilum. Mixed gland — {{pancreatic acini}} (exocrine) + {{Islets of Langerhans}} (endocrine).",
-        "Bile + main pancreatic duct meet at the {{hepatopancreatic ampulla}} → {{major duodenal papilla}}.",
+        "**Bile + main pancreatic duct** meet at the {{hepatopancreatic ampulla}} → {{major duodenal papilla}}.",
         "{{Uncinate process}} is part of the pancreatic head. The accessory duct opens at the {{minor duodenal papilla}} (S06 p.28)."
       ]
     },
@@ -278,7 +278,7 @@ export const UNIT = {
         "Route: {{cecum}} (with appendix) → ascending → {{right colic flexure}} → transverse → {{left colic flexure}} → descending → {{sigmoid}} → rectum → anal canal. The {{ileocecal valve}} guards entry (S06 p.37).",
         "{{SMA}} supplies cecum to proximal 2/3 of the transverse colon; {{IMA}} supplies the distal 1/3 of the transverse colon to the upper rectum.",
         "Hallmarks: {{teniae coli}} (3 longitudinal muscle strips), {{haustra}} (pouches) and {{epiploic appendages}} (fat tags). Haustra form because the teniae are shorter and pull the wall into pouches (S06 p.38).",
-        "Goblet-cell mucus keeps {{gut bacteria}} away from the intestinal wall (S06 p.37).",
+        "**Goblet-cell mucus** keeps {{gut bacteria}} away from the intestinal wall (S06 p.37).",
         "Three {{rectal valves}} hold back feces while gas passes. Anal canal is about 3–4 cm, with {{anal columns}} and valves (S06 p.40).",
         "Anal sphincters: {{internal anal sphincter}} (involuntary smooth muscle) vs. {{external anal sphincter}} (voluntary skeletal muscle).",
         "Hemorrhoids: {{internal}} lie above the anal valves and {{external}} lie below them (S06 p.41, for interest)."

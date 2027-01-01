@@ -76,7 +76,7 @@ export const UNIT = {
         "6": "Larynx: jobs"
       },
       "bullets": [
-        "The pharynx is an {{incomplete muscular tube}} anterior to the vertebral column, continuing down as the esophagus (S01 p.11).",
+        "The **pharynx** is an {{incomplete muscular tube}} anterior to the vertebral column, continuing down as the esophagus (S01 p.11).",
         "{{Nasopharynx}} (air only; skull base to soft palate): opening of {{Eustachian (auditory) tube}} and {{pharyngeal tonsil}}.",
         "{{Oropharynx}} (air + food; soft palate to hyoid): {{palatine}} and {{lingual tonsils}}. {{Laryngopharynx}} (air + food; hyoid to cricoid base).",
         "Larynx: a muscular cartilaginous box {{anterior to the laryngopharynx}}, at C4–C6, suspended from the {{hyoid bone}} and ending at {{C6}} (S01 p.12–13).",
@@ -85,7 +85,7 @@ export const UNIT = {
         "Five laryngeal functions: air passage, keeping food out of the airway, sound, raising {{abdominal pressure}}, and the sneeze and cough reflexes (S01 p.12).",
         "{{Epiglottis}} covers the laryngeal inlet during swallowing. It is {{elastic cartilage}}, while most other airway cartilages are hyaline.",
         "{{True vocal cords}} are paired avascular structures that vibrate as air passes; the false cords lie above them (S01 p.12, p.14).",
-        "Laryngeal muscles move the {{arytenoid cartilages}}: they rotate medially to close the glottis (phonation) and laterally to open it (breathing) (S01 p.12, p.14).",
+        "**Laryngeal muscles** move the {{arytenoid cartilages}}: they rotate medially to close the glottis (phonation) and laterally to open it (breathing) (S01 p.12, p.14).",
         "{{Epiglottitis}} (bacterial infection) is life-threatening because the swollen epiglottis can block the airway (S01 p.13)."
       ],
       "pearl": {
@@ -103,7 +103,7 @@ export const UNIT = {
         "2": "What holds each part open"
       },
       "bullets": [
-        "Trachea lies {{anterior to esophagus}} and is held patent by {{C-shaped cartilages}} (posterior muscular wall allows esophageal expansion). {{Carina}} at bifurcation triggers the {{cough reflex}}.",
+        "**Trachea** lies {{anterior to esophagus}} and is held patent by {{C-shaped cartilages}} (posterior muscular wall allows esophageal expansion). {{Carina}} at bifurcation triggers the {{cough reflex}}.",
         "Branching: {{main (primary)}} → {{lobar (secondary)}} → {{segmental (tertiary)}} bronchi → bronchioles → terminal bronchioles. Three lobar bronchi on the right, two on the left (S01 p.15).",
         "Cartilage becomes {{plate-like in segmental bronchi}} and disappears in bronchioles; goblet cells disappear in the smaller bronchioles (S01 p.16).",
         "{{Bronchioles}} have {{no cartilage}}, so {{smooth muscle}} maintains patency. Its spasm closes the airway in asthma."
@@ -144,8 +144,8 @@ export const UNIT = {
       },
       "bullets": [
         "Lining from top to bottom: {{pseudostratified ciliated columnar}} (trachea, bronchi) → {{simple cuboidal}} (terminal bronchioles) → {{simple squamous}} (alveoli). Smooth muscle stops after the terminal bronchioles, and {{alveolar macrophages}} clear debris (S01 p.17).",
-        "Epithelium gets progressively thinner, so gas diffuses easily in the respiratory zone (S01 p.16).",
-        "Alveoli are lined by {{surfactant}} to prevent collapse; alveolar wall destruction causes {{emphysema}}.",
+        "Epithelium **gets progressively thinner**, so gas diffuses easily in the respiratory zone (S01 p.16).",
+        "**Alveoli** are lined by {{surfactant}} to prevent collapse; alveolar wall destruction causes {{emphysema}}.",
         "{{Elastic fibers}} around alveoli allow expansion in inspiration and recoil in expiration (S01 p.18).",
         "Lungs have dual blood supply: {{pulmonary circulation}} (gas exchange) and {{bronchial circulation}} (nourishes bronchi, lung tissue, visceral pleura).",
         "{{Pulmonary artery}} carries deoxygenated blood from the right ventricle → {{pulmonary capillaries}} wrap the alveoli → {{pulmonary veins}} carry oxygenated blood to the left atrium (S01 p.18)."
@@ -163,7 +163,7 @@ export const UNIT = {
         "{{Base}} rests on the diaphragm; the apex rises about 1 inch above the medial third of the clavicle. The left lung also carries a deep {{cardiac impression}} (S01 p.19–20).",
         "{{Hilum}}: where bronchi, pulmonary vessels and lymphatics enter and leave. Bound together by pleura, they form the {{root of the lung}} (S01 p.20).",
         "{{Pleural cavity}} lies between {{visceral pleura}} (on lung) and {{parietal pleura}} (on inner thoracic wall). Each lung has its own sac, so if one lung collapses the other is not affected (S01 p.21).",
-        "Visceral and parietal pleura are {{continuous at the hilum}}; pleural fluid is the lubricant between them (S01 p.21).",
+        "**Visceral and parietal pleura** are {{continuous at the hilum}}; pleural fluid is the lubricant between them (S01 p.21).",
         "The lowest recess is the {{costodiaphragmatic recess}}. The lung enters it only in forced inspiration (S01 p.21).",
         "{{Pleuritis}} → excess fluid = {{pleural effusion}}, which limits lung expansion. When standing, fluid pools in the recess, so {{thoracentesis}} drains it from there (S01 p.21)."
       ],
