@@ -49,3 +49,15 @@ export function recordAnswer(store, id, rating) {
     return store.reviewCard(id, next);
   };
 }
+
+// Phones: practice filters fold into one button so the question is visible first. CSS shows the button only on narrow screens.
+let filtersOpen = false;
+export function filterToggleHtml(count, score) {
+  return `<button type="button" class="filter-toggle" aria-expanded="${filtersOpen}"><span>Filters</span><span class="filter-toggle-meta">${count} question${count === 1 ? '' : 's'} · ${score}</span></button>`;
+}
+globalThis.document?.addEventListener?.('click', (e) => {
+  const btn = e.target.closest?.('.filter-toggle');
+  if (!btn) return;
+  filtersOpen = !filtersOpen;
+  btn.setAttribute('aria-expanded', String(filtersOpen));
+});

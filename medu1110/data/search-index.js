@@ -13,6 +13,7 @@ function buildUnitSections(u) {
   (u.sections || []).forEach(sec => {
     const body = [
       ...(sec.bullets || []).map(clean),
+      ...(sec.tables || (sec.table ? [sec.table] : [])).flatMap(t => [t.title || '', ...(t.rows || []).map(r => clean(r.join(' — ')))]),
       sec.pearl ? `${sec.pearl.title}: ${clean(sec.pearl.body)}` : ''
     ].filter(Boolean).join(' · ');
     if (body) list.push({ label: sec.title, text: body });

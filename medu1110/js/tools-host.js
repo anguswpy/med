@@ -228,12 +228,12 @@ function applySystemPreset(viewer, systemId) {
   }
   const p = VIEW_PRESETS[systemId];
   if (!p) {
-    viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
+    viewer.resetView();
     return;
   }
   if (p.layers) viewer.setLayers(p.layers, p.ghost || [], p.supplemental || []);
   if (p.camera && p.target) viewer.flyTo(new THREE.Vector3(...p.camera), new THREE.Vector3(...p.target));
-  else viewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
+  else viewer.resetView();
 }
 
 async function ensureViewer(canvas, callbacks = {}, onProgress = null, expectedSeq = null) {
@@ -250,7 +250,7 @@ async function ensureViewer(canvas, callbacks = {}, onProgress = null, expectedS
   if ((expectedSeq !== null && expectedSeq !== mountSeq) || !activeViewer) return null;
   activeViewer.resize();
   activeViewer.applyVisibilityAndStyles();
-  activeViewer.flyTo(new THREE.Vector3(0, 0.04, 2.75), new THREE.Vector3(0, 0, 0));
+  activeViewer.resetView();
   resizeObs = new ResizeObserver(() => {
     requestAnimationFrame(() => {
       if (activeViewer) activeViewer.resize();
@@ -1143,3 +1143,6 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     renderSubFocus();
     renderDock();
 }
+
+// Lets the router clean up without downloading this module just to find out it was never used.
+window.__meduToolsCleanup = cleanupTools;

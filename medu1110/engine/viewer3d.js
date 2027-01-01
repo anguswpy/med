@@ -6,12 +6,20 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildSupplementalGroups } from './supplemental-3d.js';
 
 export const LAYER_DEFS = [
-  { id: 'skeleton', label: 'Skeleton', url: './assets/models/skeleton.glb', defaultOn: true },
-  { id: 'visceral', label: 'Visceral', url: './assets/models/visceral.glb', defaultOn: true },
-  { id: 'cardiovascular', label: 'Cardiovascular', url: './assets/models/cardiovascular.glb', defaultOn: true },
-  { id: 'nervous', label: 'Nervous', url: './assets/models/nervous.glb', defaultOn: false },
-  { id: 'muscular', label: 'Muscular', url: './assets/models/muscular.glb', defaultOn: false }
+  { id: 'skeleton', label: 'Skeleton', url: './assets/models/skeleton.glb?v=2', defaultOn: true },
+  { id: 'visceral', label: 'Visceral', url: './assets/models/visceral.glb?v=2', defaultOn: true },
+  { id: 'cardiovascular', label: 'Cardiovascular', url: './assets/models/cardiovascular.glb?v=2', defaultOn: true },
+  { id: 'nervous', label: 'Nervous', url: './assets/models/nervous.glb?v=2', defaultOn: false },
+  { id: 'muscular', label: 'Muscular', url: './assets/models/muscular.glb?v=2', defaultOn: false }
 ];
+
+// Tall phone screens stand further back and sit lower, so the head clears the controls.
+function homeViewFor(el) {
+  const tall = el?.clientHeight > 600 && el.clientWidth / el.clientHeight < 0.7;
+  return tall
+    ? { pos: new THREE.Vector3(0, 0.29, 3.58), target: new THREE.Vector3(0, 0.25, 0) }
+    : { pos: new THREE.Vector3(0, 0.04, 2.75), target: new THREE.Vector3(0, 0, 0) };
+}
 
 const MALE_REPRO_KEYS = new Set([
   'prostate', 'testis', 'epididymis', 'ductus deferens', 'seminal gland',
@@ -163,7 +171,8 @@ export class AnatomyViewer {
     this._fresnelMat = null;
 
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.02, 40);
-    this.camera.position.set(0, 0.08, 2.35);
+    const home = homeViewFor(canvas.parentElement);
+    this.camera.position.copy(home.pos);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
@@ -197,7 +206,7 @@ export class AnatomyViewer {
     this.controls.dampingFactor = 0.07;
     this.controls.minDistance = 0.12;
     this.controls.maxDistance = 3.6;
-    this.controls.target.set(0, 0, 0);
+    this.controls.target.copy(home.target);
 
     this._needsRender = true;
     this._isDragging = false;
@@ -429,7 +438,7 @@ export class AnatomyViewer {
 
     // Replace procedural female_pelvis with real 3D female reproductive GLB model
     try {
-      const femGltf = await gltfLoader.loadAsync('./assets/models/female_reproductive.glb');
+      const femGltf = await gltfLoader.loadAsync('./assets/models/female_reproductive.glb?v=2');
       const femRoot = femGltf.scene;
       const femBox = new THREE.Box3().setFromObject(femRoot);
       const femSize = new THREE.Vector3();
@@ -879,7 +888,8 @@ export class AnatomyViewer {
   }
 
   resetView() {
-    this.flyTo(new THREE.Vector3(0, 0.08, 2.35), new THREE.Vector3(0, 0, 0));
+    const home = homeViewFor(this.canvas.parentElement);
+    this.flyTo(home.pos, home.target);
   }
 
   hideSelected() {

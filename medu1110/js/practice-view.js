@@ -1,7 +1,8 @@
 // MEDU1110 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
-import { createDeck, isForeignKey, recordAnswer } from '../../shared/js/practice-deck.js';
+import { createDeck, isForeignKey, recordAnswer, filterToggleHtml } from '../../shared/js/practice-deck.js';
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
+export { MCQS, SAQS };
 import { PATHWAYS } from '../data/pathways.js';
 import { UNITS } from '../data/units-index.js';
 import { formatSaqPrompt, formatSaqAnswer, computeSaqTotalMarks } from '../../shared/js/format.js';
@@ -121,7 +122,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
         <div>
           <h1 class="display" style="margin:0;font-size:1.65rem">MEDU1110 Practice</h1>
-          <p style="margin:2px 0 0;font-size:.86rem;color:var(--ink-secondary)">Multi-select chapters, question types &amp; past-paper filters · Keys 1–5 to answer, Enter for next.</p>
+          <p class="practice-intro" style="margin:2px 0 0;font-size:.86rem;color:var(--ink-secondary)">Multi-select chapters, question types &amp; past-paper filters · Keys 1–5 to answer, Enter for next.</p>
         </div>
         <button class="btn btn-sm btn-secondary" id="toggle-bp-btn">2026–27 Exam Blueprint ▾</button>
       </div>
@@ -154,6 +155,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
         </div>
       </div>
 
+      ${filterToggleHtml(deckLen, `${scoreCorrect}/${scoreTotal}`)}
       <div class="filter-panel">
         <div class="filter-row">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">

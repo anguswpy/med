@@ -157,3 +157,31 @@ export function formatChunkedCore(raw) {
   }
   return `<ul class="note-bullets core-chunk-list" style="margin:0 0 8px">${parts.map(p => `<li>${formatStudyText(p)}</li>`).join('')}</ul>`;
 }
+
+export const LOADING_HTML = '<div class="view-status" role="status">Loading…</div>';
+export const LOAD_ERROR_HTML = '<div class="view-status" role="alert">This part could not load. Check your connection, then reload the page.</div>';
+
+// Tables inside lecture sections (one `table` or several `tables`)
+export function renderSectionTablesHtml(sec) {
+  const tables = sec.tables || (sec.table ? [sec.table] : []);
+  return tables.map(t => `
+    <div class="med-table-wrap"${t.title ? ` role="group" aria-label="${t.title.replace(/"/g, '&quot;')}"` : ''}>
+      ${t.title ? `<div class="med-table-title">${t.title}</div>` : ''}
+      <table class="med-table">
+        <thead><tr>${(t.headers || []).map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+        <tbody>${(t.rows || []).map(r => `<tr>${r.map(c => `<td>${formatStudyText(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>`).join('');
+}
+
+// Tap-to-open list of the sections in one lecture
+export function renderContentsHtml(sections = []) {
+  if (sections.length < 3) return '';
+  return `
+    <details class="sec-contents">
+      <summary>In this lecture <span class="mono">${sections.length} sections</span></summary>
+      <div class="sec-contents-list">
+        ${sections.map((s, i) => `<button type="button" data-jump="#note-${i + 1}">${s.title}</button>`).join('')}
+      </div>
+    </details>`;
+}

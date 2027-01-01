@@ -3,10 +3,18 @@ import { COURSES, resolveCourseHref } from '../../shared/js/registry.js';
 import { CourseStore } from '../../shared/js/fsrs.js';
 import { mountShell } from '../../shared/js/shell.js';
 import { UNITS } from '../data/units-index.js';
-import { MCQS } from '../data/mcqs.js';
-import { SAQS } from '../data/saqs.js';
+import { QUESTION_IDS } from '../data/question-index.js';
 import { renderStudyView, cleanupStudyView } from './study-view.js';
-import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
+import { LOADING_HTML, LOAD_ERROR_HTML } from '../../shared/js/format.js';
+
+// Questions and 3D tools load only when needed. Overview counts use the small generated id list.
+let practiceMod = null;
+const ALL_ITEMS = Object.entries(QUESTION_IDS).flatMap(([unit, ids]) => ids.map(id => ({ id, unit })));
+async function loadPractice() {
+  practiceMod ||= await import('./practice-view.js');
+  return practiceMod;
+}
+let viewToken = 0;
 
 const courseMeta = COURSES.find(c => c.id === 'medu1110');
 const store = new CourseStore(courseMeta.storageKey, courseMeta.legacyKey);
@@ -28,23 +36,17 @@ const shell = mountShell({
   onTabChange: (tab) => switchTab(tab)
 });
 
-async function cleanup3DIfLeaving(nextTab) {
-  if (nextTab !== 'tools') {
-    try {
-      const host = await import('./tools-host.js');
-      host.cleanupTools();
-    } catch { /* not loaded yet */ }
-  }
+function cleanup3DIfLeaving(nextTab) {
+  if (nextTab !== 'tools') window.__meduToolsCleanup?.();
 }
 
 function renderOverview() {
-  const due = store.getDueIds(MCQS.map(m => m.id));
+  const due = store.getDueIds(ALL_ITEMS.map(i => i.id));
   const mistakes = store.getMistakeIds();
   const mastered = Object.values(store.state.cards).filter(c => c.s >= 3).length;
 
   const cardsHtml = UNITS.map(u => {
-    const uMcqs = MCQS.filter(m => m.unit === u.id);
-    const uItems = [...uMcqs, ...SAQS.filter(s => s.unit === u.id)];
+    const uItems = ALL_ITEMS.filter(i => i.unit === u.id);
     const uMastered = uItems.filter(i => store.state.cards[i.id]?.s >= 3).length;
     const uMistakes = uItems.filter(i => store.state.mistakes[i.id]).length;
     const pct = uItems.length ? Math.round((uMastered / uItems.length) * 100) : 0;
@@ -52,7 +54,7 @@ function renderOverview() {
       <article class="unit-card">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <span class="pill pill-accent">${u.id}</span>
-          <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${uMcqs.length} MCQs · ${u.examWeight || ''}</span>
+          <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${uItems.length} questions · ${u.examWeight || ''}</span>
         </div>
         <h3 class="display" style="margin:2px 0 0;font-size:1.2rem">${u.shortTitle}</h3>
         <p style="margin:0;font-size:.85rem;color:var(--ink-secondary)">${u.tagline || ''}</p>
@@ -89,7 +91,7 @@ function renderOverview() {
           <div class="hub-kpi-strip" aria-label="MEDU1110 Progress">
             <div class="hub-kpi-cell"><span class="hub-kpi-val">${due.length}</span><span class="hub-kpi-lbl">Due</span></div>
             <div class="hub-kpi-cell"><span class="hub-kpi-val">${mistakes.length}</span><span class="hub-kpi-lbl">Mistakes</span></div>
-            <div class="hub-kpi-cell"><span class="hub-kpi-val">${mastered}/${MCQS.length}</span><span class="hub-kpi-lbl">Mastered</span></div>
+            <div class="hub-kpi-cell"><span class="hub-kpi-val">${mastered}/${ALL_ITEMS.length}</span><span class="hub-kpi-lbl">Mastered</span></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn-primary" id="ov-start-practice">Start Practice</button>
@@ -124,9 +126,10 @@ function syncHash(hash, replace = false) {
 }
 
 async function switchTab(tab, opts = {}) {
+  const token = ++viewToken;
   if (tab !== 'study') cleanupStudyView();
-  if (tab !== 'practice') cleanupPracticeView();
-  await cleanup3DIfLeaving(tab);
+  if (tab !== 'practice') practiceMod?.cleanupPracticeView();
+  cleanup3DIfLeaving(tab);
   currentTab = tab;
   shell.setActiveTab(tab);
 
@@ -162,7 +165,12 @@ async function switchTab(tab, opts = {}) {
       onOpenFullTool: (tool) => switchTab('tools', { tool })
     });
   } else if (tab === 'practice') {
-    renderPracticeView(main, {
+    if (!practiceMod) {
+      main.innerHTML = LOADING_HTML;
+      try { await loadPractice(); } catch { if (token === viewToken) main.innerHTML = LOAD_ERROR_HTML; return; }
+      if (token !== viewToken) return;
+    }
+    practiceMod.renderPracticeView(main, {
       store,
       mode: opts.mode || 'mcq',
       unitFilter: opts.unit || 'all',
@@ -170,7 +178,9 @@ async function switchTab(tab, opts = {}) {
     });
   } else if (tab === 'tools') {
     main.innerHTML = `<div style="padding:32px;text-align:center;color:var(--ink-secondary)">Loading 3D Atlas & Simulators…</div>`;
-    const host = await import('./tools-host.js');
+    let host;
+    try { host = await import('./tools-host.js'); } catch { if (token === viewToken) main.innerHTML = LOAD_ERROR_HTML; return; }
+    if (token !== viewToken) return;
     await host.mountFullToolsHub(main, opts.tool || 'atlas');
   }
 }

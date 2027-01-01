@@ -9,7 +9,7 @@ function buildLectureSections(l) {
   if (c.summary) list.push({ label: 'Overview', text: clean(c.summary) });
   if (c.core) list.push({ label: c.title || 'Core', text: clean(c.core) });
   (l.sections || []).forEach(sec => {
-    const flat = (sec.bullets || []).map(clean).join(' ');
+    const flat = [...(sec.bullets || []), ...(sec.tables || (sec.table ? [sec.table] : [])).flatMap(t => [t.title || '', ...(t.rows || []).map(r => r.join(' — '))])].map(clean).join(' ');
     if (flat) list.push({ label: clean(sec.title), text: flat });
   });
   if (c.mechanism) list.push({ label: 'Mechanism', text: clean(c.mechanism) });

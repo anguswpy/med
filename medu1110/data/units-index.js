@@ -11,7 +11,7 @@ import { UNIT as u07 } from './units/unit07.js';
 const ENRICHMENTS = {
   '00': {
     systemId: 'terminology',
-    figures: [{ src: './assets/figures/u00_planes.jpg', caption: 'Anatomical Planes & Directional Axes', secIdx: 0 }],
+    figures: [{ src: './assets/figures/u00_planes.jpg', w: 806, h: 471, caption: 'Anatomical Planes & Directional Axes', secIdx: 0 }],
     learningOutcomes: [
       'Describe spatial orientations, anatomical relations, and planes of sectioning using proper anatomical terms.'
     ],
@@ -27,8 +27,8 @@ const ENRICHMENTS = {
     systemId: 'respiratory',
     simId: 'resp',
     figures: [
-      { src: './assets/figures/u01_p15.jpg', caption: 'Tracheobronchial Tree & Carina (S01 p.15)', secIdx: 3 },
-      { src: './assets/figures/u01_p21.jpg', caption: 'Pleural Membrane & Cavity (S01 p.21)', secIdx: 4 }
+      { src: './assets/figures/u01_p15.jpg', w: 1044, h: 1545, caption: 'Tracheobronchial Tree & Carina (S01 p.15)', secIdx: 3 },
+      { src: './assets/figures/u01_p21.jpg', w: 1300, h: 805, caption: 'Pleural Membrane & Cavity (S01 p.21)', secIdx: 5 }
     ],
     learningOutcomes: [
       'Describe structural (upper/lower) and functional (conducting/respiratory) subdivisions of the respiratory tract.',
@@ -47,8 +47,8 @@ const ENRICHMENTS = {
     systemId: 'cardiovascular',
     simId: 'cv',
     figures: [
-      { src: './assets/figures/u02_p14.jpg', caption: 'Heart Valve Auscultation Sites (S02 p.14)', secIdx: 0 },
-      { src: './assets/figures/u02_p22.jpg', caption: 'Coronary Sinus & Cardiac Veins (S02 p.22)', secIdx: 1 }
+      { src: './assets/figures/u02_p14.jpg', w: 1800, h: 1036, caption: 'Heart Valve Auscultation Sites (S02 p.14)', secIdx: 1 },
+      { src: './assets/figures/u02_p22.jpg', w: 1653, h: 912, caption: 'Coronary Sinus & Cardiac Veins (S02 p.22)', secIdx: 2 }
     ],
     learningOutcomes: [
       'Identify heart chambers, valves, coronary vessels, and major systemic/pulmonary vessels.',
@@ -68,9 +68,9 @@ const ENRICHMENTS = {
     systemId: 'lymphatic',
     simId: 'lym',
     figures: [
-      { src: './assets/figures/u03_p03.jpg', caption: 'Right Lymphatic vs. Thoracic Duct Territories (L03 p.3)', secIdx: 0 },
-      { src: './assets/figures/u03_p03b.jpg', caption: 'Thoracic Duct & Cisterna Chyli Relations (L03 p.3)', secIdx: 0 },
-      { src: './assets/figures/u03_p05.jpg', caption: 'Lymph Node Structure & Lymph Flow (L03 p.5)', secIdx: 1 }
+      { src: './assets/figures/u03_p03.jpg', w: 317, h: 402, caption: 'Right Lymphatic vs. Thoracic Duct Territories (L03 p.3)', secIdx: 1 },
+      { src: './assets/figures/u03_p03b.jpg', w: 414, h: 404, caption: 'Thoracic Duct & Cisterna Chyli Relations (L03 p.3)', secIdx: 1 },
+      { src: './assets/figures/u03_p05.jpg', w: 924, h: 505, caption: 'Lymph Node Structure & Lymph Flow (L03 p.5)', secIdx: 4 }
     ],
     learningOutcomes: [
       'Explain why lymph flow is unidirectional and its association with the cardiovascular system.',
@@ -89,8 +89,8 @@ const ENRICHMENTS = {
     systemId: 'nervous',
     simId: 'nerv',
     figures: [
-      { src: './assets/figures/u04_p21.jpg', caption: 'Sensory & Motor Tracts of Spinal Cord (S04 p.21)', secIdx: 1 },
-      { src: './assets/figures/u04_p33.jpg', caption: 'Circulation of CSF & Meninges (S04 p.33)', secIdx: 4 }
+      { src: './assets/figures/u04_p21.jpg', w: 1609, h: 984, caption: 'Sensory & Motor Tracts of Spinal Cord (S04 p.21)', secIdx: 4 },
+      { src: './assets/figures/u04_p33.jpg', w: 1349, h: 1002, caption: 'Circulation of CSF & Meninges (S04 p.33)', secIdx: 6 }
     ],
     learningOutcomes: [
       'Describe the organization of the brain, spinal cord, meninges, and ventricular/CSF circulation.',
@@ -109,8 +109,8 @@ const ENRICHMENTS = {
     systemId: 'musculoskeletal',
     simId: 'msk',
     figures: [
-      { src: './assets/figures/u05_p11.jpg', caption: 'Endochondral Ossification of Long Bone (S05 p.11)', secIdx: 0 },
-      { src: './assets/figures/u05_p23.jpg', caption: 'Synovial Knee Joint Architecture (S05 p.23)', secIdx: 1 }
+      { src: './assets/figures/u05_p11.jpg', w: 1495, h: 725, caption: 'Endochondral Ossification of Long Bone (S05 p.11)', secIdx: 0 },
+      { src: './assets/figures/u05_p23.jpg', w: 1085, h: 777, caption: 'Synovial Knee Joint Architecture (S05 p.23)', secIdx: 3 }
     ],
     learningOutcomes: [
       'Identify major bones, synovial joint types, and muscle groups of the upper and lower limbs.',
@@ -129,8 +129,8 @@ const ENRICHMENTS = {
     systemId: 'digestive',
     simId: 'gi',
     figures: [
-      { src: './assets/figures/u06_p31.jpg', caption: 'Liver Dual Blood Supplies (S06 p.31)', secIdx: 2 },
-      { src: './assets/figures/u06_p33.jpg', caption: 'Hepatic Portal System & Portosystemic Anastomoses (S06 p.33)', secIdx: 2 }
+      { src: './assets/figures/u06_p31.jpg', w: 1234, h: 744, caption: 'Liver Dual Blood Supplies (S06 p.31)', secIdx: 6 },
+      { src: './assets/figures/u06_p33.jpg', w: 1566, h: 1166, caption: 'Hepatic Portal System & Portosystemic Anastomoses (S06 p.33)', secIdx: 6 }
     ],
     learningOutcomes: [
       'Describe the oral cavity, pharynx, esophagus, stomach, small/large intestine, liver, gallbladder, and pancreas.',
@@ -149,8 +149,8 @@ const ENRICHMENTS = {
     systemId: 'urogenital',
     simId: 'kidney',
     figures: [
-      { src: './assets/figures/u07_p11.jpg', caption: 'Renal Veins & Gonadal Tributaries (S07 p.11)', secIdx: 0 },
-      { src: './assets/figures/u07_p24.jpg', caption: 'Pelvic Peritoneal Pouches: Male vs. Female (S07 p.24)', secIdx: 2 }
+      { src: './assets/figures/u07_p11.jpg', w: 1560, h: 1499, caption: 'Renal Veins & Gonadal Tributaries (S07 p.11)', secIdx: 0 },
+      { src: './assets/figures/u07_p24.jpg', w: 1800, h: 774, caption: 'Pelvic Peritoneal Pouches: Male vs. Female (S07 p.24)', secIdx: 3 }
     ],
     learningOutcomes: [
       'Identify external and internal features of the kidney, ureters, urinary bladder, and urethra.',

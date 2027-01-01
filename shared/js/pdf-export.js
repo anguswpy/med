@@ -30,6 +30,7 @@ function renderSectionParts(sec, opts) {
   const secTables = sec.tables || (sec.table ? [sec.table] : []);
   const tableHtmlList = opts.tables ? secTables.map(tbl => `
     <table class="pdf-table">
+      ${tbl.title && tbl.title !== sec.title ? `<caption style="text-align:left;font-weight:600;padding:4px 0">${tbl.title}</caption>` : ''}
       <thead><tr>${(tbl.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
       <tbody>${(tbl.rows || []).map(r => `<tr>${r.map(c => `<td>${formatPdfText(c, opts)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>

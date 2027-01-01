@@ -1,11 +1,11 @@
 // MEDF1010 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
-import { createDeck, isForeignKey, recordAnswer } from '../../shared/js/practice-deck.js';
+import { createDeck, isForeignKey, recordAnswer, filterToggleHtml } from '../../shared/js/practice-deck.js';
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { MEDF_MCQS } from '../data/mcqs.js';
 import { LECTURES } from '../data/lectures-index.js';
 import { formatSaqPrompt, formatSaqAnswer, computeSaqTotalMarks } from '../../shared/js/format.js';
 
-const ALL_ITEMS = [...MEDF_MCQS, ...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => {
+export const ALL_ITEMS = [...MEDF_MCQS, ...BASE_ITEMS, ...EXTRA_SAQ_ITEMS].map(it => {
   const isPP = !!(it.ppYears?.length || (!/mock/i.test(it.source || '') && /\bPP\b|Past Paper|202[0-5]|Part B/i.test(it.source || '')));
   return {
     ...it,
@@ -111,7 +111,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
         <div>
           <h1 class="display" style="margin:0;font-size:1.65rem">MEDF1010 Practice</h1>
-          <p style="margin:2px 0 0;font-size:.86rem;color:var(--ink-secondary)">Multi-select lectures, question types &amp; past-paper filters · Keys 1–5 to answer, Enter for next.</p>
+          <p class="practice-intro" style="margin:2px 0 0;font-size:.86rem;color:var(--ink-secondary)">Multi-select lectures, question types &amp; past-paper filters · Keys 1–5 to answer, Enter for next.</p>
         </div>
         <button class="btn btn-sm btn-secondary" id="toggle-bp-btn">2026–27 Exam Blueprint ▾</button>
       </div>
@@ -137,6 +137,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
         </div>
       </div>
 
+      ${filterToggleHtml(deckLen, `${scoreCorrect}/${scoreTotal}`)}
       <div class="filter-panel">
         <div class="filter-row">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">

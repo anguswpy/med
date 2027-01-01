@@ -698,16 +698,21 @@ html.dark .tab-indicator {
   #settings-open-btn > span:not(:first-child) {
     display: none;
   }
+  /* Course tabs get their own full-width row, so none is cut off */
+  :root:has(.med-topbar .course-tab) { --topbar-h: 100px; }
+  .med-topbar:has(.course-tab) { flex-wrap: wrap; align-content: center; row-gap: 6px; }
   .med-topbar-center {
+    order: 3;
+    flex: 1 0 100%;
     min-width: 0;
-    flex: 1 1 auto;
-    overflow-x: auto;
-    scrollbar-width: none;
+    height: 42px;
     justify-content: flex-start;
   }
   .med-topbar-center .course-tab {
-    padding: 5px 8px;
-    font-size: 0.78rem;
-    white-space: nowrap;
+    flex: 1 0 auto;
+    justify-content: center;
+    padding: 0 8px;
+    font-size: 0.84rem;
   }
+  .icon-btn { min-width: 42px; height: 40px; }
 }

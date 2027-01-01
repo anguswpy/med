@@ -1,8 +1,7 @@
 // MEDU1110 Lecture-First Study View: Horizontal Chapter Strip, Lecture Figures, Export PDF & Split Assist
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
-import { formatStudyText } from '../../shared/js/format.js';
-import { openPdfExportModal } from '../../shared/js/pdf-export.js';
+import { formatStudyText, renderContentsHtml, renderSectionTablesHtml } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 
 let recallHide = false;
@@ -59,21 +58,13 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
   const sectionsHtml = (unit.sections || []).map((sec, idx) => {
     const readKey = `${unit.id}_${idx}`;
     const secFigs = (unit.figures || []).filter(f => (f.secIdx ?? 0) === idx);
-    const secTables = sec.tables || (sec.table ? [sec.table] : []);
-    const tableHtml = secTables.map(tbl => `
-      <div style="overflow-x:auto;margin-top:12px">
-        <table class="med-table">
-          <thead><tr>${(tbl.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
-          <tbody>${(tbl.rows || []).map(r => `<tr>${r.map(c => `<td>${formatCloze(c)}</td>`).join('')}</tr>`).join('')}</tbody>
-        </table>
-      </div>
-    `).join('');
+    const tableHtml = renderSectionTablesHtml(sec);
     const figsHtml = secFigs.length ? `
       <div class="sec-figures-wrap">
         <div class="figures-grid">
           ${secFigs.map(f => `
             <div class="figure-tile" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}">
-              <img src="${f.src}" alt="${f.caption}" loading="lazy" decoding="async" />
+              <img src="${f.src}" width="${f.w}" height="${f.h}" alt="${f.caption}" loading="lazy" decoding="async" />
               <div class="figure-caption">${f.caption}</div>
             </div>
           `).join('')}
@@ -81,7 +72,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       </div>
     ` : '';
     return `
-      <section class="note-section" data-sec-key="${readKey}">
+      <section class="note-section" id="note-${idx + 1}" data-sec-key="${readKey}">
         <div class="note-section-head">
           <h3 class="note-section-title">${sec.title}</h3>
           <span class="note-cite">${sec.cite || ''}</span>
@@ -173,6 +164,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             <button class="btn btn-sm btn-primary" id="btn-quiz-unit">Practice Unit ${unit.id}</button>
           </div>
 
+          ${renderContentsHtml(unit.sections)}
           ${renderLearnPrimerHtml('medu1110', unit.id)}
 
           ${outcomesHtml}
@@ -268,7 +260,8 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
     activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
   });
 
-  container.querySelector('#btn-export-pdf').addEventListener('click', () => {
+  container.querySelector('#btn-export-pdf').addEventListener('click', async () => {
+    const { openPdfExportModal } = await import('../../shared/js/pdf-export.js');
     const pdfItems = UNITS.map(u => ({
       id: u.id,
       badge: `Unit ${u.id}`,

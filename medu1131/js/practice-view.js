@@ -3,7 +3,7 @@ import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
 import { UNITS } from '../data/units-index.js';
 import { formatSaqPrompt, formatSaqAnswer } from '../../shared/js/format.js';
-import { createDeck, isForeignKey, recordAnswer } from '../../shared/js/practice-deck.js';
+import { createDeck, isForeignKey, recordAnswer, filterToggleHtml } from '../../shared/js/practice-deck.js';
 
 const ALL_ITEMS = [
   ...MCQS.map(q => ({ ...q, qType: 'MCQ', isPP: Boolean(q.pastPaper), isMock: !q.pastPaper })),
@@ -98,6 +98,7 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
     const isAnswered = chosen !== undefined;
 
     const filterHtml = `
+      ${filterToggleHtml(currentDeck.length, `${scoreCorrect}/${scoreTotal}`)}
       <div class="builder-panel" style="margin-bottom:18px;padding:14px 16px;border-radius:12px;border:1px solid var(--border-rule);background:var(--bg-sheet)">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
           <span class="mono" style="font-size:.7rem;color:var(--ink-muted);min-width:64px">UNIT</span>

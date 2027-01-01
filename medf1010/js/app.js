@@ -3,13 +3,18 @@ import { COURSES, resolveCourseHref } from '../../shared/js/registry.js';
 import { CourseStore } from '../../shared/js/fsrs.js';
 import { mountShell } from '../../shared/js/shell.js';
 import { LECTURES } from '../data/lectures-index.js';
-import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
-import { MEDF_MCQS } from '../data/mcqs.js';
+import { QUESTION_IDS } from '../data/question-index.js';
 import { renderStudyView, cleanupStudyView } from './study-view.js';
-import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
-import { cleanupMedf3D } from './labs-host.js';
+import { LOADING_HTML, LOAD_ERROR_HTML } from '../../shared/js/format.js';
 
-const ALL_ITEMS = [...MEDF_MCQS, ...BASE_ITEMS, ...EXTRA_SAQ_ITEMS];
+// The question bank (about 1 MB) loads only for Practice. Overview counts use the small generated id list.
+let practiceMod = null;
+const ALL_ITEMS = Object.entries(QUESTION_IDS).flatMap(([topicId, ids]) => ids.map(id => ({ id, topicId })));
+async function loadPractice() {
+  practiceMod ||= await import('./practice-view.js');
+  return practiceMod;
+}
+let viewToken = 0;
 const courseMeta = COURSES.find(c => c.id === 'medf1010');
 const store = new CourseStore(courseMeta.storageKey, courseMeta.legacyKey);
 const main = document.getElementById('course-root');
@@ -69,7 +74,7 @@ function renderOverview() {
             MEDF1010 · Health Sciences I
           </h1>
           <div style="font-size:.94rem;font-weight:600;color:var(--accent);margin-bottom:4px">
-            ${mistakes.length >= 3 ? `Clear ${mistakes.length} Mistake Notebook items` : due.length > 0 ? `Review ${due.length} Due Cards` : `Continue ${currentLecture} (High-Yield SAQ Pool)`}
+            ${mistakes.length >= 3 ? `Clear ${mistakes.length} Mistake Notebook items` : due.length > 0 ? `Review ${due.length} Due Cards` : `Continue ${currentLecture}${LECTURES.find(l => l.id === currentLecture)?.saqPool ? ' (High-Yield SAQ Pool)' : ''}`}
           </div>
           <p style="margin:0;color:var(--ink-secondary);font-size:.88rem">
             Final: 60 MCQs (L01–L05: 11, L06–L12: 49) + 4×10-mark SAQs (from L06–L12)
@@ -113,10 +118,10 @@ function syncHash(hash, replace = false) {
   }
 }
 
-function switchTab(tab, opts = {}) {
+async function switchTab(tab, opts = {}) {
+  const token = ++viewToken;
   if (tab !== 'study') cleanupStudyView();
-  if (tab !== 'practice') cleanupPracticeView();
-  if (tab !== 'study' && tab !== 'tools') cleanupMedf3D();
+  if (tab !== 'practice') practiceMod?.cleanupPracticeView();
   currentTab = tab;
   shell.setActiveTab(tab);
 
@@ -148,7 +153,12 @@ function switchTab(tab, opts = {}) {
       onDrillLecture: (lid) => switchTab('practice', { mode: 'drill', topic: lid })
     });
   } else if (tab === 'practice') {
-    renderPracticeView(main, {
+    if (!practiceMod) {
+      main.innerHTML = LOADING_HTML;
+      try { await loadPractice(); } catch { if (token === viewToken) main.innerHTML = LOAD_ERROR_HTML; return; }
+      if (token !== viewToken) return;
+    }
+    practiceMod.renderPracticeView(main, {
       store,
       mode: opts.mode || 'drill',
       topicFilter: opts.topic || 'all',

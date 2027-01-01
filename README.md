@@ -26,3 +26,6 @@ Open `http://127.0.0.1:8100/`.
 1. **Register the course** in `shared/js/registry.js` under `COURSES` (set `id`, `code`, `title`, `term`, `path`, `accent`, `status: 'active'`, `examSummary`) and add any Macro ↔ Micro links in `CROSS_LINKS`.
 2. **Create the course folder** (`/<course-id>/`) with `index.html`, `data/` (ES modules for `blueprint.js`, `lectures.js`, `search-index.js`, and question banks), and `js/` importing `../shared/js/shell.js`, `../shared/js/fsrs.js`, and `../shared/css/tokens.css`.
 3. **Add `data/search-index.js`** exporting `SEARCH_ITEMS` so the global `⌘K` Command Palette indexes the new course automatically.
+
+## Updating MEDU1110 or MEDF1010 Questions
+After adding or removing questions, run `node scripts/build-question-index.mjs` so the overview counts stay right. Add `--check` to test without writing.

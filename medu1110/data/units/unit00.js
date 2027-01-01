@@ -32,8 +32,8 @@ export const UNIT = {
   </svg>`,
   sections: [
     {
-      title: 'Anatomical Position & Directional Pairs',
-      cite: 'Micromodule 00',
+      title: '1. Anatomical Position & Directional Pairs',
+      cite: 'Terminology video 0:57–1:16',
       bullets: [
         'Standard {{anatomical position}}: standing upright, eyes forward, upper limbs at sides, {{palms facing anteriorly}} (supinated), feet together.'
       ],
@@ -60,6 +60,134 @@ export const UNIT = {
       pearl: {
         title: 'Midterm 2026–27 Plane & Relation Traps',
         body: 'In Midterm Q2, {{mid-sagittal}} (not generic sagittal) is the best answer to display both the hypothalamus and midbrain cleanly in a single section. In Midterm Q3, along the abdominal aorta, the {{celiac trunk}} arises {{proximal}} (superior) to the superior mesenteric artery.'
+      }
+    },
+    {
+      "title": "2. Body Regions & Words for Front, Back, Top & Bottom",
+      "cite": "Terminology video 1:08–5:42",
+      "bullets": [
+        "The {{trunk (torso)}} = thorax + abdomen + pelvis + back (Terminology video 1:16).",
+        "{{Ventral}} = belly side and {{dorsal}} = back side. In humans they match anterior and posterior (Terminology video 1:38).",
+        "All terms are {{relative}}: the uterus is posterior to the bladder but anterior to the rectum (Terminology video 2:46).",
+        "{{Cranial}} (near the skull), {{cephalic}} (near the head) and superior mean nearly the same. {{Rostral}} is sometimes used too, from rostrum = beak. {{Caudal}} = near the tail, so near the coccyx (Terminology video 3:11–3:50).",
+        "{{Dorsum}} of the hand = its back; dorsum of the foot = its {{upper}} side (Terminology video 5:25)."
+      ],
+      "pearl": {
+        "title": "Head End Is Not “Anterior” in Humans",
+        "body": "In animals, anterior = head end and posterior = tail end. For a person crawling or doing push-ups, keep the human meaning (anterior = front) to avoid confusion (Terminology video 4:36–5:14)."
+      }
+    },
+    {
+      "title": "3. Word Pairs Students Mix Up",
+      "cite": "Terminology video 5:42–10:15",
+      "bullets": [
+        "Worked example: a nerve is injured 3 cm proximal to the elbow; elbow to shoulder is 25 cm; shoulder to C7 is 18 cm. Distance from C7 = (25 − 3) + 18 = {{40 cm}} (video quiz 3)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pair",
+            "Difference",
+            "Example"
+          ],
+          "rows": [
+            [
+              "{{Median}} vs. {{medial}}",
+              "Exactly in the middle vs. nearer the middle",
+              "Median plane; medial epicondyle and medial malleolus"
+            ],
+            [
+              "{{External}} vs. {{internal}}",
+              "Judged from the {{center}} of an organ or cavity",
+              "External oblique lies outside internal oblique"
+            ],
+            [
+              "{{Superficial}} vs. {{deep}}",
+              "Judged from the {{surface}} of the body or organ",
+              "Superficial fascia lies above the denser deep fascia"
+            ],
+            [
+              "{{Proximal}} vs. {{distal}}",
+              "Near vs. far from a reference point; if none is given, the median plane",
+              "Mid-femur fracture: distal to the hip, proximal to the knee"
+            ],
+            [
+              "{{Ipsilateral}} vs. {{contralateral}}",
+              "Same side vs. opposite sides",
+              "Left hand + left foot vs. left hand + right hand"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. Prefixes That Tell You Where",
+      "cite": "Terminology video 10:15–14:25",
+      "bullets": [
+        "{{Subcutaneous}} = sub (under) + cutis (skin). Same layer as the {{hypodermis}} and superficial fascia (Terminology video 10:40).",
+        "The nerve below the orbit is {{infra-orbital}}, not “inferior orbital”, because it lies outside the orbit (Terminology video 13:38).",
+        "Supra- and infra- need not come in pairs: there is a {{suprarenal gland}} but no infrarenal gland (Terminology video 13:58).",
+        "Avoid {{subperitoneal}}: it can mean the layer under the peritoneum covering abdominal organs, or the tissue around pelvic organs (video 12:40)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Prefix",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "{{Epi-}}",
+              "Over",
+              "Epidermis, epithalamus"
+            ],
+            [
+              "{{Hypo- / sub-}}",
+              "Under",
+              "Hypodermis, hypothalamus, subthalamus"
+            ],
+            [
+              "{{Para-}}",
+              "At the side of",
+              "Pararectal fossa; paramedian incision (parallel to the median plane)"
+            ],
+            [
+              "{{Intra-}}",
+              "Inside",
+              "Intraperitoneal: organs largely surrounded by peritoneum"
+            ],
+            [
+              "{{Extra-}}",
+              "Outside",
+              "Extraperitoneal: outside the peritoneal cavity"
+            ],
+            [
+              "{{Retro-}}",
+              "Behind",
+              "Retroperitoneal kidneys; retropubic space"
+            ],
+            [
+              "{{Supra- / infra-}}",
+              "Above / below",
+              "Suprahyoid and infrahyoid muscles"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5. Cutting the Whole Body vs. Cutting One Organ",
+      "cite": "Terminology video 14:28–16:50",
+      "bullets": [
+        "Whole body, head or trunk: use {{sagittal, coronal or horizontal}}. The same words describe X-ray, CT and MRI images (Terminology video 14:28).",
+        "Single organ: {{transverse section}} = at right angles to its long axis; {{longitudinal section}} = parallel to its long axis (Terminology video 15:52–16:10).",
+        "On a curved organ such as the gut, one {{horizontal}} cut can give a transverse section in one place and a longitudinal section in another (Terminology video 16:25).",
+        "So calling every transverse section in histology “horizontal” is {{incorrect}} (Terminology video 16:36)."
+      ],
+      "pearl": {
+        "title": "Quick Check from the Video",
+        "body": "Which MRI view shows the brain and a long stretch of spinal cord? {{Mid-sagittal}}, because the cord runs along the midline (video quiz 1)."
       }
     }
   ],

@@ -1,5 +1,5 @@
 // MEDF1041 Practice View: 136 MCQs (with 25/26 Exam Blueprint) + 38 3D-Flip Flashcards
-import { createDeck, isForeignKey } from '../../shared/js/practice-deck.js';
+import { createDeck, isForeignKey, filterToggleHtml } from '../../shared/js/practice-deck.js';
 import { MCQS, EXAM_BLUEPRINT } from '../data/mcqs.js';
 import { FLASHCARDS } from '../data/flashcards.js';
 import { MODULES } from '../data/modules.js';
@@ -152,6 +152,7 @@ export function renderPracticeView(container, { store, mode = 'mcq', topicFilter
     `;
 
     const filtersHtml = `
+      ${filterToggleHtml(currentDeck.length, `${scoreCorrect}/${scoreTotal}`)}
       <div class="builder-panel" style="margin-bottom:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--border-rule);background:var(--bg-sheet)">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
           <span class="mono" style="font-size:.7rem;color:var(--ink-muted);min-width:64px">CHAPTER</span>

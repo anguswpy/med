@@ -1,10 +1,30 @@
 // MEDF1010 Lecture-First Study View: Horizontal Chapter Strip, Slide-Grounded Notes, Export PDF & Native 3D/2D
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
-import { formatStudyText, formatChunkedCore, cleanSourceRef } from '../../shared/js/format.js';
-import { openPdfExportModal } from '../../shared/js/pdf-export.js';
+import { formatStudyText, formatChunkedCore, cleanSourceRef, renderContentsHtml, renderSectionTablesHtml, LOAD_ERROR_HTML } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
-import { mountNative3DScene, mount2DLab, cleanupMedf3D } from './labs-host.js';
+
+// The 3D engine downloads only when a model or lab is about to scroll into view.
+let labsMod = null;
+let labObserver = null;
+const loadLabs = async () => (labsMod ||= await import('./labs-host.js'));
+function cleanupLabs() {
+  labObserver?.disconnect();
+  labObserver = null;
+  labsMod?.cleanupMedf3D();
+}
+function mountWhenNear(el, mount) {
+  labObserver ||= new IntersectionObserver((entries) => entries.forEach(async (en) => {
+    if (!en.isIntersecting) return;
+    labObserver?.unobserve(en.target);
+    try {
+      const labs = await loadLabs();
+      if (en.target.isConnected) en.target._mount(labs);
+    } catch { en.target.innerHTML = LOAD_ERROR_HTML; }
+  }), { rootMargin: '700px 0px' });
+  el._mount = mount;
+  labObserver.observe(el);
+}
 
 let recallHide = false;
 let activePaneEl = null;
@@ -81,7 +101,7 @@ function renderConceptMindmap(mm) {
 }
 
 export function renderStudyView(container, { lectureId = 'L6', store, onSelectLecture, onDrillLecture, initialSection = null, fromHref = null, fromLabel = null }) {
-  cleanupMedf3D();
+  cleanupLabs();
   const lec = LECTURES_BY_ID[lectureId] || LECTURES[0];
   store.state.lastTopic = lec.id;
   store.save();
@@ -146,6 +166,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             <button class="btn btn-sm btn-primary" id="btn-drill-lec">Practice ${lec.code}</button>
           </div>
 
+          ${renderContentsHtml(lec.sections)}
           ${renderLearnPrimerHtml('medf1010', lec.id)}
 
           ${c.core ? `
@@ -161,7 +182,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
                   <div class="figures-grid">
                     ${lec.figures.map(f => `
                       <div class="figure-tile" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}">
-                        <img src="${f.src}" alt="${f.caption}" loading="lazy" decoding="async" />
+                        <img src="${f.src}" width="${f.w}" height="${f.h}" alt="${f.caption}" loading="lazy" decoding="async" />
                         <div class="figure-caption">${f.caption}</div>
                       </div>
                     `).join('')}
@@ -173,8 +194,8 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 
           ${(lec.sections || []).length ? `
             <div id="sec-notes">
-              ${lec.sections.map(sec => `
-                <section class="note-section">
+              ${lec.sections.map((sec, i) => `
+                <section class="note-section" id="note-${i + 1}">
                   <div class="note-section-head">
                     <h3 class="note-section-title">${sec.title}</h3>
                     ${sec.cite ? `<span class="note-cite">${sec.cite}</span>` : ''}
@@ -182,21 +203,14 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
                   <ul class="note-bullets">
                     ${(sec.bullets || []).map(b => `<li>${formatStudyText(b)}</li>`).join('')}
                   </ul>
-                  ${sec.table ? `
-                    <div class="med-table-wrap" style="margin-top:12px">
-                      <table class="med-table">
-                        <thead><tr>${sec.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-                        <tbody>${sec.table.rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
-                      </table>
-                    </div>
-                  ` : ''}
+                  ${renderSectionTablesHtml(sec)}
                 </section>
               `).join('')}
             </div>
           ` : ''}
 
-          ${(lec.scenes || []).length ? `<section id="sec-3d" style="margin-bottom:18px"><div id="medf-inline-3d"></div></section>` : ''}
-          ${lec.lab2d ? `<section id="sec-2d" style="margin-bottom:18px"><div id="medf-inline-2d"></div></section>` : ''}
+          ${(lec.scenes || []).length ? `<section id="sec-3d" style="margin-bottom:18px"><div id="medf-inline-3d" class="lab-slot"></div></section>` : ''}
+          ${lec.lab2d ? `<section id="sec-2d" style="margin-bottom:18px"><div id="medf-inline-2d" class="lab-slot"></div></section>` : ''}
 
           ${lec.diagramSvg ? `
             <section class="note-section" id="sec-svg">
@@ -346,7 +360,8 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
     activeBlurBtnEl.textContent = recallHide ? 'Reveal Key Terms [B]' : 'Hide Key Terms [B]';
   });
 
-  container.querySelector('#btn-export-pdf').addEventListener('click', () => {
+  container.querySelector('#btn-export-pdf').addEventListener('click', async () => {
+    const { openPdfExportModal } = await import('../../shared/js/pdf-export.js');
     const pdfItems = LECTURES.map(l => {
       const lc = l.concept || {};
       const secs = [];
@@ -364,7 +379,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           title: sec.title,
           cite: sec.cite || '',
           bullets: sec.bullets || [],
-          table: sec.table || null
+          tables: sec.tables || (sec.table ? [sec.table] : [])
         });
       });
       (l.tables || []).forEach(tbl => {
@@ -412,18 +427,16 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 
   const inline3d = container.querySelector('#medf-inline-3d');
   if (inline3d && (lec.scenes || []).length) {
-    requestAnimationFrame(() => {
-      if (!inline3d.isConnected) return;
-      mountNative3DScene(inline3d, { scenes: lec.scenes, initialLab: lec.scenes[0].lab, height: '380px' });
-    });
+    mountWhenNear(inline3d, labs => labs.mountNative3DScene(inline3d, { scenes: lec.scenes, initialLab: lec.scenes[0].lab, height: '380px' }));
   }
   const inline2d = container.querySelector('#medf-inline-2d');
   if (inline2d && lec.lab2d) {
-    mount2DLab(inline2d, lec.lab2d.id);
+    mountWhenNear(inline2d, labs => labs.mount2DLab(inline2d, lec.lab2d.id));
   }
 }
 
 export function cleanupStudyView() {
+  cleanupLabs();
   if (activeScrollHandler) {
     window.removeEventListener('scroll', activeScrollHandler);
     activeScrollHandler = null;
