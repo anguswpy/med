@@ -2,6 +2,13 @@
 import { CASES, THEORIES } from '../data/cases.js';
 import { formatStudyText } from '../../shared/js/format.js';
 
+const QUADS = [
+  ['medical', 'Medical indications', 'What is wrong, and what could treatment achieve?'],
+  ['preferences', 'Patient preferences', 'What does the patient want, and can they decide?'],
+  ['qol', 'Quality of life', 'What will life be like with or without treatment?'],
+  ['context', 'Contextual features', 'Who else is affected: family, law, cost, staff?']
+];
+
 export function renderStudioView(container, { initialCaseId = null, onCaseChange = null } = {}) {
   const orderedCases = [...CASES].sort((a, b) => a.moduleId.localeCompare(b.moduleId));
   let subMode = 'cases';
@@ -16,10 +23,10 @@ export function renderStudioView(container, { initialCaseId = null, onCaseChange
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px">
           <div>
             <h1 class="display" style="margin:0 0 4px;font-size:1.85rem">Ethics Studio</h1>
-            <p style="margin:0;color:var(--ink-secondary);font-size:.9rem">Interactive Jonsen Four-Quadrant case analyzer &amp; moral theories comparator for tutorials and essays.</p>
+            <p style="margin:0;color:var(--ink-secondary);font-size:.9rem">Work through a case in four steps, or compare the moral theories.</p>
           </div>
           <div class="eth-seg" role="tablist">
-            <button class="eth-seg-btn ${subMode === 'cases' ? 'is-active' : ''}" data-sm="cases">Case Dilemmas (${CASES.length})</button>
+            <button class="eth-seg-btn ${subMode === 'cases' ? 'is-active' : ''}" data-sm="cases">Cases (${CASES.length})</button>
             <button class="eth-seg-btn ${subMode === 'theories' ? 'is-active' : ''}" data-sm="theories">Moral Theories</button>
           </div>
         </div>
@@ -36,24 +43,22 @@ export function renderStudioView(container, { initialCaseId = null, onCaseChange
             </div>
             <div class="eth-subbox" style="font-size:.96rem;line-height:1.58">${c.prompt}</div>
 
+            <p style="margin:0;font-size:.9rem;color:var(--ink-secondary)">Answer each question in your head, then tap to compare.</p>
             <div class="eth-quad-grid">
-              <div class="eth-quad-card"><div class="eth-quad-title">1. Medical Indications</div><div style="font-size:.86rem;line-height:1.5">${c.quadrants.medical}</div></div>
-              <div class="eth-quad-card"><div class="eth-quad-title">2. Patient Preferences</div><div style="font-size:.86rem;line-height:1.5">${c.quadrants.preferences}</div></div>
-              <div class="eth-quad-card"><div class="eth-quad-title">3. Quality of Life</div><div style="font-size:.86rem;line-height:1.5">${c.quadrants.qol}</div></div>
-              <div class="eth-quad-card"><div class="eth-quad-title">4. Contextual Features</div><div style="font-size:.86rem;line-height:1.5">${c.quadrants.context}</div></div>
+              ${QUADS.map(([k, n, q], i) => `<details class="eth-quad-card"><summary style="cursor:pointer;min-height:44px"><span class="eth-quad-title">${i + 1}. ${n}</span><span style="display:block;font-size:.9rem;margin-top:4px">${q}</span></summary><div style="font-size:.9rem;line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px solid var(--border-rule)">${c.quadrants[k]}</div></details>`).join('')}
             </div>
 
             <div>
-              <div class="mono" style="font-size:.72rem;font-weight:700;color:var(--ink-muted);margin-bottom:6px;text-transform:uppercase">Principles in Tension</div>
+              <div class="mono" style="font-size:.72rem;font-weight:700;color:var(--ink-muted);margin-bottom:6px;text-transform:uppercase">Principles that pull against each other</div>
               <div class="eth-grid">
                 ${c.principles.map(p => `<div class="eth-principle-row"><strong>${p.name}</strong><span style="font-size:.8rem;color:var(--ink-secondary);text-align:right">${p.stance}</span></div>`).join('')}
               </div>
             </div>
 
             <div style="display:flex;gap:10px;align-items:center">
-              <button class="btn btn-primary" id="btn-toggle-walk">${revealWalkthrough ? 'Hide Ethical Analysis' : 'Reveal Structured Analysis'}</button>
+              <button class="btn btn-primary" id="btn-toggle-walk">${revealWalkthrough ? 'Hide the full reasoning' : 'Show the full reasoning'}</button>
             </div>
-            ${revealWalkthrough ? `<div class="eth-callout"><strong>Structured Reasoning:</strong> ${formatStudyText(c.walkthrough)}</div>` : ''}
+            ${revealWalkthrough ? `<div class="eth-callout"><strong>Reasoning:</strong> ${formatStudyText(c.walkthrough)}</div>` : ''}
           </section>
         ` : `
           <div class="eth-grid">
@@ -63,8 +68,8 @@ export function renderStudioView(container, { initialCaseId = null, onCaseChange
                   <h2 class="display" style="margin:0;font-size:1.22rem">${t.name}</h2>
                   <span class="pill pill-accent">${t.lens}</span>
                 </div>
-                <div class="eth-subbox"><strong>Core Rule:</strong> ${t.rule}</div>
-                <div style="font-size:.84rem;color:var(--ink-secondary)"><strong>Key Limitation:</strong> ${t.limit}</div>
+                <div class="eth-subbox"><strong>Rule:</strong> ${t.rule}</div>
+                <div style="font-size:.84rem;color:var(--ink-secondary)"><strong>Weak point:</strong> ${t.limit}</div>
               </article>
             `).join('')}
           </div>

@@ -8,7 +8,7 @@ Unified, lecture-notes-first & exam-oriented medical study platform for **CUHK M
 - **`/medf1041/` — MEDF1041 Interprofessional Healthcare I**: 8 modules, 7 clinical labs, 146 MCQs, 38 flashcards.
 - **`/medu1140/` — MEDU1140 Bioethics I**: bioethics modules and 7 cases.
 - **`/medf1012/` — MEDF1012**: 12 lectures written from the 2025–26 slides with interactive models and free OpenStax pictures (credits under each picture), 65 MCQs, 11 SAQs.
-- **`/medu1131/` — MEDU1131**: 32 MCQs, 6 SAQs, histology spot items and look-alikes.
+- **`/medu1131/` — MEDU1131**: 8 illustrated lectures with 9 interactive models, 32 MCQs, 6 SAQs, a 19-picture spot test and 17 look-alike pairs.
 - **`/ugea1881/` — UGEA1881 Everyday Chinese Medicine**: 70 past-paper MCQs and 8 mocks.
 - **`/medf1042/` — MEDF1042**: course outline.
 
@@ -38,6 +38,6 @@ MEDU1110 and MEDF1010 lectures read like an encyclopedia article. `shared/js/art
 
 ## PDFs, slides and 3D pictures
 
-- `node scripts/build-pdfs.mjs` rebuilds the ready-made lecture PDFs in each course's `pdf/` folder. Run it after changing notes.
+- `node scripts/build-pdfs.mjs` rebuilds the ready-made lecture PDFs in each course's `pdf/` folder. Run it after changing notes, then `python scripts/shrink-pdfs.py` (needs PyMuPDF and Pillow) to make the files small.
 - `scripts/build-slides.py` turns lecture decks into the encrypted pages in `slides/`. Citations such as "S01 p.17" open them through `shared/js/slides.js`. The pages need a key because the slides belong to the lecturers. Never commit the key.
 - `medu1110/js/section-3d.js` says which lecture section shows which 3D view. `node scripts/build-3d-stills.mjs` redraws the still pictures, or pass ids to redraw a few.

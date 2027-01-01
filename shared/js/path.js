@@ -52,6 +52,7 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
   const list = wrap.querySelector('.path');
   const card = wrap.querySelector('.path-card');
   const grid = root.querySelector('.overview-grid');
+  const hasIcons = course === 'medu1110' || course === 'medf1010'; // the icons are drawn for these two; others show the lecture number
   let rows, picked;
   const build = () => {
   rows = topics.map(t => {
@@ -66,9 +67,9 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
   list.innerHTML = rows.map((r, i) => `
     <li class="path-row" style="--sway:${Math.sin(i * Math.PI / 3).toFixed(3)}">
       <button type="button" class="path-node${r.full ? ' is-full' : ''}" data-node="${r.id}">
-        <span class="path-disc">${ringHtml(r.states)}<span class="path-face">${icon(r.full ? 'check' : r.id)}</span></span>
+        <span class="path-disc">${ringHtml(r.states)}<span class="path-face">${r.full ? icon('check') : hasIcons ? icon(r.id) : r.no}</span></span>
         <span class="path-text">${r === now ? `<span class="path-now">${r.started ? 'Continue here' : 'Start here'}</span>` : ''}
-          <span class="path-name">${r.no}. ${r.title}</span>
+          <span class="path-name">${hasIcons ? `${r.no}. ` : ''}${r.title}</span>
           <span class="path-sub">${r.full ? 'All sections recalled' : `${r.done} of ${r.states.length} sections recalled`}</span></span>
       </button>
     </li>`).join('') + `

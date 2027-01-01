@@ -85,7 +85,7 @@
 
 /* Title and lead */
 .article .lec-title { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--border-strong); text-wrap: balance; }
-.article-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 8px 0 14px; }
+.article-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 15px; margin: 8px 0 14px; }
 .article-tools .read-seg { margin-left: auto; }
 .article-tools > button { min-height: 36px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: .86rem; cursor: pointer; }
 .article-tools > button:hover { text-decoration: underline; text-underline-offset: 3px; }

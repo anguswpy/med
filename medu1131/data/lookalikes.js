@@ -1,83 +1,31 @@
-// MEDU1131 Confusing Tissues ("Look-Alike Arena") & Stain Reference Matrix
+// Tissues that are easy to mix up. Each pair: title, unit, [name, what to look for, picture], [name, what to look for, picture], the one question that separates them.
+const L = (id, unit, a, b, ask) => ({ id, unit, a, b, ask });
 export const LOOKALIKES = [
-  {
-    id: 'la01', title: 'Cilia vs. Microvilli', unit: '02',
-    aName: 'Cilia', aBody: 'Longer, uneven/wavy height. Motile (9+2 microtubules + basal body). Example: trachea, oviduct.',
-    bName: 'Microvilli', bBody: 'Shorter, completely uniform "brush border" height. Non-motile (actin core). Example: small intestine, renal PCT.'
-  },
-  {
-    id: 'la02', title: 'Stratified Squamous vs. Transitional', unit: '02',
-    aName: 'Stratified Squamous', aBody: 'Topmost layer = FLAT squamous cells. Example: esophagus, oral cavity, skin.',
-    bName: 'Transitional (Urothelium)', bBody: 'Topmost layer = plump DOME-shaped umbrella cells (often binucleated). Example: bladder, ureter.'
-  },
-  {
-    id: 'la03', title: 'Stratified Cuboidal Duct vs. Small Vessel', unit: '02',
-    aName: 'Stratified Cuboidal Duct', aBody: '2 layers of cuboidal epithelial cells directly facing the lumen (sweat gland duct).',
-    bName: 'Arteriole / Venule', bBody: 'ALWAYS has an innermost flat simple squamous ENDOTHELIUM (+ often RBCs in lumen).'
-  },
-  {
-    id: 'la04', title: 'Serous vs. Mucous Acini', unit: '02',
-    aName: 'Serous Acinus', aBody: 'Dark purple/basophilic cytoplasm, round CENTRAL nucleus, watery protein secretion (parotid, pancreas).',
-    bName: 'Mucous Acinus', bBody: 'Pale foamy cytoplasm (mucin washes out), FLATTENED BASAL nucleus (sublingual).'
-  },
-  {
-    id: 'la05', title: 'Skeletal vs. Cardiac vs. Smooth (Cross-Section)', unit: '04',
-    aName: 'Skeletal (XS)', aBody: 'Peripheral flattened multiple nuclei; no perinuclear halo.',
-    bName: 'Cardiac (XS)', bBody: '1–2 CENTRAL nuclei with pale perinuclear halo (branching NOT obvious in XS!).'
-  },
-  {
-    id: 'la06', title: 'Myelinated Axon XS vs. Sweat Gland XS', unit: '05',
-    aName: 'Myelinated Axon Bundle', aBody: '"Circle-dot" pattern: pale dissolved myelin ring around dark central axon dot; inside perineurium.',
-    bName: 'Eccrine Sweat Gland', bBody: 'Hollow epithelial tubes lined by cuboidal cells with a true lumen & myoepithelial layer.'
-  },
-  {
-    id: 'la07', title: 'Node of Ranvier vs. Section Artifact', unit: '05',
-    aName: 'Node of Ranvier', aBody: 'Symmetrical tapering of myelin on both sides around a continuous, unbroken axon.',
-    bName: 'Crack / Artifact', bBody: 'Jagged uneven break cutting abruptly across axon or surrounding tissue.'
-  },
-  {
-    id: 'la08', title: 'Pacinian Corpuscle vs. Muscular Arteriole', unit: '06',
-    aName: 'Pacinian Corpuscle', aBody: 'Onion-like concentric acellular lamellae around a tiny nerve core; NO endothelium or RBCs.',
-    bName: 'Muscular Arteriole', bBody: 'Smooth muscle media + distinct flat endothelial lining + RBCs inside lumen.'
-  },
-  {
-    id: 'la09', title: 'Tendon vs. Ligament', unit: '07',
-    aName: 'Tendon', aBody: 'Tightly parallel Type I collagen with FEWER resting fibroblasts in neat single-file rows.',
-    bName: 'Ligament', bBody: 'HIGHER proportion of fibroblasts, slightly wavier collagen, more elastic fibers.'
-  },
-  {
-    id: 'la10', title: 'Articular Cartilage vs. Epiphyseal Plate', unit: '08',
-    aName: 'Articular Cartilage', aBody: 'Hyaline cartilage on joint surface; NO growth zones, NO perichondrium, rests on subchondral bone.',
-    bName: 'Epiphyseal Growth Plate', bBody: 'Ordered vertical columns: Resting → Proliferation → Hypertrophy → Calcification → Ossification.'
-  },
-  {
-    id: 'la11', title: 'Apoptosis vs. Necrosis', unit: '01',
-    aName: 'Apoptosis', aBody: 'Programmed, ATP-dependent cell death via caspases. Cell shrinks, intact membrane, apoptotic bodies, NO inflammation.',
-    bName: 'Necrosis', bBody: 'Pathological cell death. Cell swells, membrane ruptures, karyolysis/pyknosis, triggers strong INFLAMMATION.'
-  },
-  {
-    id: 'la12', title: 'Hypertrophy vs. Hyperplasia', unit: '01',
-    aName: 'Hypertrophy', aBody: 'Increase in CELL SIZE (e.g., adult cardiomyocytes in hypertension — permanent cells cannot divide).',
-    bName: 'Hyperplasia', bBody: 'Increase in CELL NUMBER via mitosis (e.g., liver regeneration after partial hepatectomy, uterine endometrium).'
-  },
-  {
-    id: 'la13', title: 'Sensory (DRG) vs. Autonomic Ganglion', unit: '05',
-    aName: 'Sensory (DRG)', aBody: 'Pseudounipolar neurons with round CENTRAL nucleus, COMPLETE ring of satellite cells, orderly fiber bundles.',
-    bName: 'Autonomic Ganglion', bBody: 'Multipolar neurons with ECCENTRIC nucleus (often lipofuscin) and INCOMPLETE/sparse satellite cells.'
-  },
-  {
-    id: 'la14', title: 'Compact vs. Spongy Bone', unit: '08',
-    aName: 'Compact (Cortical) Bone', aBody: 'Dense concentric lamellae (osteons / Haversian systems) around vascular canals; outer shaft resisting bending.',
-    bName: 'Spongy (Trabecular) Bone', bBody: 'Branching bony trabeculae enclosing marrow cavities; no true osteons, resists multidirectional stress.'
-  }
+  L('la15', '04', ['Smooth muscle', 'Nuclei sit **inside** the cells, evenly spread. Little space between cells.', 'smooth'], ['Tendon', 'Nuclei are thin and lie in lines **between** the fibers.', 'tendon'], 'Are the nuclei inside the pink, or between the pink?'),
+  L('la05', '04', ['Skeletal muscle', 'Straight fibers. Many nuclei at the **edge**.', 'skeletal'], ['Cardiac muscle', 'Branching fibers. One or two nuclei in the **center**.', 'cardiac'], 'Where is the nucleus?'),
+  L('la02', '02', ['Stratified squamous', 'The top cells are **flat**.', 'skin'], ['Transitional', 'The top cells are **round domes**.', 'transitional'], 'What shape is the very top cell?'),
+  L('la16', '08', ['Hyaline cartilage', 'Glassy, smooth matrix.', 'hyaline'], ['Elastic cartilage', 'Dark threads run through the matrix.', 'elastic'], 'Can you see threads between the cells?'),
+  L('la17', '03', ['Dense regular', 'Fibers run **one** way.', 'tendon'], ['Dense irregular', 'Fibers run **every** way.', 'dermis'], 'Could you comb the fibers in one direction?'),
+  L('la10', '08', ['Articular cartilage', 'Hyaline cartilage with scattered cells. No columns.', 'hyaline'], ['Growth plate', 'Cells stacked in tall **columns**.', 'plate'], 'Are the cells stacked?'),
+  L('la13', '05', ['Sensory ganglion', 'Large cells, nucleus in the **center**, with a full ring of satellite cells.', 'drg'], ['Autonomic ganglion', 'Nucleus **off-center**, with few satellite cells.'], 'Is the ring of small cells complete?'),
+  L('la01', '02', ['Cilia', 'Long, wavy and uneven. They move. Trachea, uterine tube.'], ['Microvilli', 'Short and perfectly even. They do not move. Small intestine, kidney.'], 'Is the fringe even?'),
+  L('la03', '02', ['Sweat duct', '**Two layers** of square cells around the hole.'], ['Small vessel', '**One flat layer** around the hole, often with red cells inside.'], 'Square cells or flat cells at the edge of the hole?'),
+  L('la04', '02', ['Serous gland', 'Dark cells with a **round** nucleus. Watery, protein-rich fluid.', 'acini'], ['Mucous gland', 'Pale cells with a **flat** nucleus at the base. Sticky mucus.'], 'Is the nucleus round or squashed?'),
+  L('la06', '05', ['Cut nerve fiber', 'A pale ring with **a dot** in the middle. The dot is the axon.'], ['Cut sweat gland', 'A ring of whole cells around an **empty** hole.'], 'Is there a dot in the hole?'),
+  L('la07', '05', ['Node of Ranvier', 'The myelin narrows neatly on **both sides**. The axon carries on through.'], ['Crack in the slide', 'A jagged gap that cuts through everything.'], 'Does the axon carry on?'),
+  L('la08', '06', ['Pacinian corpuscle', 'Thin rings like an onion. No open center.'], ['Small artery', 'Muscle wall around an **open** center, often with red cells.'], 'Is there an open center?'),
+  L('la09', '07', ['Tendon', 'Straight fibers, **fewer** cells, in neat rows.', 'tendon'], ['Ligament', 'Wavier fibers, **more** cells.'], 'How many nuclei, and how neat are they?'),
+  L('la14', '08', ['Compact bone', 'Solid, with rings around small canals (osteons).'], ['Spongy bone', 'Thin struts with marrow between them.'], 'Solid rings or open struts?'),
+  L('la11', '01', ['Apoptosis', 'Planned death. The cell **shrinks** into neat pieces. No inflammation.'], ['Necrosis', 'Accidental death. The cell **swells and bursts**. Inflammation follows.'], 'Did it shrink or burst?'),
+  L('la12', '01', ['Hypertrophy', 'Cells get **bigger**. Heart muscle in high blood pressure.'], ['Hyperplasia', 'Cells get **more numerous**. Liver regrowing after surgery.'], 'Bigger cells or more cells?')
 ];
 
 export const STAINS = [
-  { name: 'Hematoxylin & Eosin (H&E)', color: 'linear-gradient(90deg,#6D28D9,#EC4899)', target: 'Routine histology', result: 'Nuclei/rER/DNA = blue-purple (basophilic); cytoplasm/collagen/muscle = pink-red (eosinophilic).' },
-  { name: 'PAS (Periodic Acid–Schiff)', color: 'linear-gradient(90deg,#BE185D,#F472B6)', target: 'Carbohydrates & Mucin', result: 'Basement membranes, goblet cell mucin, glycogen & brush borders stain bright MAGENTA.' },
-  { name: 'Masson’s Trichrome', color: 'linear-gradient(90deg,#2563EB,#DC2626)', target: 'Connective tissue vs Muscle', result: 'Collagen = blue/green; muscle & cytoplasm = red; nuclei = dark brown/black.' },
-  { name: 'Verhoeff / Orcein', color: 'linear-gradient(90deg,#374151,#92400E)', target: 'Elastic fibers', result: 'Elastic lamellae (aorta, elastic cartilage, dermis) stain black/dark brown.' },
-  { name: 'Silver Stain (Reticulin)', color: 'linear-gradient(90deg,#111827,#9CA3AF)', target: 'Reticular fibers (Type III)', result: 'Delicate meshwork in spleen, lymph nodes & liver stains jet BLACK.' },
-  { name: 'Toluidine Blue', color: 'linear-gradient(90deg,#1D4ED8,#9333EA)', target: 'Mast cell granules / cartilage', result: 'Metachromatic purple/magenta staining of heparin/GAG-rich granules.' },
-  { name: 'Osmium Tetroxide', color: 'linear-gradient(90deg,#18181B,#52525B)', target: 'Lipids & Myelin', result: 'Fixes & stains myelin sheaths and adipocyte lipid droplets dark black.' }
+  { name: 'Hematoxylin & Eosin (H&E)', color: 'linear-gradient(90deg,#6D28D9,#EC4899)', target: 'The everyday stain', result: 'Nuclei and rough ER turn **blue**. Most protein, such as collagen and muscle, turns **pink**.' },
+  { name: 'PAS (Periodic Acid–Schiff)', color: 'linear-gradient(90deg,#BE185D,#F472B6)', target: 'Carbohydrate', result: 'Mucus, glycogen, brush borders and basement membranes turn **magenta**.' },
+  { name: 'Masson’s Trichrome', color: 'linear-gradient(90deg,#2563EB,#DC2626)', target: 'Collagen against muscle', result: 'Collagen turns **blue or green**. Muscle turns **red**. Nuclei turn nearly black.' },
+  { name: 'Verhoeff / Orcein', color: 'linear-gradient(90deg,#374151,#92400E)', target: 'Elastic fibers', result: 'Elastic fibers turn **black or dark brown**. Look in the aorta and elastic cartilage.' },
+  { name: 'Silver Stain (Reticulin)', color: 'linear-gradient(90deg,#111827,#9CA3AF)', target: 'Reticular fibers (Type III)', result: 'The fine net in spleen, lymph nodes and liver turns **black**.' },
+  { name: 'Toluidine Blue', color: 'linear-gradient(90deg,#1D4ED8,#9333EA)', target: 'Mast cells, cartilage', result: 'A blue dye that turns **purple** on mast cell granules and cartilage.' },
+  { name: 'Osmium Tetroxide', color: 'linear-gradient(90deg,#18181B,#52525B)', target: 'Fat and myelin', result: 'Keeps fat in place and turns it **black**, so myelin shows up.' }
 ];

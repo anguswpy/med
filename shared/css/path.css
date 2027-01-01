@@ -20,7 +20,7 @@
 .path-ring circle { fill: none; stroke: var(--border-strong); stroke-width: 5; }
 .path-ring [data-state="ok"] { stroke: var(--sage); }
 .path-ring [data-state="missed"], .path-ring [data-state="due"] { stroke: var(--ochre); }
-.path-face { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--bg-subtle); color: var(--ink-secondary); transition: background-color var(--dur-fast), color var(--dur-fast); }
+.path-face { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--bg-subtle); color: var(--ink-secondary); font-size: 1.15rem; font-weight: 700; transition: background-color var(--dur-fast), color var(--dur-fast); }
 .path-face svg { width: 26px; height: 26px; }
 .path-node[aria-pressed="true"] .path-face { background: var(--btn-primary-bg); color: var(--btn-primary-ink); }
 .path-node.is-full .path-face { background: var(--sage); color: var(--bg-sheet); }

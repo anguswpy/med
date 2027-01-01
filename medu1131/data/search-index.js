@@ -16,8 +16,8 @@ export const SEARCH_ITEMS = [
     course: 'medu1131',
     kind: 'Lab',
     badge: 'Lab',
-    title: 'MEDU1131 Histology Lab (Spot Test, Look-Alike Arena & Stain Matrix)',
-    sub: 'Timed Virtual Spot Test with real micrographs, 10 confusing-tissue pairs & 7 stain hallmarks',
+    title: 'Histology Lab: spot test, look-alikes and stains',
+    sub: '19 unlabelled micrographs to name, 17 look-alike pairs and 7 stains',
     keywords: 'spot test histology micrograph cilia microvilli transitional umbrella cell pacinian corpuscle tendon ligament epiphyseal plate osteon osteoclast stain pas masson trichrome',
     href: '/medu1131/#lab'
   }

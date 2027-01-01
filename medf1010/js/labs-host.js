@@ -72,6 +72,8 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
   let isScrubbing = false;
   let lastIsPlaying = null;
   let hasTimeline = false;
+  let tourPos = 0; // used when the steps are separate views, not moments on a timeline
+  const timedTour = () => new Set((activeSim?.guidedTour || []).map(s => s.time || 0)).size > 1;
 
   const stopScrubbing = () => { isScrubbing = false; };
   window.addEventListener('pointerup', stopScrubbing);
@@ -88,6 +90,7 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
   function getActiveTourIdx() {
     const tour = activeSim?.guidedTour || [];
     if (!tour.length || !activeMgr) return -1;
+    if (!timedTour()) return Math.min(tourPos, tour.length - 1);
     const t = activeMgr.state.time ?? 0;
     let best = 0;
     for (let i = 0; i < tour.length; i++) {
@@ -198,9 +201,12 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     const tour = activeSim?.guidedTour || [];
     const target = tour[nextIdx];
     if (!target || !activeMgr) return;
-    activeMgr.paused = true;
-    activeMgr.state.running = false;
-    activeMgr.setState({ time: target.time });
+    tourPos = nextIdx;
+    if (timedTour()) {
+      activeMgr.paused = true;
+      activeMgr.state.running = false;
+      activeMgr.setState({ time: target.time });
+    }
     if (target.scenario) {
       activeMgr.setState({ scenario: target.scenario });
       dock.querySelectorAll('[data-sc]').forEach(b => b.classList.toggle('is-active', b.dataset.sc === target.scenario));
@@ -234,6 +240,7 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
     if (!sim || !mgr) return;
 
     const tour = sim.guidedTour || [];
+    tourPos = 0;
     hasTimeline = ('time' in (sim.defaultState || {})) || tour.some(s => s.time > 0);
 
     if (Array.isArray(sim.scenarios) && sim.scenarios.length) {
@@ -246,7 +253,19 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
         mgr.state.scenario = btn.dataset.sc;
         scWrap.querySelectorAll('[data-sc]').forEach(b => b.classList.toggle('is-active', b === btn));
         sim.applyState?.(mgr.state);
+        if (!timedTour()) {
+          // A view without its own step keeps the text of the view before it
+          for (let i = sim.scenarios.findIndex(x => x.id === btn.dataset.sc); i >= 0; i--) {
+            const at = tour.findIndex(st => st.scenario === sim.scenarios[i].id);
+            if (at < 0) continue;
+            tourPos = at;
+            const cam = tour[at].camera;
+            if (cam) mgr.focusCamera(cam.position, cam.target);
+            break;
+          }
+        }
         renderTelemetry();
+        syncTimelineUi(true);
       }));
       dock.appendChild(scWrap);
     }
@@ -298,7 +317,7 @@ export function mountNative3DScene(container, { scenes = [], initialLab = null, 
       });
       scrubWrap.appendChild(scrubInput);
 
-      if (tour.length) {
+      if (timedTour()) {
         const ticks = document.createElement('div');
         ticks.className = 'sim-track-ticks';
         ticks.innerHTML = tour.map((st, i) => {

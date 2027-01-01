@@ -1,75 +1,23 @@
-// MEDU1131 Virtual Spot Test Items (Using Real Cropped 2025–26 Micrographs)
+// Spot test stations: unlabelled micrographs. wrong = look-alikes offered as the other choices. Pictures: OpenStax (CC BY) unless lecture: true.
+const S = (id, unit, img, name, wrong, where, why, lecture) => ({ id, unit, img: `./assets/figures/spot_${img}.webp`, name, wrong, where, why, lecture: !!lecture });
 export const SPOT_ITEMS = [
-  {
-    id: 'sp01', unit: '01', img: './assets/figures/u01_pas.jpg',
-    identify: 'PAS-Positive Structures (Magenta)',
-    example: 'Basement membrane, goblet cell mucin, intestinal/renal brush border',
-    hallmark: 'Periodic acid oxidizes carbohydrates → Schiff reagent stains glycoproteins/glycogen bright magenta.'
-  },
-  {
-    id: 'sp02', unit: '02', img: './assets/figures/u02_pseudostrat_cilia.jpg',
-    identify: 'Pseudostratified Ciliated Columnar Epithelium (with Goblet Cells)',
-    example: 'Trachea, primary bronchi, nasal cavity',
-    hallmark: 'Long uneven motile cilia + pale mucin-filled goblet cells; all cells rest on basement membrane despite staggered nuclei.'
-  },
-  {
-    id: 'sp03', unit: '02', img: './assets/figures/u02_transitional.jpg',
-    identify: 'Transitional Epithelium (Urothelium)',
-    example: 'Renal pelvis, ureter, urinary bladder',
-    hallmark: 'Topmost layer shows plump dome-shaped umbrella cells (some binucleated) capable of flattening upon distension.'
-  },
-  {
-    id: 'sp04', unit: '02', img: './assets/figures/u02_seromucous.jpg',
-    identify: 'Mixed Seromucous Gland (with Serous Demilunes)',
-    example: 'Submandibular or sublingual salivary gland',
-    hallmark: 'Pale foamy mucous acini capped by dark purple crescentic serous demilunes.'
-  },
-  {
-    id: 'sp05', unit: '03', img: './assets/figures/u03_dense_reg_ct.jpg',
-    identify: 'Dense Regular Connective Tissue',
-    example: 'Tendon, ligament, aponeurosis',
-    hallmark: 'Parallel densely packed eosinophilic Type I collagen bundles with flattened dark fibroblast nuclei aligned between bundles.'
-  },
-  {
-    id: 'sp06', unit: '04', img: './assets/figures/u04_intercalated_disc.jpg',
-    identify: 'Cardiac Muscle (Intercalated Discs)',
-    example: 'Myocardium of the heart',
-    hallmark: 'Striated branching fibers with 1–2 central nuclei and dark transverse intercalated discs (gap junctions + desmosomes).'
-  },
-  {
-    id: 'sp07', unit: '05', img: './assets/figures/u05_sensory_ganglion.jpg',
-    identify: 'Sensory (Dorsal Root) Ganglion',
-    example: 'Dorsal root of spinal nerve',
-    hallmark: 'Large round pseudounipolar neurons with CENTRAL nuclei surrounded by a COMPLETE ring of satellite cells.'
-  },
-  {
-    id: 'sp08', unit: '06', img: './assets/figures/u06_thick_thin_skin.jpg',
-    identify: 'Thick Skin vs. Thin Skin',
-    example: 'Thick: palms, soles · Thin: arm, eyelid, scalp',
-    hallmark: 'Thick skin has a massive stratum corneum + stratum lucidum and NO hair follicles or sebaceous glands.'
-  },
-  {
-    id: 'sp09', unit: '06', img: './assets/figures/u06_sebaceous_gland.jpg',
-    identify: 'Sebaceous (Holocrine) Gland',
-    example: 'Attached to hair follicles in thin skin',
-    hallmark: 'Pale foamy sebocytes packed with lipid droplets; whole cell ruptures to secrete oily sebum.'
-  },
-  {
-    id: 'sp10', unit: '07', img: './assets/figures/u07_tendon_ligament.jpg',
-    identify: 'Tendon vs. Ligament',
-    example: 'Tendon: Achilles · Ligament: ACL / ligamentum flavum',
-    hallmark: 'Tendon has FEWER resting fibroblasts in neat parallel rows; ligament has more fibroblasts and slightly wavier fibers.'
-  },
-  {
-    id: 'sp11', unit: '08', img: './assets/figures/u08_osteon.jpg',
-    identify: 'Compact Bone Osteon (Haversian System)',
-    example: 'Diaphysis cortex of long bones (femur, humerus)',
-    hallmark: 'Concentric lamellae surrounding a central Haversian canal, with osteocytes in lacunae linked by canaliculi.'
-  },
-  {
-    id: 'sp12', unit: '08', img: './assets/figures/u08_epiphyseal_plate.jpg',
-    identify: 'Epiphyseal Growth Plate (Endochondral Ossification)',
-    example: 'Growing long bone metaphysis',
-    hallmark: 'Ordered zones: Resting → Proliferation (coin stacks) → Hypertrophy → Calcification → Ossification.'
-  }
+  S('sp05', '03', 'tendon', 'Dense regular connective tissue', ['Smooth muscle', 'Dense irregular connective tissue', 'Skeletal muscle'], 'Tendons and ligaments', 'The pink fibers all run one way. The thin dark nuclei lie in lines **between** the fibers.'),
+  S('sp13', '08', 'hyaline', 'Hyaline cartilage', ['Elastic cartilage', 'Adipose tissue', 'Fibrocartilage'], 'Joint surfaces, trachea, ends of ribs', 'The matrix is smooth and glassy, with cells sitting in small holes (lacunae), often in pairs.'),
+  S('sp02', '02', 'pseudo', 'Pseudostratified ciliated columnar epithelium', ['Transitional epithelium', 'Simple columnar epithelium', 'Stratified squamous epithelium'], 'Trachea and bronchi', 'The nuclei lie at many heights, yet there is one layer. A fringe of cilia covers the top.'),
+  S('sp06', '04', 'cardiac', 'Cardiac muscle', ['Skeletal muscle', 'Smooth muscle', 'Dense regular connective tissue'], 'Wall of the heart', 'The fibers branch and join. The nuclei are oval and sit in the **center**.'),
+  S('sp14', '03', 'adipose', 'Adipose tissue', ['Hyaline cartilage', 'Loose connective tissue', 'Mucous gland'], 'Under the skin, around organs', 'Each cell looks like an empty ring because the fat washed out. The nucleus is pushed to the edge.'),
+  S('sp03', '02', 'transitional', 'Transitional epithelium', ['Stratified squamous epithelium', 'Pseudostratified ciliated columnar epithelium', 'Simple cuboidal epithelium'], 'Bladder and ureter', 'Many layers, and the top cells are round **domes**, not flat.', true),
+  S('sp15', '04', 'skeletal', 'Skeletal muscle', ['Cardiac muscle', 'Smooth muscle', 'Dense regular connective tissue'], 'Muscles that move the skeleton', 'Long straight fibers that never branch, with many nuclei at the **edge**.'),
+  S('sp07', '05', 'drg', 'Sensory (dorsal root) ganglion', ['Peripheral nerve', 'Hyaline cartilage', 'Serous gland'], 'Dorsal root of a spinal nerve', 'It is packed with large round neuron bodies. A plain nerve has none.'),
+  S('sp16', '03', 'dermis', 'Dense irregular connective tissue', ['Dense regular connective tissue', 'Loose connective tissue', 'Fibrocartilage'], 'Dermis of the skin', 'Thick pink fibers run in **every** direction, with little space between them.'),
+  S('sp01', '01', 'pas', 'PAS stain', ['H&E stain', 'Masson’s trichrome stain', 'Silver stain'], 'Kidney tubules, shown here', 'Carbohydrate turns magenta, so the brush border and the basement membrane stand out.', true),
+  S('sp17', '04', 'smooth', 'Smooth muscle', ['Dense regular connective tissue', 'Skeletal muscle', 'Cardiac muscle'], 'Walls of the gut and blood vessels', 'No stripes. One long nucleus sits **inside** each cell. In tendon the nuclei lie between the fibers.'),
+  S('sp09', '06', 'sebaceous', 'Sebaceous gland', ['Sweat gland', 'Pacinian corpuscle', 'Serous gland'], 'Beside a hair in thin skin', 'Pale foamy cells full of oil, pressed against a hair follicle.'),
+  S('sp18', '08', 'elastic', 'Elastic cartilage', ['Hyaline cartilage', 'Fibrocartilage', 'Adipose tissue'], 'Outer ear and epiglottis', 'Cells sit in holes, and dark threads of elastic fiber fill the matrix between them.'),
+  S('sp19', '02', 'acini', 'Serous gland', ['Mucous gland', 'Sebaceous gland', 'Simple squamous epithelium'], 'Pancreas', 'Round nuclei and a dark blue base, because the cells are full of rough ER for making enzymes. The pale patch is an islet.', true),
+  S('sp12', '08', 'plate', 'Growth plate', ['Articular cartilage', 'Elastic cartilage', 'Compact bone'], 'Near the ends of growing long bones', 'The cartilage cells stack in tall **columns**, then swell lower down.', true),
+  S('sp20', '05', 'nerve', 'Peripheral nerve', ['Sensory (dorsal root) ganglion', 'Dense irregular connective tissue', 'Smooth muscle'], 'Arms, legs and trunk', 'A round bundle of fine dots and rings inside a sheath, with no neuron bodies.'),
+  S('sp21', '08', 'fibro', 'Fibrocartilage', ['Dense regular connective tissue', 'Hyaline cartilage', 'Elastic cartilage'], 'Discs of the spine, meniscus', 'Thick pink fibers like a tendon, but the few cells sit in small holes.'),
+  S('sp08', '06', 'skin', 'Stratified squamous epithelium, keratinized', ['Transitional epithelium', 'Pseudostratified ciliated columnar epithelium', 'Simple squamous epithelium'], 'Surface of the skin', 'Many layers with flat cells on top. The topmost sheets have **no nuclei** and peel away.'),
+  S('sp22', '03', 'reticular', 'Reticular tissue', ['Loose connective tissue', 'Adipose tissue', 'Dense irregular connective tissue'], 'Spleen and lymph nodes', 'With silver stain, a fine **black net** of type III collagen appears between the cells.')
 ];

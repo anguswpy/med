@@ -5,7 +5,9 @@ import { mountShell } from '../../shared/js/shell.js';
 import { UNITS } from '../data/units-index.js';
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
-import { renderStudyView, cleanupStudyView } from './study-view.js';
+import { CHECKS, renderStudyView, cleanupStudyView } from './study-view.js';
+import { mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
+import { mountPath, renderPathHtml } from '../../shared/js/path.js';
 import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
 import { renderHistoLab, cleanupHistoLab } from './histo-lab.js';
 
@@ -46,19 +48,20 @@ function renderOverview() {
     const uItems = [...MCQS.filter(m => m.unit === u.id), ...SAQS.filter(s => s.unit === u.id)];
     const uMastered = uItems.filter(i => store.state.cards[i.id]?.s >= 3).length;
     const uMistakes = uItems.filter(i => store.state.mistakes[i.id]).length;
+    const mine = CHECKS.filter(k => k.topic === u.id);
     const pct = uItems.length ? Math.round((uMastered / uItems.length) * 100) : 0;
     return `
     <article class="unit-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <span class="pill pill-accent">${u.id}</span>
-        <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">${(u.figures || []).length} micrographs</span>
       </div>
-      <h3 class="display" style="margin:2px 0 0;font-size:1.15rem">${u.shortTitle}</h3>
+      <h3 class="display" style="margin:2px 0 0;font-size:1.15rem">${u.title}</h3>
       <p style="margin:0;font-size:.84rem;color:var(--ink-secondary)">${u.tagline}</p>
       <div class="ch-mastery-wrap">
         <div class="ch-mastery-track"><div class="ch-mastery-fill" style="width:${pct}%"></div></div>
         <div class="ch-mastery-meta mono">
           <span>${uMastered}/${uItems.length} mastered</span>
+          <span>${recalledCount(store, mine)}/${mine.length} recalled</span>
           ${uMistakes ? `<span class="ch-mistake-tag">${uMistakes} mistake${uMistakes > 1 ? 's' : ''}</span>` : ''}
         </div>
       </div>
@@ -78,7 +81,7 @@ function renderOverview() {
             MEDU1131 · Cells &amp; Tissues
           </h1>
           <p style="margin:0;color:var(--ink-secondary);font-size:.88rem">
-            Histology slides, real photomicrographs, Virtual Spot Test, Look-Alike Arena &amp; Stain Matrix.
+            Learn to read tissues under the microscope, from the first stain to growing bone.
           </p>
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px">
@@ -88,14 +91,31 @@ function renderOverview() {
             <div class="hub-kpi-cell"><span class="hub-kpi-val">${mastered}/${ALL_IDS.length}</span><span class="hub-kpi-lbl">Mastered</span></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary" id="ov-open-lab">Launch Virtual Spot Test</button>
+            <button class="btn btn-primary" id="ov-open-lab">Start the spot test</button>
             <button class="btn btn-secondary" id="ov-open-lec">Continue Lecture</button>
           </div>
         </div>
       </section>
+      ${renderRecallDueHtml(store, CHECKS)}
+      ${renderPathHtml()}
       <div class="overview-grid">${cardsHtml}</div>
     </div>
   `;
+  const refreshPath = mountPath(main, {
+    store, course: 'medu1131', checks: CHECKS, current: currentUnit,
+    topics: UNITS.map(t => {
+      const items = [...MCQS, ...SAQS].filter(i => i.unit === t.id);
+      return {
+        id: t.id, no: Number(t.id), title: t.title, questions: items.length,
+        mastered: items.filter(i => store.state.cards[i.id]?.s >= 3).length,
+        mistakes: items.filter(i => store.state.mistakes[i.id]).length
+      };
+    }),
+    onOpen: (id, section) => { currentUnit = id; switchTab('study', { unit: id, section }); },
+    onPractice: (id) => switchTab('practice', { unit: id }),
+    onExam: () => switchTab('practice')
+  });
+  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => { shell.updateHud(); refreshPath(); } });
   main.querySelector('#ov-open-lab').addEventListener('click', () => switchTab('lab', { subtool: 'spot' }));
   main.querySelector('#ov-open-lec').addEventListener('click', () => switchTab('study'));
   main.querySelectorAll('[data-open-unit]').forEach(b => b.addEventListener('click', () => { currentUnit = b.dataset.openUnit; switchTab('study'); }));
@@ -128,6 +148,7 @@ function switchTab(tab, opts = {}) {
       fromHref: opts.fromHref || null,
       fromLabel: opts.fromLabel || null,
       onSelectUnit: (uid) => { currentUnit = uid; switchTab('study', { unit: uid }); },
+      onHudUpdate: () => shell.updateHud(),
       onPracticeUnit: (uid) => switchTab('practice', { unit: uid }),
       onOpenLab: (subtool) => switchTab('lab', { subtool })
     });

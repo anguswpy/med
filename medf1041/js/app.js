@@ -119,7 +119,7 @@ function renderLabsHub(labId = LAB_LIST[0].id) {
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px">
         <div>
           <h1 class="display" style="margin:0 0 4px;font-size:1.85rem">Visual Lab</h1>
-          <p style="margin:0;color:var(--ink-secondary);font-size:.9rem">Interactive clinical simulators for vital signs, CPR, conflict, TCM, SBAR, asepsis &amp; MEDLINE.</p>
+          <p style="margin:0;color:var(--ink-secondary);font-size:.9rem">Seven short practice tools, one for each skill in the lectures.</p>
         </div>
         <div class="chapter-pill-rail" role="tablist" aria-label="Visual Lab Simulators" style="max-width:100%">
           ${LAB_LIST.map(l => `<button class="ch-pill ${l.id === active ? 'is-active' : ''}" data-pick-lab="${l.id}"><span class="mono" style="opacity:.75">${l.unit}</span> ${l.title}</button>`).join('')}
@@ -128,6 +128,8 @@ function renderLabsHub(labId = LAB_LIST[0].id) {
       <div id="ip-lab-host"></div>
     </div>
   `;
+  const rail = main.querySelector('.chapter-pill-rail'), pill = rail?.querySelector('.is-active');
+  if (pill) rail.scrollLeft = pill.offsetLeft - rail.offsetLeft - (rail.clientWidth - pill.offsetWidth) / 2;
   activeLabCleanup = mountVisualLab(main.querySelector('#ip-lab-host'), active);
   main.querySelectorAll('[data-pick-lab]').forEach(b => b.addEventListener('click', () => switchTab('lab', { lab: b.dataset.pickLab })));
 }

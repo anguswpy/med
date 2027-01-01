@@ -11,7 +11,7 @@ export const LAB_LIST = [
 ];
 
 function classifyBP(sys, dia) {
-  if (sys > 180 || dia > 120) return { label: 'Hypertensive Crisis', color: '#EF4444', note: 'Systolic > 180 AND/OR Diastolic > 120 — Consult doctor immediately!' };
+  if (sys > 180 || dia > 120) return { label: 'Hypertensive Crisis', color: '#EF4444', note: 'Systolic > 180 AND/OR Diastolic > 120 — Consult doctor immediately' };
   if (sys < 90 || dia < 60) return { label: 'Hypotension', color: '#38BDF8', note: 'Systolic < 90 or Diastolic < 60 mmHg.' };
   if (sys >= 140 || dia >= 90) return { label: 'Hypertension Stage 2', color: '#F97316', note: 'Systolic ≥ 140 OR Diastolic ≥ 90 mmHg.' };
   if ((sys >= 130 && sys <= 139) || (dia >= 80 && dia <= 89)) return { label: 'Hypertension Stage 1', color: '#F59E0B', note: 'Systolic 130–139 OR Diastolic 80–89 mmHg.' };
@@ -117,8 +117,8 @@ export function mountVisualLab(host, labId = 'vitals') {
       <div class="ip-lab-grid">
         <div class="ip-panel">
           <div class="ip-panel-head">
-            <h2 class="ip-panel-title">AHA Blood Pressure Gauge</h2>
-            <span class="pill">L4 · 25/26 Q21</span>
+            <h2 class="ip-panel-title">Classify a blood pressure</h2>
+            <span class="pill">L4</span>
           </div>
           <div class="ip-subbox" id="bp-box" style="text-align:center;border-color:${cls.color}">
             <svg viewBox="0 0 240 132" style="width:100%;max-width:280px;margin:0 auto;display:block;overflow:visible" aria-label="AHA Blood Pressure Gauge">
@@ -128,10 +128,10 @@ export function mountVisualLab(host, labId = 'vitals') {
               <path d="M 146 27 A 92 92 0 0 1 185 51" fill="none" stroke="#f97316" stroke-width="14" opacity="0.85"/>
               <path d="M 192 58 A 92 92 0 0 1 207 88" fill="none" stroke="#f43f5e" stroke-width="14" opacity="0.85"/>
               <path d="M 209 94 A 92 92 0 0 1 212 115" fill="none" stroke="#dc2626" stroke-width="14" stroke-linecap="round"/>
-              <text x="16" y="128" fill="#38bdf8" font-size="8" font-family="monospace">HYPO</text>
-              <text x="58" y="18" fill="#10b981" font-size="8" font-family="monospace">NORM</text>
-              <text x="148" y="18" fill="#f97316" font-size="8" font-family="monospace">STG 1-2</text>
-              <text x="195" y="128" fill="#dc2626" font-size="8" font-family="monospace">CRISIS</text>
+              <text x="16" y="128" fill="#38bdf8" font-size="11" font-family="monospace">HYPO</text>
+              <text x="58" y="18" fill="#10b981" font-size="11" font-family="monospace">NORM</text>
+              <text x="148" y="18" fill="#f97316" font-size="11" font-family="monospace">STG 1-2</text>
+              <text x="195" y="128" fill="#dc2626" font-size="11" font-family="monospace">CRISIS</text>
               <g id="bp-needle-g" class="bp-needle" style="transform: rotate(${angle}deg);">
                 <line x1="120" y1="115" x2="120" y2="36" stroke="var(--ink-primary)" stroke-width="3.2" stroke-linecap="round"/>
                 <circle cx="120" cy="115" r="7" fill="${cls.color}" id="bp-needle-hub"/>
@@ -156,13 +156,13 @@ export function mountVisualLab(host, labId = 'vitals') {
             <button class="btn btn-sm btn-secondary" data-bp="126,76">126/76 Elevated</button>
             <button class="btn btn-sm btn-secondary" data-bp="134,82">134/82 Stage 1</button>
             <button class="btn btn-sm btn-secondary" data-bp="148,94">148/94 Stage 2</button>
-            <button class="btn btn-sm btn-primary" data-bp="160,122">160/122 (25/26 Q21)</button>
+            <button class="btn btn-sm btn-secondary" data-bp="160,122">160/122 Crisis</button>
           </div>
         </div>
 
         <div class="ip-panel">
           <div class="ip-panel-head">
-            <h2 class="ip-panel-title">Live Pulse Monitor &amp; SpO₂ Trap</h2>
+            <h2 class="ip-panel-title">Pulse, and when an oximeter lies</h2>
             <span class="pill">L4</span>
           </div>
           <div class="ip-subbox" style="border-color:${hrClass.color}66">
@@ -183,14 +183,14 @@ export function mountVisualLab(host, labId = 'vitals') {
           <div class="ip-subbox" id="pulse-site-detail" style="font-size:.84rem;line-height:1.52"></div>
           <div class="ip-subbox" id="co-box" style="border-color:${state.coPoisonTrap ? 'var(--crimson)' : 'var(--border-rule)'}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-              <strong class="mono" style="font-size:.72rem;color:${state.coPoisonTrap ? 'var(--crimson)' : 'var(--accent-ink)'}">SpO₂ vs. SaO₂ · CO POISONING TRAP</strong>
-              <button class="btn btn-sm ${state.coPoisonTrap ? 'btn-primary' : 'btn-secondary'}" id="co-trap-toggle">${state.coPoisonTrap ? 'CO Poisoning: ON' : 'Simulate CO'}</button>
+              <strong class="mono" style="font-size:.72rem;color:${state.coPoisonTrap ? 'var(--crimson)' : 'var(--accent-ink)'}">Carbon monoxide poisoning</strong>
+              <button class="btn btn-sm ${state.coPoisonTrap ? 'btn-primary' : 'btn-secondary'}" id="co-trap-toggle">${state.coPoisonTrap ? 'Remove CO' : 'Add CO'}</button>
             </div>
             <div class="ip-mini-grid-2" style="text-align:center">
               <div style="padding:8px;border-radius:8px;background:var(--bg-sheet);border:1px solid var(--border-rule)">
                 <div style="font-size:.7rem;color:var(--ink-muted)">Pulse Oximeter (SpO₂)</div>
                 <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--sage)">${state.coPoisonTrap ? '99%' : '98%'}</div>
-                <div style="font-size:.7rem;color:${state.coPoisonTrap ? 'var(--ochre)' : 'var(--ink-muted)'}">${state.coPoisonTrap ? 'Falsely normal!' : 'Normal (95–100%)'}</div>
+                <div style="font-size:.7rem;color:${state.coPoisonTrap ? 'var(--ochre)' : 'var(--ink-muted)'}">${state.coPoisonTrap ? 'Falsely normal' : 'Normal (95–100%)'}</div>
               </div>
               <div style="padding:8px;border-radius:8px;background:var(--bg-sheet);border:1px solid ${state.coPoisonTrap ? 'var(--crimson)' : 'var(--border-rule)'}">
                 <div style="font-size:.7rem;color:var(--ink-muted)">CO-Oximeter (SaO₂)</div>
@@ -204,7 +204,7 @@ export function mountVisualLab(host, labId = 'vitals') {
     `;
 
     const psInfo = {
-      apical: '<strong>Apical (Auscultation):</strong> 5th left intercostal space, medial to mid-clavicular line. <strong>Exam rule:</strong> ALWAYS use if client has arrhythmia (25/26 Q13).',
+      apical: '<strong>Apical (Auscultation):</strong> 5th left intercostal space, medial to mid-clavicular line. Always use this one if the rhythm is irregular (asked in 25/26 Q13).',
       brachial: '<strong>Brachial (Peripheral):</strong> Medially in antecubital fossa (inner elbow). Primary site for BP cuff auscultation.',
       radial: '<strong>Radial (Peripheral):</strong> Thumb side of inner wrist. Palpate with index &amp; middle finger pads — <strong>never thumb</strong>.'
     };
@@ -224,6 +224,11 @@ export function mountVisualLab(host, labId = 'vitals') {
       host.querySelector('#bp-note').textContent = c.note;
       host.querySelector('#sys-val').textContent = `${state.bpSys} mmHg`;
       host.querySelector('#dia-val').textContent = `${state.bpDia} mmHg`;
+      host.querySelectorAll('[data-bp]').forEach(b => {
+        const on = b.dataset.bp === `${state.bpSys},${state.bpDia}`;
+        b.classList.toggle('btn-primary', on);
+        b.classList.toggle('btn-secondary', !on);
+      });
     };
     host.querySelector('#sys-slider').addEventListener('input', e => { state.bpSys = Number(e.target.value); updateBP(); });
     host.querySelector('#dia-slider').addEventListener('input', e => { state.bpDia = Number(e.target.value); updateBP(); });
@@ -289,7 +294,7 @@ export function mountVisualLab(host, labId = 'vitals') {
       <div class="ip-lab-grid">
         <div class="ip-panel">
           <div class="ip-panel-head">
-            <h2 class="ip-panel-title">110-BPM Metronome &amp; Depth Gauge</h2>
+            <h2 class="ip-panel-title">Keep the rhythm at 110 a minute</h2>
             <span class="pill">L7</span>
           </div>
           <div class="ip-subbox ip-mini-grid-2" style="align-items:center">
@@ -301,17 +306,17 @@ export function mountVisualLab(host, labId = 'vitals') {
                 </svg>
                 <div class="mono" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
                   <span id="cpr-count" style="font-size:1.9rem;font-weight:700">${inCycle}</span>
-                  <span style="font-size:.68rem;color:var(--ink-muted)">/ 30 · Cyc <span id="cpr-cycle">${cycleNum}</span></span>
+                  <span style="font-size:.75rem;color:var(--ink-muted)">/ 30, cycle <span id="cpr-cycle">${cycleNum}</span></span>
                 </div>
               </div>
-              <div class="pill pill-ochre" style="margin-top:8px">Switch @ 5 Cycles</div>
+              <div class="pill pill-ochre" style="margin-top:8px">Swap after 5 cycles</div>
             </div>
             <div>
-              <div class="mono" style="display:flex;justify-content:space-between;font-size:.72rem;margin-bottom:4px"><span>Depth</span><span style="color:var(--sage)">5–6 cm</span></div>
+              <div class="mono" style="display:flex;justify-content:space-between;font-size:.72rem;margin-bottom:4px"><span>Depth</span><span style="color:var(--sage)">2–2.4 in</span></div>
               <div style="position:relative;height:130px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg-sheet);overflow:hidden;padding:6px">
-                <div style="position:absolute;left:0;right:0;top:71%;height:14%;background:var(--sage-soft);border-top:1px dashed var(--sage);border-bottom:1px dashed var(--sage);font-size:.62rem;color:var(--sage);padding:0 6px" class="mono">5–6 cm (2–2.4 in)</div>
-                <div style="position:absolute;left:0;right:0;top:90%;border-top:1px dashed var(--crimson);font-size:.6rem;color:var(--crimson);padding:0 6px" class="mono">2.8 in = WRONG</div>
-                <div id="cpr-piston" class="cpr-piston mono" style="width:52px;height:24px;margin:0 auto;border-radius:6px;background:var(--btn-primary-bg);color:var(--btn-primary-ink);font-size:.66rem;font-weight:700;display:flex;align-items:center;justify-content:center">PUSH</div>
+                <div style="position:absolute;left:0;right:0;top:71%;height:14%;background:var(--sage-soft);border-top:1px dashed var(--sage);border-bottom:1px dashed var(--sage);font-size:.75rem;color:var(--sage);padding:0 6px" class="mono">5–6 cm</div>
+                <div style="position:absolute;left:0;right:0;top:85%;border-top:1px dashed var(--crimson);font-size:.75rem;color:var(--crimson);padding:0 6px" class="mono">Too deep</div>
+                <div id="cpr-piston" class="cpr-piston mono" style="width:52px;height:24px;margin:0 auto;border-radius:6px;background:var(--btn-primary-bg);color:var(--btn-primary-ink);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center">PUSH</div>
               </div>
             </div>
           </div>
@@ -323,7 +328,7 @@ export function mountVisualLab(host, labId = 'vitals') {
 
         <div class="ip-panel">
           <div class="ip-panel-head">
-            <h2 class="ip-panel-title">Tap-to-Compress Rate Tester</h2>
+            <h2 class="ip-panel-title">Test your own rate</h2>
             <span class="pill pill-accent">100–120 BPM</span>
           </div>
           <div class="ip-subbox" style="text-align:center">
@@ -340,7 +345,7 @@ export function mountVisualLab(host, labId = 'vitals') {
 
       <div class="ip-lab-grid" style="margin-top:16px">
         <div class="ip-panel">
-          <div class="ip-panel-head"><h2 class="ip-panel-title">CPR Clinical Decision Trainer</h2><span class="pill">L7</span></div>
+          <div class="ip-panel-head"><h2 class="ip-panel-title">What would you do?</h2><span class="pill">L7</span></div>
           <div class="ip-chip-row">
             ${Object.entries({ arrest: 'Cardiac Arrest', resp: 'Pulse+, No Breath', recov: 'Recovery', cspine: 'C-Spine', aed: 'AED Shock', drown: 'Drowning', rib: 'Rib Crack' })
               .map(([k, lbl]) => `<button class="btn btn-sm ${state.cprScen === k ? 'btn-primary' : 'btn-secondary'}" data-cpr-scen="${k}">${lbl}</button>`).join('')}
@@ -348,7 +353,7 @@ export function mountVisualLab(host, labId = 'vitals') {
           <div class="ip-subbox" id="cpr-scen-card" style="font-size:.84rem;line-height:1.55"></div>
         </div>
         <div class="ip-panel">
-          <div class="ip-panel-head"><h2 class="ip-panel-title">AED Pad Placement &amp; Mask Grips</h2><span class="pill">L7</span></div>
+          <div class="ip-panel-head"><h2 class="ip-panel-title">Where the AED pads go</h2><span class="pill">L7</span></div>
           <div class="ip-mini-grid-3">
             <button class="btn btn-sm ${state.cprVis === 'adult' ? 'btn-primary' : 'btn-secondary'}" data-cpr-vis="adult">Adult (≥8y)</button>
             <button class="btn btn-sm ${state.cprVis === 'child' ? 'btn-primary' : 'btn-secondary'}" data-cpr-vis="child">Child (1–8y)</button>
@@ -364,11 +369,11 @@ export function mountVisualLab(host, labId = 'vitals') {
       host.querySelector('#cpr-scen-card').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
           <strong>${s.title}</strong>
-          <span class="mono" style="font-size:.66rem;font-weight:700;color:${s.color}">${s.badge}</span>
+          <span class="mono" style="font-size:.75rem;font-weight:700;color:${s.color}">${s.badge}</span>
         </div>
         <div><strong style="color:var(--accent-ink)">Action:</strong> ${s.action}</div>
         <div style="margin-top:4px"><strong>Numbers:</strong> <span class="mono">${s.numbers}</span></div>
-        <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border-rule);color:var(--ochre)"><strong>Trap:</strong> ${s.trap}</div>
+        <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border-rule);color:var(--ochre)"><strong>Easy to get wrong:</strong> ${s.trap}</div>
       `;
     };
     const drawVis = (m) => {
@@ -378,9 +383,9 @@ export function mountVisualLab(host, labId = 'vitals') {
           <svg viewBox="0 0 180 140" style="width:100%;max-width:165px;margin:0 auto">
             <path d="M55,22 C65,14 115,14 125,22 L145,42 L140,132 L40,132 L35,42 Z" fill="var(--bg-sheet)" stroke="var(--border-strong)" stroke-width="2"/>
             <rect x="46" y="40" width="32" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="62" y="55" text-anchor="middle" font-size="8" font-family="monospace" fill="var(--accent-ink)" font-weight="700">PAD 1</text>
+            <text x="62" y="55" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--accent-ink)" font-weight="700">PAD 1</text>
             <rect x="106" y="78" width="30" height="30" rx="4" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="2"/>
-            <text x="121" y="96" text-anchor="middle" font-size="8" font-family="monospace" fill="var(--ochre)" font-weight="700">PAD 2</text>
+            <text x="121" y="96" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--ochre)" font-weight="700">PAD 2</text>
             <line x1="78" y1="58" x2="105" y2="82" stroke="var(--crimson)" stroke-width="2" stroke-dasharray="4 3"/>
           </svg>
           <div><strong>Adults &amp; ≥8 yrs:</strong> Pad 1 below right collarbone; Pad 2 below &amp; lateral to left nipple. Bare chest &amp; wipe dry.</div>
@@ -390,10 +395,10 @@ export function mountVisualLab(host, labId = 'vitals') {
           <svg viewBox="0 0 210 140" style="width:100%;max-width:190px;margin:0 auto">
             <path d="M24,28 C32,22 68,22 76,28 L88,44 L84,122 L16,122 L12,44 Z" fill="var(--bg-sheet)" stroke="var(--border-strong)" stroke-width="2"/>
             <rect x="34" y="54" width="32" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="50" y="74" text-anchor="middle" font-size="8" font-family="monospace" fill="var(--accent-ink)" font-weight="700">FRONT</text>
+            <text x="50" y="74" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--accent-ink)" font-weight="700">FRONT</text>
             <path d="M134,28 C142,22 178,22 186,28 L198,44 L194,122 L126,122 L122,44 Z" fill="var(--bg-sheet)" stroke="var(--border-strong)" stroke-width="2"/>
             <rect x="144" y="54" width="32" height="34" rx="4" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="2"/>
-            <text x="160" y="74" text-anchor="middle" font-size="8" font-family="monospace" fill="var(--ochre)" font-weight="700">BACK</text>
+            <text x="160" y="74" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--ochre)" font-weight="700">BACK</text>
           </svg>
           <div><strong>Children 1–8 yrs:</strong> Child pads anterolateral. If only adult pads available, place <strong>anterior–posterior</strong> (center chest + center back).</div>
         </div>`;
@@ -466,7 +471,7 @@ export function mountVisualLab(host, labId = 'vitals') {
         const color = good ? 'var(--sage)' : (bpm < 100 ? '#38bdf8' : 'var(--crimson)');
         host.querySelector('#tap-bpm-val').innerHTML = `<span style="color:${color}">${bpm}</span> <span style="font-size:.82rem;color:var(--ink-muted)">BPM</span>`;
         const st = host.querySelector('#tap-bpm-status');
-        st.textContent = good ? 'Optimal AHA Zone (100–120 BPM)!' : (bpm < 100 ? 'Too slow — push faster!' : 'Too fast — allow full recoil!');
+        st.textContent = good ? 'Good. You are between 100 and 120.' : (bpm < 100 ? 'Too slow. Push faster.' : 'Too fast. Let the chest rise fully.');
         st.style.color = color;
       }
     });
@@ -492,15 +497,15 @@ export function mountVisualLab(host, labId = 'vitals') {
     host.innerHTML = `
       <div class="ip-lab-grid">
         <div class="ip-panel">
-          <div class="ip-panel-head"><h2 class="ip-panel-title">Thomas-Kilmann 2D Matrix</h2><span class="pill">L2 · Tap a node</span></div>
+          <div class="ip-panel-head"><h2 class="ip-panel-title">Five ways to handle conflict</h2><span class="pill">L2</span></div>
           <div class="ip-subbox">
             <svg viewBox="0 0 280 220" style="width:100%;height:auto;display:block">
               <line x1="26" y1="196" x2="262" y2="196" stroke="var(--border-strong)" stroke-width="2"/>
               <line x1="26" y1="196" x2="26" y2="18" stroke="var(--border-strong)" stroke-width="2"/>
               <line x1="140" y1="24" x2="140" y2="196" stroke="var(--border-rule)" stroke-width="1" stroke-dasharray="3 3"/>
               <line x1="26" y1="110" x2="258" y2="110" stroke="var(--border-rule)" stroke-width="1" stroke-dasharray="3 3"/>
-              <text x="144" y="213" text-anchor="middle" fill="var(--ink-muted)" font-size="9" font-family="monospace">COOPERATIVENESS →</text>
-              <text x="12" y="110" text-anchor="middle" fill="var(--ink-muted)" font-size="9" font-family="monospace" transform="rotate(-90 12 110)">ASSERTIVENESS →</text>
+              <text x="144" y="213" text-anchor="middle" fill="var(--ink-muted)" font-size="11" font-family="monospace">COOPERATIVENESS →</text>
+              <text x="12" y="110" text-anchor="middle" fill="var(--ink-muted)" font-size="11" font-family="monospace" transform="rotate(-90 12 110)">ASSERTIVENESS →</text>
               <g class="tk-cursor" style="transform: translate(${active.x}px, ${active.y}px)">
                 <circle cx="0" cy="0" r="24" fill="${active.color}" opacity="0.2"/>
                 <circle cx="0" cy="0" r="18" fill="none" stroke="${active.color}" stroke-width="2"/>
@@ -508,7 +513,7 @@ export function mountVisualLab(host, labId = 'vitals') {
               ${Object.entries(tkData).map(([k, v]) => `
                 <g class="tk-node" data-tk="${k}" style="cursor:pointer">
                   <circle cx="${v.x}" cy="${v.y}" r="11" fill="${v.color}" opacity="${k === state.conflictStyle ? '1' : '0.45'}"/>
-                  <text x="${v.x}" y="${v.y + 23}" text-anchor="middle" fill="${k === state.conflictStyle ? 'var(--ink-primary)' : 'var(--ink-muted)'}" font-size="9.5" font-weight="${k === state.conflictStyle ? '700' : '500'}">${v.name}</text>
+                  <text x="${v.x}" y="${v.y + 23}" text-anchor="middle" fill="${k === state.conflictStyle ? 'var(--ink-primary)' : 'var(--ink-muted)'}" font-size="11" font-weight="${k === state.conflictStyle ? '700' : '500'}">${v.name}</text>
                 </g>
               `).join('')}
             </svg>
@@ -536,7 +541,7 @@ export function mountVisualLab(host, labId = 'vitals') {
           </div>
           ${state.tkQuizPicked ? `
             <div class="ip-core-bar" style="margin:0;border-left-color:${state.tkQuizPicked === qz.ans ? 'var(--sage)' : 'var(--crimson)'};background:${state.tkQuizPicked === qz.ans ? 'var(--sage-soft)' : 'var(--crimson-soft)'}">
-              <strong>${state.tkQuizPicked === qz.ans ? 'Spot on!' : `Answer: ${tkData[qz.ans].name}`}</strong> — ${tkData[qz.ans].axes}
+              <strong>${state.tkQuizPicked === qz.ans ? 'Right.' : `Answer: ${tkData[qz.ans].name}`}</strong> ${tkData[qz.ans].axes}
             </div>
           ` : ''}
         </div>
@@ -574,7 +579,7 @@ export function mountVisualLab(host, labId = 'vitals') {
         ${state.tcmMode === 'same-diff' ? `
           <div class="ip-subbox">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.76rem">
-              <strong class="mono" style="color:var(--accent-ink)">TAP PATIENT CLUES TO DIFFERENTIATE COMMON COLD:</strong>
+              <strong class="mono" style="color:var(--accent-ink)">Tap the signs your patient has</strong>
               ${state.tcmSelectedClues.length ? `<button class="btn btn-sm btn-ghost" id="tcm-clear">Clear</button>` : ''}
             </div>
             <div class="ip-chip-row">
@@ -584,6 +589,7 @@ export function mountVisualLab(host, labId = 'vitals') {
               }).join('')}
             </div>
           </div>
+          ${coldHits + heatHits ? `<div class="ip-core-bar" style="margin:0" role="status">${coldHits && heatHits ? 'The signs disagree. One pattern should explain them all, so check your choices.' : `${coldHits + heatHits === 1 ? 'This points' : `All ${coldHits + heatHits} signs point`} to <strong>wind-${coldHits ? 'cold' : 'heat'}</strong>. Treat by ${coldHits ? 'expelling the cold' : 'removing the heat'}.`}</div>` : ''}
           <div class="ip-lab-grid">
             <div class="ip-subbox" style="border-color:${coldHits > heatHits ? '#38bdf8' : 'var(--border-rule)'}">
               <div class="mono" style="display:flex;justify-content:space-between;font-size:.72rem;color:#38bdf8"><span>WIND-COLD</span><span>${coldHits} clues</span></div>
@@ -614,7 +620,7 @@ export function mountVisualLab(host, labId = 'vitals') {
           </div>
         `}
         <div class="ip-core-bar" style="margin:0;border-left-color:var(--ochre);background:var(--ochre-soft)">
-          <strong>CM–WM Interaction Trap (25/26 Q9):</strong> Avoid combining blood-circulating Chinese herbs (e.g. Danshen/Danggui) with Western anticoagulants (e.g. warfarin) → elevated bleeding risk.
+          <strong>Herb and drug together (asked in 25/26 Q9):</strong> Avoid combining blood-circulating Chinese herbs (e.g. Danshen/Danggui) with Western anticoagulants (e.g. warfarin). The bleeding risk goes up.
         </div>
       </div>
     `;
@@ -632,10 +638,10 @@ export function mountVisualLab(host, labId = 'vitals') {
   // ---- LAB 5: EMAIL ETIQUETTE LINTER & SBAR BUILDER ----
   function renderEmail() {
     const sbarFrags = [
-      { id: 'fS', slot: 'S', text: 'I am calling about Mr Chan in Bed 12 who suddenly developed chest tightness and SpO₂ dropped to 89%.' },
-      { id: 'fB', slot: 'B', text: 'He is a 68-year-old male admitted 2 days ago for hip arthroplasty, with COPD and penicillin allergy.' },
       { id: 'fA', slot: 'A', text: 'HR 118 bpm, BP 102/64 mmHg, RR 28/min; I am concerned about acute pulmonary embolism or deterioration.' },
-      { id: 'fR', slot: 'R', text: 'Please review him within 10 min; should I start 4L O₂ and order an urgent ECG now?' }
+      { id: 'fS', slot: 'S', text: 'I am calling about Mr Chan in Bed 12 who suddenly developed chest tightness and SpO₂ dropped to 89%.' },
+      { id: 'fR', slot: 'R', text: 'Please review him within 10 min; should I start 4L O₂ and order an urgent ECG now?' },
+      { id: 'fB', slot: 'B', text: 'He is a 68-year-old male admitted 2 days ago for hip arthroplasty, with COPD and penicillin allergy.' }
     ];
 
     const evalLint = () => {
@@ -655,30 +661,30 @@ export function mountVisualLab(host, labId = 'vitals') {
         <div class="ip-lab-grid is-asymmetric">
           <div class="ip-panel">
             <div class="ip-panel-head">
-              <h2 class="ip-panel-title">Clinical Email Composer</h2>
+              <h2 class="ip-panel-title">Write a clinical email</h2>
               <div class="ip-chip-row">
                 <button class="btn btn-sm btn-secondary" id="em-bad">Messy Example</button>
                 <button class="btn btn-sm btn-primary" id="em-good">Model Example</button>
               </div>
             </div>
             <div class="ip-mini-grid-2">
-              <div><label class="mono" style="font-size:.68rem;color:var(--ink-muted)">FROM</label><input id="em-from" class="ip-input" value="${state.emailFrom.replace(/"/g, '&quot;')}" /></div>
-              <div><label class="mono" style="font-size:.68rem;color:var(--ink-muted)">TO</label><input id="em-to" class="ip-input" value="${state.emailTo.replace(/"/g, '&quot;')}" /></div>
-              <div><label class="mono" style="font-size:.68rem;color:var(--ink-muted)">CC (FYI)</label><input id="em-cc" class="ip-input" value="${state.emailCc.replace(/"/g, '&quot;')}" /></div>
-              <div><label class="mono" style="font-size:.68rem;color:var(--ink-muted)">BCC (Hidden)</label><input id="em-bcc" class="ip-input" value="${state.emailBcc.replace(/"/g, '&quot;')}" placeholder="Optional" /></div>
+              <div><label class="mono" style="font-size:.75rem;color:var(--ink-muted)">FROM</label><input id="em-from" class="ip-input" value="${state.emailFrom.replace(/"/g, '&quot;')}" /></div>
+              <div><label class="mono" style="font-size:.75rem;color:var(--ink-muted)">TO</label><input id="em-to" class="ip-input" value="${state.emailTo.replace(/"/g, '&quot;')}" /></div>
+              <div><label class="mono" style="font-size:.75rem;color:var(--ink-muted)">CC (FYI)</label><input id="em-cc" class="ip-input" value="${state.emailCc.replace(/"/g, '&quot;')}" /></div>
+              <div><label class="mono" style="font-size:.75rem;color:var(--ink-muted)">BCC (Hidden)</label><input id="em-bcc" class="ip-input" value="${state.emailBcc.replace(/"/g, '&quot;')}" placeholder="Optional" /></div>
             </div>
             <div>
-              <div class="mono" style="display:flex;justify-content:space-between;font-size:.68rem;color:var(--ink-muted)"><span>SUBJECT (≤10 words)</span><span id="em-wc" style="color:${e.subjGood ? 'var(--sage)' : 'var(--crimson)'}">${e.subjWords}/10</span></div>
+              <div class="mono" style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink-muted)"><span>SUBJECT (≤10 words)</span><span id="em-wc" style="color:${e.subjGood ? 'var(--sage)' : 'var(--crimson)'}">${e.subjWords}/10</span></div>
               <input id="em-subject" class="ip-input" value="${state.emailSubject.replace(/"/g, '&quot;')}" />
             </div>
             <div>
-              <label class="mono" style="font-size:.68rem;color:var(--ink-muted)">BODY</label>
+              <label class="mono" style="font-size:.75rem;color:var(--ink-muted)">BODY</label>
               <textarea id="em-body" class="ip-textarea" rows="5">${state.emailBody}</textarea>
             </div>
           </div>
           <div class="ip-panel">
             <div class="ip-panel-head">
-              <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">ETIQUETTE SCORE</span>
+              <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">Score</span>
               <span class="mono" id="em-score" style="font-size:1.5rem;font-weight:700;color:${col}">${e.score}/100</span>
             </div>
             <div class="ip-subbox" id="em-checks" style="display:grid;gap:8px;font-size:.82rem"></div>
@@ -688,10 +694,11 @@ export function mountVisualLab(host, labId = 'vitals') {
       `;
     };
 
+    const sbarName = { S: 'Situation', B: 'Background', A: 'Assessment', R: 'Recommendation' };
     const sbarHtml = () => `
       <div class="ip-lab-grid">
         <div class="ip-panel">
-          <div class="ip-panel-head"><h2 class="ip-panel-title">1. Tap a Statement</h2><button class="btn btn-sm btn-secondary" id="sbar-reset">Reset</button></div>
+          <div class="ip-panel-head"><h2 class="ip-panel-title">1. Tap a statement</h2><button class="btn btn-sm btn-secondary" id="sbar-reset">Reset</button></div>
           <div style="display:grid;gap:8px">
             ${sbarFrags.map(f => {
               const placed = Object.values(state.sbarSlots).includes(f.id);
@@ -701,7 +708,8 @@ export function mountVisualLab(host, labId = 'vitals') {
           </div>
         </div>
         <div class="ip-panel">
-          <h2 class="ip-panel-title">2. Place Into SBAR Slot</h2>
+          <h2 class="ip-panel-title">2. Tap where it belongs</h2>
+          <p role="status" style="min-height:1.5em;margin:0;font-size:.88rem">${state.sbarMsg || ''}</p>
           <div style="display:grid;gap:8px">
             ${[
               { k: 'S', n: 'Situation', h: 'Patient + immediate problem' },
@@ -711,7 +719,7 @@ export function mountVisualLab(host, labId = 'vitals') {
             ].map(sl => {
               const frag = sbarFrags.find(x => x.id === state.sbarSlots[sl.k]);
               return `<button class="sbar-slot ${frag ? 'is-placed' : (state.sbarSelectedFrag ? 'is-ready' : '')}" data-slot="${sl.k}">
-                <div class="mono" style="display:flex;justify-content:space-between;font-size:.74rem;font-weight:700"><span>${sl.k} — ${sl.n}</span><span style="color:var(--ink-muted)">${frag ? '✓ Placed' : sl.h}</span></div>
+                <div class="mono" style="display:flex;justify-content:space-between;font-size:.74rem;font-weight:700"><span>${sl.k}: ${sl.n}</span><span style="color:var(--ink-muted)">${frag ? '✓ Placed' : sl.h}</span></div>
                 ${frag ? `<div style="margin-top:4px;font-size:.82rem">${frag.text}</div>` : ''}
               </button>`;
             }).join('')}
@@ -722,8 +730,8 @@ export function mountVisualLab(host, labId = 'vitals') {
 
     host.innerHTML = `
       <div class="ip-chip-row" style="margin-bottom:12px">
-        <button class="btn btn-sm ${state.emailMode === 'lint' ? 'btn-primary' : 'btn-secondary'}" data-em="lint">Email Etiquette Linter (L2)</button>
-        <button class="btn btn-sm ${state.emailMode === 'sbar' ? 'btn-primary' : 'btn-secondary'}" data-em="sbar">SBAR Handover Builder (L3)</button>
+        <button class="btn btn-sm ${state.emailMode === 'lint' ? 'btn-primary' : 'btn-secondary'}" data-em="lint">Check an email (L2)</button>
+        <button class="btn btn-sm ${state.emailMode === 'sbar' ? 'btn-primary' : 'btn-secondary'}" data-em="sbar">Build a handover (L3)</button>
       </div>
       ${state.emailMode === 'lint' ? lintHtml() : sbarHtml()}
     `;
@@ -763,20 +771,23 @@ export function mountVisualLab(host, labId = 'vitals') {
         playTone(680, 0.05); renderEmail();
       });
     } else {
-      host.querySelectorAll('[data-frag]').forEach(b => b.addEventListener('click', () => { state.sbarSelectedFrag = b.dataset.frag; renderEmail(); }));
+      host.querySelectorAll('[data-frag]').forEach(b => b.addEventListener('click', () => { state.sbarSelectedFrag = b.dataset.frag; state.sbarMsg = ''; renderEmail(); }));
       host.querySelectorAll('[data-slot]').forEach(b => b.addEventListener('click', () => {
         if (!state.sbarSelectedFrag) return;
         const frag = sbarFrags.find(x => x.id === state.sbarSelectedFrag);
         if (frag && frag.slot === b.dataset.slot) {
           state.sbarSlots[b.dataset.slot] = frag.id;
           state.sbarSelectedFrag = null;
+          state.sbarMsg = Object.values(state.sbarSlots).every(Boolean) ? 'Handover complete. Read it aloud from S to R.' : `Right, that is ${sbarName[b.dataset.slot]}.`;
           playTone(720, 0.05);
           renderEmail();
         } else {
           playTone(240, 0.08);
+          state.sbarMsg = `Not ${sbarName[b.dataset.slot]}. Ask yourself: is this what is happening now, the history, your judgment, or your request?`;
+          renderEmail();
         }
       }));
-      host.querySelector('#sbar-reset')?.addEventListener('click', () => { state.sbarSlots = { S: null, B: null, A: null, R: null }; state.sbarSelectedFrag = null; renderEmail(); });
+      host.querySelector('#sbar-reset')?.addEventListener('click', () => { state.sbarSlots = { S: null, B: null, A: null, R: null }; state.sbarSelectedFrag = null; state.sbarMsg = ''; renderEmail(); });
     }
   }
 
@@ -785,8 +796,8 @@ export function mountVisualLab(host, labId = 'vitals') {
     const whoItems = [
       { id: 'w1', text: 'Before touching a patient to check radial pulse', valid: true, note: 'Moment 1 (Before touching a patient).' },
       { id: 'w2', text: 'Before inserting an IV cannula (clean/aseptic task)', valid: true, note: 'Moment 2 (Before clean/aseptic procedure).' },
-      { id: 'w3', text: 'Before touching body fluid exposure risk', valid: false, note: 'TRAP (25/26 Q31): It is AFTER body fluid exposure risk (Moment 3).' },
-      { id: 'w4', text: 'After touching ONLY bedside rail & IV stand', valid: true, note: 'Moment 5 (After touching patient surroundings).' },
+      { id: 'w3', text: 'Before touching body fluid exposure risk', valid: false, note: 'The moment comes after exposure to body fluid (Moment 3), not before. Asked in 25/26 Q31.' },
+      { id: 'w4', text: 'After touching only the bedside rail & IV stand', valid: true, note: 'Moment 5 (After touching patient surroundings).' },
       { id: 'w5', text: 'After removing gloves following blood draw', valid: true, note: 'Moment 3 (Gloves never replace hand hygiene).' }
     ];
     const opened = state.sterileFlapsOpened;
@@ -795,7 +806,7 @@ export function mountVisualLab(host, labId = 'vitals') {
     host.innerHTML = `
       <div class="ip-lab-grid">
         <div class="ip-panel">
-          <div class="ip-panel-head"><h2 class="ip-panel-title">WHO 5 Moments Trap Checker</h2><span class="pill">L6 · 25/26 Q31</span></div>
+          <div class="ip-panel-head"><h2 class="ip-panel-title">Is this a hand hygiene moment?</h2><span class="pill">L6</span></div>
           <div style="display:grid;gap:8px">
             ${whoItems.map(it => {
               const ans = state.whoChecks[it.id];
@@ -805,8 +816,8 @@ export function mountVisualLab(host, labId = 'vitals') {
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem">
                   <span>${it.text}</span>
                   <div style="display:flex;gap:4px;flex-shrink:0">
-                    <button class="btn btn-sm ${ans === true ? 'btn-primary' : 'btn-secondary'}" data-wid="${it.id}" data-val="true">Valid</button>
-                    <button class="btn btn-sm ${ans === false ? 'btn-primary' : 'btn-secondary'}" data-wid="${it.id}" data-val="false">Trap!</button>
+                    <button class="btn btn-sm ${ans === true ? 'btn-primary' : 'btn-secondary'}" data-wid="${it.id}" data-val="true">Yes</button>
+                    <button class="btn btn-sm ${ans === false ? 'btn-primary' : 'btn-secondary'}" data-wid="${it.id}" data-val="false">No</button>
                   </div>
                 </div>
                 ${judged ? `<div style="margin-top:6px;font-size:.76rem;color:${ok ? 'var(--sage)' : 'var(--crimson)'}"><strong>${ok ? '✓' : '✗'}</strong> ${it.note}</div>` : ''}
@@ -815,25 +826,25 @@ export function mountVisualLab(host, labId = 'vitals') {
           </div>
         </div>
         <div class="ip-panel">
-          <div class="ip-panel-head"><h2 class="ip-panel-title">Sterile Pack Flap Order</h2><button class="btn btn-sm btn-secondary" id="sterile-reset">Reset Pack</button></div>
-          <p style="margin:0;font-size:.82rem;color:var(--ink-secondary)">Open flaps so your arm NEVER crosses the sterile centre (outer 1-inch border = contaminated).</p>
+          <div class="ip-panel-head"><h2 class="ip-panel-title">Open a sterile pack</h2><button class="btn btn-sm btn-secondary" id="sterile-reset">Reset Pack</button></div>
+          <p style="margin:0;font-size:.82rem;color:var(--ink-secondary)">Open flaps so your arm never crosses the sterile centre (outer 1-inch border = contaminated).</p>
           <div class="ip-subbox" style="border-style:dashed;border-color:var(--crimson);text-align:center">
-            <div class="mono" style="font-size:.66rem;color:var(--crimson)">FAR SIDE (AWAY FROM YOU)</div>
+            <div class="mono" style="font-size:.75rem;color:var(--crimson)">Far side</div>
             <div class="sterile-grid">
               <div></div>
-              <button class="btn btn-sm ${opened.includes('distal') ? 'btn-primary' : 'btn-secondary'}" data-flap="distal">${opened.includes('distal') ? '1 ✓ Distal' : 'Distal'}</button>
+              <button class="btn btn-sm ${opened.includes('distal') ? 'btn-primary' : 'btn-secondary'}" data-flap="distal">${opened.includes('distal') ? '✓ Far' : 'Far'}</button>
               <div></div>
               <button class="btn btn-sm ${opened.includes('left') ? 'btn-primary' : 'btn-secondary'}" data-flap="left">${opened.includes('left') ? '✓ Left' : 'Left'}</button>
-              <div class="pill ${allOpened ? 'pill-sage' : 'pill-accent'}" style="justify-content:center">${allOpened ? 'READY!' : 'STERILE'}</div>
+              <div class="pill ${allOpened ? 'pill-sage' : 'pill-accent'}" style="justify-content:center">${allOpened ? 'READY' : 'STERILE'}</div>
               <button class="btn btn-sm ${opened.includes('right') ? 'btn-primary' : 'btn-secondary'}" data-flap="right">${opened.includes('right') ? '✓ Right' : 'Right'}</button>
               <div></div>
-              <button class="btn btn-sm ${opened.includes('near') ? 'btn-primary' : 'btn-secondary'}" data-flap="near">${opened.includes('near') ? '4 ✓ Near' : 'Near'}</button>
+              <button class="btn btn-sm ${opened.includes('near') ? 'btn-primary' : 'btn-secondary'}" data-flap="near">${opened.includes('near') ? '✓ Near' : 'Near'}</button>
               <div></div>
             </div>
-            <div class="mono" style="font-size:.66rem;color:var(--ink-muted)">YOU STAND HERE (ABOVE WAIST)</div>
+            <div class="mono" style="font-size:.75rem;color:var(--ink-muted)">You stand here. Keep it above your waist.</div>
           </div>
           ${state.sterileError ? `<div class="ip-core-bar" style="margin:0;border-left-color:var(--crimson);background:var(--crimson-soft)">${state.sterileError}</div>` : ''}
-          ${allOpened ? `<div class="ip-core-bar" style="margin:0;border-left-color:var(--sage);background:var(--sage-soft)"><strong>Sterile Field Intact!</strong> Distal → Left &amp; Right → Near last.</div>` : ''}
+          ${allOpened ? `<div class="ip-core-bar" style="margin:0;border-left-color:var(--sage);background:var(--sage-soft)"><strong>Still sterile.</strong> Far flap, then both sides, then the near one last.</div>` : ''}
         </div>
       </div>
     `;
@@ -842,8 +853,8 @@ export function mountVisualLab(host, labId = 'vitals') {
       const f = b.dataset.flap;
       if (opened.includes(f)) return;
       state.sterileError = '';
-      if (opened.length === 0 && f !== 'distal') { state.sterileError = 'Contaminated! Lift the DISTAL flap away FIRST.'; playTone(230, 0.08); }
-      else if ((opened.length === 1 || opened.length === 2) && f === 'near') { state.sterileError = 'Too early! Open both side flaps before pulling Near.'; playTone(230, 0.08); }
+      if (opened.length === 0 && f !== 'distal') { state.sterileError = 'Contaminated. Lift the far flap first.'; playTone(230, 0.08); }
+      else if ((opened.length === 1 || opened.length === 2) && f === 'near') { state.sterileError = 'Too early. Open both side flaps before the near one.'; playTone(230, 0.08); }
       else { state.sterileFlapsOpened = [...opened, f]; playTone(720, 0.05); }
       renderAsepsis();
     }));
@@ -887,9 +898,9 @@ export function mountVisualLab(host, labId = 'vitals') {
     host.innerHTML = `
       <div class="ip-lab-grid">
         <div class="ip-panel">
-          <div class="ip-panel-head"><h2 class="ip-panel-title">Ovid MEDLINE Query Lab</h2><span class="pill">L1</span></div>
+          <div class="ip-panel-head"><h2 class="ip-panel-title">Build a MEDLINE search</h2><span class="pill">L1</span></div>
           <div class="ip-subbox">
-            <div class="mono" style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-muted)"><span>LIVE QUERY</span><strong style="color:var(--accent-ink)">${hits.toLocaleString()} hits</strong></div>
+            <div class="mono" style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-muted)"><span>Your search (example counts)</span><strong style="color:var(--accent-ink)">${hits.toLocaleString()} hits</strong></div>
             <div class="mono" style="margin:6px 0;padding:8px 10px;border-radius:8px;background:var(--bg-sheet);border:1px solid var(--border-strong);color:var(--accent-ink);font-size:.82rem;font-weight:600">${term1} ${boolOp} ${term2}</div>
             <div class="ip-bp-track"><div class="ip-bp-fill" style="width:${barPct}%"></div></div>
           </div>
@@ -900,7 +911,7 @@ export function mountVisualLab(host, labId = 'vitals') {
             <button class="btn btn-sm ${focOn ? 'btn-primary' : 'btn-secondary'}" id="med-foc" ${!mapOn ? 'disabled' : ''}>Focus (*): ${focOn ? 'ON' : 'OFF'}</button>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">BOOLEAN OPERATOR</span>
+            <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">Join the two ideas with</span>
             <div class="ip-chip-row">
               ${['OR', 'AND', 'NOT'].map(op => `<button class="btn btn-sm ${boolOp === op ? 'btn-primary' : 'btn-secondary'}" data-bop="${op}">${op}</button>`).join('')}
             </div>
@@ -908,7 +919,7 @@ export function mountVisualLab(host, labId = 'vitals') {
         </div>
         <div class="ip-panel">
           <div class="ip-panel-head">
-            <h2 class="ip-panel-title">Allied Health Referral Triage</h2>
+            <h2 class="ip-panel-title">Who should you refer to?</h2>
             <span class="pill pill-accent">Score: ${state.triageScore}</span>
           </div>
           <div class="ip-subbox" style="font-size:.9rem;line-height:1.5">"${tc.v}"</div>
@@ -922,7 +933,7 @@ export function mountVisualLab(host, labId = 'vitals') {
               </button>`;
             }).join('')}
           </div>
-          ${state.triageChoice ? `<div class="ip-core-bar" style="margin:0;border-left-color:${state.triageChoice === tc.ans ? 'var(--sage)' : 'var(--crimson)'};background:${state.triageChoice === tc.ans ? 'var(--sage-soft)' : 'var(--crimson-soft)'}"><strong>${state.triageChoice === tc.ans ? '✓ Spot-on!' : `Best match: ${tc.ans}`}</strong> — ${tc.w}</div>` : ''}
+          ${state.triageChoice ? `<div class="ip-core-bar" style="margin:0;border-left-color:${state.triageChoice === tc.ans ? 'var(--sage)' : 'var(--crimson)'};background:${state.triageChoice === tc.ans ? 'var(--sage-soft)' : 'var(--crimson-soft)'}"><strong>${state.triageChoice === tc.ans ? 'Right.' : `Best match: ${tc.ans}`}</strong> ${tc.w}</div>` : ''}
           <div style="display:flex;justify-content:space-between">
             <button class="btn btn-sm btn-secondary" id="tri-reset">Reset</button>
             <button class="btn btn-sm btn-primary" id="tri-next">Next Case →</button>
