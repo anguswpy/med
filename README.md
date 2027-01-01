@@ -7,7 +7,7 @@ Unified, lecture-notes-first & exam-oriented medical study platform for **CUHK M
 - **`/medf1010/` — MEDF1010 Health Sciences I**: 12 lectures (L01–L12), Exam Breakdown (L01–L05 Pre-Midterm Core vs L06–L12 High-Yield SAQ Pool), Tutorial Cases, 516 practice items (76 MCQs, 440 recall & SAQ), 16 procedural 3D molecular/cellular scenes, 4 interactive 2D labs, and 12 Chapter Mastery Studios.
 - **`/medf1041/` — MEDF1041 Interprofessional Healthcare I**: 8 modules, 7 clinical labs, 146 MCQs, 38 flashcards.
 - **`/medu1140/` — MEDU1140 Bioethics I**: bioethics modules and 7 cases.
-- **`/medf1012/` — MEDF1012**: 65 MCQs, 11 SAQs, physiology labs.
+- **`/medf1012/` — MEDF1012**: 12 lectures written from the 2025–26 slides with interactive models and free OpenStax pictures (credits under each picture), 65 MCQs, 11 SAQs.
 - **`/medu1131/` — MEDU1131**: 32 MCQs, 6 SAQs, histology spot items and look-alikes.
 - **`/ugea1881/` — UGEA1881 Everyday Chinese Medicine**: 70 past-paper MCQs and 8 mocks.
 - **`/medf1042/` — MEDF1042**: course outline.

@@ -27,3 +27,8 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 - After any change, raise the cache version in `sw.js` and list new files there.
 - The strip above a lecture shows one block per section. It fills while reading and turns green or ochre after the section question is answered.
 - 3D views start as a still picture and load the model only when opened, so lectures stay fast on a phone.
+
+## Lesson files (MEDF1012, MEDU1131)
+- Lessons are plain text in `<course>/data/lessons/`, read by `shared/js/lesson-format.js` (format listed at the top of that file) and shown by `shared/js/lesson-view.js`.
+- After adding a picture run `scripts/build-figure-sizes.py`. Free pictures need a credit and a link to their source page.
+- Anything that is not on the slides is marked as background.

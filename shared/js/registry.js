@@ -84,7 +84,7 @@ export const COURSES = [
     hasPractice: true,
     secondaryAction: { hash: '#labs', label: 'Physiology Labs' },
     examSummary: 'Final: MCQs + Multi-Part SAQs (Neuro, CVS, Fluids, Acid-Base, Resp, GI, Endo)',
-    description: '12 physiology lectures (excitable cells to endocrine), 4 tutorials, 5 interactive physiology labs, 65 MCQs & 11 SAQs.',
+    description: '12 physiology lectures (excitable cells to endocrine), interactive physiology models, 65 MCQs & 11 SAQs.',
     storageKey: 'med_progress_v2_medf1012',
     legacyKey: 'medf1012_v1'
   },

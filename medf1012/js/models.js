@@ -1,0 +1,506 @@
+// MEDF1012 physiology models. Each one computes its own numbers, so every slider gives a real answer.
+// A model is { no, title, task, presets, choices, sliders, start, draw(state) -> { svg, read } }.
+import { frame, seg, range, press, facts } from '../../shared/js/explorables.js';
+
+const W = 360, H = 280;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const n0 = (v) => Math.round(v).toString().replace('-', '−');
+const n1 = (v) => (Math.round(v * 10) / 10).toFixed(1).replace('-', '−');
+const txt = (x, y, s, cls = '', anchor = 'start') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${s}</text>`;
+const line = (d, color = 'var(--accent)', w = 3, dash = '') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+const box = (x, y, w, h, color, on = true) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" rx="5" fill="color-mix(in srgb, ${color} ${on ? 26 : 6}%, var(--bg-sheet))" stroke="${color}" stroke-width="${on ? 2 : 1}"/>`;
+const arrow = (x1, y1, x2, y2, color, w = 3) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 5 + w;
+  const p = (t) => `${(x2 - h * Math.cos(a + t)).toFixed(1)} ${(y2 - h * Math.sin(a + t)).toFixed(1)}`;
+  return `<path d="M${x1} ${y1}L${x2} ${y2}M${p(0.5)}L${x2} ${y2}L${p(-0.5)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+};
+
+// A plotting area. b = [left, top, right, bottom] in drawing units.
+function plot(x0, x1, y0, y1, b = [44, 16, 350, 240]) {
+  const X = (v) => b[0] + ((v - x0) / (x1 - x0)) * (b[2] - b[0]);
+  const Y = (v) => b[3] - ((v - y0) / (y1 - y0)) * (b[3] - b[1]);
+  const pts = (a) => a.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(clamp(y, y0, y1)).toFixed(1)}`).join('');
+  const fn = (f, n = 90) => pts(Array.from({ length: n + 1 }, (_, i) => { const x = x0 + ((x1 - x0) * i) / n; return [x, f(x)]; }));
+  const axes = (xt, yt, xl, yl) => `
+    <path class="xp-axis" d="M${b[0]} ${b[1]}V${b[3]}H${b[2]}"/>
+    ${yt.map(v => `<path class="xp-guide" d="M${b[0]} ${Y(v)}H${b[2]}" opacity=".5"/>${txt(b[0] - 6, Y(v) + 4, n0(v), 'xp-small xp-dim', 'end')}`).join('')}
+    ${xt.map(v => txt(X(v), b[3] + 16, String(v), 'xp-small xp-dim', 'middle')).join('')}
+    ${xl ? txt((b[0] + b[2]) / 2, b[3] + 34, xl, 'xp-small', 'middle') : ''}${yl ? txt(b[0] + 6, b[1] + 2, yl, 'xp-small') : ''}`;
+  return { X, Y, pts, fn, axes, b };
+}
+// Smooth curve through [x, y] points
+function curve(points) {
+  return (x) => {
+    let i = points.findIndex(p => p[0] >= x);
+    if (i <= 0) return points[i === 0 ? 0 : points.length - 1][1];
+    const [a, b] = [points[i - 1], points[i]], t = (x - a[0]) / (b[0] - a[0]), s = t * t * (3 - 2 * t);
+    return a[1] + (b[1] - a[1]) * s;
+  };
+}
+
+function build(el, M) {
+  const choices = M.choices || [], sliders = M.sliders || [];
+  const f = frame(el, {
+    title: M.title, view: `0 0 ${W} ${M.h || H}`, art: '<g data-art></g>',
+    controls: [
+      M.presets ? seg('preset', M.presetLabel || 'Start from', M.presets.map(([t], i) => [String(i), t])) : '',
+      ...choices.map(([id, label, opts]) => seg(id, label, opts)),
+      ...sliders.map(([id, label, a, b]) => range(id, label, a, b, M.start[id])),
+      M.task ? `<p class="xp-note xp-task"><strong>Try this:</strong> ${M.task}</p>` : ''
+    ].join('')
+  });
+  const s = { ...M.start }, art = f.q('[data-art]');
+  const sync = () => {
+    sliders.forEach(([id, , , , step, fmt]) => { const i = f.q(`[data-in="${id}"]`); i.step = step; i.value = s[id]; f.q(`[data-out="${id}"]`).textContent = fmt(s[id]); });
+    choices.forEach(([id]) => press(f, id, String(s[id])));
+    if (M.presets) press(f, 'preset', String(M.presets.findIndex(([, v]) => Object.keys(v).every(k => v[k] === s[k]))));
+    const r = M.draw(s);
+    art.innerHTML = r.svg; f.read.innerHTML = r.read;
+  };
+  sliders.forEach(([id]) => f.q(`[data-in="${id}"]`).addEventListener('input', (e) => { s[id] = Number(e.target.value); sync(); }));
+  choices.forEach(([id]) => f.all(`[data-${id}]`).forEach(b => b.addEventListener('click', () => { s[id] = b.dataset[id]; sync(); })));
+  f.all('[data-preset]').forEach(b => b.addEventListener('click', () => { Object.assign(s, M.presets[Number(b.dataset.preset)][1]); sync(); }));
+  sync();
+}
+
+// ── Hodgkin–Huxley membrane, shifted so that rest is −70 mV ──
+function membrane({ k, stim, gap, na, kc }) {
+  const EK = 61 * Math.log10(k / 140), ENa = 60, EL = -45.4, PHI = 2;
+  const rate = (V) => {
+    const u = V + 5, e = Math.exp, z = (x, c) => (Math.abs(x) < 1e-6 ? c : x / (1 - e(-x / 10)));
+    return [0.1 * z(u + 40, 10), 4 * e(-(u + 65) / 18), 0.07 * e(-(u + 65) / 20), 1 / (1 + e(-(u + 35) / 10)), 0.01 * z(u + 55, 10), 0.125 * e(-(u + 65) / 80)].map(r => r * PHI);
+  };
+  let V = -70; let [am, bm, ah, bh, an, bn] = rate(V);
+  let m = am / (am + bm), h = ah / (ah + bh), n = an / (an + bn);
+  const out = [], dt = 0.01;
+  // Let the membrane settle at its own resting value before the first stimulus
+  for (let t = -60; t <= 24; t += dt) {
+    const on = (t >= 2 && t < 2.5) || (gap > 0 && t >= 2 + gap && t < 2.5 + gap);
+    const gNa = 120 * (1 - na / 100) * m ** 3 * h, gK = 36 * (1 - kc / 100) * n ** 4 + 0.0;
+    const rest = 0.366 * (kc / 100); // leak channels are not blocked by TEA
+    V += dt * ((on ? stim : 0) - gNa * (V - ENa) - (gK + rest) * (V - EK) - 0.3 * (V - EL));
+    [am, bm, ah, bh, an, bn] = rate(V);
+    m += dt * (am * (1 - m) - bm * m); h += dt * (ah * (1 - h) - bh * h); n += dt * (an * (1 - n) - bn * n);
+    if (t >= 0 && out.length < (t + dt) * 10) out.push([t, V, gNa, gK, h]);
+  }
+  return { out, EK };
+}
+
+const satVP = (T) => 0.611 * Math.exp((17.27 * T) / (T + 237.3)); // kPa
+
+export const MODELS = {
+  ap: {
+    no: '01', title: 'Fire an action potential', h: 338,
+    task: 'Lower the stimulus until the spike disappears. Then add a second stimulus and slide it closer until it fails.',
+    presets: [['Normal', { k: 4, stim: 30, gap: 0, na: 0, kc: 0 }], ['Weak stimulus', { k: 4, stim: 8, gap: 0, na: 0, kc: 0 }], ['Two stimuli', { k: 4, stim: 30, gap: 5, na: 0, kc: 0 }], ['High K⁺', { k: 9, stim: 30, gap: 0, na: 0, kc: 0 }], ['TTX', { k: 4, stim: 30, gap: 0, na: 95, kc: 0 }], ['TEA', { k: 4, stim: 30, gap: 0, na: 0, kc: 80 }]],
+    sliders: [['stim', 'Stimulus strength', 4, 60, 1, v => `${v}`], ['gap', 'Second stimulus after', 0, 16, 0.5, v => (v ? `${v} ms` : 'off')], ['k', 'K⁺ outside the cell', 2, 12, 0.5, v => `${v} mM`], ['na', 'Na⁺ channels blocked', 0, 100, 5, v => `${v}%`], ['kc', 'Gated K⁺ channels blocked', 0, 90, 5, v => `${v}%`]],
+    start: { k: 4, stim: 30, gap: 0, na: 0, kc: 0 },
+    draw(s) {
+      const { out, EK } = membrane(s), p = plot(0, 24, -100, 60, [44, 16, 350, 205]), g = plot(0, 24, 0, 45, [44, 246, 350, 296]);
+      const rest = out[0][1], first = out.filter(o => o[0] < (s.gap ? 2 + s.gap : 24)), peak = Math.max(...first.map(o => o[1]));
+      const second = s.gap ? Math.max(...out.filter(o => o[0] >= 2.4 + s.gap).map(o => o[1])) : null;
+      const gate = out.find(o => o[0] >= 1.9)[4];
+      const fired = peak > -10;
+      let why = fired ? 'Na⁺ gates open first and fast, so the inside shoots toward E<sub>Na</sub>. Na⁺ gates then inactivate while slow K⁺ gates open, which brings the voltage back down.' : 'The membrane never reached threshold, so there is <strong>no spike</strong>. A spike is all or none.';
+      if (s.na >= 70) why = '<strong>TTX</strong> blocks the Na⁺ channels, so nothing can drive the upstroke. Resting potential barely moves, because rest depends on K⁺.';
+      else if (s.kc >= 50) why = '<strong>TEA</strong> blocks the gated K⁺ channels, so the cell repolarizes slowly and the spike is wider.';
+      else if (s.k >= 7) why = `High K⁺ outside makes rest less negative. That holds many Na⁺ channels <strong>inactivated</strong> (only ${n0(gate * 100)}% are still available), so the spike is smaller or lost. This is why severe hyperkalemia causes weakness.`;
+      else if (s.gap && fired) why = second > -10 ? `The second stimulus fired. Enough Na⁺ channels had recovered after ${s.gap} ms.` : `The second stimulus failed. Na⁺ channels were still inactivated and K⁺ channels still open: the <strong>refractory period</strong>.`;
+      const d = (i) => g.pts(out.map(o => [o[0], o[i]]));
+      return {
+        svg: `${p.axes([], [-90, -70, -55, 0, 30], '', 'mV')}
+          <path class="xp-gate" d="M44 ${p.Y(-55)}H350"/>${txt(348, p.Y(-55) - 5, 'threshold', 'xp-small', 'end')}
+          ${line(`M44 ${p.Y(EK)}H350`, 'var(--blue)', 1.5, '4 4')}${txt(348, p.Y(EK) + (EK < -88 ? -4 : 13), `E_K ${n0(EK)}`, 'xp-small', 'end')}
+          ${line(p.pts(out.map(o => [o[0], o[1]])))}
+          ${[2, s.gap && 2 + s.gap].filter(Boolean).map(t => `<path d="M${p.X(t) - 5} 214h10l-5 -8z" fill="var(--ochre)"/>`).join('')}
+          ${txt(50, 232, 'Channels open:', 'xp-small')}${txt(160, 232, 'Na⁺', 'xp-small is-on')}<text x="194" y="232" class="xp-small" style="fill:var(--blue)">K⁺</text>
+          ${g.axes([0, 5, 10, 15, 20], [], 'time (ms)')}${line(d(2), 'var(--red)', 2.5)}${line(d(3), 'var(--blue)', 2.5)}`,
+        read: `${facts([['Rest', `${n0(rest)} mV`], ['Peak', `${n0(peak)} mV`]])}<p>${why}</p>`
+      };
+    }
+  },
+
+  synapse: {
+    no: '02', title: 'Will this neuron fire?', h: 250,
+    task: 'Find two different ways to reach threshold without making a single signal bigger.',
+    presets: [['One signal', { a: 1, b: 0, i: 0, gap: 12 }], ['Same synapse, fast', { a: 2, b: 0, i: 0, gap: 2 }], ['Two synapses at once', { a: 1, b: 1, i: 0, gap: 12 }], ['Add an inhibitory one', { a: 1, b: 1, i: 1, gap: 12 }]],
+    sliders: [['a', 'Signals from synapse A', 0, 4, 1, v => `${v}`], ['gap', 'Time between A signals', 1, 12, 0.5, v => `${v} ms`], ['b', 'Excitatory synapses joining in', 0, 3, 1, v => `${v}`], ['i', 'Inhibitory synapses joining in', 0, 3, 1, v => `${v}`]],
+    start: { a: 1, b: 0, i: 0, gap: 12 },
+    draw(s) {
+      const psp = (t, size) => (t < 0 ? 0 : size * (t / 1.5) * Math.exp(1 - t / 1.5) * 0.55 + (t < 0 ? 0 : size * 0.45 * (1 - Math.exp(-t)) * Math.exp(-t / 5)));
+      const starts = Array.from({ length: s.a }, (_, i) => 4 + i * s.gap), p = plot(0, 45, -85, 35, [44, 14, 350, 205]);
+      const raw = (t) => -70 + starts.reduce((v, q) => v + psp(t - q, 11.5), 0) + psp(t - 4, 11.5) * s.b - psp(t - 4, 8) * s.i;
+      let hit = null;
+      for (let t = 0; t < 45 && hit === null; t += 0.1) if (raw(t) >= -55) hit = t;
+      const spike = (t) => { const q = t - hit; if (q < 0) return raw(t); if (q < 0.7) return -55 + (85 * q) / 0.7; if (q < 2.2) return 30 - (108 * (q - 0.7)) / 1.5; return -70 - 8 * Math.exp(-(q - 2.2) / 3); };
+      const f = hit === null ? raw : spike;
+      const top = Math.max(...Array.from({ length: 451 }, (_, i) => raw(i / 10)));
+      const how = s.i && hit === null ? 'The inhibitory signal (<strong>IPSP</strong>) cancels part of the excitation and keeps the cell below threshold.'
+        : hit === null ? 'Each signal is small and fades within a few milliseconds. Below threshold, nothing travels down the axon.'
+          : s.b ? '<strong>Spatial summation:</strong> signals from different synapses arrive together and add up.' : '<strong>Temporal summation:</strong> the next signal arrives before the last one has faded, so they stack.';
+      return {
+        svg: `${p.axes([0, 10, 20, 30, 40], [-70, -55, 0, 30], 'time (ms)', 'mV at the axon hillock')}<path class="xp-gate" d="M44 ${p.Y(-55)}H350"/>${txt(348, p.Y(-55) - 5, 'threshold', 'xp-small', 'end')}
+          ${line(p.fn(f, 450), hit === null ? 'var(--blue)' : 'var(--accent)')}`,
+        read: `${facts([['Highest point', hit === null ? `${n0(top)} mV` : 'reached −55 mV'], ['Result', hit === null ? 'no action potential' : 'action potential']])}<p>${how}</p>`
+      };
+    }
+  },
+
+  heat: {
+    no: '03', title: 'Can the body keep up with the heat?', h: 262,
+    task: 'Set air to 36 °C and run. Then raise the humidity and watch sweat stop working.',
+    presets: [['Comfortable room', { t: 24, rh: 50, wind: 0, work: 100 }], ['Run on a humid day', { t: 33, rh: 85, wind: 0, work: 600 }], ['Hot, dry and windy', { t: 42, rh: 15, wind: 1, work: 100 }], ['Cold wind', { t: 2, rh: 60, wind: 1, work: 100 }]],
+    sliders: [['t', 'Air temperature', 0, 46, 1, v => `${v} °C`], ['rh', 'Humidity', 5, 100, 5, v => `${v}%`], ['wind', 'Wind', 0, 1, 1, v => (v ? 'breezy' : 'still')], ['work', 'Heat made by the body', 100, 800, 50, v => `${v} W${v === 100 ? ' (rest)' : ''}`]],
+    start: { t: 24, rh: 50, wind: 0, work: 100 },
+    draw(s) {
+      const skin = clamp(33 + (s.t - 24) * 0.12 + (s.work - 100) / 500, 28, 36), hc = s.wind ? 9 : 3.5, A = 1.8 * 0.62;
+      const rad = 4.7 * A * (skin - s.t), conv = hc * A * (skin - s.t), cond = rad * 0.06, need = s.work - rad - conv - cond;
+      const max = Math.max(0, 16.5 * hc * A * (satVP(skin) - (s.rh / 100) * satVP(s.t)) * 1.25);
+      const evap = clamp(Math.max(need, 15), 0, max), left = s.work - rad - conv - cond - evap, perHour = (left * 3600) / (70 * 3490);
+      const shiver = left < -12, rows = [['Radiation', rad], ['Convection', conv], ['Conduction', cond], ['Evaporation', evap]];
+      const span = Math.max(300, ...rows.map(r => Math.abs(r[1]))), x0 = 172, k = 150 / span;
+      const verdict = left > 12 ? `<strong>Heat is building up.</strong> Sweat cannot evaporate fast enough, so core temperature climbs about ${n1(perHour)} °C each hour. This is how heat stroke starts.`
+        : shiver ? '<strong>Losing too much heat.</strong> Skin vessels constrict and shivering must make the missing heat.'
+          : s.t > skin ? '<strong>In balance, but only through sweat.</strong> The air is hotter than skin, so radiation and convection now add heat.' : '<strong>In balance.</strong> Heat made equals heat lost.';
+      return {
+        svg: `${txt(x0, 18, 'heat gained', 'xp-small', 'end')}${txt(x0 + 8, 18, 'heat lost', 'xp-small')}<path class="xp-axis" d="M${x0} 26V214"/>
+          ${rows.map(([t, v], i) => { const y = 36 + i * 45, w = Math.min(150, Math.abs(v) * k); return `${txt(x0 + (v < 0 ? 8 : -8), y + 21, t, 'xp-strong', v < 0 ? 'start' : 'end')}${box(v < 0 ? x0 - w : x0, y, w, 32, v < 0 ? 'var(--red)' : 'var(--blue)')}${w > 50 ? txt(v < 0 ? x0 - w / 2 : x0 + w / 2, y + 21, `${n0(Math.abs(v))} W`, 'xp-small', 'middle') : txt(v < 0 ? x0 - w - 6 : x0 + w + 6, y + 21, `${n0(Math.abs(v))} W`, 'xp-small', v < 0 ? 'end' : 'start')}`; }).join('')}
+          ${txt(180, 246, `Made ${s.work} W  ·  ${left > 12 ? `stored ${n0(left)} W` : shiver ? `missing ${n0(-left)} W` : 'all lost'}`, 'xp-strong', 'middle')}`,
+        read: `<p>${verdict}</p><p class="xp-note">Estimates for a 70 kg adult in light clothes.</p>`
+      };
+    }
+  },
+
+  fever: {
+    no: '03', title: 'Fever or heat stroke?', h: 250,
+    task: 'Slide through a fever. When does the person feel cold while hot?',
+    choices: [['kind', 'Problem', [['fever', 'Fever'], ['stroke', 'Heat stroke']]]],
+    sliders: [['t', 'Time', 0, 12, 0.5, v => `${v} h`]], start: { kind: 'fever', t: 2 },
+    draw(s) {
+      const p = plot(0, 12, 36, 42, [40, 16, 350, 200]), fev = s.kind === 'fever';
+      const set = (t) => (fev && t >= 1 && t < 8 ? 39.5 : 37);
+      const core = fev ? curve([[0, 37], [1, 37], [4, 39.5], [8, 39.5], [11, 37], [12, 37]]) : curve([[0, 37], [1, 37], [5, 41], [12, 41.3]]);
+      const gap = core(s.t) - set(s.t);
+      const say = !fev ? (gap < 0.3 ? 'Core temperature and set point match.' : 'The <strong>set point is still 37 °C</strong>. The body cannot lose heat fast enough. Cooling the person is the treatment. Antipyretics do not help, because the set point never moved.')
+        : gap < -0.3 ? '<strong>Chills.</strong> Pyrogens make PGE₂, which raises the set point. Blood is now “too cold” for the thermostat, so the person shivers and skin vessels constrict.'
+          : gap > 0.3 ? '<strong>The fever breaks.</strong> The set point has fallen back, so the person flushes and sweats.'
+            : s.t >= 4 && s.t < 8 ? '<strong>Plateau.</strong> The set point and core temperature match at a higher level. Antipyretics block PGE₂ and lower the set point.' : 'Core temperature and set point match.';
+      return {
+        svg: `${p.axes([0, 4, 8, 12], [37, 38, 39, 40, 41], 'hours', '°C')}${line(p.pts([[0, 37], ...(fev ? [[1, 37], [1, 39.5], [8, 39.5], [8, 37]] : []), [12, 37]]), 'var(--ochre)', 2.5, '6 5')}${line(p.fn(core), 'var(--red)')}
+          <path class="xp-now" d="M${p.X(s.t)} 16V200"/><circle cx="${p.X(s.t)}" cy="${p.Y(core(s.t))}" r="6" fill="var(--red)"/>
+          ${txt(345, p.Y(fev ? 37.6 : 37.3), 'set point (dashed)', 'xp-small', 'end')}<text x="${fev ? 160 : 210}" y="${p.Y(fev ? 39.9 : 41.55)}" class="xp-small is-on">core temperature</text>`,
+        read: `${facts([['Core', `${n1(core(s.t))} °C`], ['Set point', `${n1(set(s.t))} °C`]])}<p>${say}</p>`
+      };
+    }
+  },
+
+  flow: {
+    no: '04', title: 'What controls blood flow?', h: 215,
+    task: 'Halve the radius. How many times more pressure would you need to get normal flow back?',
+    presets: [['Normal', { r: 100, l: 100, v: 100, p: 100 }], ['Half the radius', { r: 50, l: 100, v: 100, p: 100 }], ['Vasodilated', { r: 120, l: 100, v: 100, p: 100 }], ['Thick blood', { r: 100, l: 100, v: 180, p: 100 }]],
+    sliders: [['r', 'Radius', 50, 140, 5, v => `${v}%`], ['l', 'Length', 50, 200, 10, v => `${v}%`], ['v', 'Blood viscosity', 60, 200, 10, v => `${v}%`], ['p', 'Pressure difference', 50, 200, 10, v => `${v}%`]],
+    start: { r: 100, l: 100, v: 100, p: 100 },
+    draw(s) {
+      const R = (s.l * s.v) / 1e4 / (s.r / 100) ** 4, F = s.p / 100 / R, h = 0.34 * s.r, w = 90 + s.l * 0.9, x = 180 - w / 2, y = 62;
+      const lanes = [-0.66, -0.33, 0, 0.33, 0.66].map(k => { const len = clamp(Math.sqrt(F) * (1 - k * k) * 58, 3, w - 16); return arrow(x + 8, y + k * h, x + 8 + len, y + k * h, 'var(--red)', 2.5); }).join('');
+      const bar = (yy, name, v, col) => `${txt(12, yy + 14, name, 'xp-small')}${box(92, yy, clamp(v, 0.02, 4.6) * 52, 18, col)}${txt(97 + clamp(v, 0.02, 4.6) * 52 - (v > 4 ? 50 : 0), yy + 14, `${v >= 10 ? n0(v) : n1(v)}×`, 'xp-strong')}`;
+      const other = s.r === 100 ? 'Length and viscosity change resistance one for one.' : `Radius counts to the <strong>fourth power</strong>: (${(s.r / 100).toFixed(2)})⁴ = ${((s.r / 100) ** 4).toFixed(2)}.`;
+      return {
+        svg: `<path d="M${x} ${y - h}H${x + w}M${x} ${y + h}H${x + w}" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><rect x="${x}" y="${y - h}" width="${w}" height="${2 * h}" class="xp-blood"/>${lanes}
+          ${bar(140, 'Resistance', R, 'var(--ochre)')}${bar(172, 'Flow', F, 'var(--red)')}<path class="xp-guide" d="M144 134V196"/>${txt(144, 208, 'normal', 'xp-small xp-dim', 'middle')}`,
+        read: `<p>Flow = pressure difference ÷ resistance. ${other}</p><p>Flow is now <strong>${F >= 10 ? n0(F) : F.toFixed(2)}×</strong> normal. To restore it, the pressure difference would have to be ${R >= 10 ? n0(R) : n1(R)}× normal. This is why arterioles control flow by changing radius.</p>`
+      };
+    }
+  },
+
+  pv: {
+    no: '05', title: 'Pressure–volume loop of the left ventricle', h: 270,
+    task: 'Raise afterload, then bring stroke volume back using only contractility.',
+    presets: [['Normal', { edv: 120, ea: 100, c: 100 }], ['More preload', { edv: 150, ea: 100, c: 100 }], ['More afterload', { edv: 120, ea: 160, c: 100 }], ['More contractility', { edv: 120, ea: 100, c: 160 }], ['Failing heart', { edv: 155, ea: 110, c: 45 }]],
+    sliders: [['edv', 'Preload (end-diastolic volume)', 80, 170, 5, v => `${v} mL`], ['ea', 'Afterload', 60, 200, 10, v => `${v}%`], ['c', 'Contractility', 40, 200, 10, v => `${v}%`]],
+    start: { edv: 120, ea: 100, c: 100 },
+    draw(s) {
+      const p = plot(0, 180, 0, 200, [44, 16, 350, 222]), ed = (v) => 1.2 * Math.exp(0.0158 * v);
+      const calc = ({ edv, ea, c }) => { const Es = (2.5 * c) / 100, Ea = (1.43 * ea) / 100, esv = (Ea * edv + Es * 10) / (Es + Ea); return { edv, esv, Es, esp: Ea * (edv - esv), sv: edv - esv }; };
+      const loop = (d) => { const open = d.esp * 0.8, fill = Array.from({ length: 13 }, (_, i) => { const v = d.esv + (d.sv * i) / 12; return [v, ed(v)]; }); const ej = Array.from({ length: 21 }, (_, i) => { const t = i / 20; return [d.edv - d.sv * t, open + (d.esp - open) * t + d.esp * 0.22 * Math.sin(Math.PI * t)]; }); return `${p.pts([...fill, ...ej])}Z`; };
+      const d = calc(s), nrm = calc({ edv: 120, ea: 100, c: 100 }), ef = (d.sv / d.edv) * 100;
+      const say = d.sv > nrm.sv + 2 ? 'The loop is wider, so each beat ejects more.' : d.sv < nrm.sv - 2 ? 'The loop is narrower, so each beat ejects less.' : 'Stroke volume is about normal.';
+      const extra = s.edv > 120 && s.c >= 100 ? ' More filling stretches the muscle and it contracts harder (<strong>Frank–Starling</strong>).' : s.ea > 100 && s.c >= 100 ? ' The ventricle must build more pressure before the aortic valve opens, and more blood is left behind.' : s.c > 100 ? ' The steeper line means a stronger beat at the same volume, so end-systolic volume falls.' : s.c < 100 ? ' A weak ventricle empties poorly, so volume backs up and ejection fraction falls.' : '';
+      return {
+        svg: `${p.axes([0, 50, 100, 150], [0, 50, 100, 150], 'volume in the left ventricle (mL)', 'pressure (mmHg)')}
+          ${line(p.pts([[10, 0], [10 + 190 / d.Es, 190]].map(([v, q]) => (v > 180 ? [180, d.Es * 170] : [v, q]))), 'var(--ochre)', 1.5, '5 4')}${line(loop(nrm), 'var(--ink-muted)', 1.5, '4 4')}${line(loop(d))}
+          <circle cx="${p.X(d.edv)}" cy="${p.Y(ed(d.edv))}" r="5" fill="var(--blue)"/><circle cx="${p.X(d.esv)}" cy="${p.Y(d.esp)}" r="5" fill="var(--red)"/>`,
+        read: `${facts([['Stroke volume', `${n0(d.sv)} mL`], ['End-systolic volume', `${n0(d.esv)} mL`], ['Ejection fraction', `${n0(ef)}%`]])}<p>${say}${extra}</p><p class="xp-key"><i class="is-dash"></i>normal loop</p>`
+      };
+    }
+  },
+
+  wiggers: {
+    no: '05', title: 'One heartbeat, step by step', h: 350,
+    task: 'Find the two short moments when all valves are shut. What does volume do then?',
+    sliders: [['t', 'Time in the beat', 0, 800, 10, v => `${v} ms`]], start: { t: 60 },
+    draw(s) {
+      const lv = curve([[0, 5], [60, 6], [100, 12], [130, 9], [180, 80], [290, 120], [430, 95], [500, 8], [560, 3], [800, 5]]);
+      const ao = curve([[0, 84], [180, 80], [295, 119], [425, 97], [450, 92], [475, 98], [800, 84]]);
+      const la = curve([[0, 5], [70, 9], [120, 5], [160, 8], [200, 3], [480, 10], [530, 5], [800, 5]]);
+      const vol = curve([[0, 105], [50, 107], [115, 120], [180, 120], [320, 65], [430, 50], [500, 50], [620, 92], [800, 105]]);
+      const ecg = curve([[0, 0], [20, 0], [50, 0.18], [80, 0], [108, 0], [115, -0.12], [128, 1], [142, -0.25], [152, 0], [300, 0], [370, 0.32], [430, 0], [800, 0]]);
+      const P = [[0, 50, 'Ventricles relaxed', 'Mitral valve open. Most of the blood has already run in passively.', 1, 0], [50, 120, 'Atrial contraction', 'The P wave fires the atria. They add the last part of the filling.', 1, 0], [120, 180, 'Isovolumetric contraction', 'The QRS fires the ventricles. Pressure shuts the mitral valve (<strong>first heart sound</strong>). Both valves are shut, so volume cannot change.', 0, 0], [180, 430, 'Ejection', 'Ventricular pressure passes aortic pressure and the aortic valve opens. Volume falls from about 120 to 50 mL.', 0, 1], [430, 500, 'Isovolumetric relaxation', 'After the T wave the ventricle relaxes and the aortic valve shuts (<strong>second heart sound</strong>). Both valves are shut again.', 0, 0], [500, 801, 'Filling', 'Ventricular pressure drops below atrial pressure, the mitral valve opens and blood rushes in.', 1, 0]];
+      const ph = P.find(q => s.t >= q[0] && s.t < q[1]), b = (a, c, y0, y1) => plot(0, 800, y0, y1, [44, a, 350, c]);
+      const p1 = b(20, 150, 0, 130), p2 = b(178, 240, 40, 130), p3 = b(262, 308, -0.35, 1.1), x = p1.X(s.t);
+      return {
+        svg: `<rect x="${p1.X(ph[0])}" y="16" width="${p1.X(Math.min(800, ph[1])) - p1.X(ph[0])}" height="296" class="xp-phase is-on"/>
+          ${p1.axes([], [0, 40, 80, 120], '', '')}${line(p1.fn(ao, 200), 'var(--red)', 2.5)}${line(p1.fn(lv, 200), 'var(--accent)')}${line(p1.fn(la, 200), 'var(--blue)', 2)}
+          ${txt(344, 52, 'aorta', 'xp-small is-on', 'end')}${txt(228, 118, 'left ventricle', 'xp-small xp-strong', 'middle')}<text x="344" y="${p1.Y(14)}" text-anchor="end" class="xp-small" style="fill:var(--blue)">left atrium</text>${txt(50, 14, 'pressure (mmHg)', 'xp-small')}
+          ${p2.axes([], [50, 120], '', '')}${line(p2.fn(vol, 200), 'var(--violet)', 2.5)}${txt(50, 172, 'ventricular volume (mL)', 'xp-small')}
+          ${line(p3.fn(ecg, 400), 'var(--ink-primary)', 2)}${txt(50, 258, 'ECG', 'xp-small')}
+          ${[[128, 'S1'], [440, 'S2']].map(([t, n]) => `<path d="M${p1.X(t)} 318v12" stroke="var(--ochre)" stroke-width="5" stroke-linecap="round"/>${txt(p1.X(t) + 8, 330, n, 'xp-small xp-strong')}`).join('')}${txt(44, 330, 'sounds', 'xp-small')}
+          <path class="xp-now" d="M${x} 16V312"/>`,
+        read: `${facts([['Phase', `<strong>${ph[2]}</strong>`], ['Mitral valve', ph[4] ? 'open' : 'shut'], ['Aortic valve', ph[5] ? 'open' : 'shut'], ['Volume', `${n0(vol(s.t))} mL`]])}<p>${ph[3]}</p>`
+      };
+    }
+  },
+
+  fluid: {
+    no: '06', title: 'Where does the added fluid go?', h: 268,
+    task: 'Add pure water, then press “Water has moved”. Which box grew more, and why?',
+    presets: [['2 L isotonic saline', { v: 2, o: 300 }], ['2 L pure water', { v: 2, o: 0 }], ['1 L 3% saline', { v: 1, o: 1026 }], ['Lose 3 L of sweat', { v: -3, o: 100 }], ['Lose 3 L of diarrhea', { v: -3, o: 300 }]],
+    choices: [['step', 'Show', [['1', 'Just added'], ['2', 'Water has moved']]]],
+    sliders: [['v', 'Volume gained or lost', -3, 3, 0.5, v => `${v > 0 ? '+' : ''}${String(v).replace('-', '−')} L`], ['o', 'Solute in that fluid', 0, 1026, 2, v => `${v} mOsm/L`]],
+    start: { v: 2, o: 0, step: '2' },
+    draw(s) {
+      const E0 = 14, I0 = 28, O = 300, ecfS = E0 * O + s.v * s.o, tot = (ecfS + I0 * O) / (E0 + I0 + s.v), moved = s.step === '2';
+      const I = moved ? (I0 * O) / tot : I0, E = E0 + I0 + s.v - I, oI = moved ? tot : O, oE = moved ? tot : ecfS / E;
+      const k = 7.2, m = 226, base = 214, h = (o) => o * 0.52, dI = I - I0, dE = E - E0;
+      const sh = (d) => (Math.abs(d) < 0.05 ? 'no change' : `${d > 0 ? '+' : ''}${n1(d)} L`);
+      const say = !moved ? 'The fluid enters the extracellular space first. Water has not crossed the cell membranes yet.' : tot < 298 ? 'The extracellular fluid was diluted, so water moved <strong>into cells</strong> until both sides matched. Cells swell. In the brain this is dangerous.' : tot > 302 ? 'The extracellular fluid became more concentrated, so water moved <strong>out of cells</strong>. Cells shrink.' : 'The fluid has the same osmolarity as the body, so there is no pull on water. All of it stays <strong>outside cells</strong>.';
+      return {
+        svg: `${box(m - I * k, base - h(oI), I * k, h(oI), 'var(--blue)')}${box(m, base - h(oE), E * k, h(oE), 'var(--red)')}
+          <path d="M${m - I0 * k} ${base - h(O)}H${m + E0 * k}V${base}H${m - I0 * k}ZM${m} ${base - h(O)}V${base}" fill="none" stroke="var(--ink-primary)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          ${txt(m - 90, base - 70, 'Inside cells', 'xp-strong', 'middle')}${txt(m - 90, base - 52, `${n1(I)} L`, '', 'middle')}${txt(m + 52, base - 70, 'Outside', 'xp-strong', 'middle')}${txt(m + 52, base - 52, `${n1(E)} L`, '', 'middle')}
+          ${moved && Math.abs(dI) > 0.05 ? arrow(dI > 0 ? m + 26 : m - 26, base - 22, dI > 0 ? m - 26 : m + 26, base - 22, 'var(--ink-primary)', 4) : ''}
+          ${txt(180, 238, 'width = volume, height = osmolarity', 'xp-small', 'middle')}${txt(180, 256, 'dashed line = before', 'xp-small xp-dim', 'middle')}`,
+        read: `${facts([['Inside cells', sh(dI)], ['Outside cells', sh(dE)], ['Osmolarity', moved ? `${n0(tot)} mOsm/L` : `${n0(oE)} outside, 300 inside`]])}<p>${say}</p>`
+      };
+    }
+  },
+
+  gfr: {
+    no: '07', title: 'Squeeze the arterioles, change the GFR', h: 250,
+    task: 'Lower blood pressure to 82, then restore GFR using only the efferent arteriole.',
+    presets: [['Normal', { a: 100, e: 100, map: 90 }], ['Afferent constricts', { a: 95, e: 100, map: 90 }], ['Efferent constricts', { a: 100, e: 95, map: 90 }], ['Afferent dilates', { a: 104, e: 100, map: 90 }]],
+    sliders: [['a', 'Afferent arteriole radius', 92, 110, 1, v => `${v}%`], ['e', 'Efferent arteriole radius', 88, 110, 1, v => `${v}%`], ['map', 'Mean arterial pressure', 75, 110, 1, v => `${v} mmHg`]],
+    start: { a: 100, e: 100, map: 90 },
+    draw(s) {
+      const Ra = 35 / (s.a / 100) ** 4, Re = 40 / (s.e / 100) ** 4, q = (s.map - 15) / (Ra + Re), pgc = s.map - q * Ra, rpf = 625 * q;
+      let gfr = 125; for (let i = 0; i < 60; i++) { const on = 25 + 25 * clamp(gfr / rpf, 0, 0.7); gfr = gfr * 0.6 + 0.4 * Math.max(0, 12.5 * (pgc - 15 - on)); }
+      const ff = gfr / rpf, ra = 11 + (s.a - 100) * 0.6, re = 9 + (s.e - 100) * 0.6, g = clamp(gfr / 125, 0, 2);
+      return {
+        svg: `<circle cx="180" cy="92" r="62" fill="color-mix(in srgb, var(--ochre) 12%, var(--bg-sheet))" stroke="var(--ochre)" stroke-width="2"/>
+          <path d="M20 92H122" stroke="var(--red)" stroke-width="${2 * ra}"/><path d="M238 92H340" stroke="color-mix(in srgb, var(--red) 65%, var(--blue))" stroke-width="${2 * re}"/>
+          <path d="M122 92C130 52 150 60 158 92S182 132 194 92S226 62 238 92M122 92C136 128 154 118 166 92S196 50 210 92S230 118 238 92" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/>
+          ${[150, 180, 210].map(x => (g > 0.04 ? arrow(x, 138, x, 138 + 10 + 22 * g, 'var(--accent)', 2 + 2.5 * g) : '')).join('')}
+          ${txt(66, 60, 'afferent', 'xp-small xp-strong', 'middle')}${txt(296, 60, 'efferent', 'xp-small xp-strong', 'middle')}${txt(180, 22, `glomerular pressure ${n0(pgc)} mmHg`, 'xp-small xp-strong', 'middle')}
+          ${txt(180, 214, `GFR ${n0(gfr)} mL/min`, 'xp-strong', 'middle')}${txt(180, 234, 'filtered fluid enters the tubule', 'xp-small xp-dim', 'middle')}`,
+        read: `${facts([['GFR', `${n0(gfr)} mL/min`], ['Renal plasma flow', `${n0(rpf)} mL/min`], ['Filtration fraction', `${n0(ff * 100)}%`]])}<p>${s.e < 100 && s.a >= 100 ? 'Narrowing the exit holds pressure inside the glomerulus. GFR is protected while plasma flow falls. Angiotensin II does this.' : s.a < 100 ? 'Narrowing the entrance lowers both flow and glomerular pressure, so GFR falls.' : s.a > 100 ? 'Widening the entrance raises both flow and glomerular pressure, so GFR rises.' : 'Glomerular pressure pushes fluid out. Capsule pressure and plasma proteins push back.'}</p><p class="xp-note">The kidney’s own autoregulation is switched off here, so you can see each vessel act alone.</p>`
+      };
+    }
+  },
+
+  starling: {
+    no: '07', title: 'Why does tissue swell?', h: 262,
+    presetLabel: 'Choose a cause', task: 'Name the changed force before you read the explanation.',
+    presets: [['Normal', { pc: 0, al: 100, lk: 0, ly: 100 }], ['Heart failure', { pc: 10, al: 100, lk: 0, ly: 100 }], ['Low albumin', { pc: 0, al: 55, lk: 0, ly: 100 }], ['Inflammation', { pc: 0, al: 100, lk: 60, ly: 100 }], ['Blocked lymphatics', { pc: 0, al: 100, lk: 0, ly: 10 }]],
+    sliders: [['pc', 'Rise in capillary pressure', 0, 15, 1, v => `+${v} mmHg`], ['al', 'Plasma albumin', 40, 120, 5, v => `${v}%`], ['lk', 'Protein leak through the wall', 0, 80, 10, v => `${v}%`], ['ly', 'Lymph drainage', 0, 100, 10, v => `${v}%`]],
+    start: { pc: 0, al: 100, lk: 0, ly: 100 },
+    draw(s) {
+      const pi = (25 * s.al) / 100, pull = (pi - 3) * (1 - s.lk / 100) - s.lk * 0.03, P = (x) => 35 - 20 * x + s.pc, net = (x) => P(x) - pull;
+      const total = Array.from({ length: 41 }, (_, i) => net(i / 40)).reduce((a, b) => a + b) / 41 - 3 * (s.ly / 100), swell = clamp(total, 0, 16);
+      const why = [s.pc > 0 && 'higher <strong>capillary hydrostatic pressure</strong> pushes more out (heart failure, vein blockage)', s.al < 90 && 'less albumin means a weaker <strong>oncotic pull</strong> back in (liver disease, nephrotic syndrome)', s.lk > 0 && 'a <strong>leaky wall</strong> lets protein out, which drags water with it', s.ly < 90 && 'fluid and protein are <strong>not drained</strong> by lymph'].filter(Boolean);
+      return {
+        svg: `<rect x="20" y="${150 - swell * 2.2}" width="320" height="${58 + swell * 4.4}" rx="14" fill="color-mix(in srgb, var(--blue) ${6 + swell * 2}%, var(--bg-sheet))" stroke="var(--blue)" stroke-dasharray="4 4"/>
+          <rect x="20" y="84" width="320" height="40" fill="color-mix(in srgb, var(--red) 20%, var(--bg-sheet))"/><path d="M20 84H340M20 124H340" stroke="var(--red)" stroke-width="4" ${s.lk ? 'stroke-dasharray="20 9"' : ''}/>
+          ${txt(28, 108, 'arteriole end', 'xp-small')}${txt(332, 108, 'venule end', 'xp-small', 'end')}
+          ${[0.05, 0.28, 0.5, 0.72, 0.95].map(x => { const v = net(x), L = clamp(Math.abs(v) * 2, 4, 42), X = 34 + x * 292; return v > 0 ? arrow(X, 130, X, 130 + L, 'var(--red)', 3) : arrow(X, 130 + L, X, 130, 'var(--blue)', 3); }).join('')}
+          ${txt(180, 24, 'red: fluid pushed out', 'xp-small is-on', 'middle')}<text x="180" y="42" text-anchor="middle" class="xp-small" style="fill:var(--blue)">blue: fluid pulled back in</text>
+          ${txt(180, 250, swell > 1 ? 'fluid collects: edema' : 'lymph clears the small surplus', 'xp-strong', 'middle')}`,
+        read: `${facts([['Push out, arteriole end', `${n0(P(0))} mmHg`], ['Push out, venule end', `${n0(P(1))} mmHg`], ['Net pull back in', `${n0(pull)} mmHg`]])}<p>${why.length ? `Here, ${why.join(', and ')}.` : 'Hydrostatic pressure falls along the capillary. Oncotic pull stays the same. So fluid leaves at the start and returns at the end.'}</p>`
+      };
+    }
+  },
+
+  adh: {
+    no: '07', title: 'ADH sets the final urine', h: 270,
+    task: 'Remove ADH. Which parts of the tubule do not change at all?',
+    presets: [['Dehydrated', { adh: 100 }], ['Usual day', { adh: 45 }], ['Drank 2 L of water', { adh: 5 }], ['Diabetes insipidus', { adh: 0 }]],
+    sliders: [['adh', 'ADH level', 0, 100, 5, v => `${v}%`]], start: { adh: 45 },
+    draw(s) {
+      const a = s.adh / 100, dct = 100 + 190 * Math.sqrt(a) * (a > 0.02 ? 1 : 0), u = 60 + (1200 - 60) * a ** 1.3, seg5 = [['Proximal', 300, 300], ['Loop, down', 300, 1200], ['Loop, up', 1200, 100], ['Distal', 100, dct], ['Collecting duct', dct, u]];
+      const p = plot(0, 5, 0, 1250, [46, 16, 350, 206]), vol = 650 / u;
+      return {
+        svg: `${p.axes([], [0, 300, 600, 900, 1200], '', 'mOsm/L in the tubule')}${line(`M46 ${p.Y(300)}H350`, 'var(--ochre)', 1.5, '5 4')}${txt(60, p.Y(300) - 6, 'same as blood', 'xp-small')}
+          ${seg5.map(([t, y0, y1], i) => `${line(p.pts([[i, y0], [i + 1, y1]]), i > 2 ? 'var(--accent)' : 'var(--ink-muted)', i > 2 ? 4 : 3)}${i ? `<path class="xp-guide" d="M${p.X(i)} 16V206"/>` : ''}${t.split(/,? /).map((w, j) => txt(p.X(i + 0.5), 222 + j * 14, w, 'xp-small', 'middle')).join('')}`).join('')}
+          <circle cx="${p.X(5)}" cy="${p.Y(u)}" r="6" fill="var(--accent)"/>${txt(180, 264, `Urine: ${n0(u)} mOsm/L, about ${vol < 1 ? vol.toFixed(1) : n1(vol)} L a day`, 'xp-strong', 'middle')}`,
+        read: `<p>${a >= 0.7 ? 'ADH puts <strong>aquaporin-2</strong> channels into the collecting duct. Water leaves into the salty medulla, so urine is small in volume and concentrated.' : a <= 0.1 ? 'With little or no ADH the collecting duct is <strong>watertight</strong>. The dilute fluid from the loop passes straight out as a large volume of pale urine.' : 'Some water channels are open, so some water is taken back.'}</p><p>The first three parts do not depend on ADH. The ascending limb pumps out salt but never lets water follow.</p>`
+      };
+    }
+  },
+
+  acid: {
+    no: '08', title: 'Read a blood gas', h: 270,
+    presetLabel: 'Patient', task: 'Name each patient’s disorder from the numbers before reading the answer.',
+    presets: [['Healthy', { c: 40, b: 24 }], ['A: deep, fast breathing', { c: 26, b: 12 }], ['B: days of vomiting', { c: 47, b: 34 }], ['C: opioid overdose', { c: 70, b: 27 }], ['D: panic attack', { c: 24, b: 22 }], ['E: long-term COPD', { c: 60, b: 31 }]],
+    sliders: [['c', 'PaCO₂ (set by the lungs)', 15, 85, 1, v => `${v} mmHg`], ['b', 'HCO₃⁻ (set by the kidneys)', 6, 44, 1, v => `${v} mM`]],
+    start: { c: 40, b: 24 },
+    draw(s) {
+      const ph = 6.1 + Math.log10(s.b / (0.03 * s.c)), p = plot(7, 7.8, 4, 46, [44, 16, 350, 222]), lowC = s.c < 35, hiC = s.c > 45, lowB = s.b < 22, hiB = s.b > 26;
+      const acid = ph < 7.35, alk = ph > 7.45; let dx, why;
+      if (acid && hiC && lowB) { dx = 'Mixed acidosis'; why = 'Both numbers push toward acid.'; }
+      else if (alk && lowC && hiB) { dx = 'Mixed alkalosis'; why = 'Both numbers push toward alkali.'; }
+      else if (acid && lowB) { dx = `Metabolic acidosis${lowC ? ' with breathing compensation' : ''}`; why = `Low HCO₃⁻ explains the acid pH. Expected PaCO₂ is 1.5 × ${s.b} + 8 = ${n0(1.5 * s.b + 8)} ± 2.`; }
+      else if (acid && hiC) { dx = `Respiratory acidosis${hiB ? ' with renal compensation' : ''}`; why = 'High PaCO₂ explains the acid pH. The kidneys need days to raise HCO₃⁻ fully.'; }
+      else if (alk && hiB) { dx = `Metabolic alkalosis${hiC ? ' with breathing compensation' : ''}`; why = 'High HCO₃⁻ explains the alkaline pH. Slower breathing keeps CO₂.'; }
+      else if (alk && lowC) { dx = `Respiratory alkalosis${lowB ? ' with renal compensation' : ''}`; why = 'Low PaCO₂ explains the alkaline pH.'; }
+      else if ((hiC && hiB) || (lowC && lowB)) { dx = 'Near-normal pH, but not healthy'; why = 'Both numbers are abnormal and cancel out. Think of a well-compensated or a mixed disorder.'; }
+      else { dx = 'Normal'; why = 'pH follows the ratio HCO₃⁻ : dissolved CO₂, which is normally 20 : 1.'; }
+      return {
+        svg: `<rect x="${p.X(7.35)}" y="16" width="${p.X(7.45) - p.X(7.35)}" height="206" fill="var(--sage)" opacity=".16"/>${p.axes([7.0, 7.2, 7.4, 7.6, 7.8], [10, 24, 40], 'blood pH', 'HCO₃⁻ (mM)')}
+          ${[20, 40, 80].map(c => { const a = []; for (let x = 7; x <= 7.8; x += 0.02) { const y = 0.03 * c * 10 ** (x - 6.1); if (y > 4 && y < 46) a.push([x, y]); } const e = a[a.length - 1]; return `${line(p.pts(a), c === 40 ? 'var(--ochre)' : 'var(--ink-muted)', c === 40 ? 2 : 1.3, c === 40 ? '' : '4 4')}${txt(Math.min(p.X(e[0]), 346), p.Y(e[1]) + (e[1] > 44 ? 12 : -8), `CO₂ ${c}`, 'xp-small', 'end')}`; }).join('')}
+          <circle cx="${p.X(clamp(ph, 7, 7.8))}" cy="${p.Y(s.b)}" r="8" fill="var(--accent)" stroke="var(--bg-sheet)" stroke-width="2"/>`,
+        read: `${facts([['pH', `${ph.toFixed(2)} (${acid ? 'acid' : alk ? 'alkaline' : 'normal'})`], ['HCO₃⁻ : CO₂', `${n0(s.b / (0.03 * s.c))} : 1`]])}<details class="xp-answer"><summary>Show the diagnosis</summary><p><strong>${dx}.</strong> ${why}</p></details>`
+      };
+    }
+  },
+
+  lungs: {
+    no: '09', title: 'The pressures in one breath', h: 300,
+    task: 'Find the moments when alveolar pressure is zero. Is air moving then?',
+    choices: [['hole', 'Chest wall', [['no', 'Intact'], ['yes', 'Punctured']]]],
+    sliders: [['t', 'Time in the breath', 0, 4, 0.1, v => `${v.toFixed(1)} s`]], start: { t: 1, hole: 'no' },
+    draw(s) {
+      const hole = s.hole === 'yes', insp = s.t < 2, vol = (t) => (hole ? 0 : t < 2 ? 0.5 * (1 - Math.cos((Math.PI * t) / 2)) / 2 : 0.5 * (1 + Math.cos((Math.PI * (t - 2)) / 2)) / 2);
+      const alv = (t) => (hole ? 0 : t < 2 ? -Math.sin((Math.PI * t) / 2) : Math.sin((Math.PI * (t - 2)) / 2)), ppl = (t) => (hole ? 0 : -5 - 6 * vol(t) + alv(t) * 0.5);
+      const p = plot(0, 4, -9, 2, [40, 20, 350, 168]), q = plot(0, 4, 0, 0.6, [40, 200, 350, 256]), tp = alv(s.t) - ppl(s.t);
+      const edge = Math.abs(alv(s.t)) < 0.08;
+      return {
+        svg: `${p.axes([], [-8, -5, 0], '', '')}${txt(46, 14, 'pressure compared with air (cm H₂O)', 'xp-small')}${line(p.fn(alv), 'var(--blue)')}${line(p.fn(ppl), 'var(--red)')}
+          <text x="346" y="${p.Y(hole ? 0.7 : 1.25)}" text-anchor="end" class="xp-small" style="fill:var(--blue)">in the alveoli</text>${hole ? '' : txt(346, p.Y(-4.2), 'in the pleural space', 'xp-small is-on', 'end')}
+          ${q.axes([0, 1, 2, 3, 4], [], 'seconds', '')}${line(q.fn(vol), 'var(--accent)')}${txt(46, 194, 'air added to the lungs (L)', 'xp-small')}${hole ? '' : `<path class="xp-guide" d="M${p.X(2)} 20V256"/>`}
+          <path class="xp-now" d="M${p.X(s.t)} 20V256"/>`,
+        read: `${facts([['Alveoli', `${n1(alv(s.t))} cm H₂O`], ['Pleural space', `${n1(ppl(s.t))} cm H₂O`], ['Transpulmonary', `${n1(tp)} cm H₂O`]])}<p>${hole ? 'Air enters the pleural space, so its pressure rises to zero. Nothing holds the lung open any more and it recoils: <strong>pneumothorax</strong>.' : edge ? 'Alveolar pressure equals air pressure, so <strong>no air is moving</strong>.' : insp ? 'The chest expands, pleural pressure drops, the lung is pulled open and alveolar pressure goes <strong>below</strong> air pressure. Air flows in.' : 'The lung recoils and squeezes the alveoli <strong>above</strong> air pressure. Air flows out.'}</p>`
+      };
+    }
+  },
+
+  laplace: {
+    no: '09', title: 'Why small alveoli need surfactant', h: 240,
+    task: 'Remove surfactant and compare the two pressures.',
+    choices: [['surf', 'Surfactant', [['yes', 'Present'], ['no', 'Missing']]]],
+    sliders: [['r', 'Radius of the small alveolus', 30, 100, 5, v => `${v} µm`]], start: { surf: 'no', r: 50 },
+    draw(s) {
+      const has = s.surf === 'yes', T = (r) => (has ? 0.25 * r : 50), P = (r) => (2 * T(r)) / r * 7.5, a = P(s.r), b = P(100), same = Math.abs(a - b) < 0.3, r1 = s.r * 0.58, r2 = 58;
+      return {
+        svg: `<path d="M180 14V60M180 60L${100} 100M180 60L${262} 88" stroke="var(--blue)" stroke-width="12" stroke-linecap="round" fill="none" opacity=".45"/>
+          ${[[96, 130, r1, a, `${s.r} µm`], [264, 130, r2, b, '100 µm']].map(([x, y, r, v, n]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="color-mix(in srgb, var(--blue) 16%, var(--bg-sheet))" stroke="${has ? 'var(--ochre)' : 'var(--red)'}" stroke-width="4"/>${txt(x, y + 5, n1(v), 'xp-strong', 'middle')}${txt(x, 212, n, 'xp-small', 'middle')}`).join('')}
+          ${same ? '' : arrow(128, 74, 232, 74, 'var(--ink-primary)', 4)}${txt(180, 232, 'pressure needed to stay open (mmHg)', 'xp-small xp-dim', 'middle')}`,
+        read: `<p>Law of Laplace: <strong>P = 2T ÷ r</strong>. T is surface tension and r is radius.</p><p>${same ? (has ? 'Surfactant molecules crowd together in the small alveolus and lower its tension more. Both pressures match, so both stay open.' : 'The two alveoli are the same size, so the pressures match.') : `The small alveolus needs ${n1(a / b)}× the pressure. Its air empties into the large one and it <strong>collapses</strong>. Premature babies who lack surfactant have this problem.`}</p>`
+      };
+    }
+  },
+
+  spiro: {
+    no: '10', title: 'Read a spirometry trace', h: 300,
+    task: 'Both diseases lower FEV₁. Which number tells them apart?',
+    choices: [['d', 'Lungs', [['n', 'Healthy'], ['o', 'Obstructive'], ['r', 'Restrictive']]]], start: { d: 'o' },
+    draw(s) {
+      const D = { n: [5, 0.8, 1.2, 'Healthy', 'Most of the air is out within one second.'], o: [3.6, 0.5, 3, 'Obstructive (asthma, COPD)', 'Narrow airways let air out <strong>slowly</strong>. Air is trapped, so residual volume rises.'], r: [3, 0.87, 0.8, 'Restrictive (fibrosis)', 'Stiff lungs <strong>hold less</strong>, but airways are open. FEV₁ and FVC fall together, so the ratio stays normal or rises.'] };
+      const p = plot(0, 6, 0, 5.5, [40, 16, 236, 236]), f = (k) => (t) => D[k][0] * (1 - Math.exp(t * Math.log(1 - D[k][1]))), [fvc, ra, rv, , say] = D[s.d], f1 = fvc * ra, Y = (v) => 236 - v * 33;
+      return {
+        svg: `${p.axes([0, 1, 2, 4, 6], [1, 3, 5], 'seconds', 'litres breathed out')}${s.d === 'n' ? '' : line(p.fn(f('n')), 'var(--ink-muted)', 1.5, '4 4')}${line(p.fn(f(s.d)))}
+          <path class="xp-gate" d="M${p.X(1)} 236V${p.Y(f1)}H40"/><circle cx="${p.X(1)}" cy="${p.Y(f1)}" r="6" fill="var(--ochre)"/>${txt(p.X(1) + 10, p.Y(f1) + 14, 'FEV₁', 'xp-small xp-strong')}
+          ${box(266, Y(rv), 70, rv * 33, 'var(--red)')}${box(266, Y(rv + fvc), 70, fvc * 33, 'var(--accent)')}${txt(301, Y(rv / 2) + 4, `RV ${n1(rv)}`, 'xp-small', 'middle')}${txt(301, Y(rv + fvc / 2) + 4, `FVC ${n1(fvc)}`, 'xp-small', 'middle')}${txt(301, 252, 'lung size (L)', 'xp-small', 'middle')}`,
+        read: `${facts([['FEV₁', `${n1(f1)} L`], ['FVC', `${n1(fvc)} L`], ['FEV₁ ÷ FVC', `<strong>${n0(ra * 100)}%</strong>`]])}<p>${say}</p>${s.d === 'n' ? '' : '<p class="xp-key"><i class="is-dash"></i>healthy trace</p>'}`
+      };
+    }
+  },
+
+  o2: {
+    no: '10', title: 'How much oxygen does blood let go?', h: 290,
+    task: 'Make the muscle hot and acidic. How much more oxygen is unloaded?',
+    presets: [['At rest', { ph: 7.4, t: 37, d: 5, pt: 40 }], ['Working muscle', { ph: 7.2, t: 39.5, d: 5, pt: 25 }], ['High altitude, days', { ph: 7.44, t: 37, d: 8, pt: 40 }], ['Stored blood', { ph: 7.4, t: 37, d: 1, pt: 40 }]],
+    sliders: [['ph', 'pH of the blood', 7, 7.7, 0.02, v => v.toFixed(2)], ['t', 'Temperature', 33, 42, 0.5, v => `${v} °C`], ['d', '2,3-BPG', 0, 10, 1, v => `${v} mM`], ['pt', 'PO₂ in the tissue', 10, 60, 1, v => `${v} mmHg`]],
+    start: { ph: 7.4, t: 37, d: 5, pt: 40 },
+    draw(s) {
+      const p50 = 26.8 * 10 ** (0.48 * (7.4 - s.ph) + 0.024 * (s.t - 37)) * (1 + 0.065 * (s.d - 5)), sat = (q) => (100 * q ** 2.7) / (q ** 2.7 + p50 ** 2.7), base = (q) => (100 * q ** 2.7) / (q ** 2.7 + 26.8 ** 2.7);
+      const p = plot(0, 105, 0, 105, [44, 14, 350, 238]), a = sat(100), v = sat(s.pt), dir = p50 > 27.3 ? 'right' : p50 < 26.3 ? 'left' : '';
+      return {
+        svg: `${p.axes([0, 20, 40, 60, 80, 100], [25, 50, 75, 100], 'PO₂ (mmHg)', '')}${txt(50, 12, '% of hemoglobin carrying O₂', 'xp-small')}<rect x="${p.X(s.pt)}" y="${p.Y(a)}" width="${p.X(100) - p.X(s.pt)}" height="${p.Y(v) - p.Y(a)}" fill="var(--red)" opacity=".14"/>
+          ${line(p.fn(base), 'var(--ink-muted)', 1.5, '4 4')}${line(p.fn(sat))}<circle cx="${p.X(100)}" cy="${p.Y(a)}" r="6" fill="var(--red)"/><circle cx="${p.X(s.pt)}" cy="${p.Y(v)}" r="6" fill="var(--blue)"/>
+          ${txt(p.X(100), p.Y(a) + 20, 'lungs', 'xp-small', 'middle')}${txt(p.X(s.pt) + 10, p.Y(v) + 15, 'tissue', 'xp-small')}${txt(p.X(100) - 6, p.Y((a + v) / 2) + 14, 'unloaded', 'xp-small is-on', 'end')}`,
+        read: `${facts([['P50', `${n0(p50)} mmHg`], ['O₂ unloaded', `<strong>${n0(a - v)}%</strong> of the load`]])}<p>${dir === 'right' ? 'The curve moved <strong>right</strong>: hemoglobin holds O₂ less tightly and gives more to the tissue. CO₂, acid, 2,3-BPG and heat all do this.' : dir === 'left' ? 'The curve moved <strong>left</strong>: hemoglobin holds on more tightly and gives up less.' : 'P50 is the PO₂ at which half the hemoglobin is full. A higher P50 means looser binding.'}</p>`
+      };
+    }
+  },
+
+  gi: {
+    no: '11', title: 'Which hormone answers this meal?', h: 300,
+    task: 'Cover the text. For each stimulus, say the hormone and its job.',
+    choices: [['m', 'What arrives', [['protein', 'Protein in the stomach'], ['acid', 'Acid in the duodenum'], ['fat', 'Fat in the duodenum'], ['sugar', 'Glucose in the duodenum'], ['empty', 'Nothing for hours']]]], start: { m: 'acid' },
+    draw(s) {
+      const M = {
+        protein: ['Gastrin', 'G cells of the stomach', ['stomach'], 'Parietal cells make more <strong>acid</strong> and the stomach churns harder. Once the stomach is very acid, gastrin is switched off.'],
+        acid: ['Secretin', 'S cells of the duodenum', ['pancreas', 'stomach'], 'Pancreatic ducts pour out <strong>bicarbonate</strong> to neutralise the acid. Gastric acid falls.'],
+        fat: ['CCK', 'I cells of the duodenum', ['pancreas', 'gall', 'stomach'], 'The gallbladder squeezes out <strong>bile</strong>, the pancreas adds <strong>enzymes</strong>, and the stomach empties more slowly.'],
+        sugar: ['GIP', 'K cells of the duodenum', ['pancreas'], 'The pancreas releases <strong>insulin</strong> before blood glucose has peaked. GLP-1 does the same.'],
+        empty: ['Motilin and ghrelin', 'duodenum and stomach', ['stomach'], 'Motilin sweeps the empty gut clean. Ghrelin makes you hungry.']
+      }[s.m], on = (k) => M[2].includes(k), col = (k) => (on(k) ? 'var(--accent)' : 'var(--ink-muted)'), src = s.m === 'protein' ? [150, 92] : [176, 190];
+      const shape = (d, k) => `<path d="${d}" fill="color-mix(in srgb, ${col(k)} ${on(k) ? 28 : 8}%, var(--bg-sheet))" stroke="${col(k)}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      return {
+        svg: `${shape('M196 20V48C236 30 262 62 252 104C244 142 204 158 168 148C158 145 150 140 146 134L158 118C186 128 204 112 204 88C204 72 186 66 184 48V20Z', 'stomach')}
+          <path d="M140 128C112 130 104 150 104 180C104 222 126 236 168 232" fill="none" stroke="var(--ochre)" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+          ${shape('M130 196C140 178 168 178 196 178C240 176 280 160 300 166C310 172 300 186 276 192C236 202 196 208 158 212C140 214 126 208 130 196Z', 'pancreas')}${shape('M44 92C60 84 74 98 72 118C70 134 58 142 48 134C36 124 32 100 44 92Z', 'gall')}<path d="M70 126C84 150 92 160 102 172" fill="none" stroke="${col('gall')}" stroke-width="4"/>
+          ${txt(262, 84, 'stomach', 'xp-small')}${txt(56, 78, 'gallbladder', 'xp-small', 'middle')}${txt(250, 222, 'pancreas', 'xp-small')}${txt(56, 206, 'duodenum', 'xp-small', 'middle')}
+          <circle cx="${s.m === 'protein' ? 176 : 106}" cy="${s.m === 'protein' ? 134 : 184}" r="9" fill="var(--ochre)" stroke="var(--bg-sheet)" stroke-width="2"/>${txt(180, 268, M[0], 'xp-strong', 'middle')}${txt(180, 288, `from ${M[1]}`, 'xp-small', 'middle')}`,
+        read: `<p>Released by ${M[1]}: <strong>${M[0]}</strong>.</p><p>${M[3]}</p><p class="xp-key">Lit organs respond to the hormone.</p>`
+      };
+    }
+  },
+
+  cycle: {
+    no: '12', title: 'The menstrual cycle day by day', h: 300,
+    task: 'Stop on day 13. What just changed estrogen from a brake into an accelerator?',
+    sliders: [['d', 'Day', 1, 28, 1, v => `day ${v}`]], start: { d: 13 },
+    draw(s) {
+      const C = { LH: [curve([[1, 9], [10, 13], [12, 24], [13.5, 100], [15, 30], [17, 13], [28, 7]]), 'var(--red)'], FSH: [curve([[1, 24], [4, 30], [11, 14], [13.5, 48], [15.5, 16], [24, 8], [28, 22]]), 'var(--ochre)'], Estrogen: [curve([[1, 8], [7, 18], [12.5, 92], [15, 34], [21, 58], [28, 8]]), 'var(--blue)'], Progesterone: [curve([[1, 3], [14, 5], [21, 88], [24, 74], [28, 4]]), 'var(--violet)'] };
+      const p = plot(1, 28, 0, 105, [20, 44, 350, 214]), lining = curve([[1, 20], [5, 5], [14, 24], [22, 34], [28, 30]]), x = p.X(s.d);
+      const P = s.d <= 5 ? ['Menstruation', 'Progesterone has fallen, so the lining is shed. FSH rises and a new group of follicles starts to grow.'] : s.d <= 11 ? ['Follicular phase', 'The leading follicle makes estrogen, which rebuilds the lining. Moderate estrogen <strong>holds back</strong> FSH and LH (negative feedback).'] : s.d <= 13 ? ['LH surge', 'Estrogen has been high for about two days. It now <strong>drives</strong> LH up (positive feedback).'] : s.d === 14 ? ['Ovulation', 'The LH surge makes the follicle release its egg.'] : s.d <= 25 ? ['Luteal phase', 'The empty follicle becomes the <strong>corpus luteum</strong>. Its progesterone keeps the lining ready, holds back FSH and LH, and warms the body slightly.'] : ['Late luteal phase', 'Without pregnancy the corpus luteum dies. Progesterone falls and the next period begins.'];
+      return {
+        svg: `${Object.entries(C).map(([n, [, c]], i) => `<rect x="${[20, 74, 136, 222][i]}" y="14" width="12" height="4" fill="${c}"/>${txt([36, 90, 152, 238][i], 20, n, 'xp-small')}`).join('')}<path class="xp-axis" d="M20 44V214H350"/>${Object.values(C).map(([f, c]) => line(p.fn(f, 160), c, 2.5)).join('')}
+          <path d="${p.pts([])}M20 262${Array.from({ length: 55 }, (_, i) => `L${p.X(1 + i / 2).toFixed(1)} ${(262 - lining(1 + i / 2)).toFixed(1)}`).join('')}L350 262Z" fill="color-mix(in srgb, var(--red) 35%, var(--bg-sheet))"/>${txt(24, 276, 'uterine lining', 'xp-small')}${[7, 14, 21, 28].map(d => txt(p.X(d), 276, d === 28 ? '28' : String(d), 'xp-small xp-dim', d === 28 ? 'end' : 'middle')).slice(1).join('')}
+          <path class="xp-now" d="M${x} 36V262"/>`,
+        read: `${facts([['Phase', `<strong>${P[0]}</strong>`]])}<p>${P[1]}</p>`
+      };
+    }
+  },
+
+  axis: {
+    no: '12', title: 'Where is the fault?', h: 300,
+    task: 'Cover the graph. For each fault, predict which hormones go up and which go down.',
+    choices: [['ax', 'Hormone system', [['thy', 'Thyroid'], ['adr', 'Cortisol']]], ['f', 'Fault', [['ok', 'None'], ['g0', 'Gland fails'], ['p0', 'Pituitary fails'], ['g1', 'Gland overactive'], ['p1', 'Pituitary tumor'], ['pill', 'Long-term tablets']]]], start: { ax: 'thy', f: 'g0' },
+    draw(s) {
+      const N = s.ax === 'thy' ? ['TRH', 'TSH', 'T₃ and T₄', 'Thyroid', 'thyroid hormone', 'Hashimoto disease', 'Graves disease'] : ['CRH', 'ACTH', 'Cortisol', 'Adrenal cortex', 'steroid', 'Addison disease', 'an adrenal tumor'];
+      const L = { ok: [1, 1, 1], g0: [2, 2, 0], p0: [2, 0, 0], g1: [0, 0, 2], p1: [0, 2, 2], pill: [0, 0, 2] }[s.f], W3 = ['low', 'normal', 'high'], col = ['var(--blue)', 'var(--ink-muted)', 'var(--red)'];
+      const say = { ok: `The final hormone holds back both levels above it: <strong>negative feedback</strong>.`, g0: `The gland itself fails (for example ${N[5]}). With no brake, ${N[1]} climbs. <strong>Low hormone with high ${N[1]} points to the gland.</strong>`, p0: `The gland is healthy but gets no signal. <strong>Low hormone with low ${N[1]} points to the pituitary.</strong>`, g1: `The gland works without orders (for example ${N[6]}). The extra hormone shuts ${N[1]} down.`, p1: `The tumor ignores the brake. <strong>High hormone with high ${N[1]} points to the pituitary.</strong>`, pill: `The tablets act as the brake. The person’s own gland is idle and shrinks, ${s.ax === 'adr' ? 'so stopping steroid tablets suddenly is dangerous.' : 'because TSH is held down.'}` }[s.f];
+      const Y = [22, 112, 202], names = ['Hypothalamus', 'Pituitary', N[3]], bad = { g0: 2, g1: 2, p0: 1, p1: 1 }[s.f];
+      return {
+        svg: `${names.map((n, i) => `${box(40, Y[i], 128, 44, bad === i ? 'var(--ochre)' : 'var(--ink-muted)', bad === i)}${txt(104, Y[i] + 27, n, 'xp-strong', 'middle')}`).join('')}
+          ${[0, 1, 2].map(i => `${arrow(104, Y[i] + 48, 104, Y[i] + (i < 2 ? 84 : 76), col[L[i]], [1.5, 3.5, 7][L[i]])}<text x="188" y="${Y[i] + 72}" class="xp-strong" style="fill:${col[L[i]]}">${N[i]}: ${W3[L[i]]}</text>`).join('')}
+          <path d="M40 260C6 250 6 60 34 46M22 140L34 134" fill="none" stroke="${col[L[2]]}" stroke-width="${[1.2, 2.5, 4.5][L[2]]}" stroke-dasharray="6 5"/>${txt(188, 250, 'dashed: brake', 'xp-small xp-dim')}${s.f === 'pill' ? txt(188, 232, 'from tablets', 'xp-small') : ''}`,
+        read: `<p>${say}</p>`
+      };
+    }
+  }
+};
+
+export function mountModel(el, id) { if (MODELS[id]) build(el, MODELS[id]); }
+export function mountModels(root) { root.querySelectorAll('[data-model]').forEach(el => mountModel(el, el.dataset.model)); }

@@ -128,7 +128,7 @@ export function renderThumbsHtml(all = []) {
   if (!figs.length) return '';
   return `<div class="thumbs">${figs.map(f => `
     <figure class="thumb">
-      <button type="button" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}" aria-label="Enlarge: ${f.caption}"><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${f.caption}" loading="lazy" decoding="async" /></button>
-      <figcaption>${f.caption}</figcaption>
+      <button type="button" data-zoom-src="${f.src}" data-zoom-cap="${f.caption}" aria-label="Enlarge: ${f.caption}"><img src="${f.src}" ${f.w ? `width="${f.w}" height="${f.h}"` : ''} alt="${f.caption}" loading="lazy" decoding="async" /></button>
+      <figcaption>${f.caption}${f.credit ? ` <span class="thumb-credit">${f.href ? `<a href="${f.href}" target="_blank" rel="noopener">${f.credit}</a>` : f.credit}</span>` : ''}</figcaption>
     </figure>`).join('')}</div>`;
 }

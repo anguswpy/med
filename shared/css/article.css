@@ -121,7 +121,7 @@
 /* Slide pictures sit at the right of the text */
 .thumbs { float: right; width: 264px; margin: 4px 0 14px 26px; display: grid; gap: 14px; }
 .thumb { margin: 0; }
-.thumb button { display: block; width: 100%; padding: 0; border: 1px solid var(--border-rule); border-radius: var(--radius-sm); background: #fff; overflow: hidden; cursor: zoom-in; }
+.thumb > button { display: block; width: 100%; padding: 0; border: 1px solid var(--border-rule); border-radius: var(--radius-sm); background: #fff; overflow: hidden; cursor: zoom-in; }
 .thumb img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; }
 .thumb figcaption { margin-top: 6px; font-size: .78rem; line-height: 1.45; color: var(--ink-muted); }
 .article .med-table-wrap, .article .recall, .article .xp, .article .lab-slot { clear: both; }
@@ -299,3 +299,10 @@ path[data-abd].xp-muscle { fill: color-mix(in srgb, var(--red) 12%, var(--bg-she
 }
 @media (pointer: coarse) { .mm-tools .btn { min-height: 44px; } }
 @media print { .mm-tools { display: none; } .mm-stage { break-inside: avoid; } .mm-stage svg { max-height: 235mm; } }
+.xp-task { line-height: 1.55; } .xp-task strong { color: var(--ink-secondary); }
+.xp-answer summary { min-height: 36px; padding: 6px 0; cursor: pointer; color: var(--accent); font-weight: 600; }
+.xp-answer p { margin-top: 4px; }
+.thumb-credit { display: block; font-size: .72rem; color: var(--ink-muted); }
+.thumb-credit a { color: inherit; }
+.lesson-year { margin: -4px 0 14px; font-size: .8rem; color: var(--ink-muted); }
+.note-bullets li.is-step { list-style: none; }

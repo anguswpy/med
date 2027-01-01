@@ -173,7 +173,7 @@ export function renderNotesHtml(sec) {
   });
   return `${sec.intro ? `<p class="sec-intro">${formatStudyText(sec.intro, false)}</p>` : ''}${groups.map(g => `
     ${g.head ? `<h3 class="sec-sub">${g.head}</h3>` : ''}
-    <ul class="note-bullets">${g.items.map(b => `<li>${formatStudyText(b)}</li>`).join('')}</ul>`).join('')}`;
+    <ul class="note-bullets">${g.items.map(b => `<li${/^\*\*\d+\.\*\*/.test(b) ? ' class="is-step"' : ''}>${formatStudyText(b)}</li>`).join('')}</ul>`).join('')}`;
 }
 
 // Tables inside lecture sections (one `table` or several `tables`)

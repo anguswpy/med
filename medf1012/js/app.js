@@ -5,9 +5,11 @@ import { mountShell } from '../../shared/js/shell.js';
 import { LECTURES } from '../data/lectures-index.js';
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
-import { renderStudyView, cleanupStudyView } from './study-view.js';
+import { CHECKS, renderStudyView, cleanupStudyView } from './study-view.js';
+import { mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
+import { mountPath, renderPathHtml } from '../../shared/js/path.js';
 import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
-import { LAB_LIST, mountPhysiologyLab } from './labs-engine.js';
+import { LAB_LIST, labId as resolveLab, mountPhysiologyLab } from './labs-engine.js';
 
 const ALL_IDS = [...MCQS.map(m => m.id), ...SAQS.map(s => s.id)];
 const courseMeta = COURSES.find(c => c.id === 'medf1012');
@@ -47,12 +49,13 @@ function renderOverview() {
     const lItems = [...MCQS.filter(m => m.topicId === l.id), ...SAQS.filter(s => s.topicId === l.id)];
     const lMastered = lItems.filter(i => store.state.cards[i.id]?.s >= 3).length;
     const lMistakes = lItems.filter(i => store.state.mistakes[i.id]).length;
+    const mine = CHECKS.filter(k => k.topic === l.id);
     const pct = lItems.length ? Math.round((lMastered / lItems.length) * 100) : 0;
     return `
     <article class="unit-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <span class="pill pill-accent">${l.num}</span>
-        ${l.labId ? `<span class="pill pill-sage">Lab</span>` : `<span class="mono" style="font-size:.72rem;color:var(--ink-muted)">${l.shortTitle}</span>`}
+        <span class="mono" style="font-size:.72rem;color:var(--ink-muted)">${l.shortTitle}</span>
       </div>
       <h3 class="display" style="margin:2px 0 0;font-size:1.15rem">${l.title}</h3>
       <p style="margin:0;font-size:.84rem;color:var(--ink-secondary)">${l.summary}</p>
@@ -60,6 +63,7 @@ function renderOverview() {
         <div class="ch-mastery-track"><div class="ch-mastery-fill" style="width:${pct}%"></div></div>
         <div class="ch-mastery-meta mono">
           <span>${lMastered}/${lItems.length} mastered</span>
+          <span>${recalledCount(store, mine)}/${mine.length} recalled</span>
           ${lMistakes ? `<span class="ch-mistake-tag">${lMistakes} mistake${lMistakes > 1 ? 's' : ''}</span>` : ''}
         </div>
       </div>
@@ -94,24 +98,41 @@ function renderOverview() {
           </div>
         </div>
       </section>
+      ${renderRecallDueHtml(store, CHECKS)}
+      ${renderPathHtml()}
       <div class="overview-grid">${cardsHtml}</div>
     </div>
   `;
+  const refreshPath = mountPath(main, {
+    store, course: 'medf1012', checks: CHECKS, current: currentLecture,
+    topics: LECTURES.map(t => {
+      const items = [...MCQS, ...SAQS].filter(i => i.topicId === t.id);
+      return {
+        id: t.id, no: Number(t.num), title: t.title, questions: items.length,
+        mastered: items.filter(i => store.state.cards[i.id]?.s >= 3).length,
+        mistakes: items.filter(i => store.state.mistakes[i.id]).length
+      };
+    }),
+    onOpen: (id, section) => { currentLecture = id; switchTab('study', { lecture: id, section }); },
+    onPractice: (id) => switchTab('practice', { topic: id }),
+    onExam: () => switchTab('practice')
+  });
+  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => { shell.updateHud(); refreshPath(); } });
   main.querySelector('#ov-open-labs').addEventListener('click', () => switchTab('labs'));
   main.querySelector('#ov-open-lec').addEventListener('click', () => switchTab('study'));
   main.querySelectorAll('[data-open-lec]').forEach(b => b.addEventListener('click', () => { currentLecture = b.dataset.openLec; switchTab('study'); }));
   main.querySelectorAll('[data-drill-lec]').forEach(b => b.addEventListener('click', () => switchTab('practice', { topic: b.dataset.drillLec })));
 }
 
-function renderLabsHub(labId = LAB_LIST[0].id) {
+function renderLabsHub(wanted = LAB_LIST[0].id) {
   if (activeLabCleanup) { activeLabCleanup(); activeLabCleanup = null; }
-  const active = LAB_LIST.find(l => l.id === labId) ? labId : LAB_LIST[0].id;
+  const active = LAB_LIST.find(l => l.id === resolveLab(wanted))?.id || LAB_LIST[0].id;
   main.innerHTML = `
     <div class="phys-labs-shell">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px">
         <div>
-          <h1 class="display" style="margin:0 0 4px;font-size:1.85rem">Physiology Labs</h1>
-          <p style="margin:0;color:var(--ink-secondary);font-size:.9rem">Interactive curves, pressure-volume loops, fluid shifts &amp; ABG solvers.</p>
+          <h1 class="display" style="margin:0 0 4px;font-size:1.85rem">Physiology models</h1>
+          <p style="margin:0;color:var(--ink-secondary);font-size:.9rem">Every model from the lectures in one place. Each one has a question to answer.</p>
         </div>
         <div class="chapter-pill-rail" role="tablist" aria-label="Physiology Labs" style="max-width:100%;margin-bottom:0">
           ${LAB_LIST.map(l => `<button class="ch-pill ${l.id === active ? 'is-active' : ''}" data-pick-lab="${l.id}"><span class="mono" style="opacity:.75">${l.unit}</span> ${l.title}</button>`).join('')}
@@ -127,6 +148,8 @@ function renderLabsHub(labId = LAB_LIST[0].id) {
     el.classList.toggle('fade-right', el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   };
   if (rail) {
+    const pill = rail.querySelector('.is-active');
+    rail.scrollLeft = pill ? pill.offsetLeft - rail.offsetLeft - (rail.clientWidth - pill.offsetWidth) / 2 : 0;
     syncFade(rail);
     rail.addEventListener('scroll', () => syncFade(rail), { passive: true });
   }
@@ -160,6 +183,7 @@ function switchTab(tab, opts = {}) {
       fromHref: opts.fromHref || null,
       fromLabel: opts.fromLabel || null,
       onSelectLecture: (lid) => { currentLecture = lid; switchTab('study', { lecture: lid }); },
+      onHudUpdate: () => shell.updateHud(),
       onDrillLecture: (lid) => switchTab('practice', { topic: lid }),
       onOpenLab: (labId) => switchTab('labs', { lab: labId })
     });

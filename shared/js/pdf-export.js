@@ -34,7 +34,7 @@ function renderSectionParts(sec, opts) {
       ${sec.figures.map(f => `
         <figure class="pdf-fig">
           <img src="${new URL(f.src, location.href).href}" alt="${f.caption}" />
-          <figcaption>${f.caption}</figcaption>
+          <figcaption>${f.caption}${f.credit ? ` (${f.credit})` : ''}</figcaption>
         </figure>
       `).join('')}
     </div>
