@@ -70,6 +70,7 @@ bridge Blood pressure also depends on how much fluid you have. Next, see where t
 
 ## Reading an ECG [S05 p.31–33]
 > An ECG is the same route seen from the skin. Each bump is one part of the heart changing voltage.
+~model ecg
 ~fig tb_ecg.webp | The waves and intervals of an ECG | OpenStax, CC BY 3.0 | https://commons.wikimedia.org/wiki/File:2022_Electrocardiogram.jpg
 - **P wave**: {{atria depolarize}} (S05 p.32)
 - **QRS complex**: {{ventricles depolarize}}. Atrial repolarization is hidden inside (S05 p.32)
@@ -165,6 +166,7 @@ bridge You can predict where water goes. Next, see how the kidneys, hormones and
 
 ## Tonicity: what happens to the cell [S06 p.36–38]
 > Osmolarity counts everything. A cell only feels what cannot get in, and that needs a second word.
+~model tonic
 ~fig tb_tonicity.webp | Red cells in three solutions | LadyofHats, public domain | https://commons.wikimedia.org/wiki/File:Osmotic_pressure_on_blood_cells_diagram.svg
 % Osmolarity and tonicity (S06 p.37)
 | | Osmolarity | Tonicity

@@ -54,6 +54,7 @@ bridge One neuron can now send a signal. Next, see how thousands of signals are 
 
 ## Equilibrium potential and driving force [S01 p.23–31]
 > K⁺ keeps leaking, yet the cell never runs out. Something must pull it back. This section puts numbers on that tug of war.
+~model nernst
 ### Two forces on every ion
 - **Chemical force**: from high to low **concentration** (S01 p.23)
 - **Electrical force**: toward the **opposite charge** (S01 p.24)

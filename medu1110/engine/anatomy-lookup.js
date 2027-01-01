@@ -39,8 +39,8 @@ export class AnatomyLookup {
   async init() {
     if (this.ready) return;
     const [catRes, ovRes] = await Promise.all([
-      fetch('./data/anatomy-catalog.json'),
-      fetch('./data/mesh-overrides.json')
+      fetch(new URL('../data/anatomy-catalog.json', import.meta.url)),
+      fetch(new URL('../data/mesh-overrides.json', import.meta.url))
     ]);
     this.catalog = await catRes.json();
     this.overrides = await ovRes.json();

@@ -280,6 +280,7 @@ bridge You can spot a patient getting worse. Next: keeping them safe after they 
 
 ## Pulse Sites & Rate Thresholds [Rev. S17 · Exam 25/26 Q13]
 > Use Apical pulse for arrhythmia; Radial/Brachial for routine checks. Normal adult rate is 60–100 bpm.
+~body pulse
 - **Apical pulse**: apex of heart at {{5th intercostal space, just medial to mid-clavicular line}}. Mandatory if {{history of arrhythmia}}.
 - **Peripheral pulse** (8 common sites): {{Brachial}} (medially in antecubital space) & {{Radial}} (thumb side of inner wrist).
 - Normal: {{60–100 bpm}} · Tachycardia: {{> 100 bpm}} · Bradycardia: {{< 60 bpm}}.
@@ -550,6 +551,7 @@ bridge CPR is teamwork under pressure. The last lecture meets the rest of the te
 
 ## High-Quality Chest Compression Numbers & Posture [Rev. S28–S29 · Exam 25/26 Q14]
 > Push fast (100–120/min), push hard (5–6 cm / 2–2.4 in), arms straight vertically, full chest recoil, minimal pauses.
+~body cpr
 ~fig l7-11-high-quality-chest-compression-numbers-p.jpg | Rev. Slide 29 — Proper Hand Position & Vertical Arm Posture
 - Rate: {{100–120 compressions/min}}.
 - Depth: {{at least 2 inches (5 cm)}} but {{not more than 2.4 inches (6 cm)}}.

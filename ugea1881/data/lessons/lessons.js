@@ -163,6 +163,7 @@ bridge Needles are one external treatment. Next: using the hands, to set bones a
 
 ## Acupuncture Practice & Safety Essentials [Wk 10 · Practical]
 > A few points, one sensation to expect and the dangers to avoid.
+~body needle
 - **Deqi** (arrival of qi): soreness, numbness, distension, or heaviness felt at the needling site — distinct from sharp pain.
 - **Classic acupoints**: {{LI4 (Hegu)}} (head/face pain, analgesia), {{ST36 (Zusanli)}} (digestive support, tonifying Qi), {{PC6 (Neiguan)}} (nausea, motion sickness, palpitations), {{SP6 (Sanyinjiao)}} (gynecology, Yin-tonifying), {{GV20 (Baihui)}} (clearing mind, calming Shen).
 - **Moxibustion**: warming acupoints with burning **mugwort (Artemisia)** to expel Cold and invigorate Yang.

@@ -112,6 +112,7 @@ bridge Oxygen is only half of what cells need. Next, see how food gets in.
 
 ## From air to cell in five steps [S10 p.4–10]
 > “Respiration” can mean breathing or what cells do with oxygen. These five steps connect the two.
+~body breathing
 ### The steps
 - **1. Ventilation**: air ⇄ alveoli, by {{bulk flow}} (S10 p.5)
 - **2. Gas exchange**: alveoli ⇄ blood, by {{diffusion}} (S10 p.5)
@@ -156,6 +157,7 @@ bridge Oxygen is only half of what cells need. Next, see how food gets in.
 
 ## How much breath is useful? [S10 p.21–25]
 > Not every mL you breathe reaches the blood. The air that fills the tubes is wasted.
+~model vent
 - **Minute ventilation = rate × tidal volume**: 12 × 500 = **6000 mL/min** (S10 p.21)
 - **Dead space**: air that does no exchange. The conducting airways hold about {{150 mL}} (S10 p.22)
 - **Alveolar ventilation = rate × (tidal volume − dead space)**: 12 × 350 = **{{4200 mL/min}}** (S10 p.23)
@@ -239,6 +241,7 @@ bridge Gut hormones are one small part of a much larger system. The last lecture
 
 ## A long tube with helpers [S12 p.4–7]
 > The gut is a tube through the body. Food inside it is still, in a sense, outside you until the wall lets it in.
+~body gut
 ~fig tb_gi_organs.webp | The tube and its helper organs | OpenStax, CC BY 3.0 | https://commons.wikimedia.org/wiki/File:2401_Components_of_the_Digestive_System.jpg
 ~fig tb_gi_layers.webp | The four layers of the gut wall | OpenStax, CC BY 3.0 | https://commons.wikimedia.org/wiki/File:2402_Layers_of_the_Gastrointestinal_Tract.jpg
 - **Tube**: mouth → esophagus → stomach → small intestine → large intestine → anus, divided by **sphincters** (S12 p.4)
@@ -396,6 +399,7 @@ hook Steroid pills work by mouth, but insulin must be injected. Why? | Insulin t
 
 ## Hypothalamus and pituitary [S13 p.24–30]
 > Almost every axis starts here: a small bridge between the nervous system and hormones. Its two halves work in different ways.
+~body glands
 ~fig tb_pituitary.webp | The hypothalamus and the two parts of the pituitary | OpenStax, CC BY 3.0 | https://commons.wikimedia.org/wiki/File:1806_The_Hypothalamus-Pituitary_Complex.jpg
 % Two halves (S13 p.24–28)
 | | Anterior | Posterior

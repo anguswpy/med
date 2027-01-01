@@ -421,6 +421,108 @@ export const MODELS = {
     }
   },
 
+  nernst: {
+    no: '01', title: 'Which way will the ion go?', h: 250,
+    task: 'Set the membrane to E<sub>K</sub>. The push on K⁺ vanishes, even though the concentrations still differ.',
+    presets: [['K⁺ at rest', { ion: 'K', out: 4, vm: -70 }], ['Na⁺ at rest', { ion: 'Na', out: 145, vm: -70 }], ['High K⁺ outside', { ion: 'K', out: 10, vm: -70 }]],
+    choices: [['ion', 'Ion', [['K', 'K⁺'], ['Na', 'Na⁺']]]],
+    sliders: [['out', 'Concentration outside', 2, 160, 1, v => `${v} mM`], ['vm', 'Membrane potential', -100, 70, 1, v => `${n0(v)} mV`]],
+    start: { ion: 'K', out: 4, vm: -70 },
+    draw(s) {
+      const inn = s.ion === 'K' ? 140 : 15, nm = `${s.ion}⁺`, E = 61 * Math.log10(s.out / inn), DF = s.vm - E, still = Math.abs(DF) < 1.5, out = DF > 0;
+      const X = (v) => 30 + ((v + 110) / 190) * 300, cx = clamp(X(E), 30, 330), w = clamp(Math.abs(DF) / 22, 1.5, 7);
+      return {
+        svg: `<rect x="20" y="14" width="320" height="52" rx="8" fill="color-mix(in srgb, var(--blue) 10%, var(--bg-sheet))"/><rect x="20" y="82" width="320" height="52" rx="8" fill="color-mix(in srgb, var(--ochre) 14%, var(--bg-sheet))"/>
+          <path d="M20 74H156M204 74H340" stroke="var(--ink-muted)" stroke-width="10"/>${txt(32, 44, `Outside: ${s.out} mM`, 'xp-strong')}${txt(32, 113, `Inside: ${inn} mM`, 'xp-strong')}
+          ${still ? txt(180, 79, 'no net flow', 'xp-small', 'middle') : out ? arrow(180, 110, 180, 36, 'var(--accent)', w) : arrow(180, 36, 180, 110, 'var(--accent)', w)}${txt(196, 44, `${nm}${still ? '' : out ? ' moves out' : ' moves in'}`, 'xp-strong is-on')}
+          <path class="xp-axis" d="M30 190H330"/>${[-90, -60, -30, 0, 30, 60].map(v => `<path class="xp-axis" d="M${X(v)} 186v8"/>${txt(X(v), 210, n0(v), 'xp-small xp-dim', 'middle')}`).join('')}${txt(180, 230, 'membrane potential (mV)', 'xp-small', 'middle')}
+          <path d="M${X(s.vm)} 190H${cx}" stroke="var(--accent)" stroke-width="7" opacity=".45"/><circle cx="${X(s.vm)}" cy="190" r="7" fill="var(--ink-primary)"/><path d="M${cx} 180l8 10l-8 10l-8 -10z" fill="var(--ochre)"/>
+          ${txt(clamp(X(s.vm), 36, 318), 172, 'now', 'xp-strong', 'middle')}${Math.abs(X(s.vm) - cx) > 34 ? `<text x="${cx}" y="172" class="xp-strong" text-anchor="middle" style="fill:var(--ochre)">E ${nm}</text>` : ''}`,
+        read: `${facts([[`E for ${nm}`, `${n0(E)} mV`], ['Driving force', `${n0(s.vm)} − (${n0(E)}) = ${n0(DF)} mV`]])}<p>${still ? 'The electrical pull exactly balances the concentration push, so there is <strong>no net flow</strong>. This voltage is the equilibrium potential.' : `The membrane is ${n0(Math.abs(DF))} mV away from E, so ${nm} moves <strong>${out ? 'out' : 'in'}</strong>, which drags the voltage toward ${n0(E)} mV if its channels are open.`}</p><p class="xp-note">${s.ion === 'Na' ? 'At rest Na⁺ has a huge driving force but few open channels, so little gets in.' : 'At rest many K⁺ channels are open, so the membrane sits close to E<sub>K</sub>.'}</p>`
+      };
+    }
+  },
+
+  ecg: {
+    no: '05', title: 'Link each wave to the heart', h: 330,
+    task: 'Slide through one beat. Stop on the flat line after P: where is the signal waiting?',
+    choices: [['k', 'Rhythm', [['ok', 'Normal'], ['slow', 'Slow AV node'], ['sa', 'SA node stops']]]],
+    sliders: [['t', 'Time in the beat', 0, 100, 1, v => `${v}%`]], start: { k: 'ok', t: 20 },
+    draw(s) {
+      const sa = s.k === 'sa', pr = s.k === 'slow' ? 0.3 : 0.16, P0 = sa ? null : 0.08, Q = sa ? 0.2 : P0 + pr, beat = sa ? 1.2 : 0.83, t = (s.t / 100) * 0.83;
+      const g = (x, m, w, a) => a * Math.exp(-(((x - m) / w) ** 2));
+      const wave = (x) => (sa ? 0 : g(x, P0 + 0.045, 0.022, 0.16)) + g(x, Q + 0.012, 0.007, -0.12) + g(x, Q + 0.04, 0.012, 1) + g(x, Q + 0.07, 0.009, -0.25) + g(x, Q + 0.27, 0.042, 0.28);
+      const p = plot(0, 0.83, -0.4, 1.15, [24, 196, 350, 306]);
+      const ph = !sa && t < P0 ? 0 : !sa && t < P0 + 0.09 ? 1 : sa && t < Q ? 0 : t < Q ? 2 : t < Q + 0.09 ? 3 : t < Q + 0.18 ? 4 : t < Q + 0.36 ? 5 : 6;
+      const S = [
+        ['Resting', sa ? 'The SA node is silent, so there is no P wave. The heart waits for a backup pacemaker lower down.' : 'The next beat starts when the <strong>SA node</strong> fires by itself.'],
+        ['P wave', 'The signal spreads from the SA node across both <strong>atria</strong>, which depolarize.'],
+        ['PR segment', `The signal waits in the <strong>AV node</strong>. This delay lets the ventricles fill before they contract.${s.k === 'slow' ? ' Here the wait is too long, so the <strong>PR interval is long</strong>.' : ''}`],
+        ['QRS complex', 'The signal races down the bundle of His, bundle branches and Purkinje fibers, and the <strong>ventricles depolarize</strong>. The atria repolarize now too, but the QRS hides it.'],
+        ['ST segment', 'All of the ventricle is depolarized, so there is no voltage difference to record. The line is flat.'],
+        ['T wave', 'The <strong>ventricles repolarize</strong>.'],
+        ['Resting', 'Everything is recovered and ready for the next beat.']
+      ][ph];
+      const on = (c, a) => `fill="color-mix(in srgb, ${c} ${a ? 50 : 9}%, var(--bg-sheet))" stroke="${c}" stroke-width="2"`;
+      const A = ph === 1, V = ph === 3 || ph === 4, T = ph === 5, hot = (a) => `stroke="${a ? 'var(--ochre)' : 'var(--ink-muted)'}" stroke-width="${a ? 5 : 2.5}" fill="none" stroke-linecap="round"`;
+      const r = sa ? 50 : 72;
+      return {
+        svg: `<path d="M84 30q46 -22 54 6v32H90q-22 -18 -6 -38z" ${on('var(--accent)', A)}/><path d="M142 36q20 -28 52 -4q14 20 -6 36H142z" ${on('var(--accent)', A)}/>
+          <path d="M88 74H138V150Q100 130 88 74z" ${on(T ? 'var(--blue)' : 'var(--red)', V || T)}/><path d="M142 74H194Q196 128 146 162L142 152z" ${on(T ? 'var(--blue)' : 'var(--red)', V || T)}/>
+          <path d="M98 42Q114 46 128 62M98 38Q150 20 180 44" ${hot(A)}/><path d="M133 72V92M133 92Q128 126 134 140Q108 122 98 92M145 92Q150 128 146 150Q176 128 186 92M133 92H145" ${hot(ph === 3)}/>
+          <circle cx="96" cy="40" r="6" fill="${sa ? 'var(--ink-muted)' : 'var(--ochre)'}"/><circle cx="133" cy="68" r="${ph === 2 || (sa && ph === 0) ? 9 : 6}" fill="var(--ochre)"/>
+          ${txt(78, 30, 'SA node', `xp-small ${A ? 'is-on' : ''}`, 'end')}${txt(78, 74, 'AV node', `xp-small ${ph === 2 ? 'is-on' : ''}`, 'end')}<path class="xp-guide" d="M80 70H124"/>
+          ${txt(216, 40, S[0], 'xp-strong is-on')}${[['P', 'atria depolarize', 1], ['QRS', 'ventricles depolarize', 3], ['T', 'ventricles repolarize', 5]].map(([a, b, i], k) => `${txt(216, 72 + k * 34, a, ph === i ? 'xp-strong is-on' : 'xp-strong')}${txt(216, 87 + k * 34, b, 'xp-small xp-dim')}`).join('')}
+          <path class="xp-guide" d="M24 ${p.Y(0)}H350" opacity=".5"/>${line(p.fn(wave, 400), 'var(--ink-muted)', 1.8)}${line(p.pts(Array.from({ length: 300 }, (_, i) => [(t * i) / 299, wave((t * i) / 299)])), 'var(--accent)', 3)}<path class="xp-now" d="M${p.X(t)} 196V306"/><circle cx="${p.X(t)}" cy="${p.Y(wave(t))}" r="5" fill="var(--accent)"/>
+          ${sa ? '' : `<path d="M${p.X(P0)} 312v6H${p.X(Q)}v-6" fill="none" stroke="var(--ochre)" stroke-width="2"/>${txt(p.X(Q) + 8, 321, `PR interval ${pr.toFixed(2)} s`, 'xp-small')}`}`,
+        read: `${facts([['Pacemaker', sa ? 'AV node' : 'SA node'], ['Rate', `about ${r} a minute`]])}<p><strong>${S[0]}.</strong> ${S[1]}</p>${sa ? '<p class="xp-note">When the SA node (70–80 a minute) stops, the AV node takes over at 40–60. If that fails too, His and Purkinje fibers manage only 20–40.</p>' : ''}`
+      };
+    }
+  },
+
+  tonic: {
+    no: '06', title: 'Will the cell swell or shrink?', h: 252,
+    task: 'Make a solution of 300 mOsm that still bursts the cell.',
+    presets: [['Normal saline', { np: 300, pen: 0 }], ['Water', { np: 0, pen: 0 }], ['Only urea', { np: 0, pen: 300 }], ['Saline plus urea', { np: 300, pen: 300 }], ['Strong saline', { np: 600, pen: 0 }]],
+    sliders: [['np', 'Solute that stays out (NaCl)', 0, 600, 20, v => `${v} mOsm`], ['pen', 'Solute that gets in (urea)', 0, 600, 20, v => `${v} mOsm`]], start: { np: 300, pen: 0 },
+    draw(s) {
+      const osm = s.np + s.pen, vol = s.np ? 300 / s.np : 9, burst = vol > 1.7, R = 50 * Math.cbrt(clamp(vol, 0.4, 1.7)) ** 1.5, cx = 180, cy = 118;
+      const ton = Math.abs(s.np - 300) < 15 ? 'isotonic' : s.np < 300 ? 'hypotonic' : 'hypertonic', om = Math.abs(osm - 300) < 15 ? 'iso-osmotic' : osm < 300 ? 'hypo-osmotic' : 'hyperosmotic';
+      const dots = (n, inside, color, seed) => Array.from({ length: n }, (_, i) => {
+        const a = (i * 2.39996 + seed), q = inside ? R * 0.82 * Math.sqrt((i + 0.5) / n) : 0;
+        let x = cx + q * Math.cos(a), y = cy + q * Math.sin(a);
+        if (!inside) { const j = i >> 1, k = (j * 0.7549 + seed * 0.37) % 1; x = (i % 2 ? 18 : 268) + k * 74; y = 32 + ((j * 0.5698 + seed * 0.21 + (i % 2) * 0.3) % 1) * 174; }
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${color}"/>`;
+      }).join('');
+      const wall = burst ? `stroke-dasharray="26 12"` : '';
+      const ar = ton === 'isotonic' ? '' : [0, 1, 2, 3].map(i => { const a = Math.PI / 4 + (i * Math.PI) / 2, c = Math.cos(a), d = Math.sin(a), [u, v] = s.np < 300 ? [R + 26, R + 5] : [R + 5, R + 26]; return arrow(cx + u * c, cy + u * d, cx + v * c, cy + v * d, 'var(--blue)', 3.5); }).join('');
+      return {
+        svg: `<rect x="8" y="22" width="344" height="196" rx="10" fill="color-mix(in srgb, var(--blue) 9%, var(--bg-sheet))"/><circle cx="${cx}" cy="${cy}" r="50" fill="none" class="xp-guide"/>
+          <circle cx="${cx}" cy="${cy}" r="${R.toFixed(1)}" fill="color-mix(in srgb, var(--red) 16%, var(--bg-sheet))" stroke="var(--red)" stroke-width="3" ${wall}/>
+          ${dots(15, true, 'var(--red)', 1)}${dots(Math.round(s.np / 20), false, 'var(--ochre)', 3)}${dots(Math.round(s.pen / 20), false, 'var(--accent)', 5)}${dots(Math.round(s.pen / 40), true, 'var(--accent)', 4)}${ar}
+          ${txt(180, 15, burst ? 'the cell bursts' : ton === 'isotonic' ? 'cell keeps its size' : ton === 'hypotonic' ? 'water goes in: cell swells' : 'water goes out: cell shrinks', 'xp-strong', 'middle')}
+          <circle cx="16" cy="236" r="4" fill="var(--ochre)"/>${txt(25, 240, 'NaCl, stays out', 'xp-small')}<circle cx="136" cy="236" r="4" fill="var(--accent)"/>${txt(145, 240, 'urea, both sides', 'xp-small')}<circle cx="258" cy="236" r="4" fill="var(--red)"/>${txt(267, 240, 'trapped inside', 'xp-small')}`,
+        read: `${facts([['Total outside', `${osm} mOsm: ${om}`], ['Effect on the cell', `<strong>${ton}</strong>`]])}<p>${s.pen && ton === 'hypotonic' ? 'Urea crosses the membrane until it is equal on both sides, so it cannot hold water outside. Only the NaCl counts.' : s.pen ? 'The urea raises the total, but it spreads to both sides, so the final cell size is set by the NaCl alone.' : s.np ? 'NaCl stays outside, so it holds water there.' : 'Nothing outside holds water, so it rushes into the cell.'} <strong>Osmolarity counts every particle. Tonicity counts only those that cannot get in.</strong></p><p class="xp-note">The picture shows the cell after it settles. Dashed gray circle: normal size.</p>`
+      };
+    }
+  },
+
+  vent: {
+    no: '10', title: 'How much of each breath is useful?', h: 236,
+    task: 'Press all three patterns. Total air is the same 6 L a minute. Which one brings the most fresh air to the alveoli?',
+    presets: [['Fast, shallow', { f: 20, tv: 300 }], ['Normal', { f: 12, tv: 500 }], ['Slow, deep', { f: 6, tv: 1000 }]],
+    sliders: [['f', 'Breaths per minute', 4, 40, 1, v => `${v}`], ['tv', 'Size of each breath', 150, 1500, 50, v => `${v} mL`]], start: { f: 12, tv: 500 },
+    draw(s) {
+      const DS = 150, tot = s.f * s.tv, alv = s.f * (s.tv - DS), k = 320 / 1500, m = 320 / Math.max(8000, tot), pct = ((s.tv - DS) / s.tv) * 100;
+      return {
+        svg: `${txt(20, 24, `One breath: ${s.tv} mL`, 'xp-strong')}${box(20, 34, DS * k, 42, 'var(--ochre)')}${box(20 + DS * k, 34, (s.tv - DS) * k, 42, 'var(--accent)')}${txt(20 + (DS * k) / 2, 60, '150', 'xp-small', 'middle')}${s.tv >= 300 ? txt(20 + ((DS + s.tv) / 2) * k, 60, String(s.tv - DS), 'xp-strong', 'middle') : ''}
+          ${txt(20, 116, `One minute: ${s.f} breaths, ${tot} mL`, 'xp-strong')}${box(20, 126, s.f * DS * m, 42, 'var(--ochre)')}${box(20 + s.f * DS * m, 126, alv * m, 42, 'var(--accent)')}${alv * m > 46 ? txt(20 + (s.f * DS + alv / 2) * m, 152, String(alv), 'xp-strong', 'middle') : ''}
+          ${box(20, 192, 14, 14, 'var(--ochre)')}${txt(42, 204, 'dead space: fills the airways, no gas exchange', 'xp-small')}${box(20, 214, 14, 14, 'var(--accent)')}${txt(42, 226, 'reaches the alveoli', 'xp-small')}`,
+        read: `${facts([['Alveolar ventilation', `${s.f} × (${s.tv} − 150) = <strong>${alv} mL/min</strong>`], ['Useful share', `${n0(pct)}%`]])}<p>${alv <= 0 ? 'The breath only moves air up and down the airways. <strong>No fresh air reaches the alveoli</strong>, however fast you pant.' : s.tv < 400 ? 'Every breath pays the same 150 mL first. Small breaths lose a big share to it.' : s.tv > 700 ? 'The 150 mL is paid fewer times, so more of the air is useful. <strong>Deeper beats faster.</strong>' : 'About a third of a normal breath never reaches the alveoli.'}</p><p class="xp-note">Dead space is fixed at 150 mL here. Whether this is too little or too much depends on how much CO₂ the body is making.</p>`
+      };
+    }
+  },
+
   axis: {
     no: '12', title: 'Where is the fault?', h: 300,
     task: 'Cover the graph. For each fault, predict which hormones go up and which go down.',

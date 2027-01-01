@@ -6,6 +6,7 @@ import { renderLearnPrimerHtml } from './learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } from './recall.js';
 import { mindmapDiagrams, mountMindmap, renderMindmapHtml } from './mindmap.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from './article.js';
+import { closeBody, mountBodies, renderBodyHtml } from './body3d.js';
 import { mountReader, renderHookHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from './reader.js';
 
 // kind: "Lecture" or "Unit". route: the hash before the id. extras(t): closing parts as [id, title, html].
@@ -31,6 +32,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
   function cleanup() {
     cleanupArticle();
     stopModels?.();
+    closeBody();
     stopModels = pane = hideBtn = null;
   }
 
@@ -82,6 +84,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
                 ${renderThumbsHtml(sec.figures)}
                 ${renderNotesHtml(sec)}
                 ${renderSectionTablesHtml(sec)}
+                ${(sec.bodies || []).map(renderBodyHtml).join('')}
                 ${(sec.models || []).map(id => `<div data-model="${id}"></div>`).join('')}
                 ${sec.cite ? `<p class="sec-source">Source: ${sec.cite}</p>` : ''}
                 ${renderRecallHtml(recall, t.id, i)}
@@ -115,6 +118,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
     });
 
     stopModels = mount?.(pane) || null;
+    mountBodies(pane);
     if (initialSection) requestAnimationFrame(() => container.querySelector(`#${CSS.escape(initialSection)}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     const hashBase = `${route}/${t.id}`;
     const layout = container.querySelector('.article-layout');

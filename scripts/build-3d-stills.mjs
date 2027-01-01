@@ -12,7 +12,7 @@ const BASE = process.env.MED_URL || 'http://127.0.0.1:8177/';
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'med-3d-'));
-const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--use-angle=metal', '--enable-gpu', '--window-size=900,700', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--window-size=900,700', 'about:blank'], { stdio: 'ignore' });
 const portFile = path.join(profile, 'DevToolsActivePort');
 while (!fs.existsSync(portFile) || !fs.readFileSync(portFile, 'utf8').trim()) await wait(100);
 const port = fs.readFileSync(portFile, 'utf8').split('\n')[0];
@@ -32,14 +32,19 @@ try {
   fs.mkdirSync(out, { recursive: true });
   await wait(2500);
   const ids = await run(`
+    // A sleeping screen stops frames, so drive them from a timer
+    window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 16);
+    window.cancelAnimationFrame = clearTimeout;
     const { SECTION_3D, stepById } = await import('/medu1110/js/section-3d.js');
     const host = await import('/medu1110/js/tools-host.js');
     const box = document.createElement('div');
     box.className = 'sec3d-stage';
     box.style.cssText = 'position:fixed;left:0;top:0;width:720px;height:450px;max-height:none;z-index:9999';
     document.body.append(box);
-    window.__step = stepById;
-    const ids = Object.values(SECTION_3D).flatMap(u => Object.values(u).flat()).filter(x => !x.startsWith('sim:'));
+    const { BODY_VIEWS } = await import('/shared/js/body-views.js');
+    const extra = Object.fromEntries(Object.values(BODY_VIEWS).flat().map(v => [v.id, v]));
+    window.__step = (id) => extra[id] || stepById(id);
+    const ids = Object.values(SECTION_3D).flatMap(u => Object.values(u).flat()).filter(x => !x.startsWith('sim:')).concat(Object.keys(extra));
     window.__go = await host.mountStepViewer(box, stepById(ids[0]));
     return ids;`);
   const only = process.argv.slice(2);

@@ -3,7 +3,7 @@
 //   hook question | option | option | option | right option (from 0) | reason | section
 //   bridge sentence            ## Title [S01 p.3–9]            > section intro
 //   ### heading                - note                          ? question || answer
-//   ~model id                  ~fig file | caption | credit | link
+//   ~model id   ~body id (3D)  ~fig file | caption | credit | link
 //   % table title              | cell | cell                   (first row is the header)
 //   map                        the rest of the lesson is the mind map (same format as mindmaps.js)
 import { HOOKS } from './hooks.js';
@@ -34,13 +34,14 @@ export function parseLessons(course, text, sizes = {}) {
         hooks[id] = [p[0], p.slice(1, -3), Number(p.at(-3)), p.at(-2), Number(p.at(-1))];
       } else if ((m = line.match(/^bridge (.+)$/))) bridges[id] = m[1];
       else if ((m = line.match(/^## (.+?)(?: \[(.+)\])?$/))) {
-        sec = { title: `${sections.length + 1}. ${m[1]}`, cite: m[2] || '', heads: {}, bullets: [], tables: [], figures: [], models: [] };
+        sec = { title: `${sections.length + 1}. ${m[1]}`, cite: m[2] || '', heads: {}, bullets: [], tables: [], figures: [], models: [], bodies: [] };
         sections.push(sec);
       } else if (line.startsWith('> ')) sec.intro = line.slice(2);
       else if (line.startsWith('### ')) sec.heads[sec.bullets.length] = line.slice(4);
       else if (line.startsWith('- ')) sec.bullets.push(line.slice(2));
       else if (line.startsWith('? ')) (recall[id] ||= [])[sections.length - 1] = line.slice(2).split(' || ');
       else if (line.startsWith('~model ')) sec.models.push(line.slice(7));
+      else if (line.startsWith('~body ')) sec.bodies.push(line.slice(6));
       else if (line.startsWith('~fig ')) {
         const [file, caption, credit, href] = cells(line.slice(5));
         const [w, h] = sizes[file] || [];

@@ -5,12 +5,15 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildSupplementalGroups } from './supplemental-3d.js';
 
+// Found relative to this file, so other courses can open the same body
+const HERE = new URL('../', import.meta.url).href;
+
 export const LAYER_DEFS = [
-  { id: 'skeleton', label: 'Skeleton', url: './assets/models/skeleton.glb?v=2', defaultOn: true },
-  { id: 'visceral', label: 'Visceral', url: './assets/models/visceral.glb?v=2', defaultOn: true },
-  { id: 'cardiovascular', label: 'Cardiovascular', url: './assets/models/cardiovascular.glb?v=2', defaultOn: true },
-  { id: 'nervous', label: 'Nervous', url: './assets/models/nervous.glb?v=2', defaultOn: false },
-  { id: 'muscular', label: 'Muscular', url: './assets/models/muscular.glb?v=2', defaultOn: false }
+  { id: 'skeleton', label: 'Skeleton', url: HERE + 'assets/models/skeleton.glb?v=2', defaultOn: true },
+  { id: 'visceral', label: 'Visceral', url: HERE + 'assets/models/visceral.glb?v=2', defaultOn: true },
+  { id: 'cardiovascular', label: 'Cardiovascular', url: HERE + 'assets/models/cardiovascular.glb?v=2', defaultOn: true },
+  { id: 'nervous', label: 'Nervous', url: HERE + 'assets/models/nervous.glb?v=2', defaultOn: false },
+  { id: 'muscular', label: 'Muscular', url: HERE + 'assets/models/muscular.glb?v=2', defaultOn: false }
 ];
 
 // Tall phone screens stand further back and sit lower, so the head clears the controls.
@@ -388,7 +391,7 @@ export class AnatomyViewer {
 
   async loadAll(onProgress) {
     const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('./assets/draco/');
+    dracoLoader.setDecoderPath(HERE + 'assets/draco/');
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
@@ -462,7 +465,7 @@ export class AnatomyViewer {
 
     // Replace procedural female_pelvis with real 3D female reproductive GLB model
     try {
-      const femGltf = await gltfLoader.loadAsync('./assets/models/female_reproductive.glb?v=2');
+      const femGltf = await gltfLoader.loadAsync(HERE + 'assets/models/female_reproductive.glb?v=2');
       const femRoot = femGltf.scene;
       const femBox = new THREE.Box3().setFromObject(femRoot);
       const femSize = new THREE.Vector3();
@@ -836,6 +839,7 @@ export class AnatomyViewer {
     this.proximityOn = false;
     this.guidedHideKeys.clear();
     this.translucentKeys = new Set();
+    this.solidKeys = null;
     this.guidedColorMap = new Map();
     this.cardiacPhase = 'off';
     this.showOnlyFromLayer = null;
@@ -854,6 +858,7 @@ export class AnatomyViewer {
     this.proximityOn = false;
     this._clearProxPins();
     this.guidedHideKeys = new Set((step.hideKeys || []).map((k) => k.toLowerCase()));
+    this.solidKeys = step.solidKeys ? new Set(step.solidKeys) : null; // stay solid inside a see-through group
     this.translucentKeys = new Set((step.translucentKeys || []).map((k) => k.toLowerCase()));
     this.guidedColorMap = new Map();
     this.cardiacPhase = 'off';
@@ -918,6 +923,11 @@ export class AnatomyViewer {
     const labelList = step.labelKeys || step.focusKeys || [];
     if (labelList.length) {
       this.setPinsFromKeys(labelList, step.cameraSide);
+      this.pins.forEach((p) => {
+        p.label = step.pinNames?.[p.id] || p.label;
+        if (step.pinAt && p.id in step.pinAt) this._pinAtHeight(p, step.pinAt[p.id]);
+        if (step.pinMove?.[p.id]) p.pos.add(new THREE.Vector3(...step.pinMove[p.id])); // keep a label off a tiny part
+      });
       this.showLabels = true;
     } else {
       this.pins = [];
@@ -1321,6 +1331,20 @@ export class AnatomyViewer {
 
 
 
+  // Move a label along a tall part: 0 is its lowest point, 1 its highest
+  _pinAtHeight(pin, at) {
+    const m = pin.meshes[0], a = m.geometry?.attributes.position;
+    if (!a) return;
+    const box = new THREE.Box3().setFromObject(m), y = box.min.y + (box.max.y - box.min.y) * at, band = (box.max.y - box.min.y) * 0.03;
+    const v = new THREE.Vector3(), sum = new THREE.Vector3();
+    let n = 0;
+    for (let i = 0; i < a.count; i++) {
+      v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld);
+      if (Math.abs(v.y - y) <= band) { sum.add(v); n++; }
+    }
+    if (n) pin.pos = sum.divideScalar(n);
+  }
+
   setPins(pinItems) {
     this.pins = [];
     for (const item of pinItems) {
@@ -1403,7 +1427,7 @@ export class AnatomyViewer {
       m.visible = true;
       if (!m.userData.origMaterial) m.userData.origMaterial = m.material;
 
-      const isTranslucent = !isHighlighted && this.translucentKeys?.size && matchesLayerAllow(this.translucentKeys, m.userData.resolvedKey);
+      const isTranslucent = !isHighlighted && this.translucentKeys?.size && matchesLayerAllow(this.translucentKeys, m.userData.resolvedKey) && !this.solidKeys?.has(m.userData.resolvedKey);
       const customCol = !isHighlighted && this.guidedColorMap?.get(m);
 
       if ((isTranslucent || isGhostLayer) && this.ghostStyle === 'outline') {
