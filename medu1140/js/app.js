@@ -1,17 +1,23 @@
 // MEDU1140 Bioethics I — Router & Overview (3 Tabs ONLY: No Practice Tab)
 import { mountShell } from '../../shared/js/shell.js';
 import { MODULES } from '../data/lectures.js';
-import { renderStudyView, cleanupStudyView } from './study-view.js';
+import { COURSES } from '../../shared/js/registry.js';
+import { CourseStore } from '../../shared/js/fsrs.js';
+import { CHECKS, renderStudyView, cleanupStudyView } from './study-view.js';
+import { mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
+import { mountPath, renderPathHtml } from '../../shared/js/path.js';
 import { renderStudioView } from './studio-view.js';
 
 const main = document.getElementById('course-root');
 let currentTab = 'overview';
-let currentModule = 'M1';
+const courseMeta = COURSES.find(c => c.id === 'medu1140');
+const store = new CourseStore(courseMeta.storageKey, courseMeta.legacyKey);
+let currentModule = store.state.lastTopic || 'M1';
 
 const shell = mountShell({
   courseId: 'medu1140',
   activeTab: currentTab,
-  store: null,
+  store,
   tabs: [
     { id: 'overview', label: 'Overview' },
     { id: 'study', label: 'Lecture' },
@@ -57,14 +63,26 @@ function renderOverview() {
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <button class="btn btn-primary" id="ov-open-studio">Open Ethics Studio</button>
-          <button class="btn btn-secondary" id="ov-open-lec">Open Lecture 01</button>
+          <button class="btn btn-secondary" id="ov-open-lec">Continue Lecture</button>
         </div>
       </section>
+      ${renderRecallDueHtml(store, CHECKS)}
+      ${renderPathHtml()}
       <div class="overview-grid">${cardsHtml}</div>
     </div>
   `;
+  const refreshPath = mountPath(main, {
+    store, course: 'medu1140', checks: CHECKS, current: currentModule,
+    topics: MODULES.map(t => ({ id: t.id, no: Number(t.num), title: t.title })),
+    onOpen: (id, section) => { currentModule = id; switchTab('study', { module: id, section }); },
+    practiceLabel: 'Case',
+    end: ['Ethics Studio', 'Work through a full case'],
+    onPractice: (id) => switchTab('studio', { caseId: MODULES.find(m => m.id === id).caseId }),
+    onExam: () => switchTab('studio')
+  });
+  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => { shell.updateHud(); refreshPath(); } });
   main.querySelector('#ov-open-studio').addEventListener('click', () => switchTab('studio'));
-  main.querySelector('#ov-open-lec').addEventListener('click', () => switchTab('study', { module: 'M1' }));
+  main.querySelector('#ov-open-lec').addEventListener('click', () => switchTab('study'));
   main.querySelectorAll('[data-open-mod]').forEach(b => b.addEventListener('click', () => { currentModule = b.dataset.openMod; switchTab('study'); }));
   main.querySelectorAll('[data-open-case]').forEach(b => b.addEventListener('click', () => switchTab('studio', { caseId: b.dataset.openCase })));
 }
@@ -76,7 +94,7 @@ function switchTab(tab, opts = {}) {
 
   if (!opts.fromHash) {
     if (tab === 'overview') syncHash('overview', opts.replace);
-    else if (tab === 'study') syncHash(`lecture/${opts.module || currentModule}`, opts.replace);
+    else if (tab === 'study') syncHash(`lecture/${opts.module || currentModule}${opts.section ? '/' + opts.section : ''}`, opts.replace);
     else if (tab === 'studio') syncHash(opts.caseId ? `studio/${opts.caseId}` : 'studio', opts.replace);
   }
 
@@ -84,6 +102,9 @@ function switchTab(tab, opts = {}) {
   else if (tab === 'study') {
     renderStudyView(main, {
       moduleId: opts.module || currentModule,
+      store,
+      initialSection: opts.section || null,
+      onHudUpdate: () => shell.updateHud(),
       fromHref: opts.fromHref || null,
       fromLabel: opts.fromLabel || null,
       onSelectModule: (mid) => { currentModule = mid; switchTab('study', { module: mid }); },
@@ -101,7 +122,8 @@ function handleHash() {
   const h = location.hash.replace(/^#/, '');
   if (!h || h === 'overview') { switchTab('overview', { fromHash: true }); return; }
   if (h.startsWith('lecture/')) {
-    const [modId, qs] = h.slice(8).split('?');
+    const [rest, qs] = h.slice(8).split('?');
+    const [modId, sec] = rest.split('/');
     currentModule = modId || 'M1';
     const from = new URLSearchParams(qs || '').get('from');
     let fromHref = null, fromLabel = null;
@@ -110,7 +132,7 @@ function handleHash() {
       fromHref = `/${c}/#${c === 'medu1110' || c === 'medu1131' ? 'unit' : 'lecture'}/${u}`;
       fromLabel = `${c.toUpperCase()} ${u}`;
     }
-    switchTab('study', { module: currentModule, fromHref, fromLabel, fromHash: true });
+    switchTab('study', { module: currentModule, section: sec || null, fromHref, fromLabel, fromHash: true });
   } else if (h === 'lecture' || h === 'study') {
     switchTab('study', { module: currentModule, fromHash: true });
   } else if (h.startsWith('studio')) {

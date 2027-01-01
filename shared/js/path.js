@@ -46,8 +46,8 @@ export const renderPathHtml = () => `
   </div>
   <div class="path-wrap"><ol class="path"></ol><section class="path-card" aria-live="polite"></section></div>`;
 
-// topics: [{ id, no, title, questions, mastered, mistakes }]
-export function mountPath(root, { store, course, topics, checks, current, onOpen, onPractice, onExam }) {
+// topics: [{ id, no, title, questions, mastered, mistakes }]. end: title and subtitle of the last stop
+export function mountPath(root, { store, course, topics, checks, current, onOpen, onPractice, onExam, practiceLabel = 'Practice', end = ['Exam practice', 'Mixed questions from every lecture'] }) {
   const wrap = root.querySelector('.path-wrap');
   const list = wrap.querySelector('.path');
   const card = wrap.querySelector('.path-card');
@@ -75,7 +75,7 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
     </li>`).join('') + `
     <li class="path-row" style="--sway:0"><button type="button" class="path-node is-end" data-exam>
       <span class="path-disc"><span class="path-face">${icon('flag')}</span></span>
-      <span class="path-text"><span class="path-name">Exam practice</span><span class="path-sub">Mixed questions from every lecture</span></span>
+      <span class="path-text"><span class="path-name">${end[0]}</span><span class="path-sub">${end[1]}</span></span>
     </button></li>`;
   };
 
@@ -88,13 +88,13 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
       ${hook ? `<p class="path-hook">${hook}</p>` : ''}
       <dl>
         <div><dt>Sections recalled</dt><dd>${r.done} of ${r.states.length}</dd></div>
-        <div><dt>Questions mastered</dt><dd>${r.mastered} of ${r.questions}</dd></div>
+        ${r.questions ? `<div><dt>Questions mastered</dt><dd>${r.mastered} of ${r.questions}</dd></div>` : ''}
         ${r.mistakes ? `<div><dt>Mistakes to fix</dt><dd>${r.mistakes}</dd></div>` : ''}
       </dl>
       <div class="path-acts">
         <button type="button" class="btn btn-primary" data-go="steps">${r.full ? 'Read again' : r.started ? `Continue at section ${next + 1}` : 'Start'}</button>
         <button type="button" class="btn btn-secondary" data-go="page">Full page</button>
-        <button type="button" class="btn btn-secondary" data-go="practice">Practice</button>
+        <button type="button" class="btn btn-secondary" data-go="practice">${practiceLabel}</button>
       </div>`;
     list.querySelectorAll('[data-node]').forEach(b => b.setAttribute('aria-pressed', b.dataset.node === r.id));
   };

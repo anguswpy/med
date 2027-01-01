@@ -4,7 +4,9 @@ import { CourseStore } from '../../shared/js/fsrs.js';
 import { mountShell } from '../../shared/js/shell.js';
 import { LECTURES } from '../data/lectures.js';
 import { MCQS } from '../data/practice.js';
-import { renderStudyView, cleanupStudyView } from './study-view.js';
+import { CHECKS, renderStudyView, cleanupStudyView } from './study-view.js';
+import { mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
+import { mountPath, renderPathHtml } from '../../shared/js/path.js';
 import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
 import { renderStudioView } from './studio-view.js';
 
@@ -14,7 +16,7 @@ const store = new CourseStore(courseMeta.storageKey, courseMeta.legacyKey);
 const main = document.getElementById('course-root');
 
 let currentTab = 'overview';
-let currentLecture = store.state.lastTopic || 'L1';
+let currentLecture = store.state.lastTopic || 'L6';
 
 const shell = mountShell({
   courseId: 'ugea1881',
@@ -58,6 +60,7 @@ function renderOverview() {
         <div class="ch-mastery-track"><div class="ch-mastery-fill" style="width:${pct}%"></div></div>
         <div class="ch-mastery-meta mono">
           <span>${lMastered}/${lItems.length} mastered</span>
+          <span>${recalledCount(store, CHECKS.filter(k => k.topic === l.id))}/${CHECKS.filter(k => k.topic === l.id).length} recalled</span>
           ${lMistakes ? `<span class="ch-mistake-tag">${lMistakes} mistake${lMistakes > 1 ? 's' : ''}</span>` : ''}
         </div>
       </div>
@@ -92,9 +95,26 @@ function renderOverview() {
           </div>
         </div>
       </section>
+      ${renderRecallDueHtml(store, CHECKS)}
+      ${renderPathHtml()}
       <div class="overview-grid">${cardsHtml}</div>
     </div>
   `;
+  const refreshPath = mountPath(main, {
+    store, course: 'ugea1881', checks: CHECKS, current: currentLecture,
+    topics: LECTURES.map(t => {
+      const items = MCQS.filter(i => i.topicId === t.id);
+      return {
+        id: t.id, no: t.num.startsWith('F') ? t.num : Number(t.num), title: t.title, questions: items.length,
+        mastered: items.filter(i => store.state.cards[i.id]?.s >= 3).length,
+        mistakes: items.filter(i => store.state.mistakes[i.id]).length
+      };
+    }),
+    onOpen: (id, section) => { currentLecture = id; switchTab('study', { lecture: id, section }); },
+    onPractice: (id) => switchTab('practice', { topic: id }),
+    onExam: () => switchTab('practice')
+  });
+  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => { shell.updateHud(); refreshPath(); } });
   main.querySelector('#ov-open-studio').addEventListener('click', () => switchTab('studio'));
   main.querySelector('#ov-open-prac').addEventListener('click', () => switchTab('practice'));
   main.querySelectorAll('[data-open-lec]').forEach(b => b.addEventListener('click', () => { currentLecture = b.dataset.openLec; switchTab('study'); }));
@@ -109,7 +129,7 @@ function switchTab(tab, opts = {}) {
 
   if (!opts.fromHash) {
     if (tab === 'overview') syncHash('overview', opts.replace);
-    else if (tab === 'study') syncHash(`lecture/${opts.lecture || currentLecture}`, opts.replace);
+    else if (tab === 'study') syncHash(`lecture/${opts.lecture || currentLecture}${opts.section ? '/' + opts.section : ''}`, opts.replace);
     else if (tab === 'practice') syncHash(opts.topic && opts.topic !== 'all' ? `practice/${opts.topic}` : 'practice', opts.replace);
     else if (tab === 'studio') syncHash('studio', opts.replace);
   }
@@ -122,6 +142,8 @@ function switchTab(tab, opts = {}) {
       fromHref: opts.fromHref || null,
       fromLabel: opts.fromLabel || null,
       onSelectLecture: (lid) => { currentLecture = lid; switchTab('study', { lecture: lid }); },
+      initialSection: opts.section || null,
+      onHudUpdate: () => shell.updateHud(),
       onDrillLecture: (lid) => switchTab('practice', { topic: lid }),
       onOpenStudio: () => switchTab('studio')
     });
@@ -136,8 +158,9 @@ function handleHash() {
   const h = location.hash.replace(/^#/, '');
   if (!h || h === 'overview') { switchTab('overview', { fromHash: true }); return; }
   if (h.startsWith('lecture/')) {
-    const [lecId, qs] = h.slice(8).split('?');
-    currentLecture = lecId || 'L1';
+    const [rest, qs] = h.slice(8).split('?');
+    const [lecId, sec] = rest.split('/');
+    currentLecture = lecId || 'L6';
     const from = new URLSearchParams(qs || '').get('from');
     let fromHref = null, fromLabel = null;
     if (from && from.includes(':')) {
@@ -145,7 +168,7 @@ function handleHash() {
       fromHref = resolveCourseHref(c, u);
       fromLabel = `${c.toUpperCase()} ${u}`;
     }
-    switchTab('study', { lecture: currentLecture, fromHref, fromLabel, fromHash: true });
+    switchTab('study', { lecture: currentLecture, section: sec || null, fromHref, fromLabel, fromHash: true });
   } else if (h.startsWith('practice')) {
     switchTab('practice', { topic: h.split('/')[1] || 'all', fromHash: true });
   } else if (h === 'studio') {

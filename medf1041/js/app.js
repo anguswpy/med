@@ -5,7 +5,9 @@ import { mountShell } from '../../shared/js/shell.js';
 import { MODULES } from '../data/modules.js';
 import { MCQS } from '../data/mcqs.js';
 import { FLASHCARDS } from '../data/flashcards.js';
-import { renderStudyView, cleanupStudyView } from './study-view.js';
+import { CHECKS, renderStudyView, cleanupStudyView } from './study-view.js';
+import { mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
+import { mountPath, renderPathHtml } from '../../shared/js/path.js';
 import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
 import { LAB_LIST, mountVisualLab } from './visual-lab.js';
 
@@ -66,6 +68,7 @@ function renderOverview() {
         <div class="ch-mastery-track"><div class="ch-mastery-fill" style="width:${pct}%"></div></div>
         <div class="ch-mastery-meta mono">
           <span>${mMastered}/${mItems.length} mastered</span>
+          <span>${recalledCount(store, CHECKS.filter(k => k.topic === m.id))}/${CHECKS.filter(k => k.topic === m.id).length} recalled</span>
           ${mMistakes ? `<span class="ch-mistake-tag">${mMistakes} mistake${mMistakes > 1 ? 's' : ''}</span>` : ''}
         </div>
       </div>
@@ -100,10 +103,27 @@ function renderOverview() {
           </div>
         </div>
       </section>
+      ${renderRecallDueHtml(store, CHECKS)}
+      ${renderPathHtml()}
       <div class="overview-grid">${cardsHtml}</div>
     </div>
   `;
 
+  const refreshPath = mountPath(main, {
+    store, course: 'medf1041', checks: CHECKS, current: currentLecture,
+    topics: MODULES.map(t => {
+      const items = MCQS.filter(i => i.lecture === t.id);
+      return {
+        id: t.id, no: Number(t.num), title: t.title, questions: items.length,
+        mastered: items.filter(i => store.state.cards[i.id]?.s >= 3).length,
+        mistakes: items.filter(i => store.state.mistakes[i.id]).length
+      };
+    }),
+    onOpen: (id, section) => { currentLecture = id; switchTab('study', { lecture: id, section }); },
+    onPractice: (id) => switchTab('practice', { mode: 'mcq', topic: id }),
+    onExam: () => switchTab('practice', { mode: 'mcq' })
+  });
+  mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => { shell.updateHud(); refreshPath(); } });
   main.querySelector('#ov-open-lab').addEventListener('click', () => switchTab('lab'));
   main.querySelector('#ov-open-lec').addEventListener('click', () => switchTab('study'));
   main.querySelector('#ov-open-prac').addEventListener('click', () => switchTab('practice', { mode: 'mcq' }));
@@ -158,6 +178,7 @@ function switchTab(tab, opts = {}) {
       fromHref: opts.fromHref || null,
       fromLabel: opts.fromLabel || null,
       onSelectLecture: (lid) => { currentLecture = lid; switchTab('study', { lecture: lid }); },
+      onHudUpdate: () => shell.updateHud(),
       onDrillLecture: (lid) => switchTab('practice', { mode: 'mcq', topic: lid }),
       onOpenLab: (labId) => switchTab('lab', { lab: labId })
     });

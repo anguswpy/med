@@ -306,3 +306,4 @@ path[data-abd].xp-muscle { fill: color-mix(in srgb, var(--red) 12%, var(--bg-she
 .thumb-credit a { color: inherit; }
 .lesson-year { margin: -4px 0 14px; font-size: .8rem; color: var(--ink-muted); }
 .note-bullets li.is-step { list-style: none; }
+.quick-opts { margin: 10px 0 14px; padding-left: 1.6em; line-height: 1.7; }

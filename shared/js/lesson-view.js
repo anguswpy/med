@@ -1,4 +1,4 @@
-// Lecture page shared by MEDF1012 and MEDU1131: an article with models and pictures beside the text they explain
+// Lecture page shared by every course except MEDU1110 and MEDF1010: an article with models and pictures beside the text they explain
 import { LECTURE_BRIDGES } from './lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from './shell.js';
 import { formatStudyText, renderNotesHtml, renderSectionTablesHtml } from './format.js';
@@ -10,7 +10,7 @@ import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStep
 
 // kind: "Lecture" or "Unit". route: the hash before the id. extras(t): closing parts as [id, title, html].
 // mount(pane): starts the course's own models. links(t): extra buttons as [label, action].
-export function createLessonView({ course, code, kind, route, topics, recall, no, extras, mount, links = () => [] }) {
+export function createLessonView({ course, code, kind, route, topics, recall, no, extras, mount, links = () => [], practiceLabel = 'Practice questions', note = 'Based on the 2025–26 slides. Check against the new ones when they come out.' }) {
   const checks = buildChecks(recall, topics, t => `${kind} ${no(t)}`);
   const byId = Object.fromEntries(topics.map(t => [t.id, t]));
   let hide = false;
@@ -65,7 +65,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
             <h1 class="lec-title">${t.title}</h1>
             <div class="article-tools">
               <button type="button" class="toc-link" data-toc-open>Contents</button>
-              <button type="button" id="btn-practice">Practice questions</button>
+              <button type="button" id="btn-practice">${practiceLabel}</button>
               ${actions.map(([label], i) => `<button type="button" data-action="${i}">${label}</button>`).join('')}
               <button type="button" id="btn-blur-toggle">${hide ? 'Show key terms' : 'Hide key terms'}</button>
               <button type="button" data-jump="#sec-map">Mind map</button>
@@ -73,7 +73,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
               ${renderModeHtml()}
             </div>
             <p class="lec-sub">${t.summary || t.tagline || ''}</p>
-            <p class="lesson-year">Based on the 2025–26 slides. Check against the new ones when they come out.</p>
+            ${note ? `<p class="lesson-year">${note}</p>` : ''}
             ${renderHookHtml(course, t.id)}
             ${renderRecallPanelHtml(recall, t.id)}
             ${renderLearnPrimerHtml(course, t.id).replace('deep-dive-drawer learn-primer-details', 'fold').replace(/<summary>[\s\S]*?<\/summary>/, '<summary>New to this? Start with the basics</summary>')}

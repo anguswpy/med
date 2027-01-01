@@ -40,7 +40,7 @@ try {
   for (const course of Object.keys(COURSES).filter(c => !pick.length || pick.includes(c))) {
     await send('Page.navigate', { url: `${BASE}${course}/?pdf#${COURSES[course]}` });
     const ids = await run(`
-      const until = async (f) => { for (let i = 0; i < 100; i++) { const x = f(); if (x) return x; await new Promise(r => setTimeout(r, 100)); } throw new Error('No PDF button on ' + location.href); };
+      const until = async (f) => { for (let i = 0; i < 900; i++) { const x = f(); if (x) return x; await new Promise(r => setTimeout(r, 100)); } throw new Error('No PDF button on ' + location.href); };
       await until(() => location.pathname.includes('${course}'));
       (await until(() => document.querySelector('#btn-export-pdf, #btn-export-outline'))).click();
       await until(() => document.querySelector('#pdf-save-btn'));
