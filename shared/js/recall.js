@@ -5,12 +5,13 @@ const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const plainTitle = (t) => String(t || '').replace(/^\d+\.\s*/, '').replace(/\*/g, '');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
-export const recallId = (topic, i) => `chk-${topic}-${i + 1}`;
+// An item is [question, answer, number?]. The number keeps saved progress with its question when sections move.
+export const recallId = (topic, i, item) => `chk-${topic}-${item?.[2] || i + 1}`;
 
 // Every check in a course, in lecture order
 export function buildChecks(RECALL, topics, label) {
-  return topics.flatMap(t => (RECALL[t.id] || []).map(([q, a], i) => ({
-    id: recallId(t.id, i), topic: t.id, i, q, a, from: label(t), title: plainTitle(t.sections?.[i]?.title)
+  return topics.flatMap(t => (RECALL[t.id] || []).map((item, i) => ({
+    id: recallId(t.id, i, item), topic: t.id, i, q: item[0], a: item[1], from: label(t), title: plainTitle(t.sections?.[i]?.title)
   })));
 }
 
@@ -49,7 +50,7 @@ const rateHtml = `
 export function renderRecallHtml(RECALL, topic, i) {
   const item = RECALL[topic]?.[i];
   if (!item) return '';
-  const id = recallId(topic, i);
+  const id = recallId(topic, i, item);
   return `
     <div class="recall" data-check="${id}">
       <div class="recall-head"><span class="recall-label">Check yourself</span><span class="recall-status" aria-live="polite"></span></div>

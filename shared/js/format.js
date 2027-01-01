@@ -161,6 +161,19 @@ export function formatChunkedCore(raw) {
 export const LOADING_HTML = '<div class="view-status" role="status">Loading…</div>';
 export const LOAD_ERROR_HTML = '<div class="view-status" role="alert">This part could not load. Check your connection, then reload the page.</div>';
 
+// One section's notes: a link sentence, then bullets grouped under optional subheadings.
+// heads maps a bullet index to the subheading that goes before it.
+export function renderNotesHtml(sec) {
+  const groups = [];
+  (sec.bullets || []).forEach((b, i) => {
+    if (sec.heads?.[i] || !groups.length) groups.push({ head: sec.heads?.[i], items: [] });
+    groups.at(-1).items.push(b);
+  });
+  return `${sec.intro ? `<p class="sec-intro">${formatStudyText(sec.intro)}</p>` : ''}${groups.map(g => `
+    ${g.head ? `<h3 class="sec-sub">${g.head}</h3>` : ''}
+    <ul class="note-bullets">${g.items.map(b => `<li>${formatStudyText(b)}</li>`).join('')}</ul>`).join('')}`;
+}
+
 // Tables inside lecture sections (one `table` or several `tables`)
 export function renderSectionTablesHtml(sec) {
   const tables = sec.tables || (sec.table ? [sec.table] : []);

@@ -1,7 +1,8 @@
 // MEDF1010 lecture page: an article with contents on the left, models beside the text they explain
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
+import { LECTURE_BRIDGES } from '../../shared/js/lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
-import { formatStudyText, formatChunkedCore, cleanSourceRef, renderSectionTablesHtml, LOAD_ERROR_HTML } from '../../shared/js/format.js';
+import { formatStudyText, formatChunkedCore, cleanSourceRef, renderNotesHtml, renderSectionTablesHtml, LOAD_ERROR_HTML } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml, renderRecallSummaryHtml } from '../../shared/js/recall.js';
 import { RECALL } from '../data/recall.js';
@@ -38,9 +39,10 @@ let activeBlurBtnEl = null;
 let activeScrollHandler = null;
 
 // Which section (0-based) each model, graph and diagram sits in
-const SCENE_AT = { L1: 2, L2: 4, L3: 0, L4: 3, L5: 3, L6: 2, L7: 1, L8: 1, L9: 1, L10: 5, L11: 2, L12: 3 };
+const SCENE_AT = { L1: 2, L2: 4, L3: 0, L4: 3, L5: 3, L6: 2, L7: 1, L8: 2, L9: 1, L10: 5, L11: 1, L12: 3 };
 const LAB_AT = { L1: 4 };
-const EXPLORE = { L3: { 3: 'enzyme' }, L9: { 6: 'cycle' } };
+const EXPLORE = { L3: { 4: 'enzyme' }, L9: { 6: 'cycle' } };
+const FIGURE_AT = { L1: 3, L2: 4, L3: 4, L4: 3, L5: 3, L6: 2, L7: 2, L8: 2, L9: 6, L10: 4, L11: 6, L12: 3 };
 const DIAGRAM_AT = { L5: 6, L6: 2, L12: 4 };
 
 document.addEventListener('keydown', e => {
@@ -129,8 +131,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
       ${body}
     </section>`;
 
-  const coreHtml = c.core ? part('sec-core', 'Key mechanism', `
-    ${renderThumbsHtml(lec.figures)}
+  const coreHtml = c.core ? part('sec-core', 'Putting it together', `
     ${formatChunkedCore(c.core)}
     ${c.mechanism ? `<p style="margin:0;line-height:1.68"><strong>Mechanism:</strong> ${formatStudyText(c.mechanism)}</p>` : ''}
     ${c.source ? `<p class="sec-source">Source: ${cleanSourceRef(c.source)}</p>` : ''}`) : '';
@@ -140,9 +141,8 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
     return `
       <section class="note-section" id="note-${i + 1}">
         <div class="note-section-head"><h2 class="note-section-title">${sectionTitle(sec.title)}</h2></div>
-        <ul class="note-bullets">
-          ${(sec.bullets || []).map(b => `<li>${formatStudyText(b)}</li>`).join('')}
-        </ul>
+        ${FIGURE_AT[lec.id] === i ? renderThumbsHtml(lec.figures) : ''}
+        ${renderNotesHtml(sec)}
         ${renderSectionTablesHtml(sec)}
         ${SCENE_AT[lec.id] === i ? figure3d : ''}
         ${LAB_AT[lec.id] === i ? figure2d : ''}
@@ -157,7 +157,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   const traps = [c.traps && prose(c.traps), (lec.seniorTips || []).length && `<h3 style="font-size:1rem;margin:16px 0 6px">High-yield points</h3><ul class="note-bullets">${lec.seniorTips.map(t => `<li>${formatStudyText(t)}</li>`).join('')}</ul>`].filter(Boolean).join('');
   const tables = lec.tables || [];
   const extras = [
-    ['sec-recall', 'Recall summary'], tables.length && ['sec-tables', 'Reference tables'], c.analogy && ['sec-hook', 'Memory hook'],
+    coreHtml && ['sec-core', 'Putting it together'], ['sec-recall', 'Recall summary'], tables.length && ['sec-tables', 'Reference tables'], c.analogy && ['sec-hook', 'Memory hook'],
     clinical && ['sec-clinical', 'In the clinic'], traps && ['sec-traps', 'In the exam'], lec.mindmap && ['sec-mindmap', 'Concept map']
   ].filter(Boolean);
 
@@ -181,8 +181,8 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           <p class="lec-sub">${c.summary || ''}</p>
           ${renderRecallPanelHtml(RECALL, lec.id)}
           ${renderLearnPrimerHtml('medf1010', lec.id).replace('deep-dive-drawer learn-primer-details', 'fold').replace(/<summary>[\s\S]*?<\/summary>/, '<summary>New to this? Start with the basics</summary>')}
-          ${coreHtml}
           <div id="sec-notes">${sectionsHtml}</div>
+          ${coreHtml}
           ${renderRecallSummaryHtml(RECALL, lec.id)}
           ${tables.length ? part('sec-tables', 'Reference tables', renderSectionTablesHtml({ tables })) : ''}
           ${c.analogy ? part('sec-hook', 'Memory hook', `<p style="margin:0;line-height:1.68">${formatStudyText(c.analogy)}</p>${c.analogyBreak ? `<p style="margin:10px 0 0;line-height:1.68"><strong>Where it breaks down:</strong> ${formatStudyText(c.analogyBreak)}</p>` : ''}`) : ''}
@@ -190,7 +190,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           ${traps ? part('sec-traps', 'In the exam', traps) : ''}
           ${lec.mindmap ? `<details class="fold" id="sec-mindmap"><summary>Concept map</summary><div>${renderConceptMindmap(lec.mindmap)}</div></details>` : ''}
           ${renderCrossLinksHtml('medf1010', lec.id)}
-          ${renderLecturePagerHtml(LECTURES, lec.id, l => `${l.code} · ${l.title}`)}
+          ${renderLecturePagerHtml(LECTURES, lec.id, l => `${l.code} · ${l.title}`, LECTURE_BRIDGES.medf1010[lec.id])}
         </article>
       </div>
     </div>
@@ -236,19 +236,21 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
         secs.push({
           title: lc.title || 'Core Mechanism',
           cite: lc.source || '',
-          text: lc.core,
-          subtext: lc.mechanism || '',
-          figures: l.figures || []
+          text: lc.core
         });
       }
-      (l.sections || []).forEach(sec => {
+      (l.sections || []).forEach((sec, i) => {
         secs.push({
+          figures: FIGURE_AT[l.id] === i ? l.figures || [] : [],
           title: sec.title,
           cite: sec.cite || '',
+          intro: sec.intro,
+          heads: sec.heads,
           bullets: sec.bullets || [],
           tables: sec.tables || (sec.table ? [sec.table] : [])
         });
       });
+      if (lc.mechanism) secs.push({ title: 'Putting it together', text: lc.mechanism });
       (l.tables || []).forEach(tbl => {
         secs.push({ title: tbl.title, table: tbl });
       });

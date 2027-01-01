@@ -22,6 +22,7 @@ export const UNIT = {
     {
       "title": "1. Digestive Map: Tract, Quadrants & Regions",
       "cite": "S06 p.5, p.14–15",
+      "intro": "Learn the route and the grid first, so every organ that follows has a place.",
       "bullets": [
         "Tract: mouth → pharynx → esophagus → stomach → small intestine → large intestine → anus. Accessory organs: tongue, {{salivary glands, liver, gallbladder, pancreas}} (S06 p.5).",
         "{{Four quadrants}}: one vertical and one horizontal line through the umbilicus (S06 p.14).",
@@ -53,49 +54,13 @@ export const UNIT = {
       }
     },
     {
-      "title": "2. Oral Cavity, Tongue, Salivary Glands & Esophagus",
-      "cite": "S06 p.6–13",
-      "bullets": [
-        "Tongue muscles: {{intrinsic}} (no bony attachment → changes shape) vs. {{extrinsic}} (bony origins → changes position). Papillae: {{filiform}} (most abundant, NO taste buds); fungiform, foliate, and {{circumvallate}} (all have taste buds).",
-        "4 universal GI wall layers (esophagus onward): {{Mucosa}}, {{Submucosa}} (vessels/nerves/glands), {{Muscularis externa}} (inner circular + outer longitudinal + autonomic nerves), {{Serosa/Adventitia}}.",
-        "Esophagus (~23–24 cm thoracic, 1–2 cm abdominal): muscularis gradually shifts from {{skeletal to smooth muscle}}. 3 constrictions where fishbones lodge: {{pharyngoesophageal junction}}, {{aortic arch / left main bronchus}}, and {{esophageal hiatus}} of diaphragm.",
-        "Roof of the mouth = {{hard palate}} + {{soft palate}}, ending in the {{uvula}}. The {{lingual frenulum}} ties the tongue to the floor (S06 p.6–7).",
-        "The {{terminal (V-shaped) sulcus}} divides the tongue; circumvallate papillae lie along it and the lingual tonsil lies behind (S06 p.7).",
-        "Saliva {{lubricates}}, moistens food and {{dissolves chemicals for taste}}. Minor glands are scattered over tongue, palate, lips and cheeks (S06 p.8).",
-        "{{Mumps}} causes painful parotid swelling = {{parotitis}} (practical slides p.5).",
-        "{{Pharyngeal constrictors}} contract in sequence (peristalsis) to push the bolus into the esophagus (S06 p.11)."
-      ],
-      "table": {
-        "headers": [
-          "Salivary Gland",
-          "Secretory Cells",
-          "Duct Opening Site (S06 p.9)"
-        ],
-        "rows": [
-          [
-            "{{Parotid}} (largest)",
-            "Serous only (watery + amylase)",
-            "Inner cheek opposite {{2nd upper molar}}"
-          ],
-          [
-            "{{Submandibular}}",
-            "Mixed (serous + mucous)",
-            "Floor of mouth {{lateral to lingual frenulum}}"
-          ],
-          [
-            "{{Sublingual}}",
-            "Mostly mucous",
-            "{{10–12 short ducts}} on floor of mouth"
-          ]
-        ]
-      }
-    },
-    {
-      "title": "3. Peritoneum & Its Folds",
-      "cite": "S06 p.16–19, p.24",
+      "title": "2. Peritoneum & Its Folds",
+      "cite": "S06 p.16–26",
+      "intro": "The abdominal organs hang in, or lie behind, one continuous membrane. Its folds carry their vessels.",
       "bullets": [
         "{{Parietal peritoneum}} lines the body wall; {{visceral peritoneum}} covers organs. They are continuous and enclose the peritoneal cavity (S06 p.18).",
-        "The mesentery contains fat, vessels, lymphatics and nerves; it was classed as an organ in 2016 (S06 p.24)."
+        "{{Mesentery}} (double peritoneum) suspends jejunum & ileum and carries SMA vessels, lymphatics, nerves and fat. It was classed as an organ in 2016 (S06 p.24).",
+        "{{Greater omentum}} (\"abdominal policeman\") migrates to wall off intraperitoneal infections (e.g., appendicitis)."
       ],
       "table": {
         "headers": [
@@ -127,12 +92,87 @@ export const UNIT = {
       }
     },
     {
-      "title": "4. Peritoneum, Stomach & Small Intestine",
-      "cite": "S06 p.16–26",
+      "title": "3. Mouth, Tongue & Pharynx",
+      "cite": "S06 p.6–11; practical slides p.2–8",
+      "intro": "Now follow the food. It is chewed, moistened, tasted and pushed backward before it reaches the esophagus.",
+      "heads": {
+        "0": "Mouth and tongue",
+        "6": "Saliva",
+        "8": "Pharynx"
+      },
       "bullets": [
-        "{{Greater omentum}} (\"abdominal policeman\") migrates to wall off intraperitoneal infections (e.g., appendicitis). {{Mesentery}} (double peritoneum) suspends jejunum & ileum and carries SMA vessels/nerves.",
-        "Stomach has an extra {{inner oblique muscle layer}} for churning and {{gastric rugae}} for expansion. {{Pyloric sphincter}} (thickened circular muscle) controls chyme release (hypertrophy → {{pyloric stenosis}}).",
+        "Roof of the mouth = {{hard palate}} + {{soft palate}}, ending in the {{uvula}}. The {{lingual frenulum}} ties the tongue to the floor (S06 p.6–7).",
+        "The {{terminal (V-shaped) sulcus}} ({{sulcus terminalis}}) separates the root of the tongue (lingual tonsil) from the body (papillae). Circumvallate papillae lie along it and the {{foramen cecum}} sits at the tip of the V (S06 p.7; practical slides p.2).",
+        "Papillae: {{filiform}} (most abundant, NO taste buds); fungiform, foliate, and {{circumvallate}} (all have taste buds).",
+        "{{Intrinsic}} tongue muscles have no bony attachment and change its shape: superior longitudinal, inferior longitudinal, transverse, vertical (practical slides p.2, 8).",
+        "{{Extrinsic}} tongue muscles have bony origins and change its position: {{genioglossus, hyoglossus, styloglossus, palatoglossus}} (practical slides p.2, 8).",
+        "{{Hyoid}} = body + 2 greater horns + 2 lesser horns, between mandible and larynx (practical slides p.8).",
+        "Saliva {{lubricates}}, moistens food and {{dissolves chemicals for taste}}. Minor glands are scattered over tongue, palate, lips and cheeks (S06 p.8).",
+        "{{Mumps}}: fever, headache, muscle pain and poor appetite come first, then {{painful parotid swelling}} = {{parotitis}}. It spreads by droplets; the vaccine cut cases by 99% (practical slides p.5).",
+        "{{Palatine tonsil}} sits between the {{palatoglossal arch}} (front) and {{palatopharyngeal arch}} (back) (practical slides p.3).",
+        "Pharynx: nasopharynx → oropharynx → laryngopharynx. The {{pharyngotympanic (Eustachian) tube}} opens into the nasopharynx; the {{salpingopharyngeal fold}} runs down from it (practical slides p.4).",
+        "{{Pharyngeal constrictors}} contract in sequence (peristalsis) to push the bolus into the esophagus (S06 p.11)."
+      ],
+      "table": {
+        "headers": [
+          "Salivary Gland",
+          "Secretory Cells",
+          "Duct Opening Site (S06 p.9)"
+        ],
+        "rows": [
+          [
+            "{{Parotid}} (largest)",
+            "Serous only (watery + amylase)",
+            "Inner cheek opposite {{2nd upper molar}}"
+          ],
+          [
+            "{{Submandibular}}",
+            "Mixed (serous + mucous)",
+            "Floor of mouth {{lateral to lingual frenulum}}"
+          ],
+          [
+            "{{Sublingual}}",
+            "Mostly mucous",
+            "{{10–12 short ducts}} on floor of mouth"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "4. The Gut Wall & Esophagus",
+      "cite": "S06 p.10–13; practical slides p.6",
+      "intro": "From here to the anus the tube has the same four layers. Learn them once, then look for what each organ changes.",
+      "bullets": [
+        "4 universal GI wall layers (esophagus onward): {{Mucosa}}, {{Submucosa}} (vessels/nerves/glands), {{Muscularis externa}} (inner circular + outer longitudinal + autonomic nerves), {{Serosa/Adventitia}}.",
+        "Esophagus: {{cervical, thoracic and abdominal}} parts (~23–24 cm thoracic, 1–2 cm abdominal). Its muscularis gradually shifts from {{skeletal to smooth muscle}} (practical slides p.6).",
+        "3 constrictions where fishbones lodge: {{pharyngoesophageal junction}}, {{aortic arch / left main bronchus}}, and {{esophageal hiatus}} of diaphragm.",
+        "{{GERD}}: refluxed acid erodes the lower esophagus. {{Barrett’s esophagus}}: the lining there changes from squamous to columnar (practical slides p.6); the mechanism is added from general knowledge."
+      ]
+    },
+    {
+      "title": "5. Stomach",
+      "cite": "S06 p.16–26",
+      "intro": "The stomach keeps the four layers but adds muscle for churning and glands for acid.",
+      "heads": {
+        "0": "Shape and route",
+        "2": "Wall",
+        "4": "Glands and ulcers"
+      },
+      "bullets": [
+        "Food path: {{cardia}} → {{fundus}} (dome) / {{body}} → {{pylorus}} ({{pyloric antrum}} → {{pyloric canal}} → pyloric orifice) → duodenum. Greater and lesser curvatures are the two borders (S06 p.20; practical slides p.7).",
+        "The {{Z line}} marks where esophageal lining meets gastric lining (practical slides p.7).",
+        "{{Gastric rugae}} allow expansion and flatten as it fills; capacity is about {{1.5–4 L}} (S06 p.20).",
+        "An extra {{inner oblique muscle layer}} churns food. The {{pyloric sphincter}} (thickened circular muscle) controls chyme release (hypertrophy → {{pyloric stenosis}}).",
+        "Gastric glands empty into {{gastric pits}}, which open into the stomach cavity (S06 p.22).",
         "Gastric gland cells: {{mucous neck}} (mucus), {{parietal}} ({{HCl}}), {{chief}} ({{pepsinogen}}), {{enteroendocrine}} (gastrin).",
+        "{{Peptic ulcer}}: acid leaks through a damaged mucosal barrier and erodes the wall. It may perforate into neighbouring organs such as the {{pancreas}} or liver (S06 p.16, p.22)."
+      ]
+    },
+    {
+      "title": "6. Small Intestine",
+      "cite": "S06 p.16–26",
+      "intro": "Chyme now meets the longest surface in the gut, built for absorption.",
+      "bullets": [
         "Small intestine maximizes surface area via {{plicae circulares}}, {{villi}} (containing central {{lacteal}} for lipids), and {{microvilli}}.",
         "Small-bowel villi are about 1 mm tall. {{Absorptive cells}} carry microvilli; {{goblet cells}} secrete protective mucus (S06 p.26)."
       ],
@@ -162,33 +202,19 @@ export const UNIT = {
       }
     },
     {
-      "title": "5. Stomach Regions & Peptic Ulcer",
-      "cite": "S06 p.16, p.20–22",
-      "bullets": [
-        "Food path: {{cardia}} → {{fundus}} (dome) / {{body}} → {{pylorus}} → duodenum. Greater and lesser curvatures are the two borders (S06 p.20).",
-        "Capacity is about {{1.5–4 L}}; rugae flatten as it fills (S06 p.20).",
-        "Gastric glands empty into {{gastric pits}}, which open into the stomach cavity (S06 p.22).",
-        "{{Peptic ulcer}}: acid leaks through a damaged mucosal barrier and erodes the wall. It may perforate into neighbouring organs such as the {{pancreas}} or liver (S06 p.16, p.22)."
-      ]
-    },
-    {
-      "title": "6. Liver, Biliary Tree, Pancreas & Large Intestine",
+      "title": "7. Liver: Structure, Blood Supply & Portal Hypertension",
       "cite": "S06 p.27–40",
-      "bullets": [
-        "{{Pancreas}} (retroperitoneal behind stomach; head in duodenal curve, tail reaches splenic hilum): mixed gland — {{pancreatic acini}} (exocrine) + {{Islets of Langerhans}} (endocrine). Bile + main pancreatic duct meet at {{hepatopancreatic ampulla}} → {{major duodenal papilla}}.",
-        "Liver: {{falciform ligament}} (with {{round ligament}} in free margin); {{porta hepatis}} transmits portal vein, hepatic artery, common bile duct; {{hepatic lobule}} has central vein, sinusoids with phagocytic {{Kupffer cells}}, and portal triad.",
-        "Large intestine hallmarks: {{teniae coli}} (3 longitudinal muscle strips), {{haustra}} (pouches), {{epiploic appendages}} (fat tags). Vascular split: {{SMA}} (cecum to proximal 2/3 transverse colon) vs. {{IMA}} (distal 1/3 transverse colon to upper rectum).",
-        "Anal sphincters: {{internal anal sphincter}} (involuntary smooth muscle) vs. {{external anal sphincter}} (voluntary skeletal muscle).",
-        "{{Uncinate process}} is part of the pancreatic head. The accessory duct opens at the {{minor duodenal papilla}} (S06 p.28).",
-        "Hemorrhoids: {{internal}} lie above the anal valves and {{external}} lie below them (S06 p.41, for interest)."
-      ]
-    },
-    {
-      "title": "7. Liver Blood Supply & Portal Hypertension",
-      "cite": "S06 p.30–34",
+      "intro": "Blood from the gut goes to the liver before the rest of the body, so the liver needs two blood supplies.",
+      "heads": {
+        "0": "Structure",
+        "2": "Blood in, bile out",
+        "5": "When the liver scars"
+      },
       "bullets": [
         "Four lobes: right, left, {{caudate}} and {{quadrate}}. The {{bare area}} has no visceral peritoneum (S06 p.30).",
+        "{{Falciform ligament}} carries the {{round ligament}} in its free margin. {{Porta hepatis}} transmits portal vein, hepatic artery and common bile duct.",
         "Dual inflow: {{hepatic portal vein}} ~3/4 (nutrient-rich, low oxygen) + {{hepatic artery}} ~1/4 (oxygen-rich) (S06 p.31).",
+        "{{Hepatic lobule}}: central vein, sinusoids with phagocytic {{Kupffer cells}}, and portal triad.",
         "Opposite flows in a lobule: blood runs portal triad → {{sinusoid}} → {{central vein}} → hepatic vein → IVC; bile runs in {{canaliculi}} toward the {{bile duct}} (S06 p.32).",
         "{{Cirrhosis}} scars the liver → portal pressure rises → blood detours through {{portosystemic anastomoses}} into systemic veins; the spleen also enlarges (S06 p.34)."
       ],
@@ -222,37 +248,46 @@ export const UNIT = {
       }
     },
     {
-      "title": "8. Biliary System",
-      "cite": "S06 p.35–36",
+      "title": "8. Bile Ducts & Pancreas",
+      "cite": "S06 p.27–40",
+      "intro": "Bile from the liver and enzymes from the pancreas reach the duodenum through the same opening.",
+      "heads": {
+        "0": "Bile",
+        "3": "Pancreas"
+      },
       "bullets": [
         "Right + left hepatic ducts → {{common hepatic duct}}; joined by the {{cystic duct}} → {{common bile duct}} → hepatopancreatic ampulla → duodenum (S06 p.35).",
         "{{Between meals}}: sphincter of Oddi closed → bile backs up the cystic duct and is stored in the gallbladder (S06 p.36).",
-        "{{After a meal}}: gallbladder contracts and the sphincter opens → bile enters the duodenum (S06 p.36)."
+        "{{After a meal}}: gallbladder contracts and the sphincter opens → bile enters the duodenum (S06 p.36).",
+        "{{Pancreas}}: retroperitoneal behind the stomach; head in the duodenal curve, tail reaches the splenic hilum. Mixed gland — {{pancreatic acini}} (exocrine) + {{Islets of Langerhans}} (endocrine).",
+        "Bile + main pancreatic duct meet at the {{hepatopancreatic ampulla}} → {{major duodenal papilla}}.",
+        "{{Uncinate process}} is part of the pancreatic head. The accessory duct opens at the {{minor duodenal papilla}} (S06 p.28)."
       ]
     },
     {
       "title": "9. Large Intestine, Rectum & Anal Canal",
-      "cite": "S06 p.37–40",
+      "cite": "S06 p.37–41",
+      "intro": "What the small intestine does not absorb passes the ileocecal valve into the last part of the tract.",
+      "heads": {
+        "0": "Route and blood supply",
+        "2": "Recognizing it",
+        "4": "Rectum and anal canal"
+      },
       "bullets": [
         "Route: {{cecum}} (with appendix) → ascending → {{right colic flexure}} → transverse → {{left colic flexure}} → descending → {{sigmoid}} → rectum → anal canal. The {{ileocecal valve}} guards entry (S06 p.37).",
+        "{{SMA}} supplies cecum to proximal 2/3 of the transverse colon; {{IMA}} supplies the distal 1/3 of the transverse colon to the upper rectum.",
+        "Hallmarks: {{teniae coli}} (3 longitudinal muscle strips), {{haustra}} (pouches) and {{epiploic appendages}} (fat tags). Haustra form because the teniae are shorter and pull the wall into pouches (S06 p.38).",
         "Goblet-cell mucus keeps {{gut bacteria}} away from the intestinal wall (S06 p.37).",
-        "Haustra form because the {{teniae coli}} are shorter and pull the wall into pouches (S06 p.38).",
-        "Three {{rectal valves}} hold back feces while gas passes. Anal canal is about 3–4 cm, with {{anal columns}} and valves (S06 p.40)."
+        "Three {{rectal valves}} hold back feces while gas passes. Anal canal is about 3–4 cm, with {{anal columns}} and valves (S06 p.40).",
+        "Anal sphincters: {{internal anal sphincter}} (involuntary smooth muscle) vs. {{external anal sphincter}} (voluntary skeletal muscle).",
+        "Hemorrhoids: {{internal}} lie above the anal valves and {{external}} lie below them (S06 p.41, for interest)."
       ]
     },
     {
-      "title": "10. Practical: Mouth to Stomach, Hyoid & Aorta",
-      "cite": "Practical slides p.2–9",
+      "title": "10. Behind the Gut: Diaphragm & Aorta",
+      "cite": "Practical slides p.9",
+      "intro": "The arteries you have met all come off the abdominal aorta. Put them in order from top to bottom.",
       "bullets": [
-        "Tongue: {{sulcus terminalis}} separates the root (lingual tonsil) from the body (papillae). The {{foramen cecum}} sits at the tip of the V (practical slides p.2).",
-        "Tongue muscles: intrinsic = superior longitudinal, inferior longitudinal, transverse, vertical. Extrinsic = {{genioglossus, hyoglossus, styloglossus, palatoglossus}} (practical slides p.2, 8).",
-        "{{Palatine tonsil}} sits between the {{palatoglossal arch}} (front) and {{palatopharyngeal arch}} (back) (practical slides p.3).",
-        "Pharynx: nasopharynx → oropharynx → laryngopharynx. The {{pharyngotympanic (Eustachian) tube}} opens into the nasopharynx; the {{salpingopharyngeal fold}} runs down from it (practical slides p.4).",
-        "Mumps: fever, headache, muscle pain and poor appetite come first, then {{painful parotid swelling}}. It spreads by droplets; the vaccine cut cases by 99% (practical slides p.5).",
-        "Esophagus has {{cervical, thoracic and abdominal}} parts (practical slides p.6).",
-        "{{GERD}}: refluxed acid erodes the lower esophagus. {{Barrett’s esophagus}}: the lining there changes from squamous to columnar (practical slides p.6); the mechanism is added from general knowledge.",
-        "Stomach exit: {{pyloric antrum}} → {{pyloric canal}} → pyloric orifice → duodenum. The {{Z line}} marks where esophageal lining meets gastric lining (practical slides p.7).",
-        "{{Hyoid}} = body + 2 greater horns + 2 lesser horns, between mandible and larynx (practical slides p.8).",
         "Diaphragm: the {{right crus}} loops around the esophageal hiatus; the {{median arcuate ligament}} joins the two crura in front of the aorta (practical slides p.9)."
       ],
       "table": {

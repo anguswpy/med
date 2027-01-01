@@ -32,4 +32,4 @@ After adding or removing questions, run `node scripts/build-question-index.mjs` 
 
 ## Lecture pages
 
-MEDU1110 and MEDF1010 lectures read like an encyclopedia article. `shared/js/article.js` draws the contents list (left side on a computer, slide-in panel on a phone), `shared/css/article.css` holds the layout, and `shared/js/explorables.js` holds the interactive figures. Each course's `js/study-view.js` says which section a figure, model or diagram sits in.
+MEDU1110 and MEDF1010 lectures read like an encyclopedia article. `shared/js/article.js` draws the contents list (left side on a computer, slide-in panel on a phone), `shared/css/article.css` holds the layout, and `shared/js/explorables.js` holds the interactive figures. Each course's `js/study-view.js` says which section a figure, model or diagram sits in. A section can have an `intro` sentence and `heads` (subheadings keyed by the bullet they come before). `shared/js/lecture-bridges.js` holds the sentence that links each lecture to the next.

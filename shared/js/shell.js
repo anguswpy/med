@@ -374,13 +374,14 @@ export function renderCrossLinksHtml(courseId, topicId) {
   `;
 }
 
-export function renderLecturePagerHtml(items, currentId, getLabel = (it) => `${it.num || it.id} · ${it.shortTitle || it.title}`) {
+export function renderLecturePagerHtml(items, currentId, getLabel = (it) => `${it.num || it.id} · ${it.shortTitle || it.title}`, bridge = '') {
   const idx = items.findIndex(it => it.id === currentId);
   if (idx === -1) return '';
   const prev = idx > 0 ? items[idx - 1] : null;
   const next = idx < items.length - 1 ? items[idx + 1] : null;
   if (!prev && !next) return '';
   return `
+    ${bridge ? `<p class="lec-bridge">${bridge}</p>` : ''}
     <nav class="lec-pager" aria-label="Adjacent lectures">
       ${prev ? `
         <button type="button" class="lec-pager-btn" data-pager-id="${prev.id}">

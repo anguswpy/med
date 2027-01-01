@@ -11,7 +11,7 @@ import { UNIT as u07 } from './units/unit07.js';
 const ENRICHMENTS = {
   '00': {
     systemId: 'terminology',
-    figures: [{ src: './assets/figures/u00_planes.jpg', w: 806, h: 471, caption: 'Anatomical Planes & Directional Axes', secIdx: 0 }],
+    figures: [{ src: './assets/figures/u00_planes.jpg', w: 806, h: 471, caption: 'Anatomical Planes & Directional Axes', secIdx: 3 }],
     learningOutcomes: [
       'Describe spatial orientations, anatomical relations, and planes of sectioning using proper anatomical terms.'
     ],
@@ -48,7 +48,7 @@ const ENRICHMENTS = {
     simId: 'cv',
     figures: [
       { src: './assets/figures/u02_p14.jpg', w: 1800, h: 1036, caption: 'Heart Valve Auscultation Sites (S02 p.14)', secIdx: 1 },
-      { src: './assets/figures/u02_p22.jpg', w: 1653, h: 912, caption: 'Coronary Sinus & Cardiac Veins (S02 p.22)', secIdx: 2 }
+      { src: './assets/figures/u02_p22.jpg', w: 1653, h: 912, caption: 'Coronary Sinus & Cardiac Veins (S02 p.22)', secIdx: 1 }
     ],
     learningOutcomes: [
       'Identify heart chambers, valves, coronary vessels, and major systemic/pulmonary vessels.',
@@ -70,7 +70,7 @@ const ENRICHMENTS = {
     figures: [
       { src: './assets/figures/u03_p03.jpg', w: 317, h: 402, caption: 'Right Lymphatic vs. Thoracic Duct Territories (L03 p.3)', secIdx: 1 },
       { src: './assets/figures/u03_p03b.jpg', w: 414, h: 404, caption: 'Thoracic Duct & Cisterna Chyli Relations (L03 p.3)', secIdx: 1 },
-      { src: './assets/figures/u03_p05.jpg', w: 924, h: 505, caption: 'Lymph Node Structure & Lymph Flow (L03 p.5)', secIdx: 4 }
+      { src: './assets/figures/u03_p05.jpg', w: 924, h: 505, caption: 'Lymph Node Structure & Lymph Flow (L03 p.5)', secIdx: 3 }
     ],
     learningOutcomes: [
       'Explain why lymph flow is unidirectional and its association with the cardiovascular system.',
@@ -89,8 +89,8 @@ const ENRICHMENTS = {
     systemId: 'nervous',
     simId: 'nerv',
     figures: [
-      { src: './assets/figures/u04_p21.jpg', w: 1609, h: 984, caption: 'Sensory & Motor Tracts of Spinal Cord (S04 p.21)', secIdx: 4 },
-      { src: './assets/figures/u04_p33.jpg', w: 1349, h: 1002, caption: 'Circulation of CSF & Meninges (S04 p.33)', secIdx: 6 }
+      { src: './assets/figures/u04_p21.jpg', w: 1609, h: 984, caption: 'Sensory & Motor Tracts of Spinal Cord (S04 p.21)', secIdx: 3 },
+      { src: './assets/figures/u04_p33.jpg', w: 1349, h: 1002, caption: 'Circulation of CSF & Meninges (S04 p.33)', secIdx: 8 }
     ],
     learningOutcomes: [
       'Describe the organization of the brain, spinal cord, meninges, and ventricular/CSF circulation.',

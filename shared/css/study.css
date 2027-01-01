@@ -1687,3 +1687,6 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
   .recall .btn, .recall-panel .btn, .recall-summary .btn, .recall-missed button { min-height: 44px; padding-inline: 16px; }
   .recall-missed button { padding-inline: 0; }
 }
+
+/* Subheadings in the PDF preview */
+.pdf-sheet .pdf-sub { margin: 4px 0 3px; font-size: 12px; line-height: 1.35; font-weight: 600; color: #0f172a; }

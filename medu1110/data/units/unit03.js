@@ -22,9 +22,10 @@ export const UNIT = {
     {
       "title": "1. What the Lymphatic System Does",
       "cite": "L03 Post p.1–2",
+      "intro": "Capillaries leak more fluid than they take back. The lymphatic system returns the rest and checks it on the way.",
       "bullets": [
-        "Three jobs: {{fluid return}} (leaked fluid and proteins back to blood), {{body defense}} (nodes filter pathogens) and {{fat absorption}} (lacteals) (L03 Post p.1).",
-        "Plasma leaves capillaries → {{tissue (interstitial) fluid}}. Part re-enters the venous end; the excess enters lymphatic capillaries and is now called {{lymph}} (L03 Post p.1–2)."
+        "Plasma leaves capillaries → {{tissue (interstitial) fluid}}. Part re-enters the venous end; the excess enters lymphatic capillaries and is now called {{lymph}} (L03 Post p.1–2).",
+        "Three jobs: {{fluid return}} (leaked fluid and proteins back to blood), {{body defense}} (nodes filter pathogens) and {{fat absorption}} (lacteals) (L03 Post p.1)."
       ],
       "pearl": {
         "title": "Three Names, One Fluid",
@@ -32,28 +33,54 @@ export const UNIT = {
       }
     },
     {
-      "title": "2. Lymph Formation, Unidirectional Flow & Ducts",
+      "title": "2. How Lymph Forms & Flows Back to the Blood",
       "cite": "L03 Post p.1–3",
+      "intro": "Follow one drop: into a lymphatic capillary, along the vessels, and back into a vein at the neck.",
+      "heads": {
+        "0": "Getting in",
+        "2": "Moving along",
+        "4": "Two ducts"
+      },
       "bullets": [
-        "{{Lymphatic capillaries}} are blind-ended vessels formed by a single endothelial layer with overlapping edges acting as {{minivalves}} (high interstitial pressure pushes flaps open; prevents backflow).",
-        "Lymph travels at low pressure without a heart pump → relies on {{abundant semilunar valves}} (more than veins), {{skeletal muscle contraction}}, and {{neighboring arterial pulsations}}.",
+        "{{Lymphatic capillaries}} are blind-ended vessels made of a single endothelial layer. The overlapping edges act as {{minivalves}}: higher pressure {{outside}} opens them; higher pressure {{inside}} shuts them, preventing backflow (L03 Post p.2).",
         "{{Lacteals}} are blind-ended lymphatic capillaries inside intestinal villi that absorb dietary lipids/chylomicrons (milky lymph = chyle).",
-        "{{Thoracic duct}} (~40 cm) starts at {{cisterna chyli}} (L1–L2; fed by intestinal + lumbar trunks), ascends between {{thoracic aorta}} and {{azygos vein}}, drains {{3/4 of body}} into left IJV–subclavian junction. {{Right lymphatic duct}} (~1 cm) drains right upper quarter into right IJV–subclavian junction.",
-        "The endothelial edges overlap as minivalves: higher pressure {{outside}} opens them; higher pressure {{inside}} shuts them (L03 Post p.2).",
-        "Route: lymphatic capillaries → {{collecting vessels}} → lymph nodes → {{lymph trunks}} → ducts → veins at the root of the neck (L03 Post p.2)."
+        "Route: lymphatic capillaries → {{collecting vessels}} → lymph nodes → {{lymph trunks}} → ducts → veins at the root of the neck (L03 Post p.2).",
+        "Lymph travels at low pressure without a heart pump → relies on {{abundant semilunar valves}} (more than veins), {{skeletal muscle contraction}}, and {{neighboring arterial pulsations}}.",
+        "{{Thoracic duct}} (~40 cm) starts at {{cisterna chyli}} (L1–L2; fed by intestinal + lumbar trunks), ascends between {{thoracic aorta}} and {{azygos vein}}, drains {{3/4 of body}} into left IJV–subclavian junction. {{Right lymphatic duct}} (~1 cm) drains right upper quarter into right IJV–subclavian junction."
       ]
     },
     {
-      "title": "3. Primary vs. Secondary Lymphoid Organs",
+      "title": "3. Primary & Secondary Lymphoid Organs",
       "cite": "L03 Post p.3–6",
+      "intro": "Lymph passes through organs full of lymphocytes, so first see where those cells come from.",
+      "heads": {
+        "0": "Where lymphocytes mature",
+        "2": "Where they settle"
+      },
       "bullets": [
-        "Primary lymphoid organs (maturation): {{Red bone marrow}} ({{B-cells}} mature here; stays active in adults) and {{Thymus}} (bi-lobed, behind sternum; {{T-cells}} mature from outer cortex → medulla; degenerates to yellow fat after puberty).",
-        "Encapsulated organs (fibrous capsule): {{spleen}}, {{lymph nodes}}, and {{thymus}}.",
-        "{{Lymph node}} flow: several {{afferent vessels}} (convex surface) → {{subcapsular sinus}} → {{trabecular sinuses}} → {{medullary sinuses}} → 1–2 {{efferent vessels}} (at hilum). Outer cortex = {{B-cell follicles}} (germinal centers); deep cortex (paracortex) = {{T-cells}}.",
-        "{{Spleen}} (largest lymphoid organ, ~12 cm, upper left abdomen, supplied by {{splenic artery}} from celiac trunk): {{white pulp}} (lymphocytes around central arteries → blood-borne immunity) vs. {{red pulp}} (splenic sinuses & cords → destroys aged RBCs, stores ~100 mL blood/platelets).",
-        "Unencapsulated MALT: {{Tonsils}} form a pharyngeal ring (pharyngeal/adenoid, tubal, largest & most infected = {{palatine}}, lingual) and {{Peyer's patches}} (aggregated lymphoid nodules in the {{ileum}} + appendix).",
+        "{{Red bone marrow}}: {{B-cells}} mature here; it stays active in adults.",
+        "{{Thymus}} (bi-lobed, between the sternum and upper heart): immature {{T-cells}} enter the outer {{cortex}}, multiply and become immunocompetent by the {{medulla}}. It degenerates to yellow fat after puberty (L03 Post p.4).",
         "Mature lymphocytes leave the primary organs in {{blood}} and settle in secondary organs: spleen, nodes, tonsils and nodules (L03 Post p.3).",
-        "{{Thymus}} lies between the sternum and upper heart. Immature T-cells enter the {{cortex}}, multiply and become immunocompetent by the {{medulla}} (L03 Post p.4)."
+        "Encapsulated organs (fibrous capsule): {{spleen}}, {{lymph nodes}}, and {{thymus}}."
+      ]
+    },
+    {
+      "title": "4. Lymph Nodes & the Immune Chain",
+      "cite": "L03 Post p.5–6; updated notes p.1–2; L03 Post p.3–6",
+      "intro": "Nodes are the filters on the lymph route, and the place where an immune response starts.",
+      "heads": {
+        "0": "The node",
+        "3": "Who sits where",
+        "5": "The immune chain"
+      },
+      "bullets": [
+        "Nodes are bean-shaped, {{1 mm–2 cm}}, in clusters or chains, superficial and deep (L03 Post p.5).",
+        "Flow: several {{afferent vessels}} (convex surface) → {{subcapsular sinus}} → {{trabecular sinuses}} → {{medullary sinuses}} → 1–2 {{efferent vessels}} (at hilum).",
+        "The {{reticular meshwork}} slows lymph in the sinuses, improving filtration (L03 Post p.5).",
+        "Outer cortex = {{B-cell follicles}}; {{germinal centers}} form where B-cells are actively proliferating. Deep cortex (paracortex) = {{T-cells}} (L03 Post p.5).",
+        "{{Medullary cords}} between the medullary sinuses hold B-cells, macrophages, antigen-presenting cells and plasma cells (updated notes p.1).",
+        "Immune chain: macrophage engulfs antigen → becomes an {{antigen-presenting cell}} → activates {{helper T-cells}} → B-cells become {{plasma cells}} (antibodies) and {{memory B-cells}} (updated notes p.2).",
+        "{{Cytotoxic T-cells}} open pores in target cell membranes → {{apoptosis}} (updated notes p.2)."
       ],
       "pearl": {
         "title": "Early Thymectomy Effect on Lymph Nodes",
@@ -61,33 +88,34 @@ export const UNIT = {
       }
     },
     {
-      "title": "4. Spleen: Relations & Jobs",
-      "cite": "L03 Post p.4",
+      "title": "5. The Spleen",
+      "cite": "L03 Post p.3–6",
+      "intro": "Nodes filter lymph. The spleen does the same job for blood.",
+      "heads": {
+        "0": "Position and blood route",
+        "3": "Two kinds of pulp"
+      },
       "bullets": [
+        "{{Spleen}}: largest lymphoid organ, ~12 cm, upper left abdomen.",
         "Diaphragmatic surface is {{smooth and convex}}. The other surfaces touch the {{left kidney, tail of pancreas, left colic flexure and stomach}}.",
         "Blood route: celiac trunk → wavy {{splenic artery}} above the pancreas → central arteries.",
-        "Red pulp cords hold {{macrophages}}, lymphocytes and plasma cells; damaged red cells are broken down and recycled there."
-      ]
-    },
-    {
-      "title": "5. Inside a Lymph Node & the Immune Chain",
-      "cite": "L03 Post p.5–6; updated notes p.1–2",
-      "bullets": [
-        "Nodes are bean-shaped, {{1 mm–2 cm}}, in clusters or chains, superficial and deep (L03 Post p.5).",
-        "The {{reticular meshwork}} slows lymph in the sinuses, improving filtration (L03 Post p.5).",
-        "{{Germinal centers}} form where B-cells are actively proliferating (L03 Post p.5).",
-        "{{Medullary cords}} between the medullary sinuses hold B-cells, macrophages, antigen-presenting cells and plasma cells (updated notes p.1).",
-        "Immune chain: macrophage engulfs antigen → becomes an {{antigen-presenting cell}} → activates {{helper T-cells}} → B-cells become {{plasma cells}} (antibodies) and {{memory B-cells}} (updated notes p.2).",
-        "{{Cytotoxic T-cells}} open pores in target cell membranes → {{apoptosis}} (updated notes p.2)."
+        "{{White pulp}}: lymphocytes around central arteries → blood-borne immunity.",
+        "{{Red pulp}}: splenic sinuses & cords. The cords hold {{macrophages}}, lymphocytes and plasma cells. Aged or damaged red cells are broken down and recycled here, and ~100 mL of blood/platelets is stored."
       ]
     },
     {
       "title": "6. Tonsils & Lymphatic Nodules",
-      "cite": "L03 Post p.6; updated notes p.2–3",
+      "cite": "L03 Post p.6; updated notes p.2–3; L03 Post p.3–6",
+      "intro": "Some lymphoid tissue has no capsule. It sits in the mucosa (MALT), where germs arrive first.",
+      "heads": {
+        "0": "Tonsils",
+        "3": "Nodules in the gut"
+      },
       "bullets": [
-        "Repeated infection may need {{tonsillectomy}} (L03 Post p.6).",
+        "{{Tonsils}} form a pharyngeal ring: pharyngeal/adenoid, tubal, {{palatine}} (largest and most infected) and lingual.",
         "{{Tonsillar crypts}} are deep epithelial grooves that trap bacteria, which then enter the lymphoid tissue and activate lymphocytes (updated notes p.2).",
-        "Nodules in the {{ileum}} and {{appendix}} sample gut antigens and produce memory lymphocytes (L03 Post p.6)."
+        "Repeated infection may need {{tonsillectomy}} (L03 Post p.6).",
+        "{{Peyer's patches}} are aggregated lymphoid nodules in the {{ileum}}. Nodules in the ileum and {{appendix}} sample gut antigens and produce memory lymphocytes (L03 Post p.6)."
       ],
       "table": {
         "headers": [

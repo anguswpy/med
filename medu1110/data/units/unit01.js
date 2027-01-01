@@ -20,14 +20,19 @@ export const UNIT = {
   "schematicSvg": "<svg viewBox=\"0 0 640 160\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Respiratory Divisions\">\n    <rect x=\"12\" y=\"14\" width=\"210\" height=\"58\" rx=\"8\" fill=\"var(--teal-soft)\" stroke=\"var(--teal)\" stroke-width=\"1.5\"/>\n    <text x=\"117\" y=\"38\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\" fill=\"var(--teal-dark)\">Upper Respiratory Tract</text>\n    <text x=\"117\" y=\"56\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink-secondary)\">Nostrils → Nasal cavity → Pharynx</text>\n    <rect x=\"234\" y=\"14\" width=\"394\" height=\"58\" rx=\"8\" fill=\"var(--surface-subtle)\" stroke=\"var(--teal)\" stroke-width=\"1.5\"/>\n    <text x=\"431\" y=\"38\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\" fill=\"var(--teal-dark)\">Lower Respiratory Tract</text>\n    <text x=\"431\" y=\"56\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink-secondary)\">Larynx → Trachea → Bronchi → Bronchioles → Alveoli</text>\n    <rect x=\"12\" y=\"88\" width=\"420\" height=\"58\" rx=\"8\" fill=\"var(--ochre-soft)\" stroke=\"var(--ochre)\" stroke-width=\"1.5\"/>\n    <text x=\"222\" y=\"112\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\" fill=\"var(--ochre)\">Conducting Zone (No Gas Exchange)</text>\n    <text x=\"222\" y=\"130\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink-secondary)\">Nostrils → ... → Terminal Bronchioles (Cartilage ends before bronchioles)</text>\n    <rect x=\"444\" y=\"88\" width=\"184\" height=\"58\" rx=\"8\" fill=\"var(--sage-soft)\" stroke=\"var(--sage)\" stroke-width=\"1.5\"/>\n    <text x=\"536\" y=\"112\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\" fill=\"var(--sage)\">Respiratory Zone</text>\n    <text x=\"536\" y=\"130\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink-secondary)\">Resp. bronchioles → Alveoli</text>\n  </svg>",
   "sections": [
     {
-      "title": "1. Airway Divisions & Respiratory Defense",
+      "title": "1. The Airway from Nose to Alveoli & Its Lining",
       "cite": "S01 p.4–6",
+      "intro": "Start with the whole route. Every later section zooms in on one part of it.",
+      "heads": {
+        "0": "The route",
+        "3": "The lining"
+      },
       "bullets": [
+        "Full airway order: nostrils → nasal cavity → pharynx → larynx → trachea → bronchi → bronchioles → {{terminal bronchioles}} → respiratory bronchioles → alveolar ducts → alveolar sacs → alveoli (S01 p.4).",
         "Structural split: {{Upper respiratory tract}} (nostrils to pharynx) vs. {{Lower respiratory tract}} (larynx to alveoli).",
         "Functional split: {{Conducting zone}} (nostrils to {{terminal bronchioles}}) vs. {{Respiratory zone}} ({{respiratory bronchioles}}, alveolar ducts, alveolar sacs, alveoli).",
-        "{{Respiratory epithelium}} lines most of the conducting zone: {{ciliated columnar cells}} (sweep mucus to pharynx = {{mucociliary clearance}}), {{goblet cells}} (secrete mucus), and {{stem cells}} (regenerate after injury).",
-        "Full airway order: nostrils → nasal cavity → pharynx → larynx → trachea → bronchi → bronchioles → {{terminal bronchioles}} → respiratory bronchioles → alveolar ducts → alveolar sacs → alveoli (S01 p.4).",
-        "The tract is lined by {{mucosa}} = epithelium (respiratory or olfactory) + loose connective tissue with a vascular network. {{Stem cells}} replace ciliated and goblet cells after injury (S01 p.5–6).",
+        "The tract is lined by {{mucosa}} = epithelium (respiratory or olfactory) + loose connective tissue with a vascular network. {{Respiratory epithelium}} lines most of the conducting zone (S01 p.5–6).",
+        "Its three cell types: {{ciliated columnar cells}} sweep mucus to the pharynx ({{mucociliary clearance}}), {{goblet cells}} secrete mucus, and {{stem cells}} replace both after injury (S01 p.5–6).",
         "Cold or allergy: allergens and pathogens rapidly increase mucus production → {{rhinitis}} / runny nose ({{rhinorrhea}}). Sputum is mucus carrying trapped particles (S01 p.5, p.10)."
       ],
       "pearl": {
@@ -36,18 +41,25 @@ export const UNIT = {
       }
     },
     {
-      "title": "2. Nasal Cavity, Olfactory Region & Paranasal Sinuses",
+      "title": "2. Nose & Paranasal Sinuses",
       "cite": "S01 p.7–10",
+      "intro": "Air enters here first, so this part filters, warms and humidifies it before it goes deeper.",
+      "heads": {
+        "0": "Shape of the cavity",
+        "3": "Two regions",
+        "7": "Sinuses"
+      },
       "bullets": [
-        "Floor of nasal cavity = {{hard palate}} + {{soft palate}}; {{nasal septum}} (bone + cartilage) divides it into 2 cavities.",
-        "{{Nasal conchae}} (superior, middle, inferior) create {{air turbulence}} to increase contact time for warming and humidifying air; {{meatuses}} are the passages beneath them.",
-        "{{Olfactory epithelium}} occupies only the {{superior roof}} of the nasal cavity (sensory receptors → olfactory nerves → olfactory bulb → olfactory tract; NO goblet cells).",
-        "{{Paranasal sinuses}} (frontal, ethmoidal cells, sphenoidal, largest = {{maxillary sinus}} below orbit/above upper jaw) drain into nasal meatuses; functions: lighten skull, increase mucosal surface area, voice resonance.",
         "{{Nostril}}: hairs filter air; bounded by cartilage. {{Choana}}: posterior opening into the nasopharynx; bounded by bone (S01 p.7).",
+        "Floor of nasal cavity = {{hard palate}} + {{soft palate}}; {{nasal septum}} (bone + cartilage) divides it into 2 cavities.",
         "A {{deviated septum}} is common and may cause nasal congestion (S01 p.7).",
         "The cavity has two regions: a large {{respiratory region}} that conditions air and a small superior {{olfactory region}} for smell (S01 p.7, p.9).",
+        "{{Nasal conchae}} (superior, middle, inferior) create {{air turbulence}} to increase contact time for warming and humidifying air; {{meatuses}} are the passages beneath them.",
+        "{{Olfactory epithelium}} occupies only the {{superior roof}} of the nasal cavity (sensory receptors → olfactory nerves → olfactory bulb → olfactory tract; NO goblet cells).",
         "{{Anosmia}} = loss of smell: genetic factors, inflammatory disorders or head trauma (S01 p.9).",
-        "Sinuses are air-filled outgrowths inside skull bones, lined by respiratory epithelium continuous with the nose. {{Ethmoidal cells}} are fragile and lie near the medial wall of the orbit; the {{sphenoidal sinus}} sits behind the upper nasal cavity (S01 p.10)."
+        "{{Paranasal sinuses}} are air-filled outgrowths inside skull bones, lined by respiratory epithelium continuous with the nose. They drain into the nasal meatuses (S01 p.10).",
+        "The four: {{frontal}}; {{ethmoidal cells}} (fragile, near the medial wall of the orbit); {{sphenoidal sinus}} (behind the upper nasal cavity); and the largest, the {{maxillary sinus}} (below the orbit, above the upper jaw) (S01 p.10).",
+        "Functions: lighten the skull, increase mucosal surface area, and add voice resonance."
       ],
       "pearl": {
         "title": "Why a Cold Causes Cheek/Forehead Pain & Anosmia",
@@ -57,16 +69,23 @@ export const UNIT = {
     {
       "title": "3. Pharynx & Larynx",
       "cite": "S01 p.11–14",
+      "intro": "Behind the nose, air and food share one passage. The larynx is where they are separated again.",
+      "heads": {
+        "0": "Pharynx, top to bottom",
+        "3": "Larynx: position and framework",
+        "6": "Larynx: jobs"
+      },
       "bullets": [
+        "The pharynx is an {{incomplete muscular tube}} anterior to the vertebral column, continuing down as the esophagus (S01 p.11).",
         "{{Nasopharynx}} (air only; skull base to soft palate): opening of {{Eustachian (auditory) tube}} and {{pharyngeal tonsil}}.",
         "{{Oropharynx}} (air + food; soft palate to hyoid): {{palatine}} and {{lingual tonsils}}. {{Laryngopharynx}} (air + food; hyoid to cricoid base).",
-        "Larynx (C4–C6): 9 cartilages — 3 unpaired ({{thyroid}}, {{cricoid}}, {{epiglottis}}) and 3 paired ({{arytenoid}}, corniculate, cuneiform).",
-        "{{Epiglottis}} is {{elastic cartilage}} (most other airway cartilages are hyaline) and covers the laryngeal inlet during swallowing. {{Arytenoid cartilages}} rotate medially to close glottis (phonation) and laterally to open it (breathing).",
-        "The pharynx is an {{incomplete muscular tube}} anterior to the vertebral column, continuing down as the esophagus (S01 p.11).",
-        "Larynx: a muscular cartilaginous box {{anterior to the laryngopharynx}}, suspended from the {{hyoid bone}}, ending at {{C6}} (S01 p.12–13).",
-        "Five laryngeal functions: air passage, keeping food out of the airway, sound, raising {{abdominal pressure}}, and the sneeze and cough reflexes (S01 p.12).",
-        "{{True vocal cords}} are paired avascular structures that vibrate as air passes; the false cords lie above them. Laryngeal muscles move the arytenoids (S01 p.12, p.14).",
+        "Larynx: a muscular cartilaginous box {{anterior to the laryngopharynx}}, at C4–C6, suspended from the {{hyoid bone}} and ending at {{C6}} (S01 p.12–13).",
+        "Nine cartilages: 3 unpaired ({{thyroid}}, {{cricoid}}, {{epiglottis}}) and 3 paired ({{arytenoid}}, corniculate, cuneiform).",
         "{{Laryngeal prominence}} (Adam’s apple) grows with testosterone at puberty → deeper male voice (S01 p.13).",
+        "Five laryngeal functions: air passage, keeping food out of the airway, sound, raising {{abdominal pressure}}, and the sneeze and cough reflexes (S01 p.12).",
+        "{{Epiglottis}} covers the laryngeal inlet during swallowing. It is {{elastic cartilage}}, while most other airway cartilages are hyaline.",
+        "{{True vocal cords}} are paired avascular structures that vibrate as air passes; the false cords lie above them (S01 p.12, p.14).",
+        "Laryngeal muscles move the {{arytenoid cartilages}}: they rotate medially to close the glottis (phonation) and laterally to open it (breathing) (S01 p.12, p.14).",
         "{{Epiglottitis}} (bacterial infection) is life-threatening because the swollen epiglottis can block the airway (S01 p.13)."
       ],
       "pearl": {
@@ -75,14 +94,19 @@ export const UNIT = {
       }
     },
     {
-      "title": "4. Tracheobronchial Tree, Lungs & Pleura",
+      "title": "4. Trachea & Bronchial Tree",
       "cite": "S01 p.15–21",
+      "intro": "Below the larynx the airway is for air only. It now branches again and again, and its wall changes as it narrows.",
+      "heads": {
+        "0": "Trachea",
+        "1": "Branching",
+        "2": "What holds each part open"
+      },
       "bullets": [
         "Trachea lies {{anterior to esophagus}} and is held patent by {{C-shaped cartilages}} (posterior muscular wall allows esophageal expansion). {{Carina}} at bifurcation triggers the {{cough reflex}}.",
-        "{{Bronchioles}} have {{no cartilage}}; {{smooth muscle}} maintains patency (spasm closes airways in asthma). Alveoli are lined by {{surfactant}} to prevent collapse; alveolar wall destruction causes {{emphysema}}.",
-        "Lungs have dual blood supply: {{pulmonary circulation}} (gas exchange) and {{bronchial circulation}} (nourishes bronchi, lung tissue, visceral pleura).",
-        "{{Pleural cavity}} lies between {{visceral pleura}} (on lung) and {{parietal pleura}} (on inner thoracic wall); each lung has its own sac. Lowest recess = {{costodiaphragmatic recess}} (fluid pools here when standing; site for thoracentesis).",
-        "Branching: {{main (primary)}} → {{lobar (secondary)}} → {{segmental (tertiary)}} bronchi → bronchioles → terminal bronchioles. Three lobar bronchi on the right, two on the left (S01 p.15)."
+        "Branching: {{main (primary)}} → {{lobar (secondary)}} → {{segmental (tertiary)}} bronchi → bronchioles → terminal bronchioles. Three lobar bronchi on the right, two on the left (S01 p.15).",
+        "Cartilage becomes {{plate-like in segmental bronchi}} and disappears in bronchioles; goblet cells disappear in the smaller bronchioles (S01 p.16).",
+        "{{Bronchioles}} have {{no cartilage}}, so {{smooth muscle}} maintains patency. Its spasm closes the airway in asthma."
       ],
       "table": {
         "headers": [
@@ -107,53 +131,64 @@ export const UNIT = {
             "{{Cardiac notch}} and {{lingula}} on superior lobe"
           ]
         ]
+      }
+    },
+    {
+      "title": "5. Alveoli & Gas Exchange",
+      "cite": "S01 p.15–21",
+      "intro": "By the end of the tree the wall is thin enough for gas to cross, which is the purpose of the whole airway.",
+      "heads": {
+        "0": "A thinner and thinner wall",
+        "2": "The alveolus",
+        "4": "Two blood supplies"
       },
+      "bullets": [
+        "Lining from top to bottom: {{pseudostratified ciliated columnar}} (trachea, bronchi) → {{simple cuboidal}} (terminal bronchioles) → {{simple squamous}} (alveoli). Smooth muscle stops after the terminal bronchioles, and {{alveolar macrophages}} clear debris (S01 p.17).",
+        "Epithelium gets progressively thinner, so gas diffuses easily in the respiratory zone (S01 p.16).",
+        "Alveoli are lined by {{surfactant}} to prevent collapse; alveolar wall destruction causes {{emphysema}}.",
+        "{{Elastic fibers}} around alveoli allow expansion in inspiration and recoil in expiration (S01 p.18).",
+        "Lungs have dual blood supply: {{pulmonary circulation}} (gas exchange) and {{bronchial circulation}} (nourishes bronchi, lung tissue, visceral pleura).",
+        "{{Pulmonary artery}} carries deoxygenated blood from the right ventricle → {{pulmonary capillaries}} wrap the alveoli → {{pulmonary veins}} carry oxygenated blood to the left atrium (S01 p.18)."
+      ]
+    },
+    {
+      "title": "6. Lungs & Pleura",
+      "cite": "S01 p.19–21",
+      "intro": "Now step back from the airway to the whole lung and the sac around it.",
+      "heads": {
+        "0": "The lung",
+        "2": "The pleura"
+      },
+      "bullets": [
+        "{{Base}} rests on the diaphragm; the apex rises about 1 inch above the medial third of the clavicle. The left lung also carries a deep {{cardiac impression}} (S01 p.19–20).",
+        "{{Hilum}}: where bronchi, pulmonary vessels and lymphatics enter and leave. Bound together by pleura, they form the {{root of the lung}} (S01 p.20).",
+        "{{Pleural cavity}} lies between {{visceral pleura}} (on lung) and {{parietal pleura}} (on inner thoracic wall). Each lung has its own sac, so if one lung collapses the other is not affected (S01 p.21).",
+        "Visceral and parietal pleura are {{continuous at the hilum}}; pleural fluid is the lubricant between them (S01 p.21).",
+        "The lowest recess is the {{costodiaphragmatic recess}}. The lung enters it only in forced inspiration (S01 p.21).",
+        "{{Pleuritis}} → excess fluid = {{pleural effusion}}, which limits lung expansion. When standing, fluid pools in the recess, so {{thoracentesis}} drains it from there (S01 p.21)."
+      ],
       "pearl": {
         "title": "Root of Neck Trauma → Pneumothorax",
         "body": "The {{apex of each lung}} projects ~1 inch above the medial third of the clavicle into the root of the neck, so a deep neck stab can puncture the pleura and collapse that lung (S01 p.19; PP 23-24 Q6)."
       }
     },
     {
-      "title": "5. Airway Wall Changes & Alveolar Circulation",
-      "cite": "S01 p.16–18",
-      "bullets": [
-        "Cartilage becomes {{plate-like in segmental bronchi}} and disappears in bronchioles; goblet cells disappear in the smaller bronchioles (S01 p.16).",
-        "Epithelium gets progressively thinner, so gas diffuses easily in the respiratory zone (S01 p.16).",
-        "Lining from top to bottom: {{pseudostratified ciliated columnar}} (trachea, bronchi) → {{simple cuboidal}} (terminal bronchioles) → {{simple squamous}} (alveoli). Smooth muscle stops after the terminal bronchioles, and {{alveolar macrophages}} clear debris (S01 p.17).",
-        "{{Pulmonary artery}} carries deoxygenated blood from the right ventricle → {{pulmonary capillaries}} wrap the alveoli → {{pulmonary veins}} carry oxygenated blood to the left atrium (S01 p.18).",
-        "{{Elastic fibers}} around alveoli allow expansion in inspiration and recoil in expiration (S01 p.18)."
-      ]
-    },
-    {
-      "title": "6. Lung Surfaces, Hilum & Pleural Reflections",
-      "cite": "S01 p.19–21",
-      "bullets": [
-        "{{Base}} rests on the diaphragm; the apex rises about 1 inch above the medial third of the clavicle. The left lung also carries a deep {{cardiac impression}} (S01 p.19–20).",
-        "{{Hilum}}: where bronchi, pulmonary vessels and lymphatics enter and leave. Bound together by pleura, they form the {{root of the lung}} (S01 p.20).",
-        "Visceral and parietal pleura are {{continuous at the hilum}}; pleural fluid is the lubricant between them (S01 p.21).",
-        "The lung enters the {{costodiaphragmatic recess}} only in forced inspiration (S01 p.21).",
-        "{{Pleuritis}} → excess fluid = {{pleural effusion}}, which limits lung expansion. {{Thoracentesis}} drains it from the recess (S01 p.21)."
-      ],
-      "pearl": {
-        "title": "One Lung Down",
-        "body": "Each lung has a {{separate pleural sac}}, so if one lung collapses the other is not affected (S01 p.21)."
-      }
-    },
-    {
-      "title": "7. Reading a Chest X-Ray",
-      "cite": "S01 p.22–23",
-      "bullets": [
-        "Find in order: {{trachea}} → {{carina}} → right and left main bronchi → both lungs → {{minor (horizontal) fissure}}, seen only on the right (S01 p.22–23).",
-        "Describe findings by {{upper, mid and lower zones}} on each side. Zones are X-ray areas, not lobes (S01 p.23)."
-      ]
-    },
-    {
-      "title": "8. Muscles of Inspiration & Expiration",
+      "title": "7. Muscles of Breathing",
       "cite": "S01 p.24",
+      "intro": "The lung has no muscle that inflates it. The chest wall and diaphragm change its volume instead.",
       "bullets": [
         "Quiet inspiration (active): {{diaphragm}} (flattens when contracting; supplied by {{phrenic nerve}}) + {{external intercostals}} (elevate ribs). Quiet expiration is passive elastic recoil.",
         "Forced inspiration: {{scalenes}} and {{sternocleidomastoid}} elevate upper ribs/sternum.",
         "Forced expiration: {{internal intercostals}} (depress ribs) and {{abdominal muscles}} (rectus abdominis, internal/external obliques, transversus abdominis)."
+      ]
+    },
+    {
+      "title": "8. Putting It Together: The Chest X-Ray",
+      "cite": "S01 p.22–23",
+      "intro": "A chest X-ray shows most of what you have just learned in one picture, so use it to test yourself.",
+      "bullets": [
+        "Find in order: {{trachea}} → {{carina}} → right and left main bronchi → both lungs → {{minor (horizontal) fissure}}, seen only on the right (S01 p.22–23).",
+        "Describe findings by {{upper, mid and lower zones}} on each side. Zones are X-ray areas, not lobes (S01 p.23)."
       ]
     }
   ],

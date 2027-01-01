@@ -20,8 +20,9 @@ export const UNIT = {
   "schematicSvg": "<svg viewBox=\"0 0 640 165\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Heart Circulation and Auscultation\">\n    <rect x=\"12\" y=\"14\" width=\"365\" height=\"136\" rx=\"10\" fill=\"var(--surface-elevated)\" stroke=\"var(--border-strong)\" stroke-width=\"1.5\"/>\n    <text x=\"26\" y=\"36\" font-family=\"var(--font-sans)\" font-size=\"13.5\" font-weight=\"700\" fill=\"var(--ink)\">Blood Flow Circuit (Unidirectional Valves)</text>\n    <rect x=\"26\" y=\"50\" width=\"90\" height=\"34\" rx=\"6\" fill=\"var(--teal-soft)\" stroke=\"var(--teal)\"/>\n    <text x=\"71\" y=\"71\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--teal-dark)\">RA → Tricuspid</text>\n    <rect x=\"132\" y=\"50\" width=\"98\" height=\"34\" rx=\"6\" fill=\"var(--teal-soft)\" stroke=\"var(--teal)\"/>\n    <text x=\"181\" y=\"71\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--teal-dark)\">RV → Pulm. v.</text>\n    <rect x=\"246\" y=\"50\" width=\"116\" height=\"34\" rx=\"6\" fill=\"var(--sage-soft)\" stroke=\"var(--sage)\"/>\n    <text x=\"304\" y=\"71\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--sage)\">Lungs (O2 Swap)</text>\n    <rect x=\"26\" y=\"100\" width=\"95\" height=\"34\" rx=\"6\" fill=\"var(--crimson-soft)\" stroke=\"var(--crimson)\"/>\n    <text x=\"73\" y=\"121\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--crimson)\">LA → Mitral v.</text>\n    <rect x=\"137\" y=\"100\" width=\"95\" height=\"34\" rx=\"6\" fill=\"var(--crimson-soft)\" stroke=\"var(--crimson)\"/>\n    <text x=\"184\" y=\"121\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--crimson)\">LV → Aortic v.</text>\n    <rect x=\"248\" y=\"100\" width=\"114\" height=\"34\" rx=\"6\" fill=\"var(--crimson-soft)\" stroke=\"var(--crimson)\"/>\n    <text x=\"305\" y=\"121\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--crimson)\">Aorta → Body</text>\n    <rect x=\"392\" y=\"14\" width=\"236\" height=\"136\" rx=\"10\" fill=\"var(--ochre-soft)\" stroke=\"var(--ochre)\" stroke-width=\"1.5\"/>\n    <text x=\"406\" y=\"36\" font-family=\"var(--font-sans)\" font-size=\"13.5\" font-weight=\"700\" fill=\"var(--ochre)\">Auscultation Sites</text>\n    <text x=\"406\" y=\"60\" font-size=\"11.5\" fill=\"var(--ink)\">Aortic: 2nd R ICS, sternal border</text>\n    <text x=\"406\" y=\"82\" font-size=\"11.5\" fill=\"var(--ink)\">Pulmonary: 2nd L ICS, sternal border</text>\n    <text x=\"406\" y=\"104\" font-size=\"11.5\" fill=\"var(--ink)\">Tricuspid: 4th/5th L sternal border</text>\n    <text x=\"406\" y=\"126\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--crimson)\">Mitral: 5th L ICS, midclavicular</text>\n  </svg>",
   "sections": [
     {
-      "title": "1. Roles of the Cardiovascular System & Dual Circulation",
+      "title": "1. The Circuit: One Loop, Two Passes Through the Heart",
       "cite": "S02 p.5–16",
+      "intro": "Learn the whole loop first. The heart, vessels and special routes that follow are all stops on it.",
       "bullets": [
         "Three components: {{heart}}, {{blood vessels}} and {{blood}} (S02 p.5).",
         "Three roles: transport O₂, nutrients, hormones and wastes; maintain {{tissue perfusion}} and exchange; link organ systems by continuous flow (S02 p.5).",
@@ -56,19 +57,29 @@ export const UNIT = {
       }
     },
     {
-      "title": "2. Heart Location, Chambers & Valves",
-      "cite": "S02 p.6–14",
+      "title": "2. The Heart: Chambers, Valves & Its Own Supply",
+      "cite": "S02 p.6–14, p.17–26",
+      "intro": "The loop needs a pump. Follow the heart from its position, to its chambers, to the valves that keep flow one-way.",
+      "heads": {
+        "0": "Position",
+        "2": "Chambers",
+        "5": "Valves",
+        "10": "The heart's own blood supply"
+      },
       "bullets": [
+        "The heart is about {{fist-sized}}, anterior to the vertebral column and posterior to the sternum (S02 p.6).",
         "Heart sits in the {{mediastinum}} between 2nd rib and 5th ICS, resting on diaphragm, {{2/3 left of midsternal line}} with apex pointing left.",
         "Receiving chambers = {{atria}} (each has an anterior {{auricle}}); discharging chambers = {{ventricles}} ({{left ventricle}} has thicker myocardium for high-pressure systemic circuit).",
-        "Right atrium receives 3 venous inlets: {{SVC}}, {{IVC}}, and {{coronary sinus}} (draining cardiac veins on posterior heart).",
-        "{{AV valves}} (tricuspid right, bicuspid/mitral left) prevent atrial backflow during ventricular systole; {{chordae tendineae}} + {{papillary muscles}} anchor cusps to prevent eversion/prolapse.",
-        "Heart sounds: S1 (\"lub\") = {{AV valves closing}}; S2 (\"dup\") = {{semilunar (aortic & pulmonary) valves closing}}.",
-        "The heart is about {{fist-sized}}, anterior to the vertebral column and posterior to the sternum (S02 p.6).",
-        "{{Semilunar valves}} (aortic, pulmonary) stop backflow into the ventricles when the ventricles {{relax}}. All valves open and close in response to {{pressure changes}}, keeping flow one-way (S02 p.10–12).",
         "The {{interventricular septum}} separates the ventricles (S02 p.7).",
-        "AV valves: atrial pressure {{higher}} than ventricular → open. When ventricles contract, pressure reverses → they {{close}} (S02 p.11).",
-        "Semilunar valves: ventricles contract → pushed {{open}}. Ventricles relax → blood falls back, fills the cusps and {{closes}} them (S02 p.12)."
+        "Right atrium receives 3 venous inlets: {{SVC}}, {{IVC}}, and {{coronary sinus}} (draining cardiac veins on posterior heart).",
+        "All valves open and close in response to {{pressure changes}}, keeping flow one-way (S02 p.10–12).",
+        "{{AV valves}} (tricuspid right, bicuspid/mitral left): atrial pressure {{higher}} than ventricular → open. When ventricles contract, pressure reverses → they {{close}}, which prevents backflow into the atria (S02 p.11).",
+        "{{Chordae tendineae}} + {{papillary muscles}} anchor the AV cusps to prevent eversion/prolapse.",
+        "{{Semilunar valves}} (aortic, pulmonary): ventricles contract → pushed {{open}}. Ventricles {{relax}} → blood falls back, fills the cusps and {{closes}} them, which stops backflow into the ventricles (S02 p.10–12).",
+        "Heart sounds: S1 (\"lub\") = {{AV valves closing}}; S2 (\"dup\") = {{semilunar (aortic & pulmonary) valves closing}}.",
+        "{{Coronary arteries}} arise directly from the {{ascending aorta}} (just above the aortic valve) to supply the myocardium.",
+        "Coronary arteries and {{cardiac veins}} run next to each other; cardiac veins empty into the {{coronary sinus}} → right atrium (S02 p.22).",
+        "{{Atherosclerosis}}: plaques of {{cholesterol, fat, fiber and white blood cells}}, often at {{branching points or curves}} → ischemia → {{myocardial infarction}} (S02 p.21)."
       ],
       "table": {
         "headers": [
@@ -101,17 +112,20 @@ export const UNIT = {
       }
     },
     {
-      "title": "3. Vessels, Coronary Supply & Major Venous Return",
+      "title": "3. Arteries, Capillaries & Veins",
       "cite": "S02 p.17–26",
+      "intro": "Blood leaves the heart under pressure and returns with very little. Each vessel type is built for its place on that slope.",
+      "heads": {
+        "0": "Three vessel types",
+        "3": "How veins return blood"
+      },
       "bullets": [
-        "Large {{arteries}} act as pressure reservoirs; smaller arteries regulate organ flow; {{capillaries}} handle exchange; {{veins}} act as blood reservoirs with {{venous valves}} in limbs against gravity.",
-        "{{Coronary arteries}} arise directly from the {{ascending aorta}} (just above aortic valve) to supply myocardium; plaque buildup ({{atherosclerosis}}) → ischemia → {{myocardial infarction}}.",
-        "{{Deep veins}} accompany arteries (often paired {{venae comitantes}}, aided by arteriovenous & musculovenous pumps). {{Superficial veins}} run independently in subcutaneous tissue; weak valves cause {{varicose veins}} (most common in {{great saphenous vein}}; scrotal = {{varicocele}}).",
-        "Upper body venous return: internal jugular vein + subclavian vein → {{brachiocephalic vein}} → {{SVC}} → right atrium. Posterior thoracic wall drains via {{azygos/hemiazygos}} veins.",
-        "{{Capillary}} walls are only {{one cell layer}} thick, so materials cross by simple diffusion (S02 p.17).",
-        "Plaques contain {{cholesterol, fat, fiber and white blood cells}} and often form at {{branching points or curves}} (S02 p.21).",
-        "Coronary arteries and {{cardiac veins}} run next to each other; cardiac veins empty into the {{coronary sinus}} → right atrium (S02 p.22).",
-        "{{Arteriovenous pump}}: artery expands with each heartbeat and flattens its paired veins, pushing blood back. {{Musculovenous pump}}: contracting muscle squeezes veins while valves stop backflow (S02 p.24–25)."
+        "Large {{arteries}} act as pressure reservoirs; smaller arteries regulate organ flow.",
+        "{{Capillaries}} handle exchange: walls are only {{one cell layer}} thick, so materials cross by simple diffusion (S02 p.17).",
+        "{{Veins}} act as blood reservoirs, with {{venous valves}} in the limbs against gravity.",
+        "{{Deep veins}} accompany arteries, often as paired {{venae comitantes}}. {{Superficial veins}} run independently in subcutaneous tissue.",
+        "{{Arteriovenous pump}}: artery expands with each heartbeat and flattens its paired veins, pushing blood back. {{Musculovenous pump}}: contracting muscle squeezes veins while valves stop backflow (S02 p.24–25).",
+        "Weak valves cause {{varicose veins}}, most common in the {{great saphenous vein}}; in the scrotum this is a {{varicocele}}."
       ],
       "pearl": {
         "title": "Aneurysm & Hemorrhagic Stroke",
@@ -119,10 +133,12 @@ export const UNIT = {
       }
     },
     {
-      "title": "4. Venous Drainage Map",
-      "cite": "S02 p.23, p.29",
+      "title": "4. Where the Main Veins Drain",
+      "cite": "S02 p.17–26, p.29",
+      "intro": "Those veins join into two trunks that empty into the right atrium.",
       "bullets": [
-        "Rule of thumb: above the diaphragm → {{SVC}}; below the diaphragm → {{IVC}} (S02 p.23)."
+        "Rule of thumb: above the diaphragm → {{SVC}}; below the diaphragm → {{IVC}} (S02 p.23).",
+        "Upper body venous return: internal jugular vein + subclavian vein → {{brachiocephalic vein}} → {{SVC}} → right atrium. Posterior thoracic wall drains via {{azygos/hemiazygos}} veins."
       ],
       "table": {
         "headers": [
@@ -185,16 +201,22 @@ export const UNIT = {
       }
     },
     {
-      "title": "5. Circulatory Routes, Hepatic Portal & Circle of Willis",
+      "title": "5. Special Routes: Portal System, Anastomoses & Dural Sinuses",
       "cite": "S02 p.27–32",
+      "intro": "Most blood passes artery → capillary → vein once. These are the exceptions, and they explain many clinical problems.",
+      "heads": {
+        "0": "Two capillary beds in a row",
+        "2": "Linked vessels, and vessels with no backup",
+        "6": "Veins of the brain"
+      },
       "bullets": [
         "{{Portal system}} passes blood through {{two capillary beds}} in series: GI tract capillaries → {{hepatic portal vein}} (formed by {{SMV + splenic vein}}, with IMV joining splenic vein) → liver {{sinusoids}} → hepatic veins → IVC.",
-        "{{Arteriovenous (AV) anastomoses}} bypass capillary beds directly (e.g., thermoregulation in skin). {{Arterial anastomoses}} provide collateral routes (e.g., {{Circle of Willis}} at base of brain: ACA, ACom, ICA, PCom, PCA).",
-        "{{End/terminal arteries}} have little or no effective anastomosis (e.g., renal segmental arteries, coronary/cerebral end branches) → occlusion causes tissue necrosis.",
-        "{{Dural venous sinuses}} (superior sagittal, transverse, sigmoid) are rigid channels inside dura mater (not typical veins) draining brain blood into the {{internal jugular vein}}.",
         "{{Hepatic sinusoids}} are special capillaries with many “holes”; the liver stores or modifies absorbed nutrients before blood reaches the heart (S02 p.28).",
+        "{{Arteriovenous (AV) anastomoses}} bypass capillary beds directly (e.g., thermoregulation in skin). {{Arterial anastomoses}} provide collateral routes (e.g., {{Circle of Willis}} at base of brain: ACA, ACom, ICA, PCom, PCA).",
+        "Circle of Willis inputs: {{internal carotid}} arteries in front and {{vertebral}} arteries → {{basilar}} artery behind. The {{middle cerebral artery}} branches off but is not part of the circle (S02 p.31).",
         "{{Venous anastomoses}} usually form {{venous plexuses}} and give organs alternate drainage, e.g. the azygos–hemiazygos system (S02 p.27).",
-        "Circle of Willis inputs: {{internal carotid}} arteries in front and {{vertebral}} arteries → {{basilar}} artery behind. The {{middle cerebral artery}} branches off but is not part of the circle (S02 p.31)."
+        "{{End/terminal arteries}} have little or no effective anastomosis (e.g., renal segmental arteries, coronary/cerebral end branches) → occlusion causes tissue necrosis.",
+        "{{Dural venous sinuses}} (superior sagittal, transverse, sigmoid) are rigid channels inside dura mater (not typical veins) draining brain blood into the {{internal jugular vein}}."
       ]
     }
   ],

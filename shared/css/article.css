@@ -47,6 +47,10 @@
 .article .callout-title { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-rule); }
 .article .note-cite { display: none; }
 .article .sec-source { margin: 10px 0 0; font-size: .78rem; color: var(--ink-muted); clear: none; }
+/* Link sentence and subheadings that carry the reader from one idea to the next */
+.article .sec-intro { margin: 0 0 12px; max-width: 68ch; font-size: 1.02rem; line-height: 1.68; color: var(--ink-primary); text-wrap: pretty; }
+.article .sec-sub { margin: 18px 0 6px; font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; font-weight: 600; color: var(--ink-primary); }
+.article .sec-intro + .sec-sub { margin-top: 0; }
 .article .note-bullets { padding-left: 1.15em; }
 .article .note-bullets li { margin-bottom: 8px; line-height: 1.68; text-wrap: pretty; }
 .article .note-bullets li::marker { color: var(--ink-muted); }
@@ -183,3 +187,6 @@ path[data-abd].xp-muscle { fill: color-mix(in srgb, var(--red) 12%, var(--bg-she
 }
 @media (prefers-reduced-motion: reduce) { .xp-tract { animation: none; } .toc, .toc-shade { transition: none !important; } }
 @media print { .toc, .toc-open, .toc-shade, .article-tools, .xp-side .xp-seg { display: none !important; } .article-layout { display: block; } }
+
+/* Link sentence to the next lecture */
+.lec-bridge { max-width: 65ch; margin: 32px 0 0; color: var(--ink-secondary); }

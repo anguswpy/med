@@ -16,6 +16,18 @@ function formatPdfText(raw, { refs = true, keyTerms = 'highlight' } = {}) {
   return html;
 }
 
+// Bullets in groups of at most `size`, never running across a subheading
+function bulletSlices(sec, size) {
+  const out = [];
+  (sec.bullets || []).forEach((b, i) => {
+    const head = sec.heads?.[i];
+    if (head || !out.length || out.at(-1).items.length >= size) out.push({ head, items: [] });
+    out.at(-1).items.push(b);
+  });
+  return out;
+}
+const bulletsHtml = ({ head, items }, opts) => `${head ? `<h3 class="pdf-sub">${head}</h3>` : ''}<ul class="pdf-list">${items.map(b => `<li>${formatPdfText(b, opts)}</li>`).join('')}</ul>`;
+
 function renderSectionParts(sec, opts) {
   const figsHtml = opts.figures && sec.figures?.length ? `
     <div class="pdf-fig-grid">
@@ -81,7 +93,8 @@ function renderItemBlocks(item, opts) {
         </div>
         ${sec.text ? `<p class="pdf-para">${formatPdfText(sec.text, opts)}</p>` : ''}
         ${sec.subtext ? `<p class="pdf-para pdf-para-muted"><strong>Mechanism:</strong> ${formatPdfText(sec.subtext, opts)}</p>` : ''}
-        ${sec.bullets?.length ? `<ul class="pdf-list">${sec.bullets.map(b => `<li>${formatPdfText(b, opts)}</li>`).join('')}</ul>` : ''}
+        ${sec.intro ? `<p class="pdf-para pdf-para-muted">${formatPdfText(sec.intro, opts)}</p>` : ''}
+        ${bulletSlices(sec, Infinity).map(s => bulletsHtml(s, opts)).join('')}
         ${tableHtmlList.join('')}
         ${figsHtml}
         ${pearlHtml}
@@ -152,15 +165,13 @@ function renderPreviewChunks(item, opts) {
         <h2>${sec.title}</h2>
         ${opts.refs && sec.cite ? `<span class="pdf-cite">${sec.cite}</span>` : ''}
       </div>
+      ${sec.intro ? `<p class="pdf-para pdf-para-muted">${formatPdfText(sec.intro, opts)}</p>` : ''}
       ${sec.text ? `<p class="pdf-para">${formatPdfText(sec.text, opts)}</p>` : ''}
       ${sec.subtext ? `<p class="pdf-para pdf-para-muted"><strong>Mechanism:</strong> ${formatPdfText(sec.subtext, opts)}</p>` : ''}
     `;
     const parts = [];
     if (sec.bullets?.length) {
-      for (let i = 0; i < sec.bullets.length; i += 3) {
-        const slice = sec.bullets.slice(i, i + 3);
-        parts.push(`<ul class="pdf-list">${slice.map(b => `<li>${formatPdfText(b, opts)}</li>`).join('')}</ul>`);
-      }
+      for (const s of bulletSlices(sec, 3)) parts.push(bulletsHtml(s, opts));
     }
     for (const t of tableHtmlList) parts.push(t);
     if (figsHtml) parts.push(figsHtml);
@@ -262,6 +273,7 @@ function getPrintCss(opts) {
     .pdf-card-warn { border-left: 3px solid #b42318; background: #fffbfa; }
     .pdf-card-pearl { border-left: 3px solid #9a6316; background: #fffdf8; }
     .pdf-card-title { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #145e6e; margin-bottom: 5px; break-after: avoid; page-break-after: avoid; }
+    .pdf-sub { margin: 8px 0 3px; font-size: 10.5pt; font-weight: 600; break-after: avoid; page-break-after: avoid; }
     .pdf-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; break-after: avoid; page-break-after: avoid; break-inside: avoid; }
     .pdf-sec-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 11.5pt; margin: 0; color: #0f172a; }
     .pdf-cite { font-family: ui-monospace, Menlo, monospace; font-size: 7.5pt; color: #64748b; white-space: nowrap; }

@@ -1,7 +1,8 @@
 // MEDU1110 lecture page: an article with contents on the left, figures beside the text they explain
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
+import { LECTURE_BRIDGES } from '../../shared/js/lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
-import { formatStudyText, renderSectionTablesHtml } from '../../shared/js/format.js';
+import { formatStudyText, renderNotesHtml, renderSectionTablesHtml } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml, renderRecallSummaryHtml } from '../../shared/js/recall.js';
 import { RECALL } from '../data/recall.js';
@@ -16,9 +17,9 @@ let activeBlurBtnEl = null;
 let activeScrollHandler = null;
 
 // Which section (0-based) each interactive figure and overview diagram sits in
-const EXPLORE = { '01': { 7: 'breathing' }, '02': { 0: 'heart' }, '03': { 1: 'lymph' }, '04': { 4: 'tracts' }, '05': { 6: 'elbow' }, '06': { 6: 'portal' } };
-const SCHEMATIC_AT = { '00': 4, '01': 0, '02': 1, '03': 4, '04': 6, '05': 3, '06': 5, '07': 3 };
-const KIDNEY_AT = 2;
+const EXPLORE = { '01': { 6: 'breathing' }, '02': { 0: 'heart' }, '03': { 1: 'lymph' }, '04': { 3: 'tracts' }, '05': { 7: 'elbow' }, '06': { 6: 'portal' } };
+const SCHEMATIC_AT = { '00': 3, '01': 0, '02': 1, '03': 3, '04': 8, '05': 3, '06': 6, '07': 3 };
+const KIDNEY_AT = 1;
 
 document.addEventListener('keydown', e => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
@@ -60,9 +61,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       <section class="note-section" id="note-${idx + 1}" data-sec-key="${readKey}">
         <div class="note-section-head"><h2 class="note-section-title">${sectionTitle(sec.title)}</h2></div>
         ${renderThumbsHtml(secFigs)}
-        <ul class="note-bullets">
-          ${(sec.bullets || []).map(b => `<li>${formatCloze(b)}</li>`).join('')}
-        </ul>
+        ${renderNotesHtml(sec)}
         ${tableHtml}
         ${explore ? `<div ${unit.id === '07' ? '' : 'id="sec-lab"'} data-explore="${explore}"></div>` : ''}
         ${SCHEMATIC_AT[unit.id] === idx ? schematicHtml : ''}
@@ -114,7 +113,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           ${listSection('sec-radar', 'In the exam', unit.examRadar?.patterns)}
           ${listSection('sec-practical', 'Practical tips', unit.seniorTips)}
           ${renderCrossLinksHtml('medu1110', unit.id)}
-          ${renderLecturePagerHtml(UNITS, unit.id, u => `${u.id} · ${u.shortTitle}`)}
+          ${renderLecturePagerHtml(UNITS, unit.id, u => `${u.id} · ${u.shortTitle}`, LECTURE_BRIDGES.medu1110[unit.id])}
         </article>
       </div>
 
@@ -176,6 +175,8 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       sections: (u.sections || []).map((sec, idx) => ({
         title: sec.title,
         cite: sec.cite || '',
+        intro: sec.intro,
+        heads: sec.heads,
         bullets: sec.bullets || [],
         tables: sec.tables || (sec.table ? [sec.table] : []),
         figures: (u.figures || []).filter(f => (f.secIdx ?? 0) === idx),

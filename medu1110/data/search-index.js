@@ -12,6 +12,7 @@ function buildUnitSections(u) {
   }
   (u.sections || []).forEach(sec => {
     const body = [
+      clean(sec.intro),
       ...(sec.bullets || []).map(clean),
       ...(sec.tables || (sec.table ? [sec.table] : [])).flatMap(t => [t.title || '', ...(t.rows || []).map(r => clean(r.join(' — ')))]),
       sec.pearl ? `${sec.pearl.title}: ${clean(sec.pearl.body)}` : ''
