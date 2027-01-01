@@ -2,13 +2,17 @@ import { LECTURE_STRUCTURES } from '../data/medu1110-curriculum.js';
 
 const SIDE_LETTERS = 'lrjmsg';
 
-export const SYS_EN = {
-  '骨骼系统': 'Skeletal System',
-  '肌肉系统': 'Muscular System',
-  '心血管系统': 'Cardiovascular System',
-  '神经与感官': 'Nervous System',
-  '内脏系统': 'Visceral System'
+// Names in the source model that read like file names
+const LABEL_FIX = {
+  'Lat_Fis-ant-Horizont': 'Lateral sulcus, anterior horizontal branch',
+  'Lat_Fis-ant-Vertical': 'Lateral sulcus, anterior ascending branch',
+  'Lat_Fis-post': 'Lateral sulcus, posterior branch',
+  'Sulcus interm_prim-Jensen': 'Intermediate sulcus (of Jensen)',
+  'Tendon sheath - abd. pollicis longus - ext. pollicis brevis': 'Tendon sheath of abductor pollicis longus and extensor pollicis brevis',
+  'Insula (Subcentral gyrus and ant. and post. sulci*)': 'Insula with subcentral gyrus and sulci',
+  "Inferior vein of left ventricle (//posterior '')": 'Inferior (posterior) vein of left ventricle'
 };
+const tidy = (n) => { const t = (LABEL_FIX[n] || n).replace(/^\((.+)\)$/, '$1').replace(/[*]/g, '').replace(/\.$/, '').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 function sanitize(s) {
   return s
@@ -43,6 +47,9 @@ export class AnatomyLookup {
 
     for (const key of Object.keys(this.catalog)) {
       this.bySanitized.set(sanitize(key), key);
+      const e = this.catalog[key];
+      e.en = tidy(e.en || key);
+      e.la = (e.la || '').replace(/^\((.+)\)$/, '$1');
     }
 
     for (const item of LECTURE_STRUCTURES) {
@@ -129,7 +136,8 @@ export class AnatomyLookup {
       key: hit.key,
       en: entry.en || hit.key,
       la: entry.la || '',
-      sys: SYS_EN[entry.sys] || entry.sys || 'Anatomical Structure',
+      zh: entry.zh || '',
+      sys: entry.sys || 'Anatomical Structure',
       side: sideLabel,
       lecture
     };

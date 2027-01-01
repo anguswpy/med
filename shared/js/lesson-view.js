@@ -6,7 +6,7 @@ import { renderLearnPrimerHtml } from './learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } from './recall.js';
 import { mindmapDiagrams, mountMindmap, renderMindmapHtml } from './mindmap.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from './article.js';
-import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from './reader.js';
+import { mountReader, renderHookHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from './reader.js';
 
 // kind: "Lecture" or "Unit". route: the hash before the id. extras(t): closing parts as [id, title, html].
 // mount(pane): starts the course's own models. links(t): extra buttons as [label, action].
@@ -70,7 +70,6 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
               <button type="button" id="btn-blur-toggle">${hide ? 'Show key terms' : 'Hide key terms'}</button>
               <button type="button" data-jump="#sec-map">Mind map</button>
               <button type="button" id="btn-export-pdf">Download PDF</button>
-              ${renderModeHtml()}
             </div>
             <p class="lec-sub">${t.summary || t.tagline || ''}</p>
             ${note ? `<p class="lesson-year">${note}</p>` : ''}

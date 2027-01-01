@@ -18,7 +18,7 @@ function homeViewFor(el) {
   const tall = el?.clientHeight > 600 && el.clientWidth / el.clientHeight < 0.7;
   return tall
     ? { pos: new THREE.Vector3(0, 0.29, 3.58), target: new THREE.Vector3(0, 0.25, 0) }
-    : { pos: new THREE.Vector3(0, 0.04, 2.75), target: new THREE.Vector3(0, 0, 0) };
+    : { pos: new THREE.Vector3(0, 0.06, 3.1), target: new THREE.Vector3(0, 0.03, 0) };
 }
 
 const MALE_REPRO_KEYS = new Set([
@@ -33,11 +33,19 @@ const JUNK_TEXT_KEYS = new Set([
 
 const LAYER_TO_SUBS = {
   skeleton: ['skel_skull', 'skel_spine', 'skel_thorax', 'skel_upper', 'skel_lower', 'skel_cartilage'],
-  muscular: ['musc_head_neck', 'musc_superficial', 'musc_deep_trunk', 'musc_upper_limb', 'musc_lower_limb'],
+  muscular: ['musc_head_neck', 'musc_superficial', 'musc_deep_trunk', 'musc_upper_limb', 'musc_lower_limb', 'musc_fascia'],
   nervous: ['nerv_brain', 'nerv_cord', 'nerv_cranial', 'nerv_spinal'],
   cardiovascular: ['heart', 'arteries_major', 'arteries_periph', 'veins_major', 'veins_periph'],
   visceral: ['respiratory', 'digestive', 'uro_urinary', 'uro_repro']
 };
+
+// Sheets that wrap the muscles. Off until asked for, because they hide everything beneath them.
+const WRAP_RE = /fascia(?!e)/;
+const OPTIONAL_SUBS = new Set(['musc_fascia']);
+const subsOf = (lid) => (LAYER_TO_SUBS[lid] || [lid]).filter((s) => !OPTIONAL_SUBS.has(s));
+const HOME_LAYERS = ['skeleton', 'visceral', 'cardiovascular'];
+// Thin coverings: lit up, they stay see-through so the organ inside still shows
+const FILM_RE = /^pleura$|fascia(?!e)|omentum/;
 
 function matchesLayerAllow(allowSet, key) {
   if (!allowSet) return true;
@@ -69,6 +77,7 @@ function isMajorStructure(key, layerId, lectureKeySet) {
 
 function classifySubLayer(layerId, k) {
   if (layerId === 'muscular') {
+    if (WRAP_RE.test(k)) return 'musc_fascia';
     if (/sternocleidomastoid|tempor(al|oparietal)is|masseter|pterygoid|scalen|hyoid|orbicularis|bucc?inator|zygomatic|frontalis|occipitalis|pharyn|laryn|tongue|glossus|digastric|splenius|longus colli|longus capitis|capitis|(superior|inferior|lateral|medial) rectus|(superior|inferior) oblique|tendinous ring|tarsus|palpebrae|nasalis|supercilii|depressor|levator (anguli|labii|nasolabialis)|procerus|risorius|mentalis|sternothyroid|cricothyroid|arytenoid|palat|stapedi|tympani/.test(k)) return 'musc_head_neck';
     if (/of foot|hallucis|digitorum (longus|brevis)|ankle|popliteal|crural|fasciae latae|plantar|calcaneal|fibular|tibial|femor|glute|patell|sartori/.test(k)) return 'musc_lower_limb';
     if (/hand|carpi|metacarpal|digitorum superficialis|digitorum profundus|extensor indicis/.test(k)) return 'musc_upper_limb';
@@ -299,7 +308,7 @@ export class AnatomyViewer {
   _getPickableMeshes() {
     return this.allMeshes.filter((m) => {
       if (!m.visible || m.userData.isPlane) return false;
-      if (this._fresnelMat && m.material === this._fresnelMat) return false;
+      if (this._isGhostMat(m.material)) return false;
       if (m.material && m.material.transparent && m.material.opacity < 0.35) return false;
       let p = m.parent;
       while (p && p !== this.scene) {
@@ -350,9 +359,12 @@ export class AnatomyViewer {
   _clearHover() {
     if (this.hoveredMesh) {
       const mat = this.hoveredMesh.material;
+      const own = this.guidedColorMap?.get(this.hoveredMesh);
       if (mat && mat.emissive) {
-        mat.emissive.setHex(0x000000);
-        mat.emissiveIntensity = 1;
+        // Give back the glow a selected or colour-coded part had before the pointer passed over it
+        if (this.selectedMeshes.has(this.hoveredMesh)) { mat.emissive.copy(SELECT_EMISSIVE); mat.emissiveIntensity = 0.42; }
+        else if (own) { mat.emissive.copy(own); mat.emissiveIntensity = 0.38; }
+        else { mat.emissive.setHex(0x000000); mat.emissiveIntensity = 1; }
       }
       this.hoveredMesh = null;
       this.canvas.style.cursor = 'grab';
@@ -517,7 +529,13 @@ export class AnatomyViewer {
     this.applyVisibilityAndStyles();
   }
 
-  _getGhostOutlineMaterial() {
+  _isGhostMat(mat) {
+    return Boolean(mat) && (mat === this._fresnelMat || mat === this._fresnelWhole);
+  }
+
+  // whole = true: the copy for parts the slicer leaves uncut
+  _getGhostOutlineMaterial(whole = false) {
+    if (whole) return (this._fresnelWhole ||= this._getGhostOutlineMaterial().clone());
     if (!this._fresnelMat) {
       const col = new THREE.Color(this._isDarkTheme ? '#8FA8C2' : '#4B5563');
       this._fresnelMat = new THREE.ShaderMaterial({
@@ -533,10 +551,10 @@ export class AnatomyViewer {
           varying vec3 vNormalView;
           varying vec3 vViewPos;
           void main() {
-            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-            vViewPos = mvPos.xyz;
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            vViewPos = mvPosition.xyz;
             vNormalView = normalize(normalMatrix * normal);
-            gl_Position = projectionMatrix * mvPos;
+            gl_Position = projectionMatrix * mvPosition;
             #include <clipping_planes_vertex>
           }
         `,
@@ -573,9 +591,7 @@ export class AnatomyViewer {
 
   setStageTheme(theme) {
     this._isDarkTheme = theme === 'dark';
-    if (this._fresnelMat) {
-      this._fresnelMat.uniforms.uColor.value.set(this._isDarkTheme ? '#8FA8C2' : '#4B5563');
-    }
+    for (const mat of [this._fresnelMat, this._fresnelWhole]) mat?.uniforms.uColor.value.set(this._isDarkTheme ? '#8FA8C2' : '#4B5563');
     this._needsRender = true;
   }
 
@@ -591,10 +607,101 @@ export class AnatomyViewer {
   setLayers(layerIds, ghostIds = [], supplementalIds = []) {
     this.activeLayers = new Set(layerIds);
     this.activeSubLayers = new Set();
-    layerIds.forEach((lid) => (LAYER_TO_SUBS[lid] || [lid]).forEach((s) => this.activeSubLayers.add(s)));
+    layerIds.forEach((lid) => subsOf(lid).forEach((s) => this.activeSubLayers.add(s)));
     this.ghostLayers = new Set(ghostIds);
     this.activeSupplemental = new Set(supplementalIds);
+    if (this.femalePelvisMode) this.activeSupplemental.add('female_pelvis');
     this.applyVisibilityAndStyles();
+  }
+
+  // Turn one layer on or off and leave every other choice alone
+  setLayerOn(lid, on) {
+    this._dropView();
+    this.showOnlyFromLayer?.delete(lid);
+    (LAYER_TO_SUBS[lid] || [lid]).forEach((s) => this.activeSubLayers.delete(s));
+    if (on) { this.activeLayers.add(lid); subsOf(lid).forEach((s) => this.activeSubLayers.add(s)); } else this.activeLayers.delete(lid);
+    this.applyVisibilityAndStyles();
+  }
+
+  setLayerSeeThrough(lid, on) {
+    if (on) this.ghostLayers.add(lid); else this.ghostLayers.delete(lid);
+    this.applyVisibilityAndStyles();
+  }
+
+  // Back to the opening body: layers, hidden parts, selection and view
+  resetBody() {
+    this._savedView = null;
+    this.hiddenStack = [];
+    this.allMeshes.forEach((m) => { m.userData.manualHidden = false; });
+    this.isolateMode = false;
+    this.femalePelvisMode = false;
+    this.selectedMeshes.clear();
+    this.clearGuidedDissection();
+    this.setLayers(HOME_LAYERS);
+    this.resetView();
+  }
+
+  // How the rest of the body looks around the selected part: 'solid', 'ghost' or 'hide'
+  get around() { return this.isolateMode ? 'hide' : this.spotlightMode ? 'ghost' : 'solid'; }
+
+  setAround(mode) {
+    if (mode !== 'solid') this._keepView();
+    this.isolateMode = mode === 'hide';
+    this.spotlightMode = mode === 'ghost';
+    this.strictSpotlight = mode === 'ghost';
+    this.spotlightSubLayers = new Set();
+    this.applyVisibilityAndStyles();
+  }
+
+  // Searching or looking closer changes what is shown; closing the part puts the body back as it was
+  _keepView() {
+    if (this._savedView) return;
+    this._savedView = { layers: new Set(this.activeLayers), subs: new Set(this.activeSubLayers), sup: new Set(this.activeSupplemental), only: this.showOnlyFromLayer, hide: new Set(this.guidedHideKeys) };
+  }
+
+  _dropView() {
+    this._savedView = null;
+    this.spotlightMode = false;
+    this.isolateMode = false;
+  }
+
+  closePart(goBack = false) {
+    const v = this._savedView;
+    this._savedView = null;
+    if (goBack && v?.cam) this.flyTo(v.cam.pos, v.cam.target);
+    if (v) {
+      this.activeLayers = v.layers; this.activeSubLayers = v.subs; this.activeSupplemental = v.sup;
+      this.showOnlyFromLayer = v.only; this.guidedHideKeys = v.hide;
+      if (this.femalePelvisMode) this.activeSupplemental.add('female_pelvis');
+    }
+    this.clearSelection();
+  }
+
+  partName(key) { const m = this.meshIndex.get(key)?.[0]; return (m && this.lookup.lookupMesh(m)?.en) || key; }
+
+  get hiddenCount() { return this.hiddenStack.reduce((n, b) => n + b.filter((m) => m.userData.manualHidden).length, 0); }
+
+  // Show a named part with the rest of the body see-through around it
+  showPart(keys, offset) {
+    this._keepView();
+    this._savedView.cam ||= { pos: this.camera.position.clone(), target: this.controls.target.clone() };
+    const found = this.spotlightKeys(keys, offset, true);
+    const { clientWidth: w, clientHeight: h } = this.canvas;
+    if (found.length && w <= 640 && h > w) {
+      // Phone: stand further back and lift the part clear of its card
+      const { endPos, endTarget } = this.animCam;
+      const size = new THREE.Box3();
+      found.forEach((m) => size.expandByObject(m));
+      const wide = size.getSize(new THREE.Vector3()).x;
+      const need = (wide * 0.58) / (Math.tan((this.camera.fov * Math.PI) / 360) * (w / h));
+      const back = endPos.clone().sub(endTarget);
+      back.setLength(Math.max(back.length() * 1.75, need));
+      const drop = back.length() * Math.tan((this.camera.fov * Math.PI) / 360) * 0.34;
+      const t = endTarget.clone();
+      t.y -= drop;
+      this.flyTo(t.clone().add(back), t);
+    }
+    return found;
   }
 
   // Narrow the visible structures within the current layers without touching the selection
@@ -850,12 +957,12 @@ export class AnatomyViewer {
     const lowerKeys = new Set(keys.map((k) => k.toLowerCase()));
     const extraAllow = new Map();
     this.spotlightSubLayers = new Set();
-    if (!strict) {
+    {
       for (const k of lowerKeys) {
         const list = this.meshIndex.get(k);
         if (!list) continue;
         for (const m of list) {
-          if (m.userData.subLayer) this.spotlightSubLayers.add(m.userData.subLayer);
+          if (!strict && m.userData.subLayer) this.spotlightSubLayers.add(m.userData.subLayer);
           const lid = m.userData.layerId;
           if (lid && !prevLayers.has(lid)) {
             if (!extraAllow.has(lid)) extraAllow.set(lid, new Set());
@@ -958,6 +1065,7 @@ export class AnatomyViewer {
     this.guidedHideKeys.clear();
     this.showOnlyFromLayer = null;
     this.spotlightMode = false;
+    this.isolateMode = false;
     this.allMeshes.forEach((m) => { m.userData.manualHidden = false; });
     this.applyVisibilityAndStyles();
   }
@@ -975,10 +1083,11 @@ export class AnatomyViewer {
     const active = axis !== 'none';
     this.allMeshes.forEach((m) => {
       if (m.userData.isPlane) return;
-      const skip = active && this.clipExcludedMeshes.has(m);
-      m.material.clippingPlanes = active && !skip ? [this.clipPlane] : [];
-      m.material.clipShadows = active && !skip;
+      // The part's own material may be resting while it is drawn see-through, so cut that one too
+      const mat = m.userData.origMaterial || m.material;
+      if (!this._isGhostMat(mat)) mat.clippingPlanes = active && !this.clipExcludedMeshes.has(m) ? [this.clipPlane] : [];
     });
+    if (this._fresnelMat) this._fresnelMat.clippingPlanes = active ? [this.clipPlane] : [];
 
     if (animateCamera) {
       if (axis === 'x') this.flyTo(new THREE.Vector3(2.1, 0.08, 0.15), new THREE.Vector3(0, 0, 0));
@@ -1269,7 +1378,7 @@ export class AnatomyViewer {
       const proxActive = this.proximityOn && this.selectedMeshes.size > 0 && !hasSpotlight && !hasIsolation;
       const isProxNeighbor = proxActive && !isHighlighted && this.proximityNeighbors.has(m);
       const isProxFar = proxActive && !isHighlighted && !isProxNeighbor;
-      const isGhostLayer = !m.userData.supplementalId && (this.ghostLayers.has(m.userData.layerId) || (hasSpotlight && !isNeighbor) || isProxFar) && !isHighlighted;
+      const isGhostLayer = (!m.userData.supplementalId || (hasSpotlight && this.strictSpotlight)) && (this.ghostLayers.has(m.userData.layerId) || (hasSpotlight && !isNeighbor) || isProxFar) && !isHighlighted;
 
       if (hasIsolation && !isHighlighted) {
         m.visible = false;
@@ -1298,15 +1407,12 @@ export class AnatomyViewer {
       const customCol = !isHighlighted && this.guidedColorMap?.get(m);
 
       if ((isTranslucent || isGhostLayer) && this.ghostStyle === 'outline') {
-        const fMat = this._getGhostOutlineMaterial();
-        m.material = fMat;
-        if (this.clipState.axis !== 'none') {
-          const skip = this.clipExcludedMeshes.has(m);
-          fMat.clippingPlanes = skip ? [] : [this.clipPlane];
-          fMat.clipShadows = !skip;
-        } else {
-          fMat.clippingPlanes = [];
-        }
+        const cut = this.clipState.axis !== 'none';
+        m.material = this._getGhostOutlineMaterial(cut && this.clipExcludedMeshes.has(m));
+        m.material.clippingPlanes = cut && !this.clipExcludedMeshes.has(m) ? [this.clipPlane] : [];
+        // A cut part has lost its near side, so draw the inside of what is left
+        const side = m.material.clippingPlanes.length ? THREE.DoubleSide : THREE.FrontSide;
+        if (m.material.side !== side) { m.material.side = side; m.material.needsUpdate = true; }
         continue;
       }
 
@@ -1314,11 +1420,8 @@ export class AnatomyViewer {
         m.material = m.userData.origMaterial;
       }
       const mat = m.material;
-      if (this.clipState.axis !== 'none') {
-        const skip = this.clipExcludedMeshes.has(m);
-        mat.clippingPlanes = skip ? [] : [this.clipPlane];
-        mat.clipShadows = !skip;
-      }
+      mat.clippingPlanes = this.clipState.axis !== 'none' && !this.clipExcludedMeshes.has(m) ? [this.clipPlane] : [];
+      const wasClear = mat.transparent;
 
       if (isHighlighted) {
         mat.color.copy(SELECT_COLOR);
@@ -1326,10 +1429,10 @@ export class AnatomyViewer {
           mat.emissive.copy(SELECT_EMISSIVE);
           mat.emissiveIntensity = 0.42;
         }
-        mat.opacity = 1;
-        if (mat.transparent) mat.needsUpdate = true;
-        mat.transparent = false;
-        mat.depthWrite = true;
+        const film = FILM_RE.test(m.userData.resolvedKey || '');
+        mat.opacity = film ? 0.38 : 1;
+        mat.transparent = film;
+        mat.depthWrite = !film;
       } else if (customCol) {
         mat.color.copy(customCol);
         if (mat.emissive) {
@@ -1378,6 +1481,11 @@ export class AnatomyViewer {
         mat.transparent = m.userData.origTransparent;
         mat.depthWrite = !m.userData.origTransparent;
       }
+      // Without this the graphics card keeps drawing a part solid after it was told to go see-through
+      if (mat.transparent !== wasClear) mat.needsUpdate = true;
+      // See-through parts show their near side only, so their insides do not pile up into fog
+      const side = mat.transparent && this.clipState.axis === 'none' ? THREE.FrontSide : THREE.DoubleSide;
+      if (mat.side !== side) { mat.side = side; mat.needsUpdate = true; }
     }
     if (this.tour?.lit?.size) this._dimRest();
     this._needsRender = true;
@@ -1416,9 +1524,9 @@ export class AnatomyViewer {
     for (const m of this.allMeshes) {
       if (!m.visible || m.userData.isPlane) continue;
       const on = this.tour.lit.has(m);
-      if (on && m.material === this._fresnelMat && m.userData.origMaterial) m.material = m.userData.origMaterial;
+      if (on && this._isGhostMat(m.material) && m.userData.origMaterial) m.material = m.userData.origMaterial;
       const mat = m.material;
-      if (mat === this._fresnelMat) continue;
+      if (this._isGhostMat(mat)) continue;
       if (on) {
         mat.color.copy(m.userData.tourColor);
         mat.emissive?.copy(m.userData.tourColor);

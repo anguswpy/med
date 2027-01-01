@@ -21,17 +21,11 @@ export function renderHookHtml(course, topic) {
     </section>`;
 }
 
-// Sits at the end of the tool row under the title
-export const renderModeHtml = () => `
-  <div class="read-seg" role="group" aria-label="How to read">
-    <button type="button" data-mode="page">Full page</button><button type="button" data-mode="steps">One section</button>
-  </div>`;
-
 // Progress at the top of a lecture: one block per section, filled as it is read, ticked once its question is answered
 export const renderStepBarHtml = () => `
   <div class="lec-prog" role="group" aria-label="Progress through this lecture">
     <div class="lp-segs"></div>
-    <div class="lp-row"><span class="lp-now" tabindex="-1"></span><span class="lp-done"></span><button type="button" data-mode="page">Show full page</button></div>
+    <div class="lp-row"><span class="lp-now" tabindex="-1"></span><span class="lp-done"></span><button type="button" class="lp-mode" data-mode="steps">One section at a time</button></div>
   </div>`;
 
 export const renderStepNavHtml = () => `
@@ -151,7 +145,10 @@ export function mountReader(layout, { store, course, topic, hashBase, initialSec
   const setMode = (m, { keep = true } = {}) => {
     const here = at.startsWith('#') ? layout.querySelector(at) : null;
     layout.classList.toggle('steps-on', m === 'steps');
-    layout.querySelectorAll('.read-seg [data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+    // One button, always there: it names the other way to read
+    const swap = bar.querySelector('.lp-mode');
+    swap.dataset.mode = m === 'steps' ? 'page' : 'steps';
+    swap.textContent = m === 'steps' ? 'Show full page' : 'One section at a time';
     if (!keep) return;
     setReadMode(m);
     if (m === 'steps') return show(here ? stepOf(here) : 0);

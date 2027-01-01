@@ -8,7 +8,7 @@ import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } fro
 import { mindmapDiagrams, mountMindmap, renderMindmapHtml } from '../../shared/js/mindmap.js';
 import { RECALL } from '../data/recall.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from '../../shared/js/article.js';
-import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
+import { mountReader, renderHookHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
 import { closeSection3d, mountSection3d, SYSTEM_OF, renderSection3dHtml } from './section-3d.js';
 import { mountExplorables } from '../../shared/js/explorables.js';
 
@@ -105,7 +105,6 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
             <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
             <button type="button" data-jump="#sec-map">Mind map</button>
             <button type="button" id="btn-export-pdf">Download PDF</button>
-            ${renderModeHtml()}
           </div>
           <p class="lec-sub">${unit.tagline || ''}</p>
           ${renderHookHtml('medu1110', unit.id)}

@@ -8,7 +8,7 @@ import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } fro
 import { mindmapDiagrams, mountMindmap, renderMindmapHtml } from '../../shared/js/mindmap.js';
 import { RECALL } from '../data/recall.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from '../../shared/js/article.js';
-import { mountReader, renderHookHtml, renderModeHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
+import { mountReader, renderHookHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from '../../shared/js/reader.js';
 import { mountExplorables } from '../../shared/js/explorables.js';
 
 const CHECKS = buildChecks(RECALL, LECTURES, l => `Lecture ${l.id.slice(1)}`);
@@ -114,7 +114,6 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
             <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
             <button type="button" data-jump="#sec-map">Mind map</button>
             <button type="button" id="btn-export-pdf">Download PDF</button>
-            ${renderModeHtml()}
           </div>
           <p class="lec-sub">${c.summary || ''}</p>
           ${renderHookHtml('medf1010', lec.id)}

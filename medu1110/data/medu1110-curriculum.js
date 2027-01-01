@@ -491,7 +491,7 @@ export const LECTURE_STRUCTURES = [
     systemId: 'cardiovascular',
     subregion: 'Coronary Circulation',
     inPractical: true,
-    meshKeys: ['left coronary artery', 'circumflex artery of heart', 'coronary sinus'],
+    meshKeys: ['left coronary artery', 'circumflex artery of heart', 'coronary sinus', 'anterior interventricular artery'],
     aliases: ['coronary artery', 'left coronary artery', 'right coronary artery', 'coronary sinus', 'lad', 'circumflex artery'],
     summary: 'LCA bifurcates into anterior interventricular (LAD) and circumflex arteries. RCA gives right marginal and posterior interventricular branches. Venous blood drains via coronary sinus into RA.',
     spatialRelations: 'Arise from the aortic sinuses just above the aortic semilunar valve; run in the coronary and interventricular sulci.',

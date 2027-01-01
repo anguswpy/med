@@ -1,10 +1,11 @@
 // Complete Anatomy–Inspired 3D Atlas, Guided Dissections, 3D-Synced Organ Simulators & Split 3D Host
 import * as THREE from 'three';
-import { AnatomyLookup, SYS_EN } from '../engine/anatomy-lookup.js';
+import { AnatomyLookup } from '../engine/anatomy-lookup.js';
 import { AnatomyViewer, LAYER_DEFS } from '../engine/viewer3d.js';
 import { renderLab, stopActiveLab } from '../engine/labs.js';
 import { renderSimulatorsHub, stopSimulatorsHub } from '../engine/simulators-hub.js';
 import { RecallQuiz } from '../engine/quiz.js';
+import { AtlasSearch, mountAtlasSearch } from './atlas-search.js';
 import { mountTour, tourMenuHtml, savedStop } from './tour.js';
 import { SYSTEMS, LECTURE_STRUCTURES } from '../data/medu1110-curriculum.js';
 import { getSettings } from '../../shared/js/settings.js';
@@ -85,7 +86,8 @@ const CA_LAYERS = [
           { id: 'musc_upper_limb', label: 'Upper Limb' },
           { id: 'musc_lower_limb', label: 'Lower Limb' }
         ]
-      }
+      },
+      { label: 'Coverings', subs: [{ id: 'musc_fascia', label: 'Fascia (hides the muscles)', optional: true }] }
     ]
   },
   {
@@ -289,34 +291,34 @@ function renderPinsOverlay(pinsEl, projected) {
   pinsEl.innerHTML = placed.map(p => `<div class="atlas-pin" style="left:${p.x}px;top:${p.y}px">${p.label}</div>`).join('');
 }
 
-function renderInspectorHtml(info, viewer) {
-  if (!info) return '';
-  const title = info.en || info.label || info.key || 'Anatomical Structure';
-  const sidePrefix = info.side ? `${info.side} ` : '';
+// The card for the part in hand: what it is, its pieces, and how the rest of the body should look around it
+function renderInspectorHtml(info, viewer, parts = []) {
+  const title = info.en || info.label || info.key || 'Anatomical structure';
   const lec = info.lecture;
-  const prox = (viewer?.proximityList || []).slice(0, 6);
+  const unit = lec && SYSTEMS.find(s => s.id === lec.systemId);
+  const around = viewer.around;
   return `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+    <div class="insp-head">
       <div>
-        ${info.sys ? `<div class="mono" style="font-size:.68rem;color:var(--accent);font-weight:600;text-transform:uppercase">${info.sys}</div>` : ''}
-        <div style="font-weight:700;font-size:.98rem;margin-top:2px">${sidePrefix}${title}</div>
-        ${info.la ? `<div style="font-size:.76rem;color:var(--stage-muted);font-style:italic">${info.la}</div>` : ''}
+        <p class="insp-sys">${info.sys || ''}</p>
+        <h2>${info.side ? `${info.side} ` : ''}${title}</h2>
+        ${info.la || info.zh ? `<p class="insp-la">${[info.la, info.zh].filter(Boolean).join(' · ')}</p>` : ''}
       </div>
-      <button class="btn btn-sm btn-ghost" id="insp-clear" style="padding:2px 6px">×</button>
+      <button type="button" class="insp-x" id="insp-clear" aria-label="Close and show the body as before">×</button>
     </div>
-    ${lec?.summary ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--stage-ink);line-height:1.45">${lec.summary}</p>` : ''}
-    ${lec?.spatialRelations ? `<p style="margin:6px 0 0;font-size:.78rem;color:var(--stage-muted);line-height:1.4"><strong>Relations:</strong> ${lec.spatialRelations}</p>` : ''}
-    ${lec?.clinicalPearl ? `<div style="margin-top:7px;padding:6px 8px;border-radius:7px;background:var(--ochre-soft);color:var(--ochre);font-size:.76rem;line-height:1.4"><strong>Clinical:</strong> ${lec.clinicalPearl}</div>` : ''}
-    ${prox.length ? `
-      <div style="margin-top:8px;font-size:.74rem;color:var(--stage-muted)">
-        <strong>Nearby:</strong> ${prox.map(p => `${p.name} (${p.dir})`).join(' · ')}
+    <div class="insp-more">
+      ${lec && lec.name !== title ? `<p class="insp-of">From your lectures: <strong>${lec.name}</strong></p>` : ''}
+      ${lec?.summary ? `<p>${lec.summary}</p>` : ''}
+      ${lec?.spatialRelations ? `<p><strong>Where it lies:</strong> ${lec.spatialRelations}</p>` : ''}
+      ${lec?.clinicalPearl ? `<p class="insp-clin"><strong>Clinical:</strong> ${lec.clinicalPearl}</p>` : ''}
+      ${parts.length > 1 ? `<p class="insp-label">Parts, tap one to see it alone</p><div class="insp-parts">${parts.map(p => `<button type="button" data-part="${p.key}">${p.en}</button>`).join('')}</div>` : ''}
+      ${unit ? `<a class="insp-go" href="#unit/${unit.code}">Read ${unit.title.replace(' System', '')} in the lecture</a>` : ''}
+    </div>
+    <div class="insp-foot">
+      <div class="insp-seg" role="group" aria-label="Rest of the body">
+        ${[['solid', 'Solid'], ['ghost', 'See-through'], ['hide', 'Hidden']].map(([k, l]) => `<button type="button" data-around="${k}" aria-pressed="${around === k}">${l}</button>`).join('')}
       </div>
-    ` : ''}
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
-      <button class="btn btn-sm btn-primary" id="insp-isolate">${viewer?.isolateMode ? 'Un-isolate' : 'Isolate'}</button>
-      <button class="btn btn-sm btn-secondary" id="insp-hide">Hide</button>
-      <button class="btn btn-sm btn-secondary" id="insp-undo">Undo</button>
-      <button class="btn btn-sm btn-secondary" id="insp-reveal">Reveal All</button>
+      <button type="button" class="insp-hide" id="insp-hide">Hide part</button>
     </div>
   `;
 }
@@ -555,8 +557,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     const topControlsHtml = `
       <div class="ca-glass-group ca-search-group">
         <div class="atlas-search-wrap">
-          <input id="atlas-search-input" class="atlas-search-input" type="search" placeholder="Search 3D structures…" autocomplete="off" />
-          <div id="atlas-search-results" class="atlas-search-results hidden"></div>
+          <input id="atlas-search-input" class="atlas-search-input" type="search" placeholder="Find a part: kidney, biceps, CN X" aria-label="Find a part of the body" role="combobox" aria-expanded="false" aria-controls="atlas-search-results" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+          <div id="atlas-search-results" class="atlas-search-results hidden" role="listbox" aria-label="Parts found"></div>
         </div>
         <select id="ca-system-select" class="ca-select" aria-label="System Focus">
           <option value="all" ${activeSysId === 'all' ? 'selected' : ''}>All Systems</option>
@@ -634,6 +636,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
         <aside id="atlas-inspector" class="atlas-inspector hidden" aria-live="polite"></aside>
 
         <div class="ca-dock-wrap">
+          <div id="ca-hidden-bar" class="ca-hidden-bar hidden" role="status"></div>
           <div id="ca-liquid-dock" class="ca-liquid-dock"></div>
         </div>
 
@@ -650,27 +653,53 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     const slicerPop = stage.querySelector('#ca-slicer-popover');
     const slicerBtn = hudScope.querySelector('#ca-slicer-btn');
 
-    function updateInspector(info) {
-      if (!info) { inspEl.classList.add('hidden'); return; }
+    const hiddenBar = stage.querySelector('#ca-hidden-bar');
+    let partKeys = [];
+
+    function syncHidden() {
+      const n = viewer.hiddenCount;
+      hiddenBar.classList.toggle('hidden', !n);
+      hiddenBar.innerHTML = n ? `<span>${n} hidden</span><button type="button" data-undo>Undo</button><button type="button" data-all>Show all</button>` : '';
+    }
+    hiddenBar.addEventListener('click', e => {
+      if (e.target.closest('[data-undo]')) viewer.undoHide();
+      else if (e.target.closest('[data-all]')) { viewer.revealAll(); renderDock(); }
+      else return;
+      syncHidden();
+    });
+
+    function closeInspector(goBack = false) {
+      partKeys = [];
+      viewer.closePart(goBack);
+      inspEl.classList.add('hidden');
+      renderDock();
+    }
+
+    function updateInspector(info, keys = []) {
+      if (!info) return closeInspector();
+      partKeys = keys;
       slicerOpen = false;
       slicerPop.classList.remove('is-open');
       slicerBtn.classList.remove('is-active');
-      inspEl.innerHTML = renderInspectorHtml(info, viewer);
+      const parts = keys.length > 1 ? keys.slice(0, 40).map(k => ({ key: k, en: activeLookup.catalog[k]?.en || viewer.partName(k) })) : [];
+      inspEl.innerHTML = renderInspectorHtml(info, viewer, parts);
       inspEl.classList.remove('hidden');
-      inspEl.querySelector('#insp-clear')?.addEventListener('click', () => {
-        viewer.clearSelection();
-        inspEl.classList.add('hidden');
-      });
-      inspEl.querySelector('#insp-isolate')?.addEventListener('click', () => {
-        viewer.setIsolateMode(!viewer.isolateMode);
-        updateInspector(info);
-      });
-      inspEl.querySelector('#insp-hide')?.addEventListener('click', () => {
+      inspEl.scrollTop = 0;
+      inspEl.querySelector('#insp-clear').addEventListener('click', () => { if (searchInp) searchInp.value = ''; closeInspector(true); });
+      inspEl.querySelectorAll('[data-around]').forEach(b => b.addEventListener('click', () => {
+        viewer.setAround(b.dataset.around);
+        inspEl.querySelectorAll('[data-around]').forEach(o => o.setAttribute('aria-pressed', o === b));
+      }));
+      inspEl.querySelector('#insp-hide').addEventListener('click', () => {
         viewer.hideSelected();
-        inspEl.classList.add('hidden');
+        closeInspector();
+        syncHidden();
       });
-      inspEl.querySelector('#insp-undo')?.addEventListener('click', () => viewer.undoHide());
-      inspEl.querySelector('#insp-reveal')?.addEventListener('click', () => viewer.revealAll());
+      inspEl.querySelectorAll('[data-part]').forEach(b => b.addEventListener('click', () => {
+        viewer.showPart([b.dataset.part]);
+        inspEl.querySelectorAll('[data-part]').forEach(o => o.setAttribute('aria-pressed', o === b));
+        inspEl.querySelectorAll('[data-around]').forEach(o => o.setAttribute('aria-pressed', o.dataset.around === 'ghost'));
+      }));
     }
 
     const viewer = await ensureViewer(stage.querySelector('#full-3d-canvas'), {
@@ -718,6 +747,11 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       }));
     }
 
+    // A layer switch ends see-through mode, so the card must say so
+    function syncAround() {
+      inspEl.querySelectorAll('[data-around]').forEach(o => o.setAttribute('aria-pressed', o.dataset.around === viewer.around));
+    }
+
     let morphTimer = null;
     function morphDock(updateFn, shouldMorph = true) {
       if (!dockEl) return;
@@ -759,13 +793,15 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           const def = CA_LAYERS.find(l => l.id === openLayerPop);
           if (def && def.groups?.length) {
             dockEl.classList.add('is-expanded');
+            viewer._dropView();
             const isGhost = viewer.ghostLayers.has(def.id);
-            const allLayerSubs = def.groups.flatMap(g => g.subs);
+            const allLayerSubs = def.groups.flatMap(g => g.subs).filter(s => !s.optional);
             const allLayerOn = allLayerSubs.every(s => viewer.activeSubLayers.has(s.id));
             const groupsHtml = def.groups.map((grp, gi) => {
-              const onCount = grp.subs.filter(s => viewer.activeSubLayers.has(s.id)).length;
-              const stateCls = onCount === grp.subs.length ? 'is-on' : onCount === 0 ? 'is-off' : 'is-partial';
-              const stateLabel = onCount === grp.subs.length ? 'ON' : onCount === 0 ? 'OFF' : 'PARTIAL';
+              const main = grp.subs.some(s => !s.optional) ? grp.subs.filter(s => !s.optional) : grp.subs;
+              const onCount = main.filter(s => viewer.activeSubLayers.has(s.id)).length;
+              const stateCls = onCount === main.length ? 'is-on' : onCount === 0 ? 'is-off' : 'is-partial';
+              const stateLabel = onCount === main.length ? 'On' : onCount === 0 ? 'Off' : 'Some';
               const chipsHtml = grp.subs.map(sub => {
                 const isOn = viewer.activeSubLayers.has(sub.id);
                 return `<button class="ch-pill ${isOn ? 'is-active' : ''}" data-subid="${sub.id}" style="padding:4px 10px;font-size:.74rem">${sub.label}</button>`;
@@ -786,11 +822,11 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
                   <div style="display:flex;align-items:center;gap:7px">
                     <span class="ca-layer-icon" style="--lc:${def.color}">${CA_ICONS[def.id] || ''}</span>
-                    <strong style="font-size:.88rem">${def.label} Sub-Divisions</strong>
+                    <strong style="font-size:.88rem">${def.label}</strong>
                   </div>
                   <div style="display:flex;gap:6px;align-items:center">
                     <button class="btn btn-sm ${allLayerOn ? 'btn-secondary' : 'btn-primary'}" id="subpop-all" style="font-size:.72rem;padding:3px 8px">${allLayerOn ? 'All Off' : 'All On'}</button>
-                    ${!def.isSupplemental ? `<button class="btn btn-sm ${isGhost ? 'btn-primary' : 'btn-secondary'}" id="subpop-ghost-cycle" style="font-size:.72rem;padding:3px 8px" title="Cycle layer mode: Solid → Outline → Fade">${!isGhost ? 'Solid' : viewer.ghostStyle === 'fade' ? 'Fade' : 'Outline'}</button>` : ''}
+                    <button class="btn btn-sm ${isGhost ? 'btn-primary' : 'btn-secondary'}" id="subpop-ghost" aria-pressed="${isGhost}" style="font-size:.72rem;padding:3px 8px">See-through</button>
                     <button class="btn btn-sm btn-ghost" id="subpop-close" style="padding:2px 7px" title="Back to dock">←</button>
                   </div>
                 </div>
@@ -807,16 +843,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
               allLayerSubs.forEach(s => viewer.toggleSubLayer(s.id, turnOn));
               renderDock({ animate: false });
             });
-            dockEl.querySelector('#subpop-ghost-cycle')?.addEventListener('click', () => {
-              if (!viewer.ghostLayers.has(def.id)) {
-                viewer.ghostLayers.add(def.id);
-                viewer.setGhostStyle('outline');
-              } else if (viewer.ghostStyle === 'outline') {
-                viewer.setGhostStyle('fade');
-              } else {
-                viewer.ghostLayers.delete(def.id);
-                viewer.applyVisibilityAndStyles();
-              }
+            dockEl.querySelector('#subpop-ghost').addEventListener('click', () => {
+              viewer.setLayerSeeThrough(def.id, !isGhost);
               renderDock({ animate: false });
             });
             dockEl.querySelectorAll('[data-gidx]').forEach(btn => btn.addEventListener('click', () => {
@@ -841,7 +869,7 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           const isOn = def.isSupplemental
             ? viewer.activeSupplemental.has(def.id)
             : viewer.activeLayers.has(def.id);
-          const allSubs = (def.groups || []).flatMap(g => g.subs);
+          const allSubs = (def.groups || []).flatMap(g => g.subs).filter(s => !s.optional);
           const onSubs = allSubs.filter(s => viewer.activeSubLayers.has(s.id)).length;
           const isPartial = !def.isSupplemental && allSubs.length > 0 && onSubs > 0 && onSubs < allSubs.length;
           const isGhost = !def.isSupplemental && viewer.ghostLayers.has(def.id);
@@ -859,7 +887,6 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
 
         dockEl.innerHTML = `
           <div class="ca-dock-bar">
-            <button class="stage-chip is-tour" id="ca-tour">Guided tour</button>
             ${layerPills}
           </div>
         `;
@@ -873,11 +900,8 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
             else viewer.activeSupplemental.add(id);
             viewer.applyVisibilityAndStyles();
           } else {
-            const next = new Set(viewer.activeLayers);
-            if (next.has(id)) next.delete(id);
-            else next.add(id);
-            viewer.showOnlyFromLayer?.delete(id);
-            viewer.setLayers([...next], [...viewer.ghostLayers], [...viewer.activeSupplemental]);
+            viewer.setLayerOn(id, !viewer.activeLayers.has(id));
+            syncAround();
           }
           renderDock({ animate: false });
         }));
@@ -888,8 +912,6 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
           openLayerPop = openLayerPop === id ? null : id;
           renderDock({ animate: true });
         }));
-
-        dockEl.querySelector('#ca-tour')?.addEventListener('click', () => { location.hash = activeSysId === 'all' ? '#anatomy/tour' : `#anatomy/tour:${activeSysId}`; });
       }, animate);
     }
 
@@ -923,11 +945,12 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
     // Top HUD Controls
     hudScope.querySelector('#ca-system-select')?.addEventListener('change', e => {
       activeSysId = e.target.value;
-      if (activeSysId === 'all') {
-        viewer.clearGuidedDissection();
-        viewer.setLayers(['skeleton', 'visceral', 'cardiovascular']);
-        viewer.resetView();
-      } else {
+      if (searchInp) searchInp.value = '';
+      inspEl.classList.add('hidden');
+      viewer.resetBody();
+      syncSexBtn();
+      syncHidden();
+      if (activeSysId !== 'all') {
         applySystemPreset(viewer, activeSysId);
         viewer.pinsEnabled = true;
       }
@@ -1046,59 +1069,35 @@ async function mountAnatomyStage(stage, { initialSystemId = 'all', compact = fal
       slicerBtn?.classList.remove('is-active');
       if (searchInp) searchInp.value = '';
       searchRes?.classList.add('hidden');
-      viewer.clearGuidedDissection();
-      viewer.clearSelection();
       if (axisSel) axisSel.value = 'none';
       syncSlicerUi('none');
       inspEl.classList.add('hidden');
+      viewer.resetBody();
+      if (viewer.lectureOnlyMode) viewer.setLectureOnlyMode(false);
+      lecOnlyBtn?.classList.remove('is-active');
+      syncSexBtn();
+      syncHidden();
       if (activeSysId !== 'all') applySystemPreset(viewer, activeSysId);
-      else viewer.resetView();
+      syncSystemPins();
       renderDock();
     });
 
     const searchInp = hudScope.querySelector('#atlas-search-input');
     const searchRes = hudScope.querySelector('#atlas-search-results');
-    searchInp?.addEventListener('input', () => {
-      const q = searchInp.value.trim().toLowerCase();
-      if (!q) { searchRes.classList.add('hidden'); return; }
-      const matches = [];
-      for (const s of LECTURE_STRUCTURES) {
-        if (s.name.toLowerCase().includes(q) || (s.aliases || []).some(a => a.includes(q))) {
-          matches.push({ label: s.name, la: s.latin || '', sub: s.subregion, keys: s.meshKeys, lecture: s });
-        }
+    const search = mountAtlasSearch(searchInp, searchRes, new AtlasSearch(activeLookup, viewer.meshIndex), {
+      system: () => activeSysId,
+      onPick(item) {
+        viewer.showPart(item.keys);
+        if (viewer.clipState.axis !== 'none') { viewer.setClipping('none'); if (axisSel) axisSel.value = 'none'; syncSlicerUi('none'); }
+        syncHidden();
+        updateInspector({ en: item.label, la: item.la, zh: item.zh, sys: item.sub, lecture: item.lecture }, item.keys);
+        renderDock();
       }
-      for (const [k, entry] of Object.entries(activeLookup.catalog || {})) {
-        if (matches.length >= 16) break;
-        if ((entry.en || k).toLowerCase().includes(q)) {
-          matches.push({ label: entry.en || k, la: entry.la || '', sub: SYS_EN[entry.sys] || entry.sys || '', keys: [k], lecture: activeLookup.lectureByMeshKey.get(k) });
-        }
-      }
-      if (!matches.length) {
-        searchRes.innerHTML = `<div style="padding:8px;font-size:.76rem;color:var(--ink-muted)">No structures found.</div>`;
-      } else {
-        searchRes.innerHTML = matches.slice(0, 14).map((m, i) => `
-          <button class="atlas-search-item" data-sidx="${i}">
-            <div style="font-weight:600">${m.label}</div>
-            <div style="font-size:.7rem;color:var(--ink-muted)">${m.sub}</div>
-          </button>
-        `).join('');
-        searchRes.querySelectorAll('[data-sidx]').forEach(btn => btn.addEventListener('click', () => {
-          const item = matches[parseInt(btn.dataset.sidx, 10)];
-          if (!item) return;
-          viewer.spotlightKeys(item.keys);
-          updateInspector({ en: item.label, la: item.lecture?.latin || item.la || '', sys: item.sub, lecture: item.lecture });
-          searchRes.classList.add('hidden');
-        }));
-      }
-      searchRes.classList.remove('hidden');
-    });
-    searchInp?.addEventListener('keydown', e => {
-      if (e.key === 'Escape') searchRes?.classList.add('hidden');
     });
     dockEl?.addEventListener('click', e => e.stopPropagation());
     document.addEventListener('click', e => {
       if (!stage.isConnected) return;
-      if (!e.target.closest('.atlas-search-wrap')) searchRes?.classList.add('hidden');
+      if (!e.target.closest('.atlas-search-wrap')) search.close();
       if (openLayerPop && !e.composedPath().includes(dockEl) && !e.target.closest('[data-dcaret]')) {
         openLayerPop = null;
         renderDock({ animate: true });
