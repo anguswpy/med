@@ -29,6 +29,7 @@ export const UNIT = {
         "{{Nine regions}}: two {{midclavicular lines}} plus the {{subcostal}} and {{transtubercular}} planes (S06 p.15)."
       ],
       "table": {
+        "grid": true,
         "headers": [
           "Right",
           "Middle",

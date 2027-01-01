@@ -282,6 +282,7 @@ function getPrintCss(opts) {
     .pdf-para { margin: 0 0 6px; }
     .pdf-para-muted { color: #334155; }
     .pdf-key { font-weight: 700; color: #0d424e; background: #eaf4f6; padding: 0 3px; border-radius: 2px; }
+    .pdf-list li > :is(strong, .pdf-key):not(:first-child), td :is(strong, .pdf-key) { font-weight: 400; }
     .pdf-blank { display: inline-block; min-width: 64px; border-bottom: 1px solid #334155; color: transparent; }
     .cite-tag { font-family: ui-monospace, Menlo, monospace; font-size: 7pt; color: #64748b; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 3px; padding: 0 4px; }
     .flow-arrow { color: #145e6e; font-weight: 700; }

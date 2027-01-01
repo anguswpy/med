@@ -25,7 +25,9 @@ export function formatStudyText(raw) {
     const head = s.slice(0, colonIdx);
     if (!head.includes('<') && !head.includes('http')) {
       const rest = s.slice(colonIdx + 1).trimStart();
-      s = `<strong class="lead-key">${head}</strong> <span class="lead-sep">—</span> ${rest}`;
+      // A note in brackets after the lead stays in normal weight, so the bold part is short
+      const [, name, aside = ''] = head.match(/^(.{3,}?)(\s\([^()]*\))?$/) || [, head];
+      s = `<strong class="lead-key">${name}</strong>${aside} <span class="lead-sep">—</span> ${rest}`;
     }
   }
 
@@ -180,7 +182,7 @@ export function renderSectionTablesHtml(sec) {
   return tables.map(t => `
     <div class="med-table-wrap"${t.title ? ` role="group" aria-label="${t.title.replace(/"/g, '&quot;')}"` : ''}>
       ${t.title ? `<div class="med-table-title">${t.title}</div>` : ''}
-      <table class="med-table">
+      <table class="med-table${t.grid ? ' is-grid' : ''}">
         <thead><tr>${(t.headers || []).map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
         <tbody>${(t.rows || []).map(r => `<tr>${r.map(c => `<td>${formatStudyText(c)}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>
