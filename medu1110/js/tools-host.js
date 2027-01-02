@@ -5,6 +5,8 @@ import { AnatomyViewer, LAYER_DEFS } from '../engine/viewer3d.js';
 import { mountSim, simMenuHtml, simId } from './sims.js';
 import { RecallQuiz } from '../engine/quiz.js';
 import { AtlasSearch, mountAtlasSearch } from './atlas-search.js';
+import { mountRoute, routeMenuHtml } from './journeys.js';
+import { ROUTES } from '../data/routes.js';
 import { mountTour, tourMenuHtml, savedStop } from './tour.js';
 import { SYSTEMS, LECTURE_STRUCTURES } from '../data/medu1110-curriculum.js';
 import { getSettings } from '../../shared/js/settings.js';
@@ -22,6 +24,7 @@ const HUD_ICONS = {
 };
 
 const CA_ICONS = {
+  joints: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v4a5 4 0 0 0 10 0V3M7 21v-3a5 4 0 0 1 10 0v3M5 8v9M19 8v9"/></svg>`,
   skeleton: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1.5"/><rect x="8" y="10" width="8" height="4" rx="1.5"/><rect x="9" y="17" width="6" height="4" rx="1.5"/><path d="M12 7v3M12 14v3"/></svg>`,
   muscular: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3.5-6 12.5-6 16 0"/><path d="M4 12c3.5-5 12.5-5 16 0"/><path d="M6 7c3-3 9-3 12 0"/></svg>`,
   cardiovascular: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9-9.2C1.6 8.3 3.8 5 7.3 5c2 0 3.7 1 4.7 2.5C13 6 14.7 5 16.7 5c3.5 0 5.7 3.3 4.3 6.8C19 16.5 12 21 12 21z"/></svg>`,
@@ -42,7 +45,7 @@ const CA_LAYERS = [
           { id: 'skel_skull', label: 'Skull' },
           { id: 'skel_spine', label: 'Spine & Pelvis' },
           { id: 'skel_thorax', label: 'Thoracic Cage' },
-          { id: 'skel_cartilage', label: 'Costal Cartilage' }
+          { id: 'skel_cartilage', label: 'Cartilage & Discs' }
         ]
       },
       {
@@ -52,6 +55,15 @@ const CA_LAYERS = [
           { id: 'skel_lower', label: 'Lower Limb' }
         ]
       }
+    ]
+  },
+  {
+    id: 'joints',
+    label: 'Ligaments',
+    color: '#E0B864',
+    groups: [
+      { label: 'Ligaments', subs: [{ id: 'joint_trunk', label: 'Spine, Neck & Pelvis' }, { id: 'joint_upper', label: 'Upper Limb' }, { id: 'joint_lower', label: 'Lower Limb' }] },
+      { label: 'Coverings', subs: [{ id: 'joint_capsule', label: 'Joint capsules', optional: true }] }
     ]
   },
   {
@@ -319,7 +331,7 @@ function renderInspectorHtml(info, viewer, parts = []) {
       ${lec?.summary ? `<p>${lec.summary}</p>` : ''}
       ${lec?.spatialRelations ? `<p><strong>Where it lies:</strong> ${lec.spatialRelations}</p>` : ''}
       ${lec?.clinicalPearl ? `<p class="insp-clin"><strong>Clinical:</strong> ${lec.clinicalPearl}</p>` : ''}
-      ${parts.length > 1 ? `<p class="insp-label">Parts, tap one to see it alone</p><div class="insp-parts">${parts.map(p => `<button type="button" data-part="${p.key}">${p.en}</button>`).join('')}</div>` : ''}
+      ${parts.length > 1 ? `<p class="insp-label">Parts, tap one to see it alone</p><div class="insp-parts">${inOrder(parts).map(p => `<button type="button" data-part="${p.key}">${p.en}</button>`).join('')}</div>` : ''}
       ${unit ? `<a class="insp-go" href="#unit/${unit.code}">Read ${unit.title.replace(' System', '')} in the lecture</a>` : ''}
     </div>
     <div class="insp-foot">
@@ -388,6 +400,26 @@ export function mountSimPlayer(stage, opts) {
   }).then(t => { if (t && seq === mountSeq) activeTourStop = t.stop; else t?.stop(); return t; });
 }
 
+// Ribs and discs read from top to bottom; other groups keep their order
+const ORDINAL = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+function inOrder(parts) {
+  const rank = (p) => { const d = p.en.match(/\b([CTLS])(\d+)/); return d ? 'CTLS'.indexOf(d[1]) * 20 + +d[2] : ORDINAL.indexOf(p.en.toLowerCase().split(' ')[0]); };
+  return parts.every(p => rank(p) >= 0) ? [...parts].sort((a, b) => rank(a) - rank(b)) : parts;
+}
+
+// One route to trace with its own 3D model
+function mountRoutePlayer(stage, opts) {
+  cleanupTools();
+  const seq = ++mountSeq;
+  return mountRoute(stage, {
+    ...opts,
+    async openViewer(canvas, pins, box) {
+      box.innerHTML = createLoaderHtml('route-loader', 'Opening the 3D model');
+      return ensureViewer(canvas, { onPinsUpdate: p => renderPinsOverlay(pins, p) }, bindLoaderProgress(box.firstElementChild), seq);
+    }
+  }).then(t => { if (t && seq === mountSeq) activeTourStop = t.stop; else t?.stop(); return t; });
+}
+
 // The nephron is too small for the 3D body, so this one is a flat drawing
 let kidneyStop = null;
 async function openKidney(host) {
@@ -446,10 +478,11 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
       <div class="tools-toolbar">
         <div class="tools-seg-track" role="tablist" aria-label="Anatomy Lab Mode">
           <div id="tools-tab-indicator" class="tab-indicator"></div>
-          <button class="course-tab ${initialTool.startsWith('tour') ? 'is-active' : ''}" data-tmode="tour">Guided Tour</button>
+          <button class="course-tab ${initialTool.startsWith('tour') ? 'is-active' : ''}" data-tmode="tour">Tours</button>
+          <button class="course-tab ${initialTool.startsWith('route') ? 'is-active' : ''}" data-tmode="route">Routes</button>
           <button class="course-tab ${isAtlasInit ? 'is-active' : ''}" data-tmode="atlas">3D Body</button>
           <button class="course-tab ${initialTool.startsWith('sim') ? 'is-active' : ''}" data-tmode="sim">Simulators</button>
-          <button class="course-tab ${initialTool === 'recall' ? 'is-active' : ''}" data-tmode="recall">3D Recall</button>
+          <button class="course-tab ${initialTool === 'recall' ? 'is-active' : ''}" data-tmode="recall">Recall</button>
         </div>
         <div id="tools-toolbar-extra" class="tools-toolbar-extra"></div>
       </div>
@@ -471,7 +504,7 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     const mySeq = ++mountSeq;
     cleanupTools();
     if (toolbarExtra) toolbarExtra.innerHTML = '';
-    const targetMode = mode.startsWith('sim') ? 'sim' : mode.startsWith('atlas') ? 'atlas' : mode.startsWith('tour') ? 'tour' : mode;
+    const targetMode = mode.startsWith('sim') ? 'sim' : mode.startsWith('atlas') ? 'atlas' : mode.startsWith('tour') ? 'tour' : mode.startsWith('route') ? 'route' : mode;
     container.querySelectorAll('[data-tmode]').forEach(b => {
       const active = b.dataset.tmode === targetMode;
       b.classList.toggle('is-active', active);
@@ -487,6 +520,17 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
         return;
       }
       await mountTourPlayer(stage, { system: sys, start: stop ? +stop - 1 : savedStop(sys), onExit: () => go(''), onNextSystem: go, onLecture: u => { location.hash = `#unit/${u}`; } });
+      return;
+    }
+
+    if (mode.startsWith('route')) {
+      const rid = mode.split(':')[1], go = (id) => { location.hash = `#anatomy/${id ? `route:${id}` : 'route'}`; };
+      if (!ROUTES[rid]) {
+        stage.innerHTML = routeMenuHtml();
+        stage.querySelectorAll('[data-route]').forEach(b => b.addEventListener('click', () => go(b.dataset.route)));
+        return;
+      }
+      await mountRoutePlayer(stage, { id: rid, onExit: () => go(''), onNext: go, onLecture: u => { location.hash = `#unit/${u}`; } });
       return;
     }
 

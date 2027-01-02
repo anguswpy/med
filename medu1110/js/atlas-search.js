@@ -30,6 +30,13 @@ Elbow joint (bones)|elbow,肘|humerus;radius;ulna
 Hip joint (bones)|hip,pelvic girdle,髖關節|hip bone;femur
 Knee joint (bones)|knee,膝關節|femur;patella;tibia;fibula
 Ankle joint (bones)|ankle,踝|tibia;fibula;talus;calcaneus
+Knee ligaments and menisci|unhappy triad,acl,pcl,mcl,lcl,cruciate ligaments,collateral ligaments,menisci,膝韌帶|anterior cruciate ligament;posterior cruciate ligament;medial meniscus;lateral meniscus;superficial part of tibial collateral ligament;deep part of tibial collateral ligament;fibular collateral ligament
+Hip ligaments|iliofemoral ligament,y ligament of bigelow,髖韌帶|descending part of iliofemoral ligament;transverse part of iliofemoral ligament;pubofemoral ligament;ischiofemoral ligament
+Ankle ligaments|ankle sprain,lateral ligament of ankle,踝韌帶|anterior talofibular ligament;calcaneofibular ligament;posterior talofibular ligament;tibionavicular ligament;tibiocalcaneal ligament;posterior tibiotalar ligament
+Deltoid ligament of the ankle|medial ligament of ankle|tibionavicular ligament;tibiocalcaneal ligament;posterior tibiotalar ligament
+Shoulder ligaments and labrum|rotator interval,肩韌帶|glenoid labrum;superior glenohumeral ligament;middle glenohumeral ligament;inferior glenohumeral ligament;coracohumeral ligament;coraco-acromial ligament
+Intervertebral discs|slipped disc,disc,discs,iv disc,椎間盤|*intervertebral disc*
+Ligaments of the spine|lumbar puncture layers,脊柱韌帶|anterior longitudinal ligament;posterior longitudinal ligament;ligamenta flava;interspinous ligaments;supraspinous ligament;nuchal ligament
 Carpal bones (wrist)|wrist,carpals,腕骨|scaphoid bone;lunate bone;triquetrum bone;pisiform bone;trapezium bone;trapezoid bone;capitate bone;hamate bone
 Bony pelvis|pelvis,骨盆|hip bone;sacrum;coccyx
 Rotator cuff|sits muscles,肩袖|supraspinatus muscle;infraspinatus muscle;teres minor muscle;subscapularis muscle
@@ -54,6 +61,7 @@ Teeth|tooth,dental,牙|*tooth
 
 // Other names for one part
 const ALSO = {
+  'anterior cruciate ligament': 'acl', 'posterior cruciate ligament': 'pcl', 'superficial part of tibial collateral ligament': 'mcl', 'fibular collateral ligament': 'lcl', 'anterior talofibular ligament': 'atfl', 'ligamenta flava': 'ligamentum flavum',
   'suprarenal gland': 'adrenal gland', clavicle: 'collarbone,collar bone', scapula: 'shoulder blade', patella: 'kneecap,knee cap', coccyx: 'tailbone,tail bone', mandible: 'jaw,lower jaw,jawbone', maxilla: 'upper jaw',
   'body of sternum': 'breastbone', femur: 'thigh bone,thighbone', tibia: 'shin bone', calcaneus: 'heel bone', 'zygomatic bone': 'cheekbone', 'calcaneal tendon': 'achilles tendon', 'superior vena cava': 'svc',
   'left coronary artery': 'lca', 'right coronary artery': 'rca', 'vagus nerve (x)': 'cn x,cranial nerve 10', 'facial nerve (vii)': 'cn vii,cranial nerve 7', 'optic nerve (ii)': 'cn ii,cranial nerve 2', 'abducens nerve (vi)': 'cn vi,cranial nerve 6',
@@ -65,7 +73,6 @@ const ALSO = {
 
 // Asked for often, but not a separate piece of this model
 const ABSENT = [
-  [/^(acl|pcl|mcl|lcl|menisc|meniscus|menisci|cruciate|collateral lig)/, 'The model has no knee ligaments or menisci. The knee bones are the closest.', 'Knee joint (bones)'],
   [/^(ileum|terminal ileum)/, 'The ileum is not a separate part here. The rest of the small intestine is the closest.', 'Small intestine (duodenum, jejunum)'],
   [/^(caecum|cecum|rectum|anal canal|anus)/, 'The caecum and rectum are not separate parts here. The colon is the closest.', 'Large intestine'],
   [/^(skin|fat|breast)/, 'The model has no skin, fat or breast tissue.', '']

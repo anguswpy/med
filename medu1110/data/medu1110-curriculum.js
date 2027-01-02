@@ -1584,7 +1584,7 @@ export const GUIDED_STEPS = {
       lookFor: 'The spleen with its artery and vein, and the organs that press on it.',
       layers: ['cardiovascular', 'visceral'], ghostLayers: [], supplemental: ['lymphatic'], noHighlight: true,
       showOnlyFromLayer: { cardiovascular: ['splenic artery', 'splenic vein', 'hepatic portal vein', 'coeliac trunk', 'abdominal aorta'], visceral: ['stomach', 'pancreas', 'kidney', 'descending colon', 'transverse colon'] },
-      hideKeys: ['sup:lymph_nodes', 'sup:tonsils', 'sup:thymus', 'sup:thoracic_duct', 'sup:right_lymphatic_duct', 'sup:cisterna_chyli'], focusKeys: ['sup:spleen', 'splenic artery', 'pancreas'], cameraOffset: [0.2, 0.06, 0.5]
+      hideKeys: ['sup:lymph_nodes', 'sup:tonsils', 'sup:thymus', 'sup:thoracic_duct', 'sup:right_lymphatic_duct', 'sup:cisterna_chyli'], translucentKeys: ['stomach'], focusKeys: ['sup:spleen', 'splenic vein', 'pancreas'], cameraOffset: [0.2, 0.06, 0.5]
     }
   ],
   nervous: [

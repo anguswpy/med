@@ -454,9 +454,20 @@ export function bulge(v, work, rest) {
   return fn;
 }
 
+// Drop the stretches of chosen parts that lie below a height
+function trim(ch, { y, parts }) {
+  const map = [], pts = [];
+  ch.pts.forEach((p, i) => { if (p.y >= y || !parts.has(ch.marks.find(m => i <= m.to)?.mesh)) pts.push(p); map.push(Math.max(0, pts.length - 1)); });
+  if (pts.length < 2 || pts.length === ch.pts.length) return ch;
+  const s = [0];
+  for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + pts[i].distanceTo(pts[i - 1]));
+  const at = (x) => s[map[Math.max(0, ch.s.findIndex(y => y >= x - 1e-9))]];
+  return { ...ch, pts, s, len: s.at(-1), marks: ch.marks.map(m => ({ ...m, to: map[m.to] })), gaps: ch.gaps.map(([a, b]) => [at(a), at(b)]).filter(([a, b]) => b > a) };
+}
+
 // Beads that run along the parts in order. `upTo(n)` limits them to the groups revealed so far.
-export function flowAlong(v, groups, kind = 'blood', { rise = false, size = 1 } = {}) {
-  const K = KIND[kind], list = chains(v, groups.filter(g => g.length), !rise);
+export function flowAlong(v, groups, kind = 'blood', { rise = false, size = 1, floor = null } = {}) {
+  const K = KIND[kind], list = chains(v, groups.filter(g => g.length), !rise).map(c => floor ? trim(c, floor) : c);
   const { g, end } = stageFor(v);
   const longest = Math.max(...list.map(c => c.len)), r = clamp(longest * 0.0042, 0.0009, 0.0062) * (K.r || 1) * size;
   const each = clamp(Math.round(longest / (r * (K.packs ? 9 : 7))), 10, 70);

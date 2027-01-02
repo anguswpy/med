@@ -1636,11 +1636,13 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
 /* Practice on a wide screen: filters on the left, the question in the middle, progress on the right */
 .practice-side { display: none; }
 @media (min-width: 1180px) {
-  .practice-wrap:has(> .practice-side) { display: grid; grid-template-columns: 270px minmax(0, 720px) 250px; justify-content: center; column-gap: 32px; max-width: 1360px; align-items: start; grid-auto-flow: row; }
+  .practice-wrap:has(> .practice-side) { display: grid; grid-template-columns: 272px minmax(0, 760px) 272px; justify-content: space-between; column-gap: 28px; max-width: none; padding-inline: 24px; align-items: start; grid-auto-flow: row; }
   .practice-wrap:has(> .practice-side) > * { grid-column: 2; }
   .practice-wrap > .practice-side, .practice-wrap:has(> .practice-side) > :is(.filter-panel, .builder-panel) { grid-row: 1 / span 30; align-self: start; position: sticky; top: calc(var(--topbar-h) + 20px); max-height: calc(100vh - var(--topbar-h) - 40px); overflow-y: auto; }
   .practice-wrap:has(> .practice-side) > :is(.filter-panel, .builder-panel) { grid-column: 1; margin: 0 !important; }
   .practice-wrap > .practice-side { display: grid; gap: 4px; grid-column: 3; }
+  /* The side panels sit flat against the edges, like the lecture page */
+  .practice-wrap:has(> .practice-side) > :is(.filter-panel, .builder-panel) { border: 0 !important; background: none !important; box-shadow: none; border-radius: 0 !important; padding: 0 !important; }
   .practice-side h2 { margin: 18px 0 4px; font: 600 .84rem/1.4 var(--font-sans); color: var(--ink-secondary); }
   .practice-side dl { margin: 0; }
   .practice-side dl div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-rule); font-size: .9rem; }
@@ -1650,6 +1652,6 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
   .practice-side a b { color: var(--ink-primary); font-variant-numeric: tabular-nums; }
   .practice-side a span { overflow-wrap: anywhere; }
   .practice-side ~ :is(.filter-panel, .builder-panel) .filter-label, .practice-side ~ .builder-panel span.mono[style*="min-width:64px"], .practice-side ~ .builder-panel span.mono[style*="margin-left:10px"] { flex: 1 0 100%; margin: 4px 0 0 !important; }
-  .practice-side ~ .filter-panel .filter-row { padding: 11px 14px; }
+  .practice-side ~ .filter-panel .filter-row { padding: 12px 4px; }
   .practice-side ~ .filter-panel .filter-row > div { flex: 1 0 100% !important; flex-wrap: wrap; }
 }

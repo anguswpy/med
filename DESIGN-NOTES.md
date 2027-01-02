@@ -59,3 +59,8 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 - Word parts: `shared/js/roots.js`. Each lecture section shows up to three parts used in it, once per lecture. Check the matches after adding one: a loose pattern teaches something wrong (coronal is not heart). Latin and Greek twins share a row.
 - "Today" on the overview (`shared/js/path.js`) lists at most three jobs in order: recall due, mistakes, next section. It hides when there is only one.
 - From 1180 px, Practice uses three columns: filters, question, session. From 1280 px, "Today" moves to the left of the lecture path.
+
+## Routes, ligaments and edge panels added in v31
+- Routes: content in `medu1110/data/routes.js` (one line per step, format explained at the top), player in `medu1110/js/journeys.js`. Open with `#anatomy/route:ID`. Each wrong choice needs a reason and a real part to light up. Check that every part name exists in `data/anatomy-catalog.json`. `leaveAt` stops a signal from running on down the cord.
+- Ligaments and lymph organs: `joints.glb` and `lymph.glb`, built from the Z-Anatomy FBX files with `scripts/z-anatomy/`. They line up with the skeleton without any shift.
+- From 1180 px the Practice side panels sit flat at the screen edges, without a box. The question stays at most 760 px wide.

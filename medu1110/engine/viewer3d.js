@@ -13,7 +13,8 @@ export const LAYER_DEFS = [
   { id: 'visceral', label: 'Visceral', url: HERE + 'assets/models/visceral.glb?v=2', defaultOn: true },
   { id: 'cardiovascular', label: 'Cardiovascular', url: HERE + 'assets/models/cardiovascular.glb?v=2', defaultOn: true },
   { id: 'nervous', label: 'Nervous', url: HERE + 'assets/models/nervous.glb?v=2', defaultOn: false },
-  { id: 'muscular', label: 'Muscular', url: HERE + 'assets/models/muscular.glb?v=2', defaultOn: false }
+  { id: 'muscular', label: 'Muscular', url: HERE + 'assets/models/muscular.glb?v=2', defaultOn: false },
+  { id: 'joints', label: 'Joints and ligaments', url: HERE + 'assets/models/joints.glb?v=1', defaultOn: false }
 ];
 
 // Tall phone screens stand further back and sit lower, so the head clears the controls.
@@ -39,16 +40,17 @@ const LAYER_TO_SUBS = {
   muscular: ['musc_head_neck', 'musc_superficial', 'musc_deep_trunk', 'musc_upper_limb', 'musc_lower_limb', 'musc_fascia'],
   nervous: ['nerv_brain', 'nerv_cord', 'nerv_cranial', 'nerv_spinal'],
   cardiovascular: ['heart', 'arteries_major', 'arteries_periph', 'veins_major', 'veins_periph'],
-  visceral: ['respiratory', 'digestive', 'uro_urinary', 'uro_repro']
+  visceral: ['respiratory', 'digestive', 'uro_urinary', 'uro_repro'],
+  joints: ['joint_trunk', 'joint_upper', 'joint_lower', 'joint_capsule']
 };
 
 // Sheets that wrap the muscles. Off until asked for, because they hide everything beneath them.
 const WRAP_RE = /fascia(?!e)/;
-const OPTIONAL_SUBS = new Set(['musc_fascia']);
+const OPTIONAL_SUBS = new Set(['musc_fascia', 'joint_capsule']);
 const subsOf = (lid) => (LAYER_TO_SUBS[lid] || [lid]).filter((s) => !OPTIONAL_SUBS.has(s));
 const HOME_LAYERS = ['skeleton', 'visceral', 'cardiovascular'];
 // Thin coverings: lit up, they stay see-through so the organ inside still shows
-const FILM_RE = /^pleura$|fascia(?!e)|omentum/;
+const FILM_RE = /^pleura$|^articular capsules? |fascia(?!e)|omentum/;
 
 function matchesLayerAllow(allowSet, key) {
   if (!allowSet) return true;
@@ -76,6 +78,16 @@ function isMajorStructure(key, layerId, lectureKeySet) {
   if (lectureKeySet?.size && matchesLayerAllow(lectureKeySet, key)) return true;
   const re = MAJOR_RE[layerId];
   return re ? re.test(key) : true;
+}
+
+// Discs and the pubic symphysis belong to the skeleton: without them the spine has gaps
+const DISC_RE = /^intervertebral disc|^interpubic disc|^pubic symphysis/;
+// The model's vertebra of the same region; every other joint part is sorted by where it sits
+function classifyJoint(k, mesh) {
+  if (/^articular capsule|^frenula|intercostal membrane/.test(k)) return 'joint_capsule';
+  const c = new THREE.Box3().setFromObject(mesh).getCenter(new THREE.Vector3()), x = Math.abs(c.x);
+  if (c.y < 1.02 && (x > 0.055 || c.y < 0.8)) return x > 0.17 ? 'joint_upper' : 'joint_lower';
+  return x > 0.11 || /clavic|humer|scapul|coraco|acromio|glen|labrum/.test(k) ? 'joint_upper' : 'joint_trunk';
 }
 
 function classifySubLayer(layerId, k) {
@@ -162,6 +174,11 @@ function getAnatomicalColor(subLayer, k) {
     else if (/duodenum|jejunum/.test(k)) hex = '#D69A82';
     else if (/colon|appendix|taenia/.test(k)) hex = '#B57A6A';
     else hex = '#C48470';
+  } else if (subLayer.startsWith('joint_')) {
+    if (/meniscus$|labrum|disc|symphysis|cartilage/.test(k)) hex = '#8ECAE6';
+    else if (/nucleus pulposus/.test(k)) hex = '#F2A65A';
+    else if (/fat pad/.test(k)) hex = '#E8C468';
+    else hex = '#E0B864';
   } else if (subLayer.startsWith('uro_')) {
     if (/kidney|renal/.test(k)) hex = '#8F3D4C';
     else hex = '#D49A5A';
@@ -328,6 +345,34 @@ export class AnatomyViewer {
     return hits.filter((h) => !h.object.material?.clippingPlanes?.some((c) => c.distanceToPoint(h.point) < 0));
   }
 
+  // Swaps the simple shapes for the true spleen, thymus, tonsils and lymph nodes. If the file fails, the simple shapes stay.
+  async _realLymphOrgans(loader, center) {
+    try {
+      const { scene } = await loader.loadAsync(HERE + 'assets/models/lymph.glb?v=1');
+      const group = this.supplementalGroups.lymphatic, KIND = { Spleen: 'sup:spleen', Thymus: 'sup:thymus', Palatine: 'sup:tonsils' };
+      const COLOR = { 'sup:spleen': '#8a3350', 'sup:thymus': '#d4a373', 'sup:tonsils': '#34d399', 'sup:lymph_nodes': '#3fbf6f' };
+      const LATIN = { 'sup:spleen': 'Splen (Lien)', 'sup:thymus': 'Thymus', 'sup:tonsils': 'Tonsilla palatina', 'sup:lymph_nodes': 'Nodi lymphoidei' };
+      for (const o of [...group.children]) {
+        const { supplementalId: id, displayName: n } = o.userData;
+        if (/spleen|thymus|lymph_nodes/.test(id) || n === 'Palatine Tonsil') group.remove(o);
+      }
+      const meshes = [];
+      scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+      for (const o of meshes) {
+        const words = o.name.replace(/_/g, ' ').trim(), id = KIND[words.split(' ')[0]] || 'sup:lymph_nodes';
+        const name = id === 'sup:lymph_nodes' ? words.replace(/(nodes|head|wall)[lr]$/, '$1').replace(/nodes/i, (x) => (x[0] === 'N' ? 'Lymph nodes' : 'lymph nodes')) : words.replace(/tonsil[lr]$/, 'tonsil');
+        o.material = new THREE.MeshStandardMaterial({ color: COLOR[id], roughness: 0.5, metalness: 0.02 });
+        o.name = name;
+        Object.assign(o.userData, { supplementalId: id, displayName: name, latin: LATIN[id], sysLabel: 'Lymphatic System', origColor: o.material.color.clone(), origOpacity: 1, origTransparent: false });
+        // The other lymph shapes are placed around the middle of the skeleton, so move these to match
+        o.position.sub(center);
+        group.add(o);
+      }
+    } catch (err) {
+      console.warn('Could not load lymph.glb, keeping the simple shapes:', err);
+    }
+  }
+
   _updateHover(clientX, clientY) {
     if (this.tour) return;
     const hits = this._raycastPickable();
@@ -400,7 +445,7 @@ export class AnatomyViewer {
       group.name = def.id;
       group.visible = this.activeLayers.has(def.id);
 
-      const junkToRemove = [];
+      const junkToRemove = [], discs = [];
       group.traverse((o) => {
         if (o.isMesh && o.material) {
           const info = this.lookup.lookupMesh(o);
@@ -417,14 +462,16 @@ export class AnatomyViewer {
             o.material.roughness = 0.62;
           }
 
-          const subLayer = classifySubLayer(def.id, resolvedKey);
-          o.userData.layerId = def.id;
+          const disc = def.id === 'joints' && DISC_RE.test(resolvedKey);
+          if (disc) discs.push(o);
+          const subLayer = disc ? 'skel_cartilage' : def.id === 'joints' ? classifyJoint(resolvedKey, o) : classifySubLayer(def.id, resolvedKey);
+          o.userData.layerId = disc ? 'skeleton' : def.id;
           o.userData.subLayer = subLayer;
           o.userData.resolvedKey = resolvedKey;
           o.userData.origColor = getAnatomicalColor(subLayer, resolvedKey);
           o.material.color.copy(o.userData.origColor);
-          if (resolvedKey === 'pleura') {
-            o.userData.origOpacity = 0.14;
+          if (resolvedKey === 'pleura' || subLayer === 'joint_capsule') {
+            o.userData.origOpacity = resolvedKey === 'pleura' ? 0.14 : 0.36;
             o.userData.origTransparent = true;
           } else {
             o.userData.origOpacity = o.material.opacity;
@@ -438,6 +485,7 @@ export class AnatomyViewer {
         }
       });
       junkToRemove.forEach((o) => o.parent?.remove(o));
+      discs.forEach((o) => this.layerGroups.get('skeleton').attach(o));
 
       this.layerGroups.set(def.id, group);
       this.rootGroup.add(group);
@@ -458,6 +506,8 @@ export class AnatomyViewer {
     // Build supplemental procedural overlays anchored to world-centered skeleton
     const centeredBox = new THREE.Box3().setFromObject(skel);
     this.supplementalGroups = buildSupplementalGroups(this.meshIndex, centeredBox);
+
+    await this._realLymphOrgans(gltfLoader, center);
 
     // Replace procedural female_pelvis with real 3D female reproductive GLB model
     try {

@@ -45,3 +45,6 @@ Lectures in every course (MEDF1042 has only an outline so far) read like an ency
 ## Guided 3D tours
 
 The stops and sentences are in `medu1110/data/tours.js`, the player is `medu1110/js/tour.js`. Open `medu1110/#anatomy/tour`. After editing a stop, play it once: every named part must be visible from its camera.
+
+## 3D body credits
+The body model is [Z-Anatomy](https://github.com/LluisV/Z-Anatomy) (Gauthier Kervyn, Lluís Vinent Juanico), based on BodyParts3D, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). `medu1110/assets/models/joints.glb` (ligaments, discs, capsules) and `lymph.glb` (spleen, thymus, tonsils, lymph nodes) were made from it by selecting, simplifying and compressing parts, and are shared under the same license.

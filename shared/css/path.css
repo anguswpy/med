@@ -77,7 +77,7 @@
 .path-today b { color: var(--accent); font-variant-numeric: tabular-nums; } .path-today span { display: grid; gap: 2px; }
 .path-today strong { font-weight: 650; font-size: .95rem; } .path-today small { color: var(--ink-secondary); font-size: .84rem; line-height: 1.35; }
 @media (min-width: 1280px) {
-  .study-overview-wide:has(.path-today:not([hidden])) { max-width: 1360px !important; }
-  .path-wrap:has(.path-today:not([hidden])) { grid-template-columns: 270px minmax(0, 1fr) 340px; }
+  .study-overview-wide:has(.path-today:not([hidden])) { max-width: none !important; padding-inline: 24px; }
+  .path-wrap:has(.path-today:not([hidden])) { grid-template-columns: 272px minmax(0, 760px) 340px; justify-content: space-between; }
   .path-today { grid-column: 1; position: sticky; top: calc(var(--topbar-h) + 20px); } .path-today ol { grid-template-columns: 1fr; }
 }
