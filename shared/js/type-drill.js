@@ -32,13 +32,17 @@ export function createTypeDrill(el, o) {
   const dueNow = (i) => card(i) && card(i).lv >= 1 && card(i).due <= Date.now();
   const firstStage = (i) => straight || known(i) ? 'blank' : (card(i)?.lv ? 'hint' : 'copy');
 
+  // Sprint deals the topic again when it runs out, on the same clock
+  function deal() {
+    const p = pool(), solid = p.filter(known);
+    return shuffle(solid.length >= 8 ? solid : p).map(it => ({ it, stage: known(it) ? 'blank' : 'hint' }));
+  }
   function start(only) {
     clearInterval(timer); clearTimeout(timer); over = null; combo = 0; last = null;
     run = { keys: 0, slips: 0, letters: 0, ms: 0, combo: 0, words: 0 };
     const p = pool();
     if (mode === 'sprint') {
-      const solid = p.filter(known), list = shuffle(solid.length >= 8 ? solid : p);
-      queue = list.map(it => ({ it, stage: known(it) ? 'blank' : 'hint' }));
+      queue = deal();
       round = []; endAt = 0;
     } else {
       const due = shuffle(p.filter(dueNow)), fresh = shuffle(p.filter(i => !card(i))), rest = shuffle(p.filter(i => card(i) && !dueNow(i))).sort((a, b) => card(a).due - card(b).due);
@@ -53,8 +57,9 @@ export function createTypeDrill(el, o) {
   function next() {
     if (dead()) return stop();
     clearTimeout(timer);
+    if (!queue.length && mode === 'sprint') queue = deal();
     const q = queue.shift();
-    if (!q) { if (mode === 'sprint') { start(); return; } return finish(); }
+    if (!q) return finish();
     const name = q.it.name, core = typedPart(name);
     cur = { ...q, name, core, at: 0, slips: 0, miss: 0, given: new Set(), clue: o.clueFirst || q.stage !== 'blank', quit: false };
     skip(); phase = 'type'; shownAt = 0;
@@ -85,7 +90,7 @@ export function createTypeDrill(el, o) {
     if (shownAt) run.ms += performance.now() - shownAt;
     solved();
   }
-  function give() { if (phase !== 'type' || mode === 'find') return; cur.given.add(cur.at); rec(cur.it)?.bad.add(cur.at); cur.miss = 0; combo = 0; step(); }
+  function give() { if (phase !== 'type' || mode === 'find') return; if (mode === 'sprint' && !endAt) clock(); cur.given.add(cur.at); rec(cur.it)?.bad.add(cur.at); cur.miss = 0; combo = 0; step(); }
   // "I don't know": see it, then type it once, so every turn ends with the right spelling
   function quit() {
     if (phase !== 'type') return;
@@ -97,7 +102,7 @@ export function createTypeDrill(el, o) {
 
   function solved() {
     const c = card(cur.it) || { lv: 0, due: 0 }, r = rec(cur.it), clean = !cur.quit && !cur.given.size && cur.slips <= 1;
-    run.words++;
+    if (mode !== 'sprint' || !cur.given.size) run.words++;
     if (mode === 'type') {
       if (cur.stage === 'blank' && clean) {
         // A name that came back in this round starts again at one day
