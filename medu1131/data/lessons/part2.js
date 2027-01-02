@@ -54,6 +54,7 @@ bridge Nerves end in the skin, where most feeling begins. Next, take the skin ap
 - **3.** Schwann cells multiply and line up as a **cord**, about 3 weeks (S05 p.20)
 - **4.** Sprouts from the stump follow the cord to the muscle, over months (S05 p.20)
 - If they never arrive, the muscle {{shrinks}} (atrophy) (S05 p.20)
+~model find_nerve
 ? Which cell makes the guiding path for a regrowing axon? || The **Schwann cell**.
 
 ## Ganglia: cell bodies outside the CNS [S05 p.23–30]
@@ -68,6 +69,7 @@ bridge Nerves end in the skin, where most feeling begins. Next, take the skin ap
 | Where | Dorsal root | Near the CNS | In or near the organ
 - **Satellite cells** feed and insulate the cell body (S05 p.26)
 - **Parasympathetic** cells sit {{between the two smooth muscle layers}} of the gut (S05 p.30)
+~model find_ganglion
 ? You see large cells in neat groups with fiber bundles between them, each ringed by small nuclei. Name it. || A **sensory (dorsal root) ganglion**.
 
 ## Glia of the brain and cord [S05 p.31–37]
@@ -160,6 +162,7 @@ bridge Below the skin lie the cords that move you. Next, see how muscle is tied 
 | **Free nerve ending** | Pain, temperature
 - **On a slide**: a Pacinian corpuscle looks like a cut {{onion}}, deep in the dermis or hypodermis
 - Memory aid: **P**acinian = **P**ressure, **R**uffini = st**R**etch
+~model find_touch
 ? Your phone vibrates in your pocket. Which receptor? || The **Pacinian corpuscle**: pressure and fast vibration.
 
 ## Thick or thin skin? [S06 p.20–22]
@@ -173,6 +176,7 @@ bridge Below the skin lie the cords that move you. Next, see how muscle is tied 
 | Sebaceous glands | **None** | Many
 | Fingerprints | Yes | No
 | Sweat glands | More | Fewer
+~model find_skin
 ? You see a hair follicle. Can this be the palm? || **No**. Thick skin has no hair.
 
 ## Hair [S06 p.24–27]
@@ -197,6 +201,7 @@ bridge Below the skin lie the cords that move you. Next, see how muscle is tied 
 - **Myoepithelial cells** surround sweat glands and squeeze them (S06 p.29)
 - **Sweat duct**: two layers of cuboidal cells (S06 p.29)
 - Body odor comes from {{bacteria}} acting on apocrine sweat (S06 p.30)
+~model find_skingland
 ? Babies sweat but do not have body odor. Why? || **Apocrine glands** only start working at puberty.
 
 ## Nails [S06 p.31–34]
@@ -383,6 +388,7 @@ bridge You have now covered every basic tissue. Try the Histology Lab to test yo
 - **Osteoclast**: giant, many nuclei, ruffled border. Uses acid and enzymes to {{dissolve}} bone (S08 p.22)
 - **Bone-lining cell**: flat, covers resting bone (S08 p.22)
 - Memory aid: **B**last **B**uilds, **C**last **C**uts, **C**yte **C**ares
+~model find_bonecells
 ? A drug blocks osteoclasts. Will bone become more or less dense? || **More dense**, because building continues while removal slows.
 
 ## Compact and spongy bone [S08 p.27–32]
@@ -418,6 +424,7 @@ bridge You have now covered every basic tissue. Try the Histology Lab to test yo
 - **5. Ossification**: osteoblasts lay down bone (S08 p.38)
 ~model plate
 - Memory aid: **R**eal **P**eople **H**ave **C**areer **O**ptions
+~model find_plate
 ? Which two zones make a bone longer? || **Proliferation** (more cells) and **hypertrophy** (bigger cells).
 
 map

@@ -1,80 +1,8 @@
 // Made by scripts/build-figure-sizes.py
 export const SIZES = {
- "spot_acini.webp": [
-  418,
-  514
- ],
- "spot_adipose.webp": [
-  456,
-  385
- ],
- "spot_cardiac.webp": [
-  622,
-  283
- ],
- "spot_dermis.webp": [
-  451,
-  284
- ],
- "spot_drg.webp": [
-  264,
-  251
- ],
- "spot_elastic.webp": [
-  346,
-  352
- ],
- "spot_fibro.webp": [
-  346,
-  353
- ],
- "spot_hyaline.webp": [
-  346,
-  352
- ],
- "spot_nerve.webp": [
-  420,
-  433
- ],
  "spot_pas.webp": [
   744,
   568
- ],
- "spot_plate.webp": [
-  221,
-  352
- ],
- "spot_pseudo.webp": [
-  705,
-  332
- ],
- "spot_reticular.webp": [
-  394,
-  360
- ],
- "spot_sebaceous.webp": [
-  432,
-  426
- ],
- "spot_skeletal.webp": [
-  622,
-  278
- ],
- "spot_skin.webp": [
-  512,
-  151
- ],
- "spot_smooth.webp": [
-  622,
-  273
- ],
- "spot_tendon.webp": [
-  451,
-  274
- ],
- "spot_transitional.webp": [
-  686,
-  471
  ],
  "tb_adipose.webp": [
   960,

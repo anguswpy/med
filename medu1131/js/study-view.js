@@ -14,7 +14,7 @@ const view = createLessonView({
   course: 'medu1131', code: 'MEDU1131', kind: 'Unit', route: 'unit', topics: UNITS, recall: RECALL,
   no: (u) => Number(u.id),
   mount: mountModels,
-  links: () => [['Histology Lab', () => openLab?.('spot')]],
+  links: () => [['Histology Lab', () => openLab?.('scope')]],
   extras: (u) => [
     { id: 'sec-slideguide', title: 'At the microscope', html: `<p class="sec-intro">${u.slideGuide.title}</p>${stepsHtml(u.slideGuide.steps)}`, print: { kind: 'pearl', title: `At the microscope: ${u.slideGuide.title}`, bullets: u.slideGuide.steps } },
     { id: 'sec-traps', title: 'Common spot-test trap', html: proseHtml(u.traps), print: { kind: 'trap', title: 'Spot-test trap', body: u.traps } }

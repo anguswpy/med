@@ -99,7 +99,7 @@ export const COURSES = [
     hasPractice: true,
     secondaryAction: { hash: '#lab', label: 'Histology Lab' },
     examSummary: 'Spot Test (Identify / Example / Function) + MCQ (8 Core Tissue Units)',
-    description: '8 illustrated units on tissues, a spot test with unlabelled micrographs, 17 look-alike pairs, 7 stains & 32 MCQs.',
+    description: '8 illustrated units on tissues, 34 zoomable slides, a typed spot test, 20 look-alike pairs, 8 stains & 32 MCQs.',
     storageKey: 'med_progress_v2_medu1131',
     legacyKey: 'medu1131_v1'
   },

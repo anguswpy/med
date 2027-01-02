@@ -90,7 +90,7 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
     currentDeck = deckFor([selUnits, selTypes, selSources, selStatus], shuffled);
     if (index >= currentDeck.length) index = 0;
     const item = currentDeck[index];
-    const mCount = store.getMistakeIds().length;
+    const mCount = store.getMistakeIds().filter(id => ALL_ITEMS.some(i => i.id === id)).length;
     const dCount = store.getDueIds(ALL_ITEMS.map(i => i.id)).length;
     const unseenCount = ALL_ITEMS.filter(i => !store.state.cards[i.id]).length;
     const isFlagged = item && flaggedSet.has(item.id);

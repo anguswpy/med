@@ -184,6 +184,7 @@ bridge Epithelium has no blood supply. Next, see the tissue underneath that keep
 | Example | Goblet cells, sublingual | Parotid, pancreas | Submandibular
 - **Serous demilune**: a half-moon of serous cells capping a mucous unit (S02 p.59)
 ~fig u02_seromucous.jpg | The slide’s summary of gland types (S02 p.59)
+~model find_gland
 ? Mucous cells look pale with H&E. Which stain would make them bright? || **PAS**, because mucus is rich in carbohydrate.
 
 map
@@ -242,6 +243,7 @@ bridge That is the support. Next comes the tissue that does the pulling.
 - **Dense irregular**: many fibers in all directions. Resists pulls from any side. {{Dermis}}, gut submucosa, joint capsules (S03 p.73)
 - **Dense regular**: many fibers in one direction. Resists one strong pull. {{Tendons and ligaments}} (S03 p.74)
 ~model fibers
+~model find_dense
 ? Why is the dermis irregular, not regular? || Skin is pulled from **every direction**, so the fibers run every way.
 
 ## Fat and reticular tissue [S03 p.75–76]
@@ -393,6 +395,7 @@ bridge Muscle only moves when told to. Next, see the tissue that gives the order
 - Needs {{Ca²⁺ from outside}} the cell as well (S04 p.33)
 - **Purkinje fibers**: large, pale cells that carry the signal fast. Few myofibrils, much glycogen (S04 p.35)
 - After a heart attack the dead area becomes a **scar** that cannot contract (S04 p.36)
+~model find_cardiac
 ? Why does a heart attack weaken the heart for good? || Cardiac cells **hardly regenerate**. A scar fills the gap and cannot contract.
 
 ## Smooth muscle [S04 p.38–51]

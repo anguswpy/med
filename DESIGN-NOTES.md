@@ -36,7 +36,9 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 
 ## Lesson figures added in v26
 - `~scene id`: guided 3D stage for things with no body model (membrane, synapse, skin, sarcomere, osteon). Engine `shared/js/scene3d.js`, content `<course>/js/scenes.js`, still pictures `<course>/assets/3d/`.
-- `~model find_*` (MEDU1131): name the tissue, then tap its parts on a real micrograph. Data and zones in `medu1131/data/find-slides.js`. The same slides open in Histology Lab, "Find it".
+- `~model find_*` (MEDU1131): one or more real slides on the microscope (`js/find-slide.js`, viewer `js/microscope.js`). Sets, parts and outlines are in `data/find-slides.js`.
+- Histology Lab: Microscope (34 slides), Spot test (`data/stations.js`), Look-alikes and Stains (`data/lookalikes.js`). Spot test rules follow the course exam: one arrow, one short typed answer, no abbreviations, "be specific".
+- A new slide needs `assets/slides/<id>.webp` (1280 px), `hi/<id>.webp` (up to 2600 px) and `t/<id>.webp` (208 x 130), plus author and license. Check every outline by eye.
 - `play: ['sliderId', seconds, 'label']` on a model adds a Play/Pause button that moves that slider.
 - `beat` and `tags` on a body view open the cut heart and loop one phase (`medu1110/js/heart-steps.js`).
 - Model colors: use `--bg-sheet` as the ground. Keep a figure only if it teaches something the text cannot.

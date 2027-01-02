@@ -17,7 +17,7 @@ export const SEARCH_ITEMS = [
     kind: 'Lab',
     badge: 'Lab',
     title: 'Histology Lab: spot test, look-alikes and stains',
-    sub: '19 unlabelled micrographs to name, 17 look-alike pairs and 7 stains',
+    sub: '34 zoomable slides, 78 typed spot-test stations, look-alike pairs and stains',
     keywords: 'spot test histology micrograph cilia microvilli transitional umbrella cell pacinian corpuscle tendon ligament epiphyseal plate osteon osteoclast stain pas masson trichrome',
     href: '/medu1131/#lab'
   }

@@ -320,34 +320,58 @@ path[data-abd].xp-muscle { fill: color-mix(in srgb, var(--red) 12%, var(--bg-she
 
 /* Find it on the slide */
 html.dark .find.find { --find-on: #10161c; }
-.find { --find-on: #fff; max-width: 820px; margin: 18px 0; font-family: var(--font-sans); }
-.find button { min-height: 44px; padding: 0 16px; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius: 10px; background: transparent; color: var(--ink-primary); font: 600 .9rem/1.2 var(--font-sans); cursor: pointer; }
-.find button:focus-visible { outline: 2px solid var(--accent, #4c8df0); outline-offset: 2px; }
-.find-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; scrollbar-width: none; }
-.find-tabs button { flex: none; border-color: transparent; color: var(--ink-secondary); }
-.find-tabs button[aria-pressed="true"] { background: var(--ink-primary); color: var(--find-on); }
-.find-view { overflow: auto; border-radius: 12px; overscroll-behavior: contain; }
-.find-view.is-zoomed { max-height: 70vh; }
-.find-pic { position: relative; }
-.is-zoomed .find-pic { width: 230%; }
-.find-pic img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; user-select: none; -webkit-user-drag: none; }
-.find-pic.is-live { cursor: crosshair; }
-.find-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.find-pic svg * { fill: rgba(0, 229, 160, .14); stroke: #00b37a; stroke-width: 3px; vector-effect: non-scaling-stroke; }
-.find-pic svg .find-tap { fill: rgba(255, 255, 255, .25); stroke: #111; stroke-width: 2.5px; filter: drop-shadow(0 0 2px #fff); }
-.find-q { margin: 14px 0 10px; font-size: 1.08rem; color: var(--ink-primary); }
-.find-q span { display: block; margin-bottom: 2px; font-size: .8rem; font-weight: 600; color: var(--ink-secondary); }
+.find { --find-on: #fff; max-width: 820px; margin: 18px 0; font-family: var(--font-sans); container-type: inline-size; }
+.find button:not(.btn) { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--ink-primary) 8%, transparent); color: var(--ink-primary); font: 600 .9rem/1.2 var(--font-sans); cursor: pointer; }
+.find button:not(.btn):disabled { cursor: default; opacity: .45; }
+.find button:focus-visible, .scope-view:focus-visible { outline: 2px solid var(--accent, #4c8df0); outline-offset: 2px; }
+.find-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.find .find-tabs button, .find .find-mode button { background: transparent; color: var(--ink-secondary); }
+.find .find-tabs button[aria-pressed="true"], .find .find-mode button[aria-pressed="true"], .find .find-parts button[aria-pressed="true"], .find .find-nav .is-main { background: var(--ink-primary); color: var(--find-on); }
+.find-mode { display: flex; gap: 4px; margin: 10px 0 12px; }
+.find-side h3 { margin: 0 0 4px; font: 700 1.15rem/1.3 var(--font-sans); color: var(--ink-primary); }
+.find-side p { line-height: 1.55; color: var(--ink-primary); font-size: 1rem; }
+.find-side .find-why { margin: 0 0 12px; }
+.find-parts { display: flex; flex-wrap: wrap; gap: 6px; }
+.find-side .find-q { margin: 0 0 10px; font-size: 1.08rem; }
+.find-q span { display: block; margin-bottom: 2px; font-size: .84rem; font-weight: 600; color: var(--ink-secondary); }
 .find-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 8px; }
-.find-opts button { text-align: left; padding: 8px 14px; }
-.find-opts button:disabled { cursor: default; opacity: .6; }
-.find-opts .is-right { opacity: 1 !important; border-color: #1f9d6b; background: rgba(31, 157, 107, .16); }
-.find-opts .is-wrong { opacity: 1 !important; border-color: #d0503f; background: rgba(208, 80, 63, .14); }
-.find-note { margin: 10px 0 0; line-height: 1.55; color: var(--ink-primary); }
-.find-note.is-no strong:first-child { color: var(--red, #d0503f); }
-.find-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.find-nav .is-main { background: var(--ink-primary); color: var(--find-on); border-color: transparent; }
-.find-credit { margin: 10px 0 0; font-size: .78rem; color: var(--ink-secondary); }
-@media print { .find-tabs, .find-nav { display: none; } }
+.find .find-opts button { text-align: left; padding: 8px 14px; }
+.find .find-opts .is-right { opacity: 1; background: rgba(31, 157, 107, .26); }
+.find .find-opts .is-wrong { opacity: 1; background: rgba(208, 80, 63, .22); }
+.find-side .find-note { margin: 12px 0 0; }
+.find-note.is-ok strong:first-child { color: var(--sage, #1b6b56); }
+.find-note.is-no strong:first-child { color: var(--crimson, #d0503f); }
+.find-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.find-credit { margin: 10px 0 0; font-size: .8rem; color: var(--ink-secondary); }
+@container (min-width: 860px) {
+  .find-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+  .find-mode { margin-top: 0; }
+}
+
+/* Slide viewer (medu1131/js/microscope.js). --k = zoom */
+.scope { --k: 1; position: relative; }
+.scope-view { position: relative; overflow: hidden; border-radius: 12px; min-height: 180px; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.scope[data-zoomed] .scope-view { touch-action: none; cursor: grab; }
+.scope[data-live] .scope-view { cursor: crosshair; }
+.scope[data-drag] .scope-view { cursor: grabbing; }
+.scope-pan { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.scope .scope-pan img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; border-radius: 0; background: none; }
+.scope-pan svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.scope-pan svg * { fill: rgba(0, 229, 160, .1); stroke: #00c489; stroke-width: calc(3px / var(--k)); vector-effect: non-scaling-stroke; paint-order: stroke; filter: drop-shadow(0 0 calc(1.5px / var(--k)) rgba(0, 0, 0, .7)); }
+.scope-pan svg .find-tap { fill: rgba(255, 255, 255, .3); stroke: #111; filter: drop-shadow(0 0 calc(2px / var(--k)) #fff); }
+.scope-arrow { position: absolute; top: 0; left: 0; width: 46px; height: 46px; transform-origin: 2.3px 2.3px; margin: -2.3px 0 0 -2.3px; pointer-events: none; }
+.scope-arrow[hidden], .scope-map[hidden], .scope-hi[hidden] { display: none !important; }
+.scope-arrow path { fill: #ffe14d; stroke: #0b0f13; stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
+.scope-map { position: absolute; top: 10px; right: 10px; width: 112px; overflow: hidden; border-radius: 6px; cursor: pointer; touch-action: none; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+.scope-map::before { content: ''; position: absolute; inset: -16px; }
+.scope .scope-map img { display: block; width: 100%; height: 100%; margin: 0; border-radius: 0; }
+.scope-map i { position: absolute; box-shadow: 0 0 0 200px rgba(0, 0, 0, .45), inset 0 0 0 2px #fff; pointer-events: none; }
+.scope-bar { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.scope-bar output { min-width: 42px; text-align: center; font: 600 .88rem var(--font-mono); color: var(--ink-secondary); }
+.find .scope-bar button[data-z="in"], .find .scope-bar button[data-z="out"] { width: 44px; padding: 0; font-size: 1.25rem; }
+.find .scope-bar button[data-z="fit"] { margin-left: 4px; }
+@media (max-width: 600px) { .scope-map { width: 84px; } }
+@media print { .find-tabs, .find-nav, .find-mode, .scope-bar { display: none; } }
 
 /* Word parts: what the pieces of a new term mean, at the section that uses it */
 .article .word-parts { margin: 12px 0 18px; }

@@ -9,7 +9,7 @@ import { CHECKS, renderStudyView, cleanupStudyView } from './study-view.js';
 import { mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
 import { mountPath, renderPathHtml } from '../../shared/js/path.js';
 import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
-import { renderHistoLab, cleanupHistoLab } from './histo-lab.js';
+import { renderHistoLab, cleanupHistoLab, STATION_IDS } from './histo-lab.js';
 
 const ALL_IDS = [...MCQS.map(m => m.id), ...SAQS.map(s => s.id)];
 const courseMeta = COURSES.find(c => c.id === 'medu1131');
@@ -41,8 +41,8 @@ function syncHash(hash, replace = false) {
 
 function renderOverview() {
   const due = store.getDueIds(ALL_IDS);
-  const mistakes = store.getMistakeIds();
-  const mastered = Object.values(store.state.cards).filter(c => c.s >= 3).length;
+  const mistakes = store.getMistakeIds().filter(id => ALL_IDS.includes(id));
+  const mastered = ALL_IDS.filter(id => store.state.cards[id]?.s >= 3).length;
 
   const cardsHtml = UNITS.map(u => {
     const uItems = [...MCQS.filter(m => m.unit === u.id), ...SAQS.filter(s => s.unit === u.id)];
@@ -91,7 +91,7 @@ function renderOverview() {
             <div class="hub-kpi-cell"><span class="hub-kpi-val">${mastered}/${ALL_IDS.length}</span><span class="hub-kpi-lbl">Mastered</span></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary" id="ov-open-lab">Start the spot test</button>
+            <button class="btn btn-primary" id="ov-open-lab">Spot test${store.getDueIds(STATION_IDS).length ? ` · ${store.getDueIds(STATION_IDS).length} due` : ''}</button>
             <button class="btn btn-secondary" id="ov-open-lec">Continue Lecture</button>
           </div>
         </div>
@@ -136,7 +136,7 @@ function switchTab(tab, opts = {}) {
       const m = opts.mode || 'all';
       const u = opts.unit && opts.unit !== 'all' ? `/${opts.unit}` : '';
       syncHash(m === 'all' && !u ? 'practice' : `practice/${m}${u}`, opts.replace);
-    } else if (tab === 'lab') syncHash(opts.subtool && opts.subtool !== 'spot' ? `lab/${opts.subtool}` : 'lab', opts.replace);
+    } else if (tab === 'lab') syncHash(opts.subtool && opts.subtool !== 'scope' ? `lab/${opts.subtool}` : 'lab', opts.replace);
   }
 
   if (tab === 'overview') renderOverview();
@@ -155,7 +155,7 @@ function switchTab(tab, opts = {}) {
   } else if (tab === 'practice') {
     renderPracticeView(main, { store, mode: opts.mode || 'all', unitFilter: opts.unit || 'all', onHudUpdate: () => shell.updateHud() });
   } else if (tab === 'lab') {
-    renderHistoLab(main, { subtool: opts.subtool || 'spot', onSubtoolChange: (st) => syncHash(st === 'spot' ? 'lab' : `lab/${st}`, true), store, onHudUpdate: () => shell.updateHud() });
+    renderHistoLab(main, { subtool: opts.subtool || 'scope', onSubtoolChange: (st) => syncHash(st === 'scope' ? 'lab' : `lab/${st}`, true), store, onHudUpdate: () => shell.updateHud() });
   }
 }
 
@@ -179,7 +179,7 @@ function handleHash() {
     const parts = h.split('/');
     switchTab('practice', { mode: parts[1] || 'all', unit: parts[2] || 'all', fromHash: true });
   } else if (h.startsWith('lab')) {
-    const sub = h.startsWith('lab/') ? h.slice(4) : 'spot';
+    const sub = h.startsWith('lab/') ? h.slice(4) : 'scope';
     switchTab('lab', { subtool: sub, fromHash: true });
   } else if (h === 'study') {
     switchTab('study', { fromHash: true });
