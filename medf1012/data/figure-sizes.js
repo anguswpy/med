@@ -120,6 +120,10 @@ export const SIZES = {
   960,
   723
  ],
+ "tb_pneumothorax.webp": [
+  900,
+  700
+ ],
  "tb_pump.webp": [
   960,
   472

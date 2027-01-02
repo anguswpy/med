@@ -40,6 +40,7 @@ bridge Air can now get in and out. Next, see how much air is useful and what tel
 
 ## Pneumothorax [S09 p.27–28]
 > Break the seal and the system fails at once. This is the best test of whether you understood the last two sections.
+~fig tb_pneumothorax.webp | A lung collapses once air enters the space around it | BruceBlaus, CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Blausen_0742_Pneumothorax.png
 - Air enters the pleural space → intrapleural pressure rises to {{0}} → transpulmonary pressure becomes **0** → the lung **collapses** (S09 p.27)
 - A tear in either pleura, outer or inner, can cause it (S09 p.27)
 - The other lung keeps working, because each lung has its **own** pleural sac (S09 p.11)
@@ -452,6 +453,7 @@ hook Steroid pills work by mouth, but insulin must be injected. Why? | Insulin t
 
 ## Making eggs [S13 p.49, 52]
 > Men make sperm for life. Women start with every egg they will ever have, and each egg waits in the middle of its division.
+~model gametes
 ### Two pauses
 - **Before birth**: starts meiosis I, then stops in {{prophase I}} (S13 p.49)
 - **Just before ovulation**: the LH surge lets it finish meiosis I, then it stops in {{metaphase II}} (S13 p.49, 52)

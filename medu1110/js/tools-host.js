@@ -351,8 +351,16 @@ export async function mountStepViewer(stage, step) {
   const viewer = await ensureViewer(stage.querySelector('canvas'), { onPinsUpdate: p => renderPinsOverlay(pins, p) }, bindLoaderProgress(loader), seq);
   if (!viewer) return null;
   finishLoader(loader);
-  viewer.focusGuidedStep(step);
-  return next => viewer.focusGuidedStep(next);
+  // Steps with a beat play the opened heart; all others are still views
+  let undo = null;
+  const show = async (next) => {
+    undo?.(); undo = null;
+    if (!next.beat) return viewer.focusGuidedStep(next);
+    const { playHeart } = await import('./heart-steps.js');
+    undo = playHeart(viewer, next, stage);
+  };
+  await show(step);
+  return show;
 }
 
 // The guided tour player with its own 3D model

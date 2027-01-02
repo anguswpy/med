@@ -1,11 +1,13 @@
 // Histology Lab: name an unlabelled micrograph, compare look-alikes, look up a stain
 import { SPOT_ITEMS } from '../data/spot-items.js';
 import { LOOKALIKES, STAINS } from '../data/lookalikes.js';
+import { mountFind } from './find-slide.js';
 import { openLightbox } from '../../shared/js/shell.js';
 import { formatStudyText } from '../../shared/js/format.js';
 
 const SECONDS = 60;
-const MODES = [['spot', 'Spot test'], ['lookalikes', 'Look-alikes'], ['stains', 'Stains']];
+const MODES = [['find', 'Find it'], ['spot', 'Spot test'], ['lookalikes', 'Look-alikes'], ['stains', 'Stains']];
+const FIND_ORDER = ['columnar', 'skeletal', 'squamous', 'bone', 'fat', 'trachea', 'neuron', 'smooth', 'loose', 'transitional', 'elasticcart', 'elastic'];
 let timer = null;
 
 export function cleanupHistoLab() {
@@ -66,13 +68,14 @@ export function renderHistoLab(container, { subtool = 'spot', onSubtoolChange, s
     container.innerHTML = `
       <div class="histo-lab-shell">
         <div class="lab-head">
-          <div><h1 class="display">Histology Lab</h1><p>${{ spot: 'Name each tissue, then check how you could tell.', lookalikes: 'Pairs that get mixed up, and the one question that separates them.', stains: 'What each stain colors, and why you would choose it.' }[mode]}</p></div>
+          <div><h1 class="display">Histology Lab</h1><p>${{ find: 'Name the tissue, then tap the parts on a real slide.', spot: 'Name each tissue, then check how you could tell.', lookalikes: 'Pairs that get mixed up, and the one question that separates them.', stains: 'What each stain colors, and why you would choose it.' }[mode]}</p></div>
           <div class="lab-modes">${MODES.map(([id, t]) => `<button class="ch-pill ${mode === id ? 'is-active' : ''}" data-hmode="${id}" aria-pressed="${mode === id}">${t}</button>`).join('')}</div>
         </div>
-        ${mode === 'spot' ? spotHtml() : mode === 'lookalikes' ? lookHtml() : stainHtml()}
-        ${mode === 'stains' ? '' : '<p class="xp-note">Most pictures: OpenStax Anatomy and Physiology, CC BY. The transitional, PAS, pancreas and growth plate pictures come from the lecture slides.</p>'}
+        ${mode === 'find' ? '<div data-find></div>' : mode === 'spot' ? spotHtml() : mode === 'lookalikes' ? lookHtml() : stainHtml()}
+        ${mode === 'stains' || mode === 'find' ? '' : '<p class="xp-note">Most pictures: OpenStax Anatomy and Physiology, CC BY. The transitional, PAS, pancreas and growth plate pictures come from the lecture slides.</p>'}
       </div>`;
     container.querySelectorAll('[data-hmode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.hmode; onSubtoolChange?.(mode); render(); }));
+    if (mode === 'find') mountFind(container.querySelector('[data-find]'), FIND_ORDER);
     if (mode !== 'spot') return;
     const item = SPOT_ITEMS[idx];
     container.querySelector('#spot-zoom').addEventListener('click', () => openLightbox(item.img, item.id in picked ? item.name : 'What is this?'));

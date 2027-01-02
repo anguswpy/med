@@ -113,7 +113,7 @@ export const MODELS = {
     no: '03', title: 'Fever or heat stroke?', h: 250,
     task: 'Slide through a fever. When does the person feel cold while hot?',
     choices: [['kind', 'Problem', [['fever', 'Fever'], ['stroke', 'Heat stroke']]]],
-    sliders: [['t', 'Time', 0, 12, 0.5, v => `${v} h`]], start: { kind: 'fever', t: 2 },
+    play: ['t', 8, 'Play 12 hours'], sliders: [['t', 'Time', 0, 12, 0.5, v => `${v} h`]], start: { kind: 'fever', t: 2 },
     draw(s) {
       const p = plot(0, 12, 36, 42, [40, 16, 350, 200]), fev = s.kind === 'fever';
       const set = (t) => (fev && t >= 1 && t < 8 ? 39.5 : 37);
@@ -176,7 +176,7 @@ export const MODELS = {
   wiggers: {
     no: '05', title: 'One heartbeat, step by step', h: 350,
     task: 'Find the two short moments when all valves are shut. What does volume do then?',
-    sliders: [['t', 'Time in the beat', 0, 800, 10, v => `${v} ms`]], start: { t: 60 },
+    play: ['t', 9, 'Play the beat'], sliders: [['t', 'Time in the beat', 0, 800, 10, v => `${v} ms`]], start: { t: 60 },
     draw(s) {
       const lv = curve([[0, 5], [60, 6], [100, 12], [130, 9], [180, 80], [290, 120], [430, 95], [500, 8], [560, 3], [800, 5]]);
       const ao = curve([[0, 84], [180, 80], [295, 119], [425, 97], [450, 92], [475, 98], [800, 84]]);
@@ -314,7 +314,7 @@ export const MODELS = {
     no: '09', title: 'The pressures in one breath', h: 300,
     task: 'Find the moments when alveolar pressure is zero. Is air moving then?',
     choices: [['hole', 'Chest wall', [['no', 'Intact'], ['yes', 'Punctured']]]],
-    sliders: [['t', 'Time in the breath', 0, 4, 0.1, v => `${v.toFixed(1)} s`]], start: { t: 1, hole: 'no' },
+    play: ['t', 8, 'Play one breath'], sliders: [['t', 'Time in the breath', 0, 4, 0.1, v => `${v.toFixed(1)} s`]], start: { t: 1, hole: 'no' },
     draw(s) {
       const hole = s.hole === 'yes', insp = s.t < 2, vol = (t) => (hole ? 0 : t < 2 ? 0.5 * (1 - Math.cos((Math.PI * t) / 2)) / 2 : 0.5 * (1 + Math.cos((Math.PI * (t - 2)) / 2)) / 2);
       const alv = (t) => (hole ? 0 : t < 2 ? -Math.sin((Math.PI * t) / 2) : Math.sin((Math.PI * (t - 2)) / 2)), ppl = (t) => (hole ? 0 : -5 - 6 * vol(t) + alv(t) * 0.5);
@@ -407,7 +407,7 @@ export const MODELS = {
   cycle: {
     no: '12', title: 'The menstrual cycle day by day', h: 300,
     task: 'Stop on day 13. What just changed estrogen from a brake into an accelerator?',
-    sliders: [['d', 'Day', 1, 28, 1, v => `day ${v}`]], start: { d: 13 },
+    play: ['d', 14, 'Play the month'], sliders: [['d', 'Day', 1, 28, 1, v => `day ${v}`]], start: { d: 13 },
     draw(s) {
       const C = { LH: [curve([[1, 9], [10, 13], [12, 24], [13.5, 100], [15, 30], [17, 13], [28, 7]]), 'var(--red)'], FSH: [curve([[1, 24], [4, 30], [11, 14], [13.5, 48], [15.5, 16], [24, 8], [28, 22]]), 'var(--ochre)'], Estrogen: [curve([[1, 8], [7, 18], [12.5, 92], [15, 34], [21, 58], [28, 8]]), 'var(--blue)'], Progesterone: [curve([[1, 3], [14, 5], [21, 88], [24, 74], [28, 4]]), 'var(--violet)'] };
       const p = plot(1, 28, 0, 105, [20, 44, 350, 214]), lining = curve([[1, 20], [5, 5], [14, 24], [22, 34], [28, 30]]), x = p.X(s.d);
@@ -447,7 +447,7 @@ export const MODELS = {
     no: '05', title: 'Link each wave to the heart', h: 330,
     task: 'Slide through one beat. Stop on the flat line after P: where is the signal waiting?',
     choices: [['k', 'Rhythm', [['ok', 'Normal'], ['slow', 'Slow AV node'], ['sa', 'SA node stops']]]],
-    sliders: [['t', 'Time in the beat', 0, 100, 1, v => `${v}%`]], start: { k: 'ok', t: 20 },
+    play: ['t', 8, 'Play the beat'], sliders: [['t', 'Time in the beat', 0, 100, 1, v => `${v}%`]], start: { k: 'ok', t: 20 },
     draw(s) {
       const sa = s.k === 'sa', pr = s.k === 'slow' ? 0.3 : 0.16, P0 = sa ? null : 0.08, Q = sa ? 0.2 : P0 + pr, beat = sa ? 1.2 : 0.83, t = (s.t / 100) * 0.83;
       const g = (x, m, w, a) => a * Math.exp(-(((x - m) / w) ** 2));
@@ -537,6 +537,158 @@ export const MODELS = {
           ${[0, 1, 2].map(i => `${arrow(104, Y[i] + 48, 104, Y[i] + (i < 2 ? 84 : 76), col[L[i]], [1.5, 3.5, 7][L[i]])}<text x="188" y="${Y[i] + 72}" class="xp-strong" style="fill:${col[L[i]]}">${N[i]}: ${W3[L[i]]}</text>`).join('')}
           <path d="M40 260C6 250 6 60 34 46M22 140L34 134" fill="none" stroke="${col[L[2]]}" stroke-width="${[1.2, 2.5, 4.5][L[2]]}" stroke-dasharray="6 5"/>${txt(188, 250, 'dashed: brake', 'xp-small xp-dim')}${s.f === 'pill' ? txt(188, 232, 'from tablets', 'xp-small') : ''}`,
         read: `<p>${say}</p>`
+      };
+    }
+  },
+  reflex: {
+    no: '02', title: 'Run the knee jerk', h: 306,
+    task: 'Play it once. Then block one neuron, predict what the leg does, and play it again.',
+    play: ['t', 5, 'Tap the knee'],
+    choices: [['cut', 'Block', [['no', 'Nothing'], ['sen', 'Sensory neuron'], ['mot', 'Motor neuron'], ['int', 'Interneuron']]]],
+    sliders: [['t', 'Time', 0, 100, 1, v => (v < 8 ? 'tap' : v < 45 ? 'signal in' : v < 55 ? 'spinal cord' : v < 82 ? 'signal out' : 'response')]],
+    start: { t: 0, cut: 'no' },
+    draw({ t, cut }) {
+      const part = (a, b) => clamp((t - a) / (b - a), 0, 1), K = { sen: 'var(--blue)', mot: 'var(--red)', int: 'var(--violet)' };
+      const sens = cut !== 'sen', quad = sens && cut !== 'mot', inhib = sens && cut !== 'int';
+      const kick = quad ? part(82, 100) * (cut === 'int' ? 22 : 50) : 0, th = (kick * Math.PI) / 180;
+      const knee = [286, 214], foot = [knee[0] + 66 * Math.sin(th), knee[1] + 66 * Math.cos(th)];
+      // A path, and a dot that travels along it
+      const along = (P, u) => { const L = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1])); let d = u * L.reduce((a, b) => a + b, 0), i = 0; while (i < L.length - 1 && d > L[i]) d -= L[i++]; const f = L[i] ? d / L[i] : 0; return [P[i][0] + (P[i + 1][0] - P[i][0]) * f, P[i][1] + (P[i + 1][1] - P[i][1]) * f]; };
+      const path = (P) => `M${P.map(p => p.join(' ')).join('L')}`;
+      const A = [[232, 196], [286, 120], [214, 50], [158, 50], [122, 62], [104, 84]], M1 = [[98, 104], [150, 126], [196, 150], [206, 192]], I = [[122, 62], [74, 72]], M2 = [[66, 104], [110, 158], [150, 206], [190, 238]];
+      const wire = (P, c, on, dead) => line(path(P), `color-mix(in srgb, ${c} ${on ? 100 : 42}%, var(--bg-sheet))`, on ? 3.5 : 2.2, dead ? '3 6' : '');
+      const dot = (P, u, c) => (u > 0 && u < 1 ? (([x, y]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="${c}" stroke="var(--bg-sheet)" stroke-width="2"/>`)(along(P, u)) : '');
+      const X = (x, y) => line(`M${x - 7} ${y - 7}L${x + 7} ${y + 7}M${x + 7} ${y - 7}L${x - 7} ${y + 7}`, 'var(--ink-primary)', 3.5);
+      const tight = quad ? part(82, 100) : 0, slack = inhib && t > 55;
+      const say = cut === 'sen' ? '<strong>No kick.</strong> The stretch is never reported to the cord. The muscle itself is fine and can still be moved on purpose.'
+        : cut === 'mot' ? '<strong>No kick.</strong> The cord gets the message but cannot answer. The quadriceps also cannot be moved on purpose: this is why an absent jerk can mean nerve damage.'
+        : cut === 'int' ? '<strong>A weaker kick.</strong> The quadriceps contracts, but nothing tells the hamstrings to let go, so they pull against it.'
+        : ['<strong>1. Tap.</strong> The tendon is pulled, so the quadriceps is stretched.', '<strong>2. In.</strong> The muscle spindle fires. The sensory neuron carries the signal through the dorsal root.', '<strong>3. Two jobs in the cord.</strong> It excites the quadriceps motor neuron directly, and it excites an inhibitory interneuron.', '<strong>4. Out.</strong> The quadriceps motor neuron fires. The hamstring motor neuron is held silent.', '<strong>5. Kick.</strong> The quadriceps contracts while the hamstrings relax. The brain was not needed.'][t < 8 ? 0 : t < 45 ? 1 : t < 55 ? 2 : t < 82 ? 3 : 4];
+      return {
+        svg: `<ellipse cx="86" cy="86" rx="72" ry="54" fill="color-mix(in srgb, var(--ochre) 16%, var(--bg-sheet))"/>
+          <path d="M86 78C98 74 108 58 124 54C130 62 116 76 112 86C122 98 122 116 108 120C96 122 96 100 86 96C76 100 76 122 64 120C50 116 50 98 60 86C56 76 42 62 48 54C64 58 74 74 86 78Z" fill="color-mix(in srgb, var(--ink-muted) 34%, var(--bg-sheet))"/>
+          ${txt(86, 24, 'back', 'xp-small xp-dim', 'middle')}${txt(86, 156, 'front', 'xp-small xp-dim', 'middle')}
+          <g stroke-linecap="round" fill="none"><path d="M150 216H286" stroke="color-mix(in srgb, var(--ochre) 30%, var(--bg-sheet))" stroke-width="15"/><path d="M${knee}L${foot}" stroke="color-mix(in srgb, var(--ochre) 30%, var(--bg-sheet))" stroke-width="13"/>
+          <path d="M${foot}l${20 * Math.cos(th)} ${-20 * Math.sin(th)}" stroke="color-mix(in srgb, var(--ochre) 30%, var(--bg-sheet))" stroke-width="10"/></g>
+          <path d="M152 206C180 ${192 - 12 * tight} 234 ${190 - 12 * tight} 272 205L${knee[0] + 9} ${knee[1] - 7}L${knee[0] + 9 + 16 * Math.sin(th)} ${knee[1] + 16 * Math.cos(th)}" fill="none" stroke="color-mix(in srgb, var(--red) ${55 + 45 * tight}%, var(--bg-sheet))" stroke-width="${9 + 6 * tight}" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M152 228C190 ${240 + (slack ? 5 : 0)} 244 ${240 + (slack ? 5 : 0)} ${knee[0] - 7 + 10 * Math.sin(th)} ${knee[1] + 14}" fill="none" stroke="color-mix(in srgb, var(--red) ${slack ? 30 : 55}%, var(--bg-sheet))" stroke-width="9" stroke-linecap="round"/>
+          ${wire(M2, K.mot, false, slack)}${wire(M1, K.mot, quad && t > 55, cut === 'mot')}${wire(A, K.sen, sens && t > 8, cut === 'sen')}${wire(I, K.int, inhib && t > 46, cut === 'int')}
+          <circle cx="172" cy="50" r="8" fill="${K.sen}"/>${[[98, 104, K.mot], [66, 104, K.mot], [72, 74, K.int]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${c}"/>`).join('')}
+          ${line('M70 82L67 94M60 94H74', K.int, 2.5)}
+          ${cut === 'sen' ? X(250, 85) : cut === 'mot' ? X(174, 138) : cut === 'int' ? X(96, 68) : ''}
+          ${sens ? dot(A, part(8, 46), K.sen) : ''}${inhib ? dot(I, part(44, 54), K.int) : ''}${quad ? dot(M1, part(54, 82), K.mot) : ''}
+          ${t < 8 ? `${arrow(342, 218, 306, 224, 'var(--ink-primary)', 4)}${txt(354, 206, 'tap', 'xp-strong', 'end')}` : ''}
+          ${txt(184, 38, 'sensory neuron', 'xp-small')}${txt(202, 138, 'motor neuron', 'xp-small')}${txt(354, 176, 'quadriceps', 'xp-small', 'end')}${txt(178, 258, 'hamstrings', 'xp-small')}${t >= 82 && slack ? txt(178, 274, 'relaxed', 'xp-small xp-dim') : ''}
+          ${txt(6, 182, 'interneuron', 'xp-small')}<circle cx="82" cy="178" r="5" fill="${K.int}"/>`,
+        read: `<p>${say}</p>`
+      };
+    }
+  },
+
+  gametes: {
+    no: '12', title: 'One cell, four sperm or one egg', h: 330,
+    task: 'Step through sperm first. Then switch to egg and compare the size and number of cells you end with.',
+    play: ['step', 7, 'Divide'],
+    choices: [['who', 'Make', [['m', 'Sperm'], ['f', 'Egg']]]],
+    sliders: [['step', 'Stage', 0, 3, 1, v => ['start', 'after meiosis I', 'after meiosis II', 'finished'][v]]],
+    start: { who: 'm', step: 0 },
+    draw({ who, step }) {
+      const R = 'var(--red)', B = 'var(--blue)';
+      // kind 2: two pairs, doubled. 1: one of each, doubled. 0: one of each, single.
+      const chrom = (x, y, s, kind, flip) => {
+        const X = (dx, h, c) => line(`M${x + dx - 2.6 * s} ${y - h * s}Q${x + dx} ${y} ${x + dx - 2.6 * s} ${y + h * s}M${x + dx + 2.6 * s} ${y - h * s}Q${x + dx} ${y} ${x + dx + 2.6 * s} ${y + h * s}`, c, 2.4 * s);
+        const I = (dx, h, c) => line(`M${x + dx} ${y - h * s}V${y + h * s}`, c, 2.4 * s);
+        return kind === 2 ? X(-13 * s, 9, R) + X(-5 * s, 9, B) + X(5 * s, 5, R) + X(13 * s, 5, B) : (kind ? X : I)(-5 * s, 9, flip ? B : R) + (kind ? X : I)(5 * s, 5, flip ? R : B);
+      };
+      const cell = (x, y, r, kind, on, flip, c = 'var(--ochre)') => `<g opacity="${on ? 1 : 0.13}"><circle cx="${x}" cy="${y}" r="${r}" fill="color-mix(in srgb, ${c} 20%, var(--bg-sheet))" stroke="${c}" stroke-width="1.8"/>${chrom(x, y, Math.min(1, r / 24), kind, flip)}</g>`;
+      const go = (a, b, c, d, on) => `<g opacity="${on ? 1 : 0.13}">${arrow(a, b, c, d, 'var(--ink-muted)', 2)}</g>`;
+      const s1 = step > 0, s2 = step > 1, s3 = step > 2;
+      const male = () => `${cell(180, 40, 30, 2, 1)}${go(160, 68, 122, 98, s1)}${go(200, 68, 238, 98, s1)}
+        ${cell(104, 124, 24, 1, s1)}${cell(256, 124, 24, 1, s1, 1)}${[[92, 48], [116, 140], [244, 220], [268, 312]].map(([a, b]) => go(a, 150, b, 182, s2)).join('')}
+        ${[[48, 0], [140, 0], [220, 1], [312, 1]].map(([x, f]) => cell(x, 204, 17, 0, s2, f) + go(x, 226, x, 248, s3) + `<g opacity="${s3 ? 1 : 0.13}"><ellipse cx="${x}" cy="266" rx="9" ry="13" fill="color-mix(in srgb, var(--ochre) 45%, var(--bg-sheet))" stroke="var(--ochre)" stroke-width="1.8"/>${line(`M${x} 280q7 8 0 16t0 16`, 'var(--ochre)', 2.2)}</g>`).join('')}
+        ${txt(222, 36, 'primary spermatocyte', 'xp-small')}${txt(222, 52, '46, doubled', 'xp-small xp-dim')}${s1 ? txt(180, 120, 'secondary', 'xp-small', 'middle') + txt(180, 136, '23, doubled', 'xp-small xp-dim', 'middle') : ''}${s2 ? txt(180, 209, '23', 'xp-strong', 'middle') + txt(180, 238, 'spermatids', 'xp-small', 'middle') : ''}${s3 ? txt(180, 272, 'sperm', 'xp-small', 'middle') : ''}`;
+      const female = () => `${cell(120, 46, 36, 2, 1)}${go(120, 86, 120, 108, s1)}${go(148, 74, 208, 124, s1)}${cell(120, 150, 36, 1, s1)}${cell(222, 138, 12, 1, s1 && !s3, 1)}
+        ${go(120, 190, 120, 212, s2)}${go(148, 178, 208, 228, s2)}${cell(120, 254, 36, 0, s2)}${cell(222, 242, 12, 0, s2 && !s3)}
+        ${s2 ? `<g><ellipse cx="68" cy="284" rx="6" ry="9" transform="rotate(50 68 284)" fill="var(--blue)"/>${line('M61 290q-8 2 -12 10t-12 8', 'var(--blue)', 2.2)}</g>` : ''}
+        ${txt(168, 40, 'primary oocyte', 'xp-small')}${txt(168, 56, '46, doubled', 'xp-small xp-dim')}${s1 ? txt(242, 134, 'first polar body', 'xp-small') + txt(242, 150, s3 ? 'breaks down' : 'tiny', 'xp-small xp-dim') + txt(76, 148, '23,', 'xp-small xp-dim', 'end') + txt(76, 163, 'doubled', 'xp-small xp-dim', 'end') : ''}${s2 ? txt(242, 238, 'second polar body', 'xp-small') + txt(242, 254, s3 ? 'breaks down' : 'tiny', 'xp-small xp-dim') + txt(76, 246, '23', 'xp-strong', 'end') : ''}`;
+      const S = who === 'm'
+        ? ['The <strong>primary spermatocyte</strong> has copied its DNA. Two pairs stand in for all 23 pairs: red from one parent, blue from the other.', '<strong>Meiosis I separates the pairs.</strong> Two equal cells, each with one of every pair.', '<strong>Meiosis II separates the two copies.</strong> Four equal <strong>spermatids</strong>.', 'No more division. Each spermatid only changes shape. <strong>One cell gives four sperm.</strong>']
+        : ['The <strong>primary oocyte</strong> starts meiosis I before birth, then <strong>pauses in prophase I</strong> for years.', 'The LH surge lets meiosis I finish. Nearly all the cytoplasm goes to one cell. The <strong>secondary oocyte pauses in metaphase II</strong> and is ovulated.', '<strong>Only if a sperm enters</strong> does meiosis II finish. The second polar body leaves.', '<strong>One cell gives one large egg.</strong> The polar bodies were only a way to throw out extra chromosomes and keep the food.'];
+      return { svg: who === 'm' ? male() : female(), read: `<p>${S[step]}</p>` };
+    }
+  },
+
+  circuit: {
+    no: '04', title: 'Series or parallel', h: 250,
+    task: 'Narrow vessel 1 in each layout. In which one do the other vessels lose flow too?',
+    choices: [['way', 'Layout', [['par', 'Parallel (organs)'], ['ser', 'Series (inside an organ)']]]],
+    sliders: [['n', 'Number of vessels', 2, 5, 1, v => `${v}`], ['r', 'Resistance of vessel 1', 1, 8, 1, v => `${v}×`]],
+    start: { way: 'par', n: 3, r: 1 },
+    draw({ way, n, r }) {
+      const Rs = Array.from({ length: n }, (_, i) => (i ? 1 : r)), P = 100, par = way === 'par';
+      const total = par ? 1 / Rs.reduce((a, x) => a + 1 / x, 0) : Rs.reduce((a, x) => a + x, 0), flow = P / total;
+      const hue = (p) => `color-mix(in srgb, var(--red) ${Math.round(p)}%, var(--blue))`, wide = (x) => 15 / x ** 0.25;
+      let svg = '';
+      if (par) {
+        const Y = (i) => 125 + (i - (n - 1) / 2) * 42;
+        svg = `${line(`M12 125H52M52 ${Y(0)}V${Y(n - 1)}`, hue(100), 17)}${line(`M308 ${Y(0)}V${Y(n - 1)}M308 125H348`, hue(0), 17)}
+          ${Rs.map((x, i) => `${Array.from({ length: 12 }, (_, k) => line(`M${62 + k * 19.7} ${Y(i)}h19.7`, hue(100 - k * 9), wide(x) * (k > 2 && k < 9 ? 1 : 1.1))).join('')}<text x="180" y="${Y(i) - 13}" class="xp-small" text-anchor="middle">${i + 1}: flow ${n0(P / x)}</text>`).join('')}`;
+      } else {
+        const w = 320 / n; let p = P;
+        svg = Rs.map((x, i) => { const a = p, d = (P * x) / total; p -= d; return `${Array.from({ length: 8 }, (_, k) => line(`M${20 + i * w + (k * w) / 8} 110h${w / 8}`, hue(a - (d * k) / 7), wide(x) * 1.7)).join('')}${txt(20 + (i + 0.5) * w, 84, String(i + 1), 'xp-strong', 'middle')}${txt(20 + (i + 0.5) * w, 150, `−${n0(d)}`, 'xp-small', 'middle')}`; }).join('') + txt(180, 170, 'pressure lost in each (mmHg)', 'xp-small xp-dim', 'middle') + txt(180, 205, `same flow through every one: ${n0(flow)}`, 'xp-strong', 'middle');
+      }
+      return {
+        svg: svg + txt(6, 16, 'pressure in: 100', 'xp-small') + txt(354, 16, 'pressure out: 0', 'xp-small', 'end'),
+        read: `${facts([['Total resistance', n1(total)], ['Total flow', n0(flow)]])}<p>${par
+          ? `Total resistance is <strong>less than any single vessel</strong>, because each one is another way through. ${r > 1 ? 'Only vessel 1 lost flow. Vessels beside it did not change: <strong>each organ is controlled separately</strong>.' : 'Every vessel feels the full pressure.'}`
+          : `Resistances <strong>add up</strong>. ${r > 1 ? 'Narrowing one vessel cut the flow through <strong>all</strong> of them, and most of the pressure is lost there. In the body this is the <strong>arteriole</strong>.' : 'The same blood passes through each in turn, losing pressure each time.'}`}</p>`
+      };
+    }
+  },
+
+  bruit: {
+    no: '04', title: 'When flow becomes noisy', h: 236,
+    task: 'Narrow the artery until you would hear it. Then try the same artery in exercise, or with thin blood.',
+    choices: [['hct', 'Blood', [['n', 'Normal'], ['a', 'Anemia (thin)']]]],
+    sliders: [['nar', 'Narrowing of the width', 0, 75, 5, v => `${v}%`], ['q', 'Flow', 1, 2, 0.25, v => (v === 1 ? 'rest' : `${v}× rest`)]],
+    start: { nar: 0, q: 1, hct: 'n' },
+    draw({ nar, q, hct }) {
+      const d = 1 - nar / 100, v = q / d ** 2, Re = (1060 * 0.4 * v * 0.007 * d) / (hct === 'a' ? 0.0025 : 0.0035), rough = Re > 2000 ? clamp(0.35 + (Re - 2000) / 3000, 0, 1) : 0;
+      const half = (x) => { const u = (x - 130) / 34; return 42 * (1 - (nar / 100) * Math.exp(-u * u)); }, C = 84;
+      const edge = (k) => Array.from({ length: 60 }, (_, i) => { const x = 8 + i * 5.85; return `${x.toFixed(1)} ${(C + k * half(x)).toFixed(1)}`; }).join('L');
+      const stream = [-0.8, -0.55, -0.28, 0, 0.28, 0.55, 0.8].map((f, j) => `M${Array.from({ length: 116 }, (_, i) => { const x = 8 + i * 3; const w = rough * clamp((x - 142) / 50, 0, 1); const y = f * half(x) + w * 15 * (Math.sin(x / 6.5 + j * 2.4) + 0.6 * Math.sin(x / 3.9 + j * 4.1)); return `${x} ${(C + clamp(y, -half(x) + 3, half(x) - 3)).toFixed(1)}`; }).join('L')}`);
+      const sound = `M8 200${Array.from({ length: 170 }, (_, i) => `L${10 + i * 2} ${(200 + rough * 17 * Math.sin(i * 2.1) * (0.6 + 0.4 * Math.sin(i * 0.77))).toFixed(1)}`).join('')}`;
+      return {
+        svg: `<path d="M${edge(-1)}L${edge(1).split('L').reverse().join('L')}Z" fill="color-mix(in srgb, var(--red) 15%, var(--bg-sheet))"/>${line(`M${edge(-1)}`, 'var(--red)', 3.5)}${line(`M${edge(1)}`, 'var(--red)', 3.5)}
+          ${stream.map(s => line(s, 'var(--blue)', 1.7)).join('')}${nar ? txt(130, 28, `${n1(v)}× faster here`, 'xp-small', 'middle') : ''}${txt(8, 156, 'flow →', 'xp-small xp-dim')}
+          ${txt(8, 176, 'through the stethoscope', 'xp-small')}${line(sound, rough ? 'var(--ochre)' : 'var(--ink-muted)', 2)}`,
+        read: `${facts([['Flow is', rough ? 'turbulent' : 'laminar'], ['You hear', rough ? 'a bruit' : 'nothing'], ['Speed there', `${n1(v)}× rest`]])}<p>${rough ? 'The blood shoots through too fast to stay in layers. It tumbles <strong>after</strong> the narrow part, shakes the wall, and wastes energy.' : nar > 20 ? 'Faster in the narrow part, but the layers still hold. <strong>A silent artery can still be narrowed.</strong>' : 'Neat layers, fastest in the middle and still at the wall.'}</p><p class="xp-note">The switch point uses a Reynolds number of 2,000, which is not on the slides. Real vessels vary.</p>`
+      };
+    }
+  },
+
+  buffer: {
+    no: '08', title: 'Add acid, watch the pH', h: 306,
+    task: 'Add 5 mmol of acid to each beaker. Then keep going until the buffer fails, and see which bar has run out.',
+    play: ['a', 6, 'Pour in acid'],
+    choices: [['mix', 'In the beaker', [['w', 'Water'], ['lo', 'Phosphate 10 mM'], ['hi', 'Phosphate 30 mM']]]],
+    sliders: [['a', 'Acid added to 1 L', 0, 20, 0.5, v => `${v} mmol`]],
+    start: { mix: 'lo', a: 0 },
+    draw({ mix, a }) {
+      const Ka = 10 ** -6.8, C = { w: 0, lo: 0.01, hi: 0.03 };
+      const solve = (c, mmol) => {
+        const x = mmol / 1000; if (!c) return { pH: -Math.log10(x + 1e-7), b: 0, h: 0 };
+        const k = 10 ** 0.6, B = (c * k) / (1 + k), A = c - B, q = B - x + Ka, h = (-q + Math.sqrt(q * q + 4 * Ka * (A + x))) / 2;
+        return { pH: -Math.log10(h), b: Math.max(0, B - x + h) * 1000, h: Math.min(c, A + x - h) * 1000 };
+      };
+      const p = plot(0, 20, 1, 8, [34, 16, 350, 182]), now = solve(C[mix], a), W1 = (v) => v * 8.4, lines = [['w', 'water'], ['lo', '10 mM'], ['hi', '30 mM']];
+      const start = C[mix] ? 7.4 : 7;
+      return {
+        svg: `${p.axes([0, 5, 10, 15, 20], [2, 4, 6, 7.4].map(v => v), '', 'pH').replace('>7<', '>7.4<')}${lines.map(([k]) => line(p.fn(x => solve(C[k], x).pH, 160), k === mix ? 'var(--accent)' : 'color-mix(in srgb, var(--ink-muted) 45%, var(--bg-sheet))', k === mix ? 3.5 : 2)).join('')}
+          ${txt(346, p.Y(solve(0.03, 20).pH) - 8, '30 mM', 'xp-small', 'end')}${txt(346, p.Y(solve(0.01, 20).pH) - 8, '10 mM', 'xp-small', 'end')}${txt(56, p.Y(3) + 4, 'water', 'xp-small')}
+          <circle cx="${p.X(a)}" cy="${p.Y(now.pH)}" r="7" fill="var(--accent)" stroke="var(--bg-sheet)" stroke-width="2"/>${txt(192, 214, 'acid added (mmol)', 'xp-small xp-dim', 'middle')}
+          ${C[mix] ? `${txt(6, 246, 'HPO₄²⁻', 'xp-small')}${box(66, 232, W1(now.b), 20, 'var(--blue)')}${txt(74 + W1(now.b), 247, now.b < 0.1 ? 'used up' : n1(now.b), 'xp-small')}${txt(6, 280, 'H₂PO₄⁻', 'xp-small')}${box(66, 266, W1(now.h), 20, 'var(--red)')}${txt(74 + W1(now.h), 281, n1(now.h), 'xp-small')}` : txt(6, 256, 'Nothing here can hold on to H⁺.', 'xp-small')}`,
+        read: `${facts([['pH now', now.pH.toFixed(2)], ['Change', `−${Math.max(0, start - now.pH).toFixed(2)}`]])}<p>${!C[mix] ? 'Every H⁺ stays free, so even a little acid sends the pH crashing.' : now.b < 0.1 ? '<strong>The buffer is spent.</strong> No HPO₄²⁻ is left to take H⁺, so the next drop of acid acts as it would in water.' : a ? '<strong>HPO₄²⁻ + H⁺ → H₂PO₄⁻.</strong> The blue bar shrinks, the red bar grows by the same amount, and the pH slides instead of crashing.' : 'Plenty of HPO₄²⁻ (blue) is ready to catch H⁺.'}</p>`
       };
     }
   }

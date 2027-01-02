@@ -41,6 +41,7 @@ try {
     box.className = 'sec3d-stage';
     box.style.cssText = 'position:fixed;left:0;top:0;width:720px;height:450px;max-height:none;z-index:9999';
     document.body.append(box);
+    document.head.insertAdjacentHTML('beforeend', '<style>.scene-hold{display:none}</style>');
     const { BODY_VIEWS } = await import('/shared/js/body-views.js');
     const extra = Object.fromEntries(Object.values(BODY_VIEWS).flat().map(v => [v.id, v]));
     window.__step = (id) => extra[id] || stepById(id);

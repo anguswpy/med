@@ -62,7 +62,7 @@ const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; 
 
 // ---- The heart ----
 // Valve openings measured on the model: middle, direction of flow, radius
-const RING = {
+export const RING = {
   tri: { c: V(-0.0113, 0.4268, 0.0177), n: V(0.805, -0.255, 0.535).normalize(), r: () => 0.0178 },
   mit: { c: V(0.0232, 0.4282, -0.0162), n: V(0.67, -0.36, 0.645).normalize(), r: (a) => 0.0153 + 0.0026 * Math.cos(2 * (a - 0.9)) },
   aor: { c: V(0.0158, 0.4588, 0.009), n: V(-0.55, 0.83, -0.08).normalize(), R: 0.0145 },

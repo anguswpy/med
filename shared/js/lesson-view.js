@@ -7,6 +7,7 @@ import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } fro
 import { mindmapDiagrams, mountMindmap, renderMindmapHtml } from './mindmap.js';
 import { cleanupArticle, mountArticle, renderArticleNavHtml, renderThumbsHtml, sectionTitle } from './article.js';
 import { closeBody, mountBodies, renderBodyHtml } from './body3d.js';
+import { closeScene, mountScenes, renderSceneHtml } from './scene3d.js';
 import { mountReader, renderHookHtml, renderRailHtml, renderStepBarHtml, renderStepNavHtml } from './reader.js';
 
 // kind: "Lecture" or "Unit". route: the hash before the id. extras(t): closing parts as [id, title, html].
@@ -33,6 +34,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
     cleanupArticle();
     stopModels?.();
     closeBody();
+    closeScene();
     stopModels = pane = hideBtn = null;
   }
 
@@ -84,6 +86,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
                 ${renderThumbsHtml(sec.figures)}
                 ${renderNotesHtml(sec)}
                 ${renderSectionTablesHtml(sec)}
+                ${(sec.scenes || []).map(renderSceneHtml).join('')}
                 ${(sec.bodies || []).map(renderBodyHtml).join('')}
                 ${(sec.models || []).map(id => `<div data-model="${id}"></div>`).join('')}
                 ${sec.cite ? `<p class="sec-source">Source: ${sec.cite}</p>` : ''}
@@ -119,6 +122,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
 
     stopModels = mount?.(pane) || null;
     mountBodies(pane);
+    mountScenes(pane);
     if (initialSection) requestAnimationFrame(() => container.querySelector(`#${CSS.escape(initialSection)}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     const hashBase = `${route}/${t.id}`;
     const layout = container.querySelector('.article-layout');

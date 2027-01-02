@@ -1,5 +1,7 @@
 // MEDU1131 tissue models. Tissue keeps its slide colors (pink and blue) in both themes, on a light background like a real slide.
 import { W, txt, line, arrow, facts, mountModelsFrom } from '../../shared/js/model-kit.js';
+import { mountSlicer } from './slicer.js';
+import { mountFindSets } from './find-slide.js';
 
 const PINK = '#F2A9C0', DEEP = '#D9668F', BLUE = '#5A4B9B', PALE = '#FBE3EA', GLASS = '#FFF9FA', MAGENTA = '#C0267E', BONE = '#EBCFA8', GEL = '#C9D3F0';
 const r1 = (v) => Math.round(v * 10) / 10;
@@ -69,30 +71,6 @@ const PLATE = [
 ];
 
 export const MODELS = {
-  cut: {
-    title: 'One object, many shapes', h: 236,
-    task: 'Make the tube look like two separate lines. Then make the ball look solid.',
-    choices: [['o', 'Object', [['tube', 'Tube'], ['ball', 'Hollow ball']]]],
-    sliders: [['c', 'Tilt the tube cut, or move the ball cut outward', 0, 100, 1, v => `${v}%`]],
-    start: { o: 'tube', c: 0 },
-    draw({ o, c }) {
-      const k = c / 100; let left, right, say;
-      if (o === 'tube') {
-        const a = (90 - 90 * k) * Math.PI / 180, R = 34, r = 19, long = Math.min(400, R / Math.max(0.02, Math.sin(a))), li = Math.min(400, r / Math.max(0.02, Math.sin(a)));
-        const dx = Math.cos(a) * 70, dy = Math.sin(a) * 62;
-        left = `<rect x="18" y="84" width="128" height="58" fill="${PINK}" stroke="${DEEP}"/><rect x="18" y="97" width="128" height="32" fill="${GLASS}" stroke="${DEEP}" stroke-dasharray="4 3"/>${line(`M${82 - dx} ${113 + dy}L${82 + dx} ${113 - dy}`, '#1F7A5A', 3)}`;
-        right = `<clipPath id="cutbox"><rect x="180" y="40" width="168" height="146" rx="6"/></clipPath><g clip-path="url(#cutbox)">${el(264, 113, long, R, PINK, `stroke="${DEEP}"`)}${el(264, 113, li, r, GLASS, `stroke="${DEEP}"`)}</g>`;
-        say = k < 0.25 ? 'Cut straight across, a tube is a <strong>ring</strong>.' : k < 0.9 ? 'Cut at an angle, the ring stretches into an <strong>oval</strong>. The wall also looks thicker than it is.' : 'Cut lengthwise, one tube looks like <strong>two parallel walls</strong>.';
-      } else {
-        const d = k * 0.97, R = Math.sqrt(1 - d * d) * 62, r = Math.sqrt(Math.max(0, 0.72 * 0.72 - d * d)) * 62;
-        left = `${el(82, 113, 62, 62, PINK, `stroke="${DEEP}"`)}${el(82, 113, 44.6, 44.6, GLASS, `stroke="${DEEP}" stroke-dasharray="4 3"`)}${line(`M${82 + d * 62} 46V180`, '#1F7A5A', 3)}`;
-        right = el(264, 113, R, R, PINK, `stroke="${DEEP}"`) + el(264, 113, r, r, GLASS, r ? `stroke="${DEEP}"` : '');
-        say = r > 20 ? 'Through the middle, a hollow ball is a <strong>ring</strong>.' : r > 0 ? 'Away from the middle, the hole looks <strong>too small</strong>.' : 'The cut missed the hole. A hollow ball now looks <strong>solid</strong>.';
-      }
-      return { svg: `${slide(226)}${label(82, 26, 'The object', 'middle', true)}${label(264, 26, 'On the slide', 'middle', true)}<path d="M166 36V190" stroke="${DEEP}" opacity=".35"/>${left}${right}${label(82, 212, 'green line = the cut', 'middle')}`, read: `<p>${say}</p>` };
-    }
-  },
-
   stain: {
     title: 'Predict the color', h: 236,
     task: 'Pick a cell and say its color out loud before you switch the stain.',
@@ -148,7 +126,7 @@ export const MODELS = {
   sarcomere: {
     title: 'Slide the filaments', h: 226,
     task: 'Contract the muscle. Watch which band never changes.',
-    sliders: [['c', 'Contraction', 0, 100, 2, v => `${v}%`]],
+    play: ['c', 4, 'Contract'], sliders: [['c', 'Contraction', 0, 100, 2, v => `${v}%`]],
     start: { c: 0 },
     draw({ c }) {
       const L = 3 - c / 100, u = 104, X = (v) => 180 + v * u, I = L - 1.6, gap = L - 2, z = L / 2; // lengths in µm: thick 1.6, thin 1.0
@@ -169,7 +147,7 @@ export const MODELS = {
   myelin: {
     title: 'Race: wrapped or bare fiber', h: 226,
     task: 'Find the moment the wrapped fiber finishes. How far has the bare one gone?',
-    sliders: [['t', 'Time since the start', 0, 60, 1, v => `${v} ms`], ['d', 'Fiber thickness', 1, 15, 1, v => `${v} µm`]],
+    play: ['t', 6, 'Send the signal'], sliders: [['t', 'Time since the start', 0, 60, 1, v => `${v} ms`], ['d', 'Fiber thickness', 1, 15, 1, v => `${v} µm`]],
     start: { t: 8, d: 10 },
     draw({ t, d }) {
       const v1 = 6 * d, v2 = Math.sqrt(d), p = [Math.min(1, v1 * t / 1000), Math.min(1, v2 * t / 1000)], th = 4 + d * 0.5, X = (q) => 24 + q * 312;
@@ -188,7 +166,7 @@ export const MODELS = {
     title: 'Follow one skin cell', h: 268,
     task: 'Move the day slowly. Say when the cell dies.',
     choices: [['k', 'Skin', [['thin', 'Thin'], ['thick', 'Thick']]]],
-    sliders: [['t', 'Day', 0, 30, 1, v => `${v}`]],
+    play: ['t', 10, 'Play 30 days'], sliders: [['t', 'Day', 0, 30, 1, v => `${v}`]],
     start: { t: 0, k: 'thin' },
     draw({ t, k }) {
       const v = t / 30 * 100, z = zoneAt(LAYERS, v), thick = k === 'thick';
@@ -212,7 +190,7 @@ export const MODELS = {
   enthesis: {
     title: 'Walk from tendon to bone', h: 246,
     task: 'Find the point where the tissue turns hard. What is that line called?',
-    sliders: [['x', 'Position', 0, 100, 1, v => `${v}%`]],
+    play: ['x', 9, 'Walk from tendon to bone'], sliders: [['x', 'Position', 0, 100, 1, v => `${v}%`]],
     start: { x: 10 },
     draw({ x }) {
       const z = zoneAt(ENTH, x), X = (v) => 14 + v * 3.32, e = [0, ...ENTH.map(q => q[0])], fills = [PINK, '#E3C3E2', '#B9A6D6', BONE];
@@ -234,7 +212,7 @@ export const MODELS = {
   plate: {
     title: 'The life of one growth plate cell', h: 300,
     task: 'Follow the cell down. Which two stages make the bone longer?',
-    sliders: [['t', 'Stage of life', 0, 100, 1, v => (v < 50 ? 'early' : v < 80 ? 'late' : 'end')]],
+    play: ['t', 9, 'Follow one cell'], sliders: [['t', 'Stage of life', 0, 100, 1, v => (v < 50 ? 'early' : v < 80 ? 'late' : 'end')]],
     start: { t: 5 },
     draw({ t }) {
       const z = zoneAt(PLATE, t), Y = (v) => 14 + v * 2.72, e = [0, ...PLATE.map(q => q[0])], fills = ['#D5DDF5', '#C3CDF0', '#CFC6EC', '#D9C7C9', BONE];
@@ -252,4 +230,9 @@ export const MODELS = {
   }
 };
 
-export const mountModels = (root) => mountModelsFrom(MODELS, root);
+export function mountModels(root) {
+  mountModelsFrom(MODELS, root);
+  mountFindSets(root);
+  const cut = root.querySelector('[data-model="cut"]');
+  return cut ? mountSlicer(cut) : null;
+}

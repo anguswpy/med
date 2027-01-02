@@ -127,6 +127,7 @@ bridge Epithelium has no blood supply. Next, see the tissue underneath that keep
 ~fig tb_pseudostratified.webp | Pseudostratified ciliated epithelium of the trachea | OpenStax, CC BY 3.0 | https://commons.wikimedia.org/wiki/File:2304_Pseudostratified_Epithelium.jpg
 - **With cilia and goblet cells**: trachea and bronchi. Goblet cells trap dust in mucus, cilia sweep it out (S02 p.45)
 - **With stereocilia**: epididymis (S02 p.44)
+~model find_epi1
 ? You see cilia and goblet cells. Which organ, and what is the job? || **Trachea or bronchus**. Mucus traps dust and cilia move it out.
 
 ## Many layers [S02 p.46–48]
@@ -137,6 +138,7 @@ bridge Epithelium has no blood supply. Next, see the tissue underneath that keep
 - **Transitional (urothelium)**: cells change shape as the {{bladder}} fills. Bladder, ureter (S02 p.48)
 ~fig u02_transitional.jpg | Transitional epithelium (S02 p.48)
 - **Tell it apart**: an empty bladder has rounded, dome-shaped top cells. Squamous tissue has flat ones
+~model find_epi2
 ? Both the esophagus and skin are stratified squamous. What one feature separates them? || **Nuclei at the surface**. Present in the esophagus, absent in skin.
 
 ## The floor: basement membrane [S02 p.49–51]
@@ -249,6 +251,7 @@ bridge That is the support. Next comes the tissue that does the pulling.
 - It stores energy, insulates, and releases {{hormones}} (S03 p.75)
 - **Reticular**: a branching net of **type III collagen** that houses cells (S03 p.76)
 - **Where**: lymphoid organs, bone marrow, liver. Needs a {{silver stain}} (S03 p.76)
+~model find_fat
 ? You suspect reticular fibers in a lymph node but see nothing with H&E. What next? || Use a **silver stain**. Reticular fibers turn black.
 
 ## Fibers: rope, net and elastic [S03 p.85–88]
@@ -260,6 +263,7 @@ bridge That is the support. Next comes the tissue that does the pulling.
 | Job | Resists pulling | Houses cells | Stretches back
 | Where | Dermis, tendon | Marrow, lymphoid, liver | Dermis, large arteries, outer ear
 | Seen with | H&E, pink | Silver, black | Special elastic stain
+~model find_ct
 ? The aorta must stretch with each beat and spring back. Which fiber does it need? || **Elastic fibers**. Large blood vessels are rich in them.
 
 ## The resident cells [S03 p.77–82]
@@ -333,6 +337,7 @@ bridge Muscle only moves when told to. Next, see the tissue that gives the order
 
 ## How skeletal muscle is packed [S04 p.5–13]
 > A muscle is bundles inside bundles, like a cable. Each level has its own wrapping.
+~scene muscle
 - **Fiber**: one long cell, made when many {{myoblasts}} fuse. That is why it has many nuclei (S04 p.5)
 - **Endomysium** wraps one fiber (S04 p.9)
 - **Perimysium** wraps one bundle, called a {{fascicle}} (S04 p.9)
@@ -403,6 +408,7 @@ bridge Muscle only moves when told to. Next, see the tissue that gives the order
 - It can **divide** ({{hyperplasia}}) and also enlarge (S04 p.48)
 - **Pericytes** along vessels can make more (S04 p.50)
 - Downside: vessels can narrow again after a balloon procedure (S04 p.50)
+~model find_muscle
 ? Smooth muscle has no sarcomere. What does that allow? || It can **shorten much more**, because its length is not limited by sarcomeres.
 
 map

@@ -59,7 +59,7 @@ async function open(fig) {
 
 export function mountBodies(root) {
   root.querySelectorAll('[data-body]').forEach(fig => fig.addEventListener('click', e => {
-    if (e.target.closest('.sec3d-open')) return open(fig);
+    if (e.target.closest('.sec3d-open')) { import('./scene3d.js').then(s => s.closeScene()); return open(fig); }
     if (e.target.closest('[data-shut]')) return closeBody();
     const b = e.target.closest('[data-view]');
     if (!b) return;

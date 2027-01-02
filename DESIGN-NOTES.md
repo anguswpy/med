@@ -33,3 +33,10 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 - Interactive models live in `<course>/js/models.js` and share the drawing helpers in `shared/js/model-kit.js`.
 - After adding a picture run `scripts/build-figure-sizes.py`. Free pictures need a credit and a link to their source page.
 - Anything that is not on the slides is marked as background.
+
+## Lesson figures added in v26
+- `~scene id`: guided 3D stage for things with no body model (membrane, synapse, skin, sarcomere, osteon). Engine `shared/js/scene3d.js`, content `<course>/js/scenes.js`, still pictures `<course>/assets/3d/`.
+- `~model find_*` (MEDU1131): name the tissue, then tap its parts on a real micrograph. Data and zones in `medu1131/data/find-slides.js`. The same slides open in Histology Lab, "Find it".
+- `play: ['sliderId', seconds, 'label']` on a model adds a Play/Pause button that moves that slider.
+- `beat` and `tags` on a body view open the cut heart and loop one phase (`medu1110/js/heart-steps.js`).
+- Model colors: use `--bg-sheet` as the ground. Keep a figure only if it teaches something the text cannot.

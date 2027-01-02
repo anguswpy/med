@@ -71,6 +71,7 @@ bridge One neuron can now send a signal. Next, see how thousands of signals are 
 
 ## The action potential [S01 p.32–37]
 > Na⁺ is waiting outside with a huge inward pull. An action potential is what happens when its doors open for about a millisecond.
+~scene spike
 ~fig l01_ap_phases.jpg | The four phases of an action potential (S01 p.35)
 ### Four phases
 - **1. Rest**: voltage-gated channels are closed. −70 mV (S01 p.36)
@@ -92,6 +93,7 @@ bridge One neuron can now send a signal. Next, see how thousands of signals are 
 
 ## Travelling along the axon [S01 p.38–39]
 > The spike starts at the hillock but is needed at the far end, maybe a metre away. It is copied from one patch of membrane to the next.
+~scene axon
 - Na⁺ entering one patch spreads and **depolarizes the next patch**, which fires its own full spike (S01 p.38)
 - **One way only**: Na⁺ channels behind the spike are {{inactivated}}, so it cannot go back (S01 p.38)
 ### Two ways to be fast
@@ -183,6 +185,7 @@ bridge The nervous system senses, decides and acts to keep the body steady. Next
 
 ## Across the synapse [S02 p.23–28, 34]
 > The spike has reached the end of the axon, but there is a gap before the next cell. Most synapses cross it with a chemical.
+~scene synapse
 ~fig tb_synapse.webp | A chemical synapse up close | OpenStax, CC BY 4.0 | https://commons.wikimedia.org/wiki/File:1225_Chemical_Synapse.jpg
 % Two kinds of synapse (S02 p.24–25)
 | | Electrical | Chemical
@@ -228,6 +231,7 @@ bridge The nervous system senses, decides and acts to keep the body steady. Next
 - **Monosynaptic**: no interneuron, fastest. **Polysynaptic**: uses interneurons, more flexible (S02 p.41)
 - The brain is not needed to start it. It is still informed and can **tune** it (S02 p.41)
 ### Knee jerk
+~model reflex
 - Tap the patellar tendon → quadriceps stretches → {{muscle spindle}} fires (S02 p.44)
 - **Quadriceps contracts**: direct synapse onto its motor neuron (S02 p.44)
 - **Hamstrings relax**: an **inhibitory interneuron** silences their motor neuron (S02 p.44)
@@ -409,6 +413,7 @@ bridge You know what moves blood through the vessels. Next, meet the pump that m
 
 ## Vessels in series and in parallel [S04 p.14–15]
 > Blood vessels are wired in two ways. Each organ hangs off the aorta on its own branch, but inside an organ blood passes every vessel type in turn.
+~model circuit
 - **Parallel (organs)**: each gets its **own share** of flow at the same ΔP, so each can be controlled separately (S04 p.14)
 - **Series (artery → arteriole → capillary → venule → vein)**: same flow through each, and pressure **falls** along the way (S04 p.15)
 - **Arterioles** add the {{most resistance}} (S04 p.15)
@@ -430,6 +435,7 @@ bridge You know what moves blood through the vessels. Next, meet the pump that m
 
 ## Smooth and turbulent flow [S04 p.20–22]
 > Poiseuille’s law holds only while blood flows in neat layers. When it tumbles, you can hear it.
+~model bruit
 % Two kinds of flow (S04 p.20)
 | | Laminar | Turbulent
 | Pattern | Parallel layers, fastest in the middle | Disordered

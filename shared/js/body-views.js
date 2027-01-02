@@ -4,7 +4,16 @@ const RED = '#E5484D', GOLD = '#E0A030', BLUE = '#4C8DF0', GREEN = '#3FA37A', VI
 const RIBS = ['*rib*', '*costal cartilage*', 'body of sternum', 'manubrium of sternum', 'clavicle'];
 const SPINE = ['*vertebra*'];
 
+// beat = [from, to] of one heartbeat (0 to 1), played in slow motion by medu1110/js/heart-steps.js. tags = names beside the valves.
+const IN = { tri: 'Tricuspid', mit: 'Mitral' }, OUT = { pul: 'Pulmonary', aor: 'Aortic (behind)' };
 export const BODY_VIEWS = {
+  heart: [
+    { id: 'hb_fill', title: '1. Fill', beat: [0, 0.46], tags: IN, say: 'The ventricles are relaxed, so their pressure is lowest. Blood pushes the <strong>inflow (AV) valves</strong> open and falls in. Most filling happens on its own. The atria only add a <strong>last top-up</strong> at the end.' },
+    { id: 'hb_lub', title: '2. Lub', beat: [0.45, 0.56], tags: IN, say: 'The ventricles start to squeeze. Pressure jumps above the atria and slams the inflow valves shut: <strong>S1, “lub”</strong>. The outflow valves are not open yet, so for a moment <strong>all four are shut</strong>. Pressure rises, volume stays the same.' },
+    { id: 'hb_eject', title: '3. Eject', beat: [0.55, 0.8], tags: OUT, say: 'Ventricular pressure passes the pressure in the arteries. The <strong>outflow valves</strong> open and blood leaves: right side to the lungs, left side to the body. About half the blood stays behind.' },
+    { id: 'hb_dup', title: '4. Dup', beat: [0.78, 0.97], tags: OUT, say: 'The ventricles relax. Blood tries to fall back, fills the cups of the outflow valves and shuts them: <strong>S2, “dup”</strong>. All four are shut again until ventricular pressure drops below the atria. Then filling restarts.' },
+    { id: 'hb_all', title: 'Whole beat', beat: [0, 1], tags: {}, say: 'Blue is the right side, red is the left. Both sides do the same thing at the same time. Before each valve moves, ask: <strong>which side of it has the higher pressure now?</strong>' }
+  ],
   pulse: [
     { id: 'pulse_apex', title: 'Apex', say: 'The tip of the left ventricle points down and to the left, behind the <strong>5th intercostal space</strong>. Here you listen to the heart itself, so no beat is missed.',
       layers: ['skeleton', 'cardiovascular'], showOnlyFromLayer: { cardiovascular: ['left ventricle', 'right ventricle', 'left atrium', 'right atrium'] }, context: { skeleton: RIBS }, solidKeys: ['fifth rib', 'sixth rib'], pinAt: { 'fifth rib': 0.03, 'sixth rib': 0.03 },

@@ -3,6 +3,10 @@ import { LECTURES } from '../data/lectures-index.js';
 import { RECALL } from '../data/lessons.js';
 import { createLessonView, proseHtml, stepsHtml } from '../../shared/js/lesson-view.js';
 import { mountModels } from './models.js';
+import { registerScenes } from '../../shared/js/scene3d.js';
+import { SCENES } from './scenes.js';
+
+registerScenes(SCENES);
 
 let openLab = null;
 

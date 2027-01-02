@@ -23,6 +23,7 @@ bridge Nerves end in the skin, where most feeling begins. Next, take the skin ap
 | | Multipolar | Bipolar | Pseudounipolar
 | Processes | Many dendrites, one axon | One of each | One that splits in two
 | Where | Motor neurons, interneurons | Retina, smell, hearing | **Sensory** neurons
+~model find_neuron
 ? Nissl bodies are blue with H&E. Which organelle explains that? || **Rough ER**, with its ribosomes.
 
 ## Signals in brief [S05 p.9–14]
@@ -112,6 +113,7 @@ bridge Below the skin lie the cords that move you. Next, see how muscle is tied 
 
 ## Skin in three layers [S06 p.3–6]
 > Skin is an organ: it contains all four basic tissues. Start with its layers, top to bottom.
+~scene skin
 ~fig tb_skin.webp | The layers of skin and what sits in them | OpenStax, CC BY 3.0 | https://commons.wikimedia.org/wiki/File:501_Structure_of_the_skin.jpg
 - **Epidermis**: keratinized stratified squamous {{epithelium}} (S06 p.6)
 - **Dermis, papillary layer**: loose connective tissue with capillaries (S06 p.6)
@@ -348,6 +350,7 @@ bridge You have now covered every basic tissue. Try the Histology Lab to test yo
 | Job | Smooth joints, bone template | Bends and returns | Cushions, resists tearing
 | Where | Trachea, ribs, joints | Outer ear, epiglottis | Spinal discs, menisci, pubic symphysis
 | Perichondrium | Yes, not in joints | Yes | **No**
+~model find_cart
 ? Fold your ear and let go. Which cartilage is that? || **Elastic cartilage**.
 
 ## How cartilage grows [S08 p.12–13]
@@ -384,6 +387,7 @@ bridge You have now covered every basic tissue. Try the Histology Lab to test yo
 
 ## Compact and spongy bone [S08 p.27–32]
 > First decide whether the bone is new or mature, then whether it is solid or a mesh.
+~scene bone
 ~fig tb_compact_bone.webp | Compact bone outside, spongy bone inside | OpenStax, CC BY 4.0 | https://commons.wikimedia.org/wiki/File:605_Compact_Bone.jpg
 - **Woven**: new or healing bone, fibers {{random}}. **Lamellar**: mature, in neat layers (S08 p.27)
 - **Compact**: about 80%, the dense outer part. **Spongy**: about 20%, a mesh of {{trabeculae}} with marrow (S08 p.28)
@@ -392,6 +396,7 @@ bridge You have now covered every basic tissue. Try the Histology Lab to test yo
 - **Volkmann’s canals** run {{across}} and link the central canals (S08 p.30)
 - **Canaliculi** link osteocytes to the blood supply (S08 p.31)
 - **Periosteum** covers the outside, **endosteum** lines the inside. Both hold osteoprogenitor cells (S08 p.32)
+~model find_bone
 ? An osteocyte is sealed in hard bone. How does it eat? || Through **canaliculi**, tiny channels leading to the central canal.
 
 ## Two ways to make bone [S08 p.33–37]

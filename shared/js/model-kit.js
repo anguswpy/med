@@ -1,5 +1,6 @@
 // Drawing kit for the small models inside lectures (used by medf1012/js/models.js and medu1131/js/models.js).
-// A model is { no, title, task, presets, choices, sliders, start, h, draw(state) -> { svg, read } }.
+// A model is { no, title, task, presets, choices, sliders, start, h, play, draw(state) -> { svg, read } }.
+// play = [slider id, seconds for the full range, button label]: for models where that slider is time.
 import { frame, seg, range, press } from './explorables.js';
 
 export { facts } from './explorables.js';
@@ -44,6 +45,7 @@ export function build(el, M) {
   const f = frame(el, {
     title: M.title, view: `0 0 ${W} ${M.h || H}`, art: '<g data-art></g>',
     controls: [
+      M.play ? `<button type="button" class="xp-play" data-play>${M.play[2] || 'Play'}</button>` : '',
       M.presets ? seg('preset', M.presetLabel || 'Start from', M.presets.map(([t], i) => [String(i), t])) : '',
       ...choices.map(([id, label, opts]) => seg(id, label, opts)),
       ...sliders.map(([id, label, a, b]) => range(id, label, a, b, M.start[id])),
@@ -58,7 +60,28 @@ export function build(el, M) {
     const r = M.draw(s);
     art.innerHTML = r.svg; f.read.innerHTML = r.read;
   };
-  sliders.forEach(([id]) => f.q(`[data-in="${id}"]`).addEventListener('input', (e) => { s[id] = Number(e.target.value); sync(); }));
+  let raf = 0;
+  const stop = () => { if (!raf) return; cancelAnimationFrame(raf); raf = 0; f.read.setAttribute('aria-live', 'polite'); f.q('[data-play]').textContent = M.play[2] || 'Play'; };
+  if (M.play) {
+    const [id, secs] = M.play, [, , lo, hi, st] = sliders.find(x => x[0] === id);
+    const run = () => {
+      if (raf) return stop();
+      let v = s[id] >= hi ? lo : s[id], last = performance.now();
+      f.read.setAttribute('aria-live', 'off'); f.q('[data-play]').textContent = 'Pause';
+      const tick = (t) => {
+        if (!el.isConnected) return stop();
+        v = Math.min(hi, v + ((t - last) / 1000) * ((hi - lo) / secs)); last = t;
+        const snap = Number((Math.round(v / st) * st).toFixed(3));
+        if (snap !== s[id]) { s[id] = snap; sync(); }
+        if (v >= hi) return stop();
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    f.q('[data-play]').addEventListener('click', run);
+    new IntersectionObserver(([x]) => { if (!x.isIntersecting) stop(); }).observe(el);
+  }
+  sliders.forEach(([id]) => f.q(`[data-in="${id}"]`).addEventListener('input', (e) => { stop(); s[id] = Number(e.target.value); sync(); }));
   choices.forEach(([id]) => f.all(`[data-${id}]`).forEach(b => b.addEventListener('click', () => { s[id] = b.dataset[id]; sync(); })));
   f.all('[data-preset]').forEach(b => b.addEventListener('click', () => { Object.assign(s, M.presets[Number(b.dataset.preset)][1]); sync(); }));
   sync();

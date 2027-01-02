@@ -80,6 +80,7 @@ bridge Blood pressure also depends on how much fluid you have. Next, see where t
 
 ## The cardiac cycle [S05 p.39–41]
 > Now watch the muscle follow the signal. Valves have no muscles: pressure alone opens and shuts them.
+~body heart
 ~model wiggers
 ~fig l05_cardiac_cycle.jpg | Mechanical events of one beat (S05 p.40)
 - **Diastole**: relax and **fill**, about two thirds of the cycle. **Systole**: contract and **eject**, one third (S05 p.39)
@@ -342,6 +343,7 @@ bridge The lungs adjust pH by moving CO₂. Next, see how they move air in the f
 
 ## Buffers [S08 p.21–26]
 > Your body makes acid all day, yet pH hardly moves. Something soaks it up first.
+~model buffer
 - **Buffer**: resists a change in pH. It takes H⁺ when there is too much and gives H⁺ when there is too little (S08 p.21)
 - **More buffer = more capacity** (S08 p.26)
 - **Protein**: –COO⁻ takes up H⁺, and the amino group releases it (S08 p.24)

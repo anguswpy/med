@@ -11,8 +11,12 @@
 .sec3d figcaption { display: grid; gap: 6px; padding: 12px 14px; font-size: .88rem; color: var(--ink-secondary); text-align: left; }
 .sec3d-foot { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .sec3d-link { padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; } .sec3d-link:hover { text-decoration: underline; }
-@media (max-width: 860px) { .sec3d-tabs button, .sec3d-link { min-height: 44px; } .sec3d-stage { aspect-ratio: 4 / 3.4; } }
-@media print { .sec3d-tabs, .sec3d-foot, .sec3d-open span { display: none; } .sec3d { break-inside: avoid; } }
+.sec3d-foot { align-items: center; } .sec3d-count { color: var(--ink-muted); font-size: .8rem; } .sec3d-text { min-height: 4.6em; }
+.sec3d-next { min-height: 38px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--btn-primary-bg); color: var(--btn-primary-ink); font: 600 .84rem var(--font-sans); cursor: pointer; }
+.scene-pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .scene-pins span { position: absolute; left: 0; top: 0; padding: 3px 8px; border-radius: 7px; background: rgba(8, 13, 19, .84); color: #fff; font: 600 .76rem/1.3 var(--font-sans); white-space: nowrap; }
+.scene-chip { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 8px; background: rgba(8, 13, 19, .84); color: #ffe2a8; font: 600 .84rem var(--font-sans); font-variant-numeric: tabular-nums; pointer-events: none; } .scene-chip[hidden] { display: none; }
+@media (max-width: 860px) { .sec3d-tabs button, .sec3d-link, .sec3d-next { min-height: 44px; } .sec3d-stage { aspect-ratio: 4 / 3.4; } }
+@media print { .sec3d-next, .sec3d-tabs, .sec3d-foot, .sec3d-open span { display: none; } .sec3d { break-inside: avoid; } }
 
 
 /* Loading card */
@@ -106,3 +110,5 @@
   white-space: nowrap;
   box-shadow: var(--shadow-sm);
 }
+.scene-hold { position: absolute; right: 10px; bottom: 10px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: rgba(9, 13, 20, .78); color: #fff; font: 600 13px/1 var(--font-sans, inherit); cursor: pointer; z-index: 3; }
+.scene-hold:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
