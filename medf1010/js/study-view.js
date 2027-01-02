@@ -1,4 +1,5 @@
 // MEDF1010 lecture page: an article with contents on the left, models beside the text they explain
+import { slidesButtonHtml } from '../../shared/js/slides.js';
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { LECTURE_BRIDGES } from '../../shared/js/lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
@@ -110,9 +111,9 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           <h1 class="lec-title">${lec.title}</h1>
           <div class="article-tools">
             <button type="button" class="toc-link" data-toc-open>Contents</button>
+            ${slidesButtonHtml('medf1010', lec.id)}
             <button type="button" id="btn-drill-lec">Practice questions</button>
             <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
-            <button type="button" data-jump="#sec-map">Mind map</button>
             <button type="button" id="btn-export-pdf">Download PDF</button>
           </div>
           <p class="lec-sub">${c.summary || ''}</p>

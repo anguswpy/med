@@ -16,7 +16,7 @@ export const HOOKS = {
     L2: ['In sickle cell disease, how many amino acids are wrong in each β-globin chain?', ['One', 'About twenty', 'Nearly all'], 0, 'One swap, Glu6 to Val, is enough to make hemoglobin stick together.', 7],
     L3: ['Which everyday substance can treat methanol poisoning?', ['Vinegar', 'Ethanol', 'Sugar water'], 1, 'Ethanol takes the enzyme’s attention, so less methanol turns into poison.', 6],
     L4: ['Muscle is full of glycogen. Why can’t it raise your blood glucose?', ['It lacks one enzyme', 'Its glycogen is a different sugar', 'It is too far from the liver'], 0, 'Without glucose-6-phosphatase, the glucose stays trapped in the muscle.', 4],
-    L5: ['The poison DNP burns fuel fast but makes little ATP. Where does the energy go?', ['Into fat', 'Out as heat', 'Into urine'], 1, 'H⁺ leaks back without passing through ATP synthase, so the energy is lost as heat.', 4],
+    L5: ['Cyanide kills within minutes, even with plenty of oxygen in the blood. Why?', ['It uses up the oxygen', 'Cells cannot use the oxygen', 'It bursts red cells'], 1, 'It blocks complex IV, where electrons are handed to O₂. ATP production stops.', 4],
     L6: ['Statins lower LDL in the blood. What do they make liver cells build more of?', ['Cholesterol', 'Bile', 'LDL receptors'], 2, 'A cell short of cholesterol puts out more receptors to catch LDL.', 4],
     L7: ['Which of these slips straight through a cell membrane?', ['Glucose', 'Oxygen', 'Sodium'], 1, 'It is small and nonpolar. The other two need proteins.', 3],
     L8: ['A lysosomal enzyme loses its address tag. Where does it end up?', ['In the lysosome anyway', 'In the nucleus', 'Outside the cell'], 2, 'With no mannose-6-phosphate tag, it is secreted. That is I-cell disease.', 3],

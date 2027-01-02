@@ -19,7 +19,7 @@ export const LEARN_CONCEPTS = [
       source: 'Revision 2026 · Slides 15–16',
       summary: 'Water rapidly translocates H+ via hydrogen-bond proton hopping, while blood pH ~7.4 is stabilized by the open bicarbonate buffer linked to lungs and kidneys.',
       core: 'Proton hopping transfers H+ across the H-bond network faster than Na+ or K+ diffusion (essential in cytosol and mitochondria). Blood H2CO3 equilibrates with a large CO2 gas reserve in lung air spaces, while kidneys reabsorb filtered HCO3- or excrete H+.',
-      mechanism: 'Because CO2 can be blown off by ventilation (respiratory compensation) and HCO3-/H+ adjusted renally (metabolic compensation), the bicarbonate system acts as an open physiological buffer far stronger near pH 7.4 than a closed chemical buffer.',
+      mechanism: 'Because CO2 can be blown off by ventilation (respiratory compensation) and HCO3-/H+ adjusted renally (metabolic compensation), the bicarbonate system acts as an open physiological buffer.',
       links: 'Prerequisite for L6 Diabetic Ketoacidosis (why metabolic acidosis triggers compensatory hyperventilation).',
       traps: 'Do not confuse proton hopping with covalent bond formation or assume water has low ionic conductivity for H+.',
       analogy: 'Like a bucket brigade passing a proton along a line of people instead of one person running the whole distance.',
@@ -60,7 +60,7 @@ export const LEARN_CONCEPTS = [
       traps: 'Muscle glycogen does NOT contribute directly to blood glucose during fasting (only liver glycogen does). Glycogen is not composed of amylose + amylopectin (that is starch).',
       analogy: 'D- and L-glucose are like your left and right hands: mirror images that cannot fit into the same glove.',
       analogyBreak: 'Applies cleanly to chirality, though monosaccharides also undergo ring mutarotation (α/β anomers) in aqueous solution.',
-      clinical: 'Glycogen storage and mobilization differences explain why liver defects cause fasting hypoglycemia whereas muscle glycogen defects cause exercise intolerance/cramps.'
+      clinical: 'Lactose intolerance: with little lactase, colon bacteria ferment lactose, giving gas, cramps and diarrhea.'
     },
     {
       id: 'c_l5_metab', topicId: 'L5', title: 'Krebs Cycle & Oxidative Phosphorylation (ETC)',
@@ -115,11 +115,11 @@ export const LEARN_CONCEPTS = [
       source: 'Revision 2026 · Slides 46–49 & Sample SAQ 2022-23',
       summary: 'DNA polymerase proofreads via 3\'→5\' exonuclease activity; oscillating cyclins activate constant Cdks at cell-cycle checkpoints; apoptosis is programmed and clean whereas necrosis is lytic.',
       core: 'Replication fork synthesizes leading (continuous) and lagging strands; DNA polymerase uses 3\'→5\' exonuclease activity to excise mismatched nucleotides. Cell cycle: G1 → S (DNA replication) → G2 (post-DNA replication, pre-mitosis) → M (mitosis) or G0. Cdks (enzymes) phosphorylate Ser/Thr on target proteins and remain roughly constant in level; Cyclins bind/activate Cdks and fluctuate (G1 cyclins drive G1→S; Mitotic cyclins drive G2→M).',
-      mechanism: 'Periodic synthesis and ubiquitin-mediated destruction of specific cyclins ensures unidirectional progression through checkpoints so DNA replicates once per cycle before mitosis.',
+      mechanism: 'Making and destroying specific cyclins on time ensures unidirectional progression through checkpoints so DNA replicates once per cycle before mitosis.',
       links: 'Links to L8 mitotic spindle drugs and Tutorial 3 (Cell cycle, apoptosis, and cancer).',
       traps: 'zero marks if you mix up Cyclin vs. Cdk! Cdk = constant enzyme (kinase); Cyclin = fluctuating regulatory protein. Also remember 3\'→5\' exonuclease (NOT 5\'→3\') for proofreading.',
       analogy: 'Cdk is a car engine always sitting under the hood (constant level), and Cyclin is the ignition key inserted only when it is time to enter the next phase.',
-      analogyBreak: 'Cdk activation also requires activating phosphorylation and removal of inhibitory phosphates/CKIs, not merely cyclin binding alone.',
+      analogyBreak: 'A key only starts an engine. A cyclin also decides which proteins its Cdk acts on.',
       clinical: 'Loss of cell-cycle checkpoint control or evasion of apoptosis drives oncogenesis; NK cells (L12) induce apoptosis in virus-infected and cancerous cells.'
     },
     {

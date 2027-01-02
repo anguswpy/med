@@ -207,15 +207,6 @@ bridge Oxygen is only half of what cells need. Next, see how food gets in.
 - **Metabolic acidosis** → breathe {{more}} → CO₂ falls. **Metabolic alkalosis** → breathe {{less}} (S10 p.37)
 ? A diabetic patient in ketoacidosis breathes deeply and fast. Why? || The acid stimulates peripheral chemoreceptors. Blowing off CO₂ **raises pH** toward normal.
 
-## Oxygen and hemoglobin (background) [not on these slides]
-> These slides stop at partial pressures, but the curve below explains what blood does with them. It often appears in older notes and papers.
-~model o2
-- Blood carries most O₂ on **hemoglobin**. The curve is **S-shaped** because binding one O₂ helps the next
-- **Flat top**: in the lungs, saturation stays high even if PO₂ falls a little
-- **Steep part**: in tissues, a small fall in PO₂ releases a lot of O₂
-- **Right shift = lets go more easily**: more CO₂, more H⁺, more heat, more 2,3-BPG. This is a working muscle
-? A muscle is hot and acidic. Which way does the curve move, and is that useful? || **Right.** Hemoglobin releases **more O₂** just where it is needed.
-
 map
 Breathing and gas exchange
 # Volumes
@@ -237,7 +228,7 @@ Breathing and gas exchange
 6 | Peripheral sensors | O₂ below 60, and H⁺
 
 @L11
-hook You drink about 2 litres a day. How much fluid passes through your gut daily? | About 2 L | About 5 L | About 10 L | 2 | Your own glands add about 8 L, and nearly all is absorbed again. | 2
+hook You drink about 2 liters a day. How much fluid passes through your gut daily? | About 2 L | About 5 L | About 10 L | 2 | Your own glands add about 8 L, and nearly all is absorbed again. | 2
 bridge Gut hormones are one small part of a much larger system. The last lecture looks at hormones in the whole body.
 
 ## A long tube with helpers [S12 p.4–7]
@@ -254,7 +245,7 @@ bridge Gut hormones are one small part of a much larger system. The last lecture
 - **Mucosa → submucosa → muscularis externa → serosa**. The gut’s own nerves lie in the submucosa and between the muscle layers (S12 p.7)
 ? Which two of the four jobs do hormones control? || **Motility** and **secretion**. Digestion and absorption follow from them.
 
-## Secretion: 8 litres a day [S12 p.8–9]
+## Secretion: 8 liters a day [S12 p.8–9]
 > Digestion needs water, enzymes and the right pH. Your glands supply all three.
 % Daily secretions (S12 p.8)
 | Juice | Volume | pH | Key contents

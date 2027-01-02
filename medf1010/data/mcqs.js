@@ -597,7 +597,7 @@ export const MEDF_MCQS = [
     ppYears: ['20-21 Q8'],
     source: 'Past Paper 2020–21 Q8',
     model: {
-      core: 'Cyclin levels oscillate via periodic synthesis and ubiquitin-proteasome degradation, whereas Cdk enzyme levels remain relatively constant.',
+      core: 'Cyclin levels oscillate via being made and destroyed each cycle, whereas Cdk enzyme levels remain relatively constant.',
       mechanism: 'Cyclin binding activates Cdk, which phosphorylates Ser/Thr residues on target proteins to drive phase transitions.'
     }
   },
@@ -833,24 +833,6 @@ export const MEDF_MCQS = [
     model: {
       core: 'Vitamin K-dependent γ-carboxylation allows clotting factors II, VII, IX, and X to bind Ca2+ on phospholipid surfaces.',
       mechanism: 'Warfarin antagonizes Vitamin K recycling, inhibiting synthesis of active clotting factors.'
-    }
-  },
-  {
-    id: 'MEDF-MCQ-49',
-    topicId: 'L11',
-    prompt: 'Deficiency of Vitamin C (ascorbic acid) causes scurvy (bleeding gums and poor wound healing) primarily because it is required for:',
-    options: [
-      'iodination of thyroglobulin.',
-      'hydroxylation of proline and lysine residues during collagen synthesis.',
-      'γ-carboxylation of prothrombin.',
-      'synthesis of rhodopsin in retinal rods.',
-      'DNA thymidine methylation.'
-    ],
-    answer: 1,
-    source: '10 Slides · L11',
-    model: {
-      core: 'Vitamin C keeps prolyl and lysyl hydroxylases active (iron in Fe2+ state) to stabilize the collagen triple helix.',
-      mechanism: 'Defective collagen weakens capillary walls and connective tissue.'
     }
   },
   {
@@ -1211,7 +1193,7 @@ export const MEDF_MCQS = [
     source: '2024–25 Final Q9',
     model: {
       core: 'PFK-1 converts fructose-6-phosphate to fructose-1,6-bisphosphate, consuming 1 ATP and committing glucose to glycolysis.',
-      mechanism: 'Activated by AMP and fructose-2,6-bisphosphate; inhibited by ATP and citrate.'
+      mechanism: 'It uses the second ATP of the investment phase.'
     }
   },
   {
@@ -1318,7 +1300,7 @@ export const MEDF_MCQS = [
     answer: 1,
     source: '2024–25 Final Q35',
     model: {
-      core: 'Cytochrome c leaks through BAX/BAK pores in the outer mitochondrial membrane, binds Apaf-1 to form the apoptosome, and activates initiator caspase-9.',
+      core: 'Cytochrome c leaves the mitochondria, binds Apaf-1 to form the apoptosome, and activates initiator caspase-9.',
       mechanism: 'Fas ligand, death receptors, and caspase-8 belong to the extrinsic apoptosis pathway.'
     }
   },

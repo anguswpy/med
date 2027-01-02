@@ -21,3 +21,7 @@
 .slide-view:focus { outline: none; }
 .sv-foot [data-d="1"] { margin-left: auto; }
 .sv-cited:empty { display: none; }
+
+.sv-decks { display: flex; gap: 4px; overflow-x: auto; padding: 0 10px 6px; scrollbar-width: none; }
+.slide-view .sv-decks button { color: var(--ink-secondary); } .slide-view .sv-decks [aria-current] { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink-primary); }
+.sv-range { width: calc(100% - 28px); height: 32px; margin: 4px 14px 0; flex: none; accent-color: var(--accent); }

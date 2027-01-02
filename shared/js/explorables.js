@@ -435,8 +435,8 @@ function cycle(el) {
     f.all('[data-ph]').forEach(r => r.classList.toggle('is-on', Number(r.dataset.ph) === i));
     f.q('[data-out="t"]').textContent = p[0];
     f.read.innerHTML = bad && t >= 0.45
-      ? '<p><strong>Held at the G₁/S checkpoint.</strong> Damage activates <strong>p53</strong>, which switches on <strong>p21</strong>. p21 inhibits cyclin–CDK, so Rb keeps hold of E2F and S phase cannot start.</p><p>If the damage cannot be repaired, p53 triggers apoptosis.</p>'
-      : `<p>${p[3]}</p>${facts([['DNA', `${r1(dna(now))}× ${i === 1 ? '(rising)' : ''}`], ['Driver', i === 0 ? 'Cyclin–CDK phosphorylates Rb → E2F is released → S-phase genes' : i === 1 ? 'S-phase genes are on' : 'Cyclin B activates CDK1'], ...(p[4] ? [['Checkpoint', p[4]]] : [])])}
+      ? '<p><strong>Held at the G₁/S checkpoint.</strong> The DNA is damaged, so the cell does not enter S phase.</p><p>If the damage cannot be repaired, the cell goes into <strong>apoptosis</strong>.</p>'
+      : `<p>${p[3]}</p>${facts([['DNA', `${r1(dna(now))}× ${i === 1 ? '(rising)' : ''}`], ['Driver', i === 0 ? 'G₁ cyclin + Cdk' : i === 1 ? 'DNA polymerase copies the DNA' : 'Mitotic cyclin + Cdk'], ...(p[4] ? [['Checkpoint', p[4]]] : [])])}
          <p>CDK is always there. It works only when a <strong>cyclin</strong> is present, and cyclins are made and destroyed on time.</p>`;
   };
   f.all('[data-d]').forEach(b => b.addEventListener('click', () => { bad = b.dataset.d === 'bad'; if (bad && Number(inp.value) < 45) inp.value = 60; draw(); }));

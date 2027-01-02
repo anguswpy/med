@@ -1550,98 +1550,17 @@ html:not(.dark) .figure-tile img[src*="m01_frameworks"] {
 .learn-vocab-item strong {
   color: var(--ink-primary);
 }
-.learn-roadmap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
-  color: var(--ink-secondary);
-}
-.learn-roadmap-step {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-weight: 600;
-}
-.learn-roadmap-arr {
-  color: var(--ink-muted);
-  font-weight: 600;
-}
-
-/* Nested IB / DSE High-School Biology Bridge inside Learn from Zero */
-.learn-bio-bridge {
-  margin-top: 12px;
-  border: 1px solid color-mix(in srgb, var(--sage) 32%, var(--border-rule));
-  border-radius: 9px;
-  background: var(--bg-ground);
-  overflow: hidden;
-}
-.learn-bio-bridge summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 12px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-.learn-bio-bridge summary::-webkit-details-marker { display: none; }
-.learn-bio-bridge summary:hover {
-  background: color-mix(in srgb, var(--sage-soft) 55%, transparent);
-}
-.learn-bio-bridge summary:focus-visible {
-  outline: 2px solid var(--sage);
-  outline-offset: -2px;
-}
-.learn-bio-tag {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--sage-soft);
-  color: var(--sage);
-  white-space: nowrap;
-}
-.learn-bio-bridge[open] > summary .deep-dive-chev {
-  transform: rotate(180deg);
-}
-.learn-bio-body {
-  padding: 4px 14px 12px;
-  border-top: 1px solid color-mix(in srgb, var(--sage) 20%, var(--border-rule));
-}
-.learn-bio-list {
-  margin: 8px 0 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 6px;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-.learn-bio-list strong {
-  color: var(--ink-primary);
-}
-.learn-bio-list code {
-  font-family: var(--font-mono);
-  font-size: 0.8em;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--bg-sheet);
-  border: 1px solid var(--border-rule);
-  color: var(--ink-primary);
-}
+/* From IB / DSE Bio */
+.bio-check > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; list-style: none; line-height: 1.5; }
+.bio-check > summary::-webkit-details-marker { display: none; }
+.bio-check > summary span { text-decoration: underline; text-decoration-color: var(--border-rule); text-underline-offset: 4px; }
+.bio-check > p { margin: 2px 0 10px; line-height: 1.6; }
+.bio-skip { color: var(--ink-muted); }
+.bio-list { margin: 8px 0 0; display: grid; gap: 14px; }
+.bio-list dt { font-weight: 700; }
+.bio-list dd { margin: 0; display: grid; grid-template-columns: 5.6em 1fr; gap: 10px; line-height: 1.55; }
+.bio-list dd a { padding: 6px 0; margin: -3px 0; }
+.bio-k { color: var(--ink-muted); font-size: .88em; line-height: 1.75; }
 
 /* Hub Polish: Accent Hairline, Term Filter Bar & Compact Card Mastery */
 .course-feature-card[style*="--card-accent"] {

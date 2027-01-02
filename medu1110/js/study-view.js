@@ -1,4 +1,5 @@
 // MEDU1110 lecture page: an article with contents on the left, figures beside the text they explain
+import { slidesButtonHtml } from '../../shared/js/slides.js';
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { LECTURE_BRIDGES } from '../../shared/js/lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
@@ -99,11 +100,11 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           <h1 class="lec-title">${unit.title}</h1>
           <div class="article-tools">
             <button type="button" class="toc-link" data-toc-open>Contents</button>
+            ${slidesButtonHtml('medu1110', unit.id)}
             <button type="button" id="btn-quiz-unit">Practice questions</button>
             <button type="button" id="btn-tour">Guided 3D tour</button>
             ${split3dTool ? `<button type="button" id="btn-split-3d">3D body</button>` : ''}
             <button type="button" id="btn-blur-toggle">${recallHide ? 'Show key terms' : 'Hide key terms'}</button>
-            <button type="button" data-jump="#sec-map">Mind map</button>
             <button type="button" id="btn-export-pdf">Download PDF</button>
           </div>
           <p class="lec-sub">${unit.tagline || ''}</p>

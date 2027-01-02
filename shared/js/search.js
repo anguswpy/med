@@ -42,7 +42,7 @@ export function initCommandPalette(currentCourseId = 'all') {
     <div class="di-content">
       <div class="cmd-input-row">
         <span style="display:inline-flex;color:var(--ink-secondary)">${ICONS.search}</span>
-        <input id="di-input" class="cmd-input" type="search" placeholder="Search lectures, 3D models, anatomy structures, SAQs…" autocomplete="off" />
+        <input id="di-input" class="cmd-input" type="search" placeholder="Search lectures, models, structures, questions" autocomplete="off" />
         <span class="kbd-hint">ESC</span>
       </div>
       <div class="cmd-filters">
@@ -187,6 +187,9 @@ function saveRecentSearch(q) {
     `).join('');
   }
 
+  // The search box grows out of the center bar and shrinks back into it
+  const bar = () => document.querySelector('.med-topbar-center');
+
   function open() {
     if (isOpen) return;
     isOpen = true;
@@ -195,7 +198,7 @@ function saveRecentSearch(q) {
     document.getElementById('course-pill-btn')?.setAttribute('aria-expanded', 'false');
     document.getElementById('settings-open-btn')?.setAttribute('aria-expanded', 'false');
 
-    const trigger = document.getElementById('cmd-open-btn');
+    const trigger = bar();
     island.classList.add('is-morphing');
     if (trigger) {
       const r = trigger.getBoundingClientRect();
@@ -204,7 +207,7 @@ function saveRecentSearch(q) {
       island.style.left = `${r.left}px`;
       island.style.width = `${r.width}px`;
       island.style.maxHeight = `${r.height}px`;
-      island.style.borderRadius = '999px';
+      island.style.borderRadius = getComputedStyle(trigger).borderRadius;
       island.style.opacity = '1';
       island.style.pointerEvents = 'auto';
       trigger.style.visibility = 'hidden';
@@ -216,7 +219,7 @@ function saveRecentSearch(q) {
 
     const targetW = Math.min(640, window.innerWidth - 24);
     island.style.transition = '';
-    island.style.top = '12px';
+    island.style.top = `${Math.max(8, Math.round(trigger?.getBoundingClientRect().top ?? 12))}px`;
     island.style.left = `${Math.round((window.innerWidth - targetW) / 2)}px`;
     island.style.width = `${targetW}px`;
     island.style.maxHeight = '74vh';
@@ -234,21 +237,21 @@ function saveRecentSearch(q) {
     input.blur();
     backdrop.classList.remove('is-open');
     island.classList.remove('is-open');
-    const trigger = document.getElementById('cmd-open-btn');
+    const trigger = bar();
     if (trigger) {
       const r = trigger.getBoundingClientRect();
       island.style.top = `${r.top}px`;
       island.style.left = `${r.left}px`;
       island.style.width = `${r.width}px`;
       island.style.maxHeight = `${r.height}px`;
-      island.style.borderRadius = '999px';
+      island.style.borderRadius = getComputedStyle(trigger).borderRadius;
       setTimeout(() => {
         if (!isOpen) {
           island.style.opacity = '0';
           island.style.pointerEvents = 'none';
           island.classList.remove('is-morphing');
           trigger.style.visibility = '';
-          if (restoreFocus) trigger.focus({ preventScroll: true });
+          if (restoreFocus) document.getElementById('cmd-open-btn')?.focus({ preventScroll: true });
         }
       }, 280);
     } else {

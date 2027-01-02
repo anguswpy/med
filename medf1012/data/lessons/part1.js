@@ -92,7 +92,7 @@ bridge One neuron can now send a signal. Next, see how thousands of signals are 
 ? Why can’t a spike be half size? || Past threshold, **positive feedback** opens Na⁺ channels until the full spike is reached. Below it, nothing fires.
 
 ## Travelling along the axon [S01 p.38–39]
-> The spike starts at the hillock but is needed at the far end, maybe a metre away. It is copied from one patch of membrane to the next.
+> The spike starts at the hillock but is needed at the far end, maybe a meter away. It is copied from one patch of membrane to the next.
 ~scene axon
 - Na⁺ entering one patch spreads and **depolarizes the next patch**, which fires its own full spike (S01 p.38)
 - **One way only**: Na⁺ channels behind the spike are {{inactivated}}, so it cannot go back (S01 p.38)

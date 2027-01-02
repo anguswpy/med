@@ -143,7 +143,7 @@ bridge You can predict where water goes. Next, see how the kidneys, hormones and
 ### Blood terms
 - **Plasma**: blood without cells. **Serum**: plasma without {{clotting proteins}} (S06 p.18)
 - **Plasma volume = blood volume × (1 − hematocrit)**. 5.5 L at 45% → about 3.0 L (S06 p.19)
-? How many litres of water does a 60 kg man have in his cells and outside them? || Inside: 40% = **24 L**. Outside: 20% = **12 L**. Total 36 L.
+? How many liters of water does a 60 kg man have in his cells and outside them? || Inside: 40% = **24 L**. Outside: 20% = **12 L**. Total 36 L.
 
 ## Osmosis: water follows solute [S06 p.20–28]
 > Nothing pumps water directly. To move water, the body moves salt and lets the water follow.
@@ -162,7 +162,7 @@ bridge You can predict where water goes. Next, see how the kidneys, hormones and
 - **1 mM glucose = 1 mOsm/L. 1 mM NaCl = {{2 mOsm/L}}**, because it splits into two ions (S06 p.31)
 - **Normal plasma**: 285–295 mOsm/L, often rounded to **300** (S06 p.31)
 - **Quick estimate**: {{2 × [Na⁺]}}. Fuller: 2 × [Na⁺] + [glucose] + [urea] (S06 p.35)
-- **Osmolality**: per kg of solvent instead of per litre. Nearly the same number in the body (S06 p.33)
+- **Osmolality**: per kg of solvent instead of per liter. Nearly the same number in the body (S06 p.33)
 ? Plasma Na⁺ is 140 mM. Estimate the osmolarity. || 2 × 140 = **280 mOsm/L**, a little more once glucose and urea are added.
 
 ## Tonicity: what happens to the cell [S06 p.36–38]
@@ -265,12 +265,15 @@ bridge The kidneys balance water and salt, and they also balance acid. Next, see
 | Effect on osmolarity | Lowers it | Little change
 ? An ACE inhibitor treats high blood pressure. Which two effects does it remove? || Less angiotensin II → less **vasoconstriction**, and less **aldosterone** → less Na⁺ and water kept.
 
-## Filtration in the glomerulus (background) [not on these slides]
-> These slides start after filtration, but the rest makes more sense if you have seen it once. Use the model, then move on.
+## Filtration in the glomerulus [asked in 2024–25 and 2025–26 finals]
+> The slides start after filtration, but the 2024–25 and 2025–26 finals asked about it, so learn these few lines.
 ~model gfr
 - **GFR**: fluid filtered per minute by all nephrons, about **125 mL/min**
 - **Afferent arteriole** brings blood in. Constrict it → pressure inside falls → GFR {{falls}}
 - **Efferent arteriole** takes blood out. Constrict it → pressure builds → GFR {{rises}}. Angiotensin II does this
+- **Tubuloglomerular feedback**: blood flow and filtration rise → more NaCl reaches the distal tubule → the afferent arteriole {{constricts}} → flow returns to normal
+- **What gets through**: water and small molecules. Almost no {{protein}}
+- **Glucose in urine** starts when GFR × plasma glucose is more than the tubule can carry back. With GFR 50 mL/min and a limit of 150 mg/min: 150 ÷ 50 = **3 mg/mL**
 ? Which arteriole would you squeeze to keep GFR up when blood pressure falls? || The **efferent** one. It holds pressure inside the glomerulus.
 
 ## Starling forces at the capillary [S07 p.22–29]

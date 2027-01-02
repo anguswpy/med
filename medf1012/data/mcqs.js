@@ -148,20 +148,6 @@ export const MCQS = [
     explain: 'Surfactant molecules pack more densely in smaller alveoli, lowering surface tension T more sharply there and equalizing collapsing pressure across sizes.'
   },
   {
-    id: 'f12-q22', topicId: 'L10', pastPaper: true, source: 'T04 Respiratory',
-    stem: 'Which condition causes a RIGHT shift (increased P50) of the oxyhemoglobin dissociation curve?',
-    options: ['Decreased temperature (hypothermia)', 'Fetal hemoglobin (HbF)', 'Acute metabolic acidosis (↓pH) & ↑2,3-BPG', 'Carbon monoxide (CO) poisoning'],
-    answer: 2,
-    explain: 'CADET, face Right: ↑CO₂, ↑Acid (↓pH), ↑2,3-BPG, ↑Exercise, ↑Temperature all decrease Hb O₂ affinity (↑P50) to promote O₂ unloading in tissues.'
-  },
-  {
-    id: 'f12-q23', topicId: 'L10', pastPaper: false, source: 'Mock',
-    stem: 'What fraction of total blood CO₂ is transported in the form of bicarbonate (HCO₃⁻)?',
-    options: ['~7–10%', '~20–23%', '~50%', '~70%'],
-    answer: 3,
-    explain: 'Roughly 70% of CO₂ is converted by RBC carbonic anhydrase into H⁺ + HCO₃⁻ (exported via chloride shift band 3).'
-  },
-  {
     id: 'f12-q24', topicId: 'L11', pastPaper: true, source: 'PP Style',
     stem: 'Which hormone is released by duodenal S cells in response to acidic chyme and stimulates pancreatic HCO₃⁻ secretion?',
     options: ['Gastrin', 'CCK', 'Secretin', 'Somatostatin'],

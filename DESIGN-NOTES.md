@@ -40,3 +40,9 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 - `play: ['sliderId', seconds, 'label']` on a model adds a Play/Pause button that moves that slider.
 - `beat` and `tags` on a body view open the cut heart and loop one phase (`medu1110/js/heart-steps.js`).
 - Model colors: use `--bg-sheet` as the ground. Keep a figure only if it teaches something the text cannot.
+
+## Lecture extras added in v27
+- "From IB / DSE Bio": text in `shared/js/bio-bridge.js` (one line per idea: school, what is new, note section number). Update the number if sections are reordered.
+- "Slides" button: `shared/js/slides.js`. It appears when `slides/index.js` has a deck for the lecture. Build decks with `scripts/build-slides.py <course>`.
+- The key notes and lecture slides set the syllabus. Leave out material found only in older notes.
+- Bullets: capital first letter, no closing full stop. `tidy()` in `shared/js/split-note.js` applies this when drawing.

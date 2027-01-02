@@ -42,6 +42,12 @@ function parts(body) {
   return k.length > 2 && k.every(named) ? k : null;
 }
 
+// Split lines read as a list: each starts with a capital and drops its closing mark.
+// Names that must stay lowercase (pH, mRNA, cAMP, α-, cis-, p53) are left alone.
+export const tidy = (x) => x.trim()
+  .replace(/^((?:\*\*|\{\{)*)(?!(?:cis|trans|vs|mm|kg|mL|t|i|d|x|n|p|k)\b)([a-z])(?=[a-z]*(?:[\s,:;'’*}.\/()-]|$))/, (_, b, c) => b + c.toUpperCase())
+  .replace(/[;,]$/, '').replace(/([^.]{3})\.((?:\*\*|\}\})*)(\s*\([^()]*\))?\.?$/, '$1$2$3').replace(/(\((?:S\d|Key|Midterm|p\.)[^()]*\))\.$/, '$1');
+
 export function splitNote(raw) {
   const text = String(raw || '').trim();
   const [, main, cite = ''] = text.match(/^(.*?)(\s*\([^()]*(?:S\d{2}|p\.\s?\d)[^()]*\)\.?)?$/s) || [, text];
@@ -58,7 +64,7 @@ export function splitNote(raw) {
   if (!list || list.some(x => bare(x).length < 4)) return null;
   // "Acidemia: ...; alkalemia: ..." names equals, so they become neighbours instead of parent and child
   const chunks = cut(main, sentence).length > 1 ? cut(main, sentence) : cut(main, semi);
-  if (chunks.length > 1 && chunks.every(titled)) return { rows: chunks, cite: cite.trim() };
+  if (chunks.length > 1 && chunks.every(titled)) return { rows: chunks.map(tidy), cite: cite.trim() };
   if (list.length < 2 && bare(main).length < 140) return null;
-  return { head, subs: list.map(x => x.replace(/([^.]{3})\.$/, '$1')), cite: cite.trim() };
+  return { head, subs: list.map(tidy), cite: cite.trim() };
 }

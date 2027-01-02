@@ -354,7 +354,7 @@ export const MODELS = {
       const D = { n: [5, 0.8, 1.2, 'Healthy', 'Most of the air is out within one second.'], o: [3.6, 0.5, 3, 'Obstructive (asthma, COPD)', 'Narrow airways let air out <strong>slowly</strong>. Air is trapped, so residual volume rises.'], r: [3, 0.87, 0.8, 'Restrictive (fibrosis)', 'Stiff lungs <strong>hold less</strong>, but airways are open. FEV₁ and FVC fall together, so the ratio stays normal or rises.'] };
       const p = plot(0, 6, 0, 5.5, [40, 16, 236, 236]), f = (k) => (t) => D[k][0] * (1 - Math.exp(t * Math.log(1 - D[k][1]))), [fvc, ra, rv, , say] = D[s.d], f1 = fvc * ra, Y = (v) => 236 - v * 33;
       return {
-        svg: `${p.axes([0, 1, 2, 4, 6], [1, 3, 5], 'seconds', 'litres breathed out')}${s.d === 'n' ? '' : line(p.fn(f('n')), 'var(--ink-muted)', 1.5, '4 4')}${line(p.fn(f(s.d)))}
+        svg: `${p.axes([0, 1, 2, 4, 6], [1, 3, 5], 'seconds', 'liters breathed out')}${s.d === 'n' ? '' : line(p.fn(f('n')), 'var(--ink-muted)', 1.5, '4 4')}${line(p.fn(f(s.d)))}
           <path class="xp-gate" d="M${p.X(1)} 236V${p.Y(f1)}H40"/><circle cx="${p.X(1)}" cy="${p.Y(f1)}" r="6" fill="var(--ochre)"/>${txt(p.X(1) + 10, p.Y(f1) + 14, 'FEV₁', 'xp-small xp-strong')}
           ${box(266, Y(rv), 70, rv * 33, 'var(--red)')}${box(266, Y(rv + fvc), 70, fvc * 33, 'var(--accent)')}${txt(301, Y(rv / 2) + 4, `RV ${n1(rv)}`, 'xp-small', 'middle')}${txt(301, Y(rv + fvc / 2) + 4, `FVC ${n1(fvc)}`, 'xp-small', 'middle')}${txt(301, 252, 'lung size (L)', 'xp-small', 'middle')}`,
         read: `${facts([['FEV₁', `${n1(f1)} L`], ['FVC', `${n1(fvc)} L`], ['FEV₁ ÷ FVC', `<strong>${n0(ra * 100)}%</strong>`]])}<p>${say}</p>${s.d === 'n' ? '' : '<p class="xp-key"><i class="is-dash"></i>healthy trace</p>'}`
@@ -362,23 +362,6 @@ export const MODELS = {
     }
   },
 
-  o2: {
-    no: '10', title: 'How much oxygen does blood let go?', h: 290,
-    task: 'Make the muscle hot and acidic. How much more oxygen is unloaded?',
-    presets: [['At rest', { ph: 7.4, t: 37, d: 5, pt: 40 }], ['Working muscle', { ph: 7.2, t: 39.5, d: 5, pt: 25 }], ['High altitude, days', { ph: 7.44, t: 37, d: 8, pt: 40 }], ['Stored blood', { ph: 7.4, t: 37, d: 1, pt: 40 }]],
-    sliders: [['ph', 'pH of the blood', 7, 7.7, 0.02, v => v.toFixed(2)], ['t', 'Temperature', 33, 42, 0.5, v => `${v} °C`], ['d', '2,3-BPG', 0, 10, 1, v => `${v} mM`], ['pt', 'PO₂ in the tissue', 10, 60, 1, v => `${v} mmHg`]],
-    start: { ph: 7.4, t: 37, d: 5, pt: 40 },
-    draw(s) {
-      const p50 = 26.8 * 10 ** (0.48 * (7.4 - s.ph) + 0.024 * (s.t - 37)) * (1 + 0.065 * (s.d - 5)), sat = (q) => (100 * q ** 2.7) / (q ** 2.7 + p50 ** 2.7), base = (q) => (100 * q ** 2.7) / (q ** 2.7 + 26.8 ** 2.7);
-      const p = plot(0, 105, 0, 105, [44, 14, 350, 238]), a = sat(100), v = sat(s.pt), dir = p50 > 27.3 ? 'right' : p50 < 26.3 ? 'left' : '';
-      return {
-        svg: `${p.axes([0, 20, 40, 60, 80, 100], [25, 50, 75, 100], 'PO₂ (mmHg)', '')}${txt(50, 12, '% of hemoglobin carrying O₂', 'xp-small')}<rect x="${p.X(s.pt)}" y="${p.Y(a)}" width="${p.X(100) - p.X(s.pt)}" height="${p.Y(v) - p.Y(a)}" fill="var(--red)" opacity=".14"/>
-          ${line(p.fn(base), 'var(--ink-muted)', 1.5, '4 4')}${line(p.fn(sat))}<circle cx="${p.X(100)}" cy="${p.Y(a)}" r="6" fill="var(--red)"/><circle cx="${p.X(s.pt)}" cy="${p.Y(v)}" r="6" fill="var(--blue)"/>
-          ${txt(p.X(100), p.Y(a) + 20, 'lungs', 'xp-small', 'middle')}${txt(p.X(s.pt) + 10, p.Y(v) + 15, 'tissue', 'xp-small')}${txt(p.X(100) - 6, p.Y((a + v) / 2) + 14, 'unloaded', 'xp-small is-on', 'end')}`,
-        read: `${facts([['P50', `${n0(p50)} mmHg`], ['O₂ unloaded', `<strong>${n0(a - v)}%</strong> of the load`]])}<p>${dir === 'right' ? 'The curve moved <strong>right</strong>: hemoglobin holds O₂ less tightly and gives more to the tissue. CO₂, acid, 2,3-BPG and heat all do this.' : dir === 'left' ? 'The curve moved <strong>left</strong>: hemoglobin holds on more tightly and gives up less.' : 'P50 is the PO₂ at which half the hemoglobin is full. A higher P50 means looser binding.'}</p>`
-      };
-    }
-  },
 
   gi: {
     no: '11', title: 'Which hormone answers this meal?', h: 300,

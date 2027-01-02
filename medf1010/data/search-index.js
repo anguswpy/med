@@ -39,13 +39,13 @@ export const SEARCH_ITEMS = [
       href: `/medf1010/#lecture/${l.id}`
     };
   }),
-  { course: 'medf1010', kind: 'Figure', badge: 'L01 · Figure', title: 'Blood buffer see-saw', sub: 'Bicarbonate, CO₂ and compensation', keywords: 'acidosis alkalosis henderson hasselbalch ph', href: '/medf1010/#lecture/L1/note-5' },
+  { course: 'medf1010', kind: 'Figure', badge: 'L01 · Figure', title: 'Blood buffer see-saw', sub: 'Bicarbonate, CO₂ and compensation', keywords: 'acidosis alkalosis bicarbonate ph', href: '/medf1010/#lecture/L1/note-5' },
   { course: 'medf1010', kind: 'Figure', badge: 'L03 · Figure', title: 'Enzyme inhibitor graph', sub: 'Competitive vs non-competitive', keywords: 'km vmax lineweaver burk statin', href: '/medf1010/#lecture/L3/note-5' },
-  { course: 'medf1010', kind: 'Figure', badge: 'L05 · Figure', title: 'Poison the electron transport chain', sub: 'Cyanide, oligomycin, uncouplers', keywords: 'etc atp synthase dnp rotenone', href: '/medf1010/#lecture/L5/note-4' },
+  { course: 'medf1010', kind: 'Figure', badge: 'L05 · Figure', title: 'Electron transport chain and cyanide', sub: 'What stops when complex IV is blocked', keywords: 'etc atp synthase cyanide', href: '/medf1010/#lecture/L5/note-4' },
   { course: 'medf1010', kind: 'Figure', badge: 'L05 · Figure', title: 'Fed, fasting and starving', sub: 'Which fuel each organ uses', keywords: 'insulin glucagon ketone gluconeogenesis', href: '/medf1010/#lecture/L5/note-7' },
-  { course: 'medf1010', kind: 'Figure', badge: 'L06 · Figure', title: 'Lipoprotein carriers', sub: 'Chylomicron, VLDL, LDL, HDL', keywords: 'hypercholesterolemia ldl receptor statin pcsk9 apob', href: '/medf1010/#lecture/L6/note-4' },
+  { course: 'medf1010', kind: 'Figure', badge: 'L06 · Figure', title: 'Lipoprotein carriers', sub: 'Chylomicron, VLDL, LDL, HDL', keywords: 'hypercholesterolemia ldl receptor statin', href: '/medf1010/#lecture/L6/note-4' },
   { course: 'medf1010', kind: 'Figure', badge: 'L08 · Figure', title: 'Protein sorting tags', sub: 'Signal peptide, M6P and I-cell disease', keywords: 'secretory lysosome golgi', href: '/medf1010/#lecture/L8/note-3' },
-  { course: 'medf1010', kind: 'Figure', badge: 'L10 · Figure', title: 'Signalling cascade off-switches', sub: 'G protein, cAMP and PDE', keywords: 'gpcr cholera caffeine', href: '/medf1010/#lecture/L10/note-9' },
+  { course: 'medf1010', kind: 'Figure', badge: 'L10 · Figure', title: 'Signalling cascade off-switches', sub: 'G protein and cAMP', keywords: 'gpcr cholera caffeine', href: '/medf1010/#lecture/L10/note-9' },
   { course: 'medf1010', kind: 'Figure', badge: 'L11 · Figure', title: 'Hepcidin iron gate', sub: 'Ferroportin and iron overload', keywords: 'hemochromatosis anemia', href: '/medf1010/#lecture/L11/note-7' },
   { course: 'medf1010', kind: 'Figure', badge: 'L12 · Figure', title: 'Clotting cascade', sub: 'Remove a factor and see what fails', keywords: 'hemophilia fibrin thrombin aptt pt', href: '/medf1010/#lecture/L12/note-5' }
 ];

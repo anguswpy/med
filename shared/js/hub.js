@@ -37,7 +37,7 @@ function renderCourseCard(c) {
     if (st.mistakes > topMistakeCount) { topMistakeCount = st.mistakes; topMistakeCourse = c; }
   }
   const masteryPct = seen > 0 ? Math.min(100, Math.round((st.mastered / seen) * 100)) : 0;
-  const sec = c.secondaryAction || { hash: '#study', label: 'Lectures & Labs' };
+  const sec = c.secondaryAction || { hash: '#study', label: 'Lectures' };
   return `
     <article class="course-feature-card" data-course="${c.id}" style="--card-accent:${c.accent}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">

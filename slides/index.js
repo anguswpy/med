@@ -217,6 +217,82 @@ export const SLIDES = {
   "medu1140/M7-tut": [
    "Confidentiality vs Right to Know",
    14
+  ],
+  "medf1041/L1-1": [
+   "Introduction to Interprofessional Healthcare I",
+   37
+  ],
+  "medf1041/L1-2": [
+   "Professionalism and Patient Complexity",
+   33
+  ],
+  "medf1041/L1-3": [
+   "Public Health Professionals",
+   56
+  ],
+  "medf1041/L2-1": [
+   "Communication Etiquette and Team Building",
+   63
+  ],
+  "medf1041/L3-1": [
+   "Communicating with Healthcare Professionals",
+   58
+  ],
+  "medf1041/L4-1": [
+   "Vital Signs Lecture Notes",
+   98
+  ],
+  "medf1041/L4-2": [
+   "Vital Signs e-Learning",
+   24
+  ],
+  "medf1041/L5-1": [
+   "Care Transition & Interprofessional Care",
+   28
+  ],
+  "medf1041/L5-2": [
+   "Medication Safety",
+   25
+  ],
+  "medf1041/L5-3": [
+   "TCM Practice, Training, Accreditation and Regulation in Hong Kong",
+   27
+  ],
+  "medf1041/L6-1": [
+   "Aseptic Technique and Wound Dressing",
+   64
+  ],
+  "medf1041/L6-2": [
+   "Wound Assessment e-Learning",
+   17
+  ],
+  "medf1041/L7-1": [
+   "CPR e-Learning",
+   11
+  ],
+  "medf1041/L7-2": [
+   "CPR",
+   46
+  ],
+  "medf1041/L8-1": [
+   "Allied Health Professionals I",
+   32
+  ],
+  "medf1041/L8-2": [
+   "Allied Health Professionals II",
+   22
+  ],
+  "medf1041/L8-3": [
+   "Advanced Therapy",
+   14
+  ],
+  "medf1041/L8-4": [
+   "Dietitian",
+   27
+  ],
+  "medf1041/L8-5": [
+   "Occupational Therapy",
+   22
   ]
  }
 };

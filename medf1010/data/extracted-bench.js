@@ -1497,8 +1497,7 @@ export const BASE_ITEMS = [
     ],
     "model": {
       "core": "ETC: NADH/FADH2 oxidized at Complex I/II → CoQ reduced (NAD+/FAD regenerated) → Cytochrome c reduced (Fe3+→Fe2+) → O2 reduced to H2O. Complexes I, III, and IV pump H+ from matrix to intermembrane space. Krebs per turn: 3 NADH, 1 FADH2, 1 ATP. Anabolic reducing power = NADPH.",
-      "mechanism": "Because FADH2 enters at Complex II (bypassing Complex I H+ pumping), FADH2 yields less ATP per molecule than NADH.",
-      "clinical": "Uncouplers dissipate the proton gradient as heat rather than ATP."
+      "mechanism": "Because FADH2 enters at Complex II (bypassing Complex I H+ pumping), FADH2 yields less ATP per molecule than NADH."
     }
   },
   {
@@ -4898,7 +4897,6 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "Statins competitively inhibit HMG-CoA reductase (↑apparent Km, unchanged Vmax). Because statins have nanomolar affinity (much tighter than HMG-CoA), they effectively suppress hepatic cholesterol synthesis.",
-      "mechanism": "Lower hepatic cholesterol activates SREBP, upregulating LDL receptors on hepatocytes.",
       "clinical": "Direct link to MEDF1010 2025-26 Final Exam SAQ1 (Familial Hypercholesterolemia)."
     }
   },
@@ -6543,51 +6541,6 @@ export const BASE_ITEMS = [
     }
   },
   {
-    "id": "q_l6_09",
-    "topicId": "L6",
-    "mode": "apply",
-    "type": "free_recall",
-    "highYield": false,
-    "isSaq": false,
-    "prereqId": null,
-    "source": "06 Slides (pp. 25, 26) · 06 Key Notes (p. 2)",
-    "prompt": "PERTURBATION: A newborn has a genetic deficiency in Carnitine Palmitoyltransferase I (CPT-1), blocking long-chain fatty acyl-CoA entry into mitochondria. Predict the metabolic state during prolonged fasting (blood glucose, ketone bodies, and lipid accumulation).",
-    "placeholder": "Explain clearly from memory (mechanism, key molecules, and causal link)...",
-    "conceptUnits": [
-      {
-        "id": "u0",
-        "label": "Long-chain fatty acids cannot enter mitochondria for β-oxidation → impaired ATP & Acetyl-CoA generation",
-        "groups": [
-          [
-            "beta-oxidation",
-            "mitochondria",
-            "cannot enter",
-            "acetyl-coa"
-          ]
-        ]
-      },
-      {
-        "id": "u1",
-        "label": "Leads to hypoketotic hypoglycemia (low glucose AND low ketones) plus lipid droplet accumulation",
-        "groups": [
-          [
-            "hypoketotic",
-            "hypoglycemia",
-            "low ketone",
-            "low glucose",
-            "accumulat"
-          ]
-        ]
-      }
-    ],
-    "misconceptions": [],
-    "model": {
-      "core": "Without CPT-1, long-chain fatty acids cannot enter mitochondria for β-oxidation, depriving liver of ATP/Acetyl-CoA for gluconeogenesis and ketogenesis → hypoketotic hypoglycemia.",
-      "mechanism": "Medium-chain fatty acids can enter mitochondria independently of carnitine and are used therapeutically.",
-      "clinical": "Contrast this with DKA (hyperglycemia + high ketones)."
-    }
-  },
-  {
     "id": "q_l6_10",
     "topicId": "L6",
     "mode": "drill",
@@ -7062,9 +7015,7 @@ export const BASE_ITEMS = [
     ],
     "misconceptions": [],
     "model": {
-      "core": "Lipoproteins shield nonpolar TAGs and cholesteryl esters in an inner hydrophobic core wrapped by an amphipathic monolayer of phospholipids, free cholesterol, and apolipoproteins.",
-      "mechanism": "Apolipoproteins stabilize the shell and serve as receptor ligands (e.g., ApoB-100 binds LDL receptor).",
-      "clinical": "Mutations in ApoB-100 or the LDL receptor both produce Familial Hypercholesterolemia."
+      "core": "Lipoproteins shield nonpolar TAGs and cholesteryl esters in an inner hydrophobic core wrapped by an amphipathic monolayer of phospholipids, free cholesterol, and apolipoproteins."
     }
   },
   {
@@ -7356,8 +7307,7 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "The Golgi consists of hollow membranous sacs with a cis (ER-receiving) face and trans (sorting/shipping) face; it modifies (glycosylation, M6P tagging) and packages proteins and lipids.",
-      "mechanism": "Proteins progress from cis → medial → trans Golgi cisternae acquiring sequential post-translational modifications.",
-      "clinical": "Failure of Golgi GlcNAc phosphotransferase prevents M6P tagging of lysosomal enzymes (I-cell disease)."
+      "mechanism": "Proteins progress from cis → medial → trans Golgi cisternae acquiring sequential post-translational modifications."
     }
   },
   {
@@ -8943,7 +8893,7 @@ export const BASE_ITEMS = [
     "conceptUnits": [
       {
         "id": "u0",
-        "label": "Intrinsic: triggered by internal stress/DNA damage (p53); pro-apoptotic Bax/Bak release mitochondrial Cytochrome c → activates Caspase-9 → executioner Caspase-3",
+        "label": "Intrinsic: triggered by internal stress or DNA damage; mitochondria release Cytochrome c → activates Caspase-9 → executioner Caspase-3",
         "groups": [
           [
             "mitochondri",
@@ -9018,53 +8968,6 @@ export const BASE_ITEMS = [
       "core": "Telomerase prevents telomere shortening in stem/cancer cells; caspases execute apoptosis; chromosomes align at metaphase before anaphase separation.",
       "mechanism": "Somatic cells lack telomerase, so progressive telomere shortening triggers replicative senescence.",
       "clinical": "The spindle assembly checkpoint at metaphase ensures every kinetochore is attached to microtubules before anaphase."
-    }
-  },
-  {
-    "id": "q_l9_15",
-    "topicId": "L9",
-    "mode": "apply",
-    "type": "free_recall",
-    "highYield": true,
-    "isSaq": false,
-    "prereqId": null,
-    "source": "09 Slides (p. 36) · 09 Key Notes (pp. 2, 3)",
-    "prompt": "PERTURBATION: In G1 phase, active (hypophosphorylated) Retinoblastoma protein (Rb) binds and inhibits the E2F transcription factor. Explain how G1-Cyclin/Cdk activation releases this brake to enter S phase.",
-    "placeholder": "Explain clearly from memory (mechanism, key molecules, and causal link)...",
-    "conceptUnits": [
-      {
-        "id": "u0",
-        "label": "G1-Cyclin binds and activates Cdk, which phosphorylates Rb on Ser/Thr residues",
-        "groups": [
-          [
-            "g1",
-            "cyclin",
-            "cdk",
-            "phosphorylat",
-            "rb"
-          ]
-        ]
-      },
-      {
-        "id": "u1",
-        "label": "Hyperphosphorylated Rb releases E2F, which activates transcription of S-phase DNA replication genes",
-        "groups": [
-          [
-            "release",
-            "e2f",
-            "transcription",
-            "s phase",
-            "s-phase",
-            "dna replication"
-          ]
-        ]
-      }
-    ],
-    "misconceptions": [],
-    "model": {
-      "core": "G1-Cyclin/Cdk phosphorylates Rb, releasing E2F so it can transcribe genes needed for S-phase DNA synthesis. Once past this restriction point, the cell commits to division.",
-      "mechanism": "Loss of Rb removes the G1/S brake permanently, driving retinoblastoma and osteosarcoma.",
-      "clinical": "Deepens your mastery of the 2022-23 MEDF1010 SAQ on Cyclin-Cdk control."
     }
   },
   {
@@ -10991,7 +10894,7 @@ export const BASE_ITEMS = [
       }
     ],
     "model": {
-      "core": "The normal ratio of [H₂CO₃/CO₂] : [HCO₃⁻] is 1 : 20 (or [HCO₃⁻]/[H₂CO₃] = 20:1). From Henderson-Hasselbalch: pH = 6.1 + log10(20) = 6.1 + 1.3 = 7.4.",
+      "core": "The normal ratio of [H₂CO₃/CO₂] : [HCO₃⁻] is 1 : 20 (or [HCO₃⁻]/[H₂CO₃] = 20:1).",
       "mechanism": "Having 20-fold more conjugate base (HCO₃⁻) than acid (H₂CO₃) is biologically ideal because cellular metabolism constantly produces nonvolatile acids (lactate, ketoacids, H₂SO₄).",
       "clinical": "Direct Midterm 26-27 Q1! Always check the order asked in the stem: H₂CO₃:HCO₃⁻ is 1:20, whereas HCO₃⁻:H₂CO₃ is 20:1."
     }
@@ -11160,8 +11063,7 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "Phosphate buffer (pKa 6.86) is effective because its buffering zone (pKa ± 1 = pH 5.86–7.86) encompasses pH 7.2.",
-      "mechanism": "At pH 7.2, acetic acid (pKa 4.76) is 2.44 pH units above its pKa, meaning >99.6% is already ionized to CH₃COO⁻ with virtually no weak acid left to neutralize added base.",
-      "clinical": "Phosphate (pKa 6.86) and intracellular proteins (histidine imidazole pKa ~6.0) are the dominant intracellular buffers, whereas bicarbonate dominates extracellular fluid because lungs/kidneys make it an open system."
+      "mechanism": "At pH 7.2, acetic acid (pKa 4.76) is 2.44 pH units above its pKa, meaning >99.6% is already ionized to CH₃COO⁻ with virtually no weak acid left to neutralize added base."
     }
   },
   {
@@ -11451,8 +11353,7 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "Statins (e.g., pravastatin) are reversible competitive inhibitors: they are structural analogs of the natural substrate HMG-CoA and compete for the active site of HMG-CoA reductase.",
-      "mechanism": "Because high [S] can outcompete the inhibitor, Vmax is unchanged, while more substrate is required to reach ½ Vmax (apparent Km increases).",
-      "clinical": "Direct Midterm 26-27 Q14! Inhibiting hepatic cholesterol synthesis triggers SREBP-2 upregulation of hepatic LDL receptors, clearing plasma LDL."
+      "mechanism": "Because high [S] can outcompete the inhibitor, Vmax is unchanged, while more substrate is required to reach ½ Vmax (apparent Km increases)."
     }
   },
   {
@@ -12685,8 +12586,7 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "Complexes I, III, and IV pump H⁺ across the inner mitochondrial membrane; Complex II (succinate dehydrogenase) transfers electrons from FADH₂ directly to CoQ without pumping H⁺.",
-      "mechanism": "Because FADH₂ bypasses Complex I (4 H⁺ pumped), it pumps 6 H⁺ total vs. 10 H⁺ for NADH → ~1.5 ATP per FADH₂ vs. ~2.5 ATP per NADH.",
-      "clinical": "Rotenone inhibits Complex I, antimycin A blocks Complex III, cyanide/CO block Complex IV, and oligomycin blocks ATP synthase (Complex V)."
+      "mechanism": "Because FADH₂ bypasses Complex I (4 H⁺ pumped), it pumps 6 H⁺ total vs. 10 H⁺ for NADH → ~1.5 ATP per FADH₂ vs. ~2.5 ATP per NADH."
     }
   },
   {
@@ -13298,62 +13198,7 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "All 27 carbons of cholesterol come from Acetyl-CoA: 3 Acetyl-CoA → HMG-CoA → Mevalonate (via HMG-CoA reductase, using NADPH) → 5C isoprenoids → 15C farnesyl-PP → 30C squalene → cyclization to lanosterol → decarboxylation/demethylation of 30C intermediate → 27C cholesterol.",
-      "mechanism": "Uses NADPH (NOT NADH) and ATP; regulated by SREBP-2 transcription, insulin (activates), glucagon (inhibits), and feedback inhibition by intracellular cholesterol.",
       "clinical": "Direct Past Paper 21-22 Q49 & 22-23 Q8! Notice 'decarboxylation of 30-carbon intermediate' (30C → 27C) vs. trap 'cyclisation of 15-carbon intermediate' (squalene is 30C!)."
-    }
-  },
-  {
-    "id": "L6_p3_10",
-    "topicId": "L6",
-    "mode": "apply",
-    "bloom": "L3",
-    "type": "free_recall",
-    "title": "Carnitine Shuttle & Malonyl-CoA Reciprocal Control",
-    "source": "06 Slides (pp. 25, 26) · 06 Key Notes (p. 2)",
-    "highYield": true,
-    "isSaq": false,
-    "prompt": "Long-chain fatty acyl-CoAs cannot cross the inner mitochondrial membrane directly. Explain how the carnitine shuttle (CPT-I/CPT-II) transports them and how malonyl-CoA prevents simultaneous fatty acid synthesis and β-oxidation.",
-    "rubric": [
-      {
-        "label": "CPT-I on outer mitochondrial membrane converts acyl-CoA → acylcarnitine (crosses via translocase; CPT-II regenerates acyl-CoA in matrix)",
-        "groups": [
-          [
-            "cpt-1",
-            "cpt-i",
-            "cpt1",
-            "carnitine",
-            "acylcarnitine"
-          ]
-        ]
-      },
-      {
-        "label": "Malonyl-CoA (first intermediate of FA synthesis) allosterically INHIBITS CPT-I",
-        "groups": [
-          [
-            "malonyl-coa",
-            "inhibit",
-            "cpt",
-            "block"
-          ]
-        ]
-      },
-      {
-        "label": "Prevents futile cycle of simultaneous FA synthesis and breakdown",
-        "groups": [
-          [
-            "futile",
-            "simultaneous",
-            "reciprocal",
-            "fed"
-          ]
-        ]
-      }
-    ],
-    "misconceptions": [],
-    "model": {
-      "core": "CPT-I converts long-chain acyl-CoA + carnitine → acylcarnitine for inner-membrane transport (reversed by CPT-II in matrix). In the fed state, high malonyl-CoA directly inhibits CPT-I, shutting down β-oxidation while FA synthesis is active.",
-      "mechanism": "Short- and medium-chain fatty acids (<12C) diffuse into mitochondria independently of carnitine.",
-      "clinical": "CPT-I deficiency causes hypoketotic hypoglycemia during fasting because liver cannot oxidize long-chain fatty acids to fuel gluconeogenesis or make ketones."
     }
   },
   {
@@ -14253,7 +14098,6 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "Protein X is a Cyclin-Dependent Kinase (CDK): CDKs are expressed at relatively constant levels across the cell cycle but are catalytically inactive until bound to a Cyclin, whose levels oscillate sharply via timed transcription and ubiquitin-proteasome destruction.",
-      "mechanism": "Cyclin D–CDK4/6 and Cyclin E–CDK2 phosphorylate Rb protein, releasing E2F to transcribe S-phase genes; Cyclin B–CDK1 (MPF) drives M-phase entry.",
       "clinical": "CDK4/6 inhibitors (e.g. palbociclib) halt breast cancer cells in G1 by blocking cyclin D–CDK4/6 phosphorylation of Rb."
     }
   },
@@ -16204,7 +16048,6 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "Protons re-enter the mitochondrial matrix through the F₀ transmembrane channel, spinning the central rotor; this mechanical torque drives conformational cycling of the F₁ catalytic β-subunits to condense ADP + Pi and release ATP.",
-      "mechanism": "Oligomycin blocks the F₀ proton channel, backing up the H⁺ gradient and halting both ATP synthesis and ETC O₂ consumption (unlike uncouplers!).",
       "clinical": "A textbook example of rotary molecular machinery converting electrochemical energy into mechanical and chemical energy."
     }
   },
@@ -16253,8 +16096,7 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "Substrate-level phosphorylation transfers a phosphoryl group directly from a high-energy intermediate to ADP/GDP: Phosphoglycerate kinase and Pyruvate kinase in glycolysis, plus Succinyl-CoA synthetase in the TCA cycle.",
-      "mechanism": "Oxidative phosphorylation requires the ETC, O₂ as final electron acceptor, and the chemiosmotic H⁺ gradient across the inner mitochondrial membrane.",
-      "clinical": "Arsenate uncouples substrate-level phosphorylation at GAPDH/PGK by forming unstable 1-arseno-3-phosphoglycerate, yielding 0 net ATP in glycolysis!"
+      "mechanism": "Oxidative phosphorylation requires the ETC, O₂ as final electron acceptor, and the chemiosmotic H⁺ gradient across the inner mitochondrial membrane."
     }
   },
   {
@@ -16302,51 +16144,6 @@ export const BASE_ITEMS = [
       "core": "The 4 gluconeogenic bypass enzymes are: (1) Mitochondrial Pyruvate Carboxylase (biotin-dependent, activated by acetyl-CoA), (2) PEPCK, (3) Fructose-1,6-bisphosphatase (inhibited by F-2,6-BP & AMP), and (4) Smooth-ER Glucose-6-phosphatase.",
       "mechanism": "Converting 2 pyruvate → 1 glucose costs 4 ATP + 2 GTP + 2 NADH (= 6 high-energy phosphate bonds), powered by hepatic fatty acid β-oxidation!",
       "clinical": "Alcohol binge drinking elevates hepatic NADH/NAD⁺, driving pyruvate → lactate and OAA → malate, which starves gluconeogenesis and causes alcoholic fasting hypoglycemia."
-    }
-  },
-  {
-    "id": "L5_p4_05",
-    "topicId": "L5",
-    "mode": "drill",
-    "bloom": "L2",
-    "type": "free_recall",
-    "title": "Anaplerotic Reactions & Why Even-Chain Fats Cannot Make Net Glucose",
-    "source": "05 Slides (pp. 7, 13) · 05 Key Notes (pp. 1, 2)",
-    "highYield": true,
-    "isSaq": false,
-    "prompt": "Explain (1) what anaplerotic reactions do for the TCA cycle (giving the #1 human example), and (2) why humans CANNOT synthesize net glucose from even-chain fatty acids.",
-    "rubric": [
-      {
-        "label": "Anaplerotic ('filling-up') reactions replenish TCA intermediates (e.g., Pyruvate Carboxylase: Pyruvate + CO₂ → Oxaloacetate)",
-        "groups": [
-          [
-            "replenish",
-            "fill",
-            "pyruvate carboxylase",
-            "oxaloacetate",
-            "oaa"
-          ]
-        ]
-      },
-      {
-        "label": "Even-chain FAs yield only 2C Acetyl-CoA; PDH is irreversible and 2 carbons leave as 2 CO₂ in TCA → zero net gain of OAA/glucose carbons",
-        "groups": [
-          [
-            "acetyl-coa",
-            "2 co2",
-            "irreversible",
-            "pdh",
-            "no net",
-            "zero"
-          ]
-        ]
-      }
-    ],
-    "misconceptions": [],
-    "model": {
-      "core": "Anaplerotic reactions (chiefly Pyruvate Carboxylase → OAA) replenish TCA intermediates siphoned off for biosynthesis. Even-chain fatty acids yield only 2C acetyl-CoA; because PDH is irreversible and each TCA turn loses 2 CO₂, there is zero net carbon gain to synthesize glucose.",
-      "mechanism": "By contrast, the glycerol backbone of triglycerides and the final 3C propionyl-CoA of odd-chain fatty acids CAN form net glucose.",
-      "clinical": "Explains why starving humans still catabolize skeletal muscle protein (glucogenic amino acids) to supply glucose for RBCs and the brain."
     }
   },
   {
@@ -16515,7 +16312,6 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "Lipoproteins have a HYDROPHILIC outer layer (amphipathic phospholipids + hydrophilic apolipoproteins) shielding a HYDROPHOBIC inner core (triacylglycerols + cholesteryl esters), allowing seamless transport in aqueous blood.",
-      "mechanism": "Apolipoproteins also act as receptor ligands (e.g., ApoB-100 for LDLR; ApoE for remnant receptors) and enzyme cofactors (ApoC-II activates LPL; ApoA-I activates LCAT).",
       "clinical": "Repeated CUHK past-paper [翻炒題] (23-24 Q19 & 24-25 Q18)! Exact tested answer: 'outer layer protein hydrophilic'."
     }
   },
@@ -19053,50 +18849,6 @@ export const BASE_ITEMS = [
     }
   },
   {
-    "id": "L6_an_03",
-    "topicId": "L6",
-    "mode": "apply",
-    "bloom": "L4",
-    "type": "free_recall",
-    "title": "Analysis: Statin + High-Carbohydrate Diet Effect on SREBP-2 & Hepatic Lipogenesis",
-    "source": "06 Slides (p. 22) · 06 Key Notes (pp. 1, 2)",
-    "highYield": true,
-    "isSaq": false,
-    "prompt": "Analyze how a patient taking a statin (HMG-CoA reductase inhibitor) lowers plasma LDL cholesterol even though the drug only inhibits INTRACELLULAR cholesterol synthesis in hepatocytes, and predict what happens if they have homozygous Class I FH (zero functional LDLR).",
-    "rubric": [
-      {
-        "label": "Inhibiting HMG-CoA reductase depletes hepatocyte intracellular cholesterol → activates SREBP-2 transcription factor → upregulates hepatic LDL RECEPTORS → clears plasma LDL",
-        "groups": [
-          [
-            "srebp",
-            "ldl receptor",
-            "upregulat",
-            "clear",
-            "deplete"
-          ]
-        ]
-      },
-      {
-        "label": "In homozygous Class I FH (zero functional LDLR genes), statins have minimal LDL-lowering effect because there are NO receptors to upregulate",
-        "groups": [
-          [
-            "homozygous",
-            "no receptor",
-            "fail",
-            "ineffective",
-            "minimal"
-          ]
-        ]
-      }
-    ],
-    "misconceptions": [],
-    "model": {
-      "core": "Statins lower blood LDL indirectly: dropping hepatocyte cholesterol triggers SREBP-2 to upregulate surface LDL receptors, pulling more LDL out of blood. Consequently, homozygous Class I FH patients (no functional LDLR) respond poorly to statins alone and require LDLR-independent therapies (e.g., apheresis or evinacumab).",
-      "mechanism": "Heterozygous FH patients retain one normal LDLR allele, so statins + PCSK9 inhibitors effectively upregulate their remaining functional receptors.",
-      "clinical": "High-yield pharmacology analysis bridging L02, L06, and L08."
-    }
-  },
-  {
     "id": "L6_an_05",
     "topicId": "L6",
     "mode": "apply",
@@ -19475,54 +19227,6 @@ export const BASE_ITEMS = [
     }
   },
   {
-    "id": "L1_an_02",
-    "topicId": "L1",
-    "mode": "apply",
-    "bloom": "L4",
-    "type": "free_recall",
-    "title": "Analysis: Why Histidine Is the Dominant Protein Buffer at Physiological pH",
-    "source": "01 Slides (p. 24) · 01 Key Notes (p. 1)",
-    "highYield": true,
-    "isSaq": false,
-    "prompt": "Among the 20 standard amino acids, Asp/Glu have side-chain pKa ~4 and Lys/Arg have side-chain pKa ~10.5–12.5, whereas Histidine has side-chain pKa ~6.0 (shifted up to ~6.5–7.0 inside proteins). Analyze why hemoglobin's 38 histidine residues make it a major blood buffer.",
-    "rubric": [
-      {
-        "label": "Histidine's imidazole side chain has pKa (~6.0–7.0) closest to physiological pH 7.4 (within effective pKa ± 1 zone)",
-        "groups": [
-          [
-            "histidine",
-            "imidazole",
-            "pka",
-            "6",
-            "7",
-            "closest",
-            "7.4"
-          ]
-        ]
-      },
-      {
-        "label": "Can readily accept or donate H⁺ as blood pH shifts between arteries (7.4) and venous capillaries (7.36) — deoxy-Hb His pKa rises, boosting H⁺ buffering (Bohr/Haldane effect)",
-        "groups": [
-          [
-            "accept",
-            "donate",
-            "proton",
-            "h+",
-            "deoxy",
-            "bohr",
-            "haldane"
-          ]
-        ]
-      }
-    ],
-    "misconceptions": [],
-    "model": {
-      "core": "Only Histidine's imidazole ring has a pKa (~6.0–7.0 in protein microenvironments) close enough to pH 7.4 to exist in both protonated and deprotonated forms, allowing hemoglobin's 38 histidines to buffer H⁺ from tissue CO₂ hydration.",
-      "mechanism": "Asp/Glu are >99.9% deprotonated and Lys/Arg are >99.9% protonated at pH 7.4, giving them zero buffering capacity in blood.",
-      "clinical": "Bridges L01 buffer theory directly to L03 hemoglobin physiology."
-    }
-  },
-  {
     "id": "L4_an_02",
     "topicId": "L4",
     "mode": "apply",
@@ -19833,8 +19537,7 @@ export const BASE_ITEMS = [
     "misconceptions": [],
     "model": {
       "core": "High mitochondrial Acetyl-CoA from β-oxidation acts as a master metabolic switch: it inhibits PDH (conserving 3-carbon pyruvate) while obligately activating Pyruvate Carboxylase (converting pyruvate → OAA to fuel gluconeogenesis)—ensuring gluconeogenesis runs only when fat oxidation supplies sufficient ATP.",
-      "mechanism": "Conversely, in the fed state (low acetyl-CoA, high insulin), PDH is active and PC is quiet.",
-      "clinical": "Explains why fatty-acid oxidation defects (like MCAD or CPT-I deficiency) always cause severe fasting hypoglycemia!"
+      "mechanism": "Conversely, in the fed state (low acetyl-CoA, high insulin), PDH is active and PC is quiet."
     }
   },
   {
@@ -20188,7 +19891,7 @@ export const BASE_ITEMS = [
     "conceptUnits": [],
     "misconceptions": [],
     "model": {
-      "core": "Cysteine forms covalent disulfide bridges (cystine); Proline's rigid ring lacks an amide H and kinks α-helices; Histidine's imidazole ring (pKa ~6.0) readily accepts/donates protons near pH 7.4.",
+      "core": "Cysteine forms covalent disulfide bridges (cystine); Proline's rigid ring lacks an amide H and kinks α-helices; Histidine's ring (pKa ~6.0) readily accepts/donates protons near pH 7.4.",
       "mechanism": "Histidine residues in hemoglobin contribute substantially to intracellular blood buffering and the Bohr effect.",
       "clinical": "Disulfide bonds stabilize secreted proteins such as insulin and immunoglobulins in the oxidizing extracellular environment."
     }
@@ -21061,7 +20764,7 @@ export const BASE_ITEMS = [
     ],
     "misconceptions": [],
     "model": {
-      "core": "Targets: Golgi (site of M6P tagging and sorting) and Lysosome (destination deprived of acid hydrolases). Without GlcNAc phosphotransferase in the cis-Golgi, hydrolases cannot receive the M6P tag, fail to bind trans-Golgi M6P receptors, and are secreted extracellularly by default.",
+      "core": "Targets: Golgi (site of M6P tagging and sorting) and Lysosome (destination deprived of acid hydrolases). Without the tagging enzyme, hydrolases cannot receive the M6P tag, fail to bind trans-Golgi M6P receptors, and are secreted extracellularly by default.",
       "mechanism": "Lysosomes remain filled with undigested glycosaminoglycans and glycolipids, forming characteristic coarse cytoplasmic inclusion bodies ('I-cells').",
       "clinical": "Presents in infancy with coarse facial features, skeletal abnormalities (dysostosis multiplex), restricted joint mobility, and markedly elevated serum lysosomal enzymes."
     }
@@ -21121,9 +20824,8 @@ export const BASE_ITEMS = [
     ],
     "misconceptions": [],
     "model": {
-      "core": "1. ApoB-100 binds LDL receptor in clathrin-coated pits. 2. Clathrin invaginates; dynamin pinches off vesicle. 3. Uncoating + fusion with acidified early endosome. 4. Low pH dissociates LDL (→ lysosome) while receptor recycles to surface.",
-      "mechanism": "Endosomal acidification protonates histidine residues on the LDL receptor, causing its β-propeller domain to displace bound LDL so the receptor can be reused ~150 times.",
-      "clinical": "PCSK9 inhibitors (evolocumab, alirocumab) prevent PCSK9 from targeting LDL receptors for lysosomal destruction, boosting surface receptor recycling and dramatically lowering plasma LDL."
+      "core": "1. LDL binds its receptor in clathrin-coated pits. 2. Clathrin invaginates; the vesicle pinches off. 3. Uncoating + fusion with acidified early endosome. 4. Low pH dissociates LDL (→ lysosome) while receptor recycles to surface.",
+      "mechanism": "Endosomal acidification protonates histidine residues on the LDL receptor, causing its β-propeller domain to displace bound LDL so the receptor can be reused ~150 times."
     }
   },
   {

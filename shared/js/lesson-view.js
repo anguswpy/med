@@ -1,4 +1,5 @@
 // Lecture page shared by every course except MEDU1110 and MEDF1010: an article with models and pictures beside the text they explain
+import { slidesButtonHtml } from './slides.js';
 import { LECTURE_BRIDGES } from './lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from './shell.js';
 import { formatStudyText, renderNotesHtml, renderSectionTablesHtml } from './format.js';
@@ -69,10 +70,10 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
             <h1 class="lec-title">${t.title}</h1>
             <div class="article-tools">
               <button type="button" class="toc-link" data-toc-open>Contents</button>
+              ${slidesButtonHtml(course, t.id)}
               <button type="button" id="btn-practice">${practiceLabel}</button>
               ${actions.map(([label], i) => `<button type="button" data-action="${i}">${label}</button>`).join('')}
               <button type="button" id="btn-blur-toggle">${hide ? 'Show key terms' : 'Hide key terms'}</button>
-              <button type="button" data-jump="#sec-map">Mind map</button>
               <button type="button" id="btn-export-pdf">Download PDF</button>
             </div>
             <p class="lec-sub">${t.summary || t.tagline || ''}</p>

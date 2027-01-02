@@ -4,7 +4,7 @@ Every page is encrypted (AES-256-GCM), but the key is written to slides/index.js
 without asking. Anyone with the site address can therefore read them.
 
   pip install pymupdf pillow cryptography
-  python3 scripts/build-slides.py <folder with the slide PDFs> <key file>      (the key file is made if missing)
+  python3 scripts/build-slides.py <folder with the slide PDFs> <key file> [course …]      (the key file is made if missing; name courses to rebuild only those)
 
 Pages that have not changed keep the same bytes.
 """
@@ -24,6 +24,27 @@ DECKS = {
                  '05-etc': 'MEDF1010*/05 */05 Additional Slides for Electron*.pdf', '05-key': 'MEDF1010*/05 */05 Key Notes*.pdf', '12-key': 'MEDF1010*/12 */12 Key Notes*.pdf'},
     'medf1012': {f'{i:02}': f'MEDF1012*/Lecture*/{i:02} *.pdf' for i in (*range(1, 11), 12, 13)},
     'medu1131': {'01': 'MEDU1131*/Lecture*/01-03 *.pdf', **{f'{i:02}': f'MEDU1131*/Lecture*/{i:02} *.pdf' for i in range(4, 9)}},
+    'medf1041': {
+                 'L1-1': 'MEDF1041*/L1/01 Introduction to Interprofessional Healthcare I.pdf',
+                 'L1-2': 'MEDF1041*/L1/01 Professionalism and Patient Complexity.pdf',
+                 'L1-3': 'MEDF1041*/L1/01 Public Health Professionals.pdf',
+                 'L2-1': 'MEDF1041*/L2/02 Communication Etiquette and Team Building.pdf',
+                 'L3-1': 'MEDF1041*/L3/03 Communicating with Healthcare Professionals.pdf',
+                 'L4-1': 'MEDF1041*/L4/04 Vital Signs Lecture Notes.pdf',
+                 'L4-2': 'MEDF1041*/L4/04 Vital Signs e-Learning (JBI Reports).pdf',
+                 'L5-1': 'MEDF1041*/L5/05 Care Transition & Interprofessional Care.pdf',
+                 'L5-2': 'MEDF1041*/L5/05 Medication Safety.pdf',
+                 'L5-3': 'MEDF1041*/L5/05 TCM Practice, Training, Accreditation and Regulation in Hong Kong.pdf',
+                 'L6-1': 'MEDF1041*/L6/06 Aseptic Technique and Wound Dressing.pdf',
+                 'L6-2': 'MEDF1041*/L6/06 Wound Assessment e-Learning.pdf',
+                 'L7-1': 'MEDF1041*/L7/07 CPR e-Learning.pdf',
+                 'L7-2': 'MEDF1041*/L7/07 CPR.pdf',
+                 'L8-1': 'MEDF1041*/L8/08 Allied Health Professionals I (Lawrence Ma).pdf',
+                 'L8-2': 'MEDF1041*/L8/08 Allied Health Professionals II (Ceci Cheung).pdf',
+                 'L8-3': 'MEDF1041*/L8/08 Biomedical Scientists - Advanced Therapy (Ria Chopra).pdf',
+                 'L8-4': 'MEDF1041*/L8/08 Dietitian.pdf',
+                 'L8-5': 'MEDF1041*/L8/08 Occupational Therapy.pdf',
+                 },
     'medu1140': {**{f'M{i}-lec': f'MEDU1140*/Module {i} */{i:02} LEC*.pdf' for i in range(1, 7)}, **{f'M{i}-tut': f'MEDU1140*/Module {i} */{i:02} TUT*.pdf' for i in range(1, 8)}},
 }
 
@@ -40,8 +61,13 @@ def lock(data):
     return iv + box.encrypt(iv, data, None)
 
 
+only = sys.argv[3:]
 index, total = {'key': code, 'decks': {}}, 0
+if only:
+    index['decks'] = json.loads(open(os.path.join(OUT, 'index.js')).read().split('SLIDES = ')[1].rstrip().rstrip(';'))['decks']
 for course, decks in DECKS.items():
+    if only and course not in only:
+        continue
     for deck, pattern in sorted(decks.items()):
         found = sorted(f for f in glob.glob(os.path.join(SRC, pattern)) if 'Ventilator' not in f)
         if not found:

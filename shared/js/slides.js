@@ -31,10 +31,32 @@ async function page(deck, n) {
   return cache.get(id);
 }
 
+// Decks of one lecture: 1131 units 1-3 share a deck, 1012 L11 and L12 are decks 12 and 13; 1010 L10 and L11 are decks 11 and 10
+const NOT_A_DECK = { 'medf1010/L10': '11', 'medf1010/L11': '10', 'medf1012/L11': '12', 'medf1012/L12': '13', 'medu1131/02': '01', 'medu1131/03': '01' };
+function decksOf(course, id) {
+  const raw = String(id ?? '');
+  const no = NOT_A_DECK[`${course}/${raw}`] || raw.replace(/\D/g, '').padStart(2, '0');
+  return Object.keys(SLIDES.decks).filter(k => {
+    const [c, d] = k.split('/');
+    return c === course && (d === no || d.startsWith(`${no}-`) || d.startsWith(`${raw}-`) || d.startsWith(`M${+no}-`));
+  });
+}
+const KIND = { key: 'Key notes', etc: 'Extra slides', tut: 'Tutorial', lec: 'Lecture' };
+const deckLabel = (k) => KIND[k.split('-')[1]] || (/\/L\d-/.test(k) ? SLIDES.decks[k][0] : 'Slides');
+
+// "Slides" button for a lecture's tool row; empty when the course has no decks for it
+export const slidesButtonHtml = (course, id) => (decksOf(course, id).length ? `<button type="button" data-slides="${course}|${id}">Slides</button>` : '');
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-slides]');
+  if (!b) return;
+  const list = decksOf(...b.dataset.slides.split('|'));
+  view(list[0], [], list);
+});
+
 let box$ = null;
-function view(deck, cited) {
+function view(deck, cited, siblings = []) {
   const [name, total] = SLIDES.decks[deck];
-  let at = Math.min(cited[0], total);
+  let at = Math.min(cited[0] || 1, total);
   box$?.remove();
   const d = box$ = document.createElement('dialog');
   d.className = 'slide-view';
@@ -42,7 +64,9 @@ function view(deck, cited) {
   d.setAttribute('aria-label', `Slides: ${name}`);
   d.innerHTML = `
     <div class="sv-head"><div><strong>${name}</strong><span class="sv-count" aria-live="polite"></span></div><button type="button" class="sv-x" aria-label="Close">Close</button></div>
+    ${siblings.length > 1 ? `<div class="sv-decks">${siblings.map(k => `<button type="button" data-deck="${k}"${k === deck ? ' aria-current="true"' : ''}>${deckLabel(k)}</button>`).join('')}</div>` : ''}
     <div class="sv-body"></div>
+    ${cited.length ? '' : `<input class="sv-range" type="range" min="1" max="${total}" value="1" aria-label="Go to page">`}
     <div class="sv-foot"><button type="button" data-d="-1">Previous</button><span class="sv-cited"></span><button type="button" data-d="1">Next</button></div>`;
   document.body.append(d);
   const body = d.querySelector('.sv-body');
@@ -52,6 +76,8 @@ function view(deck, cited) {
     d.querySelector('[data-d="-1"]').disabled = at === 1;
     d.querySelector('[data-d="1"]').disabled = at === total;
     d.querySelectorAll('.sv-cited button').forEach(b => b.toggleAttribute('aria-current', +b.dataset.p === at));
+    const range = d.querySelector('.sv-range');
+    if (range) range.value = at;
     const want = at;
     try {
       const url = await page(deck, want);
@@ -63,6 +89,8 @@ function view(deck, cited) {
   };
   d.addEventListener('click', e => {
     if (e.target === d || e.target.closest('.sv-x')) return d.close();
+    const other = e.target.closest('[data-deck]');
+    if (other) return view(other.dataset.deck, [], siblings);
     const b = e.target.closest('[data-d], [data-p]');
     if (b) show(b.dataset.p ? +b.dataset.p : at + +b.dataset.d);
   });
@@ -70,6 +98,12 @@ function view(deck, cited) {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (step) { e.preventDefault(); show(at + step); }
     if (e.key !== 'Escape') e.stopPropagation();
+  });
+  let slide = 0;
+  d.querySelector('.sv-range')?.addEventListener('input', e => {
+    const n = +e.target.value;
+    d.querySelector('.sv-count').textContent = `Page ${n} of ${total}`;
+    clearTimeout(slide); slide = setTimeout(() => show(n), 140);
   });
   let x0 = null;
   body.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });

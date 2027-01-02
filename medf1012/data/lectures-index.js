@@ -108,7 +108,7 @@ const META = [
     },
     traps: "5% dextrose is isotonic in the bag, but cells use up the glucose. What remains is **pure water**, which spreads into both compartments and lowers blood Na⁺.",
     deepDive: {
-      title: "Two litres into a 70 kg man",
+      title: "Two liters into a 70 kg man",
       steps: [
         "**Start**: 28 L inside cells, 14 L outside, 290 mOsm/L",
         "**2 L isotonic saline**: all stays outside. Outside **16 L**, inside 28 L, still 290",

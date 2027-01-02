@@ -35,7 +35,7 @@ export function openLightbox(src, caption = '') {
 }
 
 // Courses whose citations open the lecture slides
-const SLIDE_COURSES = ['medu1110', 'medf1010', 'medf1012', 'medu1131', 'medu1140'];
+const SLIDE_COURSES = ['medu1110', 'medf1010', 'medf1012', 'medf1041', 'medu1131', 'medu1140'];
 function startSlides(courseId) {
   if (!SLIDE_COURSES.includes(courseId)) return;
   const css = document.createElement('link');
@@ -126,20 +126,21 @@ export function mountShell({
       </div>
     </div>
 
-    ${tabs.length ? `
-    <nav class="med-topbar-center" aria-label="Course Workspace">
-      <div id="nav-indicator" class="tab-indicator"></div>
-      ${tabsHtml}
-    </nav>` : ''}
+    <div class="med-topbar-center${tabs.length ? '' : ' is-search-only'}">
+      ${tabs.length ? `<nav class="tab-strip" aria-label="Course Workspace">
+        <div id="nav-indicator" class="tab-indicator"></div>
+        ${tabsHtml}
+      </nav>` : ''}
+      <button id="cmd-open-btn" class="bar-search" title="Search (⌘K)" aria-label="Search all courses">
+        <span aria-hidden="true" style="display:inline-flex">${ICONS.search}</span>
+        <span class="bar-search-text">Search</span>
+        <span class="kbd-hint">⌘K</span>
+      </button>
+    </div>
 
     <div class="med-topbar-right">
       ${store ? `<span id="hud-streak" class="hud-chip">${store.state.streakDays || 0}d streak</span>` : ''}
       ${store ? `<span id="hud-xp" class="hud-chip">${store.state.xpToday || 0}/${s.dailyGoal} XP</span>` : ''}
-      <button id="cmd-open-btn" class="icon-btn" title="Search across courses (⌘K)">
-        <span aria-hidden="true" style="display:inline-flex">${ICONS.search}</span>
-        <span>Search</span>
-        <span class="kbd-hint">⌘K</span>
-      </button>
       <div class="settings-wrap">
         <button id="settings-open-btn" class="icon-btn" aria-expanded="false" aria-haspopup="true" aria-controls="settings-popover" title="System-wide Settings">
           <span aria-hidden="true" style="display:inline-flex">${ICONS.settings}</span>
@@ -258,7 +259,7 @@ export function mountShell({
     ind.style.width = `${btn.offsetWidth}px`;
     ind.style.transform = `translateX(${btn.offsetLeft}px)`;
     // On phones the tab strip scrolls; keep the current tab in sight.
-    const strip = btn.closest('.med-topbar-center');
+    const strip = btn.closest('.tab-strip');
     if (strip && strip.scrollWidth > strip.clientWidth) {
       const r = btn.getBoundingClientRect();
       const box = strip.getBoundingClientRect();

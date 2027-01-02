@@ -234,14 +234,13 @@ export const MINDMAPS = {
 1 | Covalent | atoms share electrons
 1 | Ionic | opposite charges attract
 1 | Hydrogen | links water, proteins, DNA strands
-2 | Hydrophobic effect | builds micelles and bilayers
+2 | Amphipathic | phospholipids form bilayers
 # Water and pH
-2 | Polar water | up to 4 H-bonds; absorbs heat well
+2 | Polar water | joined by hydrogen bonds
 3 | pH = −log[H⁺] | 1 unit = 10 times the acid
 # Buffers
-4 | Henderson–Hasselbalch | best when pH ≈ pKₐ
+4 | Buffer | resists pH change
 4 | Bicarbonate | blood; open to lungs and kidneys
-4 | Phosphate | inside cells and urine
 # pH problems
 5 | DKA | uses up HCO₃⁻ → deep, fast breathing
 5 | Retained CO₂ | acidosis, e.g. severe asthma
@@ -272,7 +271,7 @@ export const MINDMAPS = {
 5 | Quaternary | several chains, e.g. hemoglobin α₂β₂
 # Shape gives function
 1 | Roles | enzymes, transporters, motors, hormones
-6 | Collagen | Gly–X–Y; needs vitamin C, or scurvy
+6 | Fibrous / globular | long and repetitive / compact
 6 | Denaturation | unfolds; the sequence stays
 # Folding gone wrong
 7 | Sickle cell | β Glu6 → Val → sticky HbS fibers
@@ -344,7 +343,6 @@ export const MINDMAPS = {
 4 | Path | I or II → CoQ → III → cyt c → IV → O₂
 4 | H⁺ gradient | spins ATP synthase
 4 | Cyanide, CO | stop complex IV
-4 | DNP | leaks H⁺; energy lost as heat
 # No oxygen
 2 | Lactate | regenerates NAD⁺ for glycolysis
 6 | Cori cycle | liver turns lactate to glucose; costs 4 ATP
@@ -366,7 +364,7 @@ export const MINDMAPS = {
 2 | Pathway | acetyl-CoA → C6 → C15 → C30 → C27
 2 | Liver | about 70% of the total
 # Lipoproteins
-3 | Chylomicron | diet fat; travels by lymph first
+3 | Chylomicron | carries fat from the diet
 3 | VLDL | liver fat to tissues
 3 | LDL | cholesterol to tissues
 3 | HDL | cholesterol back to the liver
@@ -375,10 +373,10 @@ export const MINDMAPS = {
 4 | Statins | less made → more LDL receptors
 # Fed: make fat
 5 | Where | cytosol, uses NADPH
-5 | ACC | rate-limiting; insulin and citrate turn it on
+5 | Citrate shuttle | carries acetyl-CoA to the cytosol
 5 | Loop | condense, reduce, dehydrate, reduce → C16
 # Fasting: burn fat
-6 | Carnitine shuttle | the way in; malonyl-CoA blocks it
+6 | Where | mitochondrial matrix
 6 | β-Oxidation | each cycle: FADH₂, NADH, acetyl-CoA
 7 | Palmitate | 7 cycles → 129 ATP
 8 | Ketone bodies | fuel brain and heart; excess → DKA`,
@@ -459,8 +457,8 @@ export const MINDMAPS = {
 # Control
 7 | CDK | steady level; works only with cyclin
 7 | Cyclin | rises and falls
-7 | Rb | holds E2F until phosphorylated
-7 | p53 | DNA damage → p21 stops, or cell dies
+7 | G₁ cyclins | start S phase
+7 | Mitotic cyclins | start mitosis
 # Cell death
 8 | Apoptosis | shrinks, clean, no inflammation
 8 | Necrosis | swells, bursts, inflammation
@@ -492,24 +490,22 @@ export const MINDMAPS = {
 7 | Ligands | steroid, thyroid, vitamin D
 # Loud, then off
 8 | Amplification | each step switches on many more
-9 | Gα GTPase | turns itself off
-9 | PDE | breaks down cAMP
-9 | β-Arrestin | stops the receptor responding`,
+9 | G protein | splits GTP and turns itself off
+9 | Phosphatases | remove phosphate`,
     L11: `Vitamins and minerals
 # Two groups
 1 | Fat-soluble | A, D, E, K: stored, can be toxic
 1 | Water-soluble | B, C: lost in urine, need often
 # Fat-soluble
 2 | A | rhodopsin; lack → night blindness
-2 | D | raises Ca²⁺; lack → rickets, osteomalacia
-3 | E | protects membrane fats
+2 | D | raises Ca²⁺; lack → rickets, fractures
 3 | K | factors II, VII, IX, X; warfarin blocks it
 # Making vitamin D
 2 | Skin | UVB makes D₃
 2 | Liver | adds 25-OH: the lab form
 2 | Kidney | adds 1α-OH: active calcitriol
 # Water-soluble
-4 | C | collagen; lack → scurvy
+4 | C | helps absorb plant iron
 4 | B1 | pyruvate dehydrogenase; lack → beriberi
 4 | B6 | moves amino groups
 6 | B9 folate | DNA; lack → neural tube defects

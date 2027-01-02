@@ -49,7 +49,7 @@ function buffer(el) {
       ? 'The ratio is close to 1 : 20, so pH is normal, even if both numbers have moved.'
       : `<strong>${why === 'resp' ? 'Respiratory' : 'Metabolic'} ${acid ? 'acidosis' : 'alkalosis'}.</strong> ${why === 'resp' ? `CO₂ is too ${acid ? 'high' : 'low'}. The kidneys correct it over days by ${acid ? 'keeping' : 'losing'} HCO₃⁻.` : `HCO₃⁻ is too ${acid ? 'low' : 'high'}. The lungs answer within minutes by breathing ${acid ? '<strong>deeper and faster</strong> (Kussmaul), to blow off CO₂' : 'less, to keep CO₂'}.`}`;
     f.q('[data-comp]').disabled = comp || c === 'ok' || c === 'own';
-    f.read.innerHTML = `<p>${say}</p>${comp ? '<p>Compensation moved the <strong>other</strong> number in the same direction. pH comes back towards 7.4, but the cause is still there.</p>' : ''}${facts([['CO₂ : HCO₃⁻', `1 : ${Math.round(ratio)} (normal 1 : 20)`]])}<p class="xp-note">pH = 6.1 + log(HCO₃⁻ ÷ 0.03 PCO₂). Patient values are examples.</p>`;
+    f.read.innerHTML = `<p>${say}</p>${comp ? '<p>Compensation moved the <strong>other</strong> number in the same direction. pH comes back towards 7.4, but the cause is still there.</p>' : ''}${facts([['CO₂ : HCO₃⁻', `1 : ${Math.round(ratio)} (normal 1 : 20)`]])}<p class="xp-note">Patient values are examples.</p>`;
   };
   const move = (H, P) => { const h0 = +h.value, p0 = +p.value; stop?.(); stop = glide(0, 1, 800, k => { h.value = h0 + (H - h0) * k; p.value = p0 + (P - p0) * k; draw(); }); };
   on(f, 'c', k => { c = k; comp = false; move(C[k][1], C[k][2]); });
@@ -62,33 +62,29 @@ function buffer(el) {
 function etc(el) {
   const M = {
     ok: ['Nothing blocked', ['n', 'f', 'q', 'c', 'o'], ['p1', 'p3', 'p4', 'v'], 14, ['Normal', 'Normal', 'Made', 'Electrons fall down the chain to O₂. The energy pumps H⁺ out, and H⁺ flows back through <strong>ATP synthase</strong>.']],
-    rot: ['Rotenone', ['f', 'q', 'c', 'o'], ['p3', 'p4', 'v'], 8, ['Lower', 'Lower', 'Less', 'Complex I is blocked, so NADH cannot unload. FADH₂ still enters at <strong>complex II</strong>, so some ATP is made.']],
-    cn: ['Cyanide or CO', [], [], 2, ['Lost', 'Stops', 'Stops', 'Complex IV cannot pass electrons to O₂. Everything behind it <strong>backs up</strong>, so pumping stops too.']],
-    oli: ['Oligomycin', [], [], 22, ['Very high', 'Falls', 'Stops', 'The H⁺ channel of ATP synthase is shut. H⁺ piles up outside until the pumps <strong>cannot push against it</strong>, so the chain slows as well.']],
-    dnp: ['DNP or UCP1', ['n', 'f', 'q', 'c', 'o'], ['p1', 'p3', 'p4', 'leak'], 3, ['Lost', '<strong>Rises</strong>', 'Little or none', 'H⁺ leaks back without passing ATP synthase. The chain runs <strong>faster</strong>, and its energy leaves as <strong>heat</strong>.']]
+    cn: ['Cyanide or CO', [], [], 2, ['Lost', 'Stops', 'Stops', 'Complex IV cannot pass electrons to O₂. Everything behind it <strong>backs up</strong>, so pumping stops too.']]
   };
   const P = scatter(16, 38, 326, 42, 22);
   const cx = (k, x, w, n, y = 120, h = 66) => cell(k, x, y, w, h, n);
   const f = frame(el, {
-    title: 'Poison the chain: what stops, and what speeds up?', view: '0 0 360 300',
+    title: 'Add cyanide: what stops?', view: '0 0 360 300',
     art: `${HEADS}<text x="10" y="20">Intermembrane space</text><text x="350" y="20" text-anchor="end" class="xp-small">dots = H⁺</text><text x="10" y="292">Matrix</text>
       <rect x="0" y="136" width="360" height="34" class="xp-membrane"/><g data-h></g>
       ${cx('1', 16, 38, 'I')}${cx('2', 72, 32, 'II', 144, 42)}${cx('3', 136, 38, 'III')}${cx('4', 208, 38, 'IV')}${cx('5', 292, 46, 'V')}
-      ${link('p1', 'M35 116V92')}${link('p3', 'M155 116V92')}${link('p4', 'M227 116V92')}${link('v', 'M315 90V114')}${link('leak', 'M269 92V196')}
+      ${link('p1', 'M35 116V92')}${link('p3', 'M155 116V92')}${link('p4', 'M227 116V92')}${link('v', 'M315 90V114')}
       ${link('n', 'M35 232V190')}${link('f', 'M88 232V190')}${link('q', 'M56 200H134')}${link('c', 'M176 128H206')}${link('o', 'M227 190V232')}
       <text x="35" y="248" text-anchor="middle">NADH</text><text x="88" y="248" text-anchor="middle">FADH₂</text><text x="227" y="248" text-anchor="middle" data-o2>O₂ → H₂O</text><text x="315" y="222" text-anchor="middle" data-atp class="xp-strong">ATP</text>
-      <text x="112" y="217" class="xp-small">CoQ</text><text x="191" y="122" text-anchor="middle" class="xp-small">cyt c</text><text x="269" y="212" text-anchor="middle" data-tl class="xp-small">leak</text><path data-x class="xp-cut"/>`,
+      <text x="112" y="217" class="xp-small">CoQ</text><text x="191" y="122" text-anchor="middle" class="xp-small">cyt c</text><path data-x class="xp-cut"/>`,
     controls: seg('m', 'Add a poison', opts(M))
   });
-  const AT = { rot: [35, 153], cn: [227, 153], oli: [315, 153] };
+  const AT = { cn: [227, 153] };
   const draw = (m) => {
     press(f, 'm', m);
     const [, e, h, n, t] = M[m];
-    const off = { rot: ['1'], cn: ['1', '2', '3', '4', '5'], oli: ['1', '2', '3', '4', '5'], dnp: ['5'] }[m] || [];
+    const off = m === 'cn' ? ['1', '2', '3', '4', '5'] : [];
     light(f, ['1', '2', '3', '4', '5'].filter(x => !off.includes(x)), [...e, ...h]);
     f.q('[data-h]').innerHTML = dots(P, n, 'is-h');
-    f.q('[data-atp]').style.opacity = ['ok', 'rot'].includes(m) ? 1 : 0.25; f.q('[data-o2]').style.opacity = e.includes('o') ? 1 : 0.35;
-    f.q('[data-tl]').style.opacity = f.q('[data-l="leak"]').style.opacity = m === 'dnp' ? 1 : 0;
+    f.q('[data-atp]').style.opacity = m === 'ok' ? 1 : 0.25; f.q('[data-o2]').style.opacity = e.includes('o') ? 1 : 0.35;
     const a = AT[m]; f.q('[data-x]').setAttribute('d', a ? `M${a[0] - 13} ${a[1] - 13}l26 26m0 -26l-26 26` : '');
     f.read.innerHTML = `<p>${t[3]}</p>${facts([['H⁺ gradient', t[0]], ['O₂ use', t[1]], ['ATP', t[2]]])}`;
   };

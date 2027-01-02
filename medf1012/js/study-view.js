@@ -8,13 +8,10 @@ import { SCENES } from './scenes.js';
 
 registerScenes(SCENES);
 
-let openLab = null;
-
 const view = createLessonView({
   course: 'medf1012', code: 'MEDF1012', kind: 'Lecture', route: 'lecture', topics: LECTURES, recall: RECALL,
   no: (l) => Number(l.num),
   mount: mountModels,
-  links: () => [['All models', () => openLab?.()]],
   extras: (l) => [
     l.tutorialCase && { id: 'sec-case', title: 'Tutorial case', html: proseHtml(l.tutorialCase.body), print: { kind: 'pearl', title: l.tutorialCase.title, body: l.tutorialCase.body } },
     l.deepDive && { id: 'sec-deepdive', title: 'Worked example', html: `<p class="sec-intro">${l.deepDive.title}</p>${stepsHtml(l.deepDive.steps)}`, print: { kind: 'pearl', title: `Worked example: ${l.deepDive.title}`, bullets: l.deepDive.steps } },
@@ -24,7 +21,6 @@ const view = createLessonView({
 
 export const CHECKS = view.checks;
 export const cleanupStudyView = view.cleanup;
-export function renderStudyView(container, { lectureId, onSelectLecture, onDrillLecture, onOpenLab, ...rest }) {
-  openLab = onOpenLab;
+export function renderStudyView(container, { lectureId, onSelectLecture, onDrillLecture, ...rest }) {
   view.render(container, { topicId: lectureId, onSelect: onSelectLecture, onPractice: onDrillLecture, ...rest });
 }

@@ -26,11 +26,6 @@ export const SAQS = [
     answer: '(a) Laplace’s law: P = 2T / r. Without surfactant, surface tension (T) is high and equal across alveoli; smaller alveoli (smaller r) generate much higher collapsing pressure (P) and empty into larger alveoli (atelectasis).\n(b) Surfactant reduces surface tension proportionally more in smaller alveoli, equalizing P, increasing lung compliance (ΔV/ΔP), and sharply lowering the inspiratory work of breathing.'
   },
   {
-    id: 'f12-saq6', topicId: 'L10', pastPaper: true, source: 'PP Style',
-    prompt: 'Explain the Bohr effect during strenuous skeletal muscle exercise and state three local factors that cause it. [5 marks]',
-    answer: 'During heavy exercise, active skeletal muscle produces ↑CO₂, ↑H⁺ (lactic acid / ↓pH), ↑temperature, and ↑2,3-BPG. These shift the O₂–Hb dissociation curve to the RIGHT (↑P50, reduced O₂ affinity), promoting rapid O₂ unloading directly at metabolically active tissues.'
-  },
-  {
     id: 'f12-saq7', topicId: 'L11', pastPaper: false, source: 'Mock',
     prompt: 'Compare the hormonal stimuli and target actions of Gastrin, CCK, and Secretin. [6 marks]',
     answer: 'Gastrin (antral G cells): stimulated by peptides/distension/vagus → ↑HCl secretion (via ECL histamine & parietal H⁺/K⁺-ATPase) and gastric motility.\nCCK (duodenal I cells): stimulated by fatty acids/amino acids → gallbladder contraction, pancreatic enzyme secretion, ↓gastric emptying.\nSecretin (duodenal S cells): stimulated by acidic chyme → pancreatic ductal HCO₃⁻ secretion to neutralize acid.'

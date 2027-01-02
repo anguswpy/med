@@ -9,7 +9,6 @@ import { CHECKS, renderStudyView, cleanupStudyView } from './study-view.js';
 import { mountRecallDue, recalledCount, renderRecallDueHtml } from '../../shared/js/recall.js';
 import { mountPath, renderPathHtml } from '../../shared/js/path.js';
 import { renderPracticeView, cleanupPracticeView } from './practice-view.js';
-import { LAB_LIST, labId as resolveLab, mountPhysiologyLab } from './labs-engine.js';
 
 const ALL_IDS = [...MCQS.map(m => m.id), ...SAQS.map(s => s.id)];
 const courseMeta = COURSES.find(c => c.id === 'medf1012');
@@ -18,7 +17,6 @@ const main = document.getElementById('course-root');
 
 let currentTab = 'overview';
 let currentLecture = store.state.lastTopic || 'L1';
-let activeLabCleanup = null;
 
 const shell = mountShell({
   courseId: 'medf1012',
@@ -27,8 +25,7 @@ const shell = mountShell({
   tabs: [
     { id: 'overview', label: 'Overview' },
     { id: 'study', label: 'Lecture' },
-    { id: 'practice', label: 'Practice' },
-    { id: 'labs', label: 'Physiology Labs' }
+    { id: 'practice', label: 'Practice' }
   ],
   onTabChange: (tab) => switchTab(tab)
 });
@@ -93,8 +90,7 @@ function renderOverview() {
             <div class="hub-kpi-cell"><span class="hub-kpi-val">${mastered}/${ALL_IDS.length}</span><span class="hub-kpi-lbl">Mastered</span></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary" id="ov-open-labs">Open Physiology Labs</button>
-            <button class="btn btn-secondary" id="ov-open-lec">Continue Lecture</button>
+            <button class="btn btn-primary" id="ov-open-lec">Continue Lecture</button>
           </div>
         </div>
       </section>
@@ -118,47 +114,23 @@ function renderOverview() {
     onExam: () => switchTab('practice')
   });
   mountRecallDue(main, { store, checks: CHECKS, onHudUpdate: () => { shell.updateHud(); refreshPath(); } });
-  main.querySelector('#ov-open-labs').addEventListener('click', () => switchTab('labs'));
   main.querySelector('#ov-open-lec').addEventListener('click', () => switchTab('study'));
   main.querySelectorAll('[data-open-lec]').forEach(b => b.addEventListener('click', () => { currentLecture = b.dataset.openLec; switchTab('study'); }));
   main.querySelectorAll('[data-drill-lec]').forEach(b => b.addEventListener('click', () => switchTab('practice', { topic: b.dataset.drillLec })));
 }
 
-function renderLabsHub(wanted = LAB_LIST[0].id) {
-  if (activeLabCleanup) { activeLabCleanup(); activeLabCleanup = null; }
-  const active = LAB_LIST.find(l => l.id === resolveLab(wanted))?.id || LAB_LIST[0].id;
-  main.innerHTML = `
-    <div class="phys-labs-shell">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px">
-        <div>
-          <h1 class="display" style="margin:0 0 4px;font-size:1.85rem">Physiology models</h1>
-          <p style="margin:0;color:var(--ink-secondary);font-size:.9rem">Every model from the lectures in one place. Each one has a question to answer.</p>
-        </div>
-        <div class="chapter-pill-rail" role="tablist" aria-label="Physiology Labs" style="max-width:100%;margin-bottom:0">
-          ${LAB_LIST.map(l => `<button class="ch-pill ${l.id === active ? 'is-active' : ''}" data-pick-lab="${l.id}"><span class="mono" style="opacity:.75">${l.unit}</span> ${l.title}</button>`).join('')}
-        </div>
-      </div>
-      <div id="phys-lab-host"></div>
-    </div>
-  `;
-  const rail = main.querySelector('.chapter-pill-rail');
-  const syncFade = (el) => {
-    if (!el) return;
-    el.classList.toggle('fade-left', el.scrollLeft > 4);
-    el.classList.toggle('fade-right', el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  };
-  if (rail) {
-    const pill = rail.querySelector('.is-active');
-    rail.scrollLeft = pill ? pill.offsetLeft - rail.offsetLeft - (rail.clientWidth - pill.offsetWidth) / 2 : 0;
-    syncFade(rail);
-    rail.addEventListener('scroll', () => syncFade(rail), { passive: true });
+// Old lab links open the lecture section that now holds the model
+const OLD_LABS = { ActionPotentialLab: 'ap', CardiacCycleLab: 'pv', FluidCompartmentLab: 'fluid', AcidBaseLab: 'acid' };
+function labHome(id) {
+  const want = OLD_LABS[id] || id;
+  for (const l of LECTURES) {
+    const n = l.sections.findIndex(x => (x.models || []).includes(want));
+    if (n >= 0) return { lecture: l.id, section: `note-${n + 1}` };
   }
-  activeLabCleanup = mountPhysiologyLab(main.querySelector('#phys-lab-host'), active);
-  main.querySelectorAll('[data-pick-lab]').forEach(b => b.addEventListener('click', () => switchTab('labs', { lab: b.dataset.pickLab })));
+  return null;
 }
 
 function switchTab(tab, opts = {}) {
-  if (tab !== 'labs' && activeLabCleanup) { activeLabCleanup(); activeLabCleanup = null; }
   cleanupStudyView();
   cleanupPracticeView();
   currentTab = tab;
@@ -171,7 +143,7 @@ function switchTab(tab, opts = {}) {
       const m = opts.mode || 'all';
       const t = opts.topic && opts.topic !== 'all' ? `/${opts.topic}` : '';
       syncHash(m === 'all' && !t ? 'practice' : `practice/${m}${t}`, opts.replace);
-    } else if (tab === 'labs') syncHash(opts.lab ? `labs/${opts.lab}` : 'labs', opts.replace);
+    }
   }
 
   if (tab === 'overview') renderOverview();
@@ -184,13 +156,10 @@ function switchTab(tab, opts = {}) {
       fromLabel: opts.fromLabel || null,
       onSelectLecture: (lid) => { currentLecture = lid; switchTab('study', { lecture: lid }); },
       onHudUpdate: () => shell.updateHud(),
-      onDrillLecture: (lid) => switchTab('practice', { topic: lid }),
-      onOpenLab: (labId) => switchTab('labs', { lab: labId })
+      onDrillLecture: (lid) => switchTab('practice', { topic: lid })
     });
   } else if (tab === 'practice') {
     renderPracticeView(main, { store, mode: opts.mode || 'all', topicFilter: opts.topic || 'all', onHudUpdate: () => shell.updateHud() });
-  } else if (tab === 'labs') {
-    renderLabsHub(opts.lab || LAB_LIST[0].id);
   }
 }
 
@@ -214,8 +183,10 @@ function handleHash() {
     const parts = h.split('/');
     switchTab('practice', { mode: parts[1] || 'all', topic: parts[2] || 'all', fromHash: true });
   } else if (h.startsWith('labs')) {
-    const lab = h.startsWith('labs/') ? h.slice(5) : LAB_LIST[0].id;
-    switchTab('labs', { lab, fromHash: true });
+    const home = labHome(h.slice(5));
+    if (!home) { switchTab('overview', { fromHash: true }); return; }
+    currentLecture = home.lecture;
+    switchTab('study', { ...home, replace: true });
   } else if (h === 'study') {
     switchTab('study', { fromHash: true });
   } else {

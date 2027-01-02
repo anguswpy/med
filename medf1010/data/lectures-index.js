@@ -9,8 +9,7 @@ const LECTURE_META = {
   L1: {
     scenes: [{ ch: 'L01', lab: 'L01_water', label: 'Water H-Bonds & Proton Hopping' }],
     figures: [{ printOnly: true, src: './assets/figures/l01_buffer.svg', w: 960, h: 540, caption: 'Open Bicarbonate Buffer System: Lungs (PaCO₂) & Kidneys (HCO₃⁻ / H⁺)' }],
-    seniorTips: ['Open bicarbonate buffer works at pH 7.4 despite pKa 6.1 because lungs blow off CO₂ and kidneys regulate HCO₃⁻.'],
-    cutWatch: 'Focus on physiological buffer & proton hopping; skip memorizing obscure pKa tables.'
+    seniorTips: ['Bicarbonate buffer: lungs control CO₂ and kidneys control HCO₃⁻.'],
   },
   L2: {
     scenes: [
@@ -42,7 +41,7 @@ const LECTURE_META = {
       { ch: 'L05', lab: 'L05_mito', label: 'Electron transport: pump, spin, make ATP' }
     ],
     figures: [{ src: './assets/figures/l05_etc.jpg', w: 1663, h: 1153, caption: 'Electron Transport Chain, ATP Synthase & Cyanide Inhibition (S05 p.21)' }],
-    seniorTips: ['Cyanide blocks Complex IV (cytochrome c oxidase); Uncouplers (DNP/UCP1) dissipate H⁺ gradient as heat without stopping O₂ consumption.']
+    seniorTips: ['Cyanide blocks Complex IV, so electrons cannot reach O₂ and ATP production stops. Complex II pumps no H⁺.']
   },
   L6: {
     figures: [{ src: './assets/figures/l06_lipo.jpg', w: 1624, h: 997, caption: 'Properties of Lipoprotein Classes (S06 p.20)' }],
@@ -62,7 +61,7 @@ const LECTURE_META = {
       { ch: 'L08', lab: 'L08_kinesin', label: 'Kinesin walking on a microtubule' }
     ],
     figures: [{ printOnly: true, src: './assets/figures/l08_secretory.svg', w: 960, h: 540, caption: 'Secretory Pathway, M6P Lysosomal Tagging & I-Cell Disease' }],
-    seniorTips: ['I-Cell Disease: defective GlcNAc phosphotransferase → no Mannose-6-Phosphate (M6P) tag → lysosomal enzymes secreted extracellularly instead of targeted to lysosomes.']
+    seniorTips: ['I-cell disease: no Mannose-6-Phosphate (M6P) tag → lysosomal enzymes secreted extracellularly instead of targeted to lysosomes.']
   },
   L9: {
     scenes: [{ ch: 'L09', lab: 'L09_dna', label: 'DNA double helix & replication' }],
@@ -71,7 +70,7 @@ const LECTURE_META = {
       title: 'Tutorial 3: Breast Cancer & Vincristine',
       body: 'Vincristine inhibits microtubule polymerization → arrests cells in G2/M (mitotic spindle checkpoint) → increases sub-G1 apoptotic fraction.'
     },
-    seniorTips: ['2026–27 Mock SAQ2: Cyclin levels oscillate across phases while CDK levels remain constant; Cyclin-CDK phosphorylates Rb to release E2F for G1→S transition.']
+    seniorTips: ['2026–27 Mock SAQ2: Cyclin levels oscillate across phases while CDK levels remain constant; G₁ cyclins start S phase and mitotic cyclins start mitosis.']
   },
   L10: {
     scenes: [
@@ -83,7 +82,7 @@ const LECTURE_META = {
   L11: {
     figures: [{ printOnly: true, src: './assets/figures/l11_iron.jpg', w: 1344, h: 756, caption: 'Intestinal Iron Absorption (DMT1 / Ferroportin) & Hepcidin Regulation' }],
     seniorTips: [
-      'Hepcidin (from liver) degrades basolateral Ferroportin to block iron absorption; HAMP loss-of-function → hemochromatosis.',
+      'Hepcidin (from liver) degrades basolateral Ferroportin to block iron absorption.',
       'Fat-soluble (A, D, E, K) vs Water-soluble (B-complex, C): B12 requires Intrinsic Factor from gastric parietal cells.'
     ]
   },
@@ -102,10 +101,8 @@ export const LECTURES = TOPICS.map(t => {
   const meta = LECTURE_META[t.id] || {};
   const atlasId = t.id === 'L10' ? 'L11' : t.id === 'L11' ? 'L10' : t.code;
   const atlas = ATLAS_BY_ID[atlasId] || {};
-  const tables = [
-    ...(atlas.table ? [atlas.table] : []),
-    ...(atlas.tables || [])
-  ];
+  // Older reference tables went beyond the key notes. Only the amino acid list is kept; the rest is in the notes.
+  const tables = t.id === 'L2' ? (atlas.tables || []) : [];
   return {
     ...t,
     concept,

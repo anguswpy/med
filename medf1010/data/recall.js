@@ -4,12 +4,12 @@
 export const RECALL = {
   "L1": [
     ["How do covalent, ionic and hydrogen bonds differ in what happens to the electrons or charges?","Covalent: electrons **shared**. Ionic: electrons **lost or gained**, then opposite charges attract. Hydrogen: an H on an electronegative atom is attracted to a **lone pair** on another."],
-    ["Why does sweating cool you, in terms of water’s bonds?","Each water molecule can form up to **4 hydrogen bonds**. Breaking them takes a lot of heat, so evaporation has a **high heat of vaporization**."],
+    ["What makes water polar, and what bond does that allow between water molecules?","Oxygen is slightly **negative** and hydrogen slightly **positive**. Neighboring molecules join by **hydrogen bonds**."],
     ["pH falls from 7.4 to 6.4. What happens to [H⁺], and why does H⁺ move through water so fast?","It rises **10-fold**, because pH is logarithmic. H⁺ **hops** along hydrogen-bonded water by swapping bonds."],
-    ["The bicarbonate buffer has a pKₐ of 6.1, far from 7.4. Why does it still work so well in blood?","It is an **open system**: lungs remove **CO₂** and kidneys control **HCO₃⁻ and H⁺**."],
+    ["Which two organs help the bicarbonate buffer hold blood pH, and what does each one control?","**Lungs** clear or keep **CO₂**. **Kidneys** reabsorb or excrete **HCO₃⁻**."],
     ["Why does a patient with diabetic ketoacidosis breathe deeply and fast?","Keto-acids use up HCO₃⁻ → metabolic acidosis → **Kussmaul breathing** blows off CO₂, pulling the equilibrium away from H⁺."],
     ["Name the monosaccharides in sucrose, lactose and maltose.","Sucrose: glucose + **fructose**. Lactose: glucose + **galactose**. Maltose: glucose + **glucose**."],
-    ["How does one faulty gene lead to a protein aggregation disease?","Gene fault → **misfolded protein** → **aggregation** → wrong location and inflammation, as in Huntington’s, Alzheimer’s and Parkinson’s diseases."],
+    ["How does one faulty gene lead to a protein aggregation disease?","Gene or environmental fault → **misfolded protein** → **aggregation** → wrong location and inflammation, as in Huntington’s, Alzheimer’s and Parkinson’s diseases."],
     ["Why does oleic acid melt at a much lower temperature than stearic acid, although both have 18 carbons?","Oleic acid has one **cis double bond**. The chain **bends**, packs loosely and melts more easily."],
     ["Why is G–C-rich DNA more stable than A–T-rich DNA?","G–C pairs have **3 hydrogen bonds**; A–T pairs have **2**."]
   ],
@@ -18,7 +18,7 @@ export const RECALL = {
     ["Which side chains would you expect inside a membrane, and which facing water? Why?","**Nonpolar** inside, because the membrane core is hydrophobic. **Polar and charged** face water."],
     ["A protein has a pI of 8.5. What is its charge in blood, and how do you know?","**Positive**. Blood pH 7.4 is **below the pI**, so the protein holds extra H⁺."],
     ["Why can you measure protein with UV light at 280 nm?","**Tyrosine and tryptophan** have aromatic rings that absorb strongly there. Compare the sample with known standards."],
-    ["Why do proline and glycine break an α-helix?","Proline has a **rigid ring** and no amide H to bond. Glycine is **too flexible**."],
+    ["Why do proline and glycine break an α-helix?","Proline has a **rigid, bulky ring**. Glycine’s side chain is **too small**."],
     ["Why does a protein in the cytosol fold with its nonpolar side chains inside?","It **hides them from water** and leaves polar ones outside. The fold also builds the **active site**."],
     ["One amino acid changes in sickle cell disease. Explain how that blocks a blood vessel.","Glu6 → **Val** in β-globin makes a **hydrophobic patch** → deoxy-HbS **polymerizes** into fibers → rigid sickled cells block small vessels."]
   ],
@@ -46,7 +46,7 @@ export const RECALL = {
     ["How can the body run a reaction with a positive ΔG?","It **couples** it to a reaction with a negative ΔG, usually **ATP hydrolysis**, so the total ΔG is negative."],
     ["Red cells have no mitochondria. Why must they make lactate?","Making lactate **regenerates NAD⁺**, which glycolysis needs to continue."],
     ["What does one turn of the Krebs cycle produce, and how many turns does one glucose give?","**3 NADH, 1 FADH₂, 1 GTP, 2 CO₂**. Two turns per glucose."],
-    ["Compare cyanide with an uncoupler such as DNP. What happens to O₂ use and ATP in each?","Cyanide blocks complex IV: O₂ use and ATP **both fall**. DNP leaks H⁺: ATP falls but O₂ use **rises**, and heat is released."],
+    ["Cyanide blocks complex IV. Why does ATP production stop?","Electrons cannot reach **O₂**, so the chain stops. No H⁺ is pumped, so **ATP synthase** has no gradient to use."],
     ["How does this lecture reach 38 ATP per glucose, and why might it be 36?","Glycolysis **8** + pyruvate to acetyl-CoA **6** + Krebs **24**. Moving cytosolic NADH into mitochondria can cost **2**."],
     ["What is the net ATP cost of the Cori cycle, and why is it still useful?","**4 ATP** (6 used in the liver, 2 made in muscle). It **clears lactate** and returns glucose."],
     ["For insulin and glucagon, name the cell that makes each and the effect on glycogen.","Insulin: **β-cell**, builds glycogen. Glucagon: **α-cell**, breaks it."],
@@ -59,7 +59,7 @@ export const RECALL = {
     ["Why is HDL the densest lipoprotein, and what does it do?","It has the **highest protein-to-lipid ratio**. It carries cholesterol **back to the liver**."],
     ["In familial hypercholesterolemia, what fails and what is the shared result of all four defects? Then give the whole chain by which statins lower LDL.","The **LDL receptor** fails, so LDL stays in blood → xanthomas and atherosclerosis. Statins inhibit **HMG-CoA reductase** → less cholesterol inside the cell → **more LDL receptors** → LDL is cleared from plasma.",8],
     ["Give the four repeating steps of fatty acid synthesis, and the coenzyme used.","**Condense → reduce → dehydrate → reduce**, using **NADPH**."],
-    ["How does the cell avoid making and burning fatty acids at the same time?","**Malonyl-CoA**, made during synthesis, blocks the **carnitine shuttle**, so fatty acids cannot enter mitochondria.",4],
+    ["What does one cycle of β-oxidation remove, and what does it give?","It cuts off **2 carbons** as **acetyl-CoA** and gives **1 FADH₂ and 1 NADH**.",4],
     ["Fat holds far more energy than glucose. Why can red cells not use it?","They have **no mitochondria**, where β-oxidation happens.",6],
     ["Why does the liver make ketone bodies in prolonged fasting, and which organ cannot use them?","Gluconeogenesis depletes **OAA**, so excess acetyl-CoA from β-oxidation is diverted into ketone bodies. The **liver** makes them but cannot use them; heart, brain and muscle can.",9]
   ],
@@ -89,7 +89,7 @@ export const RECALL = {
     ["What question does each checkpoint ask: G₁, G₂ and M?","G₁: ready, with **intact DNA and enough energy**? G₂: **all DNA replicated**? M: **all chromosomes attached and aligned**?"],
     ["A cell has chromosomes lined up in the middle. Which stage is it, and what comes next?","**Metaphase**. Next is **anaphase**, when chromatids are pulled apart."],
     ["On a FACS plot, why is the G₂/M peak at twice the brightness of G₁?","The dye binds DNA, and after S phase the cell has **twice the DNA**."],
-    ["DNA is damaged. How does p53 stop the cell entering S phase?","p53 → **p21** → blocks CDK → **Rb stays unphosphorylated** → holds **E2F** → S-phase genes stay off."],
+    ["Cyclin and Cdk work together. Which one changes in level, and what does the other do?","**Cyclin** rises and falls. **Cdk** stays constant and adds phosphate to **serine and threonine** of target proteins, but only with a cyclin bound."],
     ["Why does necrosis cause inflammation but apoptosis does not?","Necrosis **bursts the cell** and leaks its contents. Apoptosis packs them into **apoptotic bodies** that are eaten by phagocytes."]
   ],
   "L10": [
@@ -101,7 +101,7 @@ export const RECALL = {
     ["How does insulin get glucose into a cell?","Insulin receptor **autophosphorylates** → IRS-1 → **PI3K → Akt** → **GLUT4** moves to the membrane."],
     ["Where does each class of nuclear receptor wait, and what holds it there?","Class I: **cytoplasm**, held by **heat shock proteins**. Class II: **nucleus**, held by a **corepressor**.",8],
     ["Why can one hormone molecule cause a large response?","**Amplification**: one receptor → many cAMP → many PKA targets.",9],
-    ["Name three ways a GPCR signal is switched off.","Gα **breaks down GTP**; **phosphodiesterase** breaks down cAMP; **phosphatases** remove phosphates. Receptors are also taken inside the cell.",7]
+    ["How is a signal switched off at the G protein, and at phosphorylated proteins?","The G protein **splits its GTP to GDP**. **Protein phosphatases** remove the phosphates.",7]
   ],
   "L11": [
     ["Why are vitamins A and D more toxic in excess than vitamin C?","They are **fat-soluble** and **stored** in liver and fat. Vitamin C is water-soluble and leaves in **urine**."],
@@ -110,7 +110,7 @@ export const RECALL = {
     ["Match the vitamin: beriberi, neural tube defects, pernicious anemia.","**B1**, **B9 (folate)** and **B12**.",2],
     ["Stomach surgery can cause B12 deficiency years later. Why?","Parietal cells make **intrinsic factor**, which B12 needs for absorption in the **ileum**."],
     ["Why does folate or B12 lack give large red cells, but iron lack gives small ones?","Without folate or B12, **DNA cannot be made**: cells grow but do not divide. Without iron, **hemoglobin cannot be made**."],
-    ["Hepcidin rises during inflammation. What happens to iron in the blood, and how?","It **falls**. Hepcidin degrades **ferroportin**, so iron cannot leave gut cells and stores."],
+    ["Hepcidin rises when plasma iron is high. What happens to iron in the blood, and how?","It **falls**. Hepcidin degrades **ferroportin**, so iron cannot leave gut cells and stores."],
     ["Transferrin saturation is 60%. Is this iron deficiency or overload, and which organs are at risk?","**Overload** (above 50%). **Liver, heart and endocrine organs**."]
   ],
   "L12": [

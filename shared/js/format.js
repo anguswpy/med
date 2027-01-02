@@ -1,5 +1,5 @@
 // Rich Readability Formatter for Lecture Notes, Exam Radar & Clinical Correlations
-import { splitNote } from './split-note.js';
+import { splitNote, tidy } from './split-note.js';
 export function formatStudyText(raw, lead = true) {
   let s = String(raw || '');
 
@@ -171,9 +171,9 @@ export function notePointsHtml(items, fmt) {
   return items.map(b => {
     const s = splitNote(b);
     const withCite = (t) => fmt(s.cite ? `${t} ${s.cite}` : t);
-    if (!s) return `<li${/^\*\*\d+\.\*\*/.test(b) ? ' class="is-step"' : ''}>${fmt(b)}</li>`;
+    if (!s) return `<li${/^\*\*\d+\.\*\*/.test(b) ? ' class="is-step"' : ''}>${fmt(tidy(b))}</li>`;
     if (s.rows) return s.rows.map((r, i) => `<li>${i === s.rows.length - 1 ? withCite(r) : fmt(r)}</li>`).join('');
-    return `<li>${withCite(s.head)}<ul class="note-subs">${s.subs.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></li>`;
+    return `<li>${withCite(tidy(s.head))}<ul class="note-subs">${s.subs.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></li>`;
   }).join('');
 }
 
