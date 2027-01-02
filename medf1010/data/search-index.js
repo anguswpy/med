@@ -47,5 +47,6 @@ export const SEARCH_ITEMS = [
   { course: 'medf1010', kind: 'Figure', badge: 'L08 · Figure', title: 'Protein sorting tags', sub: 'Signal peptide, M6P and I-cell disease', keywords: 'secretory lysosome golgi', href: '/medf1010/#lecture/L8/note-3' },
   { course: 'medf1010', kind: 'Figure', badge: 'L10 · Figure', title: 'Signalling cascade off-switches', sub: 'G protein and cAMP', keywords: 'gpcr cholera caffeine', href: '/medf1010/#lecture/L10/note-9' },
   { course: 'medf1010', kind: 'Figure', badge: 'L11 · Figure', title: 'Hepcidin iron gate', sub: 'Ferroportin and iron overload', keywords: 'hemochromatosis anemia', href: '/medf1010/#lecture/L11/note-7' },
-  { course: 'medf1010', kind: 'Figure', badge: 'L12 · Figure', title: 'Clotting cascade', sub: 'Remove a factor and see what fails', keywords: 'hemophilia fibrin thrombin aptt pt', href: '/medf1010/#lecture/L12/note-5' }
+  { course: 'medf1010', kind: 'Figure', badge: 'L12 · Figure', title: 'Clotting cascade', sub: 'Remove a factor and see what fails', keywords: 'hemophilia fibrin thrombin aptt pt', href: '/medf1010/#lecture/L12/note-5' },
+  { course: 'medf1010', kind: 'practice', badge: 'Key terms', title: 'MEDF1010 key terms', sub: 'Type each term from memory', keywords: 'typing drill spelling vocabulary recall game', href: '/medf1010/#practice/terms' }
 ];

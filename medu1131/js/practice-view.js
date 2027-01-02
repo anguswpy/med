@@ -1,4 +1,5 @@
 // MEDU1131 Practice Engine: Multi-Select Builder (MCQ + Spot-Test SAQ + Flag + Keyboard + FSRS)
+import { questionSwitch } from '../../shared/js/terms.js';
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
 import { UNITS } from '../data/units-index.js';
@@ -193,7 +194,7 @@ export function renderPracticeView(container, { store, mode = 'all', unitFilter 
       `;
     }
 
-    container.innerHTML = `<div class="practice-wrap"><h1 class="display" style="margin:0 0 14px;font-size:1.75rem">MEDU1131 Practice</h1>${filterHtml}${qHtml}</div>`;
+    container.innerHTML = `<div class="practice-wrap"><div class="q-top"><h1 class="display" style="margin:0 0 14px;font-size:1.75rem">MEDU1131 Practice</h1>${questionSwitch('q')}</div>${filterHtml}${qHtml}</div>`;
 
     container.querySelectorAll('[data-funit]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.funit;

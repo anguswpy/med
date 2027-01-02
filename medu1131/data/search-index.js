@@ -20,5 +20,6 @@ export const SEARCH_ITEMS = [
     sub: '34 zoomable slides, 78 typed spot-test stations, look-alike pairs and stains',
     keywords: 'spot test histology micrograph cilia microvilli transitional umbrella cell pacinian corpuscle tendon ligament epiphyseal plate osteon osteoclast stain pas masson trichrome',
     href: '/medu1131/#lab'
-  }
+  },
+  { course: 'medu1131', kind: 'practice', badge: 'Key terms', title: 'MEDU1131 key terms', sub: 'Type each term from memory', keywords: 'typing drill spelling vocabulary recall game', href: '/medu1131/#practice/terms' }
 ];

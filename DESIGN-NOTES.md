@@ -58,9 +58,16 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 - 3D labels stand in two columns beside the model with leader lines (`renderPinsOverlay` in `medu1110/js/tools-host.js`). Never place a name over the part it names.
 - Word parts: `shared/js/roots.js`. Each lecture section shows up to three parts used in it, once per lecture. Check the matches after adding one: a loose pattern teaches something wrong (coronal is not heart). Latin and Greek twins share a row.
 - "Today" on the overview (`shared/js/path.js`) lists at most three jobs in order: recall due, mistakes, next section. It hides when there is only one.
-- From 1180 px, Practice uses three columns: filters, question, session. From 1280 px, "Today" moves to the left of the lecture path.
 
 ## Routes, ligaments and edge panels added in v31
 - Routes: content in `medu1110/data/routes.js` (one line per step, format explained at the top), player in `medu1110/js/journeys.js`. Open with `#anatomy/route:ID`. Each wrong choice needs a reason and a real part to light up. Check that every part name exists in `data/anatomy-catalog.json`. `leaveAt` stops a signal from running on down the cord.
 - Ligaments and lymph organs: `joints.glb` and `lymph.glb`, built from the Z-Anatomy FBX files with `scripts/z-anatomy/`. They line up with the skeleton without any shift.
 - From 1180 px the Practice side panels sit flat at the screen edges, without a box. The question stays at most 760 px wide.
+
+## v32: one overview layout, typing and matching games
+
+- Every overview is one centered column, 1100 px at most. "Today" is a row above the path when there is something due. Nothing moves to the screen edge here: the page is for choosing the next step. Only Practice uses side panels (filters, question, session, from 1180 px), because filters and progress are used during the task.
+- `shared/js/type-drill.js` runs 3D Recall and Key terms. A new name is copied, then typed from first letters, then from memory. Only the last one counts. A miss returns in the same round; a known name returns after 1, 3, 7, 16 and 35 days. Speed is shown only at the end and is never the goal, except in Sprint.
+- `shared/js/terms.js` holds the key terms for MEDF1010, MEDF1012 and MEDU1131 (`#practice/terms`, or `#practice/terms/L4` for one lecture). Use only terms the lectures use.
+- In Find, a right tap turns the part green. After a wrong tap the rest of the body fades, so hidden parts can be seen.
+- `shared/js/match-pairs.js` runs TCM Studio. Do not show the answers first.

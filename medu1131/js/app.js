@@ -1,4 +1,5 @@
 // MEDU1131 Course Router & Overview
+import { mountTerms } from '../../shared/js/terms.js';
 import { COURSES, resolveCourseHref } from '../../shared/js/registry.js';
 import { CourseStore } from '../../shared/js/fsrs.js';
 import { mountShell } from '../../shared/js/shell.js';
@@ -153,6 +154,7 @@ function switchTab(tab, opts = {}) {
       onOpenLab: (subtool) => switchTab('lab', { subtool })
     });
   } else if (tab === 'practice') {
+    if (opts.mode === 'terms') { mountTerms(main, { course: 'medu1131', code: 'MEDU1131', lectures: UNITS, group: opts.unit }); return; }
     renderPracticeView(main, { store, mode: opts.mode || 'all', unitFilter: opts.unit || 'all', onHudUpdate: () => shell.updateHud() });
   } else if (tab === 'lab') {
     renderHistoLab(main, { subtool: opts.subtool || 'scope', onSubtoolChange: (st) => syncHash(st === 'scope' ? 'lab' : `lab/${st}`, true), store, onHudUpdate: () => shell.updateHud() });

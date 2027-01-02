@@ -551,13 +551,13 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
 
     if (mode === 'recall') {
       stage.innerHTML = `
-        <div class="recall-workspace" style="display:flex;height:100%;min-height:520px;box-sizing:border-box">
-          <div style="flex:1;position:relative;min-height:520px">
+        <div class="recall-workspace">
+          <div class="recall-view">
             ${createLoaderHtml('recall-loading', 'Preparing 3D Recall')}
             <div id="recall-pins-layer" class="atlas-pins-layer"></div>
             <canvas id="full-3d-canvas" class="stage-canvas"></canvas>
           </div>
-          <div id="full-quiz-panel" style="width:350px;padding:18px;background:var(--bg-sheet);color:var(--ink-primary);border-left:1px solid var(--border-rule);overflow-y:auto"></div>
+          <div id="full-quiz-panel"></div>
         </div>
       `;
       const recallPinsEl = stage.querySelector('#recall-pins-layer');

@@ -1,11 +1,11 @@
+// 3D Recall: type or find the part that is lit. The drill itself lives in shared/js/type-drill.js.
 import * as THREE from '../vendor/three/three.module.min.js';
 import { SYSTEMS } from '../data/medu1110-curriculum.js';
-
-const STORAGE_KEY = 'medu1110_recall_stats_v1';
+import { createTypeDrill } from '../../shared/js/type-drill.js';
 
 const RECALL_ITEMS = [
   // 01 Respiratory
-  { id: 'r_trachea', name: 'Trachea', systemId: 'respiratory', subregion: 'Lower Respiratory Tract', meshKeys: ['trachea'], clue: 'C-shaped hyaline cartilage rings; bifurcates at the carina.', pearl: 'Anterior to the oesophagus.' },
+  { id: 'r_trachea', name: 'Trachea', systemId: 'respiratory', subregion: 'Lower Respiratory Tract', meshKeys: ['trachea'], clue: 'C-shaped hyaline cartilage rings; bifurcates at the carina.', pearl: 'Anterior to the esophagus.' },
   { id: 'r_epiglottis', name: 'Epiglottis', systemId: 'respiratory', subregion: 'Larynx', meshKeys: ['epiglottis'], clue: 'Leaf-shaped elastic cartilage that closes the laryngeal inlet during swallowing.', pearl: 'Attaches to the thyroid cartilage.' },
   { id: 'r_thyroid_cart', name: 'Thyroid Cartilage', systemId: 'respiratory', subregion: 'Larynx', meshKeys: ['thyroid cartilage'], clue: 'Largest laryngeal cartilage forming the laryngeal prominence.', pearl: 'Landmark for emergency cricothyrotomy.' },
   { id: 'r_cricoid', name: 'Cricoid Cartilage', systemId: 'respiratory', subregion: 'Larynx', meshKeys: ['cricoid cartilage'], clue: 'The only complete ring of cartilage in the airway.', pearl: 'Articulates with arytenoid cartilages.' },
@@ -17,7 +17,7 @@ const RECALL_ITEMS = [
   { id: 'c_aortic_arch', name: 'Aortic Arch', systemId: 'cardiovascular', subregion: 'Great Vessels', meshKeys: ['aortic arch'], clue: 'Gives off brachiocephalic trunk, left common carotid, and left subclavian.', pearl: 'Curves over the left pulmonary artery.' },
   { id: 'c_svc', name: 'Superior Vena Cava', systemId: 'cardiovascular', subregion: 'Great Vessels', meshKeys: ['superior vena cava'], clue: 'Drains head, neck, upper limbs, and thorax into the right atrium.', pearl: 'Receives the azygos vein posteriorly.' },
   { id: 'c_azygos', name: 'Azygos Vein', systemId: 'cardiovascular', subregion: 'Thoracic Veins', meshKeys: ['azygos vein'], clue: 'Ascends on the right side of thoracic vertebrae and arches into the SVC.', pearl: 'Collateral pathway between IVC and SVC.' },
-  { id: 'c_portal', name: 'Hepatic Portal Vein', systemId: 'cardiovascular', subregion: 'Portal System', meshKeys: ['hepatic portal vein'], clue: 'Formed by SMV + splenic vein; delivers GI blood to the liver.', pearl: 'Portal hypertension causes oesophageal varices.' },
+  { id: 'c_portal', name: 'Hepatic Portal Vein', systemId: 'cardiovascular', subregion: 'Portal System', meshKeys: ['hepatic portal vein'], clue: 'Formed by SMV + splenic vein; delivers GI blood to the liver.', pearl: 'Portal hypertension causes esophageal varices.' },
   { id: 'c_coronary_sinus', name: 'Coronary Sinus', systemId: 'cardiovascular', subregion: 'Coronary Circulation', meshKeys: ['coronary sinus'], clue: 'Collects cardiac venous blood and empties into the right atrium.', pearl: 'Lies in the posterior atrioventricular groove.' },
 
   // 03 Lymphatic
@@ -45,7 +45,7 @@ const RECALL_ITEMS = [
   { id: 'd_stomach', name: 'Stomach', systemId: 'digestive', subregion: 'Alimentary Canal', meshKeys: ['stomach'], clue: 'J-shaped muscular organ with cardia, fundus, body, pylorus, and rugae.', pearl: 'Three smooth muscle layers churn chyme.' },
   { id: 'd_liver', name: 'Liver', systemId: 'digestive', subregion: 'Accessory Organs', meshKeys: ['liver'], clue: 'Largest internal organ; receives 75% portal vein and 25% hepatic artery.', pearl: 'Hexagonal lobules with portal triads.' },
   { id: 'd_gallbladder', name: 'Gallbladder', systemId: 'digestive', subregion: 'Accessory Organs', meshKeys: ['gallbladder'], clue: 'Pear-shaped sac on the visceral surface of the liver storing bile.', pearl: 'Gallstones can impact in the cystic duct.' },
-  { id: 'd_pancreas', name: 'Pancreas', systemId: 'digestive', subregion: 'Accessory Organs', meshKeys: ['pancreas'], clue: 'Retroperitoneal gland whose head sits inside the duodenal C-loop.', pearl: 'Head tumours can cause painless obstructive jaundice.' },
+  { id: 'd_pancreas', name: 'Pancreas', systemId: 'digestive', subregion: 'Accessory Organs', meshKeys: ['pancreas'], clue: 'Retroperitoneal gland whose head sits inside the duodenal C-loop.', pearl: 'Head tumors can cause painless obstructive jaundice.' },
   { id: 'd_duodenum', name: 'Duodenum', systemId: 'digestive', subregion: 'Small Intestine', meshKeys: ['duodenum'], clue: 'C-shaped first part of the small intestine receiving bile and pancreatic juice.', pearl: 'Curves around the head of the pancreas.' },
 
   // 07 Urogenital
@@ -73,7 +73,7 @@ const RECALL_ITEMS = [
   { id: 'n_cerebellum', name: 'Cerebellum', systemId: 'nervous', subregion: 'Hindbrain', meshKeys: ['central lobule', 'wing of central lobule', 'culmen', 'declive', 'folium of vermis', 'tuber of vermis', 'pyramis of vermis', 'uvula of vermis', 'nodule of vermis', 'superior semilunar lobule', 'inferior semilunar lobule', 'gracile lobule', 'biventral lobule', 'anterior quadrangular lobule', 'posterior quadrangular lobule', 'tonsil of cerebellum', 'lingula of cerebellum'], clue: 'Posterior cranial fossa structure coordinating posture, balance, and fine motor control.', pearl: 'Ipsilateral ataxia occurs with cerebellar lesions.' },
   { id: 'm_median_n', name: 'Median Nerve', systemId: 'musculoskeletal', subregion: 'Upper Limb Nerves', meshKeys: ['median nerve'], clue: 'Travels through the carpal tunnel to supply the thenar muscles and lateral 3.5 digits.', pearl: 'Carpal tunnel syndrome causes paresthesia in lateral 3.5 digits.' },
   { id: 'd_trans_colon', name: 'Transverse Colon', systemId: 'digestive', subregion: 'Large Intestine', meshKeys: ['transverse colon'], clue: 'Intraperitoneal colon segment suspended by the transverse mesocolon.', pearl: 'Exhibits taeniae coli and haustra.' },
-  { id: 'd_oesophagus', name: 'Oesophagus', systemId: 'digestive', subregion: 'Alimentary Canal', meshKeys: ['oesophagus'], clue: 'Muscular tube posterior to the trachea; pierces the diaphragm at T10.', pearl: 'Lower oesophageal sphincter prevents acid reflux.' },
+  { id: 'd_oesophagus', name: 'Esophagus', systemId: 'digestive', subregion: 'Alimentary Canal', meshKeys: ['oesophagus'], clue: 'Muscular tube posterior to the trachea; pierces the diaphragm at T10.', pearl: 'Lower esophageal sphincter prevents acid reflux.' },
 
   // Additional High-Yield Clinically Significant Structures
   { id: 'r_rm_bronchus', name: 'Right Main Bronchus', systemId: 'respiratory', subregion: 'Bronchial Tree', meshKeys: ['right main bronchus'], clue: 'Wider, shorter, and more vertical than the left primary bronchus.', pearl: 'Most common site for aspirated foreign bodies.' },
@@ -107,153 +107,63 @@ const RECALL_ITEMS = [
   { id: 'm_gluteus_med', name: 'Gluteus Medius', systemId: 'musculoskeletal', subregion: 'Hip & Gluteal', meshKeys: ['gluteus medius muscle'], clue: 'Hip abductor stabilizing the pelvis during single-leg stance (superior gluteal nerve).', pearl: 'Weakness causes a positive Trendelenburg sign.' },
   { id: 'm_tib_ant', name: 'Tibialis Anterior', systemId: 'musculoskeletal', subregion: 'Lower Limb', meshKeys: ['tibialis anterior muscle'], clue: 'Anterior compartment leg muscle dorsiflexing and inverting the foot (deep fibular nerve).', pearl: 'Paralysis produces foot drop and high-stepping gait.' },
   { id: 'm_sacrum', name: 'Sacrum', systemId: 'musculoskeletal', subregion: 'Axial Skeleton', meshKeys: ['sacrum'], clue: 'Triangular fusion of 5 sacral vertebrae transmitting axial weight to the pelvic girdle.', pearl: 'Sacroiliac joints transfer body weight to the hip bones.' },
-  { id: 'd_appendix', name: 'Vermiform Appendix', systemId: 'digestive', subregion: 'Large Intestine', meshKeys: ['vermiform appendix'], clue: 'Blind lymphoid-rich pouch arising from the posteromedial caecum where taeniae coli converge.', pearl: 'Pain shifts from periumbilical (T10) to McBurney point (RLQ).' },
+  { id: 'd_appendix', name: 'Vermiform Appendix', systemId: 'digestive', subregion: 'Large Intestine', meshKeys: ['vermiform appendix'], clue: 'Blind lymphoid-rich pouch arising from the posteromedial cecum where taeniae coli converge.', pearl: 'Pain shifts from periumbilical (T10) to McBurney point (RLQ).' },
   { id: 'd_rectum', name: 'Rectum', systemId: 'digestive', subregion: 'Large Intestine', meshKeys: ['rectum'], clue: 'Pelvic continuation of sigmoid colon beginning at S3; lacks taeniae coli.', pearl: 'Portocaval anastomosis via superior and middle/inferior rectal veins.' },
   { id: 'd_bile_duct', name: 'Common Bile Duct', systemId: 'digestive', subregion: 'Biliary Tree', meshKeys: ['bile duct'], clue: 'Formed by common hepatic + cystic ducts; joins main pancreatic duct at hepatopancreatic ampulla.', pearl: 'Obstruction causes obstructive jaundice (dark urine, pale stools).' },
   { id: 'u_renal_art', name: 'Renal Artery', systemId: 'urogenital', subregion: 'Renal Vasculature', meshKeys: ['right renal artery', 'left renal artery'], clue: 'Lateral branch of abdominal aorta at L1–L2; right passes posterior to the IVC.', pearl: 'Stenosis triggers secondary hypertension via RAAS activation.' },
   { id: 'u_adrenal', name: 'Suprarenal (Adrenal) Gland', systemId: 'urogenital', subregion: 'Endocrine', meshKeys: ['suprarenal gland'], clue: 'Retroperitoneal gland sitting on the superomedial pole of each kidney inside renal fascia.', pearl: 'Cortex secretes steroid hormones; medulla secretes catecholamines.' },
   { id: 'u_testis', name: 'Testis', systemId: 'urogenital', subregion: 'Male Reproductive', meshKeys: ['testis'], clue: 'Paired gonads producing spermatozoa and testosterone; left hangs lower than right.', pearl: 'Lymphatics drain to para-aortic nodes (not superficial inguinal).' },
   { id: 'u_epididymis', name: 'Epididymis', systemId: 'urogenital', subregion: 'Male Reproductive', meshKeys: ['epididymis'], clue: 'Coiled duct along posterior testis where spermatozoa mature and gain motility.', pearl: 'Continuous distally with the ductus deferens.' },
-  { id: 'u_ovary', name: 'Ovary', systemId: 'urogenital', subregion: 'Female Reproductive', meshKeys: ['sup:ovary'], clue: 'Paired pelvic gonads producing oocytes and estrogen/progesterone; suspended by suspensory ligament.', pearl: 'Ovarian vessels traverse the suspensory (infundibulopelvic) ligament.' }
+  { id: 'u_ovary', name: 'Ovary', systemId: 'urogenital', subregion: 'Female Reproductive', meshKeys: ['sup:ovary'], clue: 'Paired pelvic gonads producing oocytes and estrogen/progesterone; suspended by suspensory ligament.', pearl: 'Ovarian vessels traverse the suspensory (infundibulopelvic) ligament.' },
+
+  // Ligaments and joints
+  { id: 'j_acl', name: 'Anterior Cruciate Ligament', systemId: 'musculoskeletal', subregion: 'Knee', meshKeys: ['anterior cruciate ligament'], clue: 'Inside the knee. It stops the tibia sliding forward.', pearl: 'Torn in the unhappy triad, with the medial collateral ligament and a meniscus.' },
+  { id: 'j_pcl', name: 'Posterior Cruciate Ligament', systemId: 'musculoskeletal', subregion: 'Knee', meshKeys: ['posterior cruciate ligament'], clue: 'Inside the knee. It stops the tibia sliding backward.', pearl: 'Classic cause: the shin hits the dashboard in a car crash.' },
+  { id: 'j_medmen', name: 'Medial Meniscus', systemId: 'musculoskeletal', subregion: 'Knee', meshKeys: ['medial meniscus'], clue: 'C-shaped pad on the inner side of the knee.', pearl: 'It is fixed to the medial collateral ligament, so it moves less and tears more often than the lateral one.' },
+  { id: 'j_glabrum', name: 'Glenoid Labrum', systemId: 'musculoskeletal', subregion: 'Shoulder', meshKeys: ['glenoid labrum'], clue: 'Ring that deepens the shallow socket of the shoulder.', pearl: 'It can tear when the shoulder dislocates forward.' },
+  { id: 'j_iliofem', name: 'Iliofemoral Ligament', systemId: 'musculoskeletal', subregion: 'Hip', meshKeys: ['transverse part of iliofemoral ligament', 'descending part of iliofemoral ligament'], clue: 'Y-shaped ligament on the front of the hip.', pearl: 'The strongest ligament in the body. It stops the hip bending too far back.' },
+  { id: 'j_atfl', name: 'Anterior Talofibular Ligament', systemId: 'musculoskeletal', subregion: 'Ankle', meshKeys: ['anterior talofibular ligament'], clue: 'Short band at the front of the outer ankle.', pearl: 'The first to tear when the foot rolls inward.' },
+  { id: 'j_annular', name: 'Annular Ligament', systemId: 'musculoskeletal', subregion: 'Elbow', meshKeys: ['annular ligament of radius'], clue: 'Ring that holds the head of the radius against the ulna.', pearl: 'In a small child, a pull on the arm can slip the radius out of it.' }
 ];
 
 export class RecallQuiz {
-  constructor(viewer, containerEl) {
+  constructor(viewer, el) {
     this.viewer = viewer;
-    this.el = containerEl;
-    this.filterSys = 'all';
-    this.quizMode = 'type'; // 'type' | 'speed'
-    this.typingTier = 3;    // 1: Trace, 2: Guided, 3: Pure Recall
-    this.reviewMissedOnly = false;
-    this.current = null;
-    this.answered = false;
-    this.typed = '';
-    this.revealedCount = 0;
-    this.roundSolved = 0;
-    this.roundSize = 10;
-    this.lastClickedName = null;
-    this._speedStart = 0;
-    this._speedInterval = null;
-    this.destroyed = false;
-    this.stats = this._loadStats();
-    this._bindGlobalKeys();
-  }
-
-  _loadStats() {
-    try {
-      const s = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      return { correct: s.correct || 0, total: s.total || 0, streak: s.streak || 0, speedPts: s.speedPts || 0, missedIds: Array.isArray(s.missedIds) ? s.missedIds : [] };
-    } catch {
-      return { correct: 0, total: 0, streak: 0, speedPts: 0, missedIds: [] };
-    }
-  }
-
-  stopTimer() {
-    if (this._speedInterval) {
-      clearInterval(this._speedInterval);
-      this._speedInterval = null;
-    }
-  }
-
-  _saveStats() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.stats));
-  }
-
-  destroy() {
-    this.destroyed = true;
-    this.stopTimer();
-    if (this._onKeyDown) {
-      window.removeEventListener('keydown', this._onKeyDown);
-      this._onKeyDown = null;
-    }
-  }
-
-  _bindGlobalKeys() {
-    this._onKeyDown = (e) => {
-      if (!this.el || !this.el.isConnected || this.el.classList.contains('hidden') || !this.current) return;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-      if (document.getElementById('di-island')?.classList.contains('is-open')) return;
-
-      if (e.key === 'Tab' && !this.answered) {
-        e.preventDefault();
-        this.revealedCount += 1;
-        this._updateBoard();
-        return;
-      }
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        if (this.answered) this.startQuestion();
-        else if (this.typed.length > 0) this.checkTypedAnswer();
-        return;
-      }
-      if (this.answered) return;
-
-      if (e.key === 'Backspace') {
-        e.preventDefault();
-        this.typed = this.typed.slice(0, -1);
-        this._updateBoard();
-        return;
-      }
-      if (/^[a-zA-Z]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        const pureTarget = this.current.name.replace(/[^a-zA-Z]/g, '');
-        if (this.typed.length < pureTarget.length) {
-          this.typed += e.key;
-          this._updateBoard();
-          if (this.typed.toLowerCase() === pureTarget.toLowerCase()) {
-            this.submitAnswer(true);
-          }
-        }
-      }
-    };
-    window.addEventListener('keydown', this._onKeyDown);
-  }
-
-  getPool() {
+    let old = [];
+    try { old = JSON.parse(localStorage.getItem('medu1110_recall_stats_v1'))?.missedIds || []; } catch { /* private window */ }
     // Ask only about parts the model can light up
-    let pool = RECALL_ITEMS.filter((s) => (this.filterSys === 'all' || s.systemId === this.filterSys) && s.meshKeys.some((k) => this.viewer.meshIndex.has(k)));
-    if (this.reviewMissedOnly && this.stats.missedIds?.length) {
-      const missedSet = new Set(this.stats.missedIds);
-      const filtered = pool.filter((s) => missedSet.has(s.id));
-      if (filtered.length) pool = filtered;
-    }
-    return pool;
+    const items = RECALL_ITEMS.filter((s) => s.id.startsWith('j_') || s.meshKeys.some((k) => viewer.meshIndex.has(k)))
+      .map((s) => ({ ...s, group: s.systemId, more: s.pearl }));
+    this.drill = createTypeDrill(el, {
+      title: '3D Recall', items, store: 'medu1110_type_v1', old, find: true,
+      groups: SYSTEMS.filter((s) => s.id !== 'terminology' && items.some((i) => i.systemId === s.id)).map((s) => ({ id: s.id, label: `${s.code} ${s.title.replace(/ System$/i, '')}` })),
+      onShow: (pick, mode) => this.show(pick, mode),
+      onSolved: (pick) => this.name(pick),
+      onReveal: (pick) => this.reveal(pick, false)
+    });
   }
 
-  startQuestion() {
-    this.stopTimer();
-    const pool = this.getPool();
-    if (!pool.length) {
-      this.current = null;
-      this.render();
-      return;
-    }
+  get quizMode() { return this.drill.mode === 'find' ? 'speed' : 'type'; }
+  startQuestion() { this.drill.start(); }
+  destroy() { this.drill.stop(); }
 
-    const prevId = this.current?.id;
-    let pick = pool[Math.floor(Math.random() * pool.length)];
-    if (pool.length > 1 && pick.id === prevId) {
-      pick = pool[(pool.indexOf(pick) + 1) % pool.length];
-    }
-    this.current = pick;
-    this.answered = false;
-    this.typed = '';
-    this.revealedCount = 0;
-    this.lastClickedName = null;
-
+  show(pick, mode) {
+    if (this.shown === pick.id && mode !== 'find') { this.viewer.pins = []; this.viewer._needsRender = true; return; }
+    this.shown = mode === 'find' ? null : pick.id;
     this.viewer.clearGuidedDissection();
     this.viewer.setClipping('none', 0, false, false);
+    this.viewer.pins = [];
+    if (mode === 'find') this._setupSpeedScene(pick); else this._typeScene(pick);
+  }
 
-    if (this.quizMode === 'speed') {
-      this._setupSpeedScene(pick);
-      this._speedStart = performance.now();
-      this._speedInterval = setInterval(() => {
-        const el = this.el.querySelector('#speed-timer');
-        if (el) el.textContent = `${((performance.now() - this._speedStart) / 1000).toFixed(1)}s`;
-      }, 100);
-      this.render();
-      return;
-    }
+  // The name appears beside the part once it has been typed
+  name(pick) {
+    this.viewer.setPinsFromKeys(pick.meshKeys);
+    this.viewer.showLabels = true;
+    this.viewer._needsRender = true;
+  }
 
+  _typeScene(pick) {
     const sys = SYSTEMS.find((x) => x.id === pick.systemId);
     if (sys) {
       this.viewer.setLayers(sys.layers, sys.ghostLayers, sys.supplemental);
@@ -264,7 +174,10 @@ export class RecallQuiz {
       c_azygos: [-0.12, 0.04, -0.42],
       m_scapula: [0.15, 0.04, -0.55]
     };
-    if (pick.systemId === 'nervous') {
+    if (pick.id.startsWith('j_')) {
+      this.viewer.setLayers(['skeleton', 'joints'], ['skeleton'], []);
+      this.viewer.spotlightKeys(pick.meshKeys, pick.id === 'j_pcl' ? [0.06, 0.05, -0.3] : [0.1, 0.05, 0.3], true);
+    } else if (pick.systemId === 'nervous') {
       this.viewer.setLayers(['nervous'], [], []);
       this.viewer.spotlightKeys(pick.meshKeys, offsetMap[pick.id] || [0.22, 0.04, 0.34], true);
       if (['n_corpus_callosum', 'n_thalamus', 'n_hippocampus', 'n_caudate', 'n_pons', 'n_medulla'].includes(pick.id)) {
@@ -274,7 +187,6 @@ export class RecallQuiz {
     } else {
       this.viewer.spotlightKeys(pick.meshKeys, offsetMap[pick.id] || sys?.cameraOffset || [0.2, 0.06, 0.65], true);
     }
-    this.render();
   }
 
   _setupSpeedScene(pick) {
@@ -297,7 +209,9 @@ export class RecallQuiz {
       }
     } else if (pick.systemId === 'musculoskeletal') {
       const k0 = pick.meshKeys[0] || '';
-      if (k0.includes('muscle')) {
+      if (pick.id.startsWith('j_')) {
+        this.viewer.setLayers(['skeleton', 'joints'], ['skeleton'], []);
+      } else if (k0.includes('muscle')) {
         this.viewer.setLayers(['muscular', 'skeleton'], ['skeleton'], []);
         this.viewer.guidedHideKeys = new Set(['*fascia*', '*aponeurosis*']);
       } else if (k0.includes('nerve')) {
@@ -318,224 +232,25 @@ export class RecallQuiz {
   }
 
   handleSpeedClick(info, mesh) {
-    if (this.answered || !this.current || !mesh) return;
-    this.stopTimer();
-    const elapsed = (performance.now() - this._speedStart) / 1000;
-    const rk = (mesh.userData.resolvedKey || '').toLowerCase();
-    const sk = (mesh.userData.supplementalId || '').toLowerCase();
-    const isHit = this.current.meshKeys.some((k) => k.toLowerCase() === rk || k.toLowerCase() === sk) ||
-      (info?.en || '').toLowerCase().includes(this.current.name.toLowerCase());
+    const pick = this.drill.current;
+    if (!pick || !mesh || !this.drill.waiting) return;
+    const rk = (mesh.userData.resolvedKey || '').toLowerCase(), sk = (mesh.userData.supplementalId || '').toLowerCase();
+    const hit = pick.meshKeys.some((k) => k.toLowerCase() === rk || k.toLowerCase() === sk) || (info?.en || '').toLowerCase().includes(pick.name.toLowerCase());
+    this.reveal(pick, hit);
+    this.drill.found(hit, hit ? null : info?.en || 'another part');
+  }
 
+  // Right: the part turns green where it is. Wrong: the rest fades, so a part that sits behind others can be seen.
+  reveal(pick, hit) {
+    if (!hit) {
+      this.viewer.clearGuidedDissection();
+      this._typeScene(pick);
+      return this.name(pick);
+    }
     this.viewer.selectedMeshes.clear();
     this.viewer.guidedColorMap = new Map();
-    const targetMeshes = this.viewer.selectByKeys(this.current.meshKeys);
-
-    if (isHit) {
-      targetMeshes.forEach((m) => this.viewer.guidedColorMap.set(m, new THREE.Color('#10B981')));
-      const pts = 100 + Math.max(0, Math.round((10 - elapsed) * 10));
-      this.stats.speedPts = (this.stats.speedPts || 0) + pts;
-    } else {
-      this.viewer.guidedColorMap.set(mesh, new THREE.Color('#3B82F6'));
-      targetMeshes.forEach((m) => this.viewer.guidedColorMap.set(m, new THREE.Color('#F59E0B')));
-      this.lastClickedName = info?.en || 'Another structure';
-      this.viewer.focusByKeys(this.current.meshKeys, [0.24, 0.05, 0.55], false);
-    }
-    this.viewer.setPinsFromKeys(this.current.meshKeys);
-    this.viewer.showLabels = true;
+    this.viewer.selectByKeys(pick.meshKeys).forEach((m) => this.viewer.guidedColorMap.set(m, new THREE.Color('#10B981')));
+    this.name(pick);
     this.viewer.applyVisibilityAndStyles();
-    this.submitAnswer(isHit);
-  }
-
-  _buildSlots() {
-    if (!this.current) return '';
-    const words = this.current.name.split(' ');
-    let letterIdx = 0;
-    return words.map((word) => {
-      const chars = word.split('').map((ch, wordCharIdx) => {
-        const idx = letterIdx++;
-        const typedChar = this.typed[idx];
-        const isCursor = !this.answered && idx === this.typed.length;
-        if (typedChar) {
-          const ok = typedChar.toLowerCase() === ch.toLowerCase();
-          return `<span class="slot-char ${ok ? 'hit' : 'miss'}">${typedChar.toUpperCase()}</span>`;
-        }
-        if (idx < this.revealedCount || (this.typingTier === 2 && wordCharIdx === 0)) {
-          return `<span class="slot-char hint ${isCursor ? 'cursor' : ''}">${ch.toUpperCase()}</span>`;
-        }
-        if (this.typingTier === 1) {
-          return `<span class="slot-char trace ${isCursor ? 'cursor' : ''}">${ch.toUpperCase()}</span>`;
-        }
-        return `<span class="slot-char ${isCursor ? 'cursor' : ''}">_</span>`;
-      }).join('');
-      return `<span class="slot-word">${chars}</span>`;
-    }).join('<span class="slot-space">&nbsp;</span>');
-  }
-
-  _updateBoard() {
-    const board = this.el.querySelector('#slot-board');
-    if (board) board.innerHTML = this._buildSlots();
-  }
-
-  submitAnswer(isCorrect) {
-    if (this.answered) return;
-    this.answered = true;
-    this.stats.total += 1;
-    this.roundSolved = (this.roundSolved % this.roundSize) + 1;
-    this.stats.missedIds = this.stats.missedIds || [];
-    if (isCorrect) {
-      this.stats.correct += 1;
-      this.stats.streak += 1;
-      if (this.reviewMissedOnly || (this.revealedCount === 0 && (this.quizMode === 'speed' || this.typingTier >= 2))) {
-        this.stats.missedIds = this.stats.missedIds.filter((id) => id !== this.current.id);
-      }
-    } else {
-      this.stats.streak = 0;
-      if (!this.stats.missedIds.includes(this.current.id)) {
-        this.stats.missedIds.push(this.current.id);
-      }
-    }
-    this._saveStats();
-    this.render(isCorrect);
-  }
-
-  checkTypedAnswer() {
-    if (!this.current || this.answered) return;
-    const pureTarget = this.current.name.replace(/[^a-zA-Z]/g, '').toLowerCase();
-    const ok = this.typed.toLowerCase() === pureTarget;
-    if (!ok) {
-      const board = this.el.querySelector('#slot-board');
-      board?.classList.remove('shake');
-      void board?.offsetWidth;
-      board?.classList.add('shake');
-    }
-    this.submitAnswer(ok);
-  }
-
-  render(lastCorrect = null) {
-    if (this.destroyed || !this.el || !this.el.isConnected) return;
-    const pct = this.stats.total ? Math.round((this.stats.correct / this.stats.total) * 100) : 0;
-    const roundPct = Math.round((this.roundSolved / this.roundSize) * 100);
-    const sysOptions = SYSTEMS.filter((s) => s.id !== 'terminology')
-      .map((s) => `<option value="${s.id}" ${this.filterSys === s.id ? 'selected' : ''}>${s.code} ${s.title.replace(/ System$/i, '')}</option>`)
-      .join('');
-
-    const missedCount = this.stats.missedIds?.length || 0;
-
-    this.el.innerHTML = `
-      <div class="quiz-header">
-        <div>
-          <h2>3D Recall</h2>
-          <p class="muted">${this.quizMode === 'speed' ? 'Click the target structure in 3D.' : 'Type directly on your keyboard.'}</p>
-        </div>
-        <div class="quiz-score">
-          <span class="score-pill">${this.stats.correct}/${this.stats.total} (${pct}%)</span>
-          <span class="streak-pill">Streak ${this.stats.streak}</span>
-        </div>
-      </div>
-
-      <div class="seg-toggle" id="quiz-mode-toggle" style="margin-bottom:8px">
-        <button class="${this.quizMode === 'type' ? 'active' : ''}" data-qmode="type">Type Recall</button>
-        <button class="${this.quizMode === 'speed' ? 'active' : ''}" data-qmode="speed">Speed Find</button>
-      </div>
-
-      <div class="round-bar" title="Round progress (${this.roundSolved}/${this.roundSize})">
-        <div class="round-bar-fill" style="width:${roundPct}%"></div>
-      </div>
-
-      <div class="quiz-controls" style="display:flex;gap:6px;align-items:center">
-        <select id="quiz-sys-filter" class="select-input" style="flex:1">
-          <option value="all" ${this.filterSys === 'all' ? 'selected' : ''}>All Systems</option>
-          ${sysOptions}
-        </select>
-        ${missedCount > 0 ? `<button type="button" id="quiz-missed-btn" class="missed-pill ${this.reviewMissedOnly ? 'active' : ''}" title="Drill missed structures">Missed (${missedCount})</button>` : ''}
-      </div>
-
-      ${this.current ? `
-        <div class="quiz-card">
-          <div class="quiz-meta" style="display:flex;justify-content:space-between;align-items:center">
-            <span class="badge-sys">System ${SYSTEMS.find((s) => s.id === this.current.systemId)?.code || ''} • ${this.current.subregion}</span>
-            ${this.quizMode === 'speed' ? `<span class="speed-timer-pill" id="speed-timer">0.0s</span>` : ''}
-          </div>
-
-          ${this.quizMode === 'type' ? `
-            <div class="tier-bar" id="tier-bar">
-              <button type="button" class="${this.typingTier === 1 ? 'active' : ''}" data-tier="1">Lv 1 • Trace</button>
-              <button type="button" class="${this.typingTier === 2 ? 'active' : ''}" data-tier="2">Lv 2 • Guided</button>
-              <button type="button" class="${this.typingTier === 3 ? 'active' : ''}" data-tier="3">Lv 3 • Recall</button>
-            </div>
-            <div class="slot-board" id="slot-board" tabindex="0">${this._buildSlots()}</div>
-            ${!this.answered ? `
-              <div class="typing-actions">
-                <button type="button" id="quiz-letter-btn" class="btn-ghost">Reveal Letter (Tab)</button>
-                <button type="button" id="quiz-hint-btn" class="btn-ghost">Spatial Clue</button>
-                <button type="button" id="quiz-skip-btn" class="btn-ghost">Skip</button>
-              </div>
-              <p id="quiz-hint-text" class="muted ${this.typingTier === 2 ? '' : 'hidden'}" style="margin:8px 0 0 0;font-size:12.5px">${this.current.clue}</p>
-            ` : `
-              <div class="quiz-feedback ${lastCorrect ? 'ok' : 'bad'}">
-                <strong>${lastCorrect ? 'Correct!' : this.current.name}</strong>
-                <p style="margin:6px 0 0 0">${this.current.clue}</p>
-                <p class="clinical-note" style="margin:6px 0 0 0"><strong>Clinical Pearl:</strong> ${this.current.pearl}</p>
-              </div>
-              <button id="quiz-next-btn" class="btn-primary full-w">Next Structure (Enter)</button>
-            `}
-          ` : `
-            <div class="speed-target-box">
-              <span class="speed-label">Click on the 3D model:</span>
-              <strong class="speed-target-name">${this.current.name}</strong>
-            </div>
-            ${!this.answered ? `
-              <div class="typing-actions">
-                <button type="button" id="quiz-hint-btn" class="btn-ghost">Spatial Clue</button>
-                <button type="button" id="quiz-skip-btn" class="btn-ghost">Reveal</button>
-              </div>
-              <p id="quiz-hint-text" class="muted hidden" style="margin:8px 0 0 0;font-size:12.5px">${this.current.clue}</p>
-            ` : `
-              <div class="quiz-feedback ${lastCorrect ? 'ok' : 'bad'}">
-                <strong>${lastCorrect ? `Correct! (+${this.stats.speedPts || 0} total pts)` : `You clicked: ${this.lastClickedName || 'Missed'}`}</strong>
-                <p style="margin:6px 0 0 0">${this.current.clue}</p>
-                <p class="clinical-note" style="margin:6px 0 0 0"><strong>Clinical Pearl:</strong> ${this.current.pearl}</p>
-              </div>
-              <button id="quiz-next-btn" class="btn-primary full-w">Next Structure (Enter)</button>
-            `}
-          `}
-        </div>
-      ` : '<p class="muted">No structures match this filter.</p>'}
-    `;
-
-    this.el.querySelectorAll('#quiz-mode-toggle button').forEach((b) => {
-      b.addEventListener('click', () => {
-        this.quizMode = b.dataset.qmode;
-        this.startQuestion();
-      });
-    });
-    this.el.querySelectorAll('#tier-bar button').forEach((b) => {
-      b.addEventListener('click', () => {
-        this.typingTier = parseInt(b.dataset.tier, 10);
-        this.render();
-      });
-    });
-    this.el.querySelector('#quiz-missed-btn')?.addEventListener('click', () => {
-      this.reviewMissedOnly = !this.reviewMissedOnly;
-      this.startQuestion();
-    });
-
-    this.el.querySelector('#quiz-sys-filter')?.addEventListener('change', (e) => {
-      this.filterSys = e.target.value;
-      this.startQuestion();
-    });
-    this.el.querySelector('#quiz-letter-btn')?.addEventListener('click', () => {
-      this.revealedCount += 1;
-      this._updateBoard();
-    });
-    this.el.querySelector('#quiz-hint-btn')?.addEventListener('click', () => {
-      this.el.querySelector('#quiz-hint-text')?.classList.remove('hidden');
-    });
-    this.el.querySelector('#quiz-skip-btn')?.addEventListener('click', () => {
-      this.submitAnswer(false);
-    });
-    this.el.querySelector('#quiz-next-btn')?.addEventListener('click', () => {
-      this.startQuestion();
-    });
   }
 }

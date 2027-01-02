@@ -1,4 +1,5 @@
 // MEDF1012 Course Router & Overview
+import { mountTerms } from '../../shared/js/terms.js';
 import { COURSES, resolveCourseHref } from '../../shared/js/registry.js';
 import { CourseStore } from '../../shared/js/fsrs.js';
 import { mountShell } from '../../shared/js/shell.js';
@@ -159,6 +160,7 @@ function switchTab(tab, opts = {}) {
       onDrillLecture: (lid) => switchTab('practice', { topic: lid })
     });
   } else if (tab === 'practice') {
+    if (opts.mode === 'terms') { mountTerms(main, { course: 'medf1012', code: 'MEDF1012', lectures: LECTURES, group: opts.topic }); return; }
     renderPracticeView(main, { store, mode: opts.mode || 'all', topicFilter: opts.topic || 'all', onHudUpdate: () => shell.updateHud() });
   }
 }

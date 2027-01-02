@@ -343,6 +343,9 @@ export function mountShell({
     if (xpEl) xpEl.textContent = `${store.state.xpToday || 0}/${cur.dailyGoal} XP`;
   }
 
+  // Small drills report points without knowing about the store
+  window.addEventListener('med:xp', e => { store?.addXp(e.detail); updateHud(); });
+
   window.addEventListener('med:settingschange', e => {
     const cur = e.detail;
     const themeBtn = header.querySelector('#set-theme-btn');

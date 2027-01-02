@@ -18,5 +18,6 @@ export const SEARCH_ITEMS = [
     title: MODELS[m].title, sub: `Interactive, in ${l.title}`,
     keywords: `interactive model simulation lab ${MODELS[m].title} ${x.title} ${l.title}`.toLowerCase(),
     href: `/medf1012/#lecture/${l.id}/note-${i + 1}`
-  }))))
+  })))),
+  { course: 'medf1012', kind: 'practice', badge: 'Key terms', title: 'MEDF1012 key terms', sub: 'Type each term from memory', keywords: 'typing drill spelling vocabulary recall game', href: '/medf1012/#practice/terms' }
 ];

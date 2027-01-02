@@ -71,5 +71,5 @@ export const SEARCH_ITEMS = [
   { course: 'medu1110', kind: 'Route', badge: 'Anatomy Lab · Route', title: 'One breath in', sub: 'Nose to the lowest bronchus', keywords: 'trace route pathway airway trachea bronchus', href: '/medu1110/#anatomy/route:air' },
   { course: 'medu1110', kind: 'Route', badge: 'Anatomy Lab · Route', title: 'One bite down', sub: 'Mouth to colon', keywords: 'trace route pathway esophagus stomach colon', href: '/medu1110/#anatomy/route:food' },
   { course: 'medu1110', kind: 'Route', badge: 'Anatomy Lab · Route', title: 'Testis to outside', sub: 'SEVEN UP, in 3D', keywords: 'trace route pathway epididymis vas deferens urethra', href: '/medu1110/#anatomy/route:sperm' },
-  { course: 'medu1110', kind: '3D Recall', badge: '3D Recall', title: '3D Anatomy Recall Drill', sub: 'Click-on-3D-model MCQ & Typing', keywords: 'quiz recall practical', href: '/medu1110/#tools/recall' }
+  { course: 'medu1110', kind: '3D Recall', badge: '3D Recall', title: '3D Recall: type or find the part', sub: 'Typing drill, Find and a 60-second Sprint', keywords: 'quiz recall practical typing game spelling ligament', href: '/medu1110/#anatomy/recall' }
 ];

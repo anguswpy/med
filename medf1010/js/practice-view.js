@@ -1,4 +1,5 @@
 // MEDF1010 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
+import { questionSwitch } from '../../shared/js/terms.js';
 import { createDeck, isForeignKey, recordAnswer, filterToggleHtml, takeStatus } from '../../shared/js/practice-deck.js';
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { MEDF_MCQS } from '../data/mcqs.js';
@@ -110,7 +111,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
         <div>
-          <h1 class="display" style="margin:0;font-size:1.65rem">MEDF1010 Practice</h1>
+          <div class="q-top"><h1 class="display" style="margin:0;font-size:1.65rem">MEDF1010 Practice</h1>${questionSwitch('q')}</div>
           <p class="practice-intro" style="margin:2px 0 0;font-size:.86rem;color:var(--ink-secondary)">Multi-select lectures, question types &amp; past-paper filters · Keys 1–5 to answer, Enter for next.</p>
         </div>
         <button class="btn btn-sm btn-secondary" id="toggle-bp-btn">2026–27 Exam Blueprint ▾</button>
