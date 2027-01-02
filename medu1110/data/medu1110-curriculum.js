@@ -1322,13 +1322,31 @@ export const GUIDED_STEPS = {
       bullets: [
         '<strong>AV Valves (S1 "Lub"):</strong> Tricuspid (3 cusps, RV) &amp; Mitral/Bicuspid (2 cusps, LV), anchored by chordae tendineae to papillary muscles.',
         '<strong>Semilunar Valves (S2 "Dup"):</strong> Pulmonary valve (RV → pulmonary trunk) &amp; Aortic valve (LV → ascending aorta).',
-        '<strong>Cardiac Cycle:</strong> Use <em>Systole</em> / <em>Diastole</em> below to inspect open (green) vs closed (red) valves.'
+        '<strong>Cardiac Cycle:</strong> In systole the outflow valves are open and the inflow valves shut. In diastole it is the reverse. In the guided tour, an open valve turns green.'
       ],
       table: { headers: ['Valve', 'Cusps', 'Sound', 'Systole / Diastole'], rows: [['Tricuspid (R AV)', '3', 'S1 (Lub)', 'Closed / Open'], ['Mitral (L AV)', '2', 'S1 (Lub)', 'Closed / Open'], ['Pulmonary SL', '3', 'S2 (Dup)', 'Open / Closed'], ['Aortic SL', '3', 'S2 (Dup)', 'Open / Closed']] },
       lookFor: 'The heart wall is rendered translucent so you can clearly inspect the solid internal papillary muscles, valve leaflets, ascending aorta, and pulmonary trunk.',
       layers: ['cardiovascular'], ghostLayers: [], supplemental: [],
       showOnlyFromLayer: { cardiovascular: ['*atrium*', '*ventricle*', '*papillary*', '*leaflet*', '*valve*', 'ascending aorta', 'pulmonary trunk'] },
       translucentKeys: ['right atrium', 'left atrium', 'right ventricle', 'left ventricle'],
+      // In the tour the chambers are cut open: right side blue, left side red
+      tour: {
+        translucentKeys: [], keepRest: true,
+        hideKeys: ['*leaflet of right atrioventricular valve*', '*leaflet of left atrioventricular valve*', '*vein of left ventricle*', 'anterior papillary muscle of right ventricle'],
+        colorGroups: [
+          { color: '#234689', keys: ['right atrium', 'right ventricle', 'pulmonary trunk'] },
+          { color: '#86202c', keys: ['left atrium', 'left ventricle', 'ascending aorta'] },
+          { color: '#d98a45', keys: ['*papillary*'] }
+        ],
+        cuts: [
+          { keys: ['right ventricle'], n: [0, 0, -1], at: [0, 0, 0.036] },
+          { keys: ['right atrium'], n: [0, 0, -1], at: [0, 0, 0.018] },
+          { keys: ['left ventricle'], n: [0, 0, -1], at: [0, 0, 0.014] },
+          { keys: ['left atrium'], n: [0, 0, -1], at: [0, 0, 0.0] },
+          { keys: ['pulmonary trunk'], n: [0, 0, -1], at: [0, 0, 0.036] },
+          { keys: ['ascending aorta'], n: [0, 0, -1], at: [0, 0, 0.009] }
+        ]
+      },
       hideKeys: [],
       focusKeys: ['anterior papillary muscle of right ventricle', 'inferior papillary muscle of left ventricle', 'anterior semilunar leaflet of pulmonary valve', 'inferior leaflet of right atrioventricular valve', 'posterior leaflet of left atrioventricular valve'],
       labelKeys: ['anterior papillary muscle of right ventricle', 'inferior papillary muscle of left ventricle', 'anterior semilunar leaflet of pulmonary valve', 'inferior leaflet of right atrioventricular valve', 'posterior leaflet of left atrioventricular valve'],

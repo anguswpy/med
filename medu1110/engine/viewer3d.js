@@ -324,13 +324,8 @@ export class AnatomyViewer {
 
   _raycastPickable() {
     this.raycaster.setFromCamera(this.pointer, this.camera);
-    const hits = this.raycaster.intersectObjects(this._getPickableMeshes(), false);
-    if (this.clipState.axis === 'none') return hits;
-    return hits.filter((h) => {
-      const planes = h.object.material?.clippingPlanes;
-      if (!planes || !planes.length) return true;
-      return this.clipPlane.distanceToPoint(h.point) >= 0;
-    });
+    const hits = this.raycaster.intersectObjects([...this._getPickableMeshes(), ...(this.tour?.extra || [])], false);
+    return hits.filter((h) => !h.object.material?.clippingPlanes?.some((c) => c.distanceToPoint(h.point) < 0));
   }
 
   _updateHover(clientX, clientY) {
@@ -1447,6 +1442,8 @@ export class AnatomyViewer {
       }
       const mat = m.material;
       mat.clippingPlanes = this.clipState.axis !== 'none' && !this.clipExcludedMeshes.has(m) ? [this.clipPlane] : [];
+      const slice = this.tour && this.cutMap?.get(m);
+      if (slice) mat.clippingPlanes = [slice];
       const wasClear = mat.transparent;
 
       if (isHighlighted) {
@@ -1463,7 +1460,7 @@ export class AnatomyViewer {
         mat.color.copy(customCol);
         if (mat.emissive) {
           mat.emissive.copy(customCol);
-          mat.emissiveIntensity = 0.38;
+          mat.emissiveIntensity = this.tour?.keep ? 0.1 : 0.38;
         }
         mat.opacity = 1;
         if (mat.transparent) mat.needsUpdate = true;
@@ -1521,6 +1518,14 @@ export class AnatomyViewer {
   tourScene(step, { hide = [], hidePlane = false } = {}) {
     this.tour.lit = null;
     this.resetPose();
+    // A view can look different in the tour, for example cut open instead of see-through
+    step = { ...step, ...step.tour };
+    this.tour.keep = Boolean(step.keepRest);
+    this.cutMap = new Map();
+    for (const c of step.cuts || []) {
+      const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(new THREE.Vector3(...c.n).normalize(), new THREE.Vector3(...c.at));
+      for (const m of this.matchKeys(c.keys)) this.cutMap.set(m, plane);
+    }
     this.focusGuidedStep({ ...step, noHighlight: true, labelKeys: [], hideKeys: [...(step.hideKeys || []), ...hide], supplemental: hidePlane ? [] : step.supplemental, activePlane: hidePlane ? null : step.activePlane });
     this.guidedColorMap = new Map();
     for (const g of step.colorGroups || []) {
@@ -1532,7 +1537,7 @@ export class AnatomyViewer {
 
   matchKeys(keys, side = 0) {
     const allow = new Set(keys.map(k => k.toLowerCase()));
-    const all = this.allMeshes.filter(m => matchesLayerAllow(allow, m.userData.resolvedKey || m.userData.supplementalId) && !m.userData.isPlane);
+    const all = [...this.allMeshes, ...(this.tour?.extra || [])].filter(m => matchesLayerAllow(allow, m.userData.resolvedKey || m.userData.supplementalId) && !m.userData.isPlane);
     const near = side ? all.filter(m => Math.sign(this._bbox(m).getCenter(new THREE.Vector3()).x) === side) : all;
     return near.length ? near : all;
   }
@@ -1561,7 +1566,7 @@ export class AnatomyViewer {
         if (mat.transparent) mat.needsUpdate = true;
         mat.transparent = false;
         mat.depthWrite = true;
-      } else {
+      } else if (!this.tour.keep) {
         mat.opacity = Math.min(mat.opacity, 0.2);
         if (!mat.transparent) mat.needsUpdate = true;
         mat.transparent = true;

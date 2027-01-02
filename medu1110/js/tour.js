@@ -4,6 +4,7 @@ import { GUIDED_STEPS, SYSTEMS } from '../data/medu1110-curriculum.js';
 import { TOURS, TOUR_COVERS, TOUR_UNITS } from '../data/tours.js';
 import { poseJoint } from '../engine/labs.js';
 import { ICONS } from '../../shared/js/icons.js';
+import { beatingHeart, bulge, flowAlong, squeezeWave } from './motion.js';
 import { makeVoice } from './voice.js';
 
 const STEP = Object.fromEntries(Object.values(GUIDED_STEPS).flat().map(s => [s.id, s]));
@@ -13,12 +14,22 @@ const save = (d) => { try { localStorage.setItem(STORE, JSON.stringify(d)); } ca
 const rich = (t) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const keysOf = (k) => (k ? k.split('|') : []);
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nice = (k) => { const t = k.replace(/^sup:/, '').replace(/_/g, ' ').replace(/\b(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\b(?=\))/g, x => x.toUpperCase()).replace(/\b([ctl]\d+)\b/g, x => x.toUpperCase()).replace(/ \(c\d\)/i, x => x.toUpperCase()); return t[0].toUpperCase() + t.slice(1); };
+const nice = (k) => { const t = k.replace(/oesoph/g, 'esoph').replace(/coeliac/g, 'celiac').replace(/caecum/g, 'cecum').replace(/^sup:/, '').replace(/_/g, ' ').replace(/\b(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\b(?=\))/g, x => x.toUpperCase()).replace(/\b([ctl]\d+)\b/g, x => x.toUpperCase()).replace(/ \(c\d\)/i, x => x.toUpperCase()); return t[0].toUpperCase() + t.slice(1); };
 const keyOf = (m) => m.userData.resolvedKey || m.userData.supplementalId || '';
 export const systemTitle = (id) => (id === 'terminology' ? 'Body positions and planes' : SYSTEMS.find(s => s.id === id)?.title.replace(' System', '') || id);
 
 const wave = (t, ms) => (1 - Math.cos((t / ms) * Math.PI * 2)) / 2; // 0 → 1 → 0
 const centre = (v, list) => { const b = new THREE.Box3(); list.forEach(m => b.union(v._bbox(m))); return b; };
+
+// Grow and shrink one organ about its lower end. marks: [ms, size]
+function swell(v, key, marks, axes) {
+  const m = v.matchKeys([key]), b = centre(v, m), low = b.getCenter(new THREE.Vector3()).setY(b.min.y), ms = marks.at(-1)[0];
+  return t => {
+    const x = t % ms, i = marks.findLastIndex(k => x >= k[0]), [t0, a] = marks[i], [t1, c] = marks[i + 1];
+    const f = THREE.MathUtils.lerp(a, c, THREE.MathUtils.smoothstep(x, t0, t1)) - 1;
+    v.scaleAbout(m, low, new THREE.Vector3(1 + f * axes[0], 1 + f * axes[1], 1 + f * axes[2]));
+  };
+}
 
 // Each move returns a function of the time in milliseconds
 const MOVES = {
@@ -34,17 +45,10 @@ const MOVES = {
       v.scaleAbout(dia, low, new THREE.Vector3(1 + f * 0.02, 1 - f * 0.16, 1 + f * 0.02));
     };
   },
-  heart(v) {
-    const at = v.matchKeys(['left atrium', 'right atrium']), ve = v.matchKeys(['left ventricle', 'right ventricle']);
-    const a0 = centre(v, at).getCenter(new THREE.Vector3()), v0 = centre(v, ve).getCenter(new THREE.Vector3());
-    const beat = (p, from, len) => (p < from || p > from + len ? 0 : Math.sin(((p - from) / len) * Math.PI));
-    return t => {
-      const p = (t % 1500) / 1500;
-      const a = 1 - beat(p, 0.02, 0.2) * 0.07, b = 1 - beat(p, 0.22, 0.38) * 0.08;
-      v.scaleAbout(at, a0, new THREE.Vector3(a, a, a));
-      v.scaleAbout(ve, v0, new THREE.Vector3(b, b, b));
-    };
-  },
+  heart: (v) => beatingHeart(v, { inside: false }),
+  valves: (v, o) => beatingHeart(v, { only: o.only }),
+  bladder: (v) => swell(v, 'urinary bladder', [[0, 0.72], [4200, 1.14], [5200, 1.14], [6800, 0.72]], [1, 1.1, 1]),
+  gallbladder: (v) => swell(v, 'gallbladder', [[0, 1], [2600, 0.74], [4200, 0.74], [6000, 1]], [1, 1, 1]),
   epiglottis(v) {
     const e = v.matchKeys(['epiglottis']);
     const b = centre(v, e);
@@ -52,7 +56,10 @@ const MOVES = {
     return t => v.poseBones(e, hinge, new THREE.Vector3(1, 0, 0), -Math.max(0, wave(t, 3600) * 1.4 - 0.4) * 1.2);
   },
   knee: (v) => t => poseJoint(v, { id: 'knee' }, wave(t, 5200) * 85),
-  elbow: (v) => t => poseJoint(v, { id: 'elbow' }, wave(t, 5200) * 110),
+  elbow(v) {
+    const belly = bulge(v, v.matchKeys(['long head of biceps brachii', 'short head of biceps brachii', 'brachialis muscle']), v.matchKeys(['*head of triceps brachii*']));
+    return Object.assign(t => { const f = wave(t, 5200); poseJoint(v, { id: 'elbow' }, f * 110); belly(f); }, { undo: belly.undo });
+  },
   shoulder: (v) => t => poseJoint(v, { id: 'shoulder' }, wave(t, 5200) * 75)
 };
 for (const [axis, size] of [['x', 0.16], ['y', 0.55], ['z', 0.1]]) {
@@ -75,7 +82,7 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
 
   stage.innerHTML = `
     <div class="tour ${full ? 'is-full' : ''}">
-      <div class="tour-view"><canvas aria-label="3D model. Drag to turn it, pinch or scroll to zoom. Tap a part to see its name."></canvas><div class="atlas-pins-layer"></div><div class="tour-name" role="status" hidden></div><div data-loader></div></div>
+      <div class="tour-view"><canvas aria-label="3D model. Drag to turn it, pinch or scroll to zoom. Tap a part to see its name."></canvas><div class="atlas-pins-layer"></div><div class="tour-name" role="status" hidden></div><div class="tour-time" hidden><button type="button" data-t="hold" aria-label="Pause the movement">${ICONS.pause}</button><label><span></span><input type="range" min="0" max="1000" value="0" aria-label="Move through one cycle"></label></div><div data-loader></div></div>
       <div class="tour-panel" hidden>
         <div class="tour-head"><span class="tour-count"></span><h3></h3></div>
         <div class="tour-dots"></div>
@@ -90,6 +97,24 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
         <details class="tour-more"><summary>More on this view</summary><div></div></details>
       </div>
     </div>`;
+  // What moves in this part: a named movement, a squeezing wave (wave: parts in order) or beads along a path (flow: kind)
+  const sets = (list2, side) => list2.map(k => viewer.matchKeys(keysOf(k), side));
+  function build(o) {
+    // A movement that fails must never stop the tour itself
+    try { return motion(o); } catch (e) { console.warn('3D movement skipped', e); return T.go = null; }
+  }
+  function motion(o) {
+    let go = o.move ? MOVES[o.move]?.(viewer, o) : null;
+    if (o.wave) go = squeezeWave(viewer, sets(o.wave, o.side), o.waveAs);
+    if (o.flow) {
+      const beads = flowAlong(viewer, sets(o.path || o.trace, o.side), o.flow, { rise: o.rise, size: o.beads });
+      const first = go;
+      go = first ? Object.assign(t => { first(t); beads(t); }, { undo: () => { first.undo?.(); beads.undo(); }, upTo: o.path ? null : beads.upTo }) : beads;
+      if (o.path) go.upTo = null;
+    }
+    if (go?.undo) T.undo = go.undo;
+    return T.go = go;
+  }
   const $ = (q) => stage.querySelector(q);
   const pins = $('.atlas-pins-layer'), say = $('.tour-say'), nameEl = $('.tour-name');
   const viewer = await openViewer($('canvas'), pins, $('[data-loader]'));
@@ -105,10 +130,18 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
   let sway = true;
   $('canvas').addEventListener('pointerdown', () => { sway = false; });
 
+  // Pause and scrub bar for movements that repeat. The clock carries on between the parts of one stop.
+  const bar = $('.tour-time'), slide = bar.querySelector('input'), phase = bar.querySelector('span');
+  let held = false, clock = 0, clockOf = '';
+  const setHold = (x) => { held = x; const b = bar.querySelector('button'); b.innerHTML = held ? ICONS.play : ICONS.pause; b.setAttribute('aria-label', held ? 'Play the movement' : 'Pause the movement'); };
+  bar.querySelector('button').addEventListener('click', () => setHold(!held));
+  slide.addEventListener('input', () => { setHold(true); clock = (slide.value / 1000) * (T.go?.ms || 1); });
+
   const clear = () => {
     clearTimeout(timer);
     T.frame = null;
-    T.undo?.(); T.undo = null;
+    T.undo?.(); T.undo = null; T.go = null;
+    bar.hidden = true;
     viewer.resetPose();
     nameEl.hidden = true;
     reader.stop();
@@ -140,20 +173,35 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
   }
 
   // Frame loop: the slow turn, the pulse on the lit parts, the movement and the step-by-step trace
-  function run({ move, trace, side }) {
+  function run({ trace, side, loop }, go = null) {
     const t0 = performance.now();
+    const cycles = Boolean(go?.ms);
+    bar.hidden = !cycles;
+    if (cycles && clockOf !== list[at].id + go.ms) { clockOf = list[at].id + go.ms; clock = 0; setHold(calm()); if (calm()) clock = go.ms * 0.3; }
+    let last = t0, told = '';
     let swayed = 0, shown = -1;
     sway = !calm();
-    const go = move ? MOVES[move]?.(viewer) : null;
     const groups = trace?.map(k => viewer.matchKeys(keysOf(k), side));
     T.frame = (now) => {
       const t = now - t0;
-      if (go && (!calm() || t < 60)) go(calm() ? 1500 : t);
+      if (cycles) {
+        if (!held) clock += Math.min(now - last, 100) * (loop ? 0.7 : 1);
+        // A part about one moment plays just that stretch, with a short rest at the end
+        if (loop && !held) { const a = loop[0] * go.ms, b = loop[1] * go.ms, c = clock % go.ms; if (c < a || c > b + 500) clock = a; }
+        last = now;
+        const shownAt = loop && !held ? Math.min(clock, loop[1] * go.ms) : clock;
+        go(shownAt);
+        const p = (shownAt % go.ms) / go.ms;
+        if (!held) slide.value = p * 1000;
+        const text = go.phases.findLast(x => p >= x[0])[1];
+        if (text !== told) phase.textContent = told = text;
+      } else if (go && (!calm() || t < 60)) go(calm() ? 1500 : t);
       if (groups) {
         // Each group joins the lit ones in turn; the whole path stays lit for a moment, then it starts again
         const n = calm() ? groups.length - 1 : Math.min(groups.length - 1, Math.floor((t % ((groups.length + 2) * 1100)) / 1100));
         if (n !== shown) {
           shown = n;
+          go?.upTo?.(n);
           viewer.tourLight(groups.slice(0, n + 1).flat());
           const k = keysOf(trace[n])[0];
           label(keysOf(trace[n]), k.startsWith('*') ? nice(k.replace(/\*/g, '').replace(/vertebra t/, 'thoracic vertebrae').replace(/vertebra l/, 'lumbar vertebrae')) : nice(k).replace(' (thoracic part)', ''), side || 1);
@@ -206,14 +254,17 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
     const [text, k, o = {}] = stop.beats[beat];
     const keys = keysOf(k);
     viewer.tourScene(step, o);
+    const go = build(o);
     const lit = keys.length ? viewer.matchKeys(keys, o.side) : [];
     if (lit.length) viewer.tourLight(lit);
     label(keys, o.label, o.side, o.labelY);
+    // Keep the name clear of a small moving part
+    if (o.below && viewer.pins[0]) viewer.pins[0].pos.y = centre(viewer, lit).min.y - 0.006;
     const frame = o.frame ? viewer.matchKeys(keysOf(o.frame), o.side) : o.trace && !step.cameraKeys ? o.trace.flatMap(g => viewer.matchKeys(keysOf(g), o.side)) : lit.length ? lit : viewer.matchKeys(step.cameraKeys || step.focusKeys);
     viewer.tourLook(frame, o.dir || step.cameraOffset, (o.zoom || 1) * (lit.length ? 1.45 : 1.1));
     say.innerHTML = `<p>${rich(text)}</p>`;
     setNext(beat + 1 === n ? 'Your turn' : 'Next');
-    run(o);
+    run(o, go);
     const wait = Math.max(5200, text.split(' ').length * 380, (o.trace?.length || 0) * 1100 + 2600, o.move ? 6500 : 0);
     const on = () => { if (auto) timer = setTimeout(next, 900); };
     if (!speak(text, on) && auto) timer = setTimeout(next, wait);
@@ -222,10 +273,11 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
   function ask(stop, step) {
     const [q, k, o = {}] = stop.ask;
     viewer.tourScene(step, o);
+    const go = build(o);
     viewer.pins = [];
     const frame = o.frame ? viewer.matchKeys(keysOf(o.frame), o.side) : viewer.matchKeys(step.cameraKeys || step.focusKeys);
     viewer.tourLook(frame, o.dir || step.cameraOffset, (o.zoom || 1) * 1.1);
-    run({});
+    run({}, go);
     sway = false;
     say.innerHTML = `<p class="tour-q"><span>Your turn</span>${rich(q)}</p><p class="tour-fb" role="status"></p><button type="button" class="tour-hint" data-t="reveal">Show me</button>`;
     setNext(at + 1 < list.length ? 'Next stop' : 'Finish');
