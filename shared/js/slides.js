@@ -38,6 +38,7 @@ function view(deck, cited) {
   box$?.remove();
   const d = box$ = document.createElement('dialog');
   d.className = 'slide-view';
+  d.tabIndex = -1;
   d.setAttribute('aria-label', `Slides: ${name}`);
   d.innerHTML = `
     <div class="sv-head"><div><strong>${name}</strong><span class="sv-count" aria-live="polite"></span></div><button type="button" class="sv-x" aria-label="Close">Close</button></div>
@@ -78,6 +79,8 @@ function view(deck, cited) {
   }, { passive: true });
   d.addEventListener('close', () => { d.remove(); if (box$ === d) box$ = null; });
   d.showModal();
+  // The dialog takes the focus itself, so no button opens with a ring around it
+  d.focus();
   const list = cited.filter(n => n <= total);
   d.querySelector('.sv-cited').innerHTML = list.length > 1 && list.length <= 24 ? list.map(n => `<button type="button" data-p="${n}" aria-label="Cited page ${n}">${n}</button>`).join('') : '';
   show(at);

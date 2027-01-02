@@ -46,13 +46,14 @@ export function createMitochondriaSim() {
     { x: -0.4, h: 1.5, color: 0x2dd4bf, name: 'Complex III (Cytochrome bc1)' },
     { x: 1.1, h: 1.5, color: 0xa78bfa, name: 'Complex IV (Cytochrome c Oxidase)' },
   ];
+  const PUMP_NOTE = { II: 'Takes electrons from FADH₂. It does not pump H⁺.', III: 'Passes electrons to cytochrome c and pumps 4 H⁺.', IV: 'Hands electrons to O₂, making water, and pumps 2 H⁺. Cyanide blocks it.' };
   complexes.forEach((c) => {
     const m = new THREE.Mesh(
       new THREE.CapsuleGeometry(0.42, c.h * 0.55, 10, 18),
       new THREE.MeshPhysicalMaterial({ color: c.color, bumpMap: bump, bumpScale: 0.03, roughness: 0.25, clearcoat: 0.6 })
     );
     m.position.set(c.x, 0, 0);
-    tagInfo(m, c.name, 'Transfers electrons toward O₂ while contributing to the proton-motive force.', '#38bdf8');
+    tagInfo(m, c.name, PUMP_NOTE[c.name.split(' ')[1]], '#38bdf8');
     group.add(m);
   });
 
@@ -89,38 +90,45 @@ export function createMitochondriaSim() {
   group.add(electron, atpBurst);
 
   const dummy = new THREE.Object3D();
-  const defaultState = { scenario: 'normal', time: 500, running: true };
+  const defaultState = { scenario: 'normal', time: 0, running: true };
+
+  const PUMPS = [-3.2, -0.4, 1.1]; // Complexes I, III and IV
+  const mix = (a, b, k) => a + (b - a) * Math.min(1, Math.max(0, k));
+  const seat = Array.from({ length: hCount }, (_, i) => ({ pump: PUMPS[i % 3], phase: (i * 0.618) % 1, x: -3.9 + ((i * 0.618) % 1) * 7.4, z: Math.cos(i * 2.4) * 1.1, h: 1.05 + (i % 7) * 0.11 }));
+
+  // One lap of a proton, c from 0 to 1: matrix -> up through a pump -> across the top -> back down
+  function placeProton(s, c, mode) {
+    const low = -1.15 - (s.h - 1.05);
+    const exit = mode === 'uncoupler' ? s.x : 3.1;
+    if (c < 0.18) dummy.position.set(s.pump, mix(low, s.h, c / 0.18), 0.5);
+    else if (c < 0.62) dummy.position.set(mix(s.pump, exit, (c - 0.18) / 0.44), s.h, mix(0.5, mode === 'uncoupler' ? s.z : 0.3, (c - 0.18) / 0.3));
+    else if (c < 0.78) dummy.position.set(exit, mix(s.h, low, (c - 0.62) / 0.16), mode === 'uncoupler' ? s.z : 0.3);
+    else dummy.position.set(mix(exit, s.pump, (c - 0.78) / 0.22), low, mix(s.z, 0.5, (c - 0.78) / 0.22));
+  }
 
   function update(dt, t, state) {
-    if (state.scenario === 'normal') {
-      electron.position.set(-3.2 + ((t * 0.65) % 1) * 4.3, 0.15, 0.48);
-      f1.rotation.y += dt * 3.4;
-      f0.rotation.y += dt * 3.4;
-      atpBurst.visible = true;
-      atpBurst.scale.setScalar(1.0 + Math.sin(t * 5) * 0.25);
-    } else if (state.scenario === 'cyanide') {
-      electron.position.set(0.75 + Math.sin(t * 8) * 0.08, 0.15, 0.48);
-      atpBurst.visible = false;
-    } else {
-      electron.position.set(-3.2 + ((t * 0.85) % 1) * 4.3, 0.15, 0.48);
-      atpBurst.visible = false;
-    }
+    const mode = state.scenario;
+    if (state.running) state.time = mode === 'cyanide' ? Math.min(1000, state.time + dt * 70) : (state.time + dt * 70) % 1000;
+    const clock = state.time / 1000;
+    // Cyanide: the pumps stop, and the protons already on top drain away through the synthase
+    const left = mode === 'cyanide' ? Math.max(0, 1 - clock * 1.6) : 1;
+    const spin = mode === 'uncoupler' ? 0 : left;
 
-    for (let i = 0; i < hCount; i++) {
-      const cyc = (t * 0.6 + i * 0.13) % 1;
-      const x = -3.4 + (i / hCount) * 6.8;
-      let y = 1.2 + Math.sin(t * 2 + i) * 0.2;
-      if (state.scenario === 'uncoupler') y = 1.4 - cyc * 2.6;
-      else if (state.scenario === 'normal' && i % 5 === 0) {
-        dummy.position.set(3.1, 1.3 - cyc * 2.7, 0.25);
-        dummy.updateMatrix();
-        hInst.setMatrixAt(i, dummy.matrix);
-        continue;
-      }
-      dummy.position.set(x, y, (Math.cos(i) * 0.9));
+    electron.position.set(mode === 'cyanide' ? 0.75 + Math.sin(t * 8) * 0.06 : -3.2 + ((clock * (mode === 'uncoupler' ? 14 : 9)) % 1) * 4.3, 0.15, 0.48);
+    if (state.running) { f1.rotation.y += dt * 3.4 * spin; f0.rotation.y += dt * 3.4 * spin; }
+    atpBurst.visible = spin > 0.15;
+    atpBurst.scale.setScalar(1.0 + Math.sin(t * 5) * 0.25);
+
+    seat.forEach((s, i) => {
+      if (mode === 'cyanide') {
+        const gone = (i / hCount - left) * 6;
+        if (gone <= 0) dummy.position.set(s.x, s.h, s.z);
+        else dummy.position.set(mix(s.x, 3.1, gone * 2), gone > 0.5 ? mix(s.h, -s.h - 0.2, (gone - 0.5) * 3) : s.h, mix(s.z, 0.3, gone * 2));
+        if (gone > 1) dummy.position.x = mix(3.1, s.x, gone - 1);
+      } else placeProton(s, (s.phase + clock * (mode === 'uncoupler' ? 6 : 4)) % 1, mode);
       dummy.updateMatrix();
       hInst.setMatrixAt(i, dummy.matrix);
-    }
+    });
     hInst.instanceMatrix.needsUpdate = true;
   }
 
@@ -139,24 +147,23 @@ export function createMitochondriaSim() {
       labelRunning: 'Pause ETC',
       onTrigger: (s) => { s.running = !s.running; },
     },
-    timelineLabels: ['Low ΔpH', 'Peak ATP'],
-    legend: [
+        legend: [
       { color: '#38bdf8', label: 'Complexes I–IV' },
       { color: '#fb7185', label: 'H⁺ Protons' },
       { color: '#f59e0b', label: 'ATP Synthase' },
       { color: '#fbbf24', label: 'ATP Output' },
     ],
     guidedTour: [
-      { time: 100, title: '1/4 Electron Flow', body: 'NADH/FADH₂ donate e⁻ to Complexes I–IV, driving proton pumping.' },
-      { time: 400, title: '2/4 Proton-Motive Force', body: 'H⁺ accumulates in the intermembrane space, creating an electrochemical gradient.' },
-      { time: 700, title: '3/4 F₀/F₁ Rotor', body: 'H⁺ flows back through F₀, spinning the rotor to synthesize ATP at F₁.' },
-      { time: 950, title: '4/4 Poisons & Uncouplers', body: 'Cyanide blocks Complex IV (halting O₂ & ATP); uncouplers leak H⁺ as heat.' },
+      { time: 100, title: '1/4 Electron Flow', body: 'NADH feeds electrons into Complex I and FADH₂ into II. They pass along to O₂ at Complex IV.' },
+      { time: 400, title: '2/4 Proton-Motive Force', body: 'Complexes I, III and IV use that energy to push H⁺ up into the intermembrane space. Complex II pumps none.' },
+      { time: 700, title: '3/4 F₀/F₁ Rotor', body: 'H⁺ can only fall back through ATP synthase. The flow spins it, and the spin makes ATP.' },
+      { time: 950, title: '4/4 Poisons & Uncouplers', body: 'Try the other two buttons. Cyanide stops the electrons; an uncoupler lets H⁺ leak back anywhere, giving heat instead of ATP.' },
     ],
     cameraPresets: [{ position: [0, 1.4, 8.0], target: [0, -0.2, 0] }],
     getStageInfo: (s) => s.scenario === 'normal' ? null : { title: s.scenario === 'cyanide' ? 'Complex IV Blocked' : 'Proton Gradient Dissipated', body: s.scenario === 'cyanide' ? 'Cyanide binds Fe³⁺ in Complex IV, halting e⁻ flow and ATP.' : 'Uncoupler leaks H⁺ back into matrix, generating heat instead of ATP.' },
     getTelemetry: (s) => [
-      { val: s.scenario === 'normal' ? '32 ATP' : '0 ATP', lbl: 'OxPhos Yield' },
-      { val: s.scenario === 'cyanide' ? '0%' : '100%', lbl: 'O₂ Consumption' },
+      { val: s.scenario === 'normal' ? 'Made' : s.scenario === 'cyanide' ? 'Stops' : 'None, heat instead', lbl: 'ATP' },
+      { val: s.scenario === 'cyanide' ? 'Stops' : s.scenario === 'uncoupler' ? 'Faster' : 'Normal', lbl: 'O₂ use' },
     ],
     applyState: () => {},
     update,

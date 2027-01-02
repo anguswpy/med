@@ -1,5 +1,5 @@
 // CUHK MED Study Hub — Lightweight Offline Service Worker
-const CACHE_NAME = 'cuhk-med-v23';
+const CACHE_NAME = 'cuhk-med-v24';
 const CORE_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -13,6 +13,7 @@ const CORE_SHELL = [
   '/shared/js/settings.js',
   '/shared/js/registry.js',
   '/shared/js/format.js',
+  '/shared/js/split-note.js', '/shared/js/course-map.js',
   '/shared/js/fsrs.js',
   '/shared/js/recall.js',
   '/shared/js/article.js',
@@ -28,6 +29,7 @@ const CORE_SHELL = [
   '/shared/js/pdf-export.js',
   '/medu1110/js/section-3d.js',
   '/medu1110/js/tour.js',
+  '/medu1110/js/voice.js',
   '/medu1110/data/tours.js',
   '/shared/js/hooks.js',
   '/shared/js/path.js',
@@ -68,6 +70,8 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Spoken clips play straight from the network: the browser asks for them in pieces, which cannot be cached here
+  if (url.pathname.endsWith('.m4a')) return;
 
   // Network-first for HTML navigation so fresh deploys show up immediately
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {

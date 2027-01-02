@@ -3,6 +3,7 @@
 import { HOOKS } from './hooks.js';
 import { checkState } from './recall.js';
 import { setReadMode } from './reader.js';
+import { hasCourseMap, linksHtml, mountCourseMap } from './course-map.js';
 
 const ICONS = {
   '00': '<path d="M4 4v16h16"/> <path d="m4 20 7-7"/>',
@@ -30,7 +31,7 @@ const ICONS = {
 };
 const VIEW_KEY = 'med_overview_view';
 const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.flag}</svg>`;
-const getView = () => { try { return localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'path'; } catch { return 'path'; } };
+const getView = () => { try { const v = localStorage.getItem(VIEW_KEY); return ['list', 'map'].includes(v) ? v : 'path'; } catch { return 'path'; } };
 
 // One arc per section, starting at the top
 function ringHtml(states) {
@@ -42,9 +43,9 @@ function ringHtml(states) {
 export const renderPathHtml = () => `
   <div class="path-head">
     <h2 class="display">Lectures</h2>
-    <div class="read-seg" role="group" aria-label="Overview layout"><button type="button" data-view="path">Path</button><button type="button" data-view="list">List</button></div>
+    <div class="read-seg" role="group" aria-label="Overview layout"><button type="button" data-view="path">Path</button><button type="button" data-view="list">List</button><button type="button" data-view="map" hidden>Mind map</button></div>
   </div>
-  <div class="path-wrap"><ol class="path"></ol><section class="path-card" aria-live="polite"></section></div>`;
+  <div class="path-wrap"><ol class="path"></ol><div class="path-map" hidden></div><section class="path-card" aria-live="polite"></section></div>`;
 
 // topics: [{ id, no, title, questions, mastered, mistakes }]. end: title and subtitle of the last stop
 export function mountPath(root, { store, course, topics, checks, current, onOpen, onPractice, onExam, practiceLabel = 'Practice', end = ['Exam practice', 'Mixed questions from every lecture'] }) {
@@ -53,7 +54,10 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
   const card = wrap.querySelector('.path-card');
   const grid = root.querySelector('.overview-grid');
   const hasIcons = course === 'medu1110' || course === 'medf1010'; // the icons are drawn for these two; others show the lecture number
-  let rows, picked;
+  const mapBox = wrap.querySelector('.path-map');
+  const withMap = hasCourseMap(course);
+  let rows, picked, view = 'path', lightMap = null;
+  root.querySelector('[data-view="map"]').hidden = !withMap;
   const build = () => {
   rows = topics.map(t => {
     const states = checks.filter(k => k.topic === t.id).map(k => checkState(store, k.id));
@@ -85,7 +89,7 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
     const hook = HOOKS[course]?.[r.id]?.[0];
     card.innerHTML = `
       <h3 class="display">${r.title}</h3>
-      ${hook ? `<p class="path-hook">${hook}</p>` : ''}
+      ${view === 'map' ? linksHtml(course, r.id, topics) : hook ? `<p class="path-hook">${hook}</p>` : ''}
       <dl>
         <div><dt>Sections recalled</dt><dd>${r.done} of ${r.states.length}</dd></div>
         ${r.questions ? `<div><dt>Questions mastered</dt><dd>${r.mastered} of ${r.questions}</dd></div>` : ''}
@@ -97,6 +101,7 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
         <button type="button" class="btn btn-secondary" data-go="practice">${practiceLabel}</button>
       </div>`;
     list.querySelectorAll('[data-node]').forEach(b => b.setAttribute('aria-pressed', b.dataset.node === r.id));
+    lightMap?.(r.id);
   };
 
   const draw = () => {
@@ -110,9 +115,17 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
   };
   const ro = new ResizeObserver(draw);
 
+  const pick = (id) => { picked = rows.find(r => r.id === id) || picked; fill(); };
   const setView = (v) => {
-    wrap.hidden = v !== 'path';
-    grid.hidden = v === 'path';
+    if (v === 'map' && !withMap) v = 'path';
+    view = v;
+    wrap.hidden = v === 'list';
+    grid.hidden = v !== 'list';
+    list.hidden = v !== 'path';
+    mapBox.hidden = v !== 'map';
+    wrap.classList.toggle('is-map', v === 'map');
+    if (v === 'map') lightMap ||= mountCourseMap(mapBox, { course, topics, picked: picked.id, onPick: pick });
+    fill();
     root.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
   };
   root.querySelector('.path-head').addEventListener('click', (e) => {
@@ -123,7 +136,9 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
   });
   wrap.addEventListener('click', (e) => {
     const node = e.target.closest('[data-node]');
-    if (node) { picked = rows.find(r => r.id === node.dataset.node); return fill(); }
+    if (node) return pick(node.dataset.node);
+    const near = e.target.closest('.path-card [data-map]');
+    if (near) return pick(near.dataset.map);
     if (e.target.closest('[data-exam]')) return onExam();
     const go = e.target.closest('[data-go]')?.dataset.go;
     if (!go) return;
@@ -133,7 +148,6 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
     onOpen(picked.id, go === 'steps' && picked.started && next >= 0 ? `note-${next + 1}` : null);
   });
   build();
-  fill();
   setView(getView());
   ro.observe(list);
   // Call after a review on the same page

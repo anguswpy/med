@@ -9,7 +9,7 @@ bridge You have the basic map: balance, five elements, organs. Next: how a pract
 ~fig l06_wuxing.jpg | Five Elements (Wu Xing) Generating & Controlling Cycles with Zang-Fu Organs
 - **Yin-Yang**: dynamic interdependent opposites — **Yin** (cool, quiet, interior, substance, dark) vs. **Yang** (warm, active, exterior, function, bright). Health = dynamic balance; disease = excess or deficiency.
 - **Five Elements**: **Wood** (Liver) → **Fire** (Heart) → **Earth** (Spleen) → **Metal** (Lung) → **Water** (Kidney).
-- Generating (Sheng) cycle nourishes the next element; Controlling (Ke) cycle restrains over-activity (Wood controls Earth, Earth controls Water, Water controls Fire, Fire controls Metal, Metal controls Wood).
+- Generating (Sheng) cycle nourishes the next element. Controlling (Ke) cycle restrains over-activity (Wood controls Earth, Earth controls Water, Water controls Fire, Fire controls Metal, Metal controls Wood).
 ~model wuxing
 % Five Elements & Organ Correspondences
 | Element | Zang (Yin) | Fu (Yang) | Emotion | Season
@@ -197,7 +197,7 @@ bridge Hands can treat someone else. Next: movement and breathing you can use on
 ## Bone Setting as Chinese Medicine O&T [Wk 11 · Lec 3]
 > In Hong Kong, bone setting is one of three registered kinds of practice.
 - Three registered CM practice streams in Hong Kong: {{General practice}}, {{Acupuncture}}, and {{Bone-setting}}.
-- Bone setting covers **Orthopedics & Traumatology (O&T)** — Osteology (malformations, osteomyelitis, degenerative joint disease, tumors) and Traumatology (fractures, dislocations, tendon/muscle injury).
+- Bone setting covers **Orthopedics & Traumatology (O&T)**: Osteology (malformations, osteomyelitis, degenerative joint disease, tumors); Traumatology (fractures, dislocations, tendon/muscle injury).
 - External therapy pillars: topical medicine, {{manipulation}}, functional exercise, and {{fixation}} (splintage, plaster, continuous traction).
 ? Name the three registered streams. || **General practice, acupuncture and bone-setting**.
 
@@ -251,7 +251,7 @@ bridge You have now seen the whole toolbox. Last: how Chinese and Western medici
 ## Mind-Body Interaction & Brainwaves [Wk 12–13 · Lec 4]
 > Slow breathing changes brain rhythm, and that is the claimed route to its benefits.
 - Mind-body interventions focus on the **brain–body–behavior** axis using slow breathing to increase {{Alpha (8–13 Hz)}} and {{Theta (4–8 Hz)}} waves.
-- **Alpha wave benefits** (asked in the exam): better studying habits, better sleep, ↑ creativity, ↑ pain tolerance, ↑ stress resilience, ↓ depression, ↓ anxiety, boosted immunity, relaxed mind & body.
+- **Alpha wave benefits** (asked in the exam): better studying habits and sleep; ↑ creativity, pain tolerance and stress resilience; ↓ depression and anxiety; boosted immunity, relaxed mind & body.
 % Human Brainwave Frequency Bands
 | Band | Frequency | Mental State
 | Gamma | > 35 Hz | High awareness / peak cognition

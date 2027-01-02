@@ -233,7 +233,7 @@ export const UNIT = {
       "bullets": [
         "Ovary supports: {{ovarian ligament}} (to uterus) and {{suspensory ligament}} (to lateral pelvic wall — carries {{ovarian artery & vein}}).",
         "{{Ampulla}} = usual fertilization site; {{fimbriae}} waft the ovum into the tube (S07 p.44).",
-        "{{Uterine tube}} (isthmus, ampulla, infundibulum, fimbriae) opens into the peritoneal cavity (infection → {{peritonitis}}); dual arterial anastomosis (ovarian + uterine arteries) causes heavy bleeding in {{ectopic pregnancy}}.",
+        "{{Uterine tube}} (isthmus, ampulla, infundibulum, fimbriae) opens into the peritoneal cavity (infection → {{peritonitis}}). Dual arterial anastomosis (ovarian + uterine arteries) causes heavy bleeding in {{ectopic pregnancy}}.",
         "Uterus: {{fundus}}, {{body}} and {{cervix}} (lower 1/3, alkaline secretion) (S07 p.43).",
         "Uterus layers: {{perimetrium}}, {{myometrium}} (smooth muscle), {{endometrium}} (implantation). Supported by {{levator ani}} (pelvic floor) + broad, round, cardinal, uterosacral, pubocervical ligaments.",
         "{{Round ligament}} is the distal remnant of the female gubernaculum and ends in the labium majus (S07 p.45).",
@@ -249,7 +249,7 @@ export const UNIT = {
         "2": "Vulva"
       },
       "bullets": [
-        "{{Perineum}} (below pelvic diaphragm) = diamond split into anterior {{urogenital triangle}} and posterior {{anal triangle}}; muscles include bulbospongiosus, ischiocavernosus, and external anal sphincter.",
+        "{{Perineum}} (below pelvic diaphragm) = diamond split into anterior {{urogenital triangle}} and posterior {{anal triangle}}. Muscles include bulbospongiosus, ischiocavernosus, and external anal sphincter.",
         "{{Perineal body}} anchors the pelvic floor; damage can cause loss of support and incontinence. {{Episiotomy}} = cut at the vaginal orifice during delivery (S07 p.50).",
         "{{Labia majora}}: hairy, fatty folds. {{Labia minora}}: soft folds enclosing the {{vestibule}}, which contains the urethral and vaginal orifices.",
         "Blocked greater vestibular gland ducts → {{Bartholinitis}} or a {{Bartholin’s cyst}}."

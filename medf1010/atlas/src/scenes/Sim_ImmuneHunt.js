@@ -9,7 +9,7 @@ export function createImmuneHuntSim() {
   const wbcMat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, roughness: 0.25, clearcoat: 0.6, transparent: true, opacity: 0.42 });
   const wbcBody = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 3), wbcMat);
   const wbcNuc = new THREE.Mesh(
-    new THREE.TorusKnotGeometry(0.45, 0.16, 48, 12),
+    new THREE.TorusGeometry(0.34, 0.24, 14, 28, Math.PI * 1.15),
     new THREE.MeshPhysicalMaterial({ color: 0x6366f1, roughness: 0.3, emissive: 0x4338ca, emissiveIntensity: 0.35 })
   );
   wbc.add(wbcBody, wbcNuc);
@@ -32,7 +32,7 @@ export function createImmuneHuntSim() {
     wbc.add(lyso);
   }
 
-  tagInfo(wbc, 'Macrophage / Neutrophil', 'Phagocytic white blood cell with extending pseudopods and internal lysosomes that digest engulfed bacteria.', '#6366f1');
+  tagInfo(wbc, 'Macrophage', 'Phagocytic white blood cell with extending pseudopods and internal lysosomes that digest engulfed bacteria.', '#6366f1');
   group.add(wbc);
 
   // 10 Rod-shaped Bacteria with animated flagella + evasion polysaccharide capsule
@@ -103,7 +103,8 @@ export function createImmuneHuntSim() {
     bacteria.forEach((b, i) => {
       if (state.scenario !== 'evasion' && i < engulfed) {
         b.position.lerp(new THREE.Vector3(Math.sin(i) * 0.45, Math.cos(i) * 0.45, 0), 0.08);
-        b.scale.setScalar(0.62);
+        // Digested: each swallowed microbe shrinks after it is taken in
+        b.scale.setScalar(Math.max(0.16, 0.62 - Math.max(0, state.time / 1000 * bacteria.length - i - 1) * 0.1));
       } else {
         const bp = b.userData.basePos;
         b.position.set(bp.x + Math.sin(elapsed * 1.5 + i) * 0.3, bp.y + Math.cos(elapsed * 1.2 + i) * 0.2, bp.z);
@@ -128,7 +129,6 @@ export function createImmuneHuntSim() {
     scenarios: [
       { id: 'phagocytosis', label: 'Innate Phagocytosis' },
       { id: 'opsonization', label: 'Antibody Opsonization' },
-      { id: 'evasion', label: 'Capsule Evasion' },
     ],
     primaryAction: {
       labelIdle: 'Hunt Pathogens',
@@ -140,14 +140,14 @@ export function createImmuneHuntSim() {
     },
     legend: [
       { color: '#e2e8f0', label: 'Macrophage' },
-      { color: '#6366f1', label: 'Multi-lobed nucleus' },
+      { color: '#6366f1', label: 'Nucleus' },
       { color: '#34d399', label: 'Bacteria' },
       { color: '#38bdf8', label: 'IgG Antibodies' },
     ],
     guidedTour: [
-      { scenario: 'phagocytosis', time: 100, camera: { position: [0, 1.4, 6.8], target: [0, 0, 0] }, focus: [0, 0, 0], title: '1/3 Pathogen Detection', body: 'Macrophages & Neutrophils detect bacterial PAMPs via pattern-recognition receptors.' },
-      { scenario: 'phagocytosis', time: 550, camera: { position: [1.2, 1.0, 5.2], target: [0, 0, 0] }, focus: [0.4, 0, 0], title: '2/3 Phagocytosis', body: 'Pseudopods engulf bacteria into a phagosome that fuses with lysosomes.' },
-      { scenario: 'opsonization', time: 850, camera: { position: [-1.2, 1.2, 5.6], target: [0, 0, 0] }, focus: [0, 0, 0], title: '3/3 Opsonization', body: 'B-cell IgG antibodies coat bacteria, accelerating phagocytosis.' },
+      { scenario: 'phagocytosis', time: 100, camera: { position: [0, 1.4, 6.8], target: [0, 0, 0] }, focus: [0, 0, 0], title: '1/3 Pathogen Detection', body: 'The macrophage feels for microbial patterns such as LPS with its pattern recognition receptors.' },
+      { scenario: 'phagocytosis', time: 550, camera: { position: [1.2, 1.0, 5.2], target: [0, 0, 0] }, focus: [0.4, 0, 0], title: '2/3 Phagocytosis', body: 'It wraps around the microbe (phagosome), fuses it with lysosomes (red dots) and digests it.' },
+      { scenario: 'opsonization', time: 850, camera: { position: [-1.2, 1.2, 5.6], target: [0, 0, 0] }, focus: [0, 0, 0], title: '3/3 Opsonization', body: 'IgG antibodies coat the bacteria. Their Fc stems act as handles, so eating is easier.' },
     ],
     cameraPresets: [{ position: [0, 1.5, 7.6], target: [0, 0, 0] }],
     getTelemetry: (s) => {

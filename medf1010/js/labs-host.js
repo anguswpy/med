@@ -9,7 +9,14 @@ const LABS_3D = {
   L04_carbs: () => import('../atlas/src/scenes/Sim_Carbohydrates.js').then(m => m.createCarbohydratesSim),
   L07_membrane: () => import('../atlas/src/scenes/Sim_Membrane.js').then(m => m.createMembraneSim),
   L07_cell: () => import('../atlas/src/scenes/Sim_CellExplorer.js').then(m => m.createCellExplorerSim),
-  L09_dna: () => import('../atlas/src/scenes/Sim_DNAHelix.js').then(m => m.createDNAHelixSim)
+  L09_dna: () => import('../atlas/src/scenes/Sim_DNAHelix.js').then(m => m.createDNAHelixSim),
+  L02_hb: () => import('../atlas/src/scenes/Sim_Hemoglobin.js').then(m => m.createHemoglobinSim),
+  L05_mito: () => import('../atlas/src/scenes/Sim_Mitochondria.js').then(m => m.createMitochondriaSim),
+  L08_kinesin: () => import('../atlas/src/scenes/Sim_Kinesin.js').then(m => m.createKinesinSim),
+  L08_secretory: () => import('../atlas/src/scenes/Sim_Secretory.js').then(m => m.createSecretorySim),
+  L11_signaling: () => import('../atlas/src/scenes/Sim_Signaling.js').then(m => m.createSignalingSim),
+  L12_clot: () => import('../atlas/src/scenes/Sim_BloodClotting.js').then(m => m.createBloodClottingSim),
+  L12_immune: () => import('../atlas/src/scenes/Sim_ImmuneHunt.js').then(m => m.createImmuneHuntSim)
 };
 
 let persistentMgr = null;

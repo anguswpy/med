@@ -1,4 +1,5 @@
 // Rich Readability Formatter for Lecture Notes, Exam Radar & Clinical Correlations
+import { splitNote } from './split-note.js';
 export function formatStudyText(raw, lead = true) {
   let s = String(raw || '');
 
@@ -165,6 +166,17 @@ export const LOAD_ERROR_HTML = '<div class="view-status" role="alert">This part 
 
 // One section's notes: a link sentence, then bullets grouped under optional subheadings.
 // heads maps a bullet index to the subheading that goes before it.
+// Note lines as list items; packed lines open into second-level points. `fmt` turns study text into HTML.
+export function notePointsHtml(items, fmt) {
+  return items.map(b => {
+    const s = splitNote(b);
+    const withCite = (t) => fmt(s.cite ? `${t} ${s.cite}` : t);
+    if (!s) return `<li${/^\*\*\d+\.\*\*/.test(b) ? ' class="is-step"' : ''}>${fmt(b)}</li>`;
+    if (s.rows) return s.rows.map((r, i) => `<li>${i === s.rows.length - 1 ? withCite(r) : fmt(r)}</li>`).join('');
+    return `<li>${withCite(s.head)}<ul class="note-subs">${s.subs.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></li>`;
+  }).join('');
+}
+
 export function renderNotesHtml(sec) {
   const groups = [];
   (sec.bullets || []).forEach((b, i) => {
@@ -173,7 +185,7 @@ export function renderNotesHtml(sec) {
   });
   return `${sec.intro ? `<p class="sec-intro">${formatStudyText(sec.intro, false)}</p>` : ''}${groups.map(g => `
     ${g.head ? `<h3 class="sec-sub">${g.head}</h3>` : ''}
-    <ul class="note-bullets">${g.items.map(b => `<li${/^\*\*\d+\.\*\*/.test(b) ? ' class="is-step"' : ''}>${formatStudyText(b)}</li>`).join('')}</ul>`).join('')}`;
+    <ul class="note-bullets">${notePointsHtml(g.items, formatStudyText)}</ul>`).join('')}`;
 }
 
 // Tables inside lecture sections (one `table` or several `tables`)

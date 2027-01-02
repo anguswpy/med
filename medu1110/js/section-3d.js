@@ -7,13 +7,13 @@ const STEPS = Object.fromEntries(Object.entries(GUIDED_STEPS).flatMap(([system, 
 // unit -> section (0-based) -> 3D views, and the simulator that fits it best
 export const SECTION_3D = {
   '00': { 0: ['term_1'], 3: ['term_2', 'term_3', 'term_4'] },
-  '01': { 1: ['resp_g1'], 2: ['resp_g2'], 3: ['resp_g3'], 5: ['resp_g4', 'resp_g5'], 6: ['resp_g6', 'sim:resp'] },
-  '02': { 0: ['cv_g5'], 1: ['cv_g1', 'cv_g1b', 'cv_g2', 'cv_g9', 'sim:cv'], 2: ['cv_g3', 'cv_g7'], 3: ['cv_g6'], 4: ['cv_g4'] },
-  '03': { 1: ['lymph_g1', 'lymph_g2', 'sim:lym'], 2: ['lymph_g3'], 5: ['lymph_g4'] },
-  '04': { 2: ['ns_g7', 'ns_g8'], 4: ['sim:nerv'], 5: ['ns_g5'], 6: ['ns_g2', 'ns_g4'], 7: ['ns_g1', 'ns_g3'], 8: ['ns_g6'] },
-  '05': { 0: ['msk_g1', 'msk_g6'], 2: ['msk_g5'], 5: ['msk_g2'], 6: ['msk_g7', 'msk_g8', 'sim:msk'], 7: ['msk_g3', 'msk_g4'] },
-  '06': { 0: ['dig_g7'], 1: ['dig_g9'], 2: ['dig_g1', 'dig_g6'], 4: ['dig_g2'], 6: ['dig_g3', 'dig_g8'], 7: ['dig_g4', 'sim:gi'], 8: ['dig_g5'] },
-  '07': { 0: ['ug_g1'], 2: ['ug_g2'], 4: ['ug_g3'], 5: ['ug_g5'], 7: ['ug_g4'], 8: ['ug_g6'] }
+  '01': { 1: ['resp_g1'], 2: ['resp_g2'], 3: ['resp_g3'], 5: ['resp_g4', 'resp_g5', 'resp_g7'], 6: ['resp_g6', 'sim:resp'] },
+  '02': { 0: ['cv_g5', 'cv_g10'], 1: ['cv_g1', 'cv_g1b', 'cv_g2', 'cv_g9', 'sim:cv'], 2: ['cv_g3', 'cv_g7'], 3: ['cv_g6'], 4: ['cv_g4'] },
+  '03': { 1: ['lymph_g1', 'lymph_g2', 'lymph_g5', 'sim:lym'], 2: ['lymph_g3'], 4: ['lymph_g6'], 5: ['lymph_g4'] },
+  '04': { 2: ['ns_g7', 'ns_g8', 'ns_g13'], 3: ['ns_g12'], 4: ['sim:nerv'], 5: ['ns_g5'], 6: ['ns_g2', 'ns_g4'], 7: ['ns_g1', 'ns_g3'], 8: ['ns_g10', 'ns_g11', 'ns_g6'] },
+  '05': { 0: ['msk_g1', 'msk_g6'], 3: ['msk_g9', 'msk_g5'], 5: ['msk_g2'], 6: ['msk_g7', 'msk_g8', 'sim:msk'], 7: ['msk_g3', 'msk_g4'] },
+  '06': { 0: ['dig_g7'], 1: ['dig_g9'], 2: ['dig_g1', 'dig_g6'], 4: ['dig_g2'], 6: ['dig_g3', 'dig_g8'], 7: ['dig_g4', 'sim:gi'], 8: ['dig_g5'], 9: ['dig_g10', 'dig_g11'] },
+  '07': { 0: ['ug_g1'], 2: ['ug_g2'], 4: ['ug_g3'], 5: ['ug_g5'], 6: ['ug_g7'], 7: ['ug_g4'], 8: ['ug_g6'] }
 };
 const SIMS = { resp: 'Breathing simulator', cv: 'Heart cycle simulator', lym: 'Lymph flow simulator', nerv: 'Reflex simulator', msk: 'Joint simulator', gi: 'Digestion simulator' };
 

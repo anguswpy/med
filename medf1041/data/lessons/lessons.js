@@ -274,7 +274,7 @@ bridge You can spot a patient getting worse. Next: keeping them safe after they 
 - **3 Accuracy Factors**: {{ear wax (cerumen)}}, {{cleanliness of probe lens}}, {{smooth & intact disposable probe cover}}.
 - **3 Contraindications (Not suitable for)**: {{ear injury}}, {{ear infection}}, or {{recent ear canal treatment}}.
 ### Why it matters
-- The tympanic membrane shares blood supply with the hypothalamus (body’s thermostat), so it’s fast and reflects core temperature — unless cerumen physically blocks the IR sensor (tested in 25/26 Q15) or the ear canal is injured/infected.
+- The tympanic membrane shares blood supply with the hypothalamus (body’s thermostat), so it’s fast and reflects core temperature. It fails if cerumen physically blocks the IR sensor (tested in 25/26 Q15) or the ear canal is injured/infected.
 - Memory aid: Think "Clear Canal": No Wax (cerumen), No Wound (injury), No Infection, No Recent Ear Treatment.
 ? An ear thermometer reads oddly low in a patient with a lot of ear wax. Why? || The **wax blocks** the infrared heat from the eardrum.
 
@@ -386,7 +386,7 @@ bridge Drugs are one source of harm in hospital. Germs on hands are another. Nex
 ## TCM Syndrome Differentiation: 同病異治 & 異病同治 [Rev. S21–S22]
 > Western Medicine diagnoses by disease; TCM diagnoses and treats by underlying syndrome (pattern).
 ~fig l5-07-tcm-syndrome-differentiation.jpg | Rev. Slide 21 — Same Disease, Different Treatment (同病異治)
-- **Same disease, different treatment (同病異治)**: Common cold → Heat syndrome (fever, sore throat, {{yellow thick phlegm}}, sweating, thin yellow tongue, floating rapid pulse → {{Remove heat}}) vs. Cold syndrome (aversion to cold, clear thin phlegm, no sweating, thin white tongue, floating tight pulse → Expel cold).
+- **Same disease, different treatment (同病異治)**: Common cold → Heat syndrome (fever, sore throat, {{yellow thick phlegm}}, sweating, thin yellow tongue, floating rapid pulse → {{Remove heat}}); Cold syndrome (aversion to cold, clear thin phlegm, no sweating, thin white tongue, floating tight pulse → Expel cold).
 - **Different disease, same treatment (異病同治)**: {{Anemia}} (WM: iron) & {{Amenorrhea}} (WM: hormone therapy) share pale face, dizziness, fatigue, numbness, SOB → TCM Deficiency of blood → Supplement blood.
 - Example: Same disease, different treatment: Two common-cold patients — Heat syndrome (fever, yellow phlegm) gets cooling herbs; Wind-Cold (chills, clear runny nose) gets warming herbs. Different disease, same treatment: Anemia & Amenorrhea both share Blood Deficiency → same blood-tonifying formula.
 ### Why it matters

@@ -79,7 +79,7 @@ bridge Here others decided for the patient. Next: what if the patient can decide
 - In **advanced dementia**, enteral/NG tube feeding does **not** reliably prolong survival, prevent aspiration pneumonia, or improve comfort.
 - Harms of tube feeding: physical restraint, agitation, discomfort, aspiration risk, loss of social enjoyment of tasting food.
 - **Comfort Feeding Only (CFO)**: careful hand-feeding focused on patient comfort and human connection, stopping if signs of distress occur.
-- **HA Guideline on Life-Sustaining Treatment**: carefully weigh **clinical benefit vs. burden** and involve family in shared decision-making while clarifying that withholding futile care is ethically permissible.
+- **HA Guideline on Life-Sustaining Treatment**: carefully weigh **clinical benefit vs. burden**; involve family in shared decision-making; clarify that withholding futile care is ethically permissible.
 - Hong Kong cultural context: families often equate food with **filial piety (Xiao)** and love — requiring empathetic communication, not blunt refusal.
 ? A family says stopping tube feeding is starving their mother. What can you offer? || **Comfort feeding**: careful hand-feeding. Acknowledge that food means love and filial piety.
 
@@ -114,7 +114,7 @@ bridge One patient's choice can be respected at the bedside. Next: what if there
 - A **competent adult** has the legal and ethical right to refuse life-saving treatment (including blood transfusion), even if death results.
 - Clinical duty: verify capacity, explore acceptable alternatives (e.g. bloodless surgery, erythropoietin, cell salvage), and document clearly.
 - **Capacity assessment elements**: Understand relevant info, Appreciate consequences to oneself, Reason through options, and Communicate a consistent choice.
-- **Broader applications**: **Organ donation** (valid explicit/informed consent vs. opt-out debates) and **public health limits** (autonomy may be constrained during serious **harm to others**, e.g. infectious isolation/quarantine).
+- **Broader applications**: **Organ donation** (valid explicit/informed consent vs. opt-out debates); **public health limits** (autonomy may be constrained during serious **harm to others**, e.g. infectious isolation/quarantine).
 ? Name the four parts of a capacity assessment. || **Understand, appreciate, reason, communicate** a choice.
 
 map
@@ -196,7 +196,7 @@ bridge You have seen many clashes of values. Next: the deeper theories that expl
 > The bias you cannot see is the one that needs a method.
 - **Implicit bias** operates **unconsciously**, affecting clinical empathy, pain management, and diagnostic anchoring — even among well-intentioned clinicians.
 - Survey finding cited in lecture: ~75% of first-year medical students exhibited implicit **anti-fat bias**.
-- **Practical mitigation strategies**: **perspective-taking** (imagining the patient’s lived experience), **individuation** (seeing unique traits instead of group stereotypes), **counter-stereotypic imaging**, structured clinical checklists, and cultural humility.
+- **Practical mitigation strategies**: **perspective-taking** (imagining the patient’s lived experience), **individuation** (seeing unique traits instead of group stereotypes), **counter-stereotypic imaging**, **structured clinical checklists**, and **cultural humility**.
 ? Name two practical ways to reduce implicit bias. || Any two: **perspective-taking, individuation**, counter-stereotypic imaging, checklists, cultural humility.
 
 map
@@ -271,7 +271,7 @@ bridge That is the last module. Open the Ethics Studio and work a full case usin
 - Inherited **BRCA1/2** mutations carry substantially elevated lifetime **breast and ovarian cancer risk** (high penetrance, autosomal dominant — 50% chance to first-degree relatives).
 - Creates tension between the index patient’s privacy and blood relatives’ **right to know** (and **right not to know**).
 - For **adult relatives (e.g. 25-year-old)**: actionable screening/prevention exists — encourage **voluntary, supported family disclosure** first before even considering any breach.
-- For **minors (e.g. 16-year-old)**: predictive testing/disclosure is usually deferred until adulthood unless immediate childhood medical intervention changes management — protecting the child’s **open future / future autonomy**.
+- For **minors (e.g. 16-year-old)**: predictive testing/disclosure is usually deferred until adulthood unless immediate childhood medical intervention changes management. This protects the child’s **open future / future autonomy**.
 ? Why not test a healthy 16-year-old for BRCA? || Nothing would change in childhood, so **wait and let them choose as an adult**.
 
 map

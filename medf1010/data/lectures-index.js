@@ -13,7 +13,10 @@ const LECTURE_META = {
     cutWatch: 'Focus on physiological buffer & proton hopping; skip memorizing obscure pKa tables.'
   },
   L2: {
-    scenes: [{ ch: 'L02', lab: 'L02_folding', label: '1°–4° Protein Folding' }],
+    scenes: [
+      { ch: 'L02', lab: 'L02_folding', label: '1°–4° Protein Folding' },
+      { ch: 'L02', lab: 'L02_hb', label: 'How a red cell sickles' }
+    ],
     figures: [{ src: './assets/figures/l02_hbs.svg', w: 960, h: 540, caption: 'Protein Folding Levels (1°→4°) & HbA vs. Sickle Cell HbS' }],
     tutorialCase: {
       title: 'Tutorial 1: Sickle Cell Anemia (HbS) & Prion Disease (CJD)',
@@ -35,6 +38,9 @@ const LECTURE_META = {
     seniorTips: ['Glycogen: α-1,4 + α-1,6 branches (compact energy store). Cellulose: β-1,4 linear chains (indigestible dietary fiber).']
   },
   L5: {
+    scenes: [
+      { ch: 'L05', lab: 'L05_mito', label: 'Electron transport: pump, spin, make ATP' }
+    ],
     figures: [{ src: './assets/figures/l05_etc.jpg', w: 1663, h: 1153, caption: 'Electron Transport Chain, ATP Synthase & Cyanide Inhibition (S05 p.21)' }],
     seniorTips: ['Cyanide blocks Complex IV (cytochrome c oxidase); Uncouplers (DNP/UCP1) dissipate H⁺ gradient as heat without stopping O₂ consumption.']
   },
@@ -51,6 +57,10 @@ const LECTURE_META = {
     seniorTips: ['Cholesterol acts as a bidirectional fluidity buffer: prevents tight packing at low temp, restrains acyl chains at high temp.']
   },
   L8: {
+    scenes: [
+      { ch: 'L08', lab: 'L08_secretory', label: 'From ER to Golgi to lysosome' },
+      { ch: 'L08', lab: 'L08_kinesin', label: 'Kinesin walking on a microtubule' }
+    ],
     figures: [{ printOnly: true, src: './assets/figures/l08_secretory.svg', w: 960, h: 540, caption: 'Secretory Pathway, M6P Lysosomal Tagging & I-Cell Disease' }],
     seniorTips: ['I-Cell Disease: defective GlcNAc phosphotransferase → no Mannose-6-Phosphate (M6P) tag → lysosomal enzymes secreted extracellularly instead of targeted to lysosomes.']
   },
@@ -64,6 +74,9 @@ const LECTURE_META = {
     seniorTips: ['2026–27 Mock SAQ2: Cyclin levels oscillate across phases while CDK levels remain constant; Cyclin-CDK phosphorylates Rb to release E2F for G1→S transition.']
   },
   L10: {
+    scenes: [
+      { ch: 'L11', lab: 'L11_signaling', label: 'Two receptors side by side: GPCR and RTK' }
+    ],
     figures: [{ src: './assets/figures/l10_gpcr.jpg', w: 1422, h: 1283, caption: 'Beta-Adrenergic GPCR → Gs → cAMP Pathway (S11 p.27)' }],
     seniorTips: ['β-Adrenergic = 7-TM GPCR → Gs → Adenylyl cyclase → cAMP → PKA. Insulin = RTK dimer → autophosphorylation → IRS-1 → PI3K/Akt (GLUT4 translocation) & Ras/MAPK.']
   },
@@ -75,6 +88,10 @@ const LECTURE_META = {
     ]
   },
   L12: {
+    scenes: [
+      { ch: 'L12', lab: 'L12_clot', label: 'How a cut vessel seals' },
+      { ch: 'L12', lab: 'L12_immune', label: 'A macrophage eating bacteria' }
+    ],
     figures: [{ src: './assets/figures/l12_platelet.jpg', w: 1013, h: 673, caption: 'Platelet Adhesion & Activation at Damaged Vessel (S12 p.22)' }],
     seniorTips: ['Plasma = ~92% water + ~7% proteins (Albumin for oncotic pressure, Globulins for immunity/transport, Fibrinogen for clotting).']
   }

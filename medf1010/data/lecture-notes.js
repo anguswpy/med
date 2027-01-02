@@ -46,7 +46,7 @@ export const LECTURE_SECTIONS = {
         "2": "Forces that hold biomolecules"
       },
       "bullets": [
-        "Water (H₂O) is a bent **polar molecule** (bond angle ~104.5°) with partial negative charge (δ−) on oxygen and partial positive charges (δ+) on hydrogens → forms up to **4 transient {{hydrogen bonds}}** per molecule.",
+        "Water (H₂O) is a bent **polar molecule** (bond angle ~104.5°). Oxygen is partly negative (δ−); the hydrogens are partly positive (δ+). Each molecule forms up to **4 transient {{hydrogen bonds}}**.",
         "{{Hydrogen bond}} network gives water high specific heat capacity, high heat of vaporization (sweat cooling), cohesion/surface tension, and lower solid density (ice floats).",
         "Non-covalent forces stabilizing biomolecules: {{hydrogen bonds}}, {{ionic (electrostatic) interactions}}, {{van der Waals forces}}, and the {{hydrophobic effect}}.",
         "{{Amphipathic molecules}} (e.g., phospholipids, fatty acids, bile salts) self-assemble into micelles, bilayers, or liposomes driven by entropy gain when water is released from nonpolar surfaces."
@@ -74,7 +74,7 @@ export const LECTURE_SECTIONS = {
         "A {{buffer}} resists pH change when acid or base is added (S01 p.24).",
         "{{Henderson–Hasselbalch equation}}: **pH = pKₐ + log₁₀([A⁻] / [HA])**. Buffering capacity is maximal when **pH ≈ pKₐ** (±1 pH unit).",
         "{{Open bicarbonate buffer system}}: CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻ (effective pKₐ ≈ **6.1**).",
-        "It still holds blood pH at **7.35–7.45** because both ends are open: lungs blow off CO₂ (respiratory compensation), and kidneys {{reabsorb or excrete}} HCO₃⁻ and regulate H⁺ (metabolic compensation) (S01 p.24).",
+        "It still holds blood pH at **7.35–7.45** because both ends are open. Lungs blow off CO₂ (respiratory compensation). Kidneys {{reabsorb or excrete}} HCO₃⁻ and regulate H⁺ (metabolic compensation) (S01 p.24).",
         "Other physiological buffers: {{phosphate buffer}} (H₂PO₄⁻/HPO₄²⁻, pKₐ ≈ 6.8 — major intracellular & urinary buffer) and {{protein/hemoglobin buffers}} (histidine imidazole side chain, pKₐ ≈ 6.0)."
       ],
       "table": {
@@ -127,7 +127,7 @@ export const LECTURE_SECTIONS = {
         "1": "Carbohydrates"
       },
       "bullets": [
-        "Four classes of macromolecules built by **condensation (dehydration)** and broken by **hydrolysis**: proteins (amino acids), carbohydrates (monosaccharides), lipids (fatty acids/glycerol — non-polymeric), and nucleic acids (nucleotides).",
+        "Four macromolecules, built by **condensation** and broken by **hydrolysis**: proteins (amino acids), carbohydrates (monosaccharides), lipids (fatty acids/glycerol — non-polymeric), and nucleic acids (nucleotides).",
         "General formula {{Cₙ(H₂O)ₙ}}, C:H:O = {{1:2:1}} for simple sugars (S01 p.27).",
         "Dietary sugars are digested to monosaccharides, then oxidized for energy, finishing in {{mitochondria}} (S01 p.30).",
         "{{Cellulose}} = straight, tough fibers for plant support. {{Glycogen}} = branched glucose store in liver and muscle (S01 p.29)."
@@ -311,7 +311,7 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "{{Peptide bond}} (amide linkage, −CO−NH−): partial double-bond character from resonance → **rigid, planar, typically *trans*** configuration.",
         "**1° (Primary)**: linear amino acid sequence, numbered {{N-terminus → C-terminus}}. It is set by the {{gene}} and encoded by mRNA, not random assembly, and determines all higher-order folding (S02 p.21–22).",
-        "**2° (Secondary)**: local backbone H-bonding — {{α-helix}} (3.6 residues/turn, *i* → *i*+4 H-bonds; **disrupted by Pro** [rigid ring, no amide H], Gly [too flexible], bulky Trp/Tyr/Phe, or like charges at *i* and *i*+4) and {{β-pleated sheet}} (parallel vs antiparallel strands).",
+        "**2° (Secondary)**: local backbone H-bonding. {{α-helix}} = 3.6 residues/turn, *i* → *i*+4 H-bonds. Helix is **disrupted by Pro** (rigid ring, no amide H), Gly (too flexible), bulky Trp/Tyr/Phe, or like charges at *i* and *i*+4. {{β-pleated sheet}} = parallel or antiparallel strands.",
         "{{MALEK}} (Met, Ala, Leu, Glu, Lys) favours α-helices. {{P and G}} are helix breakers, often found in {{β-turns}} (S02 p.28).",
         "In β-strands, R groups alternate {{above and below}} the backbone. {{Antiparallel}} strands run in opposite directions (S02 p.26).",
         "**3° (Tertiary)**: overall 3D fold of a single polypeptide stabilized by the **hydrophobic core**, H-bonds, ionic salt bridges, van der Waals forces, and covalent disulfide bonds.",
@@ -589,7 +589,7 @@ export const LECTURE_SECTIONS = {
         "3": "Irreversible"
       },
       "bullets": [
-        "Competitive inhibition in toxicology: **{{ethanol}}** treats methanol/ethylene glycol poisoning by outcompeting methanol at **alcohol dehydrogenase (ADH)** (lower K_m / higher affinity) to prevent toxic formic acid buildup.",
+        "Competitive inhibition in toxicology: **{{ethanol}}** treats methanol/ethylene glycol poisoning. It outcompetes methanol at **alcohol dehydrogenase (ADH)** (lower K_m / higher affinity). Toxic formic acid does not build up.",
         "{{Statins}} (e.g., atorvastatin) competitively inhibit **HMG-CoA reductase** (rate-limiting enzyme of cholesterol synthesis).",
         "{{HIV protease inhibitors}} mimic the transition state (S03 p.58–59).",
         "{{Irreversible inhibitors}} covalently modify/destroy active-site residues (e.g., **aspirin** acetylating COX-1/2, **organophosphates** blocking AChE, **penicillin** inhibiting bacterial transpeptidase).",
@@ -833,7 +833,7 @@ export const LECTURE_SECTIONS = {
         "3": "Used by microbes"
       },
       "bullets": [
-        "{{Glycoproteins & Glycolipids}}: short branched oligosaccharides mediating cell recognition — e.g., **ABO blood group antigens** differ by their terminal sugar on RBC surface (O = fucose only, A = +GalNAc, B = +Gal).",
+        "{{Glycoproteins & Glycolipids}}: short branched oligosaccharides for cell recognition. **ABO blood group antigens** differ by their terminal sugar on the RBC surface (O = fucose only, A = +GalNAc, B = +Gal).",
         "**Wrong blood type** → {{immune reaction}} → clumping, blocked vessels and hemolysis (S04 p.45).",
         "{{Glycosphingolipids}} are abundant in neurons and help nerve conduction and myelin (S04 p.43).",
         "Influenza {{hemagglutinin (HA)}} binds {{sialic acid}} → entry. {{Neuraminidase (NA)}} cuts sialic acid → release of new virus (S04 p.46).",
@@ -1195,7 +1195,7 @@ export const LECTURE_SECTIONS = {
         "1": "The repeating loop"
       },
       "bullets": [
-        "**FA synthesis** (fed state, cytosol, uses **NADPH**): mitochondrial **Acetyl-CoA + OAA → Citrate** exits via **{{citrate shuttle}}** → **ATP-citrate lyase** regenerates Acetyl-CoA → **ACC** (rate-limiting, activated by insulin/citrate) converts to **malonyl-CoA** → Fatty Acid Synthase.",
+        "**FA synthesis** (fed state, cytosol, uses **NADPH**): mitochondrial **Acetyl-CoA + OAA → Citrate**, which exits via the **{{citrate shuttle}}**; **ATP-citrate lyase** regenerates Acetyl-CoA; **ACC** (rate-limiting, activated by insulin/citrate) makes **malonyl-CoA**; Fatty Acid Synthase builds the chain.",
         "Load acetyl (2C) and malonyl (3C) onto the enzyme’s two {{–SH groups}} (S06 p.6).",
         "Four-step loop: {{condense}} (releases CO₂) → {{reduce}} (NADPH) → {{dehydrate}} → {{reduce}} (NADPH) (S06 p.7–8).",
         "**Each loop** adds {{2 carbons}}; the chain is released at {{C16 palmitic acid}} (S06 p.9)."
@@ -1261,7 +1261,7 @@ export const LECTURE_SECTIONS = {
         "3": "Three words to tell apart"
       },
       "bullets": [
-        "In prolonged fasting or **T1DM**, gluconeogenesis depletes hepatic **OAA** → excess Acetyl-CoA from β-oxidation is diverted into **{{ketone bodies}}** (acetoacetate, β-hydroxybutyrate, acetone) → fuels brain/heart, but excess causes **DKA**.",
+        "In prolonged fasting or **T1DM**, gluconeogenesis depletes hepatic **OAA**. Excess Acetyl-CoA from β-oxidation becomes **{{ketone bodies}}** (acetoacetate, β-hydroxybutyrate, acetone). They fuel brain and heart, but excess causes **DKA**.",
         "{{Insulin}} inhibits ketogenesis; {{glucagon and adrenaline}} promote it (S06 p.32).",
         "**Ketone bodies** cross the {{blood–brain barrier}}. The liver makes them but {{cannot use them}}; heart, brain and muscle can (S06 p.31).",
         "{{Ketosis}} = using ketones for fuel (e.g. low-carbohydrate diet). {{Ketonuria}} = ketones in urine. {{Ketoacidosis}} = severe acid build-up, mostly type 1 diabetes, with hyperventilation to remove CO₂ (S06 p.33–34)."
@@ -1314,11 +1314,11 @@ export const LECTURE_SECTIONS = {
         "3": "What changes fluidity"
       },
       "bullets": [
-        "Plasma membrane = **amphipathic phospholipid bilayer** with laterally mobile proteins and **leaflet asymmetry** (glycolipids strictly extracellular; **phosphatidylserine** strictly inner leaflet — flips outward during **apoptosis** as an \"eat-me\" signal!).",
+        "Plasma membrane = **amphipathic phospholipid bilayer** with laterally mobile proteins. Its leaflets differ: glycolipids face outside only. **Phosphatidylserine** stays on the inner leaflet; it flips outward during **apoptosis** as an \"eat-me\" signal.",
         "**Sugar chains** point {{outward}} as glycolipids and glycoproteins (S07 p.24).",
         "Lipids {{rotate and move sideways}} quickly but flip between layers ({{flip-flop}}) very slowly. Proteins also drift sideways (S07 p.25).",
         "Fluidity rises with {{higher temperature}}, **shorter acyl chains** & more ***cis*-double bonds**; long saturated chains decrease it. The slide also lists “less cholesterol” as raising fluidity, which applies at {{body temperature}} (S07 p.26).",
-        "{{Cholesterol}} = **bidirectional fluidity buffer**: prevents tight crystalline packing at **low** temperature (keeps fluid) and restrains excessive acyl-chain motion at **high** temperature (reduces fluidity)."
+        "{{Cholesterol}} = **bidirectional fluidity buffer**: at **low** temperature it prevents tight crystalline packing (keeps fluid); at **high** temperature it restrains acyl-chain motion (reduces fluidity)."
       ]
     },
     {
@@ -1374,7 +1374,7 @@ export const LECTURE_SECTIONS = {
       "bullets": [
         "**Passive diffusion** (no ATP, down gradient): small nonpolar gases (O₂, CO₂), lipophilic molecules.",
         "**Facilitated diffusion** (no ATP, down gradient): channels & carriers (e.g., **GLUT** glucose transporters).",
-        "**Active transport** (requires ATP, against gradient): **Primary** (direct ATP hydrolysis, e.g., **Na⁺/K⁺-ATPase** — 3 Na⁺ out, 2 K⁺ in) vs. **Secondary** (driven by Na⁺ gradient, e.g., **SGLT1** Na⁺/glucose symporter)."
+        "**Active transport** (requires ATP, against gradient): **Primary** (direct ATP hydrolysis, e.g., **Na⁺/K⁺-ATPase** — 3 Na⁺ out, 2 K⁺ in); **Secondary** (driven by Na⁺ gradient, e.g., **SGLT1** Na⁺/glucose symporter)."
       ]
     },
     {
@@ -1966,7 +1966,7 @@ export const LECTURE_SECTIONS = {
       "cite": "S11 p.34–42",
       "intro": "The slowest family has no need of the cell surface. Its ligands cross the membrane and change gene transcription.",
       "bullets": [
-        "**Lipophilic hormones** (steroids, thyroid, **retinoic acid, calcitriol**) diffuse across plasma membrane → bind **intracellular/nuclear receptors** → directly regulate **gene transcription** (slow, sustained).",
+        "**Lipophilic hormones** (steroids, thyroid, **retinoic acid, calcitriol**) diffuse across the plasma membrane. They bind **intracellular/nuclear receptors**. The complex directly regulates **gene transcription** (slow, sustained).",
         "Three domains: {{ligand-binding}}, {{DNA-binding}} and {{transactivation}} (S11 p.34)."
       ],
       "table": {
@@ -2047,7 +2047,7 @@ export const LECTURE_SECTIONS = {
         "**Light** turns {{11-cis retinal → all-trans retinal}}, which separates from opsin; it is then recycled (S10 p.8).",
         "**Lack of A** also {{keratinizes the cornea}} → vision loss (S10 p.10). Adult RDA: 700 μg (F), 900 μg (M) (S10 p.10).",
         "{{D₂}} mainly from plants; {{D₃}} from animals and skin. Both are inactive until hydroxylated twice. RDA 15–20 μg (S10 p.12–15).",
-        "**{{Vitamin D}}**: skin 7-dehydrocholesterol + UVB → D₃ (or diet D₂/D₃) → **LIVER 25-hydroxylase** → 25(OH)D₃ (main storage/lab form) → **KIDNEY 1α-hydroxylase** (activated by PTH) → active **{{1,25-(OH)₂D₃ (Calcitriol)}}** → induces intestinal **Calbindin** (↑Ca²⁺ absorption) & bone mineralization.",
+        "**{{Vitamin D}}**: skin 7-dehydrocholesterol + UVB → D₃ (or diet D₂/D₃); **LIVER 25-hydroxylase** → 25(OH)D₃ (main storage/lab form); **KIDNEY 1α-hydroxylase** (activated by PTH) → active **{{1,25-(OH)₂D₃ (Calcitriol)}}**; calcitriol induces intestinal **Calbindin** (↑Ca²⁺ absorption) & bone mineralization.",
         "**Deficiency** / **Chronic Kidney Disease (CKD)** → **rickets** (children) / **osteomalacia** (adults); Excess → hypercalcemia & kidney stones."
       ]
     },
@@ -2457,7 +2457,7 @@ export const LECTURE_SECTIONS = {
       },
       "bullets": [
         "{{First line}}: skin, mucous membranes, cilia, stomach acid, and enzymes in tears, saliva and sweat. {{Second line}}: neutrophils, macrophages, NK cells (S12 p.39–40).",
-        "Rapid, non-specific, **NO immunological memory**: physical/chemical barriers, complement, **neutrophils** (first responders), **macrophages** (APC + phagocytosis), **eosinophils** (parasites/allergy), **basophils/mast cells** (histamine), **NK cells** (induce **apoptosis** in virus-infected & tumor cells).",
+        "Rapid, non-specific, **NO immunological memory**: barriers (physical/chemical), complement (plasma proteins), **neutrophils** (first responders), **macrophages** (APC + phagocytosis), **eosinophils** (parasites/allergy), **basophils/mast cells** (histamine), **NK cells** (induce **apoptosis** in virus-infected & tumor cells).",
         "{{Extravasation}}: white cells leave the blood to reach infected tissue. {{Monocytes}} become macrophages in tissue (S12 p.42, p.44).",
         "**Macrophages** use {{pattern recognition receptors}} such as toll-like receptors to detect microbial patterns such as {{LPS}} (S12 p.41).",
         "Phagocytosis in 5 steps: {{attach}} → {{engulf}} (phagosome) → {{fuse}} with lysosome (phagolysosome) → {{digest}} (residual body) → {{exocytosis}} of waste (S12 p.41)."
@@ -2476,7 +2476,7 @@ export const LECTURE_SECTIONS = {
         "**Humoral (B cells → plasma cells)**: secrete antibodies (**{{IgG}}** most abundant, crosses placenta; **IgA** mucosal/breast milk; **IgM** first response pentamer; **IgE** allergy/parasites; **IgD** BCR).",
         "{{Antibody}} = Y shape: two {{Fab}} arms bind antigen; the {{Fc}} stem activates host defense (S12 p.48).",
         "**IgG** {{opsonizes}} pathogens and is the only class to cross the placenta; IgE triggers {{mast cell}} degranulation (S12 p.48).",
-        "**Cell-mediated (T cells)**: **CD4⁺ Helper T cells** (recognize **MHC II** on APCs; coordinate immune response) and **CD8⁺ Cytotoxic T cells** (recognize **MHC I** on all nucleated cells; kill infected/tumor cells)."
+        "**Cell-mediated (T cells)**: **CD4⁺ Helper T cells** (recognize **MHC II** on APCs; coordinate immune response); **CD8⁺ Cytotoxic T cells** (recognize **MHC I** on all nucleated cells; kill infected/tumor cells)."
       ]
     },
     {

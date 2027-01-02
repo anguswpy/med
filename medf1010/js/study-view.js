@@ -30,7 +30,7 @@ function mountWhenNear(el, mount) {
       const labs = await loadLabs();
       if (en.target.isConnected) en.target._mount(labs);
     } catch { en.target.innerHTML = LOAD_ERROR_HTML; }
-  }), { rootMargin: '700px 0px' });
+  }), { rootMargin: '300px 0px' });
   el._mount = mount;
   labObserver.observe(el);
 }
@@ -40,7 +40,7 @@ let activePaneEl = null;
 let activeBlurBtnEl = null;
 
 // Which section (0-based) each model, graph and diagram sits in
-const SCENE_AT = { L1: 2, L2: 4, L4: 3, L7: 1, L9: 1 };
+const SCENE_AT = { L01_water: 2, L02_folding: 4, L02_hb: 6, L04_carbs: 3, L05_mito: 3, L07_membrane: 1, L07_cell: 1, L08_secretory: 2, L08_kinesin: 7, L09_dna: 1, L11_signaling: 5, L12_clot: 3, L12_immune: 7 };
 const EXPLORE = { L1: { 4: 'buffer' }, L3: { 4: 'enzyme' }, L5: { 3: 'etc', 6: 'fuel' }, L6: { 3: 'lipo' }, L8: { 2: 'sorting' }, L9: { 6: 'cycle' }, L10: { 8: 'cascade' }, L11: { 6: 'iron' }, L12: { 4: 'clot' } };
 const FIGURE_AT = { L1: 3, L2: 4, L3: 4, L4: 3, L5: 3, L6: 2, L7: 2, L8: 2, L9: 6, L10: 4, L11: 6, L12: 3 };
 
@@ -61,7 +61,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
 
   const num = (l) => (l.code || l.id).replace(/^L/i, '').replace(/^0/, '');
   const c = lec.concept || {};
-  const figure3d = (lec.scenes || []).length ? '<div id="sec-3d"><div id="medf-inline-3d" class="lab-slot"></div></div>' : '';
+  const scenesAt = (i) => (lec.scenes || []).filter(s => SCENE_AT[s.lab] === i);
   const prose = (text) => (text.length > 200 ? formatChunkedCore(text) : `<p style="margin:0;line-height:1.68">${formatStudyText(text)}</p>`);
   const part = (id, title, body) => `
     <section class="note-section" id="${id}">
@@ -82,7 +82,7 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
         ${FIGURE_AT[lec.id] === i ? renderThumbsHtml(lec.figures) : ''}
         ${renderNotesHtml(sec)}
         ${renderSectionTablesHtml(sec)}
-        ${SCENE_AT[lec.id] === i ? figure3d : ''}
+        ${scenesAt(i).length ? `<div class="lab-slot scene-slot" data-scene-sec="${i}"></div>` : ''}
         ${explore ? `<div data-explore="${explore}"></div>` : ''}
         ${sec.cite ? `<p class="sec-source">Source: ${sec.cite}</p>` : ''}
         ${renderRecallHtml(RECALL, lec.id, i)}
@@ -219,10 +219,19 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
   container.querySelector('#btn-drill-lec').addEventListener('click', () => onDrillLecture(lec.id));
 
 
-  const inline3d = container.querySelector('#medf-inline-3d');
-  if (inline3d && (lec.scenes || []).length) {
-    mountWhenNear(inline3d, labs => labs.mountNative3DScene(inline3d, { scenes: lec.scenes, initialLab: lec.scenes[0].lab, height: '380px' }));
-  }
+  // One 3D stage is shared, so opening a second animation parks the first behind a button
+  const slots = [...container.querySelectorAll('.scene-slot')];
+  const show = (slot, labs) => {
+    const other = slots.find(x => x !== slot && x.querySelector('.native-stage-card'));
+    if (other) other.style.minHeight = `${other.offsetHeight}px`;
+    const scenes = scenesAt(Number(slot.dataset.sceneSec));
+    labs.mountNative3DScene(slot, { scenes, initialLab: scenes[0].lab, height: '380px' });
+    slot.style.minHeight = '';
+    if (!other) return;
+    other.innerHTML = `<button type="button" class="btn scene-again">Show animation: ${scenesAt(Number(other.dataset.sceneSec))[0].label}</button>`;
+    other.firstChild.addEventListener('click', () => show(other, labs));
+  };
+  slots.forEach(slot => mountWhenNear(slot, labs => show(slot, labs)));
 }
 
 export function cleanupStudyView() {

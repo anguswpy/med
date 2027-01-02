@@ -1,7 +1,7 @@
 // Guided 3D tours: one stop per 3D view in GUIDED_STEPS (same id, which sets what is on show).
 // A beat is [sentence, parts to light up (split with |, '' = whole view), options].
 // Options: label, side (1 = the model's left), dir (camera direction), zoom (<1 closer), hide (parts taken away),
-//          move (an animation in js/tour.js), trace (groups lit one after another).
+//          move (an animation in js/tour.js), trace (groups lit one after another), labelY (height to put the label at, for parts longer than the view).
 // ask: [question, parts that count as right, options]. Check after editing: open #anatomy/tour and play the stop.
 export const TOURS = {
   terminology: [
@@ -60,7 +60,13 @@ export const TOURS = {
       ['The **external intercostals** lift the ribs when you breathe in.', 'external intercostal muscles', { zoom: 0.9 }],
       ['The **internal intercostals** pull the ribs down, but only when you breathe out with force.', 'internal intercostal muscles|innermost intercostal muscles', { label: 'Internal intercostals', zoom: 0.9 }],
       ['Quiet breathing out needs **no muscle**. The lungs simply recoil.', '', { move: 'breathe' }]
-    ], ask: ['Tap a muscle that lifts the ribs as you breathe **in**.', 'external intercostal muscles'] }
+    ], ask: ['Tap a muscle that lifts the ribs as you breathe **in**.', 'external intercostal muscles'] },
+    { id: 'resp_g7', title: 'One breath in, and the pleura', beats: [
+      ['Put the parts together. Follow one breath from the throat down to the **bronchi**.', '', { trace: ['nasopharynx', 'oropharynx', 'laryngopharynx', 'trachea', 'right main bronchus|left main bronchus', '*lobar bronchus*'] }],
+      ['Each lung sits in a thin double bag, the **pleura**. One layer sticks to the lung and the other lines the chest wall.', 'pleura'],
+      ['A film of fluid between the layers holds them together, so the lung follows the chest wall **outward**.', '*lobe of right lung*|*lobe of left lung*', { label: 'Lungs', move: 'breathe' }],
+      ['If air gets into that gap, the seal breaks and the lung **collapses**. This is a pneumothorax.', '*lobe of left lung*', { label: 'Left lung' }]
+    ], ask: ['Tap the tube that air enters **after** the larynx.', 'trachea', { hint: 'It is the single tube before the split.' }] }
   ],
   cardiovascular: [
     { id: 'cv_g1', title: 'Chambers and great vessels', beats: [
@@ -125,9 +131,14 @@ export const TOURS = {
     { id: 'cv_g9', title: 'Behind the heart', beats: [
       ['Now you are **behind** the heart, looking forward.', ''],
       ['The **left atrium** forms the back of the heart, with the pulmonary veins entering it.', 'left atrium|*pulmonary vein*', { label: 'Left atrium' }],
-      ['The **oesophagus** runs right behind it. An enlarged left atrium can press on it.', 'oesophagus', { zoom: 0.8 }],
+      ['The **esophagus** runs right behind it. An enlarged left atrium can press on it.', 'oesophagus', { zoom: 0.8 }],
       ['The **thoracic aorta** passes down beside them.', 'thoracic aorta', { zoom: 0.8 }]
-    ], ask: ['Tap the food pipe that lies against the left atrium.', 'oesophagus'] }
+    ], ask: ['Tap the food pipe that lies against the left atrium.', 'oesophagus'] },
+    { id: 'cv_g10', title: 'One full lap of blood', beats: [
+      ['Put the circuit together. Follow blood **out to the leg and back**, then to the lungs.', '', { trace: ['left ventricle', 'ascending aorta|aortic arch|thoracic aorta|abdominal aorta', 'common iliac artery|external iliac artery|femoral artery', 'femoral vein|external iliac vein|common iliac vein', '*inferior vena cava*', 'right atrium', 'right ventricle', 'pulmonary trunk|right pulmonary artery|left pulmonary artery', '*pulmonary vein*', 'left atrium'] }],
+      ['**Systemic circuit**: left ventricle to the body and back to the right atrium. It needs the higher pressure.', 'left ventricle|ascending aorta|aortic arch|thoracic aorta|abdominal aorta', { label: 'Left ventricle and aorta' }],
+      ['**Pulmonary circuit**: right ventricle to the lungs and back to the left atrium. It is short, so the pressure is low.', 'right ventricle|pulmonary trunk|right pulmonary artery|left pulmonary artery', { label: 'Right ventricle and pulmonary arteries' }]
+    ], ask: ['Tap the chamber where the **systemic** circuit starts.', 'left ventricle', { frame: 'left ventricle|right ventricle|aortic arch', dir: [0.3, 0.03, 0.5], hint: 'It has the thickest wall.' }] }
   ],
   lymphatic: [
     { id: 'lymph_g1', title: 'Thoracic duct', beats: [
@@ -148,11 +159,23 @@ export const TOURS = {
     { id: 'lymph_g4', title: 'Tonsils and node groups', beats: [
       ['A **ring of tonsils** guards the entrance to the throat.', 'sup:tonsils', { label: 'Tonsils', zoom: 1.6 }],
       ['**Lymph nodes** gather in groups at the neck, armpit and groin, where the limbs and head join the trunk.', 'sup:lymph_nodes', { label: 'Lymph nodes' }]
-    ], ask: ['Tap a group of **lymph nodes**.', 'sup:lymph_nodes'] }
+    ], ask: ['Tap a group of **lymph nodes**.', 'sup:lymph_nodes'] },
+    { id: 'lymph_g5', title: 'Lymph rejoins the blood', beats: [
+      ['All lymph ends up back in the **veins at the root of the neck**.', ''],
+      ['The **internal jugular** comes down from the head and the **subclavian** comes in from the arm.', 'internal jugular vein|*subclavian vein*', { label: 'Jugular and subclavian veins' }],
+      ['The corner where they meet is the **venous angle**. The thoracic duct opens into the left one.', 'sup:thoracic_duct', { label: 'Thoracic duct', frame: 'left brachiocephalic vein|left subclavian vein', zoom: 1.2 }],
+      ['From there, follow the lymph in the blood: brachiocephalic vein, **superior vena cava**, right atrium.', '', { trace: ['sup:thoracic_duct', 'left brachiocephalic vein', 'superior vena cava', 'right atrium'], frame: 'superior vena cava|internal jugular vein' }]
+    ], ask: ['Tap a vein that forms a **venous angle**.', 'internal jugular vein|*subclavian vein*', { hint: 'One comes from the head and one from the arm.' }] },
+    { id: 'lymph_g6', title: 'The spleen and its neighbors', beats: [
+      ['The **spleen** is the largest lymphoid organ, about 12 cm long. It filters blood, not lymph.', 'sup:spleen', { label: 'Spleen' }],
+      ['Blood arrives in the wavy **splenic artery**, which runs along the top of the pancreas.', 'splenic artery', { hide: ['stomach'] }],
+      ['Blood leaves in the **splenic vein**, which joins the portal vein to the liver.', '', { hide: ['stomach', 'pancreas'], trace: ['splenic artery', 'sup:spleen', 'splenic vein', 'hepatic portal vein'] }],
+      ['Its inner side touches the **stomach, left kidney, tail of the pancreas** and the bend of the colon.', 'stomach|kidney|pancreas|descending colon', { side: 1, label: 'Neighbors', dir: [-0.15, 0.1, -0.5], frame: 'stomach|sup:spleen|kidney' }]
+    ], ask: ['Tap the **spleen**.', 'sup:spleen', { hint: 'It is at the upper left of the abdomen, which is on your right.' }] }
   ],
   nervous: [
     { id: 'ns_g1', title: 'Lobes of the brain', beats: [
-      ['Each colour is one **lobe**. Learn one main job for each.', ''],
+      ['Each color is one **lobe**. Learn one main job for each.', ''],
       ['**Frontal lobe**: planning, speech and movement. Its last fold, the precentral gyrus, moves the body.', 'precentral gyrus', { label: 'Precentral gyrus (motor)' }],
       ['**Parietal lobe**: touch. Its first fold, the postcentral gyrus, feels the body.', 'postcentral gyrus', { label: 'Postcentral gyrus (touch)' }],
       ['**Temporal lobe**: hearing, language and memory. It lies beside the ear.', '*temporal gyrus*', { label: 'Temporal lobe' }],
@@ -161,7 +184,7 @@ export const TOURS = {
     ], ask: ['Tap the fold that controls **movement**.', 'precentral gyrus|precentral sulcus (superior part)|precentral sulcus (inferior part)', { hint: 'It is the last fold of the frontal lobe, just in front of the touch fold.' }] },
     { id: 'ns_g2', title: 'Inside the brain', beats: [
       ['The brain is cut down the middle, so you are looking at its **inner face**.', ''],
-      ['The **corpus callosum** is the bridge of fibres joining left and right halves.', 'corpus callosum'],
+      ['The **corpus callosum** is the bridge of fibers joining left and right halves.', 'corpus callosum'],
       ['The **thalamus** is the relay station. Almost all sensation stops here on its way up.', 'thalamus'],
       ['The **hypothalamus** sits just below it and controls temperature, hunger and hormones.', 'hypothalamus']
     ], ask: ['Tap the **thalamus**.', 'thalamus', { hint: 'It is the egg shape under the bridge.' }] },
@@ -209,7 +232,35 @@ export const TOURS = {
       ['Two nerves that cross several regions of the body.', ''],
       ['The **vagus** starts in the medulla and travels down through the neck and chest.', 'vagus nerve (x)'],
       ['The **sciatic** starts low in the spine and passes behind the hip and thigh.', 'sciatic nerve', { dir: [-0.2, 0.05, -1] }]
-    ], ask: ['Tap the nerve that starts in the **brainstem**.', 'vagus nerve (x)', { frame: 'vagus nerve (x)' }] }
+    ], ask: ['Tap the nerve that starts in the **brainstem**.', 'vagus nerve (x)', { frame: 'vagus nerve (x)' }] },
+    { id: 'ns_g10', title: 'Brain fluid', beats: [
+      ['The brain is hollow in the middle. These linked chambers, the **ventricles**, hold cerebrospinal fluid.', ''],
+      ['The **choroid plexus** makes the fluid, all day long.', 'choroid plexus'],
+      ['There is one **lateral ventricle** in each half of the brain.', 'lateral ventricle'],
+      ['Follow the fluid: lateral, **third ventricle**, aqueduct, **fourth ventricle**. Then it leaves to surround the brain.', '', { trace: ['lateral ventricle', 'third ventricle', 'aqueduct of midbrain', 'fourth ventricle'] }],
+      ['The **aqueduct** is the narrowest part. Block it and the chambers above swell: hydrocephalus.', 'aqueduct of midbrain', { zoom: 0.5 }]
+    ], ask: ['Tap the chamber just **behind the pons**.', 'fourth ventricle', { frame: 'third ventricle|fourth ventricle', hint: 'It is the lowest of the four.' }] },
+    { id: 'ns_g11', title: 'Brain coverings and drainage', beats: [
+      ['Three coverings wrap the brain. From outside in: **dura, arachnoid, pia**. Here you see the folds of the dura.', '', { frame: 'falx cerebri' }],
+      ['The **falx cerebri** hangs down between the left and right halves.', 'falx cerebri'],
+      ['The **tentorium** is a tent over the cerebellum.', 'tentorium cerebelli'],
+      ['Used blood collects in channels in the dura. Follow it: **superior sagittal, transverse, sigmoid**, then the jugular vein.', '', { trace: ['superior sagittal sinus', 'transverse sinus', 'sigmoid sinus', 'internal jugular vein'], frame: 'superior sagittal sinus|sigmoid sinus' }],
+      ['The **cavernous sinus** sits on each side of the pituitary. Infection from the face can spread here.', 'cavernous sinus', { dir: [0.3, 0.45, 0.3] }]
+    ], ask: ['Tap the sinus that runs along the **top** of the brain.', 'superior sagittal sinus', { frame: 'superior sagittal sinus|sigmoid sinus' }] },
+    { id: 'ns_g12', title: 'Three pathways in the cord', beats: [
+      ['This is a piece of spinal cord. Each color is a **tract**, a bundle that carries one kind of signal.', '', { frame: 'vertebra c6', zoom: 0.36 }],
+      ['At the back, the **dorsal columns** carry fine touch and body position **up**. They cross in the brainstem.', 'gracile fasciculus|cuneate fasciculus', { label: 'Dorsal columns', frame: 'vertebra c6', zoom: 0.36, labelY: 0.625 }],
+      ['The **spinothalamic tract** carries pain and temperature **up**. It crosses at once, in the cord.', 'lateral spinothalamic tract|anterior spinothalamic tract', { label: 'Spinothalamic tract', frame: 'vertebra c6', zoom: 0.36, labelY: 0.625 }],
+      ['The **corticospinal tract** carries movement commands **down**. Most of it has already crossed in the brainstem.', 'lateral corticospinal tract', { label: 'Corticospinal tract', frame: 'vertebra c6', zoom: 0.36, labelY: 0.625 }],
+      ['So damage to one side of the cord dulls touch and movement on the **same** side, and pain on the **opposite** side.', '', { frame: 'vertebra c6', zoom: 0.36 }]
+    ], ask: ['Tap the tract for **fine touch**.', 'gracile fasciculus|cuneate fasciculus', { frame: 'vertebra c6', zoom: 0.36, hint: 'It fills the back of the cord.' }] },
+    { id: 'ns_g13', title: 'Nerves of the arm', beats: [
+      ['Roots **C5 to T1** mix in the brachial plexus, then leave as the nerves of the arm.', '*brachial plexus*', { label: 'Brachial plexus', side: 1 }],
+      ['The **axillary nerve** wraps round the top of the humerus to the deltoid. A dislocated shoulder can injure it.', 'axillary nerve', { side: 1, dir: [0.3, 0.05, -0.6], zoom: 0.5 }],
+      ['The **radial nerve** winds behind the humerus and straightens the elbow, wrist and fingers. Injure it and the wrist drops.', 'radial nerve', { side: 1, dir: [0.35, 0.05, -0.7], frame: 'humerus', zoom: 0.8 }],
+      ['The **ulnar nerve** passes behind the inner elbow. This is the “funny bone”.', '*ulnar nerve*', { side: 1, label: 'Ulnar nerve', frame: 'humerus|ulna', zoom: 0.62, dir: [-0.35, 0.05, 0.7] }],
+      ['The **median nerve** runs down the middle and through the wrist to the thumb side of the hand.', '*median nerve*', { side: 1, label: 'Median nerve', frame: 'humerus|ulna', zoom: 0.62 }]
+    ], ask: ['From behind, tap the nerve whose injury makes the **wrist drop**.', 'radial nerve', { side: 1, dir: [0.35, 0.05, -0.7], frame: 'humerus', zoom: 0.8, hint: 'It crosses the back of the humerus.' }] }
   ],
   musculoskeletal: [
     { id: 'msk_g1', title: 'The central skeleton', beats: [
@@ -263,7 +314,14 @@ export const TOURS = {
       ['**Obturator nerve**: inner thigh.', 'obturator nerve', { side: 1, zoom: 1.3 }],
       ['**Sciatic nerve**: back of the thigh. It splits into the tibial and common fibular.', '', { side: 1, dir: [-0.2, 0.05, -1], frame: 'femur|tibia', trace: ['sciatic nerve', 'tibial nerve|common fibular nerve'] }],
       ['The **common fibular nerve** wraps round the outer knee, close to the skin. Injure it and the foot drops.', 'common fibular nerve', { side: 1, dir: [0.8, 0.05, -0.3], zoom: 2 }]
-    ], ask: ['Tap the nerve for the **front** of the thigh.', 'femoral nerve|anterior cutaneous branches of femoral nerve', { side: 1, frame: 'hip bone', dir: [0.1, 0.05, 1] }] }
+    ], ask: ['Tap the nerve for the **front** of the thigh.', 'femoral nerve|anterior cutaneous branches of femoral nerve', { side: 1, frame: 'hip bone', dir: [0.1, 0.05, 1] }] },
+    { id: 'msk_g9', title: 'Joint types', beats: [
+      ['Joints are sorted by **what joins the bones**. That decides how far they move.', '', { frame: 'frontal bone|hip bone' }],
+      ['**Fibrous**: the skull bones are stitched together by sutures. They do not move.', 'parietal bone|frontal bone|occipital bone|temporal bone', { label: 'Sutures', dir: [0.5, 0.15, 0.3] }],
+      ['**Fibrocartilaginous**: a disc sits between two vertebrae. Each joint gives a little.', 'vertebra l1|vertebra l2|vertebra l3|vertebra l4|vertebra l5', { label: 'Lumbar spine', dir: [0.5, 0.05, 0.3] }],
+      ['**Synovial**: a fluid-filled space lets the bones glide. The shoulder moves most of all.', '', { side: 1, move: 'shoulder', frame: 'scapula|humerus', zoom: 1.3 }],
+      ['The **knee** is synovial too. Menisci and cruciate ligaments inside it keep it steady.', '', { side: 1, move: 'knee', frame: 'patella', zoom: 5, dir: [1, 0.05, 0.25] }]
+    ], ask: ['Tap a bone joined to its neighbors by **sutures**.', 'parietal bone|frontal bone|occipital bone|temporal bone|sphenoid bone', { frame: 'frontal bone|hip bone' }] }
   ],
   digestive: [
     { id: 'dig_g7', title: 'The gut at a glance', beats: [
@@ -288,13 +346,13 @@ export const TOURS = {
       ['The **pharynx** is one tube with three floors.', ''],
       ['**Nasopharynx**: behind the nose. Air only.', 'nasopharynx'],
       ['**Oropharynx**: behind the mouth. Air and food.', 'oropharynx'],
-      ['**Laryngopharynx**: behind the voice box. It leads to the oesophagus.', 'laryngopharynx'],
+      ['**Laryngopharynx**: behind the voice box. It leads to the esophagus.', 'laryngopharynx'],
       ['Follow one swallow. The **constrictor muscles** squeeze from top to bottom.', '', { dir: [0.3, 0.03, -0.45], trace: ['superior pharyngeal constrictor', 'middle pharyngeal constrictor', 'inferior pharyngeal constrictor'] }]
     ], ask: ['Tap the part that carries **air only**.', 'nasopharynx', { dir: [0.45, 0.05, 0.1] }] },
-    { id: 'dig_g2', title: 'Oesophagus and stomach', beats: [
-      ['The **oesophagus** squeezes food down and passes through the diaphragm at T10.', 'oesophagus'],
+    { id: 'dig_g2', title: 'Esophagus and stomach', beats: [
+      ['The **esophagus** squeezes food down and passes through the diaphragm at T10.', 'oesophagus'],
       ['The **stomach** is a J-shaped bag. It churns food with acid.', 'stomach'],
-      ['Follow the food: oesophagus, stomach, then the **pylorus** lets a little at a time into the duodenum.', '', { trace: ['oesophagus', 'stomach', 'duodenum'] }]
+      ['Follow the food: esophagus, stomach, then the **pylorus** lets a little at a time into the duodenum.', '', { trace: ['oesophagus', 'stomach', 'duodenum'] }]
     ], ask: ['Tap the tube that food enters **after** the stomach.', 'duodenum', { frame: 'stomach|duodenum' }] },
     { id: 'dig_g3', title: 'Liver and gallbladder', beats: [
       ['The **liver** fills the upper right of the abdomen. It makes bile.', '*segment of liver*|liver', { label: 'Liver' }],
@@ -304,7 +362,7 @@ export const TOURS = {
     ], ask: ['The liver is removed. Tap the organ that **stores bile**.', 'gallbladder', { hide: ['liver', '*segment of liver*'], frame: 'gallbladder|duodenum|pancreas' }] },
     { id: 'dig_g8', title: 'Arteries of the gut', beats: [
       ['Three single arteries leave the front of the aorta, one for each part of the **gut**.', '', { trace: ['coeliac trunk', 'superior mesenteric artery', 'inferior mesenteric artery'] }],
-      ['**Coeliac trunk**, T12: foregut. Stomach, liver, spleen.', 'coeliac trunk|splenic artery|common hepatic artery|left gastric artery', { label: 'Coeliac trunk', zoom: 1.1 }],
+      ['**Celiac trunk**, T12: foregut. Stomach, liver, spleen.', 'coeliac trunk|splenic artery|common hepatic artery|left gastric artery', { label: 'Celiac trunk', zoom: 1.1 }],
       ['**Superior mesenteric**, L1: midgut. Small intestine and first part of the colon.', 'superior mesenteric artery'],
       ['**Inferior mesenteric**, L3: hindgut. The rest of the colon.', 'inferior mesenteric artery']
     ], ask: ['Tap the artery of the **midgut**.', 'superior mesenteric artery', { hint: 'It is the middle one of the three.' }] },
@@ -318,7 +376,19 @@ export const TOURS = {
       ['Follow the large intestine: **up, across, down**, then an S-bend.', '', { hide: ['jejunum', 'stomach', 'duodenum', 'pancreas'], frame: 'ascending colon|descending colon|sigmoid colon', trace: ['ascending colon', 'transverse colon', 'descending colon', 'sigmoid colon'] }],
       ['The **appendix** hangs from the start, at the lower right.', 'vermiform appendix', { hide: ['jejunum'], zoom: 2.2 }],
       ['Three bands of muscle, the **taeniae coli**, run along it and gather it into pouches.', 'free taenia|omental taenia|mesocolic taenia', { label: 'Taeniae coli', hide: ['jejunum', 'stomach'] }]
-    ], ask: ['Tap the **appendix**.', 'vermiform appendix', { hide: ['jejunum'], frame: 'vermiform appendix|ascending colon', hint: 'The model’s right is on your left. Look at the bottom of the ascending colon.' }] }
+    ], ask: ['Tap the **appendix**.', 'vermiform appendix', { hide: ['jejunum'], frame: 'vermiform appendix|ascending colon', hint: 'The model’s right is on your left. Look at the bottom of the ascending colon.' }] },
+    { id: 'dig_g10', title: 'Through the diaphragm', beats: [
+      ['The **diaphragm** separates chest from abdomen. Three big tubes have to get past it.', 'diaphragm'],
+      ['**T8**: the inferior vena cava. It is the highest of the three.', 'inferior vena cava (thoracic part)|inferior vena cava (abdominal part)', { label: 'Inferior vena cava, T8' }],
+      ['**T10**: the esophagus. A loop of the right crus helps keep stomach acid down.', 'oesophagus', { label: 'Esophagus, T10' }],
+      ['**T12**: the aorta. It slips behind the diaphragm, so a contraction does not squeeze it.', 'thoracic aorta|abdominal aorta', { label: 'Aorta, T12', dir: [0.4, 0.05, -0.5] }],
+      ['To remember the order, count the letters in **vena cava (8), oesophagus (10) and aortic hiatus (12)**.', 'inferior vena cava (thoracic part)|oesophagus|thoracic aorta', { label: 'T8, T10, T12' }]
+    ], ask: ['Tap the tube that passes at **T10**.', 'oesophagus', { hint: 'It carries food.' }] },
+    { id: 'dig_g11', title: 'Aorta branches in order', beats: [
+      ['Follow the branches of the abdominal aorta from **top to bottom**.', '', { trace: ['inferior phrenic artery', 'coeliac trunk', 'superior mesenteric artery', 'left renal artery|right renal artery', 'left testicular artery|right testicular artery', 'inferior mesenteric artery'], frame: 'abdominal aorta', zoom: 1.25 }],
+      ['The **single** branches, at the front, feed the gut: celiac, superior mesenteric, inferior mesenteric.', 'coeliac trunk|superior mesenteric artery|inferior mesenteric artery', { label: 'Single branches' }],
+      ['The **paired** branches feed paired organs: diaphragm, kidneys, testes or ovaries.', 'inferior phrenic artery|left renal artery|right renal artery|left testicular artery|right testicular artery', { label: 'Paired branches', frame: 'abdominal aorta', zoom: 1.25 }]
+    ], ask: ['Tap a **renal** artery.', 'left renal artery|right renal artery', { frame: 'abdominal aorta', hint: 'They leave the aorta sideways, just below the superior mesenteric.' }] }
   ],
   urogenital: [
     { id: 'ug_g1', title: 'Kidneys and their vessels', beats: [
@@ -356,7 +426,14 @@ export const TOURS = {
       ['Most of it is **levator ani**. Its front part is pubococcygeus.', 'pubococcygeus muscle'],
       ['Behind that is **iliococcygeus**, also part of levator ani.', 'iliococcygeus muscle'],
       ['**Coccygeus** closes the gap at the back.', 'coccygeus muscle', { dir: [-0.15, 0.2, -0.5] }]
-    ], ask: ['Tap any part of **levator ani**.', 'pubococcygeus muscle|iliococcygeus muscle|pubo-analis muscle|tendinous arch of levator ani', { dir: [0.2, 0.5, 0.35] }] }
+    ], ask: ['Tap any part of **levator ani**.', 'pubococcygeus muscle|iliococcygeus muscle|pubo-analis muscle|tendinous arch of levator ani', { dir: [0.2, 0.5, 0.35] }] },
+    { id: 'ug_g7', title: 'Male glands and urethra', beats: [
+      ['Sperm are only a small part of semen. **Glands** behind and below the bladder add the fluid.', ''],
+      ['The **seminal glands**, behind the bladder, add most of it. Their fluid contains fructose, fuel for the sperm.', 'seminal gland', { dir: [0.3, 0.1, -0.5] }],
+      ['The **prostate** adds more where the ducts meet the urethra.', 'prostate'],
+      ['The **urethra** then runs through the corpus spongiosum, which keeps it open.', 'corpus spongiosum of penis', { label: 'Corpus spongiosum' }],
+      ['The two **corpora cavernosa** above it fill with blood in an erection.', 'corpus cavernosum of penis', { label: 'Corpora cavernosa' }]
+    ], ask: ['Tap a gland that lies **behind the bladder**.', 'seminal gland', { dir: [0.3, 0.1, -0.5], frame: 'urinary bladder|prostate' }] }
   ]
 };
 

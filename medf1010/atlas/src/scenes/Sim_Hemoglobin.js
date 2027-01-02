@@ -192,7 +192,6 @@ export function createHemoglobinSim() {
     scenarios: [
       { id: 'hbs', label: 'Sickle-Cell HbS (Val6)' },
       { id: 'hba', label: 'Normal HbA (Glu6)' },
-      { id: 'hbf', label: 'HbS + Hydroxyurea (↑ HbF)' },
     ],
     primaryAction: {
       labelIdle: 'Deoxygenate (↓ pO₂)',

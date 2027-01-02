@@ -4,13 +4,13 @@ import { GUIDED_STEPS, SYSTEMS } from '../data/medu1110-curriculum.js';
 import { TOURS, TOUR_COVERS, TOUR_UNITS } from '../data/tours.js';
 import { poseJoint } from '../engine/labs.js';
 import { ICONS } from '../../shared/js/icons.js';
+import { makeVoice } from './voice.js';
 
 const STEP = Object.fromEntries(Object.values(GUIDED_STEPS).flat().map(s => [s.id, s]));
 const STORE = 'medu1110_tour';
 const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } };
 const save = (d) => { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch { /* private window */ } };
 const rich = (t) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-const plain = (t) => t.replace(/\*\*/g, '');
 const keysOf = (k) => (k ? k.split('|') : []);
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nice = (k) => { const t = k.replace(/^sup:/, '').replace(/_/g, ' ').replace(/\b(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\b(?=\))/g, x => x.toUpperCase()).replace(/\b([ctl]\d+)\b/g, x => x.toUpperCase()).replace(/ \(c\d\)/i, x => x.toUpperCase()); return t[0].toUpperCase() + t.slice(1); };
@@ -99,7 +99,7 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
   viewer.contextFocus = false;
   $('.tour-panel').hidden = false;
   viewer.resize();
-  if (!('speechSynthesis' in window)) $('[data-t="voice"]').remove();
+  const reader = makeVoice();
 
   // Stop the slow turn as soon as the reader turns the model
   let sway = true;
@@ -111,16 +111,28 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
     T.undo?.(); T.undo = null;
     viewer.resetPose();
     nameEl.hidden = true;
-    try { speechSynthesis.cancel(); } catch { /* not supported */ }
+    reader.stop();
   };
 
-  function label(keys, text, side) {
+  // Middle of the parts, or of the piece of them at one height (long tracts and nerves seen close up)
+  function spot(list2, y) {
+    const mid = centre(viewer, list2).getCenter(new THREE.Vector3());
+    if (y === undefined) return mid;
+    const sum = new THREE.Vector3(), p = new THREE.Vector3();
+    let n = 0;
+    const m = list2[list2.length - 1], pos = m.geometry.attributes.position;
+    m.updateWorldMatrix(true, false);
+    for (let i = 0; i < pos.count; i++) if (Math.abs(p.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld).y - y) < 0.008) { sum.add(p); n++; }
+    return n ? sum.divideScalar(n) : mid;
+  }
+
+  function label(keys, text, side, y) {
     viewer.pins = [];
     if (text) {
       const list2 = viewer.matchKeys(keys, side);
       // A paired part is labelled on one side, not in the gap between the two
       const one = side || list2.length !== 2 ? list2 : [list2.reduce((a, b) => (viewer._bbox(a).getCenter(new THREE.Vector3()).x > viewer._bbox(b).getCenter(new THREE.Vector3()).x ? a : b))];
-      if (one.length) viewer.pins = [{ id: 'tour', label: text, pos: centre(viewer, one).getCenter(new THREE.Vector3()), meshes: one, meshKeys: [] }];
+      if (one.length) viewer.pins = [{ id: 'tour', label: text, pos: spot(one, y), meshes: one, meshKeys: [] }];
     } else if (keys.length <= 4) viewer.setPinsFromKeys(keys, side || 1);
     for (const p of viewer.pins) if (!text) p.label = nice(p.id);
     viewer.showLabels = true;
@@ -171,12 +183,8 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
 
   function speak(text, then) {
     if (!voice) return false;
-    const u = new SpeechSynthesisUtterance(plain(text));
-    u.lang = 'en-GB';
-    u.rate = 0.95;
-    u.onend = then;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
+    const s = list[at], up = s.beats[beat + 1] || (beat + 1 === s.beats.length ? s.ask : list[at + 1]?.beats[0]);
+    reader.say(text, then, up?.[0]);
     return true;
   }
 
@@ -200,7 +208,7 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
     viewer.tourScene(step, o);
     const lit = keys.length ? viewer.matchKeys(keys, o.side) : [];
     if (lit.length) viewer.tourLight(lit);
-    label(keys, o.label, o.side);
+    label(keys, o.label, o.side, o.labelY);
     const frame = o.frame ? viewer.matchKeys(keysOf(o.frame), o.side) : o.trace && !step.cameraKeys ? o.trace.flatMap(g => viewer.matchKeys(keysOf(g), o.side)) : lit.length ? lit : viewer.matchKeys(step.cameraKeys || step.focusKeys);
     viewer.tourLook(frame, o.dir || step.cameraOffset, (o.zoom || 1) * (lit.length ? 1.45 : 1.1));
     say.innerHTML = `<p>${rich(text)}</p>`;
@@ -295,7 +303,7 @@ export async function mountTour(stage, { system, stops = null, start = 0, openVi
       show();
     }
     if (t === 'auto') { auto = !auto; setAuto(); if (auto) { if (at < 0 || beat === list[at].beats.length) next(); else show(); } else clearTimeout(timer); }
-    if (t === 'voice') { voice = !voice; b.setAttribute('aria-pressed', voice); if (voice && at >= 0) show(); else speechSynthesis.cancel(); }
+    if (t === 'voice') { voice = !voice; b.setAttribute('aria-pressed', voice); if (voice && at >= 0) show(); else reader.stop(); }
     if (t === 'reveal') { tries++; answer(true, `Here it is, in green.`); }
     if (t === 'exit') { clear(); onExit(); }
     if (t === 'nextsys') { clear(); onNextSystem(b.dataset.sys); }

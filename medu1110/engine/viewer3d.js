@@ -938,6 +938,8 @@ export class AnatomyViewer {
   // Closer framing for a step: cameraKeys to look at, one body side only if cameraSide is set, zoom < 1 moves in
   _frameStep(step, res) {
     let list = step.cameraKeys ? this.allMeshes.filter((m) => m.visible && matchesLayerAllow(new Set(step.cameraKeys), m.userData.resolvedKey)) : res;
+    // A landmark can set the view without being shown itself
+    if (step.cameraKeys && !list.length) list = this.matchKeys(step.cameraKeys);
     if (step.cameraSide) list = list.filter((m) => Math.sign(this._bbox(m).getCenter(new THREE.Vector3()).x) === step.cameraSide);
     if (!list.length) return;
     const box = new THREE.Box3();
@@ -1389,7 +1391,7 @@ export class AnatomyViewer {
         m.userData.manualHidden ||
         (m.userData.subLayer && !this.activeSubLayers.has(m.userData.subLayer)) ||
         (this.femalePelvisMode && m.userData.isMaleRepro) ||
-        (this.guidedHideKeys.size && matchesLayerAllow(this.guidedHideKeys, m.userData.resolvedKey)) ||
+        (this.guidedHideKeys.size && matchesLayerAllow(this.guidedHideKeys, m.userData.resolvedKey || m.userData.supplementalId || '')) ||
         (layerAllow && !matchesLayerAllow(layerAllow, m.userData.resolvedKey))
       ) {
         m.visible = false;

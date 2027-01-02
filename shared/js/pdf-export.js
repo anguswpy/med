@@ -1,5 +1,5 @@
 // Customizable Export PDF Studio with Live Paginated Preview, Page Numbers & Clean Print Output
-import { formatStudyText } from './format.js';
+import { formatStudyText, notePointsHtml } from './format.js';
 
 function formatPdfText(raw, { refs = true, keyTerms = 'highlight' } = {}, lead = true) {
   let html = formatStudyText(raw, lead);
@@ -26,7 +26,7 @@ function bulletSlices(sec, size) {
   });
   return out;
 }
-const bulletsHtml = ({ head, items }, opts) => `${head ? `<h3 class="pdf-sub">${head}</h3>` : ''}<ul class="pdf-list">${items.map(b => `<li>${formatPdfText(b, opts)}</li>`).join('')}</ul>`;
+const bulletsHtml = ({ head, items }, opts) => `${head ? `<h3 class="pdf-sub">${head}</h3>` : ''}<ul class="pdf-list">${notePointsHtml(items, t => formatPdfText(t, opts))}</ul>`;
 
 function renderSectionParts(sec, opts) {
   const figsHtml = opts.figures && sec.figures?.length ? `
@@ -285,6 +285,8 @@ function getPrintCss(opts) {
     .pdf-sec-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 11.5pt; margin: 0; color: #0f172a; }
     .pdf-cite { font-family: ui-monospace, Menlo, monospace; font-size: 7.5pt; color: #64748b; white-space: nowrap; }
     .pdf-list { margin: 0; padding-left: 16px; }
+    .note-subs { margin: 2px 0 0; padding-left: 15px; list-style: circle; }
+    .pdf-list .note-subs li { margin-bottom: 2px; }
     .pdf-list li { margin-bottom: 4px; break-inside: avoid; page-break-inside: avoid; }
     .pdf-para { margin: 0 0 6px; }
     .pdf-para-muted { color: #334155; }

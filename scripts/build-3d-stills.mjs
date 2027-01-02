@@ -12,7 +12,7 @@ const BASE = process.env.MED_URL || 'http://127.0.0.1:8177/';
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'med-3d-'));
-const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--window-size=900,700', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', ...(process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--window-size=900,700', 'about:blank'], { stdio: 'ignore' });
 const portFile = path.join(profile, 'DevToolsActivePort');
 while (!fs.existsSync(portFile) || !fs.readFileSync(portFile, 'utf8').trim()) await wait(100);
 const port = fs.readFileSync(portFile, 'utf8').split('\n')[0];

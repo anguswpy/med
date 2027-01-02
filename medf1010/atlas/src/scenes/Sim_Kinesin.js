@@ -119,9 +119,9 @@ export function createKinesinSim() {
       { color: '#fbbf24', label: 'Secretory vesicle' },
     ],
     guidedTour: [
-      { time: 100, title: '1/3 Microtubule Track', body: '13 protofilaments of α/β-tubulin form a hollow 25 nm highway.' },
-      { time: 500, title: '2/3 Hand-over-Hand', body: 'Kinesin hydrolyzes 1 ATP per 8 nm step toward the (+) end.' },
-      { time: 900, title: '3/3 Colchicine Effect', body: 'Colchicine prevents tubulin polymerization, halting vesicular transport.' },
+      { scenario: 'normal', time: 100, title: '1/3 Microtubule Track', body: '13 protofilaments of α/β-tubulin form a hollow 25 nm highway.' },
+      { scenario: 'normal', time: 500, title: '2/3 Hand-over-Hand', body: 'Kinesin hydrolyzes 1 ATP per 8 nm step toward the (+) end.' },
+      { scenario: 'colchicine', time: 900, title: '3/3 Colchicine Effect', body: 'Colchicine prevents tubulin polymerization, halting vesicular transport.' },
     ],
     cameraPresets: [{ position: [0, 1.5, 7.2], target: [0, 0.2, 0] }],
     getStageInfo: (s) => s.scenario === 'normal' || s.scenario === 'compare' ? null : { title: s.scenario === 'no_atp' ? 'Rigor State' : 'Microtubule Disassembled', body: s.scenario === 'no_atp' ? 'Without ATP, kinesin heads remain locked on tubulin.' : 'Colchicine blocks tubulin assembly.' },

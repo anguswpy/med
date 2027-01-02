@@ -1230,6 +1230,8 @@ html.dark .schematic-frame {
 .pdf-sheet .pdf-sec-head h2 { font-family: var(--font-display); font-size: 14px; margin: 0; color: #0f172a; }
 .pdf-sheet .pdf-cite { font-family: var(--font-mono); font-size: 9.5px; color: #64748b; }
 .pdf-sheet .pdf-list { margin: 0; padding-left: 16px; }
+.pdf-sheet .note-subs { margin: 2px 0 0; padding-left: 15px; list-style: circle; }
+.pdf-sheet .pdf-list .note-subs li { margin-bottom: 2px; }
 .pdf-sheet .pdf-list li { margin-bottom: 4px; }
 .pdf-sheet .pdf-key { font-weight: 700; color: #0b3c49; background: #dff1f5; padding: 0 3px; border-radius: 2px; }
 .pdf-sheet .pdf-blank { display: inline-block; min-width: 56px; border-bottom: 1px solid #334155; color: transparent; }

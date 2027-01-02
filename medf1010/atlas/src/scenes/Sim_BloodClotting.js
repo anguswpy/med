@@ -141,7 +141,7 @@ export function createBloodClottingSim() {
     emissiveIntensity: 0.22,
   });
   const platInst = new THREE.InstancedMesh(platGeo, platMat, platCount);
-  tagInfo(platInst, 'Platelets (2.5 µm)', 'Turn spiky upon activation, adhering to exposed collagen to form the primary haemostatic plug.', '#e7c552');
+  tagInfo(platInst, 'Platelets (2.5 µm)', 'Turn spiky upon activation, adhering to exposed collagen to form the first plug.', '#e7c552');
   group.add(platInst);
 
   const platData = Array.from({ length: platCount }, (_, i) => ({
@@ -182,26 +182,35 @@ export function createBloodClottingSim() {
   const dummy = new THREE.Object3D();
   const defaultState = { scenario: 'normal', time: 0, running: true };
 
+  // Fibrin grows until the clot is sealed, then plasmin clears it
+  const fibrinAt = (t, max) => (t < 350 ? 0 : t < 900 ? Math.min(max, Math.floor(((t - 350) / 480) * max)) : Math.max(0, Math.round(max * (1 - (t - 900) / 90))));
+  // Vessel width: squeezes soon after injury, opens again once the wall is healing
+  const ease = (x) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
+  const widthAt = (t) => 1 - 0.3 * ease((t - 85) / 70) + 0.3 * ease((t - 880) / 100);
+
   function getTelemetry(state) {
     const t = state.time;
     const maxPlat = 42;
     const maxFibrin = 54;
-    const plugCount = t < 80 ? 0 : Math.min(maxPlat, Math.floor(((t - 80) / 340) * maxPlat));
-    const fibCount = t < 350 ? 0 : Math.min(maxFibrin, Math.floor(((t - 350) / 500) * maxFibrin));
-    const phase = t < 90 ? 'Intact Vessel' : t < 350 ? '1. Vascular Spasm & Plug' : t < 850 ? '2. Fibrin Mesh' : '3. Clot Sealed';
+    const plugCount = t < 170 || t > 985 ? 0 : Math.min(maxPlat, Math.floor(((t - 170) / 250) * maxPlat));
+    const fibCount = fibrinAt(t, maxFibrin);
+    const phase = t < 80 ? 'Intact vessel' : t < 200 ? '1. Vascular spasm' : t < 400 ? '2. Platelet plug' : t < 900 ? '3. Fibrin mesh' : 'Clot dissolving';
     return [
-      { val: phase, lbl: 'hemostasis stage' },
+      { val: phase, lbl: 'stage' },
       { val: plugCount, lbl: 'platelets in plug' },
-      { val: fibCount, lbl: 'fibrin threads' }
+      { val: fibCount, lbl: 'fibrin threads' },
+      { val: `${Math.round(widthAt(t) * 100)}%`, lbl: 'vessel width' }
     ];
   }
 
   function applyState(state) {
-    const breached = state.time > 20;
+    const breached = state.time > 70 && state.time < 985;
     vesselIntact.visible = !breached;
     vesselBreached.visible = breached;
     woundRim.visible = breached;
-    const activeFib = state.time < 350 ? 0 : Math.min(55, Math.floor(((state.time - 350) / 500) * 55));
+    const activeFib = fibrinAt(state.time, 55);
+    const w = widthAt(state.time);
+    group.scale.set(1, w, w);
     fibrinStrands.forEach((s, i) => { s.visible = i < activeFib; });
   }
 
@@ -218,19 +227,19 @@ export function createBloodClottingSim() {
       r.ry += dt * 0.8;
       const y = r.y + Math.sin(r.x * 0.35) * 0.22;
       let z = r.z;
-      if (r.leaking && state.time > 40 && state.time < 750 && r.x > 0 && r.x < 1.2) {
+      if (r.leaking && state.time > 85 && state.time < 420 && r.x > 0 && r.x < 1.2) {
         z = -1.75 - r.x * 0.7;
       }
       dummy.position.set(r.x, y, z);
       dummy.rotation.set(r.rx, r.ry, 0);
-      dummy.scale.setScalar(0.52);
+      dummy.scale.setScalar(0.52 / Math.sqrt(group.scale.y));
       dummy.updateMatrix();
       rbcInst.setMatrixAt(i, dummy.matrix);
     });
     rbcInst.instanceMatrix.needsUpdate = true;
 
     const maxPlat = 42;
-    const activePlug = state.time < 80 ? 0 : Math.min(maxPlat, Math.floor(((state.time - 80) / 340) * maxPlat));
+    const activePlug = state.time < 170 ? 0 : state.time > 985 ? 0 : Math.min(maxPlat, Math.floor(((state.time - 170) / 250) * maxPlat));
     platData.forEach((p, i) => {
       if (i < activePlug) {
         dummy.position.copy(p.plugPos);
@@ -259,13 +268,13 @@ export function createBloodClottingSim() {
       { color: '#d48382', label: 'Vessel wall' },
     ],
     guidedTour: [
-      { time: 0, title: 'Intact Vessel', body: 'Smooth endothelium shields subendothelial collagen from circulating RBCs and platelets.' },
-      { time: 90, title: '1. Vascular Spasm', body: 'Endothelial injury triggers immediate smooth muscle vasoconstriction (endothelin) to reduce blood flow and expose collagen.' },
-      { time: 260, title: '2. Platelet Plug Formation', body: 'Adhesion (platelets bind collagen via vWF) → Activation (spiky processes, stickier) → Aggregation into a primary plug.' },
-      { time: 620, title: '3. Coagulation (Fibrin Mesh)', body: 'Thrombin converts soluble fibrinogen into insoluble fibrin strands that trap RBCs and stabilize the clot.' },
-      { time: 920, title: 'Clot Sealed & Fibrinolysis', body: 'Bleeding stops; as the vessel repairs, plasmin mediates fibrinolysis to dissolve the fibrin mesh.' },
+      { time: 0, title: 'Intact Vessel', body: 'The smooth lining (endothelium) hides the collagen underneath, so platelets drift past.' },
+      { time: 85, title: '1. Vascular spasm', body: 'The wall is torn. Smooth muscle contracts at once and the vessel narrows, which slows the bleeding but does not stop it.' },
+      { time: 200, title: '2. Platelet plug', body: 'Platelets stick to the exposed collagen through vWF, become spiky and sticky, then clump into a loose plug.' },
+      { time: 400, title: '3. Coagulation', body: 'Thrombin turns dissolved fibrinogen into fibrin threads. The mesh ties the plug together into a stable clot.' },
+      { time: 900, title: 'Repair and fibrinolysis', body: 'The wall heals and the vessel widens again. Plasmin cuts the fibrin and the clot dissolves over days to weeks.' },
     ],
-    cameraPresets: [{ position: [0.6, 2.2, 6.2], target: [0.6, 0.0, -1.0] }],
+    cameraPresets: [{ position: [0.6, 2.4, 8.2], target: [0.6, 0.0, -1.0] }],
     getTelemetry,
     applyState,
     update,

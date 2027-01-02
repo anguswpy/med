@@ -125,7 +125,7 @@ export function createSignalingSim() {
     rtkGroup.add(p);
     pSites.push(p);
   }
-  tagInfo(rtkGroup, 'Insulin Receptor (RTK)', 'Single-TM dimer; autophosphorylates Tyr residues to trigger Ras/MAPK & PI3K (min–hrs).', '#f43f5e');
+  tagInfo(rtkGroup, 'Insulin Receptor (RTK)', 'Single-TM dimer; autophosphorylates Tyr residues to trigger Ras/MAPK & PI3K (minutes).', '#f43f5e');
   rtkGroup.add(rtk1, rtk2, insulin);
 
   group.add(gpcrGroup, rtkGroup);
@@ -180,12 +180,12 @@ export function createSignalingSim() {
     guidedTour: [
       { time: 100, title: '1/3 Receptor Structure', body: 'GPCRs have 7-TM serpentine helices; RTKs are single-TM dimers.' },
       { time: 500, title: '2/3 Second Messengers vs p-Tyr', body: 'GPCR activates Gαs → Adenylyl Cyclase → cAMP; RTK autophosphorylates Tyr.' },
-      { time: 900, title: '3/3 Response Time', body: 'GPCR responses occur in seconds; RTK transcriptional/metabolic responses take min–hrs.' },
+      { time: 900, title: '3/3 Response Time', body: 'GPCR responses occur in seconds; RTK responses take minutes.' },
     ],
     cameraPresets: [{ position: [0, 1.3, 9.4], target: [0, -0.2, 0] }],
     getTelemetry: () => [
       { val: 'Seconds', lbl: 'GPCR Response' },
-      { val: 'Min–Hrs', lbl: 'RTK Response' },
+      { val: 'Minutes', lbl: 'RTK Response' },
     ],
     applyState,
     update,

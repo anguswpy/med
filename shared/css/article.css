@@ -108,6 +108,9 @@
 .article .note-bullets { padding-left: 1.15em; }
 .article .note-bullets li { margin-bottom: 8px; line-height: 1.68; text-wrap: pretty; }
 .article .note-bullets li::marker { color: var(--ink-muted); }
+.article .scene-slot:has(> .scene-again) { display: grid; place-items: center; border: 1px solid var(--border-rule); border-radius: var(--radius-sm); }
+.article .note-subs { margin: 4px 0 2px; padding-left: 1.2em; list-style: circle; }
+.article .note-subs li { margin-bottom: 3px; line-height: 1.6; }
 .article .cite-tag { padding: 0; margin-left: 3px; border: 0; background: none; font-family: var(--font-sans); font-size: .76rem; font-weight: 400; }
 .article .cite-tag::before { content: '['; } .article .cite-tag::after { content: ']'; }
 .article .lead-sep { margin: 0 1px; }

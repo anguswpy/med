@@ -1289,6 +1289,16 @@ export const GUIDED_STEPS = {
       focusKeys: ['diaphragm', 'external intercostal muscles', 'internal intercostal muscles'],
       labelKeys: ['diaphragm', 'external intercostal muscles', 'internal intercostal muscles'],
       cameraOffset: [0.2, 0.04, 0.8]
+    },
+    {
+      id: 'resp_g7', title: 'The Airway & the Pleura', slideRef: 'S01',
+      concept: 'Air passes the pharynx, larynx, trachea and bronchi to reach the lungs. Each lung sits in its own pleural sac.',
+      bullets: ['<strong>Visceral pleura</strong> sticks to the lung.', '<strong>Parietal pleura</strong> lines the chest wall and diaphragm.', '<strong>Pleural cavity</strong> is the thin fluid-filled gap between them.'],
+      lookFor: 'The airway from the throat to the bronchi, with the lungs shaded.',
+      layers: ['visceral', 'skeleton'], ghostLayers: [], supplemental: [], noHighlight: true,
+      showOnlyFromLayer: { visceral: ['nasopharynx', 'oropharynx', 'laryngopharynx', 'epiglottis', 'trachea', '*bronchus*', 'pleura'], skeleton: ['thyroid cartilage', 'cricoid cartilage'] },
+      context: { visceral: ['*lobe of right lung*', '*lobe of left lung*'] },
+      hideKeys: [], focusKeys: ['trachea', 'right main bronchus', 'left main bronchus', 'laryngopharynx'], cameraOffset: [0.28, 0.04, 0.6]
     }
   ],
   cardiovascular: [
@@ -1489,6 +1499,15 @@ export const GUIDED_STEPS = {
       focusKeys: ['left atrium', 'oesophagus', 'coronary sinus'],
       labelKeys: ['left atrium', 'oesophagus', 'coronary sinus', 'thoracic aorta'],
       cameraOffset: [-0.08, 0.04, -0.45]
+    },
+    {
+      id: 'cv_g10', title: 'One Full Lap of Blood', slideRef: 'S02',
+      concept: 'Blood passes through the heart twice in one lap: once on its way to the lungs and once on its way to the body.',
+      lookFor: 'The heart with the vessels of one full lap: aorta and leg arteries out, leg veins and IVC back.',
+      layers: ['cardiovascular', 'skeleton'], ghostLayers: ['skeleton'], supplemental: [], noHighlight: true,
+      showOnlyFromLayer: { cardiovascular: ['left atrium', 'right atrium', 'left ventricle', 'right ventricle', 'ascending aorta', 'aortic arch', 'thoracic aorta', 'abdominal aorta', 'common iliac artery', 'external iliac artery', 'femoral artery', 'femoral vein', 'external iliac vein', 'common iliac vein', '*inferior vena cava*', 'pulmonary trunk', 'bifurcation of pulmonary trunk', 'right pulmonary artery', 'left pulmonary artery', '*pulmonary vein*'] },
+      colorGroups: [{ keys: ['ascending aorta', 'aortic arch', 'thoracic aorta', 'abdominal aorta', 'common iliac artery', 'external iliac artery', 'femoral artery', '*pulmonary vein*'], color: '#EF4444' }, { keys: ['femoral vein', 'external iliac vein', 'common iliac vein', '*inferior vena cava*', 'pulmonary trunk', 'bifurcation of pulmonary trunk', 'right pulmonary artery', 'left pulmonary artery'], color: '#3B82F6' }],
+      hideKeys: [], focusKeys: ['aortic arch', 'abdominal aorta', 'common iliac artery', 'femoral artery'], cameraOffset: [0.15, 0.03, 0.9]
     }
   ],
   lymphatic: [
@@ -1531,6 +1550,23 @@ export const GUIDED_STEPS = {
       layers: ['skeleton'], ghostLayers: ['skeleton'], supplemental: ['lymphatic'],
       hideKeys: [], focusKeys: ['sup:tonsils', 'sup:lymph_nodes'],
       cameraOffset: [0.22, 0.05, 0.52]
+    },
+    {
+      id: 'lymph_g5', title: 'Where Lymph Rejoins the Blood', slideRef: 'Notes p. 3',
+      concept: 'Both lymphatic ducts empty at a venous angle, where the internal jugular and subclavian veins join.',
+      lookFor: 'The veins at the root of the neck, with both lymphatic ducts ending in them.',
+      layers: ['cardiovascular', 'skeleton'], ghostLayers: ['skeleton'], supplemental: ['lymphatic'], noHighlight: true,
+      showOnlyFromLayer: { cardiovascular: ['internal jugular vein', '*subclavian vein*', '*brachiocephalic vein*', 'superior vena cava', 'azygos vein', 'thoracic aorta', 'right atrium'] },
+      colorGroups: [{ keys: ['internal jugular vein', '*subclavian vein*', '*brachiocephalic vein*', 'superior vena cava'], color: '#3B82F6' }],
+      hideKeys: ['sup:lymph_nodes', 'sup:tonsils', 'sup:thymus', 'sup:spleen'], focusKeys: ['*brachiocephalic vein*', '*subclavian vein*', 'superior vena cava'], cameraOffset: [0.12, 0.08, 0.6]
+    },
+    {
+      id: 'lymph_g6', title: 'The Spleen & Its Neighbors', slideRef: 'Notes p. 4',
+      concept: 'The spleen touches the left kidney, tail of pancreas, left colic flexure and stomach. Blood arrives in the splenic artery and leaves for the liver.',
+      lookFor: 'The spleen with its artery and vein, and the organs that press on it.',
+      layers: ['cardiovascular', 'visceral'], ghostLayers: [], supplemental: ['lymphatic'], noHighlight: true,
+      showOnlyFromLayer: { cardiovascular: ['splenic artery', 'splenic vein', 'hepatic portal vein', 'coeliac trunk', 'abdominal aorta'], visceral: ['stomach', 'pancreas', 'kidney', 'descending colon', 'transverse colon'] },
+      hideKeys: ['sup:lymph_nodes', 'sup:tonsils', 'sup:thymus', 'sup:thoracic_duct', 'sup:right_lymphatic_duct', 'sup:cisterna_chyli'], focusKeys: ['sup:spleen', 'splenic artery', 'pancreas'], cameraOffset: [0.2, 0.06, 0.5]
     }
   ],
   nervous: [
@@ -1711,6 +1747,45 @@ export const GUIDED_STEPS = {
       focusKeys: ['vagus nerve (x)', 'sciatic nerve'],
       labelKeys: ['vagus nerve (x)', 'sciatic nerve'],
       cameraOffset: [0.25, 0.05, 1.45]
+    },
+    {
+      id: 'ns_g10', title: 'Ventricles & CSF', slideRef: 'S04 p.32–33',
+      concept: 'CSF is made by the choroid plexus and flows through four linked chambers before it surrounds the brain.',
+      lookFor: 'The fluid-filled chambers inside the brain, with the brainstem shaded.',
+      layers: ['nervous'], ghostLayers: [], supplemental: [], noHighlight: true,
+      showOnlyFromLayer: { nervous: ['lateral ventricle', 'third ventricle', 'aqueduct of midbrain', 'fourth ventricle', 'choroid plexus'] },
+      context: { nervous: ['midbrain', 'pons', 'medulla oblongata', 'thalamus', '*semilunar lobule*', '*frontal gyrus*', '*occipital gyrus*'] },
+      colorGroups: [{ keys: ['lateral ventricle', 'third ventricle', 'aqueduct of midbrain', 'fourth ventricle'], color: '#38BDF8' }, { keys: ['choroid plexus'], color: '#F472B6' }],
+      hideKeys: [], focusKeys: ['lateral ventricle', 'third ventricle', 'fourth ventricle'], cameraOffset: [0.4, 0.08, 0.16]
+    },
+    {
+      id: 'ns_g11', title: 'Dural Folds & Venous Sinuses', slideRef: 'S04 p.34',
+      concept: 'The dura folds inward to hold the brain still. Channels in it collect used blood and drain to the internal jugular vein.',
+      lookFor: 'The dural folds and the blue venous sinuses that run in them.',
+      layers: ['nervous', 'cardiovascular'], ghostLayers: [], supplemental: [], noHighlight: true,
+      showOnlyFromLayer: { nervous: ['falx cerebri', 'tentorium cerebelli'], cardiovascular: ['superior sagittal sinus', 'inferior sagittal sinus', 'straight sinus', 'transverse sinus', 'sigmoid sinus', 'cavernous sinus', 'occipital sinus', 'internal jugular vein'] },
+      context: { nervous: ['midbrain', 'pons', 'medulla oblongata'] },
+      colorGroups: [{ keys: ['*sinus*', 'internal jugular vein'], color: '#3B82F6' }, { keys: ['falx cerebri', 'tentorium cerebelli'], color: '#CBB994' }],
+      hideKeys: [], focusKeys: ['superior sagittal sinus', 'transverse sinus', 'sigmoid sinus', 'falx cerebri'], cameraOffset: [0.4, 0.12, -0.3]
+    },
+    {
+      id: 'ns_g12', title: 'Tracts in the Spinal Cord', slideRef: 'S04 p.19–21',
+      concept: 'Touch climbs at the back, pain climbs at the front and side, and movement commands come down the side.',
+      bullets: ['<strong>Dorsal columns:</strong> cross in the brainstem.', '<strong>Spinothalamic:</strong> crosses in the spinal cord.', '<strong>Corticospinal:</strong> 80% crosses in the brainstem.'],
+      lookFor: 'A piece of spinal cord, with each tract in its own color.',
+      layers: ['nervous'], ghostLayers: [], supplemental: [], noHighlight: true,
+      showOnlyFromLayer: { nervous: ['gracile fasciculus', 'cuneate fasciculus', 'lateral spinothalamic tract', 'anterior spinothalamic tract', 'lateral corticospinal tract', 'anterior corticospinal tract', 'anterior horn of spinal cord', 'posterior horn of spinal cord', 'anterior spinocerebellar tract', 'posterior spinocerebellar tract'] },
+      colorGroups: [{ keys: ['gracile fasciculus', 'cuneate fasciculus'], color: '#3B82F6' }, { keys: ['lateral spinothalamic tract', 'anterior spinothalamic tract'], color: '#F59E0B' }, { keys: ['lateral corticospinal tract', 'anterior corticospinal tract'], color: '#EF4444' }],
+      hideKeys: [], clip: { axis: 'y', pos: 0.605, flip: false }, cameraKeys: ['vertebra c6'], zoom: 0.5, labelKeys: [], focusKeys: ['gracile fasciculus', 'lateral corticospinal tract', 'lateral spinothalamic tract', 'anterior spinothalamic tract', 'anterior horn of spinal cord'], cameraOffset: [0.2, 0.7, -0.45]
+    },
+    {
+      id: 'ns_g13', title: 'Brachial Plexus & Arm Nerves', slideRef: 'S04 p.22',
+      concept: 'The roots C5 to T1 mix in the brachial plexus, then leave it as the nerves of the arm.',
+      bullets: ['<strong>Radial:</strong> behind the humerus.', '<strong>Ulnar:</strong> behind the inner side of the elbow.', '<strong>Median:</strong> through the carpal tunnel.'],
+      lookFor: 'The brachial plexus in the neck and armpit, and the long nerves down the arm.',
+      layers: ['nervous', 'skeleton'], ghostLayers: ['skeleton'], supplemental: [], noHighlight: true,
+      showOnlyFromLayer: { nervous: ['*brachial plexus*', 'axillary nerve', 'radial nerve', '*median nerve*', '*ulnar nerve*', '*musculocutaneous nerve*'] },
+      hideKeys: [], cameraSide: 1, cameraKeys: ['humerus', 'radius'], focusKeys: ['radial nerve', 'ulnar nerve'], cameraOffset: [0.25, 0.04, 0.8]
     }
   ],
   musculoskeletal: [
@@ -1842,6 +1917,13 @@ export const GUIDED_STEPS = {
       focusKeys: ['rectus femoris muscle', 'gluteus maximus muscle', 'tibialis anterior muscle'],
       labelKeys: ['rectus femoris muscle', 'gluteus maximus muscle', 'tibialis anterior muscle', 'soleus muscle'],
       cameraOffset: [0.4, 0.05, 1.3]
+    },
+    {
+      id: 'msk_g9', title: 'Joint Types', slideRef: 'S05 p.19–23',
+      concept: 'What joins the bones decides how far they move: fibrous tissue hardly at all, fibrocartilage slightly, a synovial cavity freely.',
+      lookFor: 'The skeleton, used to compare fixed, slightly movable and free joints.',
+      layers: ['skeleton'], ghostLayers: [], supplemental: [], noHighlight: true,
+      hideKeys: [], focusKeys: ['parietal bone', 'hip bone', 'humerus'], cameraOffset: [0.3, 0.05, 0.9]
     }
   ],
   digestive: [
@@ -2013,6 +2095,25 @@ export const GUIDED_STEPS = {
       focusKeys: ['pancreas', 'duodenum', 'kidney'],
       labelKeys: ['pancreas', 'duodenum', 'kidney', 'abdominal aorta', 'stomach'],
       cameraOffset: [0.35, 0.04, 0.65]
+    },
+    {
+      id: 'dig_g10', title: 'Through the Diaphragm', slideRef: 'Practical slides p. 9',
+      concept: 'Three large tubes pass the diaphragm, each at its own vertebral level: T8, T10 and T12.',
+      bullets: ['<strong>T8:</strong> inferior vena cava.', '<strong>T10:</strong> esophagus, looped by the right crus.', '<strong>T12:</strong> aorta, behind the median arcuate ligament.'],
+      lookFor: 'The diaphragm with the inferior vena cava, esophagus and aorta passing it.',
+      layers: ['muscular', 'cardiovascular', 'visceral', 'skeleton'], ghostLayers: [], supplemental: [], noHighlight: true,
+      showOnlyFromLayer: { muscular: ['diaphragm'], cardiovascular: ['*inferior vena cava*', 'thoracic aorta', 'abdominal aorta'], visceral: ['oesophagus'] },
+      context: { skeleton: ['*vertebra t*', '*vertebra l*'] },
+      hideKeys: [], focusKeys: ['diaphragm'], cameraOffset: [0.3, 0.28, 0.6]
+    },
+    {
+      id: 'dig_g11', title: 'Aorta Branches in Order', slideRef: 'Practical slides p. 9',
+      concept: 'Six named branches leave the abdominal aorta from top to bottom. Single ones feed the gut; paired ones feed the body wall, kidneys and gonads.',
+      lookFor: 'The abdominal aorta with its main branches, kidneys shaded.',
+      layers: ['cardiovascular', 'visceral', 'skeleton'], ghostLayers: ['skeleton'], supplemental: [], noHighlight: true,
+      showOnlyFromLayer: { cardiovascular: ['abdominal aorta', 'inferior phrenic artery', 'coeliac trunk', 'superior mesenteric artery', 'left renal artery', 'right renal artery', 'left testicular artery', 'right testicular artery', 'inferior mesenteric artery', 'common iliac artery'] },
+      context: { visceral: ['kidney'] },
+      hideKeys: [], focusKeys: ['abdominal aorta', 'inferior phrenic artery', 'inferior mesenteric artery'], cameraOffset: [0.15, 0.03, 0.6]
     }
   ],
   urogenital: [
@@ -2148,6 +2249,15 @@ export const GUIDED_STEPS = {
       focusKeys: ['pubococcygeus muscle', 'iliococcygeus muscle', 'coccygeus muscle', 'tendinous arch of levator ani'],
       labelKeys: ['pubococcygeus muscle', 'iliococcygeus muscle', 'sacrum'],
       cameraOffset: [0.25, 0.18, 0.5]
+    },
+    {
+      id: 'ug_g7', title: 'Male Urethra, Glands & Penis', slideRef: 'S07 p. 33–39',
+      concept: 'Semen is sperm plus gland fluid. It leaves through the urethra, which runs inside the corpus spongiosum.',
+      lookFor: 'Bladder, seminal glands and prostate, and the three columns of the penis.',
+      layers: ['visceral', 'skeleton'], ghostLayers: [], supplemental: [], noHighlight: true,
+      showOnlyFromLayer: { visceral: ['urinary bladder', 'seminal gland', 'prostate', 'urethra', 'ejaculatory duct', 'ductus deferens', 'corpus cavernosum of penis', 'corpus spongiosum of penis', 'glans penis', 'testis', 'epididymis'] },
+      context: { skeleton: ['*hip bone*'] },
+      hideKeys: [], focusKeys: ['urinary bladder', 'prostate', 'corpus spongiosum of penis'], cameraOffset: [0.5, 0.06, 0.16]
     }
   ]
 };
