@@ -1,7 +1,7 @@
 // UGEA1881 Practice Engine: past-paper and mock MCQs
 import { MCQS } from '../data/practice.js';
 import { LECTURES } from '../data/lectures.js';
-import { createDeck, isForeignKey, filterToggleHtml } from '../../shared/js/practice-deck.js';
+import { createDeck, isForeignKey, filterToggleHtml, takeStatus } from '../../shared/js/practice-deck.js';
 
 let keyHandler = null;
 export function cleanupPracticeView() {
@@ -12,7 +12,7 @@ export function renderPracticeView(container, { store, topicFilter = 'all', onHu
   cleanupPracticeView();
   const selTopics = new Set(topicFilter !== 'all' ? [topicFilter] : LECTURES.map(l => l.id));
   const selSources = new Set(['pp', 'mock']);
-  const selStatus = new Set();
+  const selStatus = new Set(takeStatus());
   let shuffled = false;
   let index = 0;
   let scoreCorrect = 0;
@@ -81,7 +81,7 @@ export function renderPracticeView(container, { store, topicFilter = 'all', onHu
           <h1 class="display" style="margin:0;font-size:1.75rem">UGEA1881 Practice</h1>
           <span class="mono" style="font-size:.74rem;color:var(--ink-muted)">${ppCount} Verified Past-Paper MCQs + ${mockCount} Mocks</span>
         </div>
-        ${filterToggleHtml(deck.length, `${scoreCorrect}/${scoreTotal}`)}
+        ${filterToggleHtml(deck.length, `${scoreCorrect}/${scoreTotal}`, { store, items: MCQS, now: deck[index], topicOf: q => q.topicId, topics: LECTURES, href: id => `#lecture/${id}` })}
         <div class="builder-panel" style="margin-bottom:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--border-rule);background:var(--bg-sheet)">
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
             <span class="mono" style="font-size:.7rem;color:var(--ink-muted);min-width:64px">CHAPTER</span>

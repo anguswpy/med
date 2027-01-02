@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GUIDED_STEPS, SYSTEMS } from '../data/medu1110-curriculum.js';
 import { TOURS, TOUR_COVERS, TOUR_UNITS } from '../data/tours.js';
-import { poseJoint } from '../engine/labs.js';
+import { poseJoint } from './joints.js';
 import { ICONS } from '../../shared/js/icons.js';
 import { beatingHeart, bulge, flowAlong, squeezeWave } from './motion.js';
 import { makeVoice } from './voice.js';

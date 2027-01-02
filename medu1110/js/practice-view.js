@@ -1,5 +1,5 @@
 // MEDU1110 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
-import { createDeck, isForeignKey, recordAnswer, filterToggleHtml } from '../../shared/js/practice-deck.js';
+import { createDeck, isForeignKey, recordAnswer, filterToggleHtml, takeStatus } from '../../shared/js/practice-deck.js';
 import { MCQS } from '../data/mcqs.js';
 import { SAQS } from '../data/saqs.js';
 export { MCQS, SAQS };
@@ -32,7 +32,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
   const selUnits = new Set(unitFilter !== 'all' ? [unitFilter] : UNITS.map(u => u.id));
   const selTypes = new Set(['MCQ', 'SAQ', 'Pathway']);
   const selSources = new Set(['pp', 'mock']);
-  const selStatus = new Set(); // optional: 'mistakes', 'due', 'unseen', 'flagged'
+  const selStatus = new Set(takeStatus()); // optional: 'mistakes', 'due', 'unseen', 'flagged'
   const flaggedSet = new Set(store.state.flaggedIds || []);
   const answeredMap = new Map();
   const rerateMap = new Map(); // question id -> replaces the result saved this session
@@ -75,7 +75,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     return list;
   });
 
-  function renderPanel(deckLen) {
+  function renderPanel(deckLen, now = null) {
     const mIds = new Set(store.getMistakeIds());
     const dIds = new Set(store.getDueIds(ALL_QUESTIONS.map(q => q.id)));
     const ppCount = ALL_QUESTIONS.filter(q => q.isPP).length;
@@ -155,7 +155,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
         </div>
       </div>
 
-      ${filterToggleHtml(deckLen, `${scoreCorrect}/${scoreTotal}`)}
+      ${filterToggleHtml(deckLen, `${scoreCorrect}/${scoreTotal}`, { store, items: ALL_QUESTIONS, now: now, topicOf: q => q.unit, topics: UNITS, href: id => `#unit/${id}` })}
       <div class="filter-panel">
         <div class="filter-row">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
@@ -226,7 +226,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     const prevChoice = answeredMap.get(q.id);
     container.innerHTML = `
       <div class="practice-wrap">
-        ${renderPanel(total)}
+        ${renderPanel(total, q)}
         <div class="mcq-card mcq-card-enter" id="active-q-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
             <span class="pill pill-accent">${q.id} · Unit ${q.unit} · MCQ</span>
@@ -338,7 +338,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     const picked = [];
     container.innerHTML = `
       <div class="practice-wrap">
-        ${renderPanel(total)}
+        ${renderPanel(total, pw)}
         <div class="mcq-card mcq-card-enter">
           <div style="display:flex;justify-content:space-between;margin-bottom:10px">
             <span class="pill pill-accent">${pw.id} · Unit ${pw.unit} · Pathway</span>
@@ -425,7 +425,7 @@ export function renderPracticeView(container, { store, unitFilter = 'all', onHud
     ` : '';
     container.innerHTML = `
       <div class="practice-wrap">
-        ${renderPanel(total)}
+        ${renderPanel(total, s)}
         <div class="mcq-card mcq-card-enter">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">

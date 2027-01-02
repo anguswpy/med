@@ -7,7 +7,7 @@ const clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep, lerp =
 
 // ---- Bending a mesh ----
 // Keeps each mesh's own points, gives them in body coordinates, and writes new ones back.
-class Bender {
+export class Bender {
   constructor() { this.saved = new Map(); }
   take(m) {
     if (this.saved.has(m)) return this.saved.get(m);
@@ -42,7 +42,7 @@ class Bender {
 }
 
 const own = (o) => { o.geometry?.dispose(); o.material?.dispose(); o.dispose?.(); };
-function stageFor(v) {
+export function stageFor(v) {
   const g = new THREE.Group();
   v.scene.add(g);
   return { g, end: () => { v.scene.remove(g); g.traverse(own); } };
@@ -86,10 +86,11 @@ const beatAt = (p) => ({
   atri: smooth(p, 0.34, 0.44) - smooth(p, 0.47, 0.6)
 });
 
-const CREAM = new THREE.Color('#f6ead0'), OPEN = new THREE.Color('#4ade9b'), LIT = new THREE.Color('#ffc21a'), MUSCLE = new THREE.Color('#d98a45');
+const CREAM = new THREE.Color('#f6ead0'), OPEN = new THREE.Color('#4ade9b'), LIT = new THREE.Color('#ffc21a'), MUSCLE = new THREE.Color('#d98a45'), FAULT = new THREE.Color('#ff5a4f');
 
 // inside: show the valves and the blood (needs the cut-open view). Without it the whole heart simply beats.
-export function beatingHeart(v, { inside = true, only = '' } = {}) {
+// fault: 'mr' the mitral valve leaks while the ventricles squeeze, 'as' the aortic valve opens only a little
+export function beatingHeart(v, { inside = true, only = '', fault = '' } = {}) {
   const bend = new Bender(), { g, end } = stageFor(v);
   const one = (k) => v.matchKeys([k]).filter(m => m.visible);
   const walls = [];
@@ -120,9 +121,11 @@ export function beatingHeart(v, { inside = true, only = '' } = {}) {
   }
 
   let blood = null, valves = null;
-  if (inside) { valves = makeValves(v, g, bend, squeeze, only); blood = makeBlood(g, only); }
+  if (inside) { valves = makeValves(v, g, bend, squeeze, only, fault); blood = makeBlood(g, only, fault); }
   const fn = (t) => {
     const p = (t % BEAT.ms) / BEAT.ms, s = beatAt(p);
+    s.mit = fault === 'mr' ? Math.max(s.av, 0.42 * smooth(p, 0.47, 0.54) * (1 - smooth(p, 0.84, 0.92))) : s.av;
+    s.aor = fault === 'as' ? s.sl * 0.34 : s.sl;
     for (const [k, b] of walls) bend.play(b, s[k]);
     valves?.(s, v.tour?.lit);
     blood?.(t / BEAT.ms);
@@ -143,7 +146,7 @@ const CUSPS = [
   { ring: 'tri', key: 'septal cusp of tricuspid valve', a: 1.75, b: 3.75, meet: [0, 0], len: 0.015 },
   { ring: 'tri', key: 'inferior cusp of tricuspid valve', a: 3.75, b: 5.78, meet: [0, 0], len: 0.016 }
 ];
-function makeValves(v, g, bend, squeeze, only) {
+function makeValves(v, g, bend, squeeze, only, fault) {
   const cusps = CUSPS.filter(c => !only || (c.ring === 'mit') === (only === 'left'));
   const skin = () => new THREE.MeshStandardMaterial({ color: CREAM, roughness: 0.5, side: THREE.DoubleSide, emissive: 0x000000 });
   // Cord anchors: the tip of each papillary muscle
@@ -198,8 +201,9 @@ function makeValves(v, g, bend, squeeze, only) {
     mesh.frustumCulled = false;
     g.add(mesh);
     const q = V(), P = shut.map(x => x.clone());
-    all.push({ mesh, inflow: true, move: (s) => {
-      for (let k = 0; k < P.length; k++) { P[k].copy(shut[k]).lerp(open[k], s.av); pos.setXYZ(k, P[k].x, P[k].y, P[k].z); }
+    all.push({ mesh, inflow: true, ring: c.ring, move: (s) => {
+      const wide = c.ring === 'mit' ? s.mit ?? s.av : s.av;
+      for (let k = 0; k < P.length; k++) { P[k].copy(shut[k]).lerp(open[k], wide); pos.setXYZ(k, P[k].x, P[k].y, P[k].z); }
       pos.needsUpdate = true;
       geo.computeVertexNormals();
       CORDS.forEach((u, n) => {
@@ -225,8 +229,8 @@ function makeValves(v, g, bend, squeeze, only) {
     for (const m of v.matchKeys(keys)) {
       const s0 = bend.take(m), q = V(), r0 = V();
       const pre = s0.P.map(p => { const d = p.clone().sub(f.c), h = d.dot(f.n); d.addScaledVector(f.n, -h); const r = d.length(); return { h, r, dir: r > 1e-5 ? d.multiplyScalar(1 / r) : V(1, 0, 0) }; });
-      all.push({ mesh: m, outflow: true, move: (s) => {
-        const a = s.sl * 1.3, cos = Math.cos(a), sin = Math.sin(a), out = s0.pos.array;
+      all.push({ mesh: m, outflow: true, ring, move: (s) => {
+        const a = (ring === 'aor' ? s.aor ?? s.sl : s.sl) * 1.3, cos = Math.cos(a), sin = Math.sin(a), out = s0.pos.array;
         for (let i = 0; i < pre.length; i++) {
           const o = pre[i], d = Math.max(0, f.R - o.r);
           r0.copy(f.c).addScaledVector(o.dir, o.r + d * (1 - cos)).addScaledVector(f.n, o.h + d * sin);
@@ -247,7 +251,9 @@ function makeValves(v, g, bend, squeeze, only) {
       const mat = a.mesh.material;
       if (!a.inflow && !a.outflow) { mat.color.copy(lit?.has(a.mesh) ? LIT : MUSCLE); continue; }
       if (lit?.has(a.mesh)) { mat.color.copy(LIT); continue; }
-      col.copy(CREAM).lerp(OPEN, clamp(a.inflow ? s.av : s.sl, 0, 1));
+      // A faulty valve shows red while it misbehaves
+      const bad = (fault === 'mr' && a.ring === 'mit' && s.mit - s.av > 0.05) || (fault === 'as' && a.ring === 'aor' && s.sl > 0.05);
+      if (bad) col.copy(FAULT); else col.copy(CREAM).lerp(OPEN, clamp(a.inflow ? s.av : s.sl, 0, 1));
       mat.color.copy(col);
       mat.emissive.copy(col);
       mat.emissiveIntensity = 0.16;
@@ -255,7 +261,7 @@ function makeValves(v, g, bend, squeeze, only) {
   };
 }
 // Blood: one group fills the atria while the group before it leaves the ventricles
-function makeBlood(g, only) {
+function makeBlood(g, only, fault) {
   const WAYS = [
     { color: '#4f8ff7', pts: [V(-0.016, 0.475, 0.004), V(-0.02, 0.445, 0.008), V(-0.018, 0.429, 0.013), V(-0.0113, 0.4268, 0.0177), V(0.006, 0.42, 0.029), V(0.026, 0.408, 0.04), V(0.028, 0.43, 0.04), V(0.0285, 0.464, 0.0352), V(0.03, 0.48, 0.028), V(0.03, 0.492, 0.015)], stop: [0, 2, 5, 9], wide: [6, 11, 12, 9, 12, 14, 11, 9, 9, 7] },
     { color: '#ff4d4d', pts: [V(0.01, 0.452, -0.03), V(0.014, 0.44, -0.026), V(0.018, 0.433, -0.021), V(0.0232, 0.4282, -0.0162), V(0.037, 0.42, -0.004), V(0.056, 0.409, 0.013), V(0.036, 0.43, 0.006), V(0.0158, 0.4588, 0.009), V(0.01, 0.478, 0.011), V(0.006, 0.5, 0.015)], stop: [0, 2, 5, 9], wide: [6, 10, 11, 8, 11, 13, 9, 8, 9, 8] }
@@ -270,13 +276,16 @@ function makeBlood(g, only) {
         const late = rnd(i, 1);
         let at, fade = 1;
         if (x < 0.52) { const q = smooth(x, 0.0 + late * 0.2, 0.26 + late * 0.26); at = lerp(w.stop[1], w.stop[2], q); }
+        else if (x < 1 && fault === 'mr' && w.stop[2] === 5 && w.color === '#ff4d4d' && i % 5 < 2) { at = lerp(5, 1.4, smooth(x, 0.55 + late * 0.08, 0.72 + late * 0.14)); fade = 1 - smooth(x, 0.9, 0.99); }
+        else if (x < 1 && fault === 'as' && w.color === '#ff4d4d') { const go = i % 5 < 3; at = go ? lerp(5, 9, smooth(x, 0.56 + late * 0.14, 0.76 + late * 0.14)) : lerp(5, 6.1, smooth(x, 0.56, 0.78)) ; fade = go ? 1 - smooth(at, 8.3, 9) : 1 - smooth(x, 0.9, 0.99); }
         else if (x < 1) { const q = smooth(x, 0.56 + late * 0.08, 0.68 + late * 0.16); at = lerp(w.stop[2], w.stop[3], q); fade = 1 - smooth(at, 8.3, 9); }
         else { const q = smooth(x, 1.45 + late * 0.2, 1.7 + late * 0.28); at = lerp(w.stop[0], w.stop[1], q); fade = smooth(x, 1.45 + late * 0.2, 1.52 + late * 0.2); }
         const k = Math.min(Math.floor(at), w.pts.length - 2), f = at - k;
         p.lerpVectors(w.pts[k], w.pts[k + 1], f);
         d.copy(w.pts[k + 1]).sub(w.pts[k]).normalize();
         a.set(0, 0, 1).cross(d).normalize(); b.copy(d).cross(a);
-        const r = lerp(w.wide[k], w.wide[k + 1], f) * 0.001 * Math.sqrt(rnd(i, 2)), q = rnd(i, 3) * Math.PI * 2;
+        const tight = fault === 'as' && w.color === '#ff4d4d' ? 1 - 0.72 * Math.exp(-((at - 7) ** 2) / 0.5) : 1;
+        const r = lerp(w.wide[k], w.wide[k + 1], f) * 0.001 * tight * Math.sqrt(rnd(i, 2)), q = rnd(i, 3) * Math.PI * 2;
         p.addScaledVector(a, Math.cos(q) * r).addScaledVector(b, Math.sin(q) * r).addScaledVector(d, (rnd(i, 4) - 0.5) * 0.012);
         put(w.mesh, set * N + i, p, fade * (0.75 + 0.5 * rnd(i, 5)));
       }
@@ -528,5 +537,64 @@ export function squeezeWave(v, groups, { ms = 4200, ball = null, deep = 0.42, wa
     v._needsRender = true;
   };
   fn.undo = () => { bend.undo(); end(); };
+  return fn;
+}
+
+// ---- For the simulators (js/sims.js) ----
+// Hand-drawn routes: a thin line with beads running along it. stop (0 to 1) blocks the route there; the rest fades.
+export function routes(v, list, { r = 0.0016, ms = 5200 } = {}) {
+  const { g, end } = stageFor(v), p = V();
+  const made = list.map(o => {
+    const curve = new THREE.CatmullRomCurve3(o.pts.map(q => (q.isVector3 ? q : V(...q))), false, 'centripetal');
+    const len = curve.getLength(), stop = o.stop ?? 1, n = clamp(Math.round(len / (r * 9)), 6, 60);
+    const line = (a, b, opacity) => {
+      if (b - a < 0.01) return;
+      const part = new THREE.CatmullRomCurve3(Array.from({ length: 50 }, (_, i) => curve.getPointAt(lerp(a, b, i / 49))));
+      const m = new THREE.Mesh(new THREE.TubeGeometry(part, 90, r * 0.55 * (o.wide || 1), 8, false), new THREE.MeshBasicMaterial({ color: o.color, transparent: true, opacity, depthTest: false, depthWrite: false }));
+      m.renderOrder = 18;
+      g.add(m);
+    };
+    line(0, stop, 0.55);
+    if (o.rest !== false) line(stop, 1, 0.13);
+    return { ...o, curve, stop, n, mesh: beads(g, n, r, o.color, { through: true }) };
+  });
+  const fn = (t) => {
+    for (const o of made) {
+      for (let i = 0; i < o.n; i++) {
+        const x = (i / o.n + (t / ms) * (o.speed ?? 1)) % 1;
+        // Blocked beads queue up in front of the block
+        const on = x < o.stop;
+        if (on) o.curve.getPointAt(x, p);
+        put(o.mesh, i, p, on ? smooth(x, 0, 0.03) * (1 - smooth(x, o.stop - 0.03, o.stop)) : 0);
+      }
+      o.mesh.instanceMatrix.needsUpdate = true;
+    }
+    v._needsRender = true;
+  };
+  fn.undo = end;
+  return fn;
+}
+
+// Push the surface of some parts outward along itself. size(point) gives the full push at that point.
+export function inflate(v, meshes, size) {
+  const bend = new Bender(), list = meshes.map(m => bend.shift(m, (p, n) => n.clone().multiplyScalar(size(p))));
+  const fn = (a) => { list.forEach(s => bend.play(s, a)); v._needsRender = true; };
+  fn.undo = () => bend.undo();
+  return fn;
+}
+
+// Several movements of the same parts at once, each with its own strength
+export function blend(v, meshes, moves) {
+  const bend = new Bender();
+  const list = meshes.map(m => { const d = moves.map(f => bend.shift(m, f).d); return { s: bend.take(m), d }; });
+  const fn = (...amount) => {
+    for (const { s, d } of list) {
+      const out = s.pos.array;
+      for (let i = 0; i < out.length; i++) { let x = s.home[i]; for (let k = 0; k < d.length; k++) x += d[k][i] * amount[k]; out[i] = x; }
+      s.pos.needsUpdate = true;
+    }
+    v._needsRender = true;
+  };
+  fn.undo = () => bend.undo();
   return fn;
 }

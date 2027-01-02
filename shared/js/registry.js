@@ -19,7 +19,7 @@ export const COURSES = [
     hasPractice: true,
     secondaryAction: { hash: '#anatomy', label: 'Anatomy Lab' },
     examSummary: 'Midterm 20% (25 MCQ + 1 SAQ) · Final 80% (60 MCQ + 4 SAQ)',
-    description: '8 organ systems (00–07), practical specimen checklists, 3D Body with cross-section slicer, 8 organ simulators & 3D Recall.',
+    description: '8 organ systems (00–07), practical specimen checklists, 3D Body with cross-section slicer, 8 simulators & 3D Recall.',
     storageKey: 'med_progress_v2_medu1110',
     legacyKey: 'medu1110_platform_v1'
   },

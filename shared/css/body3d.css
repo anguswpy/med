@@ -97,18 +97,21 @@
   overflow: hidden;
   z-index: 8;
 }
+.atlas-pins-layer svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.atlas-pins-layer path { stroke: var(--stage-ink); stroke-width: 1.2; opacity: .6; fill: none; }
+.atlas-pins-layer circle { fill: var(--stage-ink); stroke: var(--stage-surface); stroke-width: 1; }
 .atlas-pin {
   position: absolute;
-  transform: translate(-50%, -100%);
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--stage-surface) 90%, transparent);
-  border: 1px solid var(--stage-border);
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--stage-surface) 92%, transparent);
   color: var(--stage-ink);
-  font-size: 0.68rem;
-  font-weight: 600;
+  font: 600 .76rem/1.4 var(--font-sans, inherit);
   white-space: nowrap;
-  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.atlas-pin.is-l { transform: translate(-100%, -50%); }
 .scene-hold { position: absolute; right: 10px; bottom: 10px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: rgba(9, 13, 20, .78); color: #fff; font: 600 13px/1 var(--font-sans, inherit); cursor: pointer; z-index: 3; }
 .scene-hold:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

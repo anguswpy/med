@@ -3,6 +3,7 @@ import { slidesButtonHtml } from '../../shared/js/slides.js';
 import { LECTURES, LECTURES_BY_ID } from '../data/lectures-index.js';
 import { LECTURE_BRIDGES } from '../../shared/js/lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
+import { rootsBySection, rootsHtml, rootsPrint } from '../../shared/js/roots.js';
 import { formatStudyText, formatChunkedCore, cleanSourceRef, renderNotesHtml, renderSectionTablesHtml, LOAD_ERROR_HTML } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } from '../../shared/js/recall.js';
@@ -75,13 +76,14 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
     ${c.mechanism ? `<p style="margin:0;line-height:1.68"><strong>Mechanism:</strong> ${formatStudyText(c.mechanism)}</p>` : ''}
     ${c.source ? `<p class="sec-source">Source: ${cleanSourceRef(c.source)}</p>` : ''}`) : '';
 
+  const roots = rootsBySection(lec.sections || []);
   const sectionsHtml = (lec.sections || []).map((sec, i) => {
     const explore = EXPLORE[lec.id]?.[i];
     return `
       <section class="note-section" id="note-${i + 1}">
         <div class="note-section-head"><h2 class="note-section-title">${sectionTitle(sec.title)}</h2></div>
         ${FIGURE_AT[lec.id] === i ? renderThumbsHtml(lec.figures) : ''}
-        ${renderNotesHtml(sec)}
+        ${renderNotesHtml(sec, rootsHtml(roots[i]))}
         ${renderSectionTablesHtml(sec)}
         ${scenesAt(i).length ? `<div class="lab-slot scene-slot" data-scene-sec="${i}"></div>` : ''}
         ${explore ? `<div data-explore="${explore}"></div>` : ''}
@@ -182,12 +184,14 @@ export function renderStudyView(container, { lectureId = 'L6', store, onSelectLe
           text: lc.core
         });
       }
+      const roots = rootsBySection(l.sections || []);
       (l.sections || []).forEach((sec, i) => {
         secs.push({
           figures: FIGURE_AT[l.id] === i ? l.figures || [] : [],
           title: sec.title,
           cite: sec.cite || '',
           intro: sec.intro,
+          roots: rootsPrint(roots[i]),
           heads: sec.heads,
           bullets: sec.bullets || [],
           tables: sec.tables || (sec.table ? [sec.table] : [])

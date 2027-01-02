@@ -453,6 +453,7 @@ export class AnatomyViewer {
     skelBox.getCenter(center);
     this.rootGroup.position.set(-center.x, -center.y, -center.z);
     this.rootGroup.updateMatrixWorld(true);
+    this._joinAnteriorCommunicating();
 
     // Build supplemental procedural overlays anchored to world-centered skeleton
     const centeredBox = new THREE.Box3().setFromObject(skel);
@@ -847,6 +848,27 @@ export class AnatomyViewer {
     this.applyVisibilityAndStyles();
   }
 
+  // The model file leaves the anterior communicating artery about 1 cm short of the two arteries it joins
+  _joinAnteriorCommunicating() {
+    const bridge = this.meshIndex.get('anterior communicating artery')?.[0], sides = this.meshIndex.get('anterior cerebral artery') || [];
+    if (!bridge || !sides.length) return;
+    const p = new THREE.Vector3(), near = new THREE.Vector3();
+    let n = 0;
+    for (const m of sides) {
+      const a = m.geometry.attributes.position;
+      for (let i = 0; i < a.count; i++) {
+        p.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld);
+        if (Math.abs(p.x) < 0.0048) { near.add(p); n++; }
+      }
+    }
+    if (!n) return;
+    near.divideScalar(n);
+    const mid = new THREE.Box3().setFromObject(bridge).getCenter(new THREE.Vector3());
+    near.x = mid.x;
+    bridge.position.add(bridge.parent.worldToLocal(near).sub(bridge.parent.worldToLocal(mid)));
+    bridge.updateMatrixWorld(true);
+  }
+
   focusGuidedStep(step) {
     if (!step) return [];
     this.stopKneeAnimation();
@@ -921,6 +943,7 @@ export class AnatomyViewer {
       this.pins.forEach((p) => {
         p.label = step.pinNames?.[p.id] || p.label;
         if (step.pinAt && p.id in step.pinAt) this._pinAtHeight(p, step.pinAt[p.id]);
+        if (step.pinNear?.[p.id]) { p.pos.set(...step.pinNear[p.id]); this._nearestOn(p.meshes[0], p.pos); }
         if (step.pinMove?.[p.id]) p.pos.add(new THREE.Vector3(...step.pinMove[p.id])); // keep a label off a tiny part
       });
       this.showLabels = true;
@@ -1208,8 +1231,12 @@ export class AnatomyViewer {
       const o = this._posed.get(m);
       c.copy(pivot);
       m.parent.worldToLocal(c);
-      m.position.copy(o.p).sub(c).multiply(f).add(c);
-      m.scale.copy(o.s).multiply(f);
+      // f is given in body directions; the model's parts are stored on their side, so turn it to match each one
+      const turn = m.parent.getWorldQuaternion(new THREE.Quaternion());
+      const inParent = f.clone().applyQuaternion(turn.clone().invert()), inMesh = f.clone().applyQuaternion(turn.multiply(o.q).invert());
+      for (const k of 'xyz') { inParent[k] = Math.abs(inParent[k]); inMesh[k] = Math.abs(inMesh[k]); }
+      m.position.copy(o.p).sub(c).multiply(inParent).add(c);
+      m.scale.copy(o.s).multiply(inMesh);
     }
     this._needsRender = true;
   }
@@ -1321,12 +1348,26 @@ export class AnatomyViewer {
       const box = new THREE.Box3().setFromObject(anchor);
       const c = new THREE.Vector3();
       box.getCenter(c);
+      // The middle of a curved vessel or nerve is empty space, so stand on the vessel itself
+      if (/^(cardiovascular|nervous|lymphatic)/.test(anchor.userData.layerId || '') && !/ventricle|atrium/.test(k)) this._nearestOn(anchor, c);
       this.pins.push({ id: k, label: info?.en || raw, pos: c, meshes: [anchor], meshKeys: [k] });
     }
     this._needsRender = true;
   }
 
 
+
+  _nearestOn(m, point) {
+    const a = m.geometry?.attributes.position, v = new THREE.Vector3(), best = new THREE.Vector3();
+    if (!a) return point;
+    let d = Infinity;
+    for (let i = 0; i < a.count; i++) {
+      v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld);
+      const e = v.distanceToSquared(point);
+      if (e < d) { d = e; best.copy(v); }
+    }
+    return point.copy(best);
+  }
 
   // Move a label along a tall part: 0 is its lowest point, 1 its highest
   _pinAtHeight(pin, at) {

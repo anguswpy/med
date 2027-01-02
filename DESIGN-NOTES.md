@@ -50,3 +50,10 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 ## Route and loop drawings added in v28
 - `shared/js/pathways.js` holds step-through drawings shared by courses: `bicarb`, `baro`, `cori`, `b12`, `hairs`. Place with `~model id` in a lesson file, or in the `EXPLORE` map of `medf1010/js/study-view.js`.
 - Use one only for a loop, a route or a comparison of shapes. Plain lists and definitions stay as text.
+
+## Simulators, word parts and wide screens added in v29
+- Simulators: `medu1110/js/sims.js` (`SIMS`). Each one is a cause and effect question: change one thing (cut a nerve, block a duct, make a valve leak) and see what is lost. Do not add one that only plays an animation. Open with `#anatomy/sim:heart`.
+- 3D labels stand in two columns beside the model with leader lines (`renderPinsOverlay` in `medu1110/js/tools-host.js`). Never place a name over the part it names.
+- Word parts: `shared/js/roots.js`. Each lecture section shows up to three parts used in it, once per lecture. Check the matches after adding one: a loose pattern teaches something wrong (coronal is not heart). Latin and Greek twins share a row.
+- "Today" on the overview (`shared/js/path.js`) lists at most three jobs in order: recall due, mistakes, next section. It hides when there is only one.
+- From 1180 px, Practice uses three columns: filters, question, session. From 1280 px, "Today" moves to the left of the lecture path.

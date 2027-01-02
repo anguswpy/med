@@ -94,6 +94,7 @@ function renderItemBlocks(item, opts) {
         ${sec.text ? `<p class="pdf-para">${formatPdfText(sec.text, opts)}</p>` : ''}
         ${sec.subtext ? `<p class="pdf-para pdf-para-muted"><strong>Mechanism:</strong> ${formatPdfText(sec.subtext, opts)}</p>` : ''}
         ${sec.intro ? `<p class="pdf-para pdf-para-muted">${formatPdfText(sec.intro, opts, false)}</p>` : ''}
+        ${sec.roots ? `<p class=\"pdf-para pdf-para-muted\" style=\"font-size:.92em\">${sec.roots}</p>` : ''}
         ${bulletSlices(sec, Infinity).map(s => bulletsHtml(s, opts)).join('')}
         ${tableHtmlList.join('')}
         ${figsHtml}
@@ -166,6 +167,7 @@ function renderPreviewChunks(item, opts) {
         ${opts.refs && sec.cite ? `<span class="pdf-cite">${sec.cite}</span>` : ''}
       </div>
       ${sec.intro ? `<p class="pdf-para pdf-para-muted">${formatPdfText(sec.intro, opts, false)}</p>` : ''}
+      ${sec.roots ? `<p class=\"pdf-para pdf-para-muted\" style=\"font-size:.92em\">${sec.roots}</p>` : ''}
       ${sec.text ? `<p class="pdf-para">${formatPdfText(sec.text, opts)}</p>` : ''}
       ${sec.subtext ? `<p class="pdf-para pdf-para-muted"><strong>Mechanism:</strong> ${formatPdfText(sec.subtext, opts)}</p>` : ''}
     `;

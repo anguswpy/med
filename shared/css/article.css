@@ -348,3 +348,15 @@ html.dark .find.find { --find-on: #10161c; }
 .find-nav .is-main { background: var(--ink-primary); color: var(--find-on); border-color: transparent; }
 .find-credit { margin: 10px 0 0; font-size: .78rem; color: var(--ink-secondary); }
 @media print { .find-tabs, .find-nav { display: none; } }
+
+/* Word parts: what the pieces of a new term mean, at the section that uses it */
+.article .word-parts { margin: 12px 0 18px; }
+.article .word-parts h3 { margin: 0 0 6px; font: 600 .84rem var(--font-sans); color: var(--ink-secondary); }
+.article .word-parts ul, .article .word-parts-all { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .95rem; line-height: 1.5; }
+.wp-part { color: var(--accent); font-weight: 700; }
+.wp-eg { color: var(--ink-secondary); } .wp-eg::before { content: 'as in '; }
+.wp-hook { display: block; color: var(--ink-secondary); font-size: .9rem; }
+@media (min-width: 900px) { .article .word-parts-all { grid-template-columns: 1fr 1fr; gap: 10px 28px; } }
+.recall-hide .wp-means { background: var(--border-strong); color: transparent; border-radius: 4px; cursor: pointer; }
+.recall-hide .wp-means:is(:hover, :focus, :active) { background: none; color: inherit; }
+.recall-hide .wp-hook { display: none; }

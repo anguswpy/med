@@ -1,5 +1,5 @@
 // MEDF1010 Practice Engine: 3-Row Multi-Select Builder, Collapsible Exam Blueprint & Micro-Animations
-import { createDeck, isForeignKey, recordAnswer, filterToggleHtml } from '../../shared/js/practice-deck.js';
+import { createDeck, isForeignKey, recordAnswer, filterToggleHtml, takeStatus } from '../../shared/js/practice-deck.js';
 import { BASE_ITEMS, EXTRA_SAQ_ITEMS } from '../data/extracted-bench.js';
 import { MEDF_MCQS } from '../data/mcqs.js';
 import { LECTURES } from '../data/lectures-index.js';
@@ -25,7 +25,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
   const selTopics = new Set(topicFilter !== 'all' ? [topicFilter] : LECTURES.map(l => l.id));
   const selTypes = new Set(mode === 'saq' ? ['SAQ'] : ['MCQ', 'SAQ', 'Free Recall']);
   const selSources = new Set(['pp', 'mock']);
-  const selStatus = new Set(); // optional: 'saqpool', 'mistakes', 'due', 'unseen', 'flagged'
+  const selStatus = new Set(takeStatus()); // optional: 'saqpool', 'mistakes', 'due', 'unseen', 'flagged'
   const flaggedSet = new Set(store.state.flaggedIds || []);
   const answeredMap = new Map();
   const rerateMap = new Map(); // question id -> replaces the result saved this session
@@ -69,7 +69,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
     return list;
   });
 
-  function renderPanel(deckLen) {
+  function renderPanel(deckLen, now = null) {
     const mIds = new Set(store.getMistakeIds());
     const dIds = new Set(store.getDueIds(ALL_ITEMS.map(i => i.id)));
     const ppCount = ALL_ITEMS.filter(i => i.isPP).length;
@@ -137,7 +137,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
         </div>
       </div>
 
-      ${filterToggleHtml(deckLen, `${scoreCorrect}/${scoreTotal}`)}
+      ${filterToggleHtml(deckLen, `${scoreCorrect}/${scoreTotal}`, { store, items: ALL_ITEMS, now: now, topicOf: q => q.topicId, topics: LECTURES, href: id => `#lecture/${id}` })}
       <div class="filter-panel">
         <div class="filter-row">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1">
@@ -206,7 +206,7 @@ export function renderPracticeView(container, { store, mode = 'drill', topicFilt
 
     container.innerHTML = `
       <div class="practice-wrap">
-        ${renderPanel(deck.length)}
+        ${renderPanel(deck.length, it)}
         <div class="mcq-card mcq-card-enter" id="medf-q-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">

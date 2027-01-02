@@ -50,7 +50,7 @@ function renderOverview() {
   `).join('');
 
   main.innerHTML = `
-    <div style="max-width:1100px;margin:0 auto;padding:38px 20px 64px">
+    <div class="study-overview-wide" style="max-width:1100px;margin:0 auto;padding:38px 20px 64px">
       <section class="overview-hero">
         <div>
           <span class="pill pill-accent" style="margin-bottom:10px">Pass/Fail GE · No Term Exam</span>

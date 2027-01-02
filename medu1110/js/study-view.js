@@ -3,6 +3,7 @@ import { slidesButtonHtml } from '../../shared/js/slides.js';
 import { UNITS, UNITS_BY_ID } from '../data/units-index.js';
 import { LECTURE_BRIDGES } from '../../shared/js/lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from '../../shared/js/shell.js';
+import { rootsBySection, rootsHtml, rootsPrint, allRootsHtml } from '../../shared/js/roots.js';
 import { formatStudyText, renderNotesHtml, renderSectionTablesHtml } from '../../shared/js/format.js';
 import { renderLearnPrimerHtml } from '../../shared/js/learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } from '../../shared/js/recall.js';
@@ -53,6 +54,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       <div id="medu-inline-lab-body" class="hidden" style="padding:14px;background:var(--bg-ground);color:var(--ink-primary)"></div>
     </div>` : '';
 
+  const roots = rootsBySection(unit.sections || []);
   const sectionsHtml = (unit.sections || []).map((sec, idx) => {
     const readKey = `${unit.id}_${idx}`;
     const secFigs = (unit.figures || []).filter(f => (f.secIdx ?? 0) === idx);
@@ -62,7 +64,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
       <section class="note-section" id="note-${idx + 1}" data-sec-key="${readKey}">
         <div class="note-section-head"><h2 class="note-section-title">${sectionTitle(sec.title)}</h2></div>
         ${renderThumbsHtml(secFigs)}
-        ${renderNotesHtml(sec)}
+        ${renderNotesHtml(sec, rootsHtml(roots[idx]))}
         ${tableHtml}
         ${renderSection3dHtml(unit.id, idx)}
         ${explore ? `<div ${unit.id === '07' ? '' : 'id="sec-lab"'} data-explore="${explore}"></div>` : ''}
@@ -116,6 +118,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
           ${renderMindmapHtml('medu1110', unit.id)}
           ${listSection('sec-radar', 'In the exam', unit.examRadar?.patterns)}
           ${listSection('sec-practical', 'Practical tips', unit.seniorTips)}
+          ${unit.id === '00' ? allRootsHtml() : ''}
           ${renderCrossLinksHtml('medu1110', unit.id)}
           ${renderLecturePagerHtml(UNITS, unit.id, u => `${u.id} · ${u.shortTitle}`, LECTURE_BRIDGES.medu1110[unit.id])}
           ${renderStepNavHtml()}
@@ -155,6 +158,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
 
   if (initialSection) {
     requestAnimationFrame(() => {
+      if (initialSection === 'word-parts-all') container.querySelector('#word-parts-all')?.setAttribute('open', '');
       container.querySelector(`#${initialSection}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
@@ -187,6 +191,7 @@ export function renderStudyView(container, { unitId = '01', store, onSelectUnit,
         title: sec.title,
         cite: sec.cite || '',
         intro: sec.intro,
+        roots: rootsPrint(rootsBySection(u.sections)[idx]),
         heads: sec.heads,
         bullets: sec.bullets || [],
         tables: sec.tables || (sec.table ? [sec.table] : []),

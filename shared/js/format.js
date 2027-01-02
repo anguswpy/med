@@ -177,13 +177,13 @@ export function notePointsHtml(items, fmt) {
   }).join('');
 }
 
-export function renderNotesHtml(sec) {
+export function renderNotesHtml(sec, afterIntro = '') {
   const groups = [];
   (sec.bullets || []).forEach((b, i) => {
     if (sec.heads?.[i] || !groups.length) groups.push({ head: sec.heads?.[i], items: [] });
     groups.at(-1).items.push(b);
   });
-  return `${sec.intro ? `<p class="sec-intro">${formatStudyText(sec.intro, false)}</p>` : ''}${groups.map(g => `
+  return `${sec.intro ? `<p class="sec-intro">${formatStudyText(sec.intro, false)}</p>` : ''}${afterIntro}${groups.map(g => `
     ${g.head ? `<h3 class="sec-sub">${g.head}</h3>` : ''}
     <ul class="note-bullets">${notePointsHtml(g.items, formatStudyText)}</ul>`).join('')}`;
 }

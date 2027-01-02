@@ -50,8 +50,13 @@ export const SEARCH_ITEMS = [
     href: `/medu1110/#practice/saq/${s.id}`
   })),
   { course: 'medu1110', kind: 'Anatomy Lab', badge: '3D Body', title: 'Full-Body 3D Anatomy', sub: 'Layers, Cross-Section Slicer (T4–L4) & CT Mode', keywords: '3d body anatomy lab skeleton visceral cardiovascular nervous muscular', href: '/medu1110/#tools/atlas' },
-  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 02 · Lab', title: 'Heart: Cardiac Cycle, ECG & PV Loop', sub: 'Interactive 3D/2D Physiology', keywords: 'heart ecg pv loop valves auscultation', href: '/medu1110/#unit/02' },
-  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 03 · Lab', title: 'Hematopoiesis: Bone Marrow & Blood Cells', sub: 'Live 2D Marrow Niche', keywords: 'rbc wbc platelet hematocrit anemia', href: '/medu1110/#unit/03' },
-  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 07 · Lab', title: 'Kidney & Nephron Simulator', sub: 'Filtration, Countercurrent & ADH', keywords: 'kidney nephron glomerulus loop of henle', href: '/medu1110/#unit/07' },
+  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 02 · Simulator', title: 'Heart valves and murmurs', sub: 'Watch the valves, then make one leak or narrow', keywords: 'heart valves murmur mitral aortic regurgitation stenosis pump', href: '/medu1110/#anatomy/sim:heart' },
+  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 01 · Simulator', title: 'Breathing', sub: 'Cut a nerve or let air into the chest', keywords: 'breathing diaphragm phrenic pneumothorax lungs', href: '/medu1110/#anatomy/sim:lungs' },
+  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 03 · Simulator', title: 'Lymph routes', sub: 'Which duct drains which part', keywords: 'lymph thoracic duct venous angle', href: '/medu1110/#anatomy/sim:lymph' },
+  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 04 · Simulator', title: 'Crossing pathways', sub: 'Touch, pain and movement, and where each crosses', keywords: 'spinothalamic dorsal column corticospinal decussation', href: '/medu1110/#anatomy/sim:pathways' },
+  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 05 · Simulator', title: 'Joints and their nerves', sub: 'Cut a nerve and see which movement is lost', keywords: 'elbow shoulder knee nerve palsy muscle', href: '/medu1110/#anatomy/sim:joints' },
+  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 06 · Simulator', title: 'Gallstone', sub: 'Where it blocks decides what goes wrong', keywords: 'gallstone bile duct jaundice ampulla pancreatitis', href: '/medu1110/#anatomy/sim:gall' },
+  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 07 · Simulator', title: 'Kidney stone', sub: 'Three narrow points of the ureter', keywords: 'kidney stone ureter renal colic', href: '/medu1110/#anatomy/sim:stones' },
+  { course: 'medu1110', kind: 'Simulator', badge: 'Unit 07 · Simulator', title: 'Nephron', sub: 'Filtration, countercurrent and ADH', keywords: 'kidney nephron glomerulus loop of henle', href: '/medu1110/#anatomy/sim:kidney' },
   { course: 'medu1110', kind: '3D Recall', badge: '3D Recall', title: '3D Anatomy Recall Drill', sub: 'Click-on-3D-model MCQ & Typing', keywords: 'quiz recall practical', href: '/medu1110/#tools/recall' }
 ];

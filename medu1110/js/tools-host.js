@@ -2,25 +2,12 @@
 import * as THREE from 'three';
 import { AnatomyLookup } from '../engine/anatomy-lookup.js';
 import { AnatomyViewer, LAYER_DEFS } from '../engine/viewer3d.js';
-import { renderLab, stopActiveLab } from '../engine/labs.js';
-import { renderSimulatorsHub, stopSimulatorsHub } from '../engine/simulators-hub.js';
+import { mountSim, simMenuHtml, simId } from './sims.js';
 import { RecallQuiz } from '../engine/quiz.js';
 import { AtlasSearch, mountAtlasSearch } from './atlas-search.js';
 import { mountTour, tourMenuHtml, savedStop } from './tour.js';
 import { SYSTEMS, LECTURE_STRUCTURES } from '../data/medu1110-curriculum.js';
 import { getSettings } from '../../shared/js/settings.js';
-
-const SIM_TO_SYSTEM = {
-  resp: 'respiratory',
-  cv: 'cardiovascular',
-  lym: 'lymphatic',
-  nerv: 'nervous',
-  msk: 'musculoskeletal',
-  gi: 'digestive',
-  dig: 'digestive',
-  kidney: 'urogenital',
-  ug: 'urogenital'
-};
 
 const SEX_ICONS = {
   male: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="5.5"/><path d="M19 5l-5.2 5.2M15 5h4v4"/></svg>`,
@@ -208,8 +195,8 @@ export function cleanupTools() {
     activeQuiz.destroy();
   }
   activeQuiz = null;
-  stopActiveLab(activeViewer);
-  stopSimulatorsHub();
+  kidneyStop?.();
+  kidneyStop = null;
   if (resizeObs) {
     resizeObs.disconnect();
     resizeObs = null;
@@ -272,23 +259,44 @@ async function ensureViewer(canvas, callbacks = {}, onProgress = null, expectedS
   return activeViewer;
 }
 
+// Names stand beside the model, never on it: a thin line joins each name to its part.
+const pinSides = new WeakMap();
 function renderPinsOverlay(pinsEl, projected) {
   if (!pinsEl) return;
-  // Labels that would land on top of each other are moved down, so each one can be read
-  const placed = [];
-  const W = pinsEl.clientWidth || 800;
-  for (const p of (projected || []).filter(q => q.visible).sort((a, b) => a.y - b.y)) {
-    const w = Math.min(190, p.label.length * 6.6 + 18) / 2;
-    const x = Math.min(W - w - 4, Math.max(w + 4, p.x));
-    let y = p.y;
-    for (let i = 0; i < 8; i++) {
-      const hit = placed.find(o => Math.abs(o.x - x) < o.w + w && Math.abs(o.y - y) < 22);
-      if (!hit) break;
-      y = hit.y + 23;
-    }
-    placed.push({ x, y, w, label: p.label });
+  const W = pinsEl.clientWidth || 800, H = pinsEl.clientHeight || 500, GAP = 27;
+  const list = (projected || []).filter(p => p.visible).map(p => ({ ...p, w: Math.min(W * 0.46, p.label.length * 7.4 + 30) }));
+  if (!list.length) { pinsEl.innerHTML = ''; return; }
+  const held = pinSides.get(pinsEl) || new Map();
+  pinSides.set(pinsEl, held);
+  const xs = list.map(p => p.x).sort((a, b) => a - b), mid = list.length > 1 ? (xs[0] + xs.at(-1)) / 2 : W / 2;
+  const cols = { l: [], r: [] };
+  for (const p of list) {
+    // A name keeps its side while its part is near the middle, so it does not jump as the model turns
+    const was = held.get(p.id), side = Math.abs(p.x - mid) < 22 && was ? was : p.x < mid || (p.x === mid && cols.l.length <= cols.r.length) ? 'l' : 'r';
+    held.set(p.id, side);
+    cols[side].push(p);
   }
-  pinsEl.innerHTML = placed.map(p => `<div class="atlas-pin" style="left:${p.x}px;top:${p.y}px">${p.label}</div>`).join('');
+  // Keep both columns about equally long
+  const [big, small] = cols.l.length > cols.r.length ? ['l', 'r'] : ['r', 'l'];
+  while (cols[big].length - cols[small].length > 2) {
+    cols[big].sort((a, b) => Math.abs(a.x - mid) - Math.abs(b.x - mid));
+    const p = cols[big].shift(); held.set(p.id, small); cols[small].push(p);
+  }
+  const out = Math.min(72, W * 0.1), lines = [], names = [];
+  for (const side of ['l', 'r']) {
+    const c = cols[side].sort((a, b) => a.y - b.y);
+    if (!c.length) continue;
+    const edge = side === 'l' ? Math.min(...list.map(p => p.x)) - out : Math.max(...list.map(p => p.x)) + out;
+    let y = 16;
+    for (const p of c) { p.ly = Math.max(y, p.y); y = p.ly + GAP; }
+    for (let i = c.length - 1, low = H - 16; i >= 0; i--) { c[i].ly = Math.min(c[i].ly, low); low = c[i].ly - GAP; }
+    for (const p of c) {
+      const inner = side === 'l' ? Math.min(W - 8, Math.max(p.w + 6, edge)) : Math.max(8, Math.min(W - p.w - 6, edge));
+      names.push(`<div class="atlas-pin is-${side}" style="left:${inner.toFixed(1)}px;top:${p.ly.toFixed(1)}px;max-width:${p.w.toFixed(0)}px">${p.label}</div>`);
+      lines.push(`<path d="M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${inner.toFixed(1)} ${p.ly.toFixed(1)}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6"/>`);
+    }
+  }
+  pinsEl.innerHTML = `<svg aria-hidden="true">${lines.join('')}</svg>${names.join('')}`;
 }
 
 // The card for the part in hand: what it is, its pieces, and how the rest of the body should look around it
@@ -325,17 +333,7 @@ function renderInspectorHtml(info, viewer, parts = []) {
 
 export async function mountSplitTool(container, tool) {
   cleanupTools();
-  if (tool.type === 'simulator') {
-    container.innerHTML = `<div id="split-sim-wrap" style="padding:16px;min-height:100%;background:var(--bg-ground);color:var(--ink-primary)"></div>`;
-    const wrap = container.querySelector('#split-sim-wrap');
-    if (tool.simId === 'hema' || tool.simId === 'hub') {
-      renderSimulatorsHub(wrap, { onOpenSystemLab: (sysId) => renderLab(sysId, wrap, NOOP_VIEWER) });
-    } else {
-      const sysId = SIM_TO_SYSTEM[tool.simId] || tool.simId;
-      renderLab(sysId, wrap, NOOP_VIEWER);
-    }
-    return;
-  }
+  if (tool.type === 'simulator') return tool.simId === 'kidney' ? openKidney(container) : mountSimPlayer(container, { id: simId(tool.simId) });
 
   // Full Complete Anatomy-powered Split 3D Specimen Drawer
   await mountAnatomyStage(container, { initialSystemId: tool.systemId || 'all', compact: true });
@@ -375,6 +373,27 @@ export function mountTourPlayer(stage, opts) {
       return viewer;
     }
   }).then(t => { if (t && seq === mountSeq) activeTourStop = t.stop; else t?.stop(); return t; });
+}
+
+// One simulator with its own 3D model
+export function mountSimPlayer(stage, opts) {
+  cleanupTools();
+  const seq = ++mountSeq;
+  return mountSim(stage, {
+    ...opts,
+    async openViewer(canvas, pins, box) {
+      box.innerHTML = createLoaderHtml('sim-loader', 'Opening the 3D model');
+      return ensureViewer(canvas, { onPinsUpdate: p => renderPinsOverlay(pins, p) }, bindLoaderProgress(box.firstElementChild), seq);
+    }
+  }).then(t => { if (t && seq === mountSeq) activeTourStop = t.stop; else t?.stop(); return t; });
+}
+
+// The nephron is too small for the 3D body, so this one is a flat drawing
+let kidneyStop = null;
+async function openKidney(host) {
+  const k = await import('../engine/kidney-sim.js');
+  kidneyStop = k.stopKidneySim;
+  k.renderKidneySim(host, NOOP_VIEWER);
 }
 
 function createLoaderHtml(id, title) {
@@ -472,43 +491,17 @@ export async function mountFullToolsHub(container, initialTool = 'atlas') {
     }
 
     if (mode.startsWith('sim')) {
-      const simId = mode.includes(':') ? mode.split(':')[1] : null;
-      if (simId && simId !== 'hema') {
-        const sysId = SIM_TO_SYSTEM[simId] || simId;
-        stage.innerHTML = `
-          <div class="sim-split-workspace">
-            <div class="ca-stage" style="min-height:480px">
-              <div class="ca-top-hud">
-                <div class="ca-glass-group">
-                  <button class="stage-chip" id="sim-back-hub">← All Simulators</button>
-                  <button class="stage-chip" id="sim-reset-cam">Reset 3D</button>
-                </div>
-              </div>
-              <div id="sim-3d-pins" class="atlas-pins-layer"></div>
-              ${createLoaderHtml('sim-3d-loading', 'Preparing 3D Specimen')}
-              <canvas id="sim-3d-canvas" class="stage-canvas"></canvas>
-            </div>
-            <div id="sim-lab-pane" style="padding:16px;overflow-y:auto;background:var(--bg-ground);border-left:1px solid var(--border-rule)"></div>
-          </div>
-        `;
-        stage.querySelector('#sim-back-hub')?.addEventListener('click', () => openMode('sim'));
-        const pinsEl = stage.querySelector('#sim-3d-pins');
-        const simLoadEl = stage.querySelector('#sim-3d-loading');
-        const viewer = await ensureViewer(stage.querySelector('#sim-3d-canvas'), {
-          onPinsUpdate: (proj) => renderPinsOverlay(pinsEl, proj)
-        }, bindLoaderProgress(simLoadEl), mySeq);
-        if (!viewer || mySeq !== mountSeq) return;
-        finishLoader(simLoadEl);
-        applySystemPreset(viewer, sysId);
-        stage.querySelector('#sim-reset-cam')?.addEventListener('click', () => applySystemPreset(viewer, sysId));
-        renderLab(sysId, stage.querySelector('#sim-lab-pane'), viewer);
-      } else {
-        stage.innerHTML = `<div id="full-sim-host" style="padding:20px;max-width:1160px;margin:0 auto"></div>`;
-        const host = stage.querySelector('#full-sim-host');
-        renderSimulatorsHub(host, {
-          onOpenSystemLab: (sysId) => openMode(`sim:${sysId}`)
-        });
+      const raw = mode.split(':')[1];
+      if (!raw || raw === 'hema') {
+        stage.innerHTML = simMenuHtml();
+        stage.querySelectorAll('[data-sim-open]').forEach(b => b.addEventListener('click', () => { location.hash = `#anatomy/sim:${b.dataset.simOpen}`; }));
+        return;
       }
+      if (raw === 'kidney') {
+        stage.innerHTML = '<div class="sim-flat"></div>';
+        return openKidney(stage.firstElementChild);
+      }
+      await mountSimPlayer(stage, { id: simId(raw), full: true, onExit: () => { location.hash = '#anatomy/sim'; }, onLecture: h => { location.hash = h; } });
       return;
     }
 

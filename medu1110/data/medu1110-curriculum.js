@@ -1680,7 +1680,7 @@ export const GUIDED_STEPS = {
       },
       translucentKeys: ['*gyrus*', '*cerebell*', 'pons', 'medulla oblongata', 'midbrain'],
       colorGroups: [
-        { keys: ['anterior cerebral artery'], color: '#3B82F6' },
+        { keys: ['*anterior cerebral artery*', '*pericallosal*', '*callosomarginal*'], color: '#3B82F6' },
         { keys: ['*middle cerebral artery*'], color: '#10B981' },
         { keys: ['posterior cerebral artery'], color: '#A855F7' },
         { keys: ['basilar artery', 'vertebral artery'], color: '#F59E0B' },
@@ -1689,7 +1689,9 @@ export const GUIDED_STEPS = {
       ],
       hideKeys: [],
       focusKeys: ['anterior communicating artery', 'basilar artery', 'posterior communicating artery'],
-      labelKeys: ['anterior cerebral artery', 'anterior communicating artery', 'internal carotid artery', 'posterior communicating artery', 'posterior cerebral artery', 'basilar artery', 'vertebral artery'],
+      labelKeys: ['anterior cerebral artery', 'anterior communicating artery', 'middle cerebral artery (m1-segment)', 'internal carotid artery', 'posterior communicating artery', 'posterior cerebral artery', 'basilar artery', 'vertebral artery'],
+      pinNames: { 'middle cerebral artery (m1-segment)': 'Middle cerebral artery' },
+      pinNear: { 'posterior cerebral artery': [-0.011, 0.744, -0.014], 'vertebral artery': [-0.006, 0.738, -0.045], 'internal carotid artery': [-0.016, 0.73, -0.02] },
       cameraOffset: [0.04, -0.3, 0.2]
     },
     {

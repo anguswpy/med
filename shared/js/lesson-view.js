@@ -2,6 +2,7 @@
 import { slidesButtonHtml } from './slides.js';
 import { LECTURE_BRIDGES } from './lecture-bridges.js';
 import { renderCrossLinksHtml, renderLecturePagerHtml, openLightbox } from './shell.js';
+import { rootsBySection, rootsHtml, rootsPrint } from './roots.js';
 import { formatStudyText, renderNotesHtml, renderSectionTablesHtml } from './format.js';
 import { renderLearnPrimerHtml } from './learn-mode.js';
 import { buildChecks, mountRecall, renderRecallHtml, renderRecallPanelHtml } from './recall.js';
@@ -40,9 +41,10 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
   }
 
   function pdfItem(t) {
+    const roots = rootsBySection(t.sections);
     return {
       id: t.id, badge: no(t), title: t.title, summary: t.summary || t.tagline || '', outcomes: [], radar: [],
-      sections: t.sections.map(s => ({ title: s.title, cite: s.cite || '', intro: s.intro, heads: s.heads, bullets: s.bullets, tables: s.tables || [], figures: s.figures || [] })),
+      sections: t.sections.map((s, i) => ({ roots: rootsPrint(roots[i]), title: s.title, cite: s.cite || '', intro: s.intro, heads: s.heads, bullets: s.bullets, tables: s.tables || [], figures: s.figures || [] })),
       diagrams: mindmapDiagrams(course, t.id),
       callouts: extras(t).map(x => x.print).filter(Boolean)
     };
@@ -55,6 +57,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
     store.save();
     const ends = extras(t);
     const actions = links(t);
+    const roots = rootsBySection(t.sections);
 
     container.innerHTML = `
       <div class="course-main article-layout">
@@ -85,7 +88,7 @@ export function createLessonView({ course, code, kind, route, topics, recall, no
               <section class="note-section" id="note-${i + 1}">
                 <div class="note-section-head"><h2 class="note-section-title">${sectionTitle(sec.title)}</h2></div>
                 ${renderThumbsHtml(sec.figures)}
-                ${renderNotesHtml(sec)}
+                ${renderNotesHtml(sec, rootsHtml(roots[i]))}
                 ${renderSectionTablesHtml(sec)}
                 ${(sec.scenes || []).map(renderSceneHtml).join('')}
                 ${(sec.bodies || []).map(renderBodyHtml).join('')}

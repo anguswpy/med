@@ -25,7 +25,7 @@ const ENRICHMENTS = {
   },
   '01': {
     systemId: 'respiratory',
-    simId: 'resp',
+    simId: 'lungs',
     figures: [
       { src: './assets/figures/u01_p15.jpg', w: 1044, h: 1545, caption: 'Tracheobronchial Tree & Carina (S01 p.15)', secIdx: 3 },
       { src: './assets/figures/u01_p21.jpg', w: 1300, h: 805, caption: 'Pleural Membrane & Cavity (S01 p.21)', secIdx: 5 }
@@ -40,12 +40,12 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Specimen', systemId: 'respiratory' },
-      { type: 'simulator', label: 'Spirometry & Breathing Sim', simId: 'resp' }
+      { type: 'simulator', label: 'Breathing simulator', simId: 'lungs' }
     ]
   },
   '02': {
     systemId: 'cardiovascular',
-    simId: 'cv',
+    simId: 'heart',
     figures: [
       { src: './assets/figures/u02_p14.jpg', w: 1800, h: 1036, caption: 'Heart Valve Auscultation Sites (S02 p.14)', secIdx: 1 },
       { src: './assets/figures/u02_p22.jpg', w: 1653, h: 912, caption: 'Coronary Sinus & Cardiac Veins (S02 p.22)', secIdx: 1 }
@@ -60,13 +60,12 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Heart', systemId: 'cardiovascular' },
-      { type: 'simulator', label: 'Cardiac Cycle, ECG & PV Loop', simId: 'cv' },
-      { type: 'simulator', label: 'Hematopoiesis Sim', simId: 'hema' }
+      { type: 'simulator', label: 'Heart valve simulator', simId: 'heart' }
     ]
   },
   '03': {
     systemId: 'lymphatic',
-    simId: 'lym',
+    simId: 'lymph',
     figures: [
       { printOnly: true, src: './assets/figures/u03_p03.jpg', w: 317, h: 402, caption: 'Right Lymphatic vs. Thoracic Duct Territories (L03 p.3)', secIdx: 1 },
       { src: './assets/figures/u03_p03b.jpg', w: 414, h: 404, caption: 'Thoracic Duct & Cisterna Chyli Relations (L03 p.3)', secIdx: 1 },
@@ -82,12 +81,12 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Lymphatics', systemId: 'lymphatic' },
-      { type: 'simulator', label: 'Lymphatic & Immune Sim', simId: 'lym' }
+      { type: 'simulator', label: 'Lymph route simulator', simId: 'lymph' }
     ]
   },
   '04': {
     systemId: 'nervous',
-    simId: 'nerv',
+    simId: 'pathways',
     figures: [
       { src: './assets/figures/u04_p21.jpg', w: 1609, h: 984, caption: 'Sensory & Motor Tracts of Spinal Cord (S04 p.21)', secIdx: 3 },
       { src: './assets/figures/u04_p33.jpg', w: 1349, h: 1002, caption: 'Circulation of CSF & Meninges (S04 p.33)', secIdx: 8 }
@@ -102,12 +101,12 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Brain & Nerves', systemId: 'nervous' },
-      { type: 'simulator', label: 'Nervous System Sim', simId: 'nerv' }
+      { type: 'simulator', label: 'Nerve damage simulator', simId: 'pathways' }
     ]
   },
   '05': {
     systemId: 'musculoskeletal',
-    simId: 'msk',
+    simId: 'joints',
     figures: [
       { src: './assets/figures/u05_p11.jpg', w: 1495, h: 725, caption: 'Endochondral Ossification of Long Bone (S05 p.11)', secIdx: 0 },
       { src: './assets/figures/u05_p23.jpg', w: 1085, h: 777, caption: 'Synovial Knee Joint Architecture (S05 p.23)', secIdx: 3 }
@@ -122,12 +121,12 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Skeleton & Muscles', systemId: 'musculoskeletal' },
-      { type: 'simulator', label: 'MSK Biomechanics Sim', simId: 'msk' }
+      { type: 'simulator', label: 'Joint and nerve simulator', simId: 'joints' }
     ]
   },
   '06': {
     systemId: 'digestive',
-    simId: 'gi',
+    simId: 'gall',
     figures: [
       { src: './assets/figures/u06_p31.jpg', w: 1234, h: 744, caption: 'Liver Dual Blood Supplies (S06 p.31)', secIdx: 6 },
       { src: './assets/figures/u06_p33.jpg', w: 1566, h: 1166, caption: 'Hepatic Portal System & Portosystemic Anastomoses (S06 p.33)', secIdx: 6 }
@@ -142,7 +141,7 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D GI & Liver', systemId: 'digestive' },
-      { type: 'simulator', label: 'Digestive & Portal Sim', simId: 'gi' }
+      { type: 'simulator', label: 'Gallstone simulator', simId: 'gall' }
     ]
   },
   '07': {
@@ -162,7 +161,7 @@ const ENRICHMENTS = {
     ],
     assistTools: [
       { type: '3d-guided', label: 'Split 3D Urogenital', systemId: 'urogenital' },
-      { type: 'simulator', label: 'Kidney & Nephron Sim', simId: 'kidney' }
+      { type: 'simulator', label: 'Nephron simulator', simId: 'kidney' }
     ]
   }
 };

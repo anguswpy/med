@@ -1,7 +1,8 @@
 // Course overview as a path of lectures. Nothing is locked: the path only suggests what comes next.
 // Icons: Lucide (https://lucide.dev), ISC License.
 import { HOOKS } from './hooks.js';
-import { checkState } from './recall.js';
+import { checkState, dueChecks } from './recall.js';
+import { openWith } from './practice-deck.js';
 import { setReadMode } from './reader.js';
 import { hasCourseMap, linksHtml, mountCourseMap } from './course-map.js';
 
@@ -45,7 +46,7 @@ export const renderPathHtml = () => `
     <h2 class="display">Lectures</h2>
     <div class="read-seg" role="group" aria-label="Overview layout"><button type="button" data-view="path">Path</button><button type="button" data-view="list">List</button><button type="button" data-view="map" hidden>Mind map</button></div>
   </div>
-  <div class="path-wrap"><ol class="path"></ol><div class="path-map" hidden></div><section class="path-card" aria-live="polite"></section></div>`;
+  <div class="path-wrap"><section class="path-today" aria-label="What to do today" hidden></section><ol class="path"></ol><div class="path-map" hidden></div><section class="path-card" aria-live="polite"></section></div>`;
 
 // topics: [{ id, no, title, questions, mastered, mistakes }]. end: title and subtitle of the last stop
 export function mountPath(root, { store, course, topics, checks, current, onOpen, onPractice, onExam, practiceLabel = 'Practice', end = ['Exam practice', 'Mixed questions from every lecture'] }) {
@@ -83,7 +84,21 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
     </button></li>`;
   };
 
+  // What is worth doing next, in the order that helps memory most: recall, then mistakes, then something new
+  const today = () => {
+    const box = wrap.querySelector('.path-today'), steps = [];
+    const due = dueChecks(store, checks).length;
+    const worst = rows.filter(r => r.mistakes).sort((a, b) => b.mistakes - a.mistakes)[0];
+    const fresh = rows.find(r => r.id === current && !r.full) || rows.find(r => r.started && !r.full) || rows.find(r => !r.full);
+    if (due) steps.push(['due', `Recall ${Math.min(due, 10)} question${due === 1 ? '' : 's'}`, 'Due today, so it is about to fade']);
+    if (worst) steps.push([`fix:${worst.id}`, `Fix ${worst.mistakes} mistake${worst.mistakes === 1 ? '' : 's'}`, worst.title]);
+    if (fresh) steps.push([`read:${fresh.id}`, fresh.started ? `Continue at section ${fresh.states.findIndex(s => s !== 'ok') + 1}` : 'Start a new lecture', fresh.title]);
+    box.hidden = steps.length < 2;
+    box.innerHTML = `<h3>Today, in this order</h3><ol>${steps.map(([k, a, b], i) => `<li><button type="button" data-today="${k}"><b>${i + 1}</b><span><strong>${a}</strong><small>${b}</small></span></button></li>`).join('')}</ol>`;
+  };
+
   const fill = () => {
+    today();
     const r = picked;
     const next = r.states.findIndex(s => s !== 'ok');
     const hook = HOOKS[course]?.[r.id]?.[0];
@@ -140,6 +155,14 @@ export function mountPath(root, { store, course, topics, checks, current, onOpen
     const near = e.target.closest('.path-card [data-map]');
     if (near) return pick(near.dataset.map);
     if (e.target.closest('[data-exam]')) return onExam();
+    const job = e.target.closest('[data-today]')?.dataset.today;
+    if (job) {
+      const [what, id] = job.split(':');
+      if (what === 'due') { const b = document.querySelector('#recall-due [data-review]'); b?.scrollIntoView({ block: 'center' }); return b?.click(); }
+      if (what === 'fix') { openWith('mistakes'); return onPractice(id); }
+      pick(id);
+      return card.querySelector('[data-go="steps"]').click();
+    }
     const go = e.target.closest('[data-go]')?.dataset.go;
     if (!go) return;
     if (go === 'practice') return onPractice(picked.id);
