@@ -4,7 +4,7 @@ Unified, lecture-notes-first & exam-oriented medical study platform for **CUHK M
 
 ## Courses
 - **`/medu1110/` — MEDU1110 Systemic Anatomy**: 8 units (00–07), Exam Radar & Cut Watch, 138 exam-authentic MCQs, 25 SAQs, 24 Pathway Sequencers, Practical Checklists, Z-Anatomy 3D Atlas with clipping slicer & CT slab, 8 Organ Simulators, and 3D Recall.
-- **`/medf1010/` — MEDF1010 Health Sciences I**: 12 lectures (L01–L12), Exam Breakdown (L01–L05 Pre-Midterm Core vs L06–L12 High-Yield SAQ Pool), Tutorial Cases, 516 practice items (76 MCQs, 440 recall & SAQ), 16 procedural 3D molecular/cellular scenes, 4 interactive 2D labs, and 12 Chapter Mastery Studios.
+- **`/medf1010/` — MEDF1010 Health Sciences I**: 12 lectures (L01–L12), Exam Breakdown (L01–L05 Pre-Midterm Core vs L06–L12 High-Yield SAQ Pool), Tutorial Cases, 509 practice items (76 MCQs, 433 recall & SAQ), 16 procedural 3D molecular/cellular scenes, 4 interactive 2D labs, and 12 Chapter Mastery Studios.
 - **`/medf1041/` — MEDF1041 Interprofessional Healthcare I**: 8 modules, 7 clinical labs, 146 MCQs, 38 flashcards.
 - **`/medu1140/` — MEDU1140 Bioethics I**: bioethics modules and 7 cases.
 - **`/medf1012/` — MEDF1012**: 12 lectures written from the 2025–26 slides with interactive models and free OpenStax pictures (credits under each picture), 63 MCQs, 10 SAQs.

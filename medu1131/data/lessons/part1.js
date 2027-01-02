@@ -161,6 +161,7 @@ bridge Epithelium has no blood supply. Next, see the tissue underneath that keep
 
 ## The top: three kinds of hair [S02 p.52–56]
 > All three look like fringe under a light microscope. Ask whether they move.
+~model hairs
 % Surface structures (S02 p.52–56)
 | | Cilia | Microvilli | Stereocilia
 | Move? | **Yes** | No | No

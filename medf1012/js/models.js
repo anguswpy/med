@@ -1,4 +1,5 @@
 // MEDF1012 physiology models. Each one computes its own numbers, so every slider gives a real answer.
+import { PATHS } from '../../shared/js/pathways.js';
 import { W, clamp, n0, n1, txt, line, box, arrow, plot, curve, build, facts, mountModelsFrom } from '../../shared/js/model-kit.js';
 
 // ── Hodgkin–Huxley membrane, shifted so that rest is −70 mV ──
@@ -27,6 +28,7 @@ function membrane({ k, stim, gap, na, kc }) {
 const satVP = (T) => 0.611 * Math.exp((17.27 * T) / (T + 237.3)); // kPa
 
 export const MODELS = {
+  bicarb: PATHS.bicarb, baro: PATHS.baro,
   ap: {
     no: '01', title: 'Fire an action potential', h: 338,
     task: 'Lower the stimulus until the spike disappears. Then add a second stimulus and slide it closer until it fails.',

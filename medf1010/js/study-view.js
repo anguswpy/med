@@ -42,7 +42,7 @@ let activeBlurBtnEl = null;
 
 // Which section (0-based) each model, graph and diagram sits in
 const SCENE_AT = { L01_water: 2, L02_folding: 4, L02_hb: 6, L04_carbs: 3, L05_mito: 3, L07_membrane: 1, L07_cell: 1, L08_secretory: 2, L08_kinesin: 7, L09_dna: 1, L11_signaling: 5, L12_clot: 3, L12_immune: 7 };
-const EXPLORE = { L1: { 4: 'buffer' }, L3: { 4: 'enzyme' }, L5: { 3: 'etc', 6: 'fuel' }, L6: { 3: 'lipo' }, L8: { 2: 'sorting' }, L9: { 6: 'cycle' }, L10: { 8: 'cascade' }, L11: { 6: 'iron' }, L12: { 4: 'clot' } };
+const EXPLORE = { L1: { 3: 'bicarb', 4: 'buffer' }, L3: { 4: 'enzyme' }, L5: { 3: 'etc', 5: 'cori', 6: 'fuel' }, L6: { 3: 'lipo' }, L8: { 2: 'sorting' }, L9: { 6: 'cycle' }, L10: { 8: 'cascade' }, L11: { 4: 'b12', 6: 'iron' }, L12: { 4: 'clot' } };
 const FIGURE_AT = { L1: 3, L2: 4, L3: 4, L4: 3, L5: 3, L6: 2, L7: 2, L8: 2, L9: 6, L10: 4, L11: 6, L12: 3 };
 
 document.addEventListener('keydown', e => {

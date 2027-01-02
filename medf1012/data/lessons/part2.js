@@ -18,6 +18,7 @@ bridge Blood pressure also depends on how much fluid you have. Next, see where t
 
 ## The baroreceptor reflex [S05 p.11–20]
 > You stand up and blood drops to your legs. Within seconds your pressure is back, and you never noticed.
+~model baro
 ### Two speeds of control
 - **Seconds**: nerves change CO and TPR. **Hours to days**: kidneys and hormones change **blood volume** (S05 p.11)
 ### The loop
@@ -362,6 +363,7 @@ bridge The lungs adjust pH by moving CO₂. Next, see how they move air in the f
 - **In tissues**: Hb drops O₂ and **picks up H⁺** (S08 p.30)
 - **In lungs**: Hb takes O₂ and **releases H⁺**, which becomes CO₂ and is breathed out (S08 p.31)
 ### Bicarbonate
+~model bicarb
 - **CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻** (S08 p.32)
 - **pH = 6.1 + log₁₀([HCO₃⁻] ÷ (0.03 × PCO₂))** (S08 p.34)
 - **Lungs** set CO₂, **kidneys** set HCO₃⁻. The normal ratio is {{20 : 1}} (S08 p.34)

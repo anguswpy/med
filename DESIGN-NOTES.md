@@ -46,3 +46,7 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 - "Slides" button: `shared/js/slides.js`. It appears when `slides/index.js` has a deck for the lecture. Build decks with `scripts/build-slides.py <course>`.
 - The key notes and lecture slides set the syllabus. Leave out material found only in older notes.
 - Bullets: capital first letter, no closing full stop. `tidy()` in `shared/js/split-note.js` applies this when drawing.
+
+## Route and loop drawings added in v28
+- `shared/js/pathways.js` holds step-through drawings shared by courses: `bicarb`, `baro`, `cori`, `b12`, `hairs`. Place with `~model id` in a lesson file, or in the `EXPLORE` map of `medf1010/js/study-view.js`.
+- Use one only for a loop, a route or a comparison of shapes. Plain lists and definitions stay as text.

@@ -1,5 +1,7 @@
 // More interactive figures: change one thing, see what follows. Loaded only by lectures that use them.
 import { frame, seg, range, press, facts, glide, r1 } from './explorables.js';
+import { build } from './model-kit.js';
+import { PATHS } from './pathways.js';
 
 const HEADS = '<defs><marker id="xp-h1" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" class="xp-head is-on"/></marker><marker id="xp-h0" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" class="xp-head"/></marker></defs>';
 const cell = (k, x, y, w, h, lines) => {
@@ -382,3 +384,4 @@ function canal(el) {
 }
 
 export const MORE = { buffer, etc, fuel, lipo, sorting, cascade, iron, clot, planes, canal };
+['bicarb', 'cori', 'b12'].forEach(id => { MORE[id] = (el) => build(el, PATHS[id]); });

@@ -1,5 +1,6 @@
 // MEDU1131 tissue models. Tissue keeps its slide colors (pink and blue) in both themes, on a light background like a real slide.
 import { W, txt, line, arrow, facts, mountModelsFrom } from '../../shared/js/model-kit.js';
+import { PATHS } from '../../shared/js/pathways.js';
 import { mountSlicer } from './slicer.js';
 import { mountFindSets } from './find-slide.js';
 
@@ -71,6 +72,7 @@ const PLATE = [
 ];
 
 export const MODELS = {
+  hairs: PATHS.hairs,
   stain: {
     title: 'Predict the color', h: 236,
     task: 'Pick a cell and say its color out loud before you switch the stain.',
