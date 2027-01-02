@@ -71,3 +71,8 @@ Short rules for anyone editing the lecture pages, so choices do not need to be w
 - `shared/js/terms.js` holds the key terms for MEDF1010, MEDF1012 and MEDU1131 (`#practice/terms`, or `#practice/terms/L4` for one lecture). Use only terms the lectures use.
 - In Find, a right tap turns the part green. After a wrong tap the rest of the body fades, so hidden parts can be seen.
 - `shared/js/match-pairs.js` runs TCM Studio. Do not show the answers first.
+
+## v33
+
+- In the typing drills, Space and Enter belong to the answer. Buttons clicked with the mouse are blurred, and keys never re-click a focused button, so the model is not restarted mid-question.
+- "Reset progress" clears the typing drill's cards and best scores, and the old Recall missed list.

@@ -22,6 +22,7 @@ export function createTypeDrill(el, o) {
   for (const id of o.old || []) data.cards[id] ||= { lv: 1, due: 0 };
   const save = () => { try { localStorage.setItem(o.store, JSON.stringify(data)); } catch { /* private window */ } };
   let mode = 'type', group = o.groups.some(g => g.id === o.group) ? o.group : 'all', straight = Boolean(data.straight);
+  let askReset = false;
   let queue = [], cur = null, round = [], phase = 'type', over = null, timer = 0, endAt = 0, combo = 0, shownAt = 0, last = null;
   let run = null; // keys, slips, letters typed, seconds
   const dead = () => !el.isConnected;
@@ -69,7 +70,7 @@ export function createTypeDrill(el, o) {
   const skip = () => { while (cur.at < cur.core.length && !isLetter(cur.core[cur.at])) cur.at++; };
 
   function key(ch) {
-    if (!cur || phase !== 'type' || mode === 'find' || over) return;
+    if (!cur || phase !== 'type' || mode === 'find' || over || !isLetter(ch)) return;
     const want = cur.core[cur.at].toLowerCase(); ch = ch.toLowerCase();
     if (!shownAt) { shownAt = performance.now(); if (mode === 'sprint' && !endAt) clock(); }
     if (ch !== want) {
@@ -202,17 +203,25 @@ export function createTypeDrill(el, o) {
         : `<div class="td-acts">${mode === 'find' ? '' : '<button type="button" data-td="give">Give a letter<kbd>1</kbd></button>'}<button type="button" data-td="quit">${mode === 'find' ? 'Show me' : mode === 'sprint' ? 'Skip' : 'I don’t know'}<kbd>2</kbd></button>${!o.clueFirst && !cur.clue ? '<button type="button" data-td="clue">Clue<kbd>3</kbd></button>' : ''}</div>`}
       </div>
       ${mode === 'find' ? '' : `<div class="td-keys" aria-label="Keyboard">${KEYS.map(r => `<div>${[...r].map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div>`}
-      ${mode === 'type' ? `<label class="td-opt"><input type="checkbox" ${straight ? 'checked' : ''}> Start from memory, even for new names</label>` : ''}`;
+      <div class="td-foot">${mode === 'type' ? `<label class="td-opt"><input type="checkbox" ${straight ? 'checked' : ''}> Start from memory, even for new names</label>` : ''}${askReset ? `<span class="td-confirm">Clear all progress and start from scratch?<button type="button" data-td="resetAll">Clear all progress</button><button type="button" data-td="resetNo">Cancel</button></span>` : `<button type="button" class="td-reset" data-td="reset">Reset progress</button>`}</div>`;
     }
     el.innerHTML = `<section class="td">${head}${body}</section>`;
   }
 
   const acts = {
     start: () => start(), next, give, quit, clue: () => { cur.clue = true; paint(); },
-    tricky: () => start(round.filter(r => r.back || r.bad.size > 1).map(r => r.it))
+    tricky: () => start(round.filter(r => r.back || r.bad.size > 1).map(r => r.it)),
+    reset: () => { askReset = true; paint(); },
+    resetNo: () => { askReset = false; paint(); },
+    resetAll: () => { data.cards = {}; data.best = {}; save(); askReset = false; o.onReset?.(); start(); }
   };
+  // A button clicked with the mouse is blurred, so Space and Enter later go to the drill, not back to that button
+  let pointer = 0;
+  const onDown = () => { pointer = Date.now(); };
+  el.addEventListener('pointerdown', onDown, true);
   const onClick = (e) => {
     const b = e.target.closest('button'); if (!b) return;
+    if (Date.now() - pointer < 800) b.blur();
     if (b.dataset.k) return key(b.dataset.k);
     const [a, v] = (b.dataset.td || '').split(':');
     if (a === 'mode') { mode = v; api.mode = v; return start(); }
@@ -220,7 +229,7 @@ export function createTypeDrill(el, o) {
   };
   const onChange = (e) => {
     if (e.target.tagName === 'SELECT') { group = e.target.value; start(); }
-    else if (e.target.type === 'checkbox') { straight = data.straight = e.target.checked; save(); start(); }
+    else if (e.target.type === 'checkbox') { straight = data.straight = e.target.checked; save(); if (Date.now() - pointer < 800) e.target.blur(); start(); }
   };
   const onKey = (e) => {
     if (dead()) return stop();
@@ -229,12 +238,16 @@ export function createTypeDrill(el, o) {
     if (f && (/^(TEXTAREA|SELECT)$/.test(f.tagName) || (f.tagName === 'INPUT' && f.type !== 'checkbox'))) return;
     if (document.querySelector('.di-island.is-open, #di-island.is-open, dialog[open]')) return;
     if (/^[a-z]$/i.test(e.key) && phase === 'type' && !over && mode !== 'find') { e.preventDefault(); return key(e.key); }
-    if (e.key === 'Enter' && !(f?.closest?.('button, a'))) {
-      if (over) { e.preventDefault(); start(); } else if (phase === 'done' && el.querySelector('[data-td=next]')) { e.preventDefault(); next(); }
+    if (e.key === 'Enter' || e.key === ' ') {
+      // Typing: Space and Enter are part of the answer, never a click on whatever button still has focus
+      if (!over && phase === 'type' && mode !== 'find') { e.preventDefault(); return; }
+      if (over) { e.preventDefault(); start(); return; }
+      if (phase === 'done' && el.querySelector('[data-td=next]')) { e.preventDefault(); next(); return; }
+      if (e.key === ' ' && f?.tagName === 'BUTTON' && !f.closest('.td-end')) { e.preventDefault(); return; }
     } else if ('123'.includes(e.key) && phase === 'type' && !over) el.querySelector(`[data-td=${['give', 'quit', 'clue'][e.key - 1]}]`)?.click();
   };
   el.addEventListener('click', onClick); el.addEventListener('change', onChange); window.addEventListener('keydown', onKey);
-  function stop() { clearTimeout(timer); el.removeEventListener('click', onClick); el.removeEventListener('change', onChange); window.removeEventListener('keydown', onKey); over = over || {}; }
+  function stop() { clearTimeout(timer); el.removeEventListener('pointerdown', onDown, true); el.removeEventListener('click', onClick); el.removeEventListener('change', onChange); window.removeEventListener('keydown', onKey); over = over || {}; }
 
   const api = { mode, start: () => start(), stop, found, get current() { return cur?.it; }, get waiting() { return phase === 'type' && !over; } };
   return api;

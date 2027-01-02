@@ -139,7 +139,8 @@ export class RecallQuiz {
       groups: SYSTEMS.filter((s) => s.id !== 'terminology' && items.some((i) => i.systemId === s.id)).map((s) => ({ id: s.id, label: `${s.code} ${s.title.replace(/ System$/i, '')}` })),
       onShow: (pick, mode) => this.show(pick, mode),
       onSolved: (pick) => this.name(pick),
-      onReveal: (pick) => this.reveal(pick, false)
+      onReveal: (pick) => this.reveal(pick, false),
+      onReset: () => { try { localStorage.removeItem('medu1110_recall_stats_v1'); } catch { /* private window */ } }
     });
   }
 
